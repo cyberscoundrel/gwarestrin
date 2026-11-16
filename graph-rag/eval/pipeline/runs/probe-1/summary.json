@@ -1,0 +1,282 @@
+{
+  "run": 1,
+  "records": 8,
+  "pieces": {
+    "pieces": 3,
+    "exact": 3,
+    "accepted": 0,
+    "wrong": 0,
+    "missing": 0,
+    "wrongTarget": 0,
+    "wrongRule": 0,
+    "extra": 0,
+    "extraWrites": 0
+  },
+  "links": {
+    "expected": 5,
+    "found": 5,
+    "wrong": 0
+  },
+  "must_not": [],
+  "rows_gate": true,
+  "changes": [
+    {
+      "kind": "updated",
+      "key": "mssql:dbo_Job:3260372",
+      "columns": [
+        "Certs_Required"
+      ],
+      "before": {
+        "Job": 3260372,
+        "Customer": "BSE",
+        "Sales_Order": 51019,
+        "Part_Number": "AET-BRG-HSG",
+        "Order_Quantity": 120,
+        "Shipped_Quantity": 0,
+        "Unit_Price": 32,
+        "Status": "Active",
+        "Promised_Date": "2026-11-20",
+        "Certs_Required": false,
+        "Priority": 4
+      },
+      "after": {
+        "Job": 3260372,
+        "Customer": "BSE",
+        "Sales_Order": 51019,
+        "Part_Number": "AET-BRG-HSG",
+        "Order_Quantity": 120,
+        "Shipped_Quantity": 0,
+        "Unit_Price": 32,
+        "Status": "Active",
+        "Promised_Date": "2026-11-20",
+        "Certs_Required": true,
+        "Priority": 4
+      }
+    },
+    {
+      "kind": "created",
+      "key": "mssql:dbo_Maintenance:3",
+      "columns": [
+        "Opened",
+        "Description",
+        "Status"
+      ],
+      "before": null,
+      "after": {
+        "Maintenance": 3,
+        "Equipment": null,
+        "Work_Center": null,
+        "Opened": "2026-11-01",
+        "Description": "Swapped the Hyd-Mech blade;",
+        "Status": "Closed"
+      }
+    },
+    {
+      "kind": "updated",
+      "key": "mssql:dbo_Work_Center:INSPECT-2",
+      "columns": [
+        "Status",
+        "Status_Note"
+      ],
+      "before": {
+        "Work_Center": "INSPECT-2",
+        "Description": "In-process inspection, gage bench",
+        "Department": "Quality",
+        "Status": "Up",
+        "Status_Note": null
+      },
+      "after": {
+        "Work_Center": "INSPECT-2",
+        "Description": "In-process inspection, gage bench",
+        "Department": "Quality",
+        "Status": "Down",
+        "Status_Note": "Lucas says INSPECT-2 is down until the gauge is recalibrated,"
+      }
+    }
+  ],
+  "entries": {
+    "total": 17,
+    "by_outcome": {
+      "kept": 6,
+      "held": 7,
+      "proposed": 1,
+      "filed": 3
+    },
+    "by_kind": {
+      "kept:graph-note": 6,
+      "held:class": 3,
+      "proposed:needs-rights": 1,
+      "held:fields-disagreed": 1,
+      "held:destination": 2,
+      "filed:update": 2,
+      "filed:add": 1,
+      "held:fields-refused": 1
+    },
+    "scored_notes": 3
+  },
+  "model": {
+    "calls": 73,
+    "questions_asked": 68,
+    "per_record": 9.1,
+    "by_step": {
+      "split": {
+        "calls": 8,
+        "unparseable": 0,
+        "outside_choices": 0,
+        "retries": 0,
+        "unanswered": 0
+      },
+      "choose": {
+        "calls": 31,
+        "unparseable": 0,
+        "outside_choices": 1,
+        "retries": 1,
+        "unanswered": 0
+      },
+      "fill": {
+        "calls": 34,
+        "unparseable": 4,
+        "outside_choices": 0,
+        "retries": 4,
+        "unanswered": 0
+      }
+    },
+    "unparseable": 4,
+    "outside_choices": 1,
+    "retries": 5,
+    "unanswered": 0,
+    "failed_calls": 0,
+    "http_retries": 0,
+    "form_corrections": 4,
+    "tokens_in": 65879,
+    "tokens_out": 65342,
+    "providers": {
+      "Wafer": 10,
+      "Reka": 9,
+      "Fireworks": 1,
+      "Friendli": 2,
+      "Particle AI": 8,
+      "Venice": 2,
+      "InferenceNet": 13,
+      "Cohere": 3,
+      "DigitalOcean": 7,
+      "Together": 7,
+      "Makora": 2,
+      "Crusoe": 1,
+      "BaseTen": 1,
+      "Inceptron": 3,
+      "River": 1,
+      "Parasail": 1,
+      "DeepInfra": 1,
+      "NextBit": 1
+    }
+  },
+  "form_errors": {
+    "total": 7,
+    "by_kind": {
+      "value": 6,
+      "value (after the correction)": 1
+    }
+  },
+  "disagreements": {
+    "total": 11,
+    "by_kind": {
+      "new-thing": 1,
+      "class-settled-by-ancestor": 1,
+      "class": 3,
+      "graph-part": 3,
+      "field": 1,
+      "destination": 2
+    },
+    "pieces": 15,
+    "pieces_with_step3": 5
+  },
+  "questions": {
+    "total": 7,
+    "by_kind": {
+      "class": 3,
+      "fields-disagreed": 1,
+      "destination": 2,
+      "fields-refused": 1
+    },
+    "to": {
+      "admin": 1,
+      "alice": 4,
+      "bob": 2
+    }
+  },
+  "split": {
+    "records": 8,
+    "pieces": 15,
+    "not_verbatim": 0,
+    "fallback": 0,
+    "uncovered_words": 0
+  },
+  "created": {
+    "things": [
+      {
+        "note": "marker-3",
+        "piece": 0,
+        "name": "Kvouskirk Metals",
+        "class": "vendor",
+        "rid": "#1:36"
+      },
+      {
+        "note": "marker-1",
+        "piece": 0,
+        "name": "Vrothaerk Machining",
+        "class": "organization",
+        "rid": "#1:38"
+      },
+      {
+        "note": "marker-4",
+        "piece": 0,
+        "name": "Traernax Lindqvist",
+        "class": "employee",
+        "rid": "#1:47"
+      },
+      {
+        "note": "marker-6",
+        "piece": 0,
+        "name": "Glioxiomb Instruments",
+        "class": "customer",
+        "rid": "#1:2050"
+      },
+      {
+        "note": "marker-4",
+        "piece": 3,
+        "name": "Grazzalt",
+        "class": "employee",
+        "rid": "#1:2062"
+      },
+      {
+        "note": "marker-5",
+        "piece": 1,
+        "name": "Breskund",
+        "class": "vendor",
+        "rid": "#1:2063"
+      }
+    ],
+    "classes": [],
+    "notes": 6
+  },
+  "graph_errors": 0,
+  "proposals": {
+    "add:needs_rights": 1,
+    "update:written": 2,
+    "add:written": 1
+  },
+  "other": {
+    "duplicates_refused": 0,
+    "source_errors": 0,
+    "pipeline_errors": 0,
+    "record_errors": 0,
+    "content_replaced": 0,
+    "graph_note_skipped": 0
+  },
+  "wall": {
+    "filing_s": 98,
+    "total_s": 103,
+    "model_s": 485
+  }
+}

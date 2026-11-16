@@ -1,0 +1,245 @@
+{
+  "run": 1,
+  "records": 22,
+  "pieces": {
+    "pieces": 22,
+    "exact": 13,
+    "accepted": 3,
+    "wrong": 4,
+    "missing": 2,
+    "wrongTarget": 2,
+    "wrongRule": 2,
+    "extra": 2,
+    "extraWrites": 0
+  },
+  "links": {
+    "expected": 31,
+    "found": 26,
+    "wrong": 2
+  },
+  "must_not": [
+    {
+      "note": "ux-ab02",
+      "rule": "linked mssql:dbo_Employee:NGDT"
+    }
+  ],
+  "rows_gate": true,
+  "changes": [
+    {
+      "kind": "updated",
+      "key": "mssql:dbo_Job:3260356",
+      "columns": [
+        "Status"
+      ],
+      "before": {
+        "Job": 3260356,
+        "Customer": "EXATRON",
+        "Sales_Order": 51012,
+        "Part_Number": "EPP-D98-1-A",
+        "Order_Quantity": 800,
+        "Shipped_Quantity": 0,
+        "Unit_Price": 12.75,
+        "Status": "Active",
+        "Promised_Date": "2026-11-12",
+        "Certs_Required": false,
+        "Priority": 3
+      },
+      "after": {
+        "Job": 3260356,
+        "Customer": "EXATRON",
+        "Sales_Order": 51012,
+        "Part_Number": "EPP-D98-1-A",
+        "Order_Quantity": 800,
+        "Shipped_Quantity": 0,
+        "Unit_Price": 12.75,
+        "Status": "Complete",
+        "Promised_Date": "2026-11-12",
+        "Certs_Required": false,
+        "Priority": 3
+      }
+    },
+    {
+      "kind": "updated",
+      "key": "mssql:dbo_Job:3260372",
+      "columns": [
+        "Certs_Required"
+      ],
+      "before": {
+        "Job": 3260372,
+        "Customer": "BSE",
+        "Sales_Order": 51019,
+        "Part_Number": "AET-BRG-HSG",
+        "Order_Quantity": 120,
+        "Shipped_Quantity": 0,
+        "Unit_Price": 32,
+        "Status": "Active",
+        "Promised_Date": "2026-11-20",
+        "Certs_Required": false,
+        "Priority": 4
+      },
+      "after": {
+        "Job": 3260372,
+        "Customer": "BSE",
+        "Sales_Order": 51019,
+        "Part_Number": "AET-BRG-HSG",
+        "Order_Quantity": 120,
+        "Shipped_Quantity": 0,
+        "Unit_Price": 32,
+        "Status": "Active",
+        "Promised_Date": "2026-11-20",
+        "Certs_Required": true,
+        "Priority": 4
+      }
+    },
+    {
+      "kind": "created",
+      "key": "mssql:dbo_Maintenance:3",
+      "columns": [
+        "Work_Center",
+        "Opened",
+        "Description",
+        "Status"
+      ],
+      "before": null,
+      "after": {
+        "Maintenance": 3,
+        "Equipment": null,
+        "Work_Center": "CNC 1",
+        "Opened": "2026-11-09",
+        "Description": "Topped up and rechecked at 7",
+        "Status": "Closed"
+      }
+    },
+    {
+      "kind": "updated",
+      "key": "mssql:dbo_Work_Center:INSPECT-2",
+      "columns": [
+        "Status"
+      ],
+      "before": {
+        "Work_Center": "INSPECT-2",
+        "Description": "In-process inspection, gage bench",
+        "Department": "Quality",
+        "Status": "Up",
+        "Status_Note": null
+      },
+      "after": {
+        "Work_Center": "INSPECT-2",
+        "Description": "In-process inspection, gage bench",
+        "Department": "Quality",
+        "Status": "Down",
+        "Status_Note": null
+      }
+    }
+  ],
+  "entries": {
+    "total": 29,
+    "by_outcome": {
+      "kept": 25,
+      "filed": 4
+    },
+    "by_kind": {
+      "kept:graph-note": 25,
+      "filed:update": 3,
+      "filed:add": 1
+    },
+    "scored_notes": 22
+  },
+  "model": {
+    "calls": 138,
+    "questions_asked": 138,
+    "per_record": 6.3,
+    "by_step": {
+      "split": {
+        "calls": 22,
+        "unparseable": 0,
+        "outside_choices": 0,
+        "retries": 0,
+        "unanswered": 0
+      },
+      "choose": {
+        "calls": 58,
+        "unparseable": 0,
+        "outside_choices": 0,
+        "retries": 0,
+        "unanswered": 0
+      },
+      "fill": {
+        "calls": 58,
+        "unparseable": 0,
+        "outside_choices": 0,
+        "retries": 0,
+        "unanswered": 0
+      }
+    },
+    "unparseable": 0,
+    "outside_choices": 0,
+    "retries": 0,
+    "unanswered": 0,
+    "failed_calls": 0,
+    "http_retries": 0,
+    "form_corrections": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "providers": {
+      "fake": 138
+    }
+  },
+  "form_errors": {
+    "total": 0,
+    "by_kind": {}
+  },
+  "disagreements": {
+    "total": 0,
+    "by_kind": {},
+    "pieces": 29,
+    "pieces_with_step3": 0
+  },
+  "questions": {
+    "total": 0,
+    "by_kind": {},
+    "to": {}
+  },
+  "split": {
+    "records": 22,
+    "pieces": 29,
+    "not_verbatim": 0,
+    "fallback": 0,
+    "uncovered_words": 0
+  },
+  "created": {
+    "things": [],
+    "classes": [],
+    "notes": 25
+  },
+  "graph_errors": 0,
+  "proposals": {
+    "update:written": 3,
+    "add:written": 1
+  },
+  "other": {
+    "duplicates_refused": 0,
+    "source_errors": 0,
+    "pipeline_errors": 0,
+    "record_errors": 0,
+    "content_replaced": 0,
+    "graph_note_skipped": 0
+  },
+  "wall": {
+    "filing_s": 10,
+    "total_s": 15,
+    "model_s": 0
+  },
+  "pieces_main_only": {
+    "pieces": 22,
+    "exact": 13,
+    "accepted": 3,
+    "wrong": 4,
+    "missing": 2,
+    "wrongTarget": 2,
+    "wrongRule": 2,
+    "extra": 2,
+    "extraWrites": 0
+  },
+  "main_only_differs": []
+}
