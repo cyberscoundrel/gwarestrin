@@ -374,7 +374,7 @@ What changed against round one, in a sentence each:
   change tasks failed in both runs because the pick handed over a decoy table in place of the real one.
 
 Spend in round two: $0.75 by the account's balance ($0.23 at list price). Both rounds together: $1.64 of the $15 limit.
-Wall time in round two: about 45 minutes, 25 of them runs.
+Wall time in round two: about 35 minutes, 25 of them runs.
 
 ## Probe 2, round two
 
@@ -668,7 +668,7 @@ What the numbers say:
 | All of round two | 1,148 | 4.44M / 0.66M | $0.23 |
 
 The account's usage rose from $102.255 to $103.008 in round two: **$0.75**. Both rounds: **$1.64** by the balance,
-$0.49 at list price. Round two took about 45 minutes from the first command (09:33 UTC); the runs were over at 09:57.
+$0.49 at list price. Round two took about 35 minutes from the first command (09:33 UTC) to the last commit (10:05); the runs were over at 09:57.
 
 ## Files (round two)
 
