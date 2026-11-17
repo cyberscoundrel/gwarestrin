@@ -1,0 +1,341 @@
+=== Tax_Code ===
+Holds: Sales tax codes, one row each: the code, the jurisdiction, the rate and whether shipments to it are taxable or exempt with a certificate on file. What people mean by "are they tax exempt", "the resale certificate", "what rate do we charge".
+
+=== Customer_RFQ ===
+Holds: Requests for quote as they arrive from customers, one row each: who sent it, their reference, the day it came, the day they want an answer, who is working it and whether it has been answered. What people mean by "the RFQ", "they are waiting on a number from us", "quotes are stalling".
+
+=== Routing_Step ===
+Holds: The planned steps of a part's standard routing, one row per step: the routing, the step number, the kind of station, the standard setup time and the standard run time per piece. Planned times for the part in general; where a particular job stands is not here. What people mean by "standard run time", "how long should setup take", "cycle time per piece".
+
+=== Vendor_Contact ===
+Holds: People at our suppliers, one row each: the sales rep, the inside sales desk, the service technician. For each: the company, the person's name, their role, phone and email. What people mean by "our rep there", "who do I call for service", "the salesman".
+
+=== Invoice ===
+Holds: Invoices we send to customers, one row each: the customer, the order it bills, the invoice date, the total, the date it is due and whether it has been paid or is in dispute. What people mean by "the invoice", "they are disputing the bill", "has it been invoiced".
+
+=== Customer_Contact ===
+Holds: People at our customers, one row each: the buyer, the quality contact, the accounts payable clerk. For each: the company, the person's name, their role, phone and email. What people mean by "their buyer", "the guy at the customer", "who do I call over there".
+
+=== Routing ===
+Holds: The standard way to make each part, one row per part and revision: the planned list of steps is kept under it, with who wrote it and when it was last changed. This is the plan for the part, not the progress of any one job. What people mean by "the router", "how do we normally run that part", "the standard routing".
+
+=== Vendor_Quote ===
+Holds: Prices suppliers have quoted us, one row each: the vendor, what was quoted, the price, the lead time, the day of the quote and how long it holds. What people mean by "they quoted us", "two quotes came in", "who is cheaper".
+
+=== Price_Break ===
+Holds: Agreed price lists, one row per part and quantity break: the price a customer pays at 100, 500 or 1,000 pieces, and the dates the price is good from and to. What people mean by "the price list", "the price increase takes effect", "what do they pay at volume".
+
+=== Shop_Supply ===
+Holds: Consumables the shop runs on, one row per item: coolant concentrate, way oil, gloves, rags, deburr wheels, floor mats. For each: the reorder point, the usual order quantity, who we buy it from and how many are on the shelf. What people mean by "we are low on", "reorder the", "the new coolant", "shop supplies".
+
+=== NC_Program ===
+Holds: CNC programs, one row per program: the program number, the part and step it is for, the machine it was proved out on, who wrote it and whether it is released to the floor. What people mean by "the program", "is the program proven", "which program runs that part".
+
+=== PM_Schedule ===
+Holds: Planned upkeep, one row per recurring task: the machine or vehicle, the task (grease the ways, change filters, the yearly inspection), how often it is due, the day it was last done and the day it is next due. The plan only: a fault or a repair that was written up is a ticket somewhere else. What people mean by "when is the next PM", "preventive maintenance", "is it overdue for service".
+
+=== Forklift_Checklist ===
+Holds: The driver's check before each shift, one row per truck and day: horn, backup beeper, brakes, tires, forks, fluid leaks, each passed or failed, and who did the check. What people mean by "the daily forklift check", "did the pre-shift inspection get done", "the checklist".
+
+=== Schedule_Slot ===
+Holds: The dispatch board, one row per planned run: which job is planned on which machine, the planned start and finish, and its place in that machine's queue. A plan made by the scheduler, redone every morning. What people mean by "what is next on that machine", "can we move it ahead", "the schedule", "when will it get on the machine".
+
+=== First_Article ===
+Holds: First article inspections, one row each: the part and revision, the job it was taken from, whether every dimension passed, who signed it and whether the customer has approved it. What people mean by "the first article", "FAI", "are we cleared to run the rest".
+
+=== Setup_Sheet ===
+Holds: Setup instructions, one row per part and step: the fixture, the tools and offsets, the workholding and notes from the last setup. What people mean by "the setup sheet", "how was it set up last time", "which vise and stops".
+
+=== Applicant ===
+Holds: People who applied for a position, one row each: their name, the posting they applied to, the day they applied, how far they got (interview, offer, hired, turned down) and who interviewed them. What people mean by "the candidate", "did she accept the offer", "who interviewed him".
+
+=== Material_Lot ===
+Holds: Lots of raw stock as received, one row per heat or lot: the stock id, the mill's heat number, the supplier, the day received and how much is left of the lot. What people mean by "which heat lot", "traceability", "what lot went into those parts".
+
+=== Quote_Line ===
+Holds: The lines of a price quote, one row per quantity break offered: the quote it belongs to, the quantity, the price at that quantity and the lead time we promised in the quote. What people mean by "what did we quote at 500 pieces", "the lead time on the quote".
+
+=== Operator_Certification ===
+Holds: Licenses and certifications people hold, one row each: forklift certification, crane, first aid, CMM operator. For each: the person, the certification, the day it was earned and the day it runs out. What people mean by "is he forklift certified", "her certification expires", "who can drive the forklift".
+
+=== Customer_Deviation ===
+Holds: Deviations a customer has allowed, one row each: the part, what they agreed to accept off print, for how many pieces or until what date, and who at the customer approved it. What people mean by "they gave us a waiver", "deviation request", "they will accept them as is".
+
+=== Tool_Life ===
+Holds: How long tools last, one row per tool change: the machine, the tool position, the tool, the pieces it cut before it was changed and why it was changed (worn, broke, scheduled). What people mean by "how many parts per insert", "the tool broke", "tool life on that job".
+
+=== Engineering_Change ===
+Holds: Change notices, one row each: the part, what changes (a dimension, a material, a finish), who asked for it, the day it takes effect and whether jobs in process are affected. What people mean by "the ECN", "they changed the print", "does the change hit parts already cut".
+
+=== Temp_Assignment ===
+Holds: Agency temps working here, one row per assignment: the temp's name, the staffing agency, the day the assignment started, the day it ends, the bill rate we pay the agency and where they work. Temps are not on our own payroll. What people mean by "the temp", "her assignment is extended", "we are ending his assignment".
+
+=== Vendor_Price_List ===
+Holds: Standing prices from suppliers, one row per item: the vendor, their catalog number, our stock id for it, the price, the unit and the day the price took effect. What people mean by "what do they charge for", "the price goes up December 1", "their catalog number".
+
+=== Pay_Rate_History ===
+Holds: Past pay changes, one row each time someone's rate changed: the person, the old rate, the new rate, the day it took effect, the reason (raise, promotion, review) and who approved it. The rate someone is paid today is on their own employee row, not here. What people mean by "when was her last raise", "who approved the raise".
+
+=== Equipment ===
+Holds: Pieces of equipment that are not themselves a work center, one row each: forklifts, gage sets, saw blade stock and the like. For each: what it is, where it is kept, whether it is in service, and the work center it belongs to if any. What people mean by "the forklift", "the pin gages", "is it in service", "where is it kept".
+
+=== Job_Operation ===
+Holds: The steps of each job, one row per step: which job, the step's place in the order of work, the work center it runs at, whether the step is open, active or complete, and the hours estimated for it. What people mean by "where is the job sitting", "it is waiting on final inspection", "the saw step is done", "what is left on it".
+
+=== Approved_Supplier ===
+Holds: The approved supplier list quality keeps, one row per supplier and process: what they are approved for (raw stock, plating, heat treat, calibration), the day approved, the day the approval runs out and the certificate we hold for them. What people mean by "are they on the approved list", "can we send plating there", "their ISO certificate".
+
+=== Gage ===
+Holds: The gage master list quality keeps, one row per measuring instrument: micrometers, calipers, height gages, thread gages, the CMM. For each: the serial number, its range, who it is issued to and how often it must be calibrated. What people mean by "the mic", "whose calipers are these", "is that gage on the list".
+
+=== Nonconformance ===
+Holds: Nonconformance reports, one row per NCR: the job and part, what is wrong (the burr problem, an oversize bore), how many pieces, where it was found and what was decided. What people mean by "the NCR", "the burr problem", "rejected parts", "what did we do with the bad ones".
+
+=== Cash_Receipt ===
+Holds: Payments received from customers, one row per check or wire: who paid, the day it arrived, the dollars, the check number and which invoice it was applied to. What people mean by "did they pay", "the check came in", "apply the payment".
+
+=== Attendance_Point ===
+Holds: Attendance points, one row each time someone was late, left early or missed a shift without notice: the person, the day, what happened and the points given. What people mean by "he was late again", "how many points does she have", "no call no show".
+
+=== Sales_Order ===
+Holds: Customer orders, one row each: which customer placed it, the customer's own PO number, the day the order came in, and whether it is open, shipped or closed. What people mean by "their PO", "the order came in", "the sales order", "is the order closed".
+
+=== Bill_Of_Material ===
+Holds: What goes into each part, one row per component: the finished part, the stock or purchased item it is made from, and how much of it one piece takes. What people mean by "what bar is it made from", "how much stock per piece", "the BOM".
+
+=== Packaging_Spec ===
+Holds: How each part has to be packed, one row per part: the box or tray, pieces per box, whether parts are bagged or oiled, and any label the customer requires. What people mean by "how do they want it packed", "the label requirement", "pieces per tray".
+
+=== Sales_Order_Line ===
+Holds: The lines of a customer order, one row per part on the order: the order, the line number, the part, the quantity, the price per piece and the date the customer asked for. What people mean by "line 2 of the order", "how many of each did they order".
+
+=== Job ===
+Holds: Production jobs, one row each. A job is a run of one part for one customer: how many pieces were ordered, how many have shipped, the unit price, the date promised to the customer, whether certs must go with the shipment, its priority, and whether it is active, on hold, complete or closed. What people mean by a job number, "is it shipped", "when is it due", "does it need certs", "put it on hold".
+
+=== Material_Issue ===
+Holds: Stock handed out to jobs, one row per issue: the job, the stock id, the lot, how much was cut or issued, the day and who issued it. What people mean by "how much bar went to that job", "was material pulled for it", "material is checked".
+
+=== Job_Cost ===
+Holds: What each job cost us, one row per job after it closes: material dollars, labor dollars, outside processing, total cost, what we billed and the margin. What people mean by "did we make money on it", "the margin on that job", "we lose money on every one of those".
+
+=== Performance_Review ===
+Holds: Reviews, one row each: the person, the kind of review (90-day, annual), the day it was held, the reviewer, the overall rating and the day the next one is due. What people mean by "his 90-day review", "she passed her review", "when is the review due".
+
+=== Stock_Location ===
+Holds: The racks, shelves and bins in the building, one row each: the location's label, the area it is in, what kind of storage it is and how much weight it takes. Only the places themselves: what is kept where is not here. What people mean by "rack C is now two racks", "the new shelving", "how much can that rack hold".
+
+=== Purchase_Requisition ===
+Holds: Requests to buy something, one row each, before any order is placed: who asked, what they want, how many, why, the day they need it and whether purchasing has approved it. What people mean by "I put in a request for", "is the req approved", "we need to buy".
+
+=== Receiving ===
+Holds: What arrived at the receiving dock, one row per delivery: the day, our PO it came against, the packing slip number, who received it, how many boxes and whether anything was damaged or short. What people mean by "who signed for it", "it arrived damaged", "the packing slip".
+
+=== Return_Authorization ===
+Holds: Returns from customers, one row per RMA: the customer, the part, how many are coming back, why, and whether we rework, replace or credit them. What people mean by "the RMA", "they are sending them back", "parts coming back for rework".
+
+=== Freight_Charge ===
+Holds: What each shipment cost to send, one row per freight bill: the shipment, the carrier's bill number, the dollars charged and whether we bill it on to the customer. What people mean by "the freight bill", "who pays shipping", "expedite charges".
+
+=== GL_Account ===
+Holds: The chart of accounts, one row per ledger account: the account number, its title, whether it is an asset, liability, income or expense account, and whether it can still be posted to. What people mean by "which account does that hit", "the GL code".
+
+=== Fixture ===
+Holds: Fixtures and soft jaws we have built, one row each: the fixture's number, the part it holds, where it is stored and its condition. What people mean by "the assembly fixtures", "where are the soft jaws for that part", "is the fixture still good".
+
+=== Inspection_Plan ===
+Holds: What to check on each part, one row per characteristic: the dimension or feature, its tolerance, the instrument to use and how many pieces to sample. What people mean by "what do we check on that part", "the sampling plan", "which dimensions are critical".
+
+=== Remnant ===
+Holds: Usable offcuts kept after a job, one row per piece: the alloy, the size, the length left, where it is stored and the lot it came from. What people mean by "is there a drop we can use", "remnants", "short ends".
+
+=== Inspection_Report ===
+Holds: Measured results, one row per inspection of a lot: the job, the step inspected, how many pieces were checked, how many passed and failed, who inspected and the day. What people mean by "did it pass inspection", "how many failed at final", "the inspection report".
+
+=== Blanket_Release ===
+Holds: Releases against a blanket order, one row per release: the blanket order, the release number, the pieces called off, the date they want them and whether the release has gone out. What people mean by "the next release", "they pulled in the release", "partial shipments against the blanket".
+
+=== Lockout_Tag ===
+Holds: The lockout and tag-out register, one row per lock or tag hung: what was locked or tagged, who hung it, when, and when it was taken off. What people mean by "who has their lock on it", "is the tag still on", "the lockout log".
+
+=== Material_Review ===
+Holds: Material review board decisions, one row per lot reviewed: the lot or NCR, who sat on the review, the decision and any customer sign-off needed. What people mean by "MRB", "the review board decided", "waiting on disposition".
+
+=== Production_Count ===
+Holds: Pieces made, one row per job, machine and shift: good pieces, scrapped pieces and the shift they were made on. What people mean by "how many did second shift make", "how many are done so far", "pieces per shift".
+
+=== Ship_To_Address ===
+Holds: Delivery addresses for customers, one row per dock we ship to: the company, the street address, receiving hours and any delivery instructions. What people mean by "where does it ship", "their receiving dock", "they only take deliveries in the morning".
+
+=== Dock_Appointment ===
+Holds: Scheduled pickups and deliveries at our dock, one row each: the day and hour, the carrier, whether it is a pickup or a delivery and what it is for. What people mean by "the pickup is moved to Wednesday", "when is the truck coming", "the dock schedule".
+
+=== Budget ===
+Holds: The yearly budget, one row per department and month: the ledger account, the dollars budgeted and the dollars actually spent. What people mean by "are we over budget", "the tooling budget", "what is left to spend this month".
+
+=== Payroll_Run ===
+Holds: Each payroll that was run, one row per pay period: the period's start and end, the pay date, the total gross and whether it has been released to the bank. What people mean by "payroll goes biweekly", "when is payday", "has payroll been run".
+
+=== Injury_Report ===
+Holds: Injuries and near misses, one row each for the safety log: who, the day, what happened, the body part, whether it was a near miss or an injury, any work restriction (light duty, lifting limit) and until when. What people mean by "near miss", "he strained his back", "light duty for two weeks", "the doctor's note".
+
+=== Job_Posting ===
+Holds: Open positions we are hiring for, one row each: the title, the shift, how many openings, the day it was posted and whether it is filled. What people mean by "we posted two openings", "second shift opening", "are we still hiring for that".
+
+=== Vendor_Scorecard ===
+Holds: How suppliers have performed, one row per vendor and quarter: percent delivered on time, percent rejected at receiving, and an overall grade. What people mean by "they are always late", "how good is that supplier", "the vendor rating".
+
+=== Receivable ===
+Holds: Money customers owe us, one row per open invoice balance: the customer, the invoice, the balance still owed and how many days it is past due. What people mean by "their balance", "how far behind are they", "what do they owe us", "past due".
+
+=== Cert_Of_Conformance ===
+Holds: Certificates sent with shipments, one row per certificate: the shipment, the part and lot, who signed it, and whether material certs and plating certs were attached. What people mean by "the C of C", "did the paperwork go with it", "send them a copy of the certs".
+
+=== Corrective_Action ===
+Holds: Corrective actions, one row each: the problem it answers, the root cause found, the fix, who owns it, the day it is due and whether the fix was checked and held. What people mean by "the corrective action", "root cause", "what are we doing so it does not happen again".
+
+=== Training_Record ===
+Holds: Training people have had, one row per person and course: the course (setup training, blueprint reading, safety orientation), who trained them, the day they finished and whether they are signed off to work alone. What people mean by "who trained him", "can she run setups on her own", "has he had the safety training".
+
+=== Scrap_Ticket ===
+Holds: Scrapped parts, one row per ticket: the job, the step it happened at, how many pieces, the cause (setup error, tool break, material) and who wrote it up. What people mean by "scrap rate", "we scrapped twelve", "setup errors".
+
+=== Customer_Complaint ===
+Holds: Complaints from customers, one row each: who complained, about which shipment or part, what they said, how serious it is, who owns the answer and whether it is closed. What people mean by "they complained about burrs", "the complaint", "late parts again".
+
+=== Commission ===
+Holds: Sales commissions, one row per invoice a rep is paid on: the rep, the invoice, the commission percent and the dollars, and whether it has been paid out. What people mean by "his commission", "what does the rep get on that account".
+
+=== Work_Center ===
+Holds: The machines and stations jobs run through, one row each: the CNC machines, the saw, the deburr bench, the inspection benches, shipping. For each: what kind of machine or station it is, its department, whether it is up or down, and a note on why it is down or until when. What people mean by "is it running", "the machine is down", "which station".
+
+=== Tool_Regrind ===
+Holds: Tools and blades sent out for sharpening, one row per batch: what was sent, the regrind shop, the day it went, the day it is due back and the cost. What people mean by "the old blade goes back for resharpening", "out for regrind", "when are the drills back".
+
+=== Cutting_Tool ===
+Holds: The tool crib, one row per kind of cutting tool: end mills, drills, taps, inserts, saw blades. For each: the size and grade, how many are in the crib, the minimum to keep and the supplier's number. What people mean by "are we out of half-inch end mills", "inserts for the turning center", "the tool crib".
+
+=== Machine_Downtime ===
+Holds: The downtime log, one row per stoppage after it is over: the machine, when it stopped, when it ran again, the minutes lost and the cause code. A history for reports; whether a machine is up or down at this moment is kept on the machine's own row. What people mean by "how much downtime did we have last month", "how long was it down".
+
+=== Overtime_Approval ===
+Holds: Approved overtime, one row each: the person, the day, the hours approved, the pay multiple (time and a half, double) and who approved it. What people mean by "Saturday overtime", "was the overtime approved", "time and a half".
+
+=== Customer ===
+Holds: The companies we make parts for, one row each: the company's name, whether the account is active, the city and state they are in, their payment terms and their credit limit. What people mean by "the customer", "their terms", "are they on credit hold", "where are they located".
+
+=== Part_Revision ===
+Holds: The revision history of each part number, one row per revision: the part, the revision letter, the day it became current and a line on what changed. What people mean by "what rev is current", "when did rev C come in", "what changed between revs".
+
+=== Mill_Cert ===
+Holds: Material certifications from the mill, one row per document: the lot it covers, the alloy and spec, the heat number and where the scanned paper is filed. What people mean by "the mill cert", "material certs", "chemistry and physicals for that heat".
+
+=== Gage_Calibration ===
+Holds: Calibration results, one row each time an instrument was checked: the instrument, the day, who did it or which lab, whether it passed, and the day the next calibration is due. What people mean by "until the gauge is recalibrated", "is it out of calibration", "when is calibration due".
+
+=== Vendor ===
+Holds: The companies we buy from, one row each: the supplier's name, whether they are active, what they supply us (coolant, metal, gages, blades, repair service, agency help and so on) and their payment terms. What people mean by "the supplier", "who do we get it from", "the agency".
+
+=== Service_Contract ===
+Holds: Service agreements with outside companies, one row each: compressor service, the fire extinguisher inspection, machine tool service plans. For each: the company, what is covered, how often they come, the yearly price and the day the agreement ends. What people mean by "the service contract", "quarterly compressor service", "is that covered under the agreement".
+
+=== Coolant_Log ===
+Holds: Daily coolant checks, one row per reading: the machine, the day, the concentration percent read on the refractometer, the pH and how much concentrate was added. A running log of readings; a problem that needed a repair is a ticket somewhere else. What people mean by "what was the coolant reading", "concentration is low", "the dosing".
+
+=== Employee ===
+Holds: The people who work here, one row each: first and last name, whether they are active, whether they are regular staff, their department, the day they were hired and their hourly pay rate. What people mean by "is she permanent", "when did he start", "what is his rate", "who is in shipping".
+
+=== Labor_Rate ===
+Holds: Costing rates, one row per kind of station: the shop rate per hour we cost and quote at, the overhead rate and the day the rates took effect. What people mean by "the shop rate", "what do we charge per machine hour", "overhead rate".
+
+=== Drawing ===
+Holds: Customer prints and our own drawings, one row per drawing and revision: the drawing number, the revision letter, the part it is for, the day we received it and where the file is. What people mean by "the print", "which rev are we building to", "the latest drawing".
+
+=== Stock_Transaction ===
+Holds: Every movement of stock, one row each: received, issued to a job, moved, adjusted, scrapped. For each: the stock id, the quantity in or out, the day, who did it and the job or PO it was for. What people mean by "who moved it", "when did we use the last of it", "the inventory adjustment".
+
+=== Fixed_Asset ===
+Holds: The asset register for the accountants, one row per capital purchase: what was bought, the day it was put in service, what it cost, its depreciation life and its book value now. What people mean by "what did we pay for that machine", "is it fully depreciated", "the book value".
+
+=== Time_Off_Request ===
+Holds: Vacation and time-off requests, one row each: who asked, the first and last day off, the kind of leave, who covers for them and whether it was approved. What people mean by "she is out that week", "vacation request", "who covers while he is out".
+
+=== Invoice_Line ===
+Holds: The lines of an invoice to a customer, one row per part billed: the invoice, the part, the pieces billed and the price per piece billed. What people mean by "they billed at the old price", "what was on the invoice".
+
+=== Credit_Memo ===
+Holds: Credits we give customers, one row each: the customer, the invoice it is against, the dollars credited and why (short shipment, rejected parts, price correction). What people mean by "we credited them", "issue a credit", "the price correction".
+
+=== Tool_Checkout ===
+Holds: Who took what from the tool crib, one row per checkout: the tool, the person, the job it was for, the day taken and the day returned. What people mean by "who has the reamer", "signed out to", "did he bring it back".
+
+=== Quote ===
+Holds: Price quotes we send to customers before there is any order, one row each: who asked, the part, the quantity quoted, the price per piece we offered, the day it went out, how long it is good for and whether they took it. What people mean by "we quoted them", "the quote is still out", "did they accept the quote".
+
+=== Payable ===
+Holds: Bills from suppliers waiting to be paid, one row per supplier invoice: the vendor, their invoice number, the dollars, the due date, which of our POs it matches and whether accounting has a question on it. What people mean by "they invoiced us", "accounting is asking about the bill", "what do we owe them".
+
+=== Pay_Check ===
+Holds: What each person was paid in each payroll, one row per person and pay period: regular hours, overtime hours, gross pay, deductions and net pay. What people mean by "my check is short", "how much overtime was I paid", "his gross last period".
+
+=== Cycle_Count ===
+Holds: Stock counts, one row per count of one item in one place: the day, who counted, what the system said, what was counted and the difference. What people mean by "the count was off", "cycle count", "year-end inventory".
+
+=== Stock_On_Hand ===
+Holds: Counted quantities, one row per stock id and place: how many bars, pounds or pieces are there, how many are already spoken for and the day it was last counted. What people mean by "how much do we have", "are we out of", "do we have enough bar for the job".
+
+=== Material ===
+Holds: Everything with a part number or stock id, one row each: the raw stock we buy (bar by alloy and size) and the finished parts we make for customers. For each: a description, whether it is raw or finished, the customer a finished part belongs to, its unit price, and the rack where raw stock is kept. What people mean by a part number, by a part's nickname, "the bar", "the blanks", "which rack is it on".
+
+=== Purchase_Order_Line ===
+Holds: The lines of an order to a supplier, one row per item ordered: our PO, the line number, the item or stock id, the quantity ordered, the quantity received so far and the price each. What people mean by "how many did we order", "line 3 is still short", "what is left to come on that PO".
+
+=== Maintenance ===
+Holds: Maintenance tickets, one row each: a fault, a repair, a top-up or an inspection on a machine or a piece of equipment. For each: the equipment or the work center it is about, the day it was opened, a description of the problem or the work, and whether it is open or closed. What people mean by "the ticket", "maintenance is looking at it", "it was fixed", "tagged out until it is repaired".
+
+=== Journal_Entry ===
+Holds: Ledger postings, one row per debit or credit: the account, the posting date, the dollars, a memo and who posted it. What people mean by "the journal entry", "month-end accrual", "where was that booked".
+
+=== Holiday_Calendar ===
+Holds: The days the plant is closed, one row per day: the date, the holiday's name, whether it is paid and whether shipping still runs. What people mean by "are we closed Friday", "the holiday schedule", "is that a paid holiday".
+
+=== Purchase_Order ===
+Holds: Orders we place with suppliers, one row each: which vendor, a line on what was ordered, the day it was ordered, whether it is open, received or closed, and the dollar amount. What people mean by "we ordered it", "our PO to them", "did it come in", "what did it cost".
+
+=== Benefit_Enrollment ===
+Holds: Who is signed up for which benefit, one row per person and plan: health, dental, the retirement plan. For each: the coverage level, the deduction per check and the day coverage starts. What people mean by "is she on the health plan", "when does his insurance start", "open enrollment".
+
+=== Spare_Part ===
+Holds: Repair parts we keep for our own machines, one row per item: belts, bearings, filters, fuses, a spare spindle cartridge. For each: the machine it fits, how many are on the shelf, where, and who we order it from. What people mean by "do we have a spare", "the replacement bearing", "order one from the machine builder".
+
+=== Packing_List_Line ===
+Holds: What was in each shipment, one row per part on the packing slip: the shipment, the part, the pieces packed and the lot they came from. What people mean by "what was in the box", "how many went out on that packing slip".
+
+=== Shipment ===
+Holds: Every shipment that left the dock, one row each: the day and time it left, the carrier, the tracking or pro number, the number of boxes and the weight. What people mean by "the tracking number", "which truck did it go on", "when did it leave".
+
+=== Vendor_Payment ===
+Holds: Checks and transfers we have sent to suppliers, one row each: the vendor, the day paid, the dollars, the check number and the supplier invoice it paid. What people mean by "did we pay them", "the check run", "when did that go out".
+
+=== Shift ===
+Holds: The shifts the plant runs, one row each: first, second, weekend. For each: the start and end time, the break times, the supervisor and whether the shift is running at present. What people mean by "second shift", "what time does first shift start", "who is the second shift lead".
+
+=== Time_Punch ===
+Holds: Clock punches, one row each time someone clocks in: who, which job they were on if any, which work center, when they punched in and when they punched out. What people mean by "who was on that machine", "was she clocked in", "hours on the job", "who ran it yesterday".
+
+=== Traveler ===
+Holds: The paper that follows a job around the floor, one row per printed traveler: the job, the revision of the print it was printed against, the day printed, who printed it and whether it was reprinted after a change. What people mean by "the traveler", "reprint the paperwork", "the job packet".
+
+=== Customer_Forecast ===
+Holds: What customers tell us they expect to order, one row per part and month: the customer, the part, the month and the pieces forecast. Nothing here is an order. What people mean by "their forecast", "volume is dropping next quarter", "what do they expect to need".
+
+=== Outside_Service ===
+Holds: Parts sent out for work we do not do ourselves, one row per lot sent: plating, anodize, heat treat, grinding. For each: the job, the processor, the pieces sent, the day they left, the day they are due back and the pieces returned. What people mean by "it is out at plating", "when is it back from heat treat", "outside processing".
+
+=== Carrier ===
+Holds: The trucking and parcel companies we ship with, one row each: the carrier's name, our account number with them, their pickup cutoff time and a phone number for dispatch. What people mean by "which carrier", "call for a pickup", "the freight company".
+
+=== Audit ===
+Holds: Audits, one row each: internal audits, the registrar's ISO audit, a customer's audit of us. For each: the day, who audited, the area covered, the number of findings and whether they are closed. What people mean by "the audit", "audit findings", "the customer is coming to audit us".
+
+=== Shift_Schedule ===
+Holds: Who is planned to work when, one row per person and day: the shift, the planned start and end, and the area or machine they are planned on. This is the plan, not what was actually clocked. What people mean by "who is on Saturday", "she is on second shift next week", "he is on the deburr bench this week".
