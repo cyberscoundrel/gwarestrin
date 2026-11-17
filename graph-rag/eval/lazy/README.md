@@ -47,3 +47,30 @@ drivers only hold the stack's own throwaway litellm key (`.run/`, untracked).
 - `p3-run.mjs`, `p3-score.mjs`, `p3-more.sh`: probe 3.
 - `explore.mjs`: the scratch look at the DAB's tools and query behaviour that the source nodes' hints were written from.
 - `runs/`: every run's raw files and scores.
+
+## Round two
+
+Three reruns after round one was read: probe 2 with every note kept as a node and the writer out of the prompt, probe
+3 by a catalogue of every source node with no embedding search, and probe 1 chained through that catalogue (arm C)
+beside arm B on nodes with two more hint lines. Results are in the "Round two" section of
+[REPORT-lazy.md](REPORT-lazy.md). Round one's files and runs are as they were; everything new carries `r2`.
+
+| file | what |
+|---|---|
+| `make-r2-inputs.mjs` | makes the two derived inputs below from round one's frozen files |
+| `source-nodes-v2.txt` | the 12 nodes with two more hint lines each (`after`, `select`); frozen |
+| `catalogue-r2.txt`, `catalogue-r2.mjs` | the catalogue (114 entries: name and "Holds" paragraph) and the one-call pick, in two wordings; frozen |
+| `p3r2-questions.json` | 38 held-out questions for probe 3; frozen |
+| `p2r2-run.mjs`, `p3r2-run.mjs`, `p1r2-run.mjs` | the runners; `p1r2-all.sh`, `p3r2-all.sh`, `r2-freeze-and-start.sh` start them |
+| `p2r2-score.mjs`, `p2r2-audit.mjs` | round one's probe 2 scorer and audit with file names changed (made by `make-p2r2-score.mjs`) |
+| `p2r2-adjudication.json` | hand rulings for entity names new in round two |
+| `p3r2-score.mjs`, `p1r2-score.mjs`, `r2-facts.mjs` | the other scorers, and a few counts the report quotes |
+
+```
+graph-rag/eval/lazy/stack.sh up
+graph-rag/eval/lazy/p1r2-all.sh                                                  # B-1, C-1, B-2, C-2, a fresh database each
+graph-rag/eval/lazy/stack.sh run p2r2-all68-1 p2r2-run.mjs --run 1 --set all68   # also --set first22
+graph-rag/eval/lazy/p3r2-all.sh                                                  # held-out twice, round one's 75 twice
+node graph-rag/eval/lazy/p1r2-score.mjs; node graph-rag/eval/lazy/p2r2-score.mjs; node graph-rag/eval/lazy/p3r2-score.mjs
+graph-rag/eval/lazy/stack.sh down
+```
