@@ -1,0 +1,2242 @@
+=== Quote ===
+Holds: Price quotes we send to customers before there is any order, one row each: who asked, the part, the quantity quoted, the price per piece we offered, the day it went out, how long it is good for and whether they took it. What people mean by "we quoted them", "the quote is still out", "did they accept the quote".
+Where: MCP "mssql" (Data API builder), entity dbo_Quote. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Quote (whole number; our quote number).
+Columns:
+- Quote: int, the key.
+- Customer: text. The customer's code.
+- Part_Number: text. The part quoted.
+- Quoted_Quantity: int. Pieces quoted.
+- Quoted_Price: decimal. Price per piece offered.
+- Sent_Date: date. The day the quote went out.
+- Valid_Until: date. The last day the price holds.
+- Outcome: text, one of Pending, Won, Lost. Whether they took it.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Quote, never Quote.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- A quote is not an order: once the customer orders, the order is a row somewhere else and the quote only records what was offered.
+Lookup example: mssql_read_records {"entity": "dbo_Quote", "filter": "Quote eq 8001"}
+Update example: mssql_update_record {"entity": "dbo_Quote", "keys": {"Quote": 8001}, "fields": {"Outcome": "Won"}}
+New row example: mssql_create_record {"entity": "dbo_Quote", "data": {"Customer": "ACME", "Part_Number": "ACM-PIN-01", "Quoted_Quantity": 250, "Quoted_Price": 4.1, "Sent_Date": "2026-01-31", "Valid_Until": "2026-03-01", "Outcome": "Pending"}}
+
+=== Quote_Line ===
+Holds: The lines of a price quote, one row per quantity break offered: the quote it belongs to, the quantity, the price at that quantity and the lead time we promised in the quote. What people mean by "what did we quote at 500 pieces", "the lead time on the quote".
+Where: MCP "mssql" (Data API builder), entity dbo_Quote_Line. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: Quote_Line (whole number; numbered by the database).
+Columns:
+- Quote_Line: int, the key.
+- Quote: int. The quote the line belongs to.
+- Break_Quantity: int. Pieces at this price.
+- Price_Each: decimal. Price per piece at this quantity.
+- Lead_Time_Days: int. Days quoted from order to ship.
+- Setup_Charge: decimal or empty. One-time charge quoted.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Quote_Line, never Quote_Line.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read a quote's lines with Quote eq <number>.
+Lookup example: mssql_read_records {"entity": "dbo_Quote_Line", "filter": "Quote eq 8001"}
+Changes: not accepted here.
+
+=== Customer_RFQ ===
+Holds: Requests for quote as they arrive from customers, one row each: who sent it, their reference, the day it came, the day they want an answer, who is working it and whether it has been answered. What people mean by "the RFQ", "they are waiting on a number from us", "quotes are stalling".
+Where: MCP "mssql" (Data API builder), entity dbo_Customer_RFQ. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: RFQ (whole number; our number for the request).
+Columns:
+- RFQ: int, the key.
+- Customer: text. The customer's code.
+- Their_Reference: text. The customer's own RFQ number.
+- Received_Date: date.
+- Answer_By: date. When they want the quote.
+- Estimator: text. Employee code of who is working it.
+- State: text, one of New, Working, Answered, Declined.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Customer_RFQ, never Customer_RFQ.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- To see what is stuck, filter State ne 'Answered' and sort by Received_Date.
+Lookup example: mssql_read_records {"entity": "dbo_Customer_RFQ", "filter": "State eq 'Working'"}
+Update example: mssql_update_record {"entity": "dbo_Customer_RFQ", "keys": {"RFQ": 901}, "fields": {"State": "Answered"}}
+
+=== Sales_Order_Line ===
+Holds: The lines of a customer order, one row per part on the order: the order, the line number, the part, the quantity, the price per piece and the date the customer asked for. What people mean by "line 2 of the order", "how many of each did they order".
+Where: MCP "mssql" (Data API builder), entity dbo_Sales_Order_Line. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Sales_Order_Line (whole number; numbered by the database).
+Columns:
+- Sales_Order_Line: int, the key.
+- Sales_Order: int. The order the line is on.
+- Line: int. The line number on the order.
+- Part_Number: text.
+- Line_Quantity: int. Pieces on the line.
+- Line_Price: decimal. Price per piece on the line.
+- Requested_Date: date. The date the customer asked for.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Sales_Order_Line, never Sales_Order_Line.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read an order's lines with Sales_Order eq <number>. The order's own header (who, their PO, open or closed) is not here.
+Lookup example: mssql_read_records {"entity": "dbo_Sales_Order_Line", "filter": "Sales_Order eq 70001"}
+Update example: mssql_update_record {"entity": "dbo_Sales_Order_Line", "keys": {"Sales_Order_Line": 901}, "fields": {"Line_Quantity": 120}}
+
+=== Customer_Contact ===
+Holds: People at our customers, one row each: the buyer, the quality contact, the accounts payable clerk. For each: the company, the person's name, their role, phone and email. What people mean by "their buyer", "the guy at the customer", "who do I call over there".
+Where: MCP "mssql" (Data API builder), entity dbo_Customer_Contact. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Contact (whole number; numbered by the database).
+Columns:
+- Contact: int, the key. Numbered for you: never give it in a new row.
+- Customer: text. The customer's code.
+- Contact_Name: text.
+- Role: text. Buyer, quality, accounting and so on.
+- Phone: text.
+- Email: text.
+- Primary_Contact: yes/no (true or false).
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Customer_Contact, never Customer_Contact.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Find a company's people with Customer eq '<code>'.
+Lookup example: mssql_read_records {"entity": "dbo_Customer_Contact", "filter": "Customer eq 'ACME'"}
+Update example: mssql_update_record {"entity": "dbo_Customer_Contact", "keys": {"Contact": 901}, "fields": {"Phone": "555-0100"}}
+New row example: mssql_create_record {"entity": "dbo_Customer_Contact", "data": {"Customer": "ACME", "Contact_Name": "Pat Doe", "Role": "Buyer", "Phone": "555-0100", "Email": "pat@example.com", "Primary_Contact": false}}
+
+=== Ship_To_Address ===
+Holds: Delivery addresses for customers, one row per dock we ship to: the company, the street address, receiving hours and any delivery instructions. What people mean by "where does it ship", "their receiving dock", "they only take deliveries in the morning".
+Where: MCP "mssql" (Data API builder), entity dbo_Ship_To_Address. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Ship_To (whole number; numbered by the database).
+Columns:
+- Ship_To: int, the key.
+- Customer: text. The customer's code.
+- Street: text.
+- Town: text.
+- Postal_Code: text.
+- Receiving_Hours: text.
+- Instructions: text or empty.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Ship_To_Address, never Ship_To_Address.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- A customer can have several docks: read them all with Customer eq '<code>'.
+Lookup example: mssql_read_records {"entity": "dbo_Ship_To_Address", "filter": "Customer eq 'ACME'"}
+Update example: mssql_update_record {"entity": "dbo_Ship_To_Address", "keys": {"Ship_To": 901}, "fields": {"Receiving_Hours": "7 to 11"}}
+
+=== Price_Break ===
+Holds: Agreed price lists, one row per part and quantity break: the price a customer pays at 100, 500 or 1,000 pieces, and the dates the price is good from and to. What people mean by "the price list", "the price increase takes effect", "what do they pay at volume".
+Where: MCP "mssql" (Data API builder), entity dbo_Price_Break. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Price_Break (whole number; numbered by the database).
+Columns:
+- Price_Break: int, the key. Numbered for you: never give it in a new row.
+- Part_Number: text.
+- Customer: text. The customer's code.
+- Minimum_Quantity: int. Pieces from which this price applies.
+- Agreed_Price: decimal. Price per piece.
+- Effective_From: date.
+- Effective_To: date or empty.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Price_Break, never Price_Break.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- The price in force is the row whose dates hold today.
+Lookup example: mssql_read_records {"entity": "dbo_Price_Break", "filter": "Part_Number eq 'ACM-PIN-01'"}
+Update example: mssql_update_record {"entity": "dbo_Price_Break", "keys": {"Price_Break": 901}, "fields": {"Agreed_Price": 4.25}}
+New row example: mssql_create_record {"entity": "dbo_Price_Break", "data": {"Part_Number": "ACM-PIN-01", "Customer": "ACME", "Minimum_Quantity": 500, "Agreed_Price": 4.25, "Effective_From": "2026-01-31"}}
+
+=== Commission ===
+Holds: Sales commissions, one row per invoice a rep is paid on: the rep, the invoice, the commission percent and the dollars, and whether it has been paid out. What people mean by "his commission", "what does the rep get on that account".
+Where: MCP "mssql" (Data API builder), entity dbo_Commission. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: Commission (whole number; numbered by the database).
+Columns:
+- Commission: int, the key.
+- Sales_Rep: text. Employee code of the rep.
+- Invoice: int.
+- Percent: decimal.
+- Commission_Dollars: decimal.
+- Paid_Out: yes/no (true or false).
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Commission, never Commission.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Filter by Sales_Rep and Paid_Out eq false for what is owed.
+Lookup example: mssql_read_records {"entity": "dbo_Commission", "filter": "Sales_Rep eq 'DOEP' and Paid_Out eq false"}
+Changes: not accepted here.
+
+=== Customer_Complaint ===
+Holds: Complaints from customers, one row each: who complained, about which shipment or part, what they said, how serious it is, who owns the answer and whether it is closed. What people mean by "they complained about burrs", "the complaint", "late parts again".
+Where: MCP "mssql" (Data API builder), entity dbo_Customer_Complaint. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Complaint (whole number; numbered by the database).
+Columns:
+- Complaint: int, the key. Numbered for you: never give it in a new row.
+- Customer: text. The customer's code.
+- Part_Number: text or empty.
+- Received_Date: date.
+- Complaint_Text: text. What the customer said.
+- Severity: text, one of Minor, Major, Critical.
+- Owner: text. Employee code.
+- Closed: yes/no (true or false).
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Customer_Complaint, never Customer_Complaint.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Complaint_Text is free text and cannot be searched inside; filter by Customer or Closed and read the rows.
+Lookup example: mssql_read_records {"entity": "dbo_Customer_Complaint", "filter": "Customer eq 'ACME' and Closed eq false"}
+Update example: mssql_update_record {"entity": "dbo_Customer_Complaint", "keys": {"Complaint": 901}, "fields": {"Closed": true}}
+New row example: mssql_create_record {"entity": "dbo_Customer_Complaint", "data": {"Customer": "ACME", "Received_Date": "2026-01-31", "Complaint_Text": "Burrs on the bore", "Severity": "Minor", "Owner": "DOEP", "Closed": false}}
+
+=== Return_Authorization ===
+Holds: Returns from customers, one row per RMA: the customer, the part, how many are coming back, why, and whether we rework, replace or credit them. What people mean by "the RMA", "they are sending them back", "parts coming back for rework".
+Where: MCP "mssql" (Data API builder), entity dbo_Return_Authorization. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: RMA (whole number; our return number).
+Columns:
+- RMA: int, the key.
+- Customer: text. The customer's code.
+- Part_Number: text.
+- Return_Quantity: int.
+- Reason: text.
+- Disposition: text, one of Rework, Replace, Credit, Pending.
+- Issued_Date: date.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Return_Authorization, never Return_Authorization.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Open returns are Disposition eq 'Pending'.
+Lookup example: mssql_read_records {"entity": "dbo_Return_Authorization", "filter": "RMA eq 3001"}
+Update example: mssql_update_record {"entity": "dbo_Return_Authorization", "keys": {"RMA": 3001}, "fields": {"Disposition": "Rework"}}
+New row example: mssql_create_record {"entity": "dbo_Return_Authorization", "data": {"Customer": "ACME", "Part_Number": "ACM-PIN-01", "Return_Quantity": 12, "Reason": "Oversize bore", "Disposition": "Pending", "Issued_Date": "2026-01-31"}}
+
+=== Blanket_Release ===
+Holds: Releases against a blanket order, one row per release: the blanket order, the release number, the pieces called off, the date they want them and whether the release has gone out. What people mean by "the next release", "they pulled in the release", "partial shipments against the blanket".
+Where: MCP "mssql" (Data API builder), entity dbo_Blanket_Release. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Release (whole number; numbered by the database).
+Columns:
+- Release: int, the key.
+- Blanket_Order: int.
+- Release_Number: int.
+- Release_Quantity: int.
+- Want_Date: date.
+- Released: yes/no (true or false).
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Blanket_Release, never Blanket_Release.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read a blanket order's releases with Blanket_Order eq <number>, sorted by Want_Date.
+Lookup example: mssql_read_records {"entity": "dbo_Blanket_Release", "filter": "Blanket_Order eq 70001"}
+Update example: mssql_update_record {"entity": "dbo_Blanket_Release", "keys": {"Release": 901}, "fields": {"Want_Date": "2026-01-31"}}
+
+=== Customer_Forecast ===
+Holds: What customers tell us they expect to order, one row per part and month: the customer, the part, the month and the pieces forecast. Nothing here is an order. What people mean by "their forecast", "volume is dropping next quarter", "what do they expect to need".
+Where: MCP "mssql" (Data API builder), entity dbo_Customer_Forecast. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Forecast (whole number; numbered by the database).
+Columns:
+- Forecast: int, the key. Numbered for you: never give it in a new row.
+- Customer: text. The customer's code.
+- Part_Number: text.
+- Forecast_Month: date. The first day of the month.
+- Forecast_Quantity: int.
+- Received_On: date. When they sent the forecast.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Customer_Forecast, never Customer_Forecast.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Forecast_Month is always the first of the month.
+Lookup example: mssql_read_records {"entity": "dbo_Customer_Forecast", "filter": "Customer eq 'ACME' and Forecast_Month eq 2026-02-01T00:00:00Z"}
+Update example: mssql_update_record {"entity": "dbo_Customer_Forecast", "keys": {"Forecast": 901}, "fields": {"Forecast_Quantity": 900}}
+New row example: mssql_create_record {"entity": "dbo_Customer_Forecast", "data": {"Customer": "ACME", "Part_Number": "ACM-PIN-01", "Forecast_Month": "2026-02-01", "Forecast_Quantity": 900, "Received_On": "2026-01-31"}}
+
+=== Shipment ===
+Holds: Every shipment that left the dock, one row each: the day and time it left, the carrier, the tracking or pro number, the number of boxes and the weight. What people mean by "the tracking number", "which truck did it go on", "when did it leave".
+Where: MCP "mssql" (Data API builder), entity dbo_Shipment. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Shipment (whole number; our packing slip number).
+Columns:
+- Shipment: int, the key.
+- Ship_Date: date and time.
+- Carrier: text. The carrier's code.
+- Tracking_Number: text.
+- Boxes: int.
+- Weight_Lb: decimal.
+- Signed_By: text or empty. Who signed for it.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Shipment, never Shipment.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- A shipment says how something travelled; whether a job or an order is finished is kept on the job or the order.
+Lookup example: mssql_read_records {"entity": "dbo_Shipment", "filter": "Shipment eq 4001"}
+Update example: mssql_update_record {"entity": "dbo_Shipment", "keys": {"Shipment": 4001}, "fields": {"Tracking_Number": "1Z999"}}
+New row example: mssql_create_record {"entity": "dbo_Shipment", "data": {"Ship_Date": "2026-01-31", "Carrier": "UPSG", "Tracking_Number": "1Z999", "Boxes": 2, "Weight_Lb": 41.5}}
+
+=== Packing_List_Line ===
+Holds: What was in each shipment, one row per part on the packing slip: the shipment, the part, the pieces packed and the lot they came from. What people mean by "what was in the box", "how many went out on that packing slip".
+Where: MCP "mssql" (Data API builder), entity dbo_Packing_List_Line. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: Packing_Line (whole number; numbered by the database).
+Columns:
+- Packing_Line: int, the key.
+- Shipment: int.
+- Part_Number: text.
+- Packed_Quantity: int.
+- Lot: text or empty.
+- Box_Number: int.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Packing_List_Line, never Packing_List_Line.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read a shipment's lines with Shipment eq <number>.
+Lookup example: mssql_read_records {"entity": "dbo_Packing_List_Line", "filter": "Shipment eq 4001"}
+Changes: not accepted here.
+
+=== Carrier ===
+Holds: The trucking and parcel companies we ship with, one row each: the carrier's name, our account number with them, their pickup cutoff time and a phone number for dispatch. What people mean by "which carrier", "call for a pickup", "the freight company".
+Where: MCP "mssql" (Data API builder), entity dbo_Carrier. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Carrier (text; a short upper-case code for the carrier).
+Columns:
+- Carrier: text, the key.
+- Carrier_Name: text.
+- Account_Number: text.
+- Pickup_Cutoff: text. Latest pickup time.
+- Dispatch_Phone: text.
+- Service_Level: text. Ground, LTL, air and so on.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Carrier, never Carrier.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- If you have only part of a carrier's name, read the table with no filter and pick the row.
+Lookup example: mssql_read_records {"entity": "dbo_Carrier", "filter": "Carrier eq 'UPSG'"}
+Update example: mssql_update_record {"entity": "dbo_Carrier", "keys": {"Carrier": "UPSG"}, "fields": {"Pickup_Cutoff": "3:30 pm"}}
+
+=== Freight_Charge ===
+Holds: What each shipment cost to send, one row per freight bill: the shipment, the carrier's bill number, the dollars charged and whether we bill it on to the customer. What people mean by "the freight bill", "who pays shipping", "expedite charges".
+Where: MCP "mssql" (Data API builder), entity dbo_Freight_Charge. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: Freight_Charge (whole number; numbered by the database).
+Columns:
+- Freight_Charge: int, the key.
+- Shipment: int.
+- Carrier_Bill: text.
+- Charge_Dollars: decimal.
+- Bill_To_Customer: yes/no (true or false).
+- Expedited: yes/no (true or false).
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Freight_Charge, never Freight_Charge.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Filter Expedited eq true for rush freight.
+Lookup example: mssql_read_records {"entity": "dbo_Freight_Charge", "filter": "Shipment eq 4001"}
+Changes: not accepted here.
+
+=== Dock_Appointment ===
+Holds: Scheduled pickups and deliveries at our dock, one row each: the day and hour, the carrier, whether it is a pickup or a delivery and what it is for. What people mean by "the pickup is moved to Wednesday", "when is the truck coming", "the dock schedule".
+Where: MCP "mssql" (Data API builder), entity dbo_Dock_Appointment. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Appointment (whole number; numbered by the database).
+Columns:
+- Appointment: int, the key. Numbered for you: never give it in a new row.
+- Appointment_Time: date and time.
+- Carrier: text. The carrier's code.
+- Direction: text, one of Pickup, Delivery.
+- What_For: text.
+- Kept: yes/no (true or false). Whether the truck showed.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Dock_Appointment, never Dock_Appointment.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- For one day, ask for Appointment_Time ge that day and lt the next day.
+Lookup example: mssql_read_records {"entity": "dbo_Dock_Appointment", "filter": "Appointment_Time ge 2026-01-31T00:00:00Z and Appointment_Time lt 2026-02-01T00:00:00Z"}
+Update example: mssql_update_record {"entity": "dbo_Dock_Appointment", "keys": {"Appointment": 901}, "fields": {"Kept": true}}
+New row example: mssql_create_record {"entity": "dbo_Dock_Appointment", "data": {"Appointment_Time": "2026-01-31T14:00:00", "Carrier": "UPSG", "Direction": "Pickup", "What_For": "Two skids for Acme"}}
+
+=== Packaging_Spec ===
+Holds: How each part has to be packed, one row per part: the box or tray, pieces per box, whether parts are bagged or oiled, and any label the customer requires. What people mean by "how do they want it packed", "the label requirement", "pieces per tray".
+Where: MCP "mssql" (Data API builder), entity dbo_Packaging_Spec. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Packaging_Spec (whole number; numbered by the database).
+Columns:
+- Packaging_Spec: int, the key.
+- Part_Number: text.
+- Container: text. Box, tray or tote.
+- Pieces_Per_Container: int.
+- Protection: text. Bagged, oiled, wrapped.
+- Label_Requirement: text or empty.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Packaging_Spec, never Packaging_Spec.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Find a part's packing with Part_Number eq '<id>'.
+Lookup example: mssql_read_records {"entity": "dbo_Packaging_Spec", "filter": "Part_Number eq 'ACM-PIN-01'"}
+Update example: mssql_update_record {"entity": "dbo_Packaging_Spec", "keys": {"Packaging_Spec": 901}, "fields": {"Pieces_Per_Container": 50}}
+
+=== Invoice ===
+Holds: Invoices we send to customers, one row each: the customer, the order it bills, the invoice date, the total, the date it is due and whether it has been paid or is in dispute. What people mean by "the invoice", "they are disputing the bill", "has it been invoiced".
+Where: MCP "mssql" (Data API builder), entity dbo_Invoice. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Invoice (whole number; our invoice number).
+Columns:
+- Invoice: int, the key.
+- Customer: text. The customer's code.
+- Sales_Order: int.
+- Invoice_Date: date.
+- Invoice_Total: decimal.
+- Due_Date: date.
+- Payment_State: text, one of Unpaid, Paid, Disputed.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Invoice, never Invoice.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Unpaid and disputed invoices are Payment_State ne 'Paid'.
+Lookup example: mssql_read_records {"entity": "dbo_Invoice", "filter": "Invoice eq 9001"}
+Update example: mssql_update_record {"entity": "dbo_Invoice", "keys": {"Invoice": 9001}, "fields": {"Payment_State": "Disputed"}}
+
+=== Invoice_Line ===
+Holds: The lines of an invoice to a customer, one row per part billed: the invoice, the part, the pieces billed and the price per piece billed. What people mean by "they billed at the old price", "what was on the invoice".
+Where: MCP "mssql" (Data API builder), entity dbo_Invoice_Line. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: Invoice_Line (whole number; numbered by the database).
+Columns:
+- Invoice_Line: int, the key.
+- Invoice: int.
+- Part_Number: text.
+- Billed_Quantity: int.
+- Billed_Price: decimal.
+- Line_Total: decimal.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Invoice_Line, never Invoice_Line.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read an invoice's lines with Invoice eq <number>.
+Lookup example: mssql_read_records {"entity": "dbo_Invoice_Line", "filter": "Invoice eq 9001"}
+Changes: not accepted here.
+
+=== Receivable ===
+Holds: Money customers owe us, one row per open invoice balance: the customer, the invoice, the balance still owed and how many days it is past due. What people mean by "their balance", "how far behind are they", "what do they owe us", "past due".
+Where: MCP "mssql" (Data API builder), entity dbo_Receivable. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: Receivable (whole number; numbered by the database).
+Columns:
+- Receivable: int, the key.
+- Customer: text. The customer's code.
+- Invoice: int.
+- Balance_Owed: decimal.
+- Days_Past_Due: int.
+- Last_Contact: date or empty. When we last chased it.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Receivable, never Receivable.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- A customer's whole balance is the sum of Balance_Owed over Customer eq '<code>'.
+Lookup example: mssql_read_records {"entity": "dbo_Receivable", "filter": "Customer eq 'ACME' and Days_Past_Due gt 30"}
+Changes: not accepted here.
+
+=== Cash_Receipt ===
+Holds: Payments received from customers, one row per check or wire: who paid, the day it arrived, the dollars, the check number and which invoice it was applied to. What people mean by "did they pay", "the check came in", "apply the payment".
+Where: MCP "mssql" (Data API builder), entity dbo_Cash_Receipt. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Receipt (whole number; numbered by the database).
+Columns:
+- Receipt: int, the key. Numbered for you: never give it in a new row.
+- Customer: text. The customer's code.
+- Received_Date: date.
+- Received_Dollars: decimal.
+- Check_Number: text or empty.
+- Applied_To_Invoice: int or empty.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Cash_Receipt, never Cash_Receipt.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Find a customer's payments with Customer eq '<code>', newest first.
+Lookup example: mssql_read_records {"entity": "dbo_Cash_Receipt", "filter": "Customer eq 'ACME'"}
+Update example: mssql_update_record {"entity": "dbo_Cash_Receipt", "keys": {"Receipt": 901}, "fields": {"Applied_To_Invoice": 9001}}
+New row example: mssql_create_record {"entity": "dbo_Cash_Receipt", "data": {"Customer": "ACME", "Received_Date": "2026-01-31", "Received_Dollars": 1250, "Check_Number": "10442"}}
+
+=== Credit_Memo ===
+Holds: Credits we give customers, one row each: the customer, the invoice it is against, the dollars credited and why (short shipment, rejected parts, price correction). What people mean by "we credited them", "issue a credit", "the price correction".
+Where: MCP "mssql" (Data API builder), entity dbo_Credit_Memo. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Credit_Memo (whole number; our credit number).
+Columns:
+- Credit_Memo: int, the key.
+- Customer: text. The customer's code.
+- Invoice: int.
+- Credit_Dollars: decimal.
+- Reason: text.
+- Issued_Date: date.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Credit_Memo, never Credit_Memo.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Reason is free text; filter by Customer or Invoice.
+Lookup example: mssql_read_records {"entity": "dbo_Credit_Memo", "filter": "Invoice eq 9001"}
+Update example: mssql_update_record {"entity": "dbo_Credit_Memo", "keys": {"Credit_Memo": 901}, "fields": {"Reason": "Price correction"}}
+New row example: mssql_create_record {"entity": "dbo_Credit_Memo", "data": {"Customer": "ACME", "Invoice": 9001, "Credit_Dollars": 85, "Reason": "Short shipment", "Issued_Date": "2026-01-31"}}
+
+=== Payable ===
+Holds: Bills from suppliers waiting to be paid, one row per supplier invoice: the vendor, their invoice number, the dollars, the due date, which of our POs it matches and whether accounting has a question on it. What people mean by "they invoiced us", "accounting is asking about the bill", "what do we owe them".
+Where: MCP "mssql" (Data API builder), entity dbo_Payable. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Payable (whole number; numbered by the database).
+Columns:
+- Payable: int, the key.
+- Vendor: text. The vendor's code.
+- Vendor_Invoice: text. The supplier's own invoice number.
+- Billed_Dollars: decimal.
+- Due_Date: date.
+- Matches_PO: int or empty.
+- On_Query: yes/no (true or false). Accounting has a question on it.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Payable, never Payable.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Bills with a question on them are On_Query eq true.
+Lookup example: mssql_read_records {"entity": "dbo_Payable", "filter": "Vendor eq 'ACME' and On_Query eq true"}
+Update example: mssql_update_record {"entity": "dbo_Payable", "keys": {"Payable": 901}, "fields": {"On_Query": true}}
+
+=== Vendor_Payment ===
+Holds: Checks and transfers we have sent to suppliers, one row each: the vendor, the day paid, the dollars, the check number and the supplier invoice it paid. What people mean by "did we pay them", "the check run", "when did that go out".
+Where: MCP "mssql" (Data API builder), entity dbo_Vendor_Payment. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: Vendor_Payment (whole number; numbered by the database).
+Columns:
+- Vendor_Payment: int, the key.
+- Vendor: text. The vendor's code.
+- Paid_Date: date.
+- Paid_Dollars: decimal.
+- Check_Number: text.
+- Payable: int. The bill it paid.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Vendor_Payment, never Vendor_Payment.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Find what a supplier was paid with Vendor eq '<code>'.
+Lookup example: mssql_read_records {"entity": "dbo_Vendor_Payment", "filter": "Vendor eq 'ACME'"}
+Changes: not accepted here.
+
+=== GL_Account ===
+Holds: The chart of accounts, one row per ledger account: the account number, its title, whether it is an asset, liability, income or expense account, and whether it can still be posted to. What people mean by "which account does that hit", "the GL code".
+Where: MCP "mssql" (Data API builder), entity dbo_GL_Account. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: GL_Account (text; the account number, digits with a hyphen).
+Columns:
+- GL_Account: text, the key.
+- Title: text.
+- Account_Class: text, one of Asset, Liability, Equity, Income, Expense.
+- Open_For_Posting: yes/no (true or false).
+- Parent_Account: text or empty.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_GL_Account, never GL_Account.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- The account number is text and is quoted: GL_Account eq '5100-00'.
+Lookup example: mssql_read_records {"entity": "dbo_GL_Account", "filter": "GL_Account eq '5100-00'"}
+Changes: not accepted here.
+
+=== Journal_Entry ===
+Holds: Ledger postings, one row per debit or credit: the account, the posting date, the dollars, a memo and who posted it. What people mean by "the journal entry", "month-end accrual", "where was that booked".
+Where: MCP "mssql" (Data API builder), entity dbo_Journal_Entry. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: Journal_Entry (whole number; numbered by the database).
+Columns:
+- Journal_Entry: int, the key.
+- GL_Account: text.
+- Posting_Date: date.
+- Debit: decimal or empty.
+- Credit: decimal or empty.
+- Memo: text.
+- Posted_By: text. Employee code.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Journal_Entry, never Journal_Entry.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Memo is free text and cannot be searched inside; filter by GL_Account and Posting_Date.
+Lookup example: mssql_read_records {"entity": "dbo_Journal_Entry", "filter": "GL_Account eq '5100-00' and Posting_Date ge 2026-01-01T00:00:00Z"}
+Changes: not accepted here.
+
+=== Tax_Code ===
+Holds: Sales tax codes, one row each: the code, the jurisdiction, the rate and whether shipments to it are taxable or exempt with a certificate on file. What people mean by "are they tax exempt", "the resale certificate", "what rate do we charge".
+Where: MCP "mssql" (Data API builder), entity dbo_Tax_Code. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: Tax_Code (text; a short code for the jurisdiction).
+Columns:
+- Tax_Code: text, the key.
+- Jurisdiction: text.
+- Rate_Percent: decimal.
+- Exempt_With_Certificate: yes/no (true or false).
+- Effective_From: date.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Tax_Code, never Tax_Code.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- The rate in force is the newest Effective_From.
+Lookup example: mssql_read_records {"entity": "dbo_Tax_Code", "filter": "Tax_Code eq 'XX-STD'"}
+Changes: not accepted here.
+
+=== Budget ===
+Holds: The yearly budget, one row per department and month: the ledger account, the dollars budgeted and the dollars actually spent. What people mean by "are we over budget", "the tooling budget", "what is left to spend this month".
+Where: MCP "mssql" (Data API builder), entity dbo_Budget. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Budget_Line (whole number; numbered by the database).
+Columns:
+- Budget_Line: int, the key.
+- Cost_Center: text.
+- GL_Account: text.
+- Budget_Month: date. The first day of the month.
+- Budgeted_Dollars: decimal.
+- Actual_Dollars: decimal.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Budget, never Budget.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Budget_Month is always the first of the month.
+Lookup example: mssql_read_records {"entity": "dbo_Budget", "filter": "Cost_Center eq 'MACH' and Budget_Month eq 2026-02-01T00:00:00Z"}
+Update example: mssql_update_record {"entity": "dbo_Budget", "keys": {"Budget_Line": 901}, "fields": {"Budgeted_Dollars": 12000}}
+
+=== Fixed_Asset ===
+Holds: The asset register for the accountants, one row per capital purchase: what was bought, the day it was put in service, what it cost, its depreciation life and its book value now. What people mean by "what did we pay for that machine", "is it fully depreciated", "the book value".
+Where: MCP "mssql" (Data API builder), entity dbo_Fixed_Asset. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: Asset_Tag (text; the tag number on the asset).
+Columns:
+- Asset_Tag: text, the key.
+- Asset_Title: text.
+- In_Service_Date: date.
+- Purchase_Cost: decimal.
+- Life_Years: int.
+- Book_Value: decimal.
+- Disposed: yes/no (true or false).
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Fixed_Asset, never Fixed_Asset.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- This is the accountants' register: whether a machine is running today is not here.
+Lookup example: mssql_read_records {"entity": "dbo_Fixed_Asset", "filter": "Asset_Tag eq 'A-0042'"}
+Changes: not accepted here.
+
+=== Payroll_Run ===
+Holds: Each payroll that was run, one row per pay period: the period's start and end, the pay date, the total gross and whether it has been released to the bank. What people mean by "payroll goes biweekly", "when is payday", "has payroll been run".
+Where: MCP "mssql" (Data API builder), entity dbo_Payroll_Run. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Payroll_Run (whole number; numbered by the database).
+Columns:
+- Payroll_Run: int, the key. Numbered for you: never give it in a new row.
+- Period_Start: date.
+- Period_End: date.
+- Pay_Date: date.
+- Gross_Total: decimal.
+- Released: yes/no (true or false).
+- Frequency: text, one of Weekly, Biweekly.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Payroll_Run, never Payroll_Run.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- The current period is the row whose dates hold today.
+Lookup example: mssql_read_records {"entity": "dbo_Payroll_Run", "filter": "Pay_Date ge 2026-01-01T00:00:00Z"}
+Update example: mssql_update_record {"entity": "dbo_Payroll_Run", "keys": {"Payroll_Run": 901}, "fields": {"Released": true}}
+New row example: mssql_create_record {"entity": "dbo_Payroll_Run", "data": {"Period_Start": "2026-01-19", "Period_End": "2026-02-01", "Pay_Date": "2026-02-06", "Gross_Total": 0, "Released": false, "Frequency": "Biweekly"}}
+
+=== Pay_Check ===
+Holds: What each person was paid in each payroll, one row per person and pay period: regular hours, overtime hours, gross pay, deductions and net pay. What people mean by "my check is short", "how much overtime was I paid", "his gross last period".
+Where: MCP "mssql" (Data API builder), entity dbo_Pay_Check. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: Pay_Check (whole number; numbered by the database).
+Columns:
+- Pay_Check: int, the key.
+- Payroll_Run: int.
+- Person: text. Employee code.
+- Regular_Hours: decimal.
+- Overtime_Hours: decimal.
+- Gross_Pay: decimal.
+- Net_Pay: decimal.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Pay_Check, never Pay_Check.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read one person's checks with Person eq '<code>'.
+Lookup example: mssql_read_records {"entity": "dbo_Pay_Check", "filter": "Person eq 'DOEP' and Payroll_Run eq 301"}
+Changes: not accepted here.
+
+=== Pay_Rate_History ===
+Holds: Past pay changes, one row each time someone's rate changed: the person, the old rate, the new rate, the day it took effect, the reason (raise, promotion, review) and who approved it. The rate someone is paid today is on their own employee row, not here. What people mean by "when was her last raise", "who approved the raise".
+Where: MCP "mssql" (Data API builder), entity dbo_Pay_Rate_History. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Rate_Change (whole number; numbered by the database).
+Columns:
+- Rate_Change: int, the key. Numbered for you: never give it in a new row.
+- Person: text. Employee code.
+- Old_Rate: decimal.
+- New_Rate: decimal.
+- Effective_Date: date.
+- Reason: text.
+- Approved_By: text. Employee code.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Pay_Rate_History, never Pay_Rate_History.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read one person's history with Person eq '<code>', newest Effective_Date first.
+Lookup example: mssql_read_records {"entity": "dbo_Pay_Rate_History", "filter": "Person eq 'DOEP'"}
+Update example: mssql_update_record {"entity": "dbo_Pay_Rate_History", "keys": {"Rate_Change": 901}, "fields": {"Reason": "90-day review"}}
+New row example: mssql_create_record {"entity": "dbo_Pay_Rate_History", "data": {"Person": "DOEP", "Old_Rate": 20, "New_Rate": 21, "Effective_Date": "2026-01-31", "Reason": "Raise", "Approved_By": "ROEM"}}
+
+=== Benefit_Enrollment ===
+Holds: Who is signed up for which benefit, one row per person and plan: health, dental, the retirement plan. For each: the coverage level, the deduction per check and the day coverage starts. What people mean by "is she on the health plan", "when does his insurance start", "open enrollment".
+Where: MCP "mssql" (Data API builder), entity dbo_Benefit_Enrollment. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Enrollment (whole number; numbered by the database).
+Columns:
+- Enrollment: int, the key.
+- Person: text. Employee code.
+- Plan: text.
+- Coverage_Level: text. Single, family and so on.
+- Deduction_Per_Check: decimal.
+- Coverage_Starts: date.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Benefit_Enrollment, never Benefit_Enrollment.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read one person's plans with Person eq '<code>'.
+Lookup example: mssql_read_records {"entity": "dbo_Benefit_Enrollment", "filter": "Person eq 'DOEP'"}
+Update example: mssql_update_record {"entity": "dbo_Benefit_Enrollment", "keys": {"Enrollment": 901}, "fields": {"Coverage_Level": "Family"}}
+
+=== Time_Off_Request ===
+Holds: Vacation and time-off requests, one row each: who asked, the first and last day off, the kind of leave, who covers for them and whether it was approved. What people mean by "she is out that week", "vacation request", "who covers while he is out".
+Where: MCP "mssql" (Data API builder), entity dbo_Time_Off_Request. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Request (whole number; numbered by the database).
+Columns:
+- Request: int, the key. Numbered for you: never give it in a new row.
+- Person: text. Employee code.
+- First_Day_Off: date.
+- Last_Day_Off: date.
+- Leave_Kind: text, one of Vacation, Sick, Unpaid, Other.
+- Covered_By: text or empty. Employee code.
+- Approved: yes/no (true or false).
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Time_Off_Request, never Time_Off_Request.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Who is out on a day: First_Day_Off le that day and Last_Day_Off ge that day.
+Lookup example: mssql_read_records {"entity": "dbo_Time_Off_Request", "filter": "First_Day_Off le 2026-01-31T00:00:00Z and Last_Day_Off ge 2026-01-31T00:00:00Z"}
+Update example: mssql_update_record {"entity": "dbo_Time_Off_Request", "keys": {"Request": 901}, "fields": {"Approved": true}}
+New row example: mssql_create_record {"entity": "dbo_Time_Off_Request", "data": {"Person": "DOEP", "First_Day_Off": "2026-02-09", "Last_Day_Off": "2026-02-13", "Leave_Kind": "Vacation", "Approved": false}}
+
+=== Attendance_Point ===
+Holds: Attendance points, one row each time someone was late, left early or missed a shift without notice: the person, the day, what happened and the points given. What people mean by "he was late again", "how many points does she have", "no call no show".
+Where: MCP "mssql" (Data API builder), entity dbo_Attendance_Point. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Attendance_Point (whole number; numbered by the database).
+Columns:
+- Attendance_Point: int, the key. Numbered for you: never give it in a new row.
+- Person: text. Employee code.
+- Incident_Date: date.
+- Incident: text, one of Late, Left early, Absent, No call.
+- Points: decimal.
+- Excused: yes/no (true or false).
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Attendance_Point, never Attendance_Point.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- A person's standing is the sum of Points where Excused eq false.
+Lookup example: mssql_read_records {"entity": "dbo_Attendance_Point", "filter": "Person eq 'DOEP' and Excused eq false"}
+Update example: mssql_update_record {"entity": "dbo_Attendance_Point", "keys": {"Attendance_Point": 901}, "fields": {"Excused": true}}
+New row example: mssql_create_record {"entity": "dbo_Attendance_Point", "data": {"Person": "DOEP", "Incident_Date": "2026-01-31", "Incident": "Late", "Points": 0.5, "Excused": false}}
+
+=== Training_Record ===
+Holds: Training people have had, one row per person and course: the course (setup training, blueprint reading, safety orientation), who trained them, the day they finished and whether they are signed off to work alone. What people mean by "who trained him", "can she run setups on her own", "has he had the safety training".
+Where: MCP "mssql" (Data API builder), entity dbo_Training_Record. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Training_Record (whole number; numbered by the database).
+Columns:
+- Training_Record: int, the key. Numbered for you: never give it in a new row.
+- Person: text. Employee code.
+- Course: text.
+- Trainer: text. Employee code.
+- Completed_On: date or empty.
+- Signed_Off: yes/no (true or false).
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Training_Record, never Training_Record.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read one person's training with Person eq '<code>'.
+Lookup example: mssql_read_records {"entity": "dbo_Training_Record", "filter": "Person eq 'DOEP'"}
+Update example: mssql_update_record {"entity": "dbo_Training_Record", "keys": {"Training_Record": 901}, "fields": {"Signed_Off": true}}
+New row example: mssql_create_record {"entity": "dbo_Training_Record", "data": {"Person": "DOEP", "Course": "Setup training", "Trainer": "ROEM", "Signed_Off": false}}
+
+=== Operator_Certification ===
+Holds: Licenses and certifications people hold, one row each: forklift certification, crane, first aid, CMM operator. For each: the person, the certification, the day it was earned and the day it runs out. What people mean by "is he forklift certified", "her certification expires", "who can drive the forklift".
+Where: MCP "mssql" (Data API builder), entity dbo_Operator_Certification. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Certification (whole number; numbered by the database).
+Columns:
+- Certification: int, the key. Numbered for you: never give it in a new row.
+- Person: text. Employee code.
+- Certification_Kind: text.
+- Earned_On: date.
+- Expires_On: date or empty.
+- Issued_By: text.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Operator_Certification, never Operator_Certification.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Who holds a certification today: filter Certification_Kind and Expires_On ge today.
+Lookup example: mssql_read_records {"entity": "dbo_Operator_Certification", "filter": "Certification_Kind eq 'Forklift'"}
+Update example: mssql_update_record {"entity": "dbo_Operator_Certification", "keys": {"Certification": 901}, "fields": {"Expires_On": "2029-01-31"}}
+New row example: mssql_create_record {"entity": "dbo_Operator_Certification", "data": {"Person": "DOEP", "Certification_Kind": "Forklift", "Earned_On": "2026-01-31", "Expires_On": "2029-01-31", "Issued_By": "Acme Safety"}}
+
+=== Job_Posting ===
+Holds: Open positions we are hiring for, one row each: the title, the shift, how many openings, the day it was posted and whether it is filled. What people mean by "we posted two openings", "second shift opening", "are we still hiring for that".
+Where: MCP "mssql" (Data API builder), entity dbo_Job_Posting. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Posting (whole number; numbered by the database).
+Columns:
+- Posting: int, the key. Numbered for you: never give it in a new row.
+- Title: text.
+- Shift: text.
+- Openings: int.
+- Posted_On: date.
+- Filled: yes/no (true or false).
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Job_Posting, never Job_Posting.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Open positions are Filled eq false.
+Lookup example: mssql_read_records {"entity": "dbo_Job_Posting", "filter": "Filled eq false"}
+Update example: mssql_update_record {"entity": "dbo_Job_Posting", "keys": {"Posting": 901}, "fields": {"Filled": true}}
+New row example: mssql_create_record {"entity": "dbo_Job_Posting", "data": {"Title": "CNC operator", "Shift": "Second", "Openings": 2, "Posted_On": "2026-01-31", "Filled": false}}
+
+=== Applicant ===
+Holds: People who applied for a position, one row each: their name, the posting they applied to, the day they applied, how far they got (interview, offer, hired, turned down) and who interviewed them. What people mean by "the candidate", "did she accept the offer", "who interviewed him".
+Where: MCP "mssql" (Data API builder), entity dbo_Applicant. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Applicant (whole number; numbered by the database).
+Columns:
+- Applicant: int, the key.
+- Applicant_Name: text.
+- Posting: int.
+- Applied_On: date.
+- Stage: text, one of Applied, Interview, Offer, Hired, Declined.
+- Interviewer: text or empty. Employee code.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Applicant, never Applicant.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read a posting's applicants with Posting eq <number>.
+Lookup example: mssql_read_records {"entity": "dbo_Applicant", "filter": "Posting eq 12 and Stage eq 'Offer'"}
+Update example: mssql_update_record {"entity": "dbo_Applicant", "keys": {"Applicant": 901}, "fields": {"Stage": "Hired"}}
+
+=== Temp_Assignment ===
+Holds: Agency temps working here, one row per assignment: the temp's name, the staffing agency, the day the assignment started, the day it ends, the bill rate we pay the agency and where they work. Temps are not on our own payroll. What people mean by "the temp", "her assignment is extended", "we are ending his assignment".
+Where: MCP "mssql" (Data API builder), entity dbo_Temp_Assignment. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Assignment (whole number; numbered by the database).
+Columns:
+- Assignment: int, the key. Numbered for you: never give it in a new row.
+- Temp_Name: text.
+- Agency: text. The vendor's code for the agency.
+- Start_Date: date.
+- End_Date: date or empty.
+- Bill_Rate: decimal. Dollars an hour paid to the agency.
+- Assigned_Area: text.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Temp_Assignment, never Temp_Assignment.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Current temps have End_Date empty or in the future.
+Lookup example: mssql_read_records {"entity": "dbo_Temp_Assignment", "filter": "Agency eq 'ACME'"}
+Update example: mssql_update_record {"entity": "dbo_Temp_Assignment", "keys": {"Assignment": 901}, "fields": {"End_Date": "2026-01-31"}}
+New row example: mssql_create_record {"entity": "dbo_Temp_Assignment", "data": {"Temp_Name": "Pat Doe", "Agency": "ACME", "Start_Date": "2026-01-31", "Bill_Rate": 27.5, "Assigned_Area": "Deburr"}}
+
+=== Performance_Review ===
+Holds: Reviews, one row each: the person, the kind of review (90-day, annual), the day it was held, the reviewer, the overall rating and the day the next one is due. What people mean by "his 90-day review", "she passed her review", "when is the review due".
+Where: MCP "mssql" (Data API builder), entity dbo_Performance_Review. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Review (whole number; numbered by the database).
+Columns:
+- Review: int, the key. Numbered for you: never give it in a new row.
+- Person: text. Employee code.
+- Review_Kind: text, one of 90-day, Annual, Other.
+- Held_On: date or empty.
+- Reviewer: text. Employee code.
+- Rating: text or empty.
+- Next_Due: date or empty.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Performance_Review, never Performance_Review.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Reviews not yet held have Held_On empty.
+Lookup example: mssql_read_records {"entity": "dbo_Performance_Review", "filter": "Person eq 'DOEP'"}
+Update example: mssql_update_record {"entity": "dbo_Performance_Review", "keys": {"Review": 901}, "fields": {"Rating": "Meets"}}
+New row example: mssql_create_record {"entity": "dbo_Performance_Review", "data": {"Person": "DOEP", "Review_Kind": "90-day", "Reviewer": "ROEM", "Next_Due": "2026-04-30"}}
+
+=== Shift_Schedule ===
+Holds: Who is planned to work when, one row per person and day: the shift, the planned start and end, and the area or machine they are planned on. This is the plan, not what was actually clocked. What people mean by "who is on Saturday", "she is on second shift next week", "he is on the deburr bench this week".
+Where: MCP "mssql" (Data API builder), entity dbo_Shift_Schedule. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Schedule_Row (whole number; numbered by the database).
+Columns:
+- Schedule_Row: int, the key. Numbered for you: never give it in a new row.
+- Person: text. Employee code.
+- Work_Date: date.
+- Shift: text.
+- Planned_Start: text.
+- Planned_End: text.
+- Planned_Area: text.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Shift_Schedule, never Shift_Schedule.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- For one day filter Work_Date eq that day at T00:00:00Z.
+Lookup example: mssql_read_records {"entity": "dbo_Shift_Schedule", "filter": "Work_Date eq 2026-01-31T00:00:00Z"}
+Update example: mssql_update_record {"entity": "dbo_Shift_Schedule", "keys": {"Schedule_Row": 901}, "fields": {"Planned_Area": "Deburr"}}
+New row example: mssql_create_record {"entity": "dbo_Shift_Schedule", "data": {"Person": "DOEP", "Work_Date": "2026-01-31", "Shift": "First", "Planned_Start": "07:00", "Planned_End": "15:30", "Planned_Area": "Saw"}}
+
+=== Overtime_Approval ===
+Holds: Approved overtime, one row each: the person, the day, the hours approved, the pay multiple (time and a half, double) and who approved it. What people mean by "Saturday overtime", "was the overtime approved", "time and a half".
+Where: MCP "mssql" (Data API builder), entity dbo_Overtime_Approval. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Overtime_Approval (whole number; numbered by the database).
+Columns:
+- Overtime_Approval: int, the key. Numbered for you: never give it in a new row.
+- Person: text. Employee code.
+- Overtime_Date: date.
+- Hours_Approved: decimal.
+- Multiple: decimal. 1.5 or 2.
+- Approved_By: text. Employee code.
+- Why: text.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Overtime_Approval, never Overtime_Approval.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read a day's approved overtime with Overtime_Date eq that day at T00:00:00Z.
+Lookup example: mssql_read_records {"entity": "dbo_Overtime_Approval", "filter": "Overtime_Date eq 2026-01-31T00:00:00Z"}
+Update example: mssql_update_record {"entity": "dbo_Overtime_Approval", "keys": {"Overtime_Approval": 901}, "fields": {"Hours_Approved": 6}}
+New row example: mssql_create_record {"entity": "dbo_Overtime_Approval", "data": {"Person": "DOEP", "Overtime_Date": "2026-01-31", "Hours_Approved": 8, "Multiple": 1.5, "Approved_By": "ROEM", "Why": "Backlog"}}
+
+=== Injury_Report ===
+Holds: Injuries and near misses, one row each for the safety log: who, the day, what happened, the body part, whether it was a near miss or an injury, any work restriction (light duty, lifting limit) and until when. What people mean by "near miss", "he strained his back", "light duty for two weeks", "the doctor's note".
+Where: MCP "mssql" (Data API builder), entity dbo_Injury_Report. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Injury_Report (whole number; numbered by the database).
+Columns:
+- Injury_Report: int, the key. Numbered for you: never give it in a new row.
+- Person: text or empty. Employee code.
+- Incident_Date: date.
+- What_Happened: text.
+- Kind: text, one of Near miss, First aid, Recordable.
+- Restriction: text or empty.
+- Restriction_Until: date or empty.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Injury_Report, never Injury_Report.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- People on restriction today have Restriction_Until ge today.
+Lookup example: mssql_read_records {"entity": "dbo_Injury_Report", "filter": "Restriction_Until ge 2026-01-31T00:00:00Z"}
+Update example: mssql_update_record {"entity": "dbo_Injury_Report", "keys": {"Injury_Report": 901}, "fields": {"Restriction_Until": "2026-02-14"}}
+New row example: mssql_create_record {"entity": "dbo_Injury_Report", "data": {"Person": "DOEP", "Incident_Date": "2026-01-31", "What_Happened": "Strained wrist lifting a tote", "Kind": "First aid", "Restriction": "No lifting over 20 lb", "Restriction_Until": "2026-02-14"}}
+
+=== Holiday_Calendar ===
+Holds: The days the plant is closed, one row per day: the date, the holiday's name, whether it is paid and whether shipping still runs. What people mean by "are we closed Friday", "the holiday schedule", "is that a paid holiday".
+Where: MCP "mssql" (Data API builder), entity dbo_Holiday_Calendar. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Holiday (whole number; numbered by the database).
+Columns:
+- Holiday: int, the key. Numbered for you: never give it in a new row.
+- Holiday_Date: date.
+- Holiday_Name: text.
+- Paid: yes/no (true or false).
+- Shipping_Open: yes/no (true or false).
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Holiday_Calendar, never Holiday_Calendar.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- This year's closures: Holiday_Date ge January 1 and lt next January 1.
+Lookup example: mssql_read_records {"entity": "dbo_Holiday_Calendar", "filter": "Holiday_Date ge 2026-01-01T00:00:00Z and Holiday_Date lt 2027-01-01T00:00:00Z"}
+Update example: mssql_update_record {"entity": "dbo_Holiday_Calendar", "keys": {"Holiday": 901}, "fields": {"Shipping_Open": false}}
+New row example: mssql_create_record {"entity": "dbo_Holiday_Calendar", "data": {"Holiday_Date": "2026-05-25", "Holiday_Name": "Memorial Day", "Paid": true, "Shipping_Open": false}}
+
+=== Purchase_Order_Line ===
+Holds: The lines of an order to a supplier, one row per item ordered: our PO, the line number, the item or stock id, the quantity ordered, the quantity received so far and the price each. What people mean by "how many did we order", "line 3 is still short", "what is left to come on that PO".
+Where: MCP "mssql" (Data API builder), entity dbo_Purchase_Order_Line. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: PO_Line (whole number; numbered by the database).
+Columns:
+- PO_Line: int, the key.
+- Purchase_Order: int.
+- Line: int.
+- Item: text.
+- Ordered_Quantity: decimal.
+- Received_Quantity: decimal.
+- Price_Each: decimal.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Purchase_Order_Line, never Purchase_Order_Line.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read a PO's lines with Purchase_Order eq <number>. The PO's own header (which vendor, what day, open or received) is not here.
+Lookup example: mssql_read_records {"entity": "dbo_Purchase_Order_Line", "filter": "Purchase_Order eq 901"}
+Update example: mssql_update_record {"entity": "dbo_Purchase_Order_Line", "keys": {"PO_Line": 901}, "fields": {"Received_Quantity": 3}}
+
+=== Purchase_Requisition ===
+Holds: Requests to buy something, one row each, before any order is placed: who asked, what they want, how many, why, the day they need it and whether purchasing has approved it. What people mean by "I put in a request for", "is the req approved", "we need to buy".
+Where: MCP "mssql" (Data API builder), entity dbo_Purchase_Requisition. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Requisition (whole number; numbered by the database).
+Columns:
+- Requisition: int, the key. Numbered for you: never give it in a new row.
+- Requested_By: text. Employee code.
+- What_Is_Needed: text.
+- How_Many: decimal.
+- Needed_By: date.
+- Why: text.
+- Approval: text, one of Waiting, Approved, Refused.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Purchase_Requisition, never Purchase_Requisition.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- A requisition is a request, not an order: once bought, the order is a row somewhere else.
+Lookup example: mssql_read_records {"entity": "dbo_Purchase_Requisition", "filter": "Approval eq 'Waiting'"}
+Update example: mssql_update_record {"entity": "dbo_Purchase_Requisition", "keys": {"Requisition": 901}, "fields": {"Approval": "Approved"}}
+New row example: mssql_create_record {"entity": "dbo_Purchase_Requisition", "data": {"Requested_By": "DOEP", "What_Is_Needed": "Two drive belts", "How_Many": 2, "Needed_By": "2026-02-15", "Why": "Spare", "Approval": "Waiting"}}
+
+=== Vendor_Quote ===
+Holds: Prices suppliers have quoted us, one row each: the vendor, what was quoted, the price, the lead time, the day of the quote and how long it holds. What people mean by "they quoted us", "two quotes came in", "who is cheaper".
+Where: MCP "mssql" (Data API builder), entity dbo_Vendor_Quote. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Vendor_Quote (whole number; numbered by the database).
+Columns:
+- Vendor_Quote: int, the key. Numbered for you: never give it in a new row.
+- Vendor: text. The vendor's code.
+- Quoted_Item: text.
+- Quoted_Price: decimal.
+- Per: text. Each, per pound, per year.
+- Lead_Time_Days: int or empty.
+- Quoted_On: date.
+- Good_Until: date or empty.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Vendor_Quote, never Vendor_Quote.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Compare suppliers by reading every quote and picking rows by Quoted_Item; it is free text and cannot be searched inside.
+Lookup example: mssql_read_records {"entity": "dbo_Vendor_Quote", "filter": "Vendor eq 'ACME'"}
+Update example: mssql_update_record {"entity": "dbo_Vendor_Quote", "keys": {"Vendor_Quote": 901}, "fields": {"Good_Until": "2026-03-31"}}
+New row example: mssql_create_record {"entity": "dbo_Vendor_Quote", "data": {"Vendor": "ACME", "Quoted_Item": "Drive belt", "Quoted_Price": 38, "Per": "Each", "Quoted_On": "2026-01-31"}}
+
+=== Receiving ===
+Holds: What arrived at the receiving dock, one row per delivery: the day, our PO it came against, the packing slip number, who received it, how many boxes and whether anything was damaged or short. What people mean by "who signed for it", "it arrived damaged", "the packing slip".
+Where: MCP "mssql" (Data API builder), entity dbo_Receiving. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Receiving (whole number; numbered by the database).
+Columns:
+- Receiving: int, the key. Numbered for you: never give it in a new row.
+- Received_At: date and time.
+- Purchase_Order: int or empty.
+- Packing_Slip: text.
+- Received_By: text. Employee code.
+- Boxes: int.
+- Problem: text or empty. Damage or shortage.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Receiving, never Receiving.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- A receipt records a delivery at the dock; whether a PO as a whole is open or received is on the PO itself.
+Lookup example: mssql_read_records {"entity": "dbo_Receiving", "filter": "Purchase_Order eq 901"}
+Update example: mssql_update_record {"entity": "dbo_Receiving", "keys": {"Receiving": 901}, "fields": {"Problem": "One box crushed"}}
+New row example: mssql_create_record {"entity": "dbo_Receiving", "data": {"Received_At": "2026-01-31T10:15:00", "Purchase_Order": 901, "Packing_Slip": "PS-7781", "Received_By": "DOEP", "Boxes": 1}}
+
+=== Vendor_Contact ===
+Holds: People at our suppliers, one row each: the sales rep, the inside sales desk, the service technician. For each: the company, the person's name, their role, phone and email. What people mean by "our rep there", "who do I call for service", "the salesman".
+Where: MCP "mssql" (Data API builder), entity dbo_Vendor_Contact. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Contact (whole number; numbered by the database).
+Columns:
+- Contact: int, the key. Numbered for you: never give it in a new row.
+- Vendor: text. The vendor's code.
+- Contact_Name: text.
+- Role: text.
+- Phone: text.
+- Email: text.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Vendor_Contact, never Vendor_Contact.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Find a supplier's people with Vendor eq '<code>'.
+Lookup example: mssql_read_records {"entity": "dbo_Vendor_Contact", "filter": "Vendor eq 'ACME'"}
+Update example: mssql_update_record {"entity": "dbo_Vendor_Contact", "keys": {"Contact": 901}, "fields": {"Phone": "555-0100"}}
+New row example: mssql_create_record {"entity": "dbo_Vendor_Contact", "data": {"Vendor": "ACME", "Contact_Name": "Pat Doe", "Role": "Sales rep", "Phone": "555-0100", "Email": "pat@example.com"}}
+
+=== Vendor_Scorecard ===
+Holds: How suppliers have performed, one row per vendor and quarter: percent delivered on time, percent rejected at receiving, and an overall grade. What people mean by "they are always late", "how good is that supplier", "the vendor rating".
+Where: MCP "mssql" (Data API builder), entity dbo_Vendor_Scorecard. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: Scorecard (whole number; numbered by the database).
+Columns:
+- Scorecard: int, the key.
+- Vendor: text. The vendor's code.
+- Quarter: text. Like 2026-Q1.
+- On_Time_Percent: decimal.
+- Reject_Percent: decimal.
+- Grade: text, one of A, B, C, D.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Vendor_Scorecard, never Vendor_Scorecard.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read one supplier's quarters with Vendor eq '<code>'.
+Lookup example: mssql_read_records {"entity": "dbo_Vendor_Scorecard", "filter": "Vendor eq 'ACME'"}
+Changes: not accepted here.
+
+=== Approved_Supplier ===
+Holds: The approved supplier list quality keeps, one row per supplier and process: what they are approved for (raw stock, plating, heat treat, calibration), the day approved, the day the approval runs out and the certificate we hold for them. What people mean by "are they on the approved list", "can we send plating there", "their ISO certificate".
+Where: MCP "mssql" (Data API builder), entity dbo_Approved_Supplier. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Approval (whole number; numbered by the database).
+Columns:
+- Approval: int, the key.
+- Vendor: text. The vendor's code.
+- Approved_For: text.
+- Approved_On: date.
+- Expires_On: date or empty.
+- Certificate_On_File: text or empty.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Approved_Supplier, never Approved_Supplier.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- This is quality's approval, not the vendor's own row: who a supplier is and what they sell is kept elsewhere.
+Lookup example: mssql_read_records {"entity": "dbo_Approved_Supplier", "filter": "Vendor eq 'ACME'"}
+Update example: mssql_update_record {"entity": "dbo_Approved_Supplier", "keys": {"Approval": 901}, "fields": {"Expires_On": "2027-01-31"}}
+
+=== Outside_Service ===
+Holds: Parts sent out for work we do not do ourselves, one row per lot sent: plating, anodize, heat treat, grinding. For each: the job, the processor, the pieces sent, the day they left, the day they are due back and the pieces returned. What people mean by "it is out at plating", "when is it back from heat treat", "outside processing".
+Where: MCP "mssql" (Data API builder), entity dbo_Outside_Service. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Outside_Service (whole number; numbered by the database).
+Columns:
+- Outside_Service: int, the key. Numbered for you: never give it in a new row.
+- Job: int.
+- Processor: text. The vendor's code.
+- Process: text.
+- Pieces_Sent: int.
+- Sent_On: date.
+- Due_Back: date.
+- Pieces_Returned: int or empty.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Outside_Service, never Outside_Service.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Lots still out have Pieces_Returned empty.
+Lookup example: mssql_read_records {"entity": "dbo_Outside_Service", "filter": "Job eq 1234567"}
+Update example: mssql_update_record {"entity": "dbo_Outside_Service", "keys": {"Outside_Service": 901}, "fields": {"Pieces_Returned": 240}}
+New row example: mssql_create_record {"entity": "dbo_Outside_Service", "data": {"Job": 1234567, "Processor": "ACME", "Process": "Anodize", "Pieces_Sent": 240, "Sent_On": "2026-01-31", "Due_Back": "2026-02-07"}}
+
+=== Vendor_Price_List ===
+Holds: Standing prices from suppliers, one row per item: the vendor, their catalog number, our stock id for it, the price, the unit and the day the price took effect. What people mean by "what do they charge for", "the price goes up December 1", "their catalog number".
+Where: MCP "mssql" (Data API builder), entity dbo_Vendor_Price_List. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Vendor_Price (whole number; numbered by the database).
+Columns:
+- Vendor_Price: int, the key.
+- Vendor: text. The vendor's code.
+- Catalog_Number: text.
+- Stock_Id: text or empty.
+- List_Price: decimal.
+- Unit: text.
+- Effective_From: date.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Vendor_Price_List, never Vendor_Price_List.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- The price in force is the newest Effective_From not after today.
+Lookup example: mssql_read_records {"entity": "dbo_Vendor_Price_List", "filter": "Vendor eq 'ACME'"}
+Update example: mssql_update_record {"entity": "dbo_Vendor_Price_List", "keys": {"Vendor_Price": 901}, "fields": {"List_Price": 39.5}}
+
+=== Stock_Location ===
+Holds: The racks, shelves and bins in the building, one row each: the location's label, the area it is in, what kind of storage it is and how much weight it takes. Only the places themselves: what is kept where is not here. What people mean by "rack C is now two racks", "the new shelving", "how much can that rack hold".
+Where: MCP "mssql" (Data API builder), entity dbo_Stock_Location. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Stock_Location (text; the label on the rack or bin).
+Columns:
+- Stock_Location: text, the key.
+- Area: text.
+- Storage_Kind: text. Rack, shelf, bin, floor.
+- Weight_Limit_Lb: int or empty.
+- In_Use: yes/no (true or false).
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Stock_Location, never Stock_Location.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- The label is text and is quoted: Stock_Location eq 'R-12'.
+Lookup example: mssql_read_records {"entity": "dbo_Stock_Location", "filter": "Stock_Location eq 'R-12'"}
+Update example: mssql_update_record {"entity": "dbo_Stock_Location", "keys": {"Stock_Location": "R-12"}, "fields": {"In_Use": false}}
+New row example: mssql_create_record {"entity": "dbo_Stock_Location", "data": {"Stock_Location": "R-13", "Area": "Saw room", "Storage_Kind": "Rack", "In_Use": true}}
+
+=== Stock_On_Hand ===
+Holds: Counted quantities, one row per stock id and place: how many bars, pounds or pieces are there, how many are already spoken for and the day it was last counted. What people mean by "how much do we have", "are we out of", "do we have enough bar for the job".
+Where: MCP "mssql" (Data API builder), entity dbo_Stock_On_Hand. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: On_Hand (whole number; numbered by the database).
+Columns:
+- On_Hand: int, the key.
+- Stock_Id: text.
+- Place: text. The rack or bin label.
+- Quantity_On_Hand: decimal.
+- Quantity_Allocated: decimal.
+- Unit: text.
+- Last_Counted: date.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Stock_On_Hand, never Stock_On_Hand.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- What is free to use is Quantity_On_Hand less Quantity_Allocated.
+Lookup example: mssql_read_records {"entity": "dbo_Stock_On_Hand", "filter": "Stock_Id eq 'ACM-BAR-2'"}
+Update example: mssql_update_record {"entity": "dbo_Stock_On_Hand", "keys": {"On_Hand": 901}, "fields": {"Quantity_On_Hand": 14}}
+
+=== Stock_Transaction ===
+Holds: Every movement of stock, one row each: received, issued to a job, moved, adjusted, scrapped. For each: the stock id, the quantity in or out, the day, who did it and the job or PO it was for. What people mean by "who moved it", "when did we use the last of it", "the inventory adjustment".
+Where: MCP "mssql" (Data API builder), entity dbo_Stock_Transaction. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: Transaction (whole number; numbered by the database).
+Columns:
+- Transaction: int, the key.
+- Stock_Id: text.
+- Movement: text, one of Receive, Issue, Move, Adjust, Scrap.
+- Quantity_Change: decimal.
+- Moved_At: date and time.
+- Moved_By: text. Employee code.
+- Reference: text or empty.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Stock_Transaction, never Stock_Transaction.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read one item's history with Stock_Id eq '<id>', newest first.
+Lookup example: mssql_read_records {"entity": "dbo_Stock_Transaction", "filter": "Stock_Id eq 'ACM-BAR-2'"}
+Changes: not accepted here.
+
+=== Material_Lot ===
+Holds: Lots of raw stock as received, one row per heat or lot: the stock id, the mill's heat number, the supplier, the day received and how much is left of the lot. What people mean by "which heat lot", "traceability", "what lot went into those parts".
+Where: MCP "mssql" (Data API builder), entity dbo_Material_Lot. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: Lot (text; our lot number).
+Columns:
+- Lot: text, the key.
+- Stock_Id: text.
+- Heat_Number: text.
+- Supplier: text. The vendor's code.
+- Received_On: date.
+- Remaining: decimal.
+- Unit: text.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Material_Lot, never Material_Lot.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- The lot number is text and is quoted.
+Lookup example: mssql_read_records {"entity": "dbo_Material_Lot", "filter": "Lot eq 'L-20031'"}
+Changes: not accepted here.
+
+=== Mill_Cert ===
+Holds: Material certifications from the mill, one row per document: the lot it covers, the alloy and spec, the heat number and where the scanned paper is filed. What people mean by "the mill cert", "material certs", "chemistry and physicals for that heat".
+Where: MCP "mssql" (Data API builder), entity dbo_Mill_Cert. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Mill_Cert (whole number; numbered by the database).
+Columns:
+- Mill_Cert: int, the key. Numbered for you: never give it in a new row.
+- Lot: text.
+- Alloy_Spec: text.
+- Heat_Number: text.
+- Scan_Path: text.
+- Reviewed_By: text or empty. Employee code.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Mill_Cert, never Mill_Cert.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Find a lot's paper with Lot eq '<lot>'.
+Lookup example: mssql_read_records {"entity": "dbo_Mill_Cert", "filter": "Lot eq 'L-20031'"}
+Update example: mssql_update_record {"entity": "dbo_Mill_Cert", "keys": {"Mill_Cert": 901}, "fields": {"Reviewed_By": "DOEP"}}
+New row example: mssql_create_record {"entity": "dbo_Mill_Cert", "data": {"Lot": "L-20031", "Alloy_Spec": "6061-T6 AMS 4027", "Heat_Number": "H88214", "Scan_Path": "certs/L-20031.pdf"}}
+
+=== Cycle_Count ===
+Holds: Stock counts, one row per count of one item in one place: the day, who counted, what the system said, what was counted and the difference. What people mean by "the count was off", "cycle count", "year-end inventory".
+Where: MCP "mssql" (Data API builder), entity dbo_Cycle_Count. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Count (whole number; numbered by the database).
+Columns:
+- Count: int, the key. Numbered for you: never give it in a new row.
+- Stock_Id: text.
+- Place: text.
+- Counted_On: date.
+- Counted_By: text. Employee code.
+- System_Quantity: decimal.
+- Counted_Quantity: decimal.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Cycle_Count, never Cycle_Count.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Counts that were off: System_Quantity ne Counted_Quantity cannot be asked; read the rows and compare.
+Lookup example: mssql_read_records {"entity": "dbo_Cycle_Count", "filter": "Counted_On ge 2026-01-01T00:00:00Z"}
+Update example: mssql_update_record {"entity": "dbo_Cycle_Count", "keys": {"Count": 901}, "fields": {"Counted_Quantity": 14}}
+New row example: mssql_create_record {"entity": "dbo_Cycle_Count", "data": {"Stock_Id": "ACM-BAR-2", "Place": "R-12", "Counted_On": "2026-01-31", "Counted_By": "DOEP", "System_Quantity": 15, "Counted_Quantity": 14}}
+
+=== Material_Issue ===
+Holds: Stock handed out to jobs, one row per issue: the job, the stock id, the lot, how much was cut or issued, the day and who issued it. What people mean by "how much bar went to that job", "was material pulled for it", "material is checked".
+Where: MCP "mssql" (Data API builder), entity dbo_Material_Issue. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Issue (whole number; numbered by the database).
+Columns:
+- Issue: int, the key. Numbered for you: never give it in a new row.
+- Job: int.
+- Stock_Id: text.
+- Lot: text or empty.
+- Issued_Quantity: decimal.
+- Issued_On: date.
+- Issued_By: text. Employee code.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Material_Issue, never Material_Issue.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read what a job drew with Job eq <number>.
+Lookup example: mssql_read_records {"entity": "dbo_Material_Issue", "filter": "Job eq 1234567"}
+Update example: mssql_update_record {"entity": "dbo_Material_Issue", "keys": {"Issue": 901}, "fields": {"Issued_Quantity": 6}}
+New row example: mssql_create_record {"entity": "dbo_Material_Issue", "data": {"Job": 1234567, "Stock_Id": "ACM-BAR-2", "Issued_Quantity": 6, "Issued_On": "2026-01-31", "Issued_By": "DOEP"}}
+
+=== Scrap_Ticket ===
+Holds: Scrapped parts, one row per ticket: the job, the step it happened at, how many pieces, the cause (setup error, tool break, material) and who wrote it up. What people mean by "scrap rate", "we scrapped twelve", "setup errors".
+Where: MCP "mssql" (Data API builder), entity dbo_Scrap_Ticket. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Scrap_Ticket (whole number; numbered by the database).
+Columns:
+- Scrap_Ticket: int, the key. Numbered for you: never give it in a new row.
+- Job: int.
+- At_Station: text.
+- Scrapped_Pieces: int.
+- Cause: text, one of Setup, Tool, Material, Program, Handling, Other.
+- Written_By: text. Employee code.
+- Written_On: date.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Scrap_Ticket, never Scrap_Ticket.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- A month's scrap: Written_On ge the first and lt the first of the next month.
+Lookup example: mssql_read_records {"entity": "dbo_Scrap_Ticket", "filter": "Written_On ge 2026-01-01T00:00:00Z and Written_On lt 2026-02-01T00:00:00Z"}
+Update example: mssql_update_record {"entity": "dbo_Scrap_Ticket", "keys": {"Scrap_Ticket": 901}, "fields": {"Cause": "Setup"}}
+New row example: mssql_create_record {"entity": "dbo_Scrap_Ticket", "data": {"Job": 1234567, "At_Station": "MILL 9", "Scrapped_Pieces": 4, "Cause": "Tool", "Written_By": "DOEP", "Written_On": "2026-01-31"}}
+
+=== Remnant ===
+Holds: Usable offcuts kept after a job, one row per piece: the alloy, the size, the length left, where it is stored and the lot it came from. What people mean by "is there a drop we can use", "remnants", "short ends".
+Where: MCP "mssql" (Data API builder), entity dbo_Remnant. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Remnant (whole number; numbered by the database).
+Columns:
+- Remnant: int, the key. Numbered for you: never give it in a new row.
+- Alloy: text.
+- Size: text.
+- Length_In: decimal.
+- Stored_At: text.
+- From_Lot: text or empty.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Remnant, never Remnant.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Find offcuts of an alloy with Alloy eq '<alloy>'.
+Lookup example: mssql_read_records {"entity": "dbo_Remnant", "filter": "Alloy eq '6061'"}
+Update example: mssql_update_record {"entity": "dbo_Remnant", "keys": {"Remnant": 901}, "fields": {"Length_In": 11.5}}
+New row example: mssql_create_record {"entity": "dbo_Remnant", "data": {"Alloy": "6061", "Size": "2 in round", "Length_In": 14, "Stored_At": "R-12"}}
+
+=== Shop_Supply ===
+Holds: Consumables the shop runs on, one row per item: coolant concentrate, way oil, gloves, rags, deburr wheels, floor mats. For each: the reorder point, the usual order quantity, who we buy it from and how many are on the shelf. What people mean by "we are low on", "reorder the", "the new coolant", "shop supplies".
+Where: MCP "mssql" (Data API builder), entity dbo_Shop_Supply. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Supply (text; a short code for the item).
+Columns:
+- Supply: text, the key.
+- Supply_Title: text.
+- Reorder_Point: decimal.
+- Order_Quantity: decimal.
+- Usual_Supplier: text. The vendor's code.
+- On_Shelf: decimal.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Shop_Supply, never Shop_Supply.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Items to reorder: read the table and compare On_Shelf with Reorder_Point.
+Lookup example: mssql_read_records {"entity": "dbo_Shop_Supply", "filter": "Supply eq 'GLOVE-L'"}
+Update example: mssql_update_record {"entity": "dbo_Shop_Supply", "keys": {"Supply": "GLOVE-L"}, "fields": {"On_Shelf": 6}}
+
+=== Routing ===
+Holds: The standard way to make each part, one row per part and revision: the planned list of steps is kept under it, with who wrote it and when it was last changed. This is the plan for the part, not the progress of any one job. What people mean by "the router", "how do we normally run that part", "the standard routing".
+Where: MCP "mssql" (Data API builder), entity dbo_Routing. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Routing (whole number; numbered by the database).
+Columns:
+- Routing: int, the key.
+- Part_Number: text.
+- Revision: text.
+- Written_By: text. Employee code.
+- Last_Changed: date.
+- Released: yes/no (true or false).
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Routing, never Routing.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Find a part's routing with Part_Number eq '<id>' and Released eq true.
+Lookup example: mssql_read_records {"entity": "dbo_Routing", "filter": "Part_Number eq 'ACM-PIN-01' and Released eq true"}
+Update example: mssql_update_record {"entity": "dbo_Routing", "keys": {"Routing": 901}, "fields": {"Released": true}}
+
+=== Routing_Step ===
+Holds: The planned steps of a part's standard routing, one row per step: the routing, the step number, the kind of station, the standard setup time and the standard run time per piece. Planned times for the part in general; where a particular job stands is not here. What people mean by "standard run time", "how long should setup take", "cycle time per piece".
+Where: MCP "mssql" (Data API builder), entity dbo_Routing_Step. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Routing_Step (whole number; numbered by the database).
+Columns:
+- Routing_Step: int, the key.
+- Routing: int.
+- Step_Number: int.
+- Station_Kind: text.
+- Setup_Minutes: decimal.
+- Run_Minutes_Each: decimal.
+- Instructions: text or empty.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Routing_Step, never Routing_Step.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read a routing's steps with Routing eq <number>, sorted by Step_Number.
+Lookup example: mssql_read_records {"entity": "dbo_Routing_Step", "filter": "Routing eq 640"}
+Update example: mssql_update_record {"entity": "dbo_Routing_Step", "keys": {"Routing_Step": 901}, "fields": {"Run_Minutes_Each": 2.4}}
+
+=== Bill_Of_Material ===
+Holds: What goes into each part, one row per component: the finished part, the stock or purchased item it is made from, and how much of it one piece takes. What people mean by "what bar is it made from", "how much stock per piece", "the BOM".
+Where: MCP "mssql" (Data API builder), entity dbo_Bill_Of_Material. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: BOM_Line (whole number; numbered by the database).
+Columns:
+- BOM_Line: int, the key.
+- Parent_Part: text.
+- Component: text.
+- Quantity_Per: decimal.
+- Unit: text.
+- Scrap_Allowance_Percent: decimal or empty.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Bill_Of_Material, never Bill_Of_Material.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read what a part is made from with Parent_Part eq '<id>'.
+Lookup example: mssql_read_records {"entity": "dbo_Bill_Of_Material", "filter": "Parent_Part eq 'ACM-PIN-01'"}
+Update example: mssql_update_record {"entity": "dbo_Bill_Of_Material", "keys": {"BOM_Line": 901}, "fields": {"Quantity_Per": 0.42}}
+
+=== Drawing ===
+Holds: Customer prints and our own drawings, one row per drawing and revision: the drawing number, the revision letter, the part it is for, the day we received it and where the file is. What people mean by "the print", "which rev are we building to", "the latest drawing".
+Where: MCP "mssql" (Data API builder), entity dbo_Drawing. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Drawing (whole number; numbered by the database).
+Columns:
+- Drawing: int, the key. Numbered for you: never give it in a new row.
+- Drawing_Number: text.
+- Revision: text.
+- Part_Number: text.
+- Received_On: date.
+- File_Path: text.
+- Current: yes/no (true or false).
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Drawing, never Drawing.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- The revision to build to is the row with Current eq true.
+Lookup example: mssql_read_records {"entity": "dbo_Drawing", "filter": "Part_Number eq 'ACM-PIN-01' and Current eq true"}
+Update example: mssql_update_record {"entity": "dbo_Drawing", "keys": {"Drawing": 901}, "fields": {"Current": false}}
+New row example: mssql_create_record {"entity": "dbo_Drawing", "data": {"Drawing_Number": "D-4410", "Revision": "C", "Part_Number": "ACM-PIN-01", "Received_On": "2026-01-31", "File_Path": "prints/D-4410-C.pdf", "Current": true}}
+
+=== Engineering_Change ===
+Holds: Change notices, one row each: the part, what changes (a dimension, a material, a finish), who asked for it, the day it takes effect and whether jobs in process are affected. What people mean by "the ECN", "they changed the print", "does the change hit parts already cut".
+Where: MCP "mssql" (Data API builder), entity dbo_Engineering_Change. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Change_Notice (whole number; our ECN number).
+Columns:
+- Change_Notice: int, the key.
+- Part_Number: text.
+- What_Changes: text.
+- Requested_By: text.
+- Effective_On: date.
+- Affects_Work_In_Process: yes/no (true or false).
+- Approved: yes/no (true or false).
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Engineering_Change, never Engineering_Change.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Open changes are Approved eq false.
+Lookup example: mssql_read_records {"entity": "dbo_Engineering_Change", "filter": "Part_Number eq 'ACM-PIN-01'"}
+Update example: mssql_update_record {"entity": "dbo_Engineering_Change", "keys": {"Change_Notice": 901}, "fields": {"Approved": true}}
+New row example: mssql_create_record {"entity": "dbo_Engineering_Change", "data": {"Part_Number": "ACM-PIN-01", "What_Changes": "Bore tolerance tightened", "Requested_By": "Customer", "Effective_On": "2026-02-15", "Affects_Work_In_Process": false, "Approved": false}}
+
+=== NC_Program ===
+Holds: CNC programs, one row per program: the program number, the part and step it is for, the machine it was proved out on, who wrote it and whether it is released to the floor. What people mean by "the program", "is the program proven", "which program runs that part".
+Where: MCP "mssql" (Data API builder), entity dbo_NC_Program. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Program (text; the program number on the control).
+Columns:
+- Program: text, the key.
+- Part_Number: text.
+- For_Step: int.
+- Proved_On_Machine: text.
+- Programmer: text. Employee code.
+- Released: yes/no (true or false).
+- Last_Edit: date.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_NC_Program, never NC_Program.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- The program number is text and is quoted: Program eq 'O4410'.
+Lookup example: mssql_read_records {"entity": "dbo_NC_Program", "filter": "Part_Number eq 'ACM-PIN-01'"}
+Update example: mssql_update_record {"entity": "dbo_NC_Program", "keys": {"Program": "X-1"}, "fields": {"Released": true}}
+
+=== Setup_Sheet ===
+Holds: Setup instructions, one row per part and step: the fixture, the tools and offsets, the workholding and notes from the last setup. What people mean by "the setup sheet", "how was it set up last time", "which vise and stops".
+Where: MCP "mssql" (Data API builder), entity dbo_Setup_Sheet. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Setup_Sheet (whole number; numbered by the database).
+Columns:
+- Setup_Sheet: int, the key.
+- Part_Number: text.
+- For_Step: int.
+- Fixture: text or empty.
+- Tool_List: text.
+- Setup_Notes: text.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Setup_Sheet, never Setup_Sheet.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Find a part's sheets with Part_Number eq '<id>'.
+Lookup example: mssql_read_records {"entity": "dbo_Setup_Sheet", "filter": "Part_Number eq 'ACM-PIN-01'"}
+Update example: mssql_update_record {"entity": "dbo_Setup_Sheet", "keys": {"Setup_Sheet": 901}, "fields": {"Setup_Notes": "Indicate the back jaw first"}}
+
+=== Fixture ===
+Holds: Fixtures and soft jaws we have built, one row each: the fixture's number, the part it holds, where it is stored and its condition. What people mean by "the assembly fixtures", "where are the soft jaws for that part", "is the fixture still good".
+Where: MCP "mssql" (Data API builder), entity dbo_Fixture. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Fixture (text; the number stamped on the fixture).
+Columns:
+- Fixture: text, the key.
+- Holds_Part: text.
+- Stored_At: text.
+- Condition: text, one of Good, Worn, Rework, Scrapped.
+- Built_On: date.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Fixture, never Fixture.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Find a part's fixtures with Holds_Part eq '<id>'.
+Lookup example: mssql_read_records {"entity": "dbo_Fixture", "filter": "Holds_Part eq 'ACM-PIN-01'"}
+Update example: mssql_update_record {"entity": "dbo_Fixture", "keys": {"Fixture": "X-1"}, "fields": {"Condition": "Worn"}}
+
+=== Part_Revision ===
+Holds: The revision history of each part number, one row per revision: the part, the revision letter, the day it became current and a line on what changed. What people mean by "what rev is current", "when did rev C come in", "what changed between revs".
+Where: MCP "mssql" (Data API builder), entity dbo_Part_Revision. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: Part_Revision (whole number; numbered by the database).
+Columns:
+- Part_Revision: int, the key.
+- Part_Number: text.
+- Revision: text.
+- Current_From: date.
+- Change_Summary: text.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Part_Revision, never Part_Revision.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- The current revision is the newest Current_From.
+Lookup example: mssql_read_records {"entity": "dbo_Part_Revision", "filter": "Part_Number eq 'ACM-PIN-01'"}
+Changes: not accepted here.
+
+=== Cutting_Tool ===
+Holds: The tool crib, one row per kind of cutting tool: end mills, drills, taps, inserts, saw blades. For each: the size and grade, how many are in the crib, the minimum to keep and the supplier's number. What people mean by "are we out of half-inch end mills", "inserts for the turning center", "the tool crib".
+Where: MCP "mssql" (Data API builder), entity dbo_Cutting_Tool. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Tool (text; the crib's id for the tool).
+Columns:
+- Tool: text, the key.
+- Tool_Title: text.
+- Size_Grade: text.
+- In_Crib: int.
+- Minimum: int.
+- Supplier_Number: text or empty.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Cutting_Tool, never Cutting_Tool.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Tools to reorder: read the table and compare In_Crib with Minimum.
+Lookup example: mssql_read_records {"entity": "dbo_Cutting_Tool", "filter": "Tool eq 'EM-500-4F'"}
+Update example: mssql_update_record {"entity": "dbo_Cutting_Tool", "keys": {"Tool": "EM-500-4F"}, "fields": {"In_Crib": 8}}
+
+=== Tool_Checkout ===
+Holds: Who took what from the tool crib, one row per checkout: the tool, the person, the job it was for, the day taken and the day returned. What people mean by "who has the reamer", "signed out to", "did he bring it back".
+Where: MCP "mssql" (Data API builder), entity dbo_Tool_Checkout. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Checkout (whole number; numbered by the database).
+Columns:
+- Checkout: int, the key. Numbered for you: never give it in a new row.
+- Tool: text.
+- Taken_By: text. Employee code.
+- For_Job: int or empty.
+- Taken_On: date.
+- Returned_On: date or empty.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Tool_Checkout, never Tool_Checkout.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Tools still out have Returned_On empty.
+Lookup example: mssql_read_records {"entity": "dbo_Tool_Checkout", "filter": "Tool eq 'EM-500-4F'"}
+Update example: mssql_update_record {"entity": "dbo_Tool_Checkout", "keys": {"Checkout": 901}, "fields": {"Returned_On": "2026-01-31"}}
+New row example: mssql_create_record {"entity": "dbo_Tool_Checkout", "data": {"Tool": "EM-500-4F", "Taken_By": "DOEP", "Taken_On": "2026-01-31"}}
+
+=== Tool_Life ===
+Holds: How long tools last, one row per tool change: the machine, the tool position, the tool, the pieces it cut before it was changed and why it was changed (worn, broke, scheduled). What people mean by "how many parts per insert", "the tool broke", "tool life on that job".
+Where: MCP "mssql" (Data API builder), entity dbo_Tool_Life. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Tool_Change (whole number; numbered by the database).
+Columns:
+- Tool_Change: int, the key. Numbered for you: never give it in a new row.
+- Machine: text.
+- Position: int.
+- Tool: text.
+- Pieces_Cut: int.
+- Changed_Because: text, one of Worn, Broke, Scheduled.
+- Changed_On: date.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Tool_Life, never Tool_Life.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read a machine's tool changes with Machine eq '<name>'.
+Lookup example: mssql_read_records {"entity": "dbo_Tool_Life", "filter": "Machine eq 'MILL 9'"}
+Update example: mssql_update_record {"entity": "dbo_Tool_Life", "keys": {"Tool_Change": 901}, "fields": {"Changed_Because": "Broke"}}
+New row example: mssql_create_record {"entity": "dbo_Tool_Life", "data": {"Machine": "MILL 9", "Position": 4, "Tool": "EM-500-4F", "Pieces_Cut": 310, "Changed_Because": "Worn", "Changed_On": "2026-01-31"}}
+
+=== Tool_Regrind ===
+Holds: Tools and blades sent out for sharpening, one row per batch: what was sent, the regrind shop, the day it went, the day it is due back and the cost. What people mean by "the old blade goes back for resharpening", "out for regrind", "when are the drills back".
+Where: MCP "mssql" (Data API builder), entity dbo_Tool_Regrind. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Regrind (whole number; numbered by the database).
+Columns:
+- Regrind: int, the key. Numbered for you: never give it in a new row.
+- What_Was_Sent: text.
+- Regrind_Shop: text. The vendor's code.
+- Sent_On: date.
+- Due_Back: date.
+- Returned: yes/no (true or false).
+- Cost: decimal or empty.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Tool_Regrind, never Tool_Regrind.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Batches still out are Returned eq false.
+Lookup example: mssql_read_records {"entity": "dbo_Tool_Regrind", "filter": "Returned eq false"}
+Update example: mssql_update_record {"entity": "dbo_Tool_Regrind", "keys": {"Regrind": 901}, "fields": {"Returned": true}}
+New row example: mssql_create_record {"entity": "dbo_Tool_Regrind", "data": {"What_Was_Sent": "Six 1/2 in drills", "Regrind_Shop": "ACME", "Sent_On": "2026-01-31", "Due_Back": "2026-02-10", "Returned": false}}
+
+=== Gage ===
+Holds: The gage master list quality keeps, one row per measuring instrument: micrometers, calipers, height gages, thread gages, the CMM. For each: the serial number, its range, who it is issued to and how often it must be calibrated. What people mean by "the mic", "whose calipers are these", "is that gage on the list".
+Where: MCP "mssql" (Data API builder), entity dbo_Gage. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Gage (text; the id etched on the instrument).
+Columns:
+- Gage: text, the key.
+- Gage_Title: text.
+- Serial_Number: text.
+- Range: text.
+- Issued_To: text or empty. Employee code.
+- Calibration_Interval_Months: int.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Gage, never Gage.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- The id is text and is quoted: Gage eq 'MIC-014'.
+Lookup example: mssql_read_records {"entity": "dbo_Gage", "filter": "Gage eq 'MIC-014'"}
+Update example: mssql_update_record {"entity": "dbo_Gage", "keys": {"Gage": "MIC-014"}, "fields": {"Issued_To": "DOEP"}}
+
+=== Gage_Calibration ===
+Holds: Calibration results, one row each time an instrument was checked: the instrument, the day, who did it or which lab, whether it passed, and the day the next calibration is due. What people mean by "until the gauge is recalibrated", "is it out of calibration", "when is calibration due".
+Where: MCP "mssql" (Data API builder), entity dbo_Gage_Calibration. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Calibration (whole number; numbered by the database).
+Columns:
+- Calibration: int, the key. Numbered for you: never give it in a new row.
+- Gage: text.
+- Calibrated_On: date.
+- Done_By: text.
+- Result: text, one of Pass, Adjusted, Fail.
+- Next_Due: date.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Gage_Calibration, never Gage_Calibration.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Instruments overdue: Next_Due lt today.
+Lookup example: mssql_read_records {"entity": "dbo_Gage_Calibration", "filter": "Next_Due lt 2026-01-31T00:00:00Z"}
+Update example: mssql_update_record {"entity": "dbo_Gage_Calibration", "keys": {"Calibration": 901}, "fields": {"Result": "Pass"}}
+New row example: mssql_create_record {"entity": "dbo_Gage_Calibration", "data": {"Gage": "MIC-014", "Calibrated_On": "2026-01-31", "Done_By": "Acme Cal Lab", "Result": "Pass", "Next_Due": "2026-07-31"}}
+
+=== Inspection_Report ===
+Holds: Measured results, one row per inspection of a lot: the job, the step inspected, how many pieces were checked, how many passed and failed, who inspected and the day. What people mean by "did it pass inspection", "how many failed at final", "the inspection report".
+Where: MCP "mssql" (Data API builder), entity dbo_Inspection_Report. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Inspection_Report (whole number; numbered by the database).
+Columns:
+- Inspection_Report: int, the key. Numbered for you: never give it in a new row.
+- Job: int.
+- Inspected_At: text.
+- Pieces_Checked: int.
+- Pieces_Failed: int.
+- Inspector: text. Employee code.
+- Inspected_On: date.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Inspection_Report, never Inspection_Report.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read a job's results with Job eq <number>.
+Lookup example: mssql_read_records {"entity": "dbo_Inspection_Report", "filter": "Job eq 1234567"}
+Update example: mssql_update_record {"entity": "dbo_Inspection_Report", "keys": {"Inspection_Report": 901}, "fields": {"Pieces_Failed": 2}}
+New row example: mssql_create_record {"entity": "dbo_Inspection_Report", "data": {"Job": 1234567, "Inspected_At": "Final", "Pieces_Checked": 32, "Pieces_Failed": 0, "Inspector": "DOEP", "Inspected_On": "2026-01-31"}}
+
+=== First_Article ===
+Holds: First article inspections, one row each: the part and revision, the job it was taken from, whether every dimension passed, who signed it and whether the customer has approved it. What people mean by "the first article", "FAI", "are we cleared to run the rest".
+Where: MCP "mssql" (Data API builder), entity dbo_First_Article. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: First_Article (whole number; numbered by the database).
+Columns:
+- First_Article: int, the key. Numbered for you: never give it in a new row.
+- Part_Number: text.
+- Revision: text.
+- Job: int.
+- All_In_Tolerance: yes/no (true or false).
+- Signed_By: text. Employee code.
+- Customer_Approved: yes/no (true or false).
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_First_Article, never First_Article.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Find a part's first articles with Part_Number eq '<id>'.
+Lookup example: mssql_read_records {"entity": "dbo_First_Article", "filter": "Part_Number eq 'ACM-PIN-01'"}
+Update example: mssql_update_record {"entity": "dbo_First_Article", "keys": {"First_Article": 901}, "fields": {"Customer_Approved": true}}
+New row example: mssql_create_record {"entity": "dbo_First_Article", "data": {"Part_Number": "ACM-PIN-01", "Revision": "C", "Job": 1234567, "All_In_Tolerance": true, "Signed_By": "DOEP", "Customer_Approved": false}}
+
+=== Nonconformance ===
+Holds: Nonconformance reports, one row per NCR: the job and part, what is wrong (the burr problem, an oversize bore), how many pieces, where it was found and what was decided. What people mean by "the NCR", "the burr problem", "rejected parts", "what did we do with the bad ones".
+Where: MCP "mssql" (Data API builder), entity dbo_Nonconformance. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: NCR (whole number; our NCR number).
+Columns:
+- NCR: int, the key.
+- Job: int.
+- Part_Number: text.
+- Defect: text.
+- Pieces_Affected: int.
+- Found_At: text.
+- Decision: text, one of Open, Use as is, Rework, Scrap, Return to vendor.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Nonconformance, never Nonconformance.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Open reports are Decision eq 'Open'.
+Lookup example: mssql_read_records {"entity": "dbo_Nonconformance", "filter": "Decision eq 'Open'"}
+Update example: mssql_update_record {"entity": "dbo_Nonconformance", "keys": {"NCR": 901}, "fields": {"Decision": "Rework"}}
+New row example: mssql_create_record {"entity": "dbo_Nonconformance", "data": {"Job": 1234567, "Part_Number": "ACM-PIN-01", "Defect": "Burr on cross hole", "Pieces_Affected": 40, "Found_At": "Final", "Decision": "Open"}}
+
+=== Corrective_Action ===
+Holds: Corrective actions, one row each: the problem it answers, the root cause found, the fix, who owns it, the day it is due and whether the fix was checked and held. What people mean by "the corrective action", "root cause", "what are we doing so it does not happen again".
+Where: MCP "mssql" (Data API builder), entity dbo_Corrective_Action. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Corrective_Action (whole number; numbered by the database).
+Columns:
+- Corrective_Action: int, the key. Numbered for you: never give it in a new row.
+- Answers_NCR: int or empty.
+- Root_Cause: text.
+- Fix: text.
+- Owner: text. Employee code.
+- Due_On: date.
+- Verified: yes/no (true or false).
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Corrective_Action, never Corrective_Action.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Actions still open are Verified eq false.
+Lookup example: mssql_read_records {"entity": "dbo_Corrective_Action", "filter": "Verified eq false"}
+Update example: mssql_update_record {"entity": "dbo_Corrective_Action", "keys": {"Corrective_Action": 901}, "fields": {"Verified": true}}
+New row example: mssql_create_record {"entity": "dbo_Corrective_Action", "data": {"Root_Cause": "No deburr step on the router", "Fix": "Add deburr after milling", "Owner": "DOEP", "Due_On": "2026-02-28", "Verified": false}}
+
+=== Material_Review ===
+Holds: Material review board decisions, one row per lot reviewed: the lot or NCR, who sat on the review, the decision and any customer sign-off needed. What people mean by "MRB", "the review board decided", "waiting on disposition".
+Where: MCP "mssql" (Data API builder), entity dbo_Material_Review. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: Review_Decision (whole number; numbered by the database).
+Columns:
+- Review_Decision: int, the key.
+- NCR: int.
+- Reviewed_On: date.
+- Reviewers: text.
+- Disposition: text.
+- Customer_Signoff_Needed: yes/no (true or false).
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Material_Review, never Material_Review.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Find a report's decision with NCR eq <number>.
+Lookup example: mssql_read_records {"entity": "dbo_Material_Review", "filter": "NCR eq 5101"}
+Changes: not accepted here.
+
+=== Cert_Of_Conformance ===
+Holds: Certificates sent with shipments, one row per certificate: the shipment, the part and lot, who signed it, and whether material certs and plating certs were attached. What people mean by "the C of C", "did the paperwork go with it", "send them a copy of the certs".
+Where: MCP "mssql" (Data API builder), entity dbo_Cert_Of_Conformance. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Certificate (whole number; numbered by the database).
+Columns:
+- Certificate: int, the key. Numbered for you: never give it in a new row.
+- Shipment: int.
+- Part_Number: text.
+- Lot: text or empty.
+- Signed_By: text. Employee code.
+- Material_Certs_Attached: yes/no (true or false).
+- Issued_On: date.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Cert_Of_Conformance, never Cert_Of_Conformance.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- A certificate is the paper that went out; whether a job calls for certs at all is on the job.
+Lookup example: mssql_read_records {"entity": "dbo_Cert_Of_Conformance", "filter": "Shipment eq 4001"}
+Update example: mssql_update_record {"entity": "dbo_Cert_Of_Conformance", "keys": {"Certificate": 901}, "fields": {"Material_Certs_Attached": true}}
+New row example: mssql_create_record {"entity": "dbo_Cert_Of_Conformance", "data": {"Shipment": 4001, "Part_Number": "ACM-PIN-01", "Signed_By": "DOEP", "Material_Certs_Attached": true, "Issued_On": "2026-01-31"}}
+
+=== Inspection_Plan ===
+Holds: What to check on each part, one row per characteristic: the dimension or feature, its tolerance, the instrument to use and how many pieces to sample. What people mean by "what do we check on that part", "the sampling plan", "which dimensions are critical".
+Where: MCP "mssql" (Data API builder), entity dbo_Inspection_Plan. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Plan_Line (whole number; numbered by the database).
+Columns:
+- Plan_Line: int, the key.
+- Part_Number: text.
+- Characteristic: text.
+- Tolerance: text.
+- Instrument: text.
+- Sample_Size: text.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Inspection_Plan, never Inspection_Plan.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read a part's plan with Part_Number eq '<id>'.
+Lookup example: mssql_read_records {"entity": "dbo_Inspection_Plan", "filter": "Part_Number eq 'ACM-PIN-01'"}
+Update example: mssql_update_record {"entity": "dbo_Inspection_Plan", "keys": {"Plan_Line": 901}, "fields": {"Sample_Size": "1 in 10"}}
+
+=== Audit ===
+Holds: Audits, one row each: internal audits, the registrar's ISO audit, a customer's audit of us. For each: the day, who audited, the area covered, the number of findings and whether they are closed. What people mean by "the audit", "audit findings", "the customer is coming to audit us".
+Where: MCP "mssql" (Data API builder), entity dbo_Audit. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Audit (whole number; numbered by the database).
+Columns:
+- Audit: int, the key. Numbered for you: never give it in a new row.
+- Audit_Date: date.
+- Auditor: text.
+- Area_Covered: text.
+- Findings: int.
+- Findings_Closed: yes/no (true or false).
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Audit, never Audit.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Audits with open findings are Findings_Closed eq false.
+Lookup example: mssql_read_records {"entity": "dbo_Audit", "filter": "Findings_Closed eq false"}
+Update example: mssql_update_record {"entity": "dbo_Audit", "keys": {"Audit": 901}, "fields": {"Findings_Closed": true}}
+New row example: mssql_create_record {"entity": "dbo_Audit", "data": {"Audit_Date": "2026-01-31", "Auditor": "Internal", "Area_Covered": "Receiving", "Findings": 1, "Findings_Closed": false}}
+
+=== Customer_Deviation ===
+Holds: Deviations a customer has allowed, one row each: the part, what they agreed to accept off print, for how many pieces or until what date, and who at the customer approved it. What people mean by "they gave us a waiver", "deviation request", "they will accept them as is".
+Where: MCP "mssql" (Data API builder), entity dbo_Customer_Deviation. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Deviation (whole number; numbered by the database).
+Columns:
+- Deviation: int, the key. Numbered for you: never give it in a new row.
+- Customer: text. The customer's code.
+- Part_Number: text.
+- What_Is_Allowed: text.
+- Limit: text. Pieces or a date.
+- Approved_By_Customer: text.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Customer_Deviation, never Customer_Deviation.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Find a part's waivers with Part_Number eq '<id>'.
+Lookup example: mssql_read_records {"entity": "dbo_Customer_Deviation", "filter": "Part_Number eq 'ACM-PIN-01'"}
+Update example: mssql_update_record {"entity": "dbo_Customer_Deviation", "keys": {"Deviation": 901}, "fields": {"Limit": "Next 500 pieces"}}
+New row example: mssql_create_record {"entity": "dbo_Customer_Deviation", "data": {"Customer": "ACME", "Part_Number": "ACM-PIN-01", "What_Is_Allowed": "Bore +0.001 over", "Limit": "This lot", "Approved_By_Customer": "Pat Doe"}}
+
+=== Schedule_Slot ===
+Holds: The dispatch board, one row per planned run: which job is planned on which machine, the planned start and finish, and its place in that machine's queue. A plan made by the scheduler, redone every morning. What people mean by "what is next on that machine", "can we move it ahead", "the schedule", "when will it get on the machine".
+Where: MCP "mssql" (Data API builder), entity dbo_Schedule_Slot. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Slot (whole number; numbered by the database).
+Columns:
+- Slot: int, the key.
+- Machine: text.
+- Job: int.
+- Queue_Position: int.
+- Planned_Start: date and time.
+- Planned_Finish: date and time.
+- Locked: yes/no (true or false).
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Schedule_Slot, never Schedule_Slot.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read a machine's queue with Machine eq '<name>', sorted by Queue_Position.
+Lookup example: mssql_read_records {"entity": "dbo_Schedule_Slot", "filter": "Machine eq 'MILL 9'"}
+Update example: mssql_update_record {"entity": "dbo_Schedule_Slot", "keys": {"Slot": 901}, "fields": {"Queue_Position": 1}}
+
+=== Machine_Downtime ===
+Holds: The downtime log, one row per stoppage after it is over: the machine, when it stopped, when it ran again, the minutes lost and the cause code. A history for reports; whether a machine is up or down at this moment is kept on the machine's own row. What people mean by "how much downtime did we have last month", "how long was it down".
+Where: MCP "mssql" (Data API builder), entity dbo_Machine_Downtime. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: Downtime (whole number; numbered by the database).
+Columns:
+- Downtime: int, the key.
+- Machine: text.
+- Stopped_At: date and time.
+- Restarted_At: date and time.
+- Minutes_Lost: int.
+- Cause_Code: text, one of Breakdown, Setup, No operator, No material, Planned.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Machine_Downtime, never Machine_Downtime.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- A month's downtime: Stopped_At ge the first and lt the first of the next month.
+Lookup example: mssql_read_records {"entity": "dbo_Machine_Downtime", "filter": "Machine eq 'MILL 9' and Stopped_At ge 2026-01-01T00:00:00Z"}
+Changes: not accepted here.
+
+=== Production_Count ===
+Holds: Pieces made, one row per job, machine and shift: good pieces, scrapped pieces and the shift they were made on. What people mean by "how many did second shift make", "how many are done so far", "pieces per shift".
+Where: MCP "mssql" (Data API builder), entity dbo_Production_Count. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Count_Row (whole number; numbered by the database).
+Columns:
+- Count_Row: int, the key. Numbered for you: never give it in a new row.
+- Job: int.
+- Machine: text.
+- Shift_Date: date.
+- Shift: text.
+- Good_Pieces: int.
+- Scrap_Pieces: int.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Production_Count, never Production_Count.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read a job's counts with Job eq <number>; total made is the sum of Good_Pieces.
+Lookup example: mssql_read_records {"entity": "dbo_Production_Count", "filter": "Job eq 1234567"}
+Update example: mssql_update_record {"entity": "dbo_Production_Count", "keys": {"Count_Row": 901}, "fields": {"Good_Pieces": 140}}
+New row example: mssql_create_record {"entity": "dbo_Production_Count", "data": {"Job": 1234567, "Machine": "MILL 9", "Shift_Date": "2026-01-31", "Shift": "First", "Good_Pieces": 140, "Scrap_Pieces": 2}}
+
+=== Labor_Rate ===
+Holds: Costing rates, one row per kind of station: the shop rate per hour we cost and quote at, the overhead rate and the day the rates took effect. What people mean by "the shop rate", "what do we charge per machine hour", "overhead rate".
+Where: MCP "mssql" (Data API builder), entity dbo_Labor_Rate. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Rate_Row (whole number; numbered by the database).
+Columns:
+- Rate_Row: int, the key.
+- Station_Kind: text.
+- Shop_Rate: decimal. Dollars a machine hour.
+- Overhead_Rate: decimal.
+- Effective_From: date.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Labor_Rate, never Labor_Rate.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- The rate in force is the newest Effective_From.
+Lookup example: mssql_read_records {"entity": "dbo_Labor_Rate", "filter": "Station_Kind eq 'Mill'"}
+Update example: mssql_update_record {"entity": "dbo_Labor_Rate", "keys": {"Rate_Row": 901}, "fields": {"Shop_Rate": 92}}
+
+=== Shift ===
+Holds: The shifts the plant runs, one row each: first, second, weekend. For each: the start and end time, the break times, the supervisor and whether the shift is running at present. What people mean by "second shift", "what time does first shift start", "who is the second shift lead".
+Where: MCP "mssql" (Data API builder), entity dbo_Shift. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Shift (text; the shift's short code).
+Columns:
+- Shift: text, the key.
+- Shift_Title: text.
+- Starts: text.
+- Ends: text.
+- Supervisor: text. Employee code.
+- Running: yes/no (true or false).
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Shift, never Shift.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- The code is text and is quoted: Shift eq 'S2'.
+Lookup example: mssql_read_records {"entity": "dbo_Shift", "filter": "Shift eq 'S2'"}
+Update example: mssql_update_record {"entity": "dbo_Shift", "keys": {"Shift": "S2"}, "fields": {"Running": true}}
+
+=== Job_Cost ===
+Holds: What each job cost us, one row per job after it closes: material dollars, labor dollars, outside processing, total cost, what we billed and the margin. What people mean by "did we make money on it", "the margin on that job", "we lose money on every one of those".
+Where: MCP "mssql" (Data API builder), entity dbo_Job_Cost. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: Job_Cost (whole number; numbered by the database).
+Columns:
+- Job_Cost: int, the key.
+- Job: int.
+- Material_Dollars: decimal.
+- Labor_Dollars: decimal.
+- Outside_Dollars: decimal.
+- Billed_Dollars: decimal.
+- Margin_Percent: decimal.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Job_Cost, never Job_Cost.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read one job's cost with Job eq <number>.
+Lookup example: mssql_read_records {"entity": "dbo_Job_Cost", "filter": "Job eq 1234567"}
+Changes: not accepted here.
+
+=== Traveler ===
+Holds: The paper that follows a job around the floor, one row per printed traveler: the job, the revision of the print it was printed against, the day printed, who printed it and whether it was reprinted after a change. What people mean by "the traveler", "reprint the paperwork", "the job packet".
+Where: MCP "mssql" (Data API builder), entity dbo_Traveler. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Traveler (whole number; numbered by the database).
+Columns:
+- Traveler: int, the key. Numbered for you: never give it in a new row.
+- Job: int.
+- Print_Revision: text.
+- Printed_On: date.
+- Printed_By: text. Employee code.
+- Reprint: yes/no (true or false).
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Traveler, never Traveler.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Find a job's packets with Job eq <number>.
+Lookup example: mssql_read_records {"entity": "dbo_Traveler", "filter": "Job eq 1234567"}
+Update example: mssql_update_record {"entity": "dbo_Traveler", "keys": {"Traveler": 901}, "fields": {"Reprint": true}}
+New row example: mssql_create_record {"entity": "dbo_Traveler", "data": {"Job": 1234567, "Print_Revision": "C", "Printed_On": "2026-01-31", "Printed_By": "DOEP", "Reprint": false}}
+
+=== PM_Schedule ===
+Holds: Planned upkeep, one row per recurring task: the machine or vehicle, the task (grease the ways, change filters, the yearly inspection), how often it is due, the day it was last done and the day it is next due. The plan only: a fault or a repair that was written up is a ticket somewhere else. What people mean by "when is the next PM", "preventive maintenance", "is it overdue for service".
+Where: MCP "mssql" (Data API builder), entity dbo_PM_Schedule. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: PM_Task (whole number; numbered by the database).
+Columns:
+- PM_Task: int, the key.
+- Asset: text.
+- Task: text.
+- Every_Days: int.
+- Last_Done: date or empty.
+- Next_Due: date.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_PM_Schedule, never PM_Schedule.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Tasks overdue: Next_Due lt today.
+Lookup example: mssql_read_records {"entity": "dbo_PM_Schedule", "filter": "Next_Due lt 2026-01-31T00:00:00Z"}
+Update example: mssql_update_record {"entity": "dbo_PM_Schedule", "keys": {"PM_Task": 901}, "fields": {"Last_Done": "2026-01-31"}}
+
+=== Spare_Part ===
+Holds: Repair parts we keep for our own machines, one row per item: belts, bearings, filters, fuses, a spare spindle cartridge. For each: the machine it fits, how many are on the shelf, where, and who we order it from. What people mean by "do we have a spare", "the replacement bearing", "order one from the machine builder".
+Where: MCP "mssql" (Data API builder), entity dbo_Spare_Part. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Spare (text; a short code for the item).
+Columns:
+- Spare: text, the key.
+- Spare_Title: text.
+- Fits_Machine: text.
+- On_Shelf: int.
+- Shelf: text.
+- Order_From: text or empty. The vendor's code.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Spare_Part, never Spare_Part.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Find a machine's spares with Fits_Machine eq '<name>'.
+Lookup example: mssql_read_records {"entity": "dbo_Spare_Part", "filter": "Fits_Machine eq 'MILL 9'"}
+Update example: mssql_update_record {"entity": "dbo_Spare_Part", "keys": {"Spare": "X-1"}, "fields": {"On_Shelf": 1}}
+
+=== Coolant_Log ===
+Holds: Daily coolant checks, one row per reading: the machine, the day, the concentration percent read on the refractometer, the pH and how much concentrate was added. A running log of readings; a problem that needed a repair is a ticket somewhere else. What people mean by "what was the coolant reading", "concentration is low", "the dosing".
+Where: MCP "mssql" (Data API builder), entity dbo_Coolant_Log. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Reading (whole number; numbered by the database).
+Columns:
+- Reading: int, the key. Numbered for you: never give it in a new row.
+- Machine: text.
+- Read_On: date.
+- Concentration_Percent: decimal.
+- pH: decimal or empty.
+- Concentrate_Added_Gal: decimal or empty.
+- Read_By: text. Employee code.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Coolant_Log, never Coolant_Log.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read a machine's readings with Machine eq '<name>', newest first.
+Lookup example: mssql_read_records {"entity": "dbo_Coolant_Log", "filter": "Machine eq 'MILL 9'"}
+Update example: mssql_update_record {"entity": "dbo_Coolant_Log", "keys": {"Reading": 901}, "fields": {"Concentration_Percent": 7}}
+New row example: mssql_create_record {"entity": "dbo_Coolant_Log", "data": {"Machine": "MILL 9", "Read_On": "2026-01-31", "Concentration_Percent": 6.5, "Read_By": "DOEP"}}
+
+=== Forklift_Checklist ===
+Holds: The driver's check before each shift, one row per truck and day: horn, backup beeper, brakes, tires, forks, fluid leaks, each passed or failed, and who did the check. What people mean by "the daily forklift check", "did the pre-shift inspection get done", "the checklist".
+Where: MCP "mssql" (Data API builder), entity dbo_Forklift_Checklist. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Checklist (whole number; numbered by the database).
+Columns:
+- Checklist: int, the key. Numbered for you: never give it in a new row.
+- Truck: text.
+- Checked_On: date.
+- Checked_By: text. Employee code.
+- Horn_Beeper_Ok: yes/no (true or false).
+- Brakes_Ok: yes/no (true or false).
+- Tires_Ok: yes/no (true or false).
+- Leaks_Found: yes/no (true or false).
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Forklift_Checklist, never Forklift_Checklist.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Read one truck's checks with Truck eq '<code>'.
+Lookup example: mssql_read_records {"entity": "dbo_Forklift_Checklist", "filter": "Truck eq 'LIFT-1'"}
+Update example: mssql_update_record {"entity": "dbo_Forklift_Checklist", "keys": {"Checklist": 901}, "fields": {"Tires_Ok": false}}
+New row example: mssql_create_record {"entity": "dbo_Forklift_Checklist", "data": {"Truck": "LIFT-1", "Checked_On": "2026-01-31", "Checked_By": "DOEP", "Horn_Beeper_Ok": true, "Brakes_Ok": true, "Tires_Ok": true, "Leaks_Found": false}}
+
+=== Lockout_Tag ===
+Holds: The lockout and tag-out register, one row per lock or tag hung: what was locked or tagged, who hung it, when, and when it was taken off. What people mean by "who has their lock on it", "is the tag still on", "the lockout log".
+Where: MCP "mssql" (Data API builder), entity dbo_Lockout_Tag. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Tag (whole number; the number printed on the tag).
+Columns:
+- Tag: int, the key.
+- What_Is_Tagged: text.
+- Hung_By: text. Employee code.
+- Hung_At: date and time.
+- Removed_At: date and time, or empty.
+- Why: text.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Lockout_Tag, never Lockout_Tag.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Tags still hanging have Removed_At empty.
+Lookup example: mssql_read_records {"entity": "dbo_Lockout_Tag", "filter": "Removed_At eq null"}
+Update example: mssql_update_record {"entity": "dbo_Lockout_Tag", "keys": {"Tag": 901}, "fields": {"Removed_At": "2026-01-31T15:00:00"}}
+New row example: mssql_create_record {"entity": "dbo_Lockout_Tag", "data": {"What_Is_Tagged": "Press 2 disconnect", "Hung_By": "DOEP", "Hung_At": "2026-01-31T09:00:00", "Why": "Belt change"}}
+
+=== Service_Contract ===
+Holds: Service agreements with outside companies, one row each: compressor service, the fire extinguisher inspection, machine tool service plans. For each: the company, what is covered, how often they come, the yearly price and the day the agreement ends. What people mean by "the service contract", "quarterly compressor service", "is that covered under the agreement".
+Where: MCP "mssql" (Data API builder), entity dbo_Service_Contract. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Contract (whole number; numbered by the database).
+Columns:
+- Contract: int, the key. Numbered for you: never give it in a new row.
+- Service_Company: text. The vendor's code.
+- What_Is_Covered: text.
+- Visits_Per_Year: int.
+- Yearly_Price: decimal.
+- Ends_On: date.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Service_Contract, never Service_Contract.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Agreements running out soon: Ends_On lt a date ninety days ahead.
+Lookup example: mssql_read_records {"entity": "dbo_Service_Contract", "filter": "Service_Company eq 'ACME'"}
+Update example: mssql_update_record {"entity": "dbo_Service_Contract", "keys": {"Contract": 901}, "fields": {"Ends_On": "2027-01-31"}}
+New row example: mssql_create_record {"entity": "dbo_Service_Contract", "data": {"Service_Company": "ACME", "What_Is_Covered": "Air compressor", "Visits_Per_Year": 4, "Yearly_Price": 1500, "Ends_On": "2027-01-31"}}

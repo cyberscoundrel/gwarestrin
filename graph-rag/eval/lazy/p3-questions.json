@@ -1,0 +1,94 @@
+{
+  "about": "Probe 3's questions and key, written by hand and frozen before the first run. `tables`: the real source table(s) that answer the question. Questions are phrased as people in the shop talk (vocabulary of test/fixtures/oracle-sixty.json) and never say a table's name or a column's name. `none`: questions no source table answers (reasons, opinions, plans, history that lives in notes).",
+  "answerable": [
+    { "id": "Q01", "ask": "Has 3260356 shipped yet?", "tables": ["Job"] },
+    { "id": "Q02", "ask": "When is 3260357 due to Exatron?", "tables": ["Job"] },
+    { "id": "Q03", "ask": "Does 3260372 need certs with the shipment?", "tables": ["Job"] },
+    { "id": "Q04", "ask": "How many pieces is 3260410 for?", "tables": ["Job"] },
+
+    { "id": "Q05", "ask": "Is Aetrium net 30 or net 45?", "tables": ["Customer"] },
+    { "id": "Q06", "ask": "How much credit do we give Exatron?", "tables": ["Customer"] },
+    { "id": "Q07", "ask": "Where is Cohu based?", "tables": ["Customer"] },
+    { "id": "Q08", "ask": "Is BSE still an active account?", "tables": ["Customer"] },
+
+    { "id": "Q09", "ask": "Who do we get coolant from?", "tables": ["Vendor"] },
+    { "id": "Q10", "ask": "How long do we have to pay Staffmark?", "tables": ["Vendor"] },
+    { "id": "Q11", "ask": "Is Hyd-Mech set up as one of our suppliers?", "tables": ["Vendor"] },
+    { "id": "Q12", "ask": "Who sells us bar stock?", "tables": ["Vendor"] },
+
+    { "id": "Q13", "ask": "What does Diep make an hour?", "tables": ["Employee"] },
+    { "id": "Q14", "ask": "When did Tomas start with us?", "tables": ["Employee"] },
+    { "id": "Q15", "ask": "Is Lucas regular staff or a temp?", "tables": ["Employee"] },
+    { "id": "Q16", "ask": "Who works in shipping?", "tables": ["Employee"] },
+
+    { "id": "Q17", "ask": "Is INSPECT-2 back up?", "tables": ["Work_Center"] },
+    { "id": "Q18", "ask": "Which machines are down right now?", "tables": ["Work_Center"] },
+    { "id": "Q19", "ask": "What kind of machine is CNC 5?", "tables": ["Work_Center"] },
+    { "id": "Q20", "ask": "Which stations belong to quality?", "tables": ["Work_Center"] },
+
+    { "id": "Q21", "ask": "Where is the Hyster forklift kept?", "tables": ["Equipment"] },
+    { "id": "Q22", "ask": "Is the old pin gage set still in service?", "tables": ["Equipment"] },
+    { "id": "Q23", "ask": "How many forklifts do we have?", "tables": ["Equipment"] },
+    { "id": "Q24", "ask": "What gear belongs to the saw?", "tables": ["Equipment"] },
+
+    { "id": "Q25", "ask": "Which rack is the 4140 bar on?", "tables": ["Material"] },
+    { "id": "Q26", "ask": "What's the part number for the socket floater?", "tables": ["Material"] },
+    { "id": "Q27", "ask": "Whose part is BL-BLANK-100?", "tables": ["Material"] },
+    { "id": "Q28", "ask": "Is TI-BAR-1 raw stock or something we make?", "tables": ["Material"] },
+
+    { "id": "Q29", "ask": "What was Toro's PO number on order 51007?", "tables": ["Sales_Order"] },
+    { "id": "Q30", "ask": "When did order 51036 come in?", "tables": ["Sales_Order"] },
+    { "id": "Q31", "ask": "Is order 51012 closed out?", "tables": ["Sales_Order"] },
+    { "id": "Q32", "ask": "Which order carries PO number B-22817?", "tables": ["Sales_Order"] },
+
+    { "id": "Q33", "ask": "Where is 3260357 sitting right now?", "tables": ["Job_Operation"] },
+    { "id": "Q34", "ask": "What steps are left on 4471?", "tables": ["Job_Operation"] },
+    { "id": "Q35", "ask": "How many hours did we figure for the CNC 3 step on 3260455?", "tables": ["Job_Operation"] },
+    { "id": "Q36", "ask": "Has 3260356 cleared INSPECT-2?", "tables": ["Job_Operation"] },
+
+    { "id": "Q37", "ask": "Who was clocked in at CNC 5 on November 3?", "tables": ["Time_Punch"] },
+    { "id": "Q38", "ask": "Which machine was REYT clocked in on last Tuesday?", "tables": ["Time_Punch"] },
+    { "id": "Q39", "ask": "Is anybody still clocked in from yesterday?", "tables": ["Time_Punch"] },
+    { "id": "Q40", "ask": "Who put time on 3260357?", "tables": ["Time_Punch"] },
+
+    { "id": "Q41", "ask": "What did the replacement pin gage set cost us?", "tables": ["Purchase_Order"] },
+    { "id": "Q42", "ask": "Which of our orders to suppliers are still open?", "tables": ["Purchase_Order"] },
+    { "id": "Q43", "ask": "When did we order the titanium bar?", "tables": ["Purchase_Order"] },
+    { "id": "Q44", "ask": "Did the gage pins we ordered from HILL come in?", "tables": ["Purchase_Order"] },
+
+    { "id": "Q45", "ask": "Is the CNC 2 warm-up ticket still open?", "tables": ["Maintenance"] },
+    { "id": "Q46", "ask": "What repair tickets are open?", "tables": ["Maintenance"] },
+    { "id": "Q47", "ask": "When was the Hyster's annual inspection written up?", "tables": ["Maintenance"] },
+    { "id": "Q48", "ask": "Has anything been logged against CNC 2 for repairs?", "tables": ["Maintenance"] },
+
+    { "id": "Q49", "ask": "What are we running for Brightline right now, and when is it due?", "tables": ["Job", "Customer"] },
+    { "id": "Q50", "ask": "What time did Marisol clock out on the 4th?", "tables": ["Time_Punch", "Employee"] },
+    { "id": "Q51", "ask": "Was Lucas on the clock on November 3?", "tables": ["Time_Punch", "Employee"] },
+    { "id": "Q52", "ask": "What is the part on 3260401, in plain words?", "tables": ["Job", "Material"] },
+    { "id": "Q53", "ask": "Which runs still have to pass through a station that is down?", "tables": ["Job_Operation", "Work_Center"] },
+    { "id": "Q54", "ask": "Who is our open order for titanium bar with, and how long do we have to pay them?", "tables": ["Purchase_Order", "Vendor"] },
+    { "id": "Q55", "ask": "What was the PO number from the company that 3260372 is for?", "tables": ["Job", "Sales_Order"] },
+    { "id": "Q56", "ask": "Which of the machining machines have an open repair ticket?", "tables": ["Work_Center", "Maintenance"] },
+    { "id": "Q57", "ask": "Has the forklift at the dock had any repairs written up?", "tables": ["Equipment", "Maintenance"] },
+    { "id": "Q58", "ask": "Which finished parts do we make for companies in California?", "tables": ["Material", "Customer"] },
+    { "id": "Q59", "ask": "How long does the company on order 51036 have to pay?", "tables": ["Sales_Order", "Customer"] },
+    { "id": "Q60", "ask": "What steps are left on the Toro shafts?", "tables": ["Job", "Job_Operation"] }
+  ],
+  "none": [
+    { "id": "N01", "ask": "Why do we want to stop quoting Aetrium below cost?" },
+    { "id": "N02", "ask": "What did Karl say about losing money on the bearing work?" },
+    { "id": "N03", "ask": "Why are quotes stalling lately, is it one person or the process?" },
+    { "id": "N04", "ask": "What was the thing from Tuesday that got sorted?" },
+    { "id": "N05", "ask": "When is the holiday party?" },
+    { "id": "N06", "ask": "When does the break room fridge get cleaned out?" },
+    { "id": "N07", "ask": "Are there any plans for layoffs?" },
+    { "id": "N08", "ask": "What does the owner plan to do with the shop in two years?" },
+    { "id": "N09", "ask": "What did Exatron say about taking partial shipments?" },
+    { "id": "N10", "ask": "What did Brightline agree to on price if we deliver by March?" },
+    { "id": "N11", "ask": "Why do people think the late cryo parts trace back to how we schedule inspection?" },
+    { "id": "N12", "ask": "Where is the holiday schedule posted?" },
+    { "id": "N13", "ask": "What does our lawyer think about the invoice Exatron is disputing?" },
+    { "id": "N14", "ask": "What did Corvane ask for before they will place an order?" },
+    { "id": "N15", "ask": "Was anything new brought up at the Thursday meeting?" }
+  ]
+}
