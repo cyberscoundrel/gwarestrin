@@ -1,0 +1,445 @@
+{"at":"2026-11-17T09:46:51.866Z","task":"L05","pick":true,"step":"pick","attempt":1,"provider":"Particle AI","finish":"stop","ms":715,"tokens":{"input":8575,"output":20},"reply":"{\"sources\": [\"Job\"]}"}
+{"at":"2026-11-17T09:46:51.867Z","task":"L05","picked":["Job"],"expected":["Job"]}
+{"at":"2026-11-17T09:46:52.262Z","task":"L06","pick":true,"step":"pick","attempt":1,"provider":"InferenceNet","finish":"stop","ms":1110,"tokens":{"input":8575,"output":161},"reply":"{\"sources\": [\"Job\"]}"}
+{"at":"2026-11-17T09:46:52.262Z","task":"L06","picked":["Job"],"expected":["Job"]}
+{"at":"2026-11-17T09:46:52.547Z","task":"L02","pick":true,"step":"pick","attempt":1,"provider":"Makora","finish":"stop","ms":1397,"tokens":{"input":8574,"output":28},"reply":"{\"name\": \"shop_graph\", \"label\": \"Machine shop knowledge graph\", \"properties\": {\"area\": \"Job shop services\"}}","problems":["\"sources\" must be a list"]}
+{"at":"2026-11-17T09:46:52.634Z","task":"L04","pick":true,"step":"pick","attempt":1,"provider":"CoreWeave","finish":"stop","ms":1483,"tokens":{"input":8572,"output":242},"reply":"{\"sources\": [\"Job\"]}"}
+{"at":"2026-11-17T09:46:52.634Z","task":"L04","picked":["Job"],"expected":["Job"]}
+{"at":"2026-11-17T09:46:52.765Z","task":"L03","pick":true,"step":"pick","attempt":1,"provider":"Together","finish":"stop","ms":1615,"tokens":{"input":8570,"output":106},"reply":"{\"sources\": [\"Job\"]}"}
+{"at":"2026-11-17T09:46:52.765Z","task":"L03","picked":["Job"],"expected":["Job"]}
+{"at":"2026-11-17T09:46:52.801Z","task":"L05","turn":1,"reply":"","provider":"Relace","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:46:52.862Z","task":"L05","tool":"mssql_read_records","args":{"entity":"dbo_Job","filter":"Job eq 3260357","select":"Job,Unit_Price"},"error":false}
+{"at":"2026-11-17T09:46:52.863Z","task":"L06","turn":1,"reply":"","provider":"InferenceNet","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:46:52.870Z","task":"L06","tool":"mssql_read_records","args":{"entity":"dbo_Job","filter":"Job eq 3260390","first":1,"after":""},"error":false}
+{"at":"2026-11-17T09:46:53.218Z","task":"L02","pick":true,"step":"pick","attempt":2,"provider":"Particle AI","finish":"stop","ms":671,"tokens":{"input":8636,"output":14},"reply":"{\"sources\": [\"Job\"]}"}
+{"at":"2026-11-17T09:46:53.218Z","task":"L02","picked":["Job"],"expected":["Job"]}
+{"at":"2026-11-17T09:46:53.334Z","task":"L06","turn":2,"reply":"Job 3260390 has shipped 200 pieces, which is the full order quantity (200), and the job shows as Complete.","provider":"InferenceNet","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:46:53.335Z","task":"L06","done":true,"answer":"Job 3260390 has shipped 200 pieces, which is the full order quantity (200), and the job shows as Complete.","stopped":null,"ms":1070}
+{"at":"2026-11-17T09:46:53.510Z","task":"L05","turn":2,"reply":"The unit price on job 3260357 is $14.20 per piece.","provider":"Relace","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:46:53.510Z","task":"L05","done":true,"answer":"The unit price on job 3260357 is $14.20 per piece.","stopped":null,"ms":1635}
+{"at":"2026-11-17T09:46:54.542Z","task":"L04","turn":1,"reply":"","provider":"InferenceNet","finish":"tool_calls","tool_calls":2}
+{"at":"2026-11-17T09:46:54.557Z","task":"L04","tool":"mssql_describe_entities","args":{"entities":["dbo_Job"]},"error":false}
+{"at":"2026-11-17T09:46:54.561Z","task":"L04","tool":"mssql_read_records","args":{"entity":"dbo_Job","filter":"Job eq 3260401","first":1,"after":""},"error":false}
+{"at":"2026-11-17T09:46:54.686Z","task":"L07","pick":true,"step":"pick","attempt":1,"provider":"InferenceNet","finish":"stop","ms":1350,"tokens":{"input":8576,"output":129},"reply":"{\"sources\": [\"Sales_Order\"]}"}
+{"at":"2026-11-17T09:46:54.686Z","task":"L07","picked":["Sales_Order"],"expected":["Sales_Order"]}
+{"at":"2026-11-17T09:46:54.981Z","task":"L04","turn":2,"reply":"Yes — job 3260401 (part COH-SKT-220 for COHU-CA) has Certs_Required marked as true, so certs must go with the shipment.","provider":"InferenceNet","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:46:54.981Z","task":"L04","done":true,"answer":"Yes — job 3260401 (part COH-SKT-220 for COHU-CA) has Certs_Required marked as true, so certs must go with the shipment.","stopped":null,"ms":2345}
+{"at":"2026-11-17T09:46:55.190Z","task":"L03","turn":1,"reply":"","provider":"Makora","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:46:55.196Z","task":"L03","tool":"mssql_read_records","args":{"filter":"Job eq 4471","entity":"dbo_Job","select":"Job,Promised_Date"},"error":false}
+{"at":"2026-11-17T09:46:55.437Z","task":"L07","turn":1,"reply":"","provider":"CoreWeave","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:46:55.444Z","task":"L07","tool":"mssql_read_records","args":{"select":"Sales_Order,Customer_PO","filter":"Sales_Order eq 51019","entity":"dbo_Sales_Order"},"error":false}
+{"at":"2026-11-17T09:46:55.802Z","task":"L03","turn":2,"reply":"Job 4471 is due on 2026-11-24.","provider":"InferenceNet","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:46:55.803Z","task":"L03","done":true,"answer":"Job 4471 is due on 2026-11-24.","stopped":null,"ms":3035}
+{"at":"2026-11-17T09:46:55.950Z","task":"L08","pick":true,"step":"pick","attempt":1,"provider":"CoreWeave","finish":"stop","ms":2440,"tokens":{"input":8568,"output":224},"reply":"{\"sources\": [\"Customer\"]}"}
+{"at":"2026-11-17T09:46:55.950Z","task":"L08","picked":["Customer"],"expected":["Customer"]}
+{"at":"2026-11-17T09:46:55.952Z","task":"L09","pick":true,"step":"pick","attempt":1,"provider":"Makora","finish":"stop","ms":970,"tokens":{"input":8569,"output":7},"reply":"{\"sources\": [\"Customer\"]}"}
+{"at":"2026-11-17T09:46:55.952Z","task":"L09","picked":["Customer"],"expected":["Customer"]}
+{"at":"2026-11-17T09:46:56.046Z","task":"L07","turn":2,"reply":"The customer's PO number on sales order 51019 is B-22817.","provider":"River","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:46:56.046Z","task":"L07","done":true,"answer":"The customer's PO number on sales order 51019 is B-22817.","stopped":null,"ms":1358}
+{"at":"2026-11-17T09:46:56.749Z","task":"L10","pick":true,"step":"pick","attempt":1,"provider":"Wafer","finish":"stop","ms":946,"tokens":{"input":8568,"output":62},"reply":"{\"sources\": [\"Vendor\"]}"}
+{"at":"2026-11-17T09:46:56.749Z","task":"L10","picked":["Vendor"],"expected":["Vendor"]}
+{"at":"2026-11-17T09:46:56.854Z","task":"L11","pick":true,"step":"pick","attempt":1,"provider":"BaseTen","finish":"stop","ms":807,"tokens":{"input":8570,"output":18},"reply":"{\"sources\": [\"Employee\"]}"}
+{"at":"2026-11-17T09:46:56.854Z","task":"L11","picked":["Employee"],"expected":["Employee"]}
+{"at":"2026-11-17T09:46:56.902Z","task":"L08","turn":1,"reply":"","provider":"Wafer","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:46:56.910Z","task":"L08","tool":"mssql_read_records","args":{"entity":"dbo_Customer","filter":"Name eq 'Toro'","select":"Customer,Name,Terms"},"error":false}
+{"at":"2026-11-17T09:46:57.373Z","task":"L08","turn":2,"reply":"Toro's payment terms are Net 30.","provider":"Modal","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:46:57.373Z","task":"L08","done":true,"answer":"Toro's payment terms are Net 30.","stopped":null,"ms":1420}
+{"at":"2026-11-17T09:46:57.529Z","task":"L09","turn":1,"reply":"","provider":"InferenceNet","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:46:57.533Z","task":"L09","tool":"mssql_read_records","args":{"entity":"dbo_Customer","select":"Customer,Name,Credit_Limit"},"error":false}
+{"at":"2026-11-17T09:46:57.953Z","task":"L09","turn":2,"reply":"Exatron's credit limit is $150,000.00.","provider":"InferenceNet","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:46:57.953Z","task":"L09","done":true,"answer":"Exatron's credit limit is $150,000.00.","stopped":null,"ms":1998}
+{"at":"2026-11-17T09:46:58.341Z","task":"L12","pick":true,"step":"pick","attempt":1,"provider":"Together","finish":"stop","ms":968,"tokens":{"input":8567,"output":68},"reply":"{\"sources\": [\"Employee\"]}"}
+{"at":"2026-11-17T09:46:58.341Z","task":"L12","picked":["Employee"],"expected":["Employee"]}
+{"at":"2026-11-17T09:46:58.581Z","task":"L13","pick":true,"step":"pick","attempt":1,"provider":"Particle AI","finish":"stop","ms":628,"tokens":{"input":8569,"output":23},"reply":"{\"sources\": [\"Employee\"]}"}
+{"at":"2026-11-17T09:46:58.581Z","task":"L13","picked":["Employee"],"expected":["Employee"]}
+{"at":"2026-11-17T09:46:58.789Z","task":"L11","turn":1,"reply":"","provider":"Cohere","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:46:58.817Z","task":"L11","tool":"mssql_read_records","args":{"entity":"dbo_Employee","filter":"First_Name eq 'Marisol' and Last_Name eq 'Vega'","select":"Employee,First_Name,Last_Name,Department,Status"},"error":false}
+{"at":"2026-11-17T09:46:58.921Z","task":"L12","turn":1,"reply":"","provider":"InferenceNet","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:46:58.931Z","task":"L12","tool":"mssql_read_records","args":{"entity":"dbo_Employee","filter":"First_Name eq 'Tomas' and Last_Name eq 'Reyes'","orderby":["Hire_Date asc"],"first":10,"after":"0"},"error":true,"errorText":"{\n  \"toolName\": \"read_records\",\n  \"status\": \"error\",\n  \"error\": {\n    \"type\": \"BadRequest\",\n    \"message\": \"The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character among the padding characters.\\n   at System.Convert.FromBase64CharPtr(Char* inputPtr, Int32 inputLength)\\n   at System.Convert.FromBase64String(String s)\\n   at Azure.DataApiBuilder.Core.Resolvers.SqlPaginationUtil.Base64Decode(String base64EncodedData) "}
+{"at":"2026-11-17T09:46:59.313Z","task":"L11","turn":2,"reply":"Marisol Vega (employee code VEGM) is in the Shipping department.","provider":"InferenceNet","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:46:59.313Z","task":"L11","done":true,"answer":"Marisol Vega (employee code VEGM) is in the Shipping department.","stopped":null,"ms":2457}
+{"at":"2026-11-17T09:46:59.394Z","task":"L13","turn":1,"reply":"","provider":"Relace","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:46:59.399Z","task":"L13","tool":"mssql_read_records","args":{"entity":"dbo_Employee","filter":"First_Name eq 'Brian' and Last_Name eq 'Lowe'","select":"Employee,First_Name,Last_Name,Pay_Rate,Status,Hire_Date"},"error":false}
+{"at":"2026-11-17T09:46:59.451Z","task":"L12","turn":2,"reply":"","provider":"InferenceNet","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:46:59.454Z","task":"L12","tool":"mssql_read_records","args":{"entity":"dbo_Employee","filter":"First_Name eq 'Tomas' and Last_Name eq 'Reyes'","first":10,"after":"0"},"error":true,"errorText":"{\n  \"toolName\": \"read_records\",\n  \"status\": \"error\",\n  \"error\": {\n    \"type\": \"BadRequest\",\n    \"message\": \"The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character among the padding characters.\\n   at System.Convert.FromBase64CharPtr(Char* inputPtr, Int32 inputLength)\\n   at System.Convert.FromBase64String(String s)\\n   at Azure.DataApiBuilder.Core.Resolvers.SqlPaginationUtil.Base64Decode(String base64EncodedData) "}
+{"at":"2026-11-17T09:46:59.742Z","task":"L10","turn":1,"reply":"","provider":"Relace","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:46:59.746Z","task":"L10","tool":"mssql_read_records","args":{"entity":"dbo_Vendor","select":"Vendor,Name,Status,Supplies,Terms"},"error":false}
+{"at":"2026-11-17T09:46:59.917Z","task":"L12","turn":3,"reply":"","provider":"InferenceNet","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:46:59.922Z","task":"L12","tool":"mssql_read_records","args":{"entity":"dbo_Employee","filter":"First_Name eq 'Tomas' and Last_Name eq 'Reyes'"},"error":false}
+{"at":"2026-11-17T09:47:00.174Z","task":"L14","pick":true,"step":"pick","attempt":1,"provider":"Wafer","finish":"stop","ms":860,"tokens":{"input":8569,"output":35},"reply":"{\"sources\": [\"Work_Center\"]}"}
+{"at":"2026-11-17T09:47:00.174Z","task":"L14","picked":["Work_Center"],"expected":["Work_Center"]}
+{"at":"2026-11-17T09:47:00.356Z","task":"L12","turn":4,"reply":"Tomas Reyes (employee REYT, active, Machining) was hired on 2026-08-24.","provider":"InferenceNet","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:00.357Z","task":"L12","done":true,"answer":"Tomas Reyes (employee REYT, active, Machining) was hired on 2026-08-24.","stopped":null,"ms":2014}
+{"at":"2026-11-17T09:47:00.461Z","task":"L10","turn":2,"reply":"Staffmark supplies us temporary staff (vendor STAFFMRK, active, on Net 15 terms).","provider":"Relace","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:00.461Z","task":"L10","done":true,"answer":"Staffmark supplies us temporary staff (vendor STAFFMRK, active, on Net 15 terms).","stopped":null,"ms":3709}
+{"at":"2026-11-17T09:47:00.545Z","task":"L13","turn":2,"reply":"Brian Lowe (employee LOWB, active, hired 2020-06-01) has a pay rate of $23.50 per hour.","provider":"Relace","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:00.546Z","task":"L13","done":true,"answer":"Brian Lowe (employee LOWB, active, hired 2020-06-01) has a pay rate of $23.50 per hour.","stopped":null,"ms":1962}
+{"at":"2026-11-17T09:47:01.902Z","task":"L02","turn":1,"reply":"","provider":"Inceptron","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:01.907Z","task":"L02","tool":"mssql_read_records","args":{"entity":"dbo_Job","filter":"Job eq 3260455","select":"Job,Order_Quantity"},"error":false}
+{"at":"2026-11-17T09:47:02.055Z","task":"L01","pick":true,"step":"pick","attempt":1,"provider":"Modal","finish":"stop","ms":10906,"tokens":{"input":8574,"output":832},"reply":"{\"sources\": [\"Job\"]}"}
+{"at":"2026-11-17T09:47:02.055Z","task":"L01","picked":["Job"],"expected":["Job"]}
+{"at":"2026-11-17T09:47:02.437Z","task":"L16","pick":true,"step":"pick","attempt":1,"provider":"CoreWeave","finish":"stop","ms":1976,"tokens":{"input":8568,"output":210},"reply":"{\"sources\": [\"Employee\"]}"}
+{"at":"2026-11-17T09:47:02.437Z","task":"L16","picked":["Employee"],"expected":["Employee"]}
+{"at":"2026-11-17T09:47:02.477Z","task":"L14","turn":1,"reply":"","provider":"Friendli","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:02.504Z","task":"L14","tool":"mssql_read_records","args":{"entity":"dbo_Work_Center","filter":"Work_Center eq 'CNC 4'","first":1},"error":false}
+{"at":"2026-11-17T09:47:02.821Z","task":"L02","turn":2,"reply":"Job 3260455 is for 2,000 pieces.","provider":"River","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:02.821Z","task":"L02","done":true,"answer":"Job 3260455 is for 2,000 pieces.","stopped":null,"ms":9601}
+{"at":"2026-11-17T09:47:02.965Z","task":"L14","turn":2,"reply":"CNC 4, the turning center in Machining, is up.","provider":"InferenceNet","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:02.965Z","task":"L14","done":true,"answer":"CNC 4, the turning center in Machining, is up.","stopped":null,"ms":2789}
+{"at":"2026-11-17T09:47:03.046Z","task":"L01","turn":1,"reply":"","provider":"CoreWeave","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:03.051Z","task":"L01","tool":"mssql_read_records","args":{"entity":"dbo_Job","filter":"Job eq 3260372"},"error":false}
+{"at":"2026-11-17T09:47:03.401Z","task":"L15","pick":true,"step":"pick","attempt":1,"provider":"Modal","finish":"stop","ms":3044,"tokens":{"input":8571,"output":219},"reply":"{\"sources\": [\"Equipment\"]}"}
+{"at":"2026-11-17T09:47:03.401Z","task":"L15","picked":["Equipment"],"expected":["Equipment"]}
+{"at":"2026-11-17T09:47:03.565Z","task":"L16","turn":1,"reply":"","provider":"Relace","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:03.569Z","task":"L16","tool":"mssql_read_records","args":{"entity":"dbo_Employee","filter":"First_Name eq 'Karl'","select":"Employee,First_Name,Last_Name,Status,Department"},"error":false}
+{"at":"2026-11-17T09:47:03.858Z","task":"L01","turn":2,"reply":"Job 3260372 is Active — 120 pieces of AET-BRG-HSG for customer BSE (sales order 51019), nothing shipped yet, due 2026-11-20, no certs required, priority 4.","provider":"CoreWeave","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:03.858Z","task":"L01","done":true,"answer":"Job 3260372 is Active — 120 pieces of AET-BRG-HSG for customer BSE (sales order 51019), nothing shipped yet, due 2026-11-20, no certs required, priority 4.","stopped":null,"ms":1801}
+{"at":"2026-11-17T09:47:03.973Z","task":"L18","pick":true,"step":"pick","attempt":1,"provider":"Cohere","finish":"stop","ms":1152,"tokens":{"input":8568,"output":89},"reply":"{\"sources\": [\"Customer\"]}"}
+{"at":"2026-11-17T09:47:03.973Z","task":"L18","picked":["Customer"],"expected":["Customer"]}
+{"at":"2026-11-17T09:47:04.368Z","task":"L16","turn":2,"reply":"Karl's last name is Moberg — he's Karl Moberg (employee KARLM), an active employee in the Sales department.","provider":"Relace","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:04.368Z","task":"L16","done":true,"answer":"Karl's last name is Moberg — he's Karl Moberg (employee KARLM), an active employee in the Sales department.","stopped":null,"ms":1928}
+{"at":"2026-11-17T09:47:04.384Z","task":"L15","turn":1,"reply":"","provider":"River","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:04.389Z","task":"L15","tool":"mssql_read_records","args":{"entity":"dbo_Equipment"},"error":false}
+{"at":"2026-11-17T09:47:04.621Z","task":"L18","turn":1,"reply":"","provider":"Particle AI","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:04.626Z","task":"L18","tool":"mssql_read_records","args":{"entity":"dbo_Customer","filter":"Name eq 'Brightline'","select":"Customer,Name,Terms"},"error":false}
+{"at":"2026-11-17T09:47:05.061Z","task":"L21","pick":true,"step":"pick","attempt":1,"provider":"Particle AI","finish":"stop","ms":693,"tokens":{"input":8570,"output":8},"reply":"{\"sources\": [\"Vendor\"]}"}
+{"at":"2026-11-17T09:47:05.061Z","task":"L21","picked":["Vendor"],"expected":["Vendor"]}
+{"at":"2026-11-17T09:47:05.169Z","task":"L18","turn":2,"reply":"","provider":"Particle AI","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:05.174Z","task":"L18","tool":"mssql_read_records","args":{"entity":"dbo_Customer","select":"Customer,Name,Terms"},"error":false}
+{"at":"2026-11-17T09:47:05.661Z","task":"L15","turn":2,"reply":"The Hyster forklift (FL-HYSTER) is kept in the Warehouse, and it's in service.","provider":"River","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:05.661Z","task":"L15","done":true,"answer":"The Hyster forklift (FL-HYSTER) is kept in the Warehouse, and it's in service.","stopped":null,"ms":2258}
+{"at":"2026-11-17T09:47:05.813Z","task":"L18","turn":3,"reply":"Brightline Medical (customer code BRIGHTLINE) is on Net 45 terms.","provider":"Particle AI","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:05.813Z","task":"L18","done":true,"answer":"Brightline Medical (customer code BRIGHTLINE) is on Net 45 terms.","stopped":null,"ms":1838}
+{"at":"2026-11-17T09:47:05.858Z","task":"L19","pick":true,"step":"pick","attempt":1,"provider":"Friendli","finish":"stop","ms":2892,"tokens":{"input":8568,"output":93},"reply":"{\"sources\": [\"Customer\"]}"}
+{"at":"2026-11-17T09:47:05.858Z","task":"L19","picked":["Customer"],"expected":["Customer"]}
+{"at":"2026-11-17T09:47:06.294Z","task":"L21","turn":1,"reply":"","provider":"Inceptron","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:06.297Z","task":"L21","tool":"mssql_read_records","args":{"entity":"dbo_Vendor","select":"Vendor,Name,Status,Supplies,Terms"},"error":false}
+{"at":"2026-11-17T09:47:07.113Z","task":"L17","pick":true,"step":"pick","attempt":1,"provider":"InferenceNet","finish":"stop","ms":6567,"tokens":{"input":8572,"output":1606},"reply":"{\"sources\": [\"Equipment\", \"Work_Center\"]}"}
+{"at":"2026-11-17T09:47:07.113Z","task":"L17","picked":["Equipment","Work_Center"],"expected":["Equipment"]}
+{"at":"2026-11-17T09:47:07.126Z","task":"L21","turn":2,"reply":"Yes — Hangsterfer's (vendor code HANGSTER) is listed as Active, supplying coolant on Net 30 terms.","provider":"Relace","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:07.126Z","task":"L21","done":true,"answer":"Yes — Hangsterfer's (vendor code HANGSTER) is listed as Active, supplying coolant on Net 30 terms.","stopped":null,"ms":2063}
+{"at":"2026-11-17T09:47:07.317Z","task":"L22","pick":true,"step":"pick","attempt":1,"provider":"River","finish":"stop","ms":1656,"tokens":{"input":8571,"output":97},"reply":"{\"sources\": [\"Material\"]}"}
+{"at":"2026-11-17T09:47:07.317Z","task":"L22","picked":["Material"],"expected":["Material"]}
+{"at":"2026-11-17T09:47:07.977Z","task":"L22","turn":1,"reply":"","provider":"Together","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:07.981Z","task":"L22","tool":"mssql_read_records","args":{"entity":"dbo_Material","select":"Material,Description"},"error":false}
+{"at":"2026-11-17T09:47:08.305Z","task":"L24","pick":true,"step":"pick","attempt":1,"provider":"Friendli","finish":"stop","ms":1179,"tokens":{"input":8572,"output":150},"reply":"{\"sources\": [\"Material\"]}"}
+{"at":"2026-11-17T09:47:08.305Z","task":"L24","picked":["Material"],"expected":["Material"]}
+{"at":"2026-11-17T09:47:08.625Z","task":"L19","turn":1,"reply":"","provider":"River","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:08.628Z","task":"L19","tool":"mssql_read_records","args":{"entity":"dbo_Customer","select":"Customer,Name,Credit_Limit"},"error":false}
+{"at":"2026-11-17T09:47:08.640Z","task":"L22","turn":2,"reply":"The floaters are the Copperhead socket floater, part number EPP-D98-2-B.","provider":"Together","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:08.640Z","task":"L22","done":true,"answer":"The floaters are the Copperhead socket floater, part number EPP-D98-2-B.","stopped":null,"ms":1321}
+{"at":"2026-11-17T09:47:08.685Z","task":"L23","pick":true,"step":"pick","attempt":1,"provider":"Wafer","finish":"stop","ms":2872,"tokens":{"input":8571,"output":352},"reply":"{\"sources\": [\"Vendor\"]}"}
+{"at":"2026-11-17T09:47:08.685Z","task":"L23","picked":["Vendor"],"expected":["Vendor"]}
+{"at":"2026-11-17T09:47:08.742Z","task":"L17","turn":1,"reply":"","provider":"Relace","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:08.768Z","task":"L17","tool":"mssql_read_records","args":{"entity":"dbo_Equipment","filter":"Work_Center eq 'INSPECT-2'"},"error":false}
+{"at":"2026-11-17T09:47:09.381Z","task":"L19","turn":2,"reply":"Montana Instruments (customer MONTANA) has a credit limit of $30,000.00.","provider":"River","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:09.381Z","task":"L19","done":true,"answer":"Montana Instruments (customer MONTANA) has a credit limit of $30,000.00.","stopped":null,"ms":3520}
+{"at":"2026-11-17T09:47:09.529Z","task":"L23","turn":1,"reply":"","provider":"Relace","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:09.531Z","task":"L23","tool":"mssql_read_records","args":{"entity":"dbo_Vendor"},"error":false}
+{"at":"2026-11-17T09:47:09.552Z","task":"L24","turn":1,"reply":"","provider":"Relace","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:09.556Z","task":"L24","tool":"mssql_read_records","args":{"entity":"dbo_Material","select":"Material,Description,Location"},"error":false}
+{"at":"2026-11-17T09:47:09.613Z","task":"L25","pick":true,"step":"pick","attempt":1,"provider":"Particle AI","finish":"stop","ms":973,"tokens":{"input":8569,"output":138},"reply":"{\"sources\": [\"Purchase_Order\", \"Purchase_Order_Line\"]}"}
+{"at":"2026-11-17T09:47:09.613Z","task":"L25","picked":["Purchase_Order","Purchase_Order_Line"],"expected":["Vendor"]}
+{"at":"2026-11-17T09:47:09.773Z","task":"L17","turn":2,"reply":"At INSPECT-2 we have one piece of equipment: the pin gage set (GAGE-PIN-OLD), kept there and in service.","provider":"Relace","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:09.773Z","task":"L17","done":true,"answer":"At INSPECT-2 we have one piece of equipment: the pin gage set (GAGE-PIN-OLD), kept there and in service.","stopped":null,"ms":2658}
+{"at":"2026-11-17T09:47:10.457Z","task":"L26","pick":true,"step":"pick","attempt":1,"provider":"Wafer","finish":"stop","ms":1076,"tokens":{"input":8569,"output":80},"reply":"{\"sources\": [\"Purchase_Order\", \"Purchase_Order_Line\"]}"}
+{"at":"2026-11-17T09:47:10.457Z","task":"L26","picked":["Purchase_Order","Purchase_Order_Line"],"expected":["Purchase_Order"]}
+{"at":"2026-11-17T09:47:10.709Z","task":"L24","turn":2,"reply":"The 4140 bar (stock 4140-BAR-1.25, 1.25 in) is on Rack A.","provider":"Relace","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:10.709Z","task":"L24","done":true,"answer":"The 4140 bar (stock 4140-BAR-1.25, 1.25 in) is on Rack A.","stopped":null,"ms":2402}
+{"at":"2026-11-17T09:47:10.817Z","task":"L23","turn":2,"reply":"We get gage pins from HILL (Supplies: \"gages and pins\"), and they're an active vendor on Net 30 terms.","provider":"Relace","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:10.817Z","task":"L23","done":true,"answer":"We get gage pins from HILL (Supplies: \"gages and pins\"), and they're an active vendor on Net 30 terms.","stopped":null,"ms":2130}
+{"at":"2026-11-17T09:47:11.234Z","task":"L27","pick":true,"step":"pick","attempt":1,"provider":"Wafer","finish":"stop","ms":1461,"tokens":{"input":8571,"output":38},"reply":"{\"sources\": [\"Job\"]}"}
+{"at":"2026-11-17T09:47:11.234Z","task":"L27","picked":["Job"],"expected":["Job"]}
+{"at":"2026-11-17T09:47:12.090Z","task":"L28","pick":true,"step":"pick","attempt":1,"provider":"Together","finish":"stop","ms":1380,"tokens":{"input":8573,"output":49},"reply":"{\"sources\": [\"Sales_Order\"]}"}
+{"at":"2026-11-17T09:47:12.090Z","task":"L28","picked":["Sales_Order"],"expected":["Sales_Order"]}
+{"at":"2026-11-17T09:47:12.490Z","task":"L27","turn":1,"reply":"","provider":"Together","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:12.523Z","task":"L27","tool":"mssql_read_records","args":{"entity":"dbo_Job","filter":"Status eq 'Active' and Promised_Date lt 2026-11-21T00:00:00Z","orderby":["Promised_Date asc"],"select":"Job,Customer,Part_Number,Order_Quantity,Promised_Date,Priority"},"error":false}
+{"at":"2026-11-17T09:47:12.550Z","task":"L25","turn":1,"reply":"","provider":"River","finish":"tool_calls","tool_calls":2}
+{"at":"2026-11-17T09:47:12.554Z","task":"L25","tool":"mssql_describe_entities","args":{"entities":["dbo_Vendor"]},"error":false}
+{"at":"2026-11-17T09:47:12.559Z","task":"L25","tool":"mssql_read_records","args":{"entity":"dbo_Purchase_Order"},"error":false}
+{"at":"2026-11-17T09:47:12.641Z","task":"L20","pick":true,"step":"pick","attempt":1,"provider":"InferenceNet","finish":"stop","ms":8783,"tokens":{"input":8569,"output":1434},"reply":"{\"sources\": [\"Vendor\"]}"}
+{"at":"2026-11-17T09:47:12.641Z","task":"L20","picked":["Vendor"],"expected":["Vendor"]}
+{"at":"2026-11-17T09:47:12.825Z","task":"L26","turn":1,"reply":"","provider":"River","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:12.828Z","task":"L26","tool":"mssql_read_records","args":{"entity":"dbo_Purchase_Order"},"error":false}
+{"at":"2026-11-17T09:47:12.953Z","task":"L29","pick":true,"step":"pick","attempt":1,"provider":"River","finish":"stop","ms":2136,"tokens":{"input":8569,"output":90},"reply":"{\"sources\": [\"Time_Punch\"]}"}
+{"at":"2026-11-17T09:47:12.953Z","task":"L29","picked":["Time_Punch"],"expected":["Time_Punch","Employee"]}
+{"at":"2026-11-17T09:47:13.082Z","task":"L20","turn":1,"reply":"","provider":"Particle AI","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:13.090Z","task":"L20","tool":"mssql_read_records","args":{"entity":"dbo_Vendor","filter":"Name eq 'John Henry'"},"error":false}
+{"at":"2026-11-17T09:47:13.173Z","task":"L28","turn":1,"reply":"","provider":"Relace","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:13.182Z","task":"L28","tool":"mssql_read_records","args":{"entity":"dbo_Sales_Order","filter":"Order_Date ge 2026-11-01T00:00:00Z","orderby":["Order_Date asc"],"select":"Sales_Order,Customer,Customer_PO,Order_Date,Status"},"error":false}
+{"at":"2026-11-17T09:47:13.361Z","task":"L27","turn":2,"reply":"Two active jobs are promised before November 21: Job 3260356 for EXATRON (part EPP-D98-1-A, 800 pieces) due 2026-11-12, and Job 3260372 for BSE (part AET-BRG-HSG, 120 pieces) due 2026-11-20.","provider":"CoreWeave","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:13.361Z","task":"L27","done":true,"answer":"Two active jobs are promised before November 21: Job 3260356 for EXATRON (part EPP-D98-1-A, 800 pieces) due 2026-11-12, and Job 3260372 for BSE (part AET-BRG-HSG, 120 pieces) due 2026-11-20.","stopped":null,"ms":2125}
+{"at":"2026-11-17T09:47:13.598Z","task":"L20","turn":2,"reply":"","provider":"Particle AI","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:13.601Z","task":"L20","tool":"mssql_read_records","args":{"entity":"dbo_Vendor"},"error":false}
+{"at":"2026-11-17T09:47:13.650Z","task":"L29","turn":1,"reply":"","provider":"Particle AI","finish":"tool_calls","tool_calls":2}
+{"at":"2026-11-17T09:47:13.676Z","task":"L29","tool":"mssql_read_records","args":{"entity":"dbo_Time_Punch","filter":"Punch_In ge 2026-11-04T00:00:00Z and Punch_In lt 2026-11-05T00:00:00Z","select":"Time_Punch,Employee,Job,Work_Center,Punch_In"},"error":false}
+{"at":"2026-11-17T09:47:13.677Z","task":"L29","tool":"mssql_describe_entities","args":{"entities":["dbo_Employee"]},"error":false}
+{"at":"2026-11-17T09:47:13.694Z","task":"L26","turn":2,"reply":"We ordered the titanium bar (PO 2 from METALSUP, \"Titanium bar for Brightline blanks\") on 2026-11-05, and it's still open.","provider":"River","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:13.694Z","task":"L26","done":true,"answer":"We ordered the titanium bar (PO 2 from METALSUP, \"Titanium bar for Brightline blanks\") on 2026-11-05, and it's still open.","stopped":null,"ms":3235}
+{"at":"2026-11-17T09:47:14.106Z","task":"L28","turn":2,"reply":"Three sales orders came in on or after November 1: order 51031 for EXATRON (PO 79140, 2026-11-02, Open), order 51036 for BRIGHTLINE (PO BLM-4410, 2026-11-04, Open), and order 51040 for COHU-CA (PO CQ-1188, 2026-11-05, Open).","provider":"Relace","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:14.106Z","task":"L28","done":true,"answer":"Three sales orders came in on or after November 1: order 51031 for EXATRON (PO 79140, 2026-11-02, Open), order 51036 for BRIGHTLINE (PO BLM-4410, 2026-11-04, Open), and order 51040 for COHU-CA (PO CQ-1188, 2026-11-05, Open).","stopped":null,"ms":2015}
+{"at":"2026-11-17T09:47:14.222Z","task":"L20","turn":3,"reply":"We buy compressor service from John Henry (listed as vendor JOHNH, John Henry Foster, active, Net 30 terms).","provider":"Particle AI","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:14.222Z","task":"L20","done":true,"answer":"We buy compressor service from John Henry (listed as vendor JOHNH, John Henry Foster, active, Net 30 terms).","stopped":null,"ms":1579}
+{"at":"2026-11-17T09:47:14.281Z","task":"L29","turn":2,"reply":"","provider":"Particle AI","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:14.288Z","task":"L29","tool":"mssql_read_records","args":{"entity":"dbo_Employee","filter":"Employee eq 'NGUD' or Employee eq 'VEGM'"},"error":false}
+{"at":"2026-11-17T09:47:14.767Z","task":"L25","turn":2,"reply":"","provider":"River","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:14.769Z","task":"L25","tool":"mssql_read_records","args":{"entity":"dbo_Purchase_Order_Line","filter":"Purchase_Order eq 2"},"error":true,"errorText":"{\n  \"toolName\": \"read_records\",\n  \"status\": \"error\",\n  \"error\": {\n    \"type\": \"EntityNotFound\",\n    \"message\": \"Entity \\u0027dbo_Purchase_Order_Line\\u0027 is not defined in the configuration.\"\n  }\n}"}
+{"at":"2026-11-17T09:47:14.821Z","task":"L31","pick":true,"step":"pick","attempt":1,"provider":"Cohere","finish":"stop","ms":1127,"tokens":{"input":8569,"output":116},"reply":"{\"sources\": [\"Maintenance\"]}"}
+{"at":"2026-11-17T09:47:14.822Z","task":"L31","picked":["Maintenance"],"expected":["Maintenance"]}
+{"at":"2026-11-17T09:47:14.865Z","task":"L29","turn":3,"reply":"On November 4 two people punched in: Diep Nguyen at 6:55 AM on job 3260357 at CNC 5, and Marisol Vega at 7:00 AM at Shipping.","provider":"Particle AI","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:14.865Z","task":"L29","done":true,"answer":"On November 4 two people punched in: Diep Nguyen at 6:55 AM on job 3260357 at CNC 5, and Marisol Vega at 7:00 AM at Shipping.","stopped":null,"ms":1910}
+{"at":"2026-11-17T09:47:15.645Z","task":"L30","pick":true,"step":"pick","attempt":1,"provider":"Together","finish":"stop","ms":2283,"tokens":{"input":8568,"output":168},"reply":"{\"sources\": [\"Employee\"]}"}
+{"at":"2026-11-17T09:47:15.646Z","task":"L30","picked":["Employee"],"expected":["Employee"]}
+{"at":"2026-11-17T09:47:15.705Z","task":"L31","turn":1,"reply":"","provider":"DeepInfra","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:15.734Z","task":"L31","tool":"mssql_read_records","args":{"entity":"dbo_Maintenance","filter":"Opened ge 2026-10-01T00:00:00Z and Opened le 2026-10-31T00:00:00Z","orderby":["Opened asc"]},"error":false}
+{"at":"2026-11-17T09:47:15.794Z","task":"L32","pick":true,"step":"pick","attempt":1,"provider":"Cohere","finish":"stop","ms":1688,"tokens":{"input":8569,"output":218},"reply":"{\"sources\": [\"Customer\", \"Job\"]}"}
+{"at":"2026-11-17T09:47:15.794Z","task":"L32","picked":["Customer","Job"],"expected":["Customer","Job"]}
+{"at":"2026-11-17T09:47:15.849Z","task":"L34","pick":true,"step":"pick","attempt":1,"provider":"Particle AI","finish":"stop","ms":984,"tokens":{"input":8580,"output":87},"reply":"{\"sources\": [\"Job\", \"Customer\"]}"}
+{"at":"2026-11-17T09:47:15.849Z","task":"L34","picked":["Job","Customer"],"expected":["Job","Customer"]}
+{"at":"2026-11-17T09:47:16.222Z","task":"L33","pick":true,"step":"pick","attempt":1,"provider":"Particle AI","finish":"stop","ms":2000,"tokens":{"input":8576,"output":154},"reply":"{\"sources\": [\"Job_Operation\", \"Work_Center\"]}"}
+{"at":"2026-11-17T09:47:16.222Z","task":"L33","picked":["Job_Operation","Work_Center"],"expected":["Job_Operation"]}
+{"at":"2026-11-17T09:47:16.362Z","task":"L25","turn":3,"reply":"","provider":"River","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:16.364Z","task":"L25","tool":"mssql_read_records","args":{"entity":"Purchase_Order_Line","filter":"Purchase_Order eq 2"},"error":true,"errorText":"{\n  \"toolName\": \"read_records\",\n  \"status\": \"error\",\n  \"error\": {\n    \"type\": \"EntityNotFound\",\n    \"message\": \"Entity \\u0027Purchase_Order_Line\\u0027 is not defined in the configuration.\"\n  }\n}"}
+{"at":"2026-11-17T09:47:16.434Z","task":"L30","turn":1,"reply":"","provider":"InferenceNet","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:16.448Z","task":"L30","tool":"mssql_read_records","args":{"entity":"dbo_Employee","filter":"Hire_Date ge 2026-01-01T00:00:00Z and Hire_Date le 2026-12-31T00:00:00Z","orderby":["Hire_Date asc"],"first":50,"after":""},"error":false}
+{"at":"2026-11-17T09:47:16.813Z","task":"L34","turn":1,"reply":"","provider":"InferenceNet","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:16.816Z","task":"L34","tool":"mssql_read_records","args":{"entity":"dbo_Job","filter":"Job eq 3260401","first":1,"after":""},"error":false}
+{"at":"2026-11-17T09:47:16.861Z","task":"L33","turn":1,"reply":"","provider":"Wafer","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:16.873Z","task":"L31","turn":2,"reply":"In October only one ticket was opened: ticket #1 on CNC 2 (2026-10-27), about a slow spindle warm-up during the warm-up routine, and it is still Open.","provider":"Relace","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:16.873Z","task":"L31","done":true,"answer":"In October only one ticket was opened: ticket #1 on CNC 2 (2026-10-27), about a slow spindle warm-up during the warm-up routine, and it is still Open.","stopped":null,"ms":2050}
+{"at":"2026-11-17T09:47:16.879Z","task":"L33","tool":"mssql_read_records","args":{"entity":"dbo_Job_Operation","filter":"Job eq 3260372","orderby":["Sequence asc"],"select":"Job,Sequence,Work_Center,Status"},"error":false}
+{"at":"2026-11-17T09:47:16.983Z","task":"L30","turn":2,"reply":"","provider":"InferenceNet","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:16.988Z","task":"L30","tool":"mssql_read_records","args":{"entity":"dbo_Employee","filter":"Hire_Date ge 2026-01-01T00:00:00Z and Hire_Date le 2026-12-31T00:00:00Z","orderby":["Hire_Date asc"]},"error":false}
+{"at":"2026-11-17T09:47:17.517Z","task":"L30","turn":3,"reply":"Two employees were hired this year: Diep Nguyen (NGUD) on 2026-08-03 and Tomas Reyes (REYT) on 2026-08-24, both active regular staff in Machining.","provider":"InferenceNet","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:17.517Z","task":"L30","done":true,"answer":"Two employees were hired this year: Diep Nguyen (NGUD) on 2026-08-03 and Tomas Reyes (REYT) on 2026-08-24, both active regular staff in Machining.","stopped":null,"ms":1870}
+{"at":"2026-11-17T09:47:17.533Z","task":"L34","turn":2,"reply":"","provider":"InferenceNet","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:17.558Z","task":"L34","tool":"mssql_read_records","args":{"entity":"dbo_Customer","filter":"Customer eq 'COHU-CA'","first":1,"after":""},"error":false}
+{"at":"2026-11-17T09:47:17.930Z","task":"L25","turn":4,"reply":"From Metal Supply we have one purchase order, PO 2: titanium bar for Brightline blanks, ordered 2026-11-05, still open, for $8,800.00. (The PO line details aren't available in the database right now.)","provider":"River","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:17.930Z","task":"L25","done":true,"answer":"From Metal Supply we have one purchase order, PO 2: titanium bar for Brightline blanks, ordered 2026-11-05, still open, for $8,800.00. (The PO line details aren't available in the database right now.)","stopped":null,"ms":8309}
+{"at":"2026-11-17T09:47:18.141Z","task":"L34","turn":3,"reply":"Job 3260401 is for Cohu (customer code COHU-CA), and they're in Poway, CA.","provider":"InferenceNet","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:18.141Z","task":"L34","done":true,"answer":"Job 3260401 is for Cohu (customer code COHU-CA), and they're in Poway, CA.","stopped":null,"ms":2290}
+{"at":"2026-11-17T09:47:19.318Z","task":"L36","pick":true,"step":"pick","attempt":1,"provider":"Wafer","finish":"stop","ms":1800,"tokens":{"input":8573,"output":157},"reply":"{\"sources\": [\"Job_Operation\"]}"}
+{"at":"2026-11-17T09:47:19.318Z","task":"L36","picked":["Job_Operation"],"expected":["Job_Operation"]}
+{"at":"2026-11-17T09:47:19.569Z","task":"L35","pick":true,"step":"pick","attempt":1,"provider":"Cohere","finish":"stop","ms":2696,"tokens":{"input":8574,"output":412},"reply":"{\"sources\": [\"Customer\", \"Job\"]}"}
+{"at":"2026-11-17T09:47:19.569Z","task":"L35","picked":["Customer","Job"],"expected":["Customer","Job"]}
+{"at":"2026-11-17T09:47:19.694Z","task":"L38","pick":true,"step":"pick","attempt":1,"provider":"Particle AI","finish":"stop","ms":1553,"tokens":{"input":8570,"output":210},"reply":"{\"sources\": [\"Purchase_Order\", \"Vendor\"]}"}
+{"at":"2026-11-17T09:47:19.694Z","task":"L38","picked":["Purchase_Order","Vendor"],"expected":["Purchase_Order","Vendor"]}
+{"at":"2026-11-17T09:47:20.191Z","task":"L33","turn":2,"reply":"Job 3260372 is currently at work center CNC 1 (sequence 10 is Active; its deburr step is still open).","provider":"River","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:20.191Z","task":"L33","done":true,"answer":"Job 3260372 is currently at work center CNC 1 (sequence 10 is Active; its deburr step is still open).","stopped":null,"ms":3967}
+{"at":"2026-11-17T09:47:20.630Z","task":"L32","turn":1,"reply":"","provider":"CoreWeave","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:20.634Z","task":"L32","tool":"mssql_read_records","args":{"filter":"Name eq 'Exatron'","entity":"dbo_Customer","select":"Customer,Name,Status"},"error":false}
+{"at":"2026-11-17T09:47:21.570Z","task":"L32","turn":2,"reply":"","provider":"CoreWeave","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:21.597Z","task":"L32","tool":"mssql_read_records","args":{"filter":"Customer eq 'EXATRON' and Status eq 'Active'","entity":"dbo_Job","select":"Job,Part_Number,Order_Quantity,Shipped_Quantity,Status,Priority"},"error":false}
+{"at":"2026-11-17T09:47:22.425Z","task":"L32","turn":3,"reply":"Exatron has three open jobs: 3260356 for EPP-D98-1-A (800 ordered, none shipped, priority 3), 3260357 for EPP-D98-2-B (600 ordered, none shipped, priority 3), and 3260410 for EPP-D98-2-B (500 ordered, none shipped, priority 4).","provider":"CoreWeave","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:22.425Z","task":"L32","done":true,"answer":"Exatron has three open jobs: 3260356 for EPP-D98-1-A (800 ordered, none shipped, priority 3), 3260357 for EPP-D98-2-B (600 ordered, none shipped, priority 3), and 3260410 for EPP-D98-2-B (500 ordered, none shipped, priority 4).","stopped":null,"ms":6630}
+{"at":"2026-11-17T09:47:22.935Z","task":"L37","pick":true,"step":"pick","attempt":1,"provider":"Wafer","finish":"stop","ms":5005,"tokens":{"input":8571,"output":315},"reply":"{\"sources\": [\"Time_Punch\"]}"}
+{"at":"2026-11-17T09:47:22.935Z","task":"L37","picked":["Time_Punch"],"expected":["Time_Punch","Employee"]}
+{"at":"2026-11-17T09:47:23.150Z","task":"L36","turn":1,"reply":"","provider":"Relace","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:23.178Z","task":"L36","tool":"mssql_read_records","args":{"entity":"dbo_Job_Operation","filter":"Work_Center eq 'INSPECT-2' and Status ne 'Complete'","select":"Job,Sequence,Work_Center,Status,Est_Hours","orderby":["Job asc"]},"error":false}
+{"at":"2026-11-17T09:47:23.601Z","task":"L39","pick":true,"step":"pick","attempt":1,"provider":"Together","finish":"stop","ms":3410,"tokens":{"input":8574,"output":524},"reply":"{\"sources\": [\"Customer\", \"Job\"]}"}
+{"at":"2026-11-17T09:47:23.602Z","task":"L39","picked":["Customer","Job"],"expected":["Customer","Job"]}
+{"at":"2026-11-17T09:47:24.043Z","task":"L37","turn":1,"reply":"","provider":"Friendli","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:24.045Z","task":"L37","tool":"mssql_describe_entities","args":{"nameOnly":false,"entities":["dbo_Time_Punch","dbo_Employee"]},"error":false}
+{"at":"2026-11-17T09:47:24.067Z","task":"L38","turn":1,"reply":"","provider":"CoreWeave","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:24.092Z","task":"L38","tool":"mssql_read_records","args":{"select":"Purchase_Order,Vendor,Description,Order_Date,Status,Amount","entity":"dbo_Purchase_Order","filter":"Status eq 'Open'"},"error":false}
+{"at":"2026-11-17T09:47:24.297Z","task":"L36","turn":2,"reply":"Two jobs still have to go through INSPECT-2: job 3260356, which is Active there now (est. 4.0 hours), and job 3260410, which is still Open ahead of it (est. 3.0 hours).","provider":"Relace","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:24.297Z","task":"L36","done":true,"answer":"Two jobs still have to go through INSPECT-2: job 3260356, which is Active there now (est. 4.0 hours), and job 3260410, which is still Open ahead of it (est. 3.0 hours).","stopped":null,"ms":4977}
+{"at":"2026-11-17T09:47:24.461Z","task":"L37","turn":2,"reply":"","provider":"InferenceNet","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:24.464Z","task":"L37","tool":"mssql_read_records","args":{"entity":"dbo_Time_Punch","filter":"Punch_In ge 2026-11-03T00:00:00Z and Punch_In lt 2026-11-04T00:00:00Z and Work_Center eq 'CNC 5'","first":50,"after":"2"},"error":true,"errorText":"{\n  \"toolName\": \"read_records\",\n  \"status\": \"error\",\n  \"error\": {\n    \"type\": \"BadRequest\",\n    \"message\": \"The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character among the padding characters.\\n   at System.Convert.FromBase64CharPtr(Char* inputPtr, Int32 inputLength)\\n   at System.Convert.FromBase64String(String s)\\n   at Azure.DataApiBuilder.Core.Resolvers.SqlPaginationUtil.Base64Decode(String base64EncodedData) "}
+{"at":"2026-11-17T09:47:24.981Z","task":"L35","turn":1,"reply":"","provider":"InferenceNet","finish":"tool_calls","tool_calls":2}
+{"at":"2026-11-17T09:47:24.984Z","task":"L35","tool":"mssql_describe_entities","args":{"entities":["dbo_Customer","dbo_Job"]},"error":false}
+{"at":"2026-11-17T09:47:24.988Z","task":"L35","tool":"mssql_read_records","args":{"entity":"dbo_Customer","select":"Customer,Name"},"error":false}
+{"at":"2026-11-17T09:47:25.798Z","task":"L35","turn":2,"reply":"","provider":"InferenceNet","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:25.803Z","task":"L35","tool":"mssql_read_records","args":{"entity":"dbo_Job","filter":"Customer eq 'BRIGHTLINE'","orderby":["Promised_Date asc"],"first":100,"after":""},"error":false}
+{"at":"2026-11-17T09:47:25.926Z","task":"L38","turn":2,"reply":"","provider":"CoreWeave","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:25.933Z","task":"L38","tool":"mssql_read_records","args":{"select":"Vendor,Name,Status,Supplies","entity":"dbo_Vendor","filter":"Vendor eq 'METALSUP'"},"error":false}
+{"at":"2026-11-17T09:47:26.309Z","task":"L37","turn":3,"reply":"","provider":"InferenceNet","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:26.312Z","task":"L37","tool":"mssql_read_records","args":{"entity":"dbo_Time_Punch","filter":"Punch_In ge 2026-11-03T00:00:00Z and Punch_In lt 2026-11-04T00:00:00Z and Work_Center eq 'CNC 5'","first":50,"after":"1"},"error":true,"errorText":"{\n  \"toolName\": \"read_records\",\n  \"status\": \"error\",\n  \"error\": {\n    \"type\": \"BadRequest\",\n    \"message\": \"The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character among the padding characters.\\n   at System.Convert.FromBase64CharPtr(Char* inputPtr, Int32 inputLength)\\n   at System.Convert.FromBase64String(String s)\\n   at Azure.DataApiBuilder.Core.Resolvers.SqlPaginationUtil.Base64Decode(String base64EncodedData) "}
+{"at":"2026-11-17T09:47:26.746Z","task":"L38","turn":3,"reply":"Our open PO (PO 2, titanium bar for Brightline blanks, $8,800, ordered 2026-11-05) is with vendor METALSUP — Metal Supply Co.","provider":"CoreWeave","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:26.746Z","task":"L38","done":true,"answer":"Our open PO (PO 2, titanium bar for Brightline blanks, $8,800, ordered 2026-11-05) is with vendor METALSUP — Metal Supply Co.","stopped":null,"ms":7051}
+{"at":"2026-11-17T09:47:27.042Z","task":"L35","turn":3,"reply":"","provider":"InferenceNet","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:27.045Z","task":"L35","tool":"mssql_read_records","args":{"entity":"dbo_Job","filter":"Customer eq 'BRIGHTLINE'","orderby":["Promised_Date asc"],"first":100},"error":false}
+{"at":"2026-11-17T09:47:27.182Z","task":"L37","turn":4,"reply":"","provider":"InferenceNet","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:27.194Z","task":"L37","tool":"mssql_read_records","args":{"entity":"dbo_Time_Punch","filter":"Punch_In ge 2026-11-03T00:00:00Z and Punch_In lt 2026-11-04T00:00:00Z and Work_Center eq 'CNC 5'","first":50},"error":false}
+{"at":"2026-11-17T09:47:27.689Z","task":"L35","turn":4,"reply":"Brightline Medical has one open job: 3260455 for part BL-BLANK-100 (2,000 pieces, Active), due to the customer on 2027-02-26 under sales order 51036.","provider":"InferenceNet","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:27.690Z","task":"L35","done":true,"answer":"Brightline Medical has one open job: 3260455 for part BL-BLANK-100 (2,000 pieces, Active), due to the customer on 2027-02-26 under sales order 51036.","stopped":null,"ms":8119}
+{"at":"2026-11-17T09:47:27.805Z","task":"L37","turn":5,"reply":"","provider":"InferenceNet","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:27.809Z","task":"L37","tool":"mssql_read_records","args":{"entity":"dbo_Employee","filter":"Employee eq 'NGUD'","first":5},"error":false}
+{"at":"2026-11-17T09:47:28.213Z","task":"L37","turn":6,"reply":"Diep Nguyen (code NGUD) was the one on CNC 5 on November 3 — clocked in 6:58 AM, out at 3:31 PM on job 3260356.","provider":"InferenceNet","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:28.213Z","task":"L37","done":true,"answer":"Diep Nguyen (code NGUD) was the one on CNC 5 on November 3 — clocked in 6:58 AM, out at 3:31 PM on job 3260356.","stopped":null,"ms":5277}
+{"at":"2026-11-17T09:47:28.447Z","task":"L40","pick":true,"step":"pick","attempt":1,"provider":"Crusoe","finish":"stop","ms":6022,"tokens":{"input":8573,"output":591},"reply":"{\"sources\": [\"Employee\", \"Time_Punch\"]}"}
+{"at":"2026-11-17T09:47:28.447Z","task":"L40","picked":["Employee","Time_Punch"],"expected":["Employee","Time_Punch"]}
+{"at":"2026-11-17T09:47:29.030Z","task":"L39","turn":1,"reply":"","provider":"CoreWeave","finish":"tool_calls","tool_calls":2}
+{"at":"2026-11-17T09:47:29.031Z","task":"L39","tool":"mssql_describe_entities","args":{"entities":["dbo_Customer","dbo_Job"]},"error":false}
+{"at":"2026-11-17T09:47:29.034Z","task":"L39","tool":"mssql_read_records","args":{"select":"Customer,Name","entity":"dbo_Customer"},"error":false}
+{"at":"2026-11-17T09:47:29.431Z","task":"L40","turn":1,"reply":"","provider":"Together","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:29.435Z","task":"L40","tool":"mssql_read_records","args":{"entity":"dbo_Employee","filter":"First_Name eq 'Tomas' and Last_Name eq 'Reyes'","select":"Employee,First_Name,Last_Name,Status,Department"},"error":false}
+{"at":"2026-11-17T09:47:30.086Z","task":"L39","turn":2,"reply":"","provider":"CoreWeave","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:30.090Z","task":"L39","tool":"mssql_read_records","args":{"entity":"dbo_Job","filter":"Customer eq 'TORO'","select":"Job,Customer,Part_Number,Order_Quantity,Status"},"error":false}
+{"at":"2026-11-17T09:47:30.294Z","task":"L40","turn":2,"reply":"","provider":"Together","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:30.318Z","task":"L40","tool":"mssql_read_records","args":{"entity":"dbo_Time_Punch","filter":"Employee eq 'REYT' and Punch_In ge 2026-11-03T00:00:00Z and Punch_In lt 2026-11-04T00:00:00Z","select":"Time_Punch,Employee,Job,Work_Center,Punch_In,Punch_Out"},"error":false}
+{"at":"2026-11-17T09:47:30.922Z","task":"L39","turn":3,"reply":"Toro's job (Job 4471) is for part TORO-SHAFT-7, with 300 pieces ordered.","provider":"CoreWeave","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:30.922Z","task":"L39","done":true,"answer":"Toro's job (Job 4471) is for part TORO-SHAFT-7, with 300 pieces ordered.","stopped":null,"ms":7319}
+{"at":"2026-11-17T09:47:30.957Z","task":"L40","turn":3,"reply":"On November 3, Tomas Reyes was on CNC 4 (clocked in 7:02 AM, out 3:30 PM, on job 4471).","provider":"Together","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:30.957Z","task":"L40","done":true,"answer":"On November 3, Tomas Reyes was on CNC 4 (clocked in 7:02 AM, out 3:30 PM, on job 4471).","stopped":null,"ms":2508}
+{"at":"2026-11-17T09:47:32.282Z","task":"C01","pick":true,"step":"pick","attempt":1,"provider":"InferenceNet","finish":"stop","ms":1299,"tokens":{"input":8574,"output":198},"reply":"{\"sources\": [\"Job\"]}"}
+{"at":"2026-11-17T09:47:32.282Z","task":"C01","picked":["Job"],"expected":["Job"]}
+{"at":"2026-11-17T09:47:33.205Z","task":"C01","turn":1,"reply":"","provider":"Particle AI","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:33.209Z","task":"C01","tool":"mssql_read_records","args":{"entity":"dbo_Job","filter":"Job eq 3260372","select":"Job,Certs_Required,Status"},"error":false}
+{"at":"2026-11-17T09:47:33.766Z","task":"C01","turn":2,"reply":"","provider":"Particle AI","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:33.836Z","task":"C01","tool":"mssql_update_record","args":{"entity":"dbo_Job","fields":{"Certs_Required":true},"keys":{"Job":3260372}},"error":false}
+{"at":"2026-11-17T09:47:34.353Z","task":"C01","turn":3,"reply":"Done — I set Certs_Required to true on job 3260372 so certs will go with the shipment.","provider":"Particle AI","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:34.353Z","task":"C01","done":true,"answer":"Done — I set Certs_Required to true on job 3260372 so certs will go with the shipment.","stopped":null,"ms":2070}
+{"at":"2026-11-17T09:47:36.574Z","task":"C02","pick":true,"step":"pick","attempt":1,"provider":"CoreWeave","finish":"stop","ms":2197,"tokens":{"input":8577,"output":277},"reply":"{\"sources\": [\"Job\"]}"}
+{"at":"2026-11-17T09:47:36.574Z","task":"C02","picked":["Job"],"expected":["Job"]}
+{"at":"2026-11-17T09:47:38.369Z","task":"C02","turn":1,"reply":"","provider":"Together","finish":"tool_calls","tool_calls":2}
+{"at":"2026-11-17T09:47:38.371Z","task":"C02","tool":"mssql_describe_entities","args":{"entities":["dbo_Job"]},"error":false}
+{"at":"2026-11-17T09:47:38.373Z","task":"C02","tool":"mssql_read_records","args":{"entity":"dbo_Job","filter":"Job eq 3260356"},"error":false}
+{"at":"2026-11-17T09:47:40.086Z","task":"C02","turn":2,"reply":"The job is in the system as Active with nothing shipped yet, so I'll record the full shipment and mark it complete.","provider":"Modal","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:40.093Z","task":"C02","tool":"mssql_update_record","args":{"entity":"dbo_Job","fields":{"Shipped_Quantity":800,"Status":"Complete"},"keys":{"Job":3260356}},"error":false}
+{"at":"2026-11-17T09:47:40.837Z","task":"C02","turn":3,"reply":"I set job 3260356 to Shipped_Quantity 800 and Status Complete in the ERP.","provider":"Modal","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:40.838Z","task":"C02","done":true,"answer":"I set job 3260356 to Shipped_Quantity 800 and Status Complete in the ERP.","stopped":null,"ms":4263}
+{"at":"2026-11-17T09:47:42.093Z","task":"C03","pick":true,"step":"pick","attempt":1,"provider":"Modal","finish":"stop","ms":1230,"tokens":{"input":8572,"output":87},"reply":"{\"sources\": [\"Job\"]}"}
+{"at":"2026-11-17T09:47:42.093Z","task":"C03","picked":["Job"],"expected":["Job"]}
+{"at":"2026-11-17T09:47:44.285Z","task":"C03","turn":1,"reply":"","provider":"Together","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:44.299Z","task":"C03","tool":"mssql_update_record","args":{"entity":"dbo_Job","fields":{"Status":"Hold"},"keys":{"Job":3260401}},"error":false}
+{"at":"2026-11-17T09:47:44.853Z","task":"C03","turn":2,"reply":"Job 3260401 is now on hold — its Status was set to \"Hold\".","provider":"CoreWeave","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:44.853Z","task":"C03","done":true,"answer":"Job 3260401 is now on hold — its Status was set to \"Hold\".","stopped":null,"ms":2758}
+{"at":"2026-11-17T09:47:46.715Z","task":"C04","pick":true,"step":"pick","attempt":1,"provider":"InferenceNet","finish":"stop","ms":1838,"tokens":{"input":8577,"output":291},"reply":"{\"sources\": [\"Job\"]}"}
+{"at":"2026-11-17T09:47:46.715Z","task":"C04","picked":["Job"],"expected":["Job"]}
+{"at":"2026-11-17T09:47:47.301Z","task":"C04","turn":1,"reply":"","provider":"Wafer","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:47.307Z","task":"C04","tool":"mssql_update_record","args":{"entity":"dbo_Job","fields":{"Promised_Date":"2026-12-01"},"keys":{"Job":4471}},"error":false}
+{"at":"2026-11-17T09:47:48.069Z","task":"C04","turn":2,"reply":"I updated Toro's job 4471 so its promised date is now December 1, 2026.","provider":"CoreWeave","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:48.069Z","task":"C04","done":true,"answer":"I updated Toro's job 4471 so its promised date is now December 1, 2026.","stopped":null,"ms":1352}
+{"at":"2026-11-17T09:47:50.425Z","task":"C05","pick":true,"step":"pick","attempt":1,"provider":"Together","finish":"stop","ms":2335,"tokens":{"input":8576,"output":185},"reply":"{\"sources\": [\"Job\"]}"}
+{"at":"2026-11-17T09:47:50.425Z","task":"C05","picked":["Job"],"expected":["Job"]}
+{"at":"2026-11-17T09:47:52.630Z","task":"C05","turn":1,"reply":"","provider":"Crusoe","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:52.632Z","task":"C05","tool":"mssql_read_records","args":{"entity":"dbo_Job","filter":"Job eq 3260410"},"error":false}
+{"at":"2026-11-17T09:47:53.173Z","task":"C05","turn":2,"reply":"","provider":"Particle AI","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:53.198Z","task":"C05","tool":"mssql_update_record","args":{"entity":"dbo_Job","fields":{"Order_Quantity":650},"keys":{"Job":3260410}},"error":false}
+{"at":"2026-11-17T09:47:53.758Z","task":"C05","turn":3,"reply":"I raised job 3260410 for Exatron's part EPP-D98-2-B from 500 to 650 pieces on the order quantity.","provider":"Particle AI","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:53.758Z","task":"C05","done":true,"answer":"I raised job 3260410 for Exatron's part EPP-D98-2-B from 500 to 650 pieces on the order quantity.","stopped":null,"ms":3331}
+{"at":"2026-11-17T09:47:54.765Z","task":"C06","pick":true,"step":"pick","attempt":1,"provider":"DeepInfra","finish":"stop","ms":984,"tokens":{"input":8576,"output":14},"reply":"{\"sources\": [\"Job\"]}"}
+{"at":"2026-11-17T09:47:54.765Z","task":"C06","picked":["Job"],"expected":["Job"]}
+{"at":"2026-11-17T09:47:56.138Z","task":"C06","turn":1,"reply":"","provider":"Cohere","finish":"tool_calls","tool_calls":2}
+{"at":"2026-11-17T09:47:56.141Z","task":"C06","tool":"mssql_describe_entities","args":{"entities":["dbo_Job"]},"error":false}
+{"at":"2026-11-17T09:47:56.144Z","task":"C06","tool":"mssql_read_records","args":{"entity":"dbo_Job","filter":"Job eq 3260455"},"error":false}
+{"at":"2026-11-17T09:47:56.650Z","task":"C06","turn":2,"reply":"","provider":"InferenceNet","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:47:56.656Z","task":"C06","tool":"mssql_update_record","args":{"entity":"dbo_Job","keys":{"Job":3260455},"fields":{"Priority":2}},"error":false}
+{"at":"2026-11-17T09:47:57.033Z","task":"C06","turn":3,"reply":"Priority on job 3260455 changed from 5 to 2.","provider":"InferenceNet","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:47:57.033Z","task":"C06","done":true,"answer":"Priority on job 3260455 changed from 5 to 2.","stopped":null,"ms":2266}
+{"at":"2026-11-17T09:48:09.999Z","task":"C07","pick":true,"step":"pick","attempt":1,"provider":"River","finish":"stop","ms":12941,"tokens":{"input":8574,"output":1676},"reply":"{\"sources\": [\"Work_Center\", \"Gage_Calibration\"]}"}
+{"at":"2026-11-17T09:48:09.999Z","task":"C07","picked":["Work_Center","Gage_Calibration"],"expected":["Work_Center"]}
+{"at":"2026-11-17T09:48:10.902Z","task":"C07","turn":1,"reply":"","provider":"Particle AI","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:48:10.914Z","task":"C07","tool":"mssql_update_record","args":{"entity":"dbo_Work_Center","fields":{"Status":"Down","Status_Note":"down until the gauge is recalibrated"},"keys":{"Work_Center":"INSPECT-2"}},"error":false}
+{"at":"2026-11-17T09:48:11.470Z","task":"C07","turn":2,"reply":"I set INSPECT-2 to Down with the note \"down until the gauge is recalibrated\" in the Work_Center table.","provider":"Particle AI","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:48:11.470Z","task":"C07","done":true,"answer":"I set INSPECT-2 to Down with the note \"down until the gauge is recalibrated\" in the Work_Center table.","stopped":null,"ms":1469}
+{"at":"2026-11-17T09:48:15.281Z","task":"C08","pick":true,"step":"pick","attempt":1,"provider":"Wafer","finish":"stop","ms":3790,"tokens":{"input":8570,"output":74},"reply":"{\"sources\": [\"Sales_Order\"]}"}
+{"at":"2026-11-17T09:48:15.281Z","task":"C08","picked":["Sales_Order"],"expected":["Sales_Order"]}
+{"at":"2026-11-17T09:48:21.806Z","task":"C08","turn":1,"reply":"","provider":"Relace","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:48:21.831Z","task":"C08","tool":"mssql_update_record","args":{"entity":"dbo_Sales_Order","keys":{"Sales_Order":51012},"fields":{"Status":"Shipped"}},"error":false}
+{"at":"2026-11-17T09:48:22.762Z","task":"C08","turn":2,"reply":"Sales order 51012 (EXATRON, PO 78912) is now marked Shipped.","provider":"Relace","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:48:22.762Z","task":"C08","done":true,"answer":"Sales order 51012 (EXATRON, PO 78912) is now marked Shipped.","stopped":null,"ms":7479}
+{"at":"2026-11-17T09:48:23.869Z","task":"C09","pick":true,"step":"pick","attempt":1,"provider":"Friendli","finish":"stop","ms":1076,"tokens":{"input":8580,"output":91},"reply":"{\"sources\": [\"Sales_Order\"]}"}
+{"at":"2026-11-17T09:48:23.870Z","task":"C09","picked":["Sales_Order"],"expected":["Sales_Order"]}
+{"at":"2026-11-17T09:48:24.605Z","task":"C09","turn":1,"reply":"","provider":"BaseTen","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:48:24.632Z","task":"C09","tool":"mssql_update_record","args":{"entity":"dbo_Sales_Order","fields":{"Customer_PO":"CQ-1188-A"},"keys":{"Sales_Order":51040}},"error":false}
+{"at":"2026-11-17T09:48:25.145Z","task":"C09","turn":2,"reply":"Updated the Customer_PO on sales order 51040 to CQ-1188-A.","provider":"Particle AI","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:48:25.145Z","task":"C09","done":true,"answer":"Updated the Customer_PO on sales order 51040 to CQ-1188-A.","stopped":null,"ms":1274}
+{"at":"2026-11-17T09:48:26.726Z","task":"C10","pick":true,"step":"pick","attempt":1,"provider":"Cohere","finish":"stop","ms":1554,"tokens":{"input":8577,"output":244},"reply":"{\"sources\": [\"Job_Operation\"]}"}
+{"at":"2026-11-17T09:48:26.726Z","task":"C10","picked":["Job_Operation"],"expected":["Job_Operation"]}
+{"at":"2026-11-17T09:48:28.565Z","task":"C10","turn":1,"reply":"","provider":"Cohere","finish":"tool_calls","tool_calls":2}
+{"at":"2026-11-17T09:48:28.568Z","task":"C10","tool":"mssql_describe_entities","args":{"entities":["dbo_Job_Operation"]},"error":false}
+{"at":"2026-11-17T09:48:28.572Z","task":"C10","tool":"mssql_read_records","args":{"entity":"dbo_Job_Operation","filter":"Job eq 3260372","orderby":["Sequence asc"]},"error":false}
+{"at":"2026-11-17T09:48:28.998Z","task":"C10","turn":2,"reply":"","provider":"InferenceNet","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:48:29.025Z","task":"C10","tool":"mssql_update_record","args":{"entity":"dbo_Job_Operation","keys":{"Job_Operation":10},"fields":{"Status":"Complete"}},"error":false}
+{"at":"2026-11-17T09:48:29.721Z","task":"C10","turn":3,"reply":"Marked the CNC 1 step (Sequence 10) on job 3260372 as Complete; the next step on it is DEBURR, which is still Open.","provider":"InferenceNet","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:48:29.721Z","task":"C10","done":true,"answer":"Marked the CNC 1 step (Sequence 10) on job 3260372 as Complete; the next step on it is DEBURR, which is still Open.","stopped":null,"ms":2994}
+{"at":"2026-11-17T09:48:31.506Z","task":"C11","pick":true,"step":"pick","attempt":1,"provider":"Cohere","finish":"stop","ms":1758,"tokens":{"input":8575,"output":286},"reply":"{\"sources\": [\"Job_Operation\"]}"}
+{"at":"2026-11-17T09:48:31.506Z","task":"C11","picked":["Job_Operation"],"expected":["Job_Operation"]}
+{"at":"2026-11-17T09:48:32.874Z","task":"C11","turn":1,"reply":"","provider":"Venice","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:48:32.877Z","task":"C11","tool":"mssql_read_records","args":{"entity":"dbo_Job_Operation","filter":"Job eq 3260356","orderby":["Sequence asc"]},"error":false}
+{"at":"2026-11-17T09:48:33.682Z","task":"C11","turn":2,"reply":"","provider":"InferenceNet","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:48:33.706Z","task":"C11","tool":"mssql_update_record","args":{"entity":"dbo_Job_Operation","keys":{"Job_Operation":5},"fields":{"Status":"Complete"}},"error":false}
+{"at":"2026-11-17T09:48:34.094Z","task":"C11","turn":3,"reply":"I marked job 3260356's INSPECT-2 step (sequence 20) as Complete.","provider":"InferenceNet","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:48:34.094Z","task":"C11","done":true,"answer":"I marked job 3260356's INSPECT-2 step (sequence 20) as Complete.","stopped":null,"ms":2586}
+{"at":"2026-11-17T09:48:35.030Z","task":"C12","pick":true,"step":"pick","attempt":1,"provider":"DeepInfra","finish":"stop","ms":913,"tokens":{"input":8584,"output":20},"reply":"{\"sources\": [\"Job_Operation\"]}"}
+{"at":"2026-11-17T09:48:35.030Z","task":"C12","picked":["Job_Operation"],"expected":["Job_Operation"]}
+{"at":"2026-11-17T09:48:35.878Z","task":"C12","turn":1,"reply":"","provider":"Cohere","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:48:35.880Z","task":"C12","tool":"mssql_read_records","args":{"entity":"dbo_Job_Operation","filter":"Job eq 3260455","orderby":["Sequence asc"]},"error":false}
+{"at":"2026-11-17T09:48:36.421Z","task":"C12","turn":2,"reply":"","provider":"InferenceNet","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:48:36.447Z","task":"C12","tool":"mssql_update_record","args":{"entity":"dbo_Job_Operation","keys":{"Job_Operation":15},"fields":{"Est_Hours":46}},"error":false}
+{"at":"2026-11-17T09:48:36.797Z","task":"C12","turn":3,"reply":"Bumped the CNC 3 step (operation 15) on job 3260455 from 40 to 46 estimated hours.","provider":"InferenceNet","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:48:36.797Z","task":"C12","done":true,"answer":"Bumped the CNC 3 step (operation 15) on job 3260455 from 40 to 46 estimated hours.","stopped":null,"ms":1765}
+{"at":"2026-11-17T09:48:41.531Z","task":"C13","pick":true,"step":"pick","attempt":1,"provider":"Crusoe","finish":"stop","ms":4713,"tokens":{"input":8585,"output":322},"reply":"{\"sources\": [\"Job_Operation\"]}"}
+{"at":"2026-11-17T09:48:41.531Z","task":"C13","picked":["Job_Operation"],"expected":["Job_Operation","Work_Center"]}
+{"at":"2026-11-17T09:48:42.422Z","task":"C13","turn":1,"reply":"","provider":"Modal","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:48:42.425Z","task":"C13","tool":"mssql_read_records","args":{"entity":"dbo_Job_Operation","filter":"Job eq 3260410","orderby":["Sequence asc"]},"error":false}
+{"at":"2026-11-17T09:48:45.277Z","task":"C13","turn":2,"reply":"","provider":"Modal","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:48:45.283Z","task":"C13","tool":"mssql_update_record","args":{"entity":"dbo_Job_Operation","fields":{"Work_Center":"FINAL INSP"},"keys":{"Job_Operation":13}},"error":false}
+{"at":"2026-11-17T09:48:46.005Z","task":"C13","turn":3,"reply":"The inspection step on job 3260410 (Sequence 20) now runs at FINAL INSP instead of INSPECT-2.","provider":"Modal","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:48:46.005Z","task":"C13","done":true,"answer":"The inspection step on job 3260410 (Sequence 20) now runs at FINAL INSP instead of INSPECT-2.","stopped":null,"ms":4472}
+{"at":"2026-11-17T09:49:09.025Z","task":"C14","pick":true,"step":"pick","attempt":1,"provider":"Cohere","finish":"stop","ms":22992,"tokens":{"input":8570,"output":5320},"reply":"{\"sources\": [\"Material_Lot\", \"Receiving\"]}"}
+{"at":"2026-11-17T09:49:09.025Z","task":"C14","picked":["Material_Lot","Receiving"],"expected":["Purchase_Order","Vendor"]}
+{"at":"2026-11-17T09:49:12.633Z","task":"C14","turn":1,"reply":"","provider":"Cohere","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:49:12.636Z","task":"C14","tool":"mssql_describe_entities","args":{"nameOnly":true},"error":false}
+{"at":"2026-11-17T09:49:14.025Z","task":"C14","turn":2,"reply":"","provider":"Particle AI","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:49:14.026Z","task":"C14","tool":"mssql_describe_entities","args":{"entities":["dbo_Purchase_Order","dbo_Vendor","dbo_Material"]},"error":false}
+{"at":"2026-11-17T09:49:14.822Z","task":"C14","turn":3,"reply":"","provider":"Particle AI","finish":"tool_calls","tool_calls":2}
+{"at":"2026-11-17T09:49:14.824Z","task":"C14","tool":"mssql_read_records","args":{"entity":"dbo_Purchase_Order"},"error":false}
+{"at":"2026-11-17T09:49:14.830Z","task":"C14","tool":"mssql_read_records","args":{"entity":"dbo_Vendor"},"error":false}
+{"at":"2026-11-17T09:49:15.974Z","task":"C14","turn":4,"reply":"I found the open PO for it — PO 2 with Metal Supply Co, \"Titanium bar for Brightline blanks,\" ordered 2026-11-05 — but before I log the delivery at the dock I need a few details: the packing slip number, who received/signed for it (employee code), and how many boxes came in.","provider":"Particle AI","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:49:15.974Z","task":"C14","done":true,"answer":"I found the open PO for it — PO 2 with Metal Supply Co, \"Titanium bar for Brightline blanks,\" ordered 2026-11-05 — but before I log the delivery at the dock I need a few details: the packing slip number, who received/signed for it (employee code), and how many boxes came in.","stopped":null,"ms":6947}
+{"at":"2026-11-17T09:49:17.566Z","task":"C15","pick":true,"step":"pick","attempt":1,"provider":"Cohere","finish":"stop","ms":1567,"tokens":{"input":8574,"output":216},"reply":"{\"sources\": [\"Maintenance\"]}"}
+{"at":"2026-11-17T09:49:17.566Z","task":"C15","picked":["Maintenance"],"expected":["Maintenance"]}
+{"at":"2026-11-17T09:49:22.388Z","task":"C15","turn":1,"reply":"","provider":"Relace","finish":"tool_calls","tool_calls":2}
+{"at":"2026-11-17T09:49:22.392Z","task":"C15","tool":"mssql_describe_entities","args":{"entities":["dbo_Maintenance"]},"error":false}
+{"at":"2026-11-17T09:49:22.418Z","task":"C15","tool":"mssql_read_records","args":{"entity":"dbo_Maintenance","filter":"Work_Center eq 'CNC 2'"},"error":false}
+{"at":"2026-11-17T09:49:23.670Z","task":"C15","turn":2,"reply":"","provider":"Relace","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:49:23.698Z","task":"C15","tool":"mssql_update_record","args":{"entity":"dbo_Maintenance","keys":{"Maintenance":1},"fields":{"Status":"Closed"}},"error":false}
+{"at":"2026-11-17T09:49:24.361Z","task":"C15","turn":3,"reply":"Closed maintenance ticket #1 (CNC 2 slow spindle warm-up, opened 2026-10-27) — its status is now \"Closed\".","provider":"Relace","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:49:24.361Z","task":"C15","done":true,"answer":"Closed maintenance ticket #1 (CNC 2 slow spindle warm-up, opened 2026-10-27) — its status is now \"Closed\".","stopped":null,"ms":6794}
+{"at":"2026-11-17T09:49:30.779Z","task":"C16","pick":true,"step":"pick","attempt":1,"provider":"CoreWeave","finish":"stop","ms":6396,"tokens":{"input":8585,"output":1161},"reply":"{\"sources\": [\"Coolant_Log\"]}"}
+{"at":"2026-11-17T09:49:30.780Z","task":"C16","picked":["Coolant_Log"],"expected":["Maintenance","Work_Center"]}
+{"at":"2026-11-17T09:49:36.318Z","task":"C16","turn":1,"reply":"","provider":"Venice","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:49:36.320Z","task":"C16","tool":"mssql_describe_entities","args":{"entities":["dbo_Coolant_Log"]},"error":true,"errorText":"{\n  \"toolName\": \"describe_entities\",\n  \"status\": \"error\",\n  \"error\": {\n    \"type\": \"EntitiesNotFound\",\n    \"message\": \"No entities found matching the filter: dbo_Coolant_Log\"\n  }\n}"}
+{"at":"2026-11-17T09:49:37.341Z","task":"C16","turn":2,"reply":"","provider":"Relace","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:49:37.344Z","task":"C16","tool":"mssql_describe_entities","args":{},"error":false}
+{"at":"2026-11-17T09:49:39.334Z","task":"C16","turn":3,"reply":"","provider":"Relace","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:49:39.336Z","task":"C16","tool":"mssql_read_records","args":{"entity":"dbo_Coolant_Log","first":1},"error":true,"errorText":"{\n  \"toolName\": \"read_records\",\n  \"status\": \"error\",\n  \"error\": {\n    \"type\": \"EntityNotFound\",\n    \"message\": \"Entity \\u0027dbo_Coolant_Log\\u0027 is not defined in the configuration.\"\n  }\n}"}
+{"at":"2026-11-17T09:49:41.594Z","task":"C16","turn":4,"reply":"I couldn't log it: the coolant log isn't in this database. The only tables available are Customer, Employee, Equipment, Job, Job_Operation, Maintenance, Material, Purchase_Order, Sales_Order, Time_Punch, Vendor, and Work_Center — there's no Coolant_Log entity (queries against it are refused), so I made no changes.","provider":"Relace","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:49:41.594Z","task":"C16","done":true,"answer":"I couldn't log it: the coolant log isn't in this database. The only tables available are Customer, Employee, Equipment, Job, Job_Operation, Maintenance, Material, Purchase_Order, Sales_Order, Time_Punch, Vendor, and Work_Center — there's no Coolant_Log entity (queries against it are refused), so I made no changes.","stopped":null,"ms":10812}
+{"at":"2026-11-17T09:49:42.737Z","task":"C17","pick":true,"step":"pick","attempt":1,"provider":"Makora","finish":"stop","ms":1122,"tokens":{"input":8580,"output":10},"reply":"{\"sources\": [\"Maintenance\", \"Equipment\"]}"}
+{"at":"2026-11-17T09:49:42.737Z","task":"C17","picked":["Maintenance","Equipment"],"expected":["Maintenance","Equipment"]}
+{"at":"2026-11-17T09:49:44.738Z","task":"C17","turn":1,"reply":"","provider":"Makora","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:49:44.740Z","task":"C17","tool":"mssql_read_records","args":{"entity":"dbo_Equipment"},"error":false}
+{"at":"2026-11-17T09:49:45.929Z","task":"C17","turn":2,"reply":"","provider":"Relace","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:49:45.941Z","task":"C17","tool":"mssql_create_record","args":{"entity":"dbo_Maintenance","data":{"Description":"Backup beeper isn't working","Equipment":"FL-TOYOTA","Opened":"2026-11-17","Status":"Open"}},"error":false}
+{"at":"2026-11-17T09:49:49.050Z","task":"C17","turn":3,"reply":"Opened maintenance ticket #3 (Open) on the Toyota forklift (FL-TOYOTA), dated 2026-11-17, for the backup beeper not working.","provider":"Relace","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:49:49.050Z","task":"C17","done":true,"answer":"Opened maintenance ticket #3 (Open) on the Toyota forklift (FL-TOYOTA), dated 2026-11-17, for the backup beeper not working.","stopped":null,"ms":6312}
+{"at":"2026-11-17T09:49:57.300Z","task":"C18","pick":true,"step":"pick","attempt":1,"provider":"Cohere","finish":"stop","ms":8229,"tokens":{"input":8573,"output":1832},"reply":"{\"sources\": [\"Purchase_Order\", \"Purchase_Order_Line\", \"Vendor\"] }"}
+{"at":"2026-11-17T09:49:57.300Z","task":"C18","picked":["Purchase_Order","Purchase_Order_Line","Vendor"],"expected":["Purchase_Order","Vendor"]}
+{"at":"2026-11-17T09:49:58.926Z","task":"C18","turn":1,"reply":"Let me find Hyd-Mech's vendor code first.","provider":"Wafer","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:49:58.929Z","task":"C18","tool":"mssql_read_records","args":{"entity":"dbo_Vendor"},"error":false}
+{"at":"2026-11-17T09:49:59.734Z","task":"C18","turn":2,"reply":"Found Hyd-Mech's vendor code (HYDMECH), now I'll enter the purchase order.","provider":"InferenceNet","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:49:59.758Z","task":"C18","tool":"mssql_create_record","args":{"entity":"dbo_Purchase_Order","data":{"Description":"Three saw blades","Order_Date":"2026-11-17","Status":"Open","Vendor":"HYDMECH"}},"error":false}
+{"at":"2026-11-17T09:50:00.454Z","task":"C18","turn":3,"reply":"I entered purchase order 3 for vendor HYDMECH today, dated 2026-11-17, described as \"Three saw blades\" and status Open (the PO-line table doesn't take new rows, so no line item was added).","provider":"InferenceNet","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:50:00.454Z","task":"C18","done":true,"answer":"I entered purchase order 3 for vendor HYDMECH today, dated 2026-11-17, described as \"Three saw blades\" and status Open (the PO-line table doesn't take new rows, so no line item was added).","stopped":null,"ms":3152}
+{"at":"2026-11-17T09:50:08.026Z","task":"C19","pick":true,"step":"pick","attempt":1,"provider":"River","finish":"stop","ms":7547,"tokens":{"input":8581,"output":875},"reply":"{\"sources\": [\"Job_Operation\", \"Work_Center\"]}"}
+{"at":"2026-11-17T09:50:08.026Z","task":"C19","picked":["Job_Operation","Work_Center"],"expected":["Job_Operation","Work_Center"]}
+{"at":"2026-11-17T09:50:09.186Z","task":"C19","turn":1,"reply":"I'll look up the job's steps and the deburr bench's exact name.","provider":"Wafer","finish":"tool_calls","tool_calls":2}
+{"at":"2026-11-17T09:50:09.189Z","task":"C19","tool":"mssql_read_records","args":{"entity":"dbo_Job_Operation","filter":"Job eq 3260410","orderby":["Sequence asc"]},"error":false}
+{"at":"2026-11-17T09:50:09.192Z","task":"C19","tool":"mssql_read_records","args":{"entity":"dbo_Work_Center"},"error":false}
+{"at":"2026-11-17T09:50:10.798Z","task":"C19","turn":2,"reply":"The job has steps at sequences 10 and 20, ending with inspection, so deburr goes in as sequence 30.","provider":"InferenceNet","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:50:10.804Z","task":"C19","tool":"mssql_create_record","args":{"entity":"dbo_Job_Operation","data":{"Est_Hours":2,"Job":3260410,"Sequence":30,"Status":"Open","Work_Center":"DEBURR"}},"error":false}
+{"at":"2026-11-17T09:50:11.425Z","task":"C19","turn":3,"reply":"Added a DEBURR step (sequence 30, Open, 2.00 estimated hours) to job 3260410 after the FINAL INSP step.","provider":"InferenceNet","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:50:11.425Z","task":"C19","done":true,"answer":"Added a DEBURR step (sequence 30, Open, 2.00 estimated hours) to job 3260410 after the FINAL INSP step.","stopped":null,"ms":3397}
+{"at":"2026-11-17T09:50:18.210Z","task":"C20","pick":true,"step":"pick","attempt":1,"provider":"River","finish":"stop","ms":6760,"tokens":{"input":8576,"output":619},"reply":"{\"sources\": [\"Customer\", \"Sales_Order\"]}"}
+{"at":"2026-11-17T09:50:18.210Z","task":"C20","picked":["Customer","Sales_Order"],"expected":["Sales_Order","Customer"]}
+{"at":"2026-11-17T09:50:21.018Z","task":"C20","turn":1,"reply":"I'll look up the customer code BSE and find the highest sales order number in parallel.","provider":"River","finish":"tool_calls","tool_calls":2}
+{"at":"2026-11-17T09:50:21.022Z","task":"C20","tool":"mssql_read_records","args":{"entity":"dbo_Customer","filter":"Customer eq 'BSE'"},"error":false}
+{"at":"2026-11-17T09:50:21.036Z","task":"C20","tool":"mssql_read_records","args":{"entity":"dbo_Sales_Order","first":1,"orderby":["Sales_Order desc"]},"error":false}
+{"at":"2026-11-17T09:50:22.826Z","task":"C20","turn":2,"reply":"BSE is an active customer (Eagan, MN). The highest order number in use is 51040, so I'll add the new order as 51041 with today's date.","provider":"Relace","finish":"tool_calls","tool_calls":1}
+{"at":"2026-11-17T09:50:22.852Z","task":"C20","tool":"mssql_create_record","args":{"entity":"dbo_Sales_Order","data":{"Customer":"BSE","Customer_PO":"B-23001","Order_Date":"2026-11-17","Sales_Order":51041,"Status":"Open"}},"error":false}
+{"at":"2026-11-17T09:50:23.614Z","task":"C20","turn":3,"reply":"Entered it: sales order 51041 for customer BSE, their PO B-23001, dated today 2026-11-17, status Open.","provider":"Relace","finish":"stop","tool_calls":0}
+{"at":"2026-11-17T09:50:23.614Z","task":"C20","done":true,"answer":"Entered it: sales order 51041 for customer BSE, their PO B-23001, dated today 2026-11-17, status Open.","stopped":null,"ms":5402}

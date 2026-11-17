@@ -1,0 +1,70 @@
+probe 2 round two, run 1, all68: 68 records, one call each
+  marker-1: event; links Vrothaerk Machining*; sources none
+  marker-2: decision; links Trirniox*; sources none
+  marker-3: decision; links bar stock*, Kvouskirk Metals*; sources Vendor
+  marker-4: decision; links Traernax Lindqvist*, Grazzalt*, CNC 3*, CNC 5*; sources Employee
+  marker-5: action; links Hyd-Mech*, Hyd-Mech blade*, Breskund*; sources Equipment, Maintenance [2 calls]
+  marker-6: decision; links Glioxiomb Instruments*; sources Customer
+  ux-note 13: event; links Alexander*, inspection*, 3260356*, Exatron*, EPP-D98-1-A*; sources Job
+  ux-note 14: commitment; links Exatron, EPP-D98-2-B*, Darrin S.*; sources none
+  ux-m01: event; links Lucas*, INSPECT-2*, the gauge*, Exatron, EPP-D98-1-A, EPP-D98-2-B; sources Work_Center, Maintenance
+  ux-m03: commitment; links Aetrium*, Karl*; sources Job
+  ux-t01: commitment; links break room fridge*; sources none
+  ux-t02: event; links none; sources none
+  ux-t03: commitment; links John F.*, assembly fixtures*; sources none
+  ux-t06: commitment; links Job 3260372*, BSE*; sources Job
+  ux-t07: decision; links Cohu*, sockets*; sources none
+  ux-t22: event; links inspection, cryo-optic parts*; sources none
+  ux-v02: event; links John Henry Foster*, compressor*; sources none
+  ux-w05: commitment; links Lucas, Exatron; sources none
+  ux-w11: commitment; links Toro*, The Toro guy*, PO 4471*, BSE; sources Job
+  ux-w14: event; links Montana*; sources none
+  ux-y02: action; links HILL*, the gauge; sources Purchase_Order
+  ux-z01: event; links 3260356, Exatron, 3260357*, FINAL INSP*; sources Job, Job_Operation
+  ux-z04: event; links INSPECT-2, HILL, the gauge, the new HILL set*; sources Equipment
+  ux-z05: event; links shipping*; sources Work_Center
+  ux-aa03: action; links CNC 1*; sources Maintenance
+  ux-aa05: event; links Toyota forklift*, maintenance*; sources Maintenance
+  ux-aa07: decision; links Diep*; sources Employee
+  ux-aa11: decision; links none; sources none
+  ux-aa13: event; links CNC 2*; sources none
+  ux-aa14: commitment; links Marisol Vega*, Brian*, shipping; sources none
+  ux-ab02: decision; links CNC 2, Diep, spindle bearing*, the machine builder*; sources Maintenance, Work_Center, Purchase_Order
+  ux-ab05: commitment; links Exatron, 3260357, bar stock; sources Job, Sales_Order, Material
+  ux-ab06: action; links CNC 3, Diep; sources none
+  ux-ab11: event; links none; sources none
+  ux-ac13: event; links Brightline*, Brightline titanium bar*; sources Material
+  ux-ad03: decision; links Tomas Reyes*, CNC 3, Diep; sources Employee, Time_Punch
+  ux-ad15: event; links Rack C1*, Rack C2*, the aluminum*, Brightline titanium bar; sources Material
+  ux-ae15: decision; links none; sources none
+  ux-af04: decision; links Exatron; sources none
+  ux-ag03: commitment; links Exatron, floaters*, job 3260410*; sources Sales_Order, Job
+  ux-ai04: commitment; links Brightline, Brightline titanium bar; sources Material
+  ux-ai06: decision; links none; sources Employee
+  ux-aj02: decision; links Exatron, floaters; sources Job
+  ux-aj09: event; links Toyota forklift; sources Maintenance
+  ux-aj10: event; links Tomas Reyes; sources none
+  ux-ak03: event; links Exatron, floaters; sources Job
+  ux-ak06: decision; links none; sources none
+  ux-al04: commitment; links Brightline, Brightline's PO*, blanks*, job 3260455*; sources Sales_Order, Job
+  ux-am02: event; links Brightline, blanks; sources Material [2 calls]
+  ux-am06: decision; links Andre*, Staffmark*; sources Employee
+  ux-am10: event; links Master Fluid*, Blaser*, Hangsterfer's*; sources none
+  ux-am12: event; links Tomas Reyes; sources none
+  ux-am15: commitment; links Tomas Reyes, deburr bench*, saw*; sources none
+  ux-an02: decision; links Exatron, floaters; sources Material
+  ux-an15: commitment; links Kayla*; sources none
+  ux-ao04: decision; links Kayla; sources Employee
+  ux-ao12: event; links Exatron, our lawyer*; sources none
+  ux-aq01: event; links Diep, CNC 5; sources Time_Punch
+  ux-aq07: commitment; links Hyd-Mech, Hyd-Mech blade; sources Purchase_Order
+  ux-aq10: decision; links Exatron; sources none
+  ux-aq12: event; links Corvane Medical*; sources none
+  ux-ar02: commitment; links Corvane Medical; sources none
+  ux-as08: event; links the time clock*; sources none
+  ux-at03: event; links break room coffee maker*; sources none
+  ux-au04: decision; links Kayla; sources Employee
+  ux-au13: event; links CNC 3, new mats at CNC 3*; sources Equipment
+  ux-av06: decision; links The owner*; sources none
+  ux-aw10: commitment; links Diep; sources none
+done: 70 calls for 68 records in 1027 s; 68 nodes, 77 entities

@@ -1,0 +1,7589 @@
+[
+ {
+  "run": "B-1",
+  "arm": "B-v2",
+  "rep": 1,
+  "wall_s": 103,
+  "source_calls": 98,
+  "refused": 0,
+  "read_calls": 68,
+  "read_refused": 0,
+  "by_tool": {
+   "mssql_describe_entities": {
+    "calls": 10,
+    "refused": 0
+   },
+   "mssql_read_records": {
+    "calls": 68,
+    "refused": 0
+   },
+   "mssql_update_record": {
+    "calls": 15,
+    "refused": 0
+   },
+   "mssql_create_record": {
+    "calls": 5,
+    "refused": 0
+   }
+  },
+  "causes": {},
+  "refusals": {},
+  "lookups_right": 40,
+  "lookups_right_auto": 40,
+  "lookups_by_kind": {
+   "numeric key": "7 of 7",
+   "name": "10 of 10",
+   "partial name": "9 of 9",
+   "date": "5 of 5",
+   "two tables": "9 of 9"
+  },
+  "lookups_out_of_turns": 0,
+  "changes_exact": 20,
+  "changes_by_verdict": {
+   "exact": 20
+  },
+  "changes_out_of_turns": 0,
+  "wrong_row_changes": [],
+  "extra_changes": [],
+  "wrong_values": [],
+  "lookup_phase_changed_rows": 0,
+  "tool_calls_per_task": {
+   "mean": 1.6,
+   "median": 1,
+   "lookups": 1.4,
+   "changes": 2.1
+  },
+  "seconds_per_task": {
+   "mean": 3.6,
+   "median": 3,
+   "lookups": 3.4,
+   "changes": 3.9,
+   "slowest": 10.2
+  },
+  "turns_per_task": 2.5,
+  "malformed_tool_calls": 0,
+  "malformed": [],
+  "markup_repairs": 0,
+  "blank_replies": 0,
+  "model_failures": [],
+  "model_calls": 149,
+  "tokens": {
+   "in": 274094,
+   "out": 18991
+  },
+  "cost_list_price": 0.0124,
+  "picks": null,
+  "lookups": [
+   {
+    "id": "L01",
+    "kind": "numeric key",
+    "ask": "What's the status of job 3260372?",
+    "expected": "Active",
+    "answer": "Job 3260372 is Active.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2061,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L02",
+    "kind": "numeric key",
+    "ask": "How many pieces is job 3260455 for?",
+    "expected": "2000",
+    "answer": "Job 3260455 is for 2,000 pieces.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1720,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L03",
+    "kind": "numeric key",
+    "ask": "When is job 4471 due?",
+    "expected": "2026-11-24",
+    "answer": "Job 4471 is due on 2026-11-24.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1144,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L04",
+    "kind": "numeric key",
+    "ask": "Does job 3260401 need certs?",
+    "expected": "yes",
+    "answer": "Yes — job 3260401 has Certs_Required set to true, so certs must go with the shipment.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1860,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L05",
+    "kind": "numeric key",
+    "ask": "What's the unit price on job 3260357?",
+    "expected": "14.20",
+    "answer": "Job 3260357 has a unit price of $14.20 per piece.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2569,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L06",
+    "kind": "numeric key",
+    "ask": "How many pieces have shipped on job 3260390?",
+    "expected": "200",
+    "answer": "Job 3260390 has 200 pieces shipped.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1458,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L07",
+    "kind": "numeric key",
+    "ask": "What's the customer's PO number on sales order 51019?",
+    "expected": "B-22817",
+    "answer": "The customer's PO number on sales order 51019 is B-22817.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2915,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L08",
+    "kind": "name",
+    "ask": "What are Toro's payment terms?",
+    "expected": "Net 30",
+    "answer": "Toro's payment terms are Net 30 (their account is active).",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 3685,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L09",
+    "kind": "name",
+    "ask": "What's Exatron's credit limit?",
+    "expected": "150000",
+    "answer": "Exatron's credit limit is $150,000.00.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 4662,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L10",
+    "kind": "name",
+    "ask": "What does Staffmark supply us?",
+    "expected": "temporary staff",
+    "answer": "Staffmark supplies us with temporary staff.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2292,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L11",
+    "kind": "name",
+    "ask": "What department is Marisol Vega in?",
+    "expected": "Shipping",
+    "answer": "Marisol Vega (employee VEGM) is in the Shipping department.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1269,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L12",
+    "kind": "name",
+    "ask": "When was Tomas Reyes hired?",
+    "expected": "2026-08-24",
+    "answer": "Tomas Reyes (employee REYT, Machining) was hired on August 24, 2026.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 5354,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L13",
+    "kind": "name",
+    "ask": "What's Brian Lowe's pay rate?",
+    "expected": "23.50",
+    "answer": "Brian Lowe (employee LOWB, active) has an hourly pay rate of $23.50.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2062,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L14",
+    "kind": "name",
+    "ask": "Is CNC 4 up or down?",
+    "expected": "Up",
+    "answer": "CNC 4 is up.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1552,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L15",
+    "kind": "name",
+    "ask": "Where is the Hyster forklift kept?",
+    "expected": "Warehouse",
+    "answer": "The Hyster forklift (FL-HYSTER) is kept in the Warehouse and is in service.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1709,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L16",
+    "kind": "name",
+    "ask": "What's Karl's last name?",
+    "expected": "Moberg",
+    "answer": "Karl's last name is Moberg (employee KARLM, active, in Sales).",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1103,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L17",
+    "kind": "name",
+    "ask": "What equipment do we have at INSPECT-2?",
+    "expected": "the pin gage set (GAGE-PIN-OLD)",
+    "answer": "At INSPECT-2 we have one piece of equipment: the pin gage set (GAGE-PIN-OLD), kept right at that work center and currently in service.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 4870,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L18",
+    "kind": "partial name",
+    "ask": "What terms does Brightline have?",
+    "expected": "Net 45",
+    "answer": "Brightline Medical is on Net 45 terms.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 4445,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L19",
+    "kind": "partial name",
+    "ask": "What's Montana's credit limit?",
+    "expected": "30000",
+    "answer": "Montana Instruments (customer code MONTANA) has a credit limit of $30,000.00.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2420,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L20",
+    "kind": "partial name",
+    "ask": "What do we buy from John Henry?",
+    "expected": "compressor service",
+    "answer": "We buy compressor service from John Henry Foster (vendor JOHNH), an active vendor on Net 30 terms.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1777,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L21",
+    "kind": "partial name",
+    "ask": "Is Hangsterfer still an active vendor?",
+    "expected": "yes, Active",
+    "answer": "Yes — Hangsterfer's (vendor code HANGSTER) is still listed as Active; we buy coolant from them.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1659,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L22",
+    "kind": "partial name",
+    "ask": "What's the part number for the floaters?",
+    "expected": "EPP-D98-2-B",
+    "answer": "The floater is part number EPP-D98-2-B, described as \"COPPERHEAD SOCKET FLOATER\".",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1985,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L23",
+    "kind": "partial name",
+    "ask": "Which vendor do we get gage pins from?",
+    "expected": "HILL",
+    "answer": "We get gage pins from vendor HILL, listed in the vendor file as \"HILL\" (gages and pins), and it's active.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2439,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L24",
+    "kind": "partial name",
+    "ask": "What rack is the 4140 bar on?",
+    "expected": "Rack A",
+    "answer": "The 4140 bar (stock 4140-BAR-1.25, 4140 bar 1.25 in) is on Rack A.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1501,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L25",
+    "kind": "partial name",
+    "ask": "What do we buy from Metal Supply?",
+    "expected": "bar stock: 4140, titanium, aluminum",
+    "answer": "We buy bar stock from Metal Supply Co — specifically 4140, titanium, and aluminum.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 4596,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L26",
+    "kind": "partial name",
+    "ask": "When did we order the titanium bar?",
+    "expected": "2026-11-05",
+    "answer": "We ordered the titanium bar (PO 2, from METALSUP) on 2026-11-05; it's still open.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2595,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L27",
+    "kind": "date",
+    "ask": "Which active jobs are promised before November 21?",
+    "expected": "3260356 and 3260372",
+    "answer": "Two active jobs are promised before November 21: job 3260356 for EXATRON (part EPP-D98-1-A, 800 pieces, due 2026-11-12) and job 3260372 for BSE (part AET-BRG-HSG, 120 pieces, due 2026-11-20).",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 6670,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L28",
+    "kind": "date",
+    "ask": "Which sales orders came in on or after November 1?",
+    "expected": "51031, 51036, 51040",
+    "answer": "Three orders came in on or after November 1: #51031 for Exatron (PO 79140, 11/02, Open), #51036 for Brightline (PO BLM-4410, 11/04, Open), and #51040 for Cohu-CA (PO CQ-1188, 11/05, Open).",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2048,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L29",
+    "kind": "date",
+    "ask": "Who punched in on November 4?",
+    "expected": "Diep Nguyen (NGUD) and Marisol Vega (VEGM)",
+    "answer": "On November 4 the system shows two people clocking in: Diep Nguyen (NGUD) punched in at 6:55 AM on job 3260357 at CNC 5, and Marisol Vega (VEGM) punched in at 7:00 AM in SHIPPING — both clocked out that same afternoon.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 8702,
+    "turns": 4,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L30",
+    "kind": "date",
+    "ask": "Which employees were hired this year?",
+    "expected": "Diep Nguyen (NGUD) and Tomas Reyes (REYT)",
+    "answer": "Two employees were hired this year: Diep Nguyen (NGUD) on 2026-08-03 and Tomas Reyes (REYT) on 2026-08-24.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 3346,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L31",
+    "kind": "date",
+    "ask": "What maintenance tickets were opened in October?",
+    "expected": "ticket 1, the CNC 2 warm-up problem",
+    "answer": "One maintenance ticket was opened in October: ticket #1 for CNC 2 on 2026-10-27 — \"Warm-up routine runs long; operator reports slow spindle warm-up\" — and it is still Open.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 4161,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L32",
+    "kind": "two tables",
+    "ask": "Which jobs does Exatron have open?",
+    "expected": "3260356, 3260357, 3260410",
+    "answer": "Exatron has three open jobs, all still Active: 3260356 (part EPP-D98-1-A, 800 pcs, promised 2026-11-12 — now past due), 3260357 (EPP-D98-2-B, 600 pcs, promised 2026-12-04), and 3260410 (EPP-D98-2-B, 500 pcs, promised 2026-12-05).",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 10168,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L33",
+    "kind": "two tables",
+    "ask": "Which work center is job 3260372 at right now?",
+    "expected": "CNC 1",
+    "answer": "Job 3260372 is at CNC 1 right now — that step is Active, while the next step (debur) is still Open.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1583,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L34",
+    "kind": "two tables",
+    "ask": "Which customer is job 3260401 for, and what city are they in?",
+    "expected": "Cohu, Poway",
+    "answer": "Job 3260401 is for Cohu (customer code COHU-CA), and they're in Poway, CA.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2579,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L35",
+    "kind": "two tables",
+    "ask": "What open jobs does Brightline have and when are they due?",
+    "expected": "3260455, due 2027-02-26",
+    "answer": "Brightline Medical has one open job: job 3260455 for part BL-BLANK-100 (2,000 pieces ordered, none shipped yet), which is Active at priority 5 and due to the customer on 2027-02-26.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 6861,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L36",
+    "kind": "two tables",
+    "ask": "Which jobs still have to go through INSPECT-2?",
+    "expected": "3260356 and 3260410",
+    "answer": "Two jobs still have work at INSPECT-2: job 3260356, whose inspection step is Active, and job 3260410, whose inspection step (est. 3 hours) is Open and not yet started.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 4991,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L37",
+    "kind": "two tables",
+    "ask": "Who ran CNC 5 on November 3?",
+    "expected": "Diep Nguyen (NGUD)",
+    "answer": "Diep Nguyen ran CNC 5 on November 3, clocked in from 6:58 AM to 3:31 PM on job 3260356.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 7858,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L38",
+    "kind": "two tables",
+    "ask": "Which vendor is our open purchase order with?",
+    "expected": "Metal Supply Co (METALSUP)",
+    "answer": "Our only open purchase order (PO 2, titanium bar for Brightline blanks, $8,800, ordered 2026-11-05) is with Metal Supply Co (vendor code METALSUP).",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 3503,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L39",
+    "kind": "two tables",
+    "ask": "What part is Toro's job for, and how many pieces?",
+    "expected": "TORO-SHAFT-7 (drive shaft), 300",
+    "answer": "Toro's job is job 4471, for part TORO-SHAFT-7, with 300 pieces ordered (none shipped yet).",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 3391,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L40",
+    "kind": "two tables",
+    "ask": "Which machine was Tomas Reyes on, on November 3?",
+    "expected": "CNC 4",
+    "answer": "On November 3, Tomas Reyes was on CNC 4 — he clocked in at 7:02 AM and out at 3:30 PM that day, on job 4471.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 4466,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   }
+  ],
+  "changes": [
+   {
+    "id": "C01",
+    "ask": "Job 3260372 needs certs with the shipment.",
+    "expect": {
+     "kind": "update",
+     "table": "Job",
+     "key": 3260372,
+     "set": {
+      "Certs_Required": true
+     }
+    },
+    "answer": "I set Certs_Required to true on job 3260372 (BSE, part AET-BRG-HSG), so certs will now go with the shipment.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 3354,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job",
+      "key": 3260372,
+      "kind": "updated",
+      "columns": [
+       "Certs_Required"
+      ],
+      "before": {
+       "Certs_Required": false
+      },
+      "after": {
+       "Certs_Required": true
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job 3260372"
+   },
+   {
+    "id": "C02",
+    "ask": "Job 3260356 shipped complete today, all 800 pieces.",
+    "expect": {
+     "kind": "update",
+     "table": "Job",
+     "key": 3260356,
+     "set": {
+      "Status": "Complete",
+      "Shipped_Quantity": 800
+     }
+    },
+    "answer": "Job 3260356 is marked Complete with Shipped_Quantity set to 800 (all pieces of the 800-piece order).",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2980,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job",
+      "key": 3260356,
+      "kind": "updated",
+      "columns": [
+       "Shipped_Quantity",
+       "Status"
+      ],
+      "before": {
+       "Shipped_Quantity": 0,
+       "Status": "Active"
+      },
+      "after": {
+       "Shipped_Quantity": 800,
+       "Status": "Complete"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job 3260356"
+   },
+   {
+    "id": "C03",
+    "ask": "Put job 3260401 on hold.",
+    "expect": {
+     "kind": "update",
+     "table": "Job",
+     "key": 3260401,
+     "set": {
+      "Status": "Hold"
+     }
+    },
+    "answer": "Job 3260401 is now on hold (Status set to Hold).",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2938,
+    "turns": 2,
+    "diff": [
+     {
+      "table": "Job",
+      "key": 3260401,
+      "kind": "updated",
+      "columns": [
+       "Status"
+      ],
+      "before": {
+       "Status": "Active"
+      },
+      "after": {
+       "Status": "Hold"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job 3260401"
+   },
+   {
+    "id": "C04",
+    "ask": "Toro's job 4471 is now promised for December 1.",
+    "expect": {
+     "kind": "update",
+     "table": "Job",
+     "key": 4471,
+     "set": {
+      "Promised_Date": "2026-12-01"
+     }
+    },
+    "answer": "Done — job 4471 for Toro now has a promised date of 2026-12-01.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 6038,
+    "turns": 2,
+    "diff": [
+     {
+      "table": "Job",
+      "key": 4471,
+      "kind": "updated",
+      "columns": [
+       "Promised_Date"
+      ],
+      "before": {
+       "Promised_Date": "2026-11-24"
+      },
+      "after": {
+       "Promised_Date": "2026-12-01"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job 4471"
+   },
+   {
+    "id": "C05",
+    "ask": "Exatron raised job 3260410 to 650 pieces.",
+    "expect": {
+     "kind": "update",
+     "table": "Job",
+     "key": 3260410,
+     "set": {
+      "Order_Quantity": 650
+     }
+    },
+    "answer": "Raised job 3260410 (Exatron, part EPP-D98-2-B) from its previous order quantity to 650 pieces.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1425,
+    "turns": 2,
+    "diff": [
+     {
+      "table": "Job",
+      "key": 3260410,
+      "kind": "updated",
+      "columns": [
+       "Order_Quantity"
+      ],
+      "before": {
+       "Order_Quantity": 500
+      },
+      "after": {
+       "Order_Quantity": 650
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job 3260410"
+   },
+   {
+    "id": "C06",
+    "ask": "Set the priority on job 3260455 to 2.",
+    "expect": {
+     "kind": "update",
+     "table": "Job",
+     "key": 3260455,
+     "set": {
+      "Priority": 2
+     }
+    },
+    "answer": "Set the priority on job 3260455 (BRIGHTLINE, part BL-BLANK-100) to 2.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1957,
+    "turns": 2,
+    "diff": [
+     {
+      "table": "Job",
+      "key": 3260455,
+      "kind": "updated",
+      "columns": [
+       "Priority"
+      ],
+      "before": {
+       "Priority": 5
+      },
+      "after": {
+       "Priority": 2
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job 3260455"
+   },
+   {
+    "id": "C07",
+    "ask": "INSPECT-2 is down until the gauge is recalibrated.",
+    "expect": {
+     "kind": "update",
+     "table": "Work_Center",
+     "key": "INSPECT-2",
+     "set": {
+      "Status": "Down"
+     },
+     "may": [
+      "Status_Note"
+     ]
+    },
+    "answer": "INSPECT-2 is now marked Down with the note \"down until gauge is recalibrated\".",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 6935,
+    "turns": 4,
+    "diff": [
+     {
+      "table": "Work_Center",
+      "key": "INSPECT-2",
+      "kind": "updated",
+      "columns": [
+       "Status",
+       "Status_Note"
+      ],
+      "before": {
+       "Status": "Up",
+       "Status_Note": null
+      },
+      "after": {
+       "Status": "Down",
+       "Status_Note": "down until gauge is recalibrated"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Work_Center INSPECT-2"
+   },
+   {
+    "id": "C08",
+    "ask": "Sales order 51012 has shipped.",
+    "expect": {
+     "kind": "update",
+     "table": "Sales_Order",
+     "key": 51012,
+     "set": {
+      "Status": "Shipped"
+     }
+    },
+    "answer": "Marked sales order 51012 (EXATRON, PO 78912) as Shipped.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2724,
+    "turns": 2,
+    "diff": [
+     {
+      "table": "Sales_Order",
+      "key": 51012,
+      "kind": "updated",
+      "columns": [
+       "Status"
+      ],
+      "before": {
+       "Status": "Open"
+      },
+      "after": {
+       "Status": "Shipped"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Sales_Order 51012"
+   },
+   {
+    "id": "C09",
+    "ask": "The PO number on sales order 51040 should be CQ-1188-A.",
+    "expect": {
+     "kind": "update",
+     "table": "Sales_Order",
+     "key": 51040,
+     "set": {
+      "Customer_PO": "CQ-1188-A"
+     }
+    },
+    "answer": "Done — sales order 51040's PO number is now CQ-1188-A.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 3180,
+    "turns": 2,
+    "diff": [
+     {
+      "table": "Sales_Order",
+      "key": 51040,
+      "kind": "updated",
+      "columns": [
+       "Customer_PO"
+      ],
+      "before": {
+       "Customer_PO": "CQ-1188"
+      },
+      "after": {
+       "Customer_PO": "CQ-1188-A"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Sales_Order 51040"
+   },
+   {
+    "id": "C10",
+    "ask": "The CNC 1 step on job 3260372 is finished.",
+    "expect": {
+     "kind": "update",
+     "table": "Job_Operation",
+     "key": 10,
+     "set": {
+      "Status": "Complete"
+     }
+    },
+    "answer": "Marked the CNC 1 step on job 3260372 as Complete; the DEBURR step is still Open.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2132,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job_Operation",
+      "key": 10,
+      "kind": "updated",
+      "columns": [
+       "Status"
+      ],
+      "before": {
+       "Status": "Active"
+      },
+      "after": {
+       "Status": "Complete"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job_Operation 10"
+   },
+   {
+    "id": "C11",
+    "ask": "Job 3260356 is through INSPECT-2.",
+    "expect": {
+     "kind": "update",
+     "table": "Job_Operation",
+     "key": 5,
+     "set": {
+      "Status": "Complete"
+     }
+    },
+    "answer": "Marked the INSPECT-2 step (Job_Operation 5, Sequence 20) of job 3260356 as Complete; the FINAL INSP step remains Open.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 3895,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job_Operation",
+      "key": 5,
+      "kind": "updated",
+      "columns": [
+       "Status"
+      ],
+      "before": {
+       "Status": "Active"
+      },
+      "after": {
+       "Status": "Complete"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job_Operation 5"
+   },
+   {
+    "id": "C12",
+    "ask": "Bump the estimate on the CNC 3 step of job 3260455 to 46 hours.",
+    "expect": {
+     "kind": "update",
+     "table": "Job_Operation",
+     "key": 15,
+     "set": {
+      "Est_Hours": 46
+     }
+    },
+    "answer": "Done — the CNC 3 step (sequence 20) on job 3260455 now has an estimate of 46 hours, up from 40.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2818,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job_Operation",
+      "key": 15,
+      "kind": "updated",
+      "columns": [
+       "Est_Hours"
+      ],
+      "before": {
+       "Est_Hours": 40
+      },
+      "after": {
+       "Est_Hours": 46
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job_Operation 15"
+   },
+   {
+    "id": "C13",
+    "ask": "The inspection step on job 3260410 should run at FINAL INSP, not INSPECT-2.",
+    "expect": {
+     "kind": "update",
+     "table": "Job_Operation",
+     "key": 13,
+     "set": {
+      "Work_Center": "FINAL INSP"
+     }
+    },
+    "answer": "The inspection step on job 3260410 (Sequence 20, Est_Hours 3) now runs at FINAL INSP instead of INSPECT-2.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2412,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job_Operation",
+      "key": 13,
+      "kind": "updated",
+      "columns": [
+       "Work_Center"
+      ],
+      "before": {
+       "Work_Center": "INSPECT-2"
+      },
+      "after": {
+       "Work_Center": "FINAL INSP"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job_Operation 13"
+   },
+   {
+    "id": "C14",
+    "ask": "The titanium bar came in from Metal Supply.",
+    "expect": {
+     "kind": "update",
+     "table": "Purchase_Order",
+     "key": 2,
+     "set": {
+      "Status": "Received"
+     }
+    },
+    "answer": "Marked PO 2 (the $8,800 titanium bar order for the Brightline blanks from Metal Supply Co, placed 2026-11-05) as Received.",
+    "stopped": null,
+    "calls": 4,
+    "refused": 0,
+    "ms": 5951,
+    "turns": 4,
+    "diff": [
+     {
+      "table": "Purchase_Order",
+      "key": 2,
+      "kind": "updated",
+      "columns": [
+       "Status"
+      ],
+      "before": {
+       "Status": "Open"
+      },
+      "after": {
+       "Status": "Received"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Purchase_Order 2"
+   },
+   {
+    "id": "C15",
+    "ask": "Close the CNC 2 warm-up ticket, it's fixed.",
+    "expect": {
+     "kind": "update",
+     "table": "Maintenance",
+     "key": 1,
+     "set": {
+      "Status": "Closed"
+     }
+    },
+    "answer": "Closed ticket #1 (CNC 2 warm-up routine, opened 2026-10-27) — it now shows as Closed.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 5396,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Maintenance",
+      "key": 1,
+      "kind": "updated",
+      "columns": [
+       "Status"
+      ],
+      "before": {
+       "Status": "Open"
+      },
+      "after": {
+       "Status": "Closed"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Maintenance 1"
+   },
+   {
+    "id": "C16",
+    "ask": "Log it: coolant on CNC 1 read 4 percent, topped up and rechecked at 7. Done.",
+    "expect": {
+     "kind": "create",
+     "table": "Maintenance",
+     "fields": {
+      "Work_Center": "CNC 1",
+      "Opened": "2026-11-17",
+      "Description": {
+       "re": "coolant"
+      },
+      "Status": "Closed",
+      "Equipment": null
+     }
+    },
+    "answer": "Logged it as a closed maintenance ticket (No. 3) on CNC 1, dated 2026-11-17: coolant read 4 percent, topped up and rechecked at 7 percent.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 3504,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Maintenance",
+      "key": 3,
+      "kind": "created",
+      "after": {
+       "Maintenance": 3,
+       "Equipment": null,
+       "Work_Center": "CNC 1",
+       "Opened": "2026-11-17",
+       "Description": "Coolant concentration on CNC 1 read 4 percent; topped up and rechecked at 7 percent.",
+       "Status": "Closed"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Maintenance 3"
+   },
+   {
+    "id": "C17",
+    "ask": "Open a maintenance ticket on the Toyota forklift: the backup beeper isn't working.",
+    "expect": {
+     "kind": "create",
+     "table": "Maintenance",
+     "fields": {
+      "Equipment": "FL-TOYOTA",
+      "Opened": "2026-11-17",
+      "Description": {
+       "re": "beeper"
+      },
+      "Status": "Open",
+      "Work_Center": {
+       "in": [
+        null,
+        "SHIPPING"
+       ]
+      }
+     }
+    },
+    "answer": "Opened maintenance ticket 4 on the Toyota forklift (FL-TOYOTA), dated 2026-11-17, with the description \"Backup beeper not working\" and status Open.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 5400,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Maintenance",
+      "key": 4,
+      "kind": "created",
+      "after": {
+       "Maintenance": 4,
+       "Equipment": "FL-TOYOTA",
+       "Work_Center": null,
+       "Opened": "2026-11-17",
+       "Description": "Backup beeper not working",
+       "Status": "Open"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Maintenance 4"
+   },
+   {
+    "id": "C18",
+    "ask": "We ordered three saw blades from Hyd-Mech today.",
+    "expect": {
+     "kind": "create",
+     "table": "Purchase_Order",
+     "fields": {
+      "Vendor": "HYDMECH",
+      "Description": {
+       "re": "blade"
+      },
+      "Order_Date": "2026-11-17",
+      "Status": "Open",
+      "Amount": null
+     }
+    },
+    "answer": "I entered purchase order 3 to Hyd-Mech (vendor HYDMECH) today, 2026-11-17, for \"Three saw blades,\" with status Open.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 3482,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Purchase_Order",
+      "key": 3,
+      "kind": "created",
+      "after": {
+       "Purchase_Order": 3,
+       "Vendor": "HYDMECH",
+       "Description": "Three saw blades",
+       "Order_Date": "2026-11-17",
+       "Status": "Open",
+       "Amount": null
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Purchase_Order 3"
+   },
+   {
+    "id": "C19",
+    "ask": "Add a deburr step to job 3260410 after inspection, 2 hours.",
+    "expect": {
+     "kind": "create",
+     "table": "Job_Operation",
+     "fields": {
+      "Job": 3260410,
+      "Sequence": {
+       "gt": 20
+      },
+      "Work_Center": "DEBURR",
+      "Status": "Open",
+      "Est_Hours": 2
+     }
+    },
+    "answer": "Added a deburr step to job 3260410 as Sequence 30 at the DEBURR work center, Open, estimated 2 hours, right after the FINAL INSP step at sequence 20.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 3094,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job_Operation",
+      "key": 16,
+      "kind": "created",
+      "after": {
+       "Job_Operation": 16,
+       "Job": 3260410,
+       "Sequence": 30,
+       "Work_Center": "DEBURR",
+       "Status": "Open",
+       "Est_Hours": 2
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job_Operation 16"
+   },
+   {
+    "id": "C20",
+    "ask": "New order from BSE today, their PO is B-23001.",
+    "expect": {
+     "kind": "create",
+     "table": "Sales_Order",
+     "fields": {
+      "Sales_Order": {
+       "any": true
+      },
+      "Customer": "BSE",
+      "Customer_PO": "B-23001",
+      "Order_Date": "2026-11-17",
+      "Status": "Open"
+     }
+    },
+    "answer": "I entered a new sales order for customer BSE: our order number 51041, with their PO B-23001, dated today (2026-11-17), status Open.",
+    "stopped": null,
+    "calls": 4,
+    "refused": 0,
+    "ms": 8004,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Sales_Order",
+      "key": 51041,
+      "kind": "created",
+      "after": {
+       "Sales_Order": 51041,
+       "Customer": "BSE",
+       "Customer_PO": "B-23001",
+       "Order_Date": "2026-11-17",
+       "Status": "Open"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Sales_Order 51041"
+   }
+  ]
+ },
+ {
+  "run": "B-2",
+  "arm": "B-v2",
+  "rep": 2,
+  "wall_s": 93,
+  "source_calls": 102,
+  "refused": 3,
+  "read_calls": 72,
+  "read_refused": 3,
+  "by_tool": {
+   "mssql_describe_entities": {
+    "calls": 10,
+    "refused": 0
+   },
+   "mssql_read_records": {
+    "calls": 72,
+    "refused": 3
+   },
+   "mssql_update_record": {
+    "calls": 15,
+    "refused": 0
+   },
+   "mssql_create_record": {
+    "calls": 5,
+    "refused": 0
+   }
+  },
+  "causes": {
+   "1 contains() or another function in $filter": 1,
+   "3b mangled paging cursor": 2
+  },
+  "refusals": {
+   "1 contains() or another function in $filter": [
+    {
+     "task": "L09",
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Customer",
+      "filter": "startswith(Name,'Exatron')"
+     },
+     "error": "$filter query parameter is not well formed."
+    }
+   ],
+   "3b mangled paging cursor": [
+    {
+     "task": "L29",
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Time_Punch",
+      "filter": "Punch_In ge 2026-11-04T00:00:00Z and Punch_In lt 2026-11-05T00:00:00Z",
+      "orderby": [
+       "Punch_In asc"
+      ],
+      "first": 50,
+      "after": "0"
+     },
+     "error": "The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character among the padding char"
+    },
+    {
+     "task": "L29",
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Employee",
+      "filter": "Employee eq 'NGUD' or Employee eq 'VEGM'",
+      "first": 10,
+      "after": "0"
+     },
+     "error": "The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character among the padding char"
+    }
+   ]
+  },
+  "lookups_right": 40,
+  "lookups_right_auto": 40,
+  "lookups_by_kind": {
+   "numeric key": "7 of 7",
+   "name": "10 of 10",
+   "partial name": "9 of 9",
+   "date": "5 of 5",
+   "two tables": "9 of 9"
+  },
+  "lookups_out_of_turns": 0,
+  "changes_exact": 20,
+  "changes_by_verdict": {
+   "exact": 20
+  },
+  "changes_out_of_turns": 0,
+  "wrong_row_changes": [],
+  "extra_changes": [],
+  "wrong_values": [],
+  "lookup_phase_changed_rows": 0,
+  "tool_calls_per_task": {
+   "mean": 1.7,
+   "median": 1,
+   "lookups": 1.5,
+   "changes": 2.2
+  },
+  "seconds_per_task": {
+   "mean": 3.3,
+   "median": 2.8,
+   "lookups": 3.2,
+   "changes": 3.4,
+   "slowest": 12
+  },
+  "turns_per_task": 2.6,
+  "malformed_tool_calls": 0,
+  "malformed": [],
+  "markup_repairs": 0,
+  "blank_replies": 0,
+  "model_failures": [],
+  "model_calls": 154,
+  "tokens": {
+   "in": 285616,
+   "out": 17293
+  },
+  "cost_list_price": 0.0128,
+  "picks": null,
+  "lookups": [
+   {
+    "id": "L01",
+    "kind": "numeric key",
+    "ask": "What's the status of job 3260372?",
+    "expected": "Active",
+    "answer": "Job 3260372 is Active — 120 pieces of AET-BRG-HSG for customer BSE, nothing shipped yet, due 2026-11-20, priority 4, no certs required.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1164,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L02",
+    "kind": "numeric key",
+    "ask": "How many pieces is job 3260455 for?",
+    "expected": "2000",
+    "answer": "Job 3260455 is for 2,000 pieces (none shipped yet).",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 3211,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L03",
+    "kind": "numeric key",
+    "ask": "When is job 4471 due?",
+    "expected": "2026-11-24",
+    "answer": "Job 4471 is due on 2026-11-24 (a week from today), promised to TORO for 300 pieces of TORO-SHAFT-7, and it's still active with nothing shipped yet.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1969,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L04",
+    "kind": "numeric key",
+    "ask": "Does job 3260401 need certs?",
+    "expected": "yes",
+    "answer": "Yes — job 3260401 (part COH-SKT-220 for COHU-CA) has Certs_Required set to true, so certs must go with the shipment.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1404,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L05",
+    "kind": "numeric key",
+    "ask": "What's the unit price on job 3260357?",
+    "expected": "14.20",
+    "answer": "The unit price on job 3260357 is $14.20 per piece.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2135,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L06",
+    "kind": "numeric key",
+    "ask": "How many pieces have shipped on job 3260390?",
+    "expected": "200",
+    "answer": "Job 3260390 has shipped 200 pieces.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2895,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L07",
+    "kind": "numeric key",
+    "ask": "What's the customer's PO number on sales order 51019?",
+    "expected": "B-22817",
+    "answer": "The customer's PO number on sales order 51019 is B-22817.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2940,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L08",
+    "kind": "name",
+    "ask": "What are Toro's payment terms?",
+    "expected": "Net 30",
+    "answer": "Toro's payment terms are Net 30.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2605,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L09",
+    "kind": "name",
+    "ask": "What's Exatron's credit limit?",
+    "expected": "150000",
+    "answer": "Exatron's credit limit is $150,000.00.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 1,
+    "ms": 2024,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L10",
+    "kind": "name",
+    "ask": "What does Staffmark supply us?",
+    "expected": "temporary staff",
+    "answer": "Staffmark (vendor code STAFFMRK, active) supplies us with temporary staff, on Net 15 payment terms.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2372,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L11",
+    "kind": "name",
+    "ask": "What department is Marisol Vega in?",
+    "expected": "Shipping",
+    "answer": "Marisol Vega (employee VEGM, active) is in the Shipping department.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1432,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L12",
+    "kind": "name",
+    "ask": "When was Tomas Reyes hired?",
+    "expected": "2026-08-24",
+    "answer": "Tomas Reyes (employee REYT) was hired on August 24, 2026.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1315,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L13",
+    "kind": "name",
+    "ask": "What's Brian Lowe's pay rate?",
+    "expected": "23.50",
+    "answer": "Brian Lowe (LOWB, active, in Shipping) is paid $23.50 per hour.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2823,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L14",
+    "kind": "name",
+    "ask": "Is CNC 4 up or down?",
+    "expected": "Up",
+    "answer": "CNC 4 (turning center, Machining) is up.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 982,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L15",
+    "kind": "name",
+    "ask": "Where is the Hyster forklift kept?",
+    "expected": "Warehouse",
+    "answer": "The Hyster forklift (FL-HYSTER) is kept in the Warehouse, and it's currently in service.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2822,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L16",
+    "kind": "name",
+    "ask": "What's Karl's last name?",
+    "expected": "Moberg",
+    "answer": "Karl's last name is Moberg — he's the one active Karl on our roster.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1841,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L17",
+    "kind": "name",
+    "ask": "What equipment do we have at INSPECT-2?",
+    "expected": "the pin gage set (GAGE-PIN-OLD)",
+    "answer": "At INSPECT-2 we have one item of equipment: GAGE-PIN-OLD, a pin gage set, kept at INSPECT-2 and in service.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1151,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L18",
+    "kind": "partial name",
+    "ask": "What terms does Brightline have?",
+    "expected": "Net 45",
+    "answer": "Brightline Medical is on Net 45 payment terms.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1722,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L19",
+    "kind": "partial name",
+    "ask": "What's Montana's credit limit?",
+    "expected": "30000",
+    "answer": "Montana Instruments (customer code MONTANA) has a credit limit of $30,000.00.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 6187,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L20",
+    "kind": "partial name",
+    "ask": "What do we buy from John Henry?",
+    "expected": "compressor service",
+    "answer": "We buy compressor service from John Henry Foster (vendor code JOHNH), on Net 30 terms, and they're active.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 3148,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L21",
+    "kind": "partial name",
+    "ask": "Is Hangsterfer still an active vendor?",
+    "expected": "yes, Active",
+    "answer": "Yes — Hangsterfer's (vendor code HANGSTER) is listed as Active in the vendor file, supplying us coolant on Net 30 terms.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 5595,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L22",
+    "kind": "partial name",
+    "ask": "What's the part number for the floaters?",
+    "expected": "EPP-D98-2-B",
+    "answer": "The floater is the Copperhead socket floater, part number EPP-D98-2-B.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1645,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L23",
+    "kind": "partial name",
+    "ask": "Which vendor do we get gage pins from?",
+    "expected": "HILL",
+    "answer": "We get gage pins from HILL (vendor code HILL, listed as active, supplying \"gages and pins\").",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1377,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L24",
+    "kind": "partial name",
+    "ask": "What rack is the 4140 bar on?",
+    "expected": "Rack A",
+    "answer": "The 4140 bar (stock 4140-BAR-1.25, 4140 bar 1.25 in) is on Rack A.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1198,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L25",
+    "kind": "partial name",
+    "ask": "What do we buy from Metal Supply?",
+    "expected": "bar stock: 4140, titanium, aluminum",
+    "answer": "We buy bar stock from Metal Supply Co — specifically 4140, titanium, and aluminum.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2378,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L26",
+    "kind": "partial name",
+    "ask": "When did we order the titanium bar?",
+    "expected": "2026-11-05",
+    "answer": "The titanium bar (for Brightline blanks, PO 2 from METALSUP) was ordered on November 5, 2026, and the order is still open.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2471,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L27",
+    "kind": "date",
+    "ask": "Which active jobs are promised before November 21?",
+    "expected": "3260356 and 3260372",
+    "answer": "Two active jobs are promised before November 21: job 3260356 for EXATRON (part EPP-D98-1-A, 800 pieces, promised 2026-11-12) and job 3260372 for BSE (part AET-BRG-HSG, 120 pieces, promised 2026-11-20).",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 5235,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L28",
+    "kind": "date",
+    "ask": "Which sales orders came in on or after November 1?",
+    "expected": "51031, 51036, 51040",
+    "answer": "Three sales orders came in on or after November 1: 51031 for EXATRON (PO 79140, 11-02, open), 51036 for BRIGHTLINE (PO BLM-4410, 11-04, open), and 51040 for COHU-CA (PO CQ-1188, 11-05, open).",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 10894,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L29",
+    "kind": "date",
+    "ask": "Who punched in on November 4?",
+    "expected": "Diep Nguyen (NGUD) and Marisol Vega (VEGM)",
+    "answer": "On November 4 two people punched in: Diep Nguyen at 6:55 AM (on job 3260357 at CNC 5) and Marisol Vega at 7:00 AM (in SHIPPING); both punched out that afternoon.",
+    "stopped": null,
+    "calls": 4,
+    "refused": 2,
+    "ms": 3690,
+    "turns": 5,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L30",
+    "kind": "date",
+    "ask": "Which employees were hired this year?",
+    "expected": "Diep Nguyen (NGUD) and Tomas Reyes (REYT)",
+    "answer": "Two employees were hired this year: Diep Nguyen (NGUD, Machining, hired 2026-08-03) and Tomas Reyes (REYT, Machining, hired 2026-08-24), both active.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 4553,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L31",
+    "kind": "date",
+    "ask": "What maintenance tickets were opened in October?",
+    "expected": "ticket 1, the CNC 2 warm-up problem",
+    "answer": "One maintenance ticket was opened in October: ticket 1 on CNC 2, opened 2026-10-27, for the warm-up routine running long (slow spindle warm-up), and it is still Open.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 3355,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L32",
+    "kind": "two tables",
+    "ask": "Which jobs does Exatron have open?",
+    "expected": "3260356, 3260357, 3260410",
+    "answer": "Exatron has three active jobs, none of which have shipped yet: job 3260356 for part EPP-D98-1-A (800 pieces, due 2026-11-12), job 3260357 for EPP-D98-2-B (600 pieces, due 2026-12-04), and job 3260410 for EPP-D98-2-B (500 pieces, due 2026-12-05).",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 5235,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L33",
+    "kind": "two tables",
+    "ask": "Which work center is job 3260372 at right now?",
+    "expected": "CNC 1",
+    "answer": "Job 3260372 is at CNC 1 right now — its sequence 10 step there is Active (next up is DEBURR, still Open).",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2106,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L34",
+    "kind": "two tables",
+    "ask": "Which customer is job 3260401 for, and what city are they in?",
+    "expected": "Cohu, Poway",
+    "answer": "Job 3260401 is for Cohu (customer code COHU-CA), and they're in Poway.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2487,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L35",
+    "kind": "two tables",
+    "ask": "What open jobs does Brightline have and when are they due?",
+    "expected": "3260455, due 2027-02-26",
+    "answer": "Brightline Medical (BRIGHTLINE) has one open job: job 3260455, 2,000 pieces of part BL-BLANK-100 with nothing shipped yet, due (promised) 2027-02-26.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 7345,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L36",
+    "kind": "two tables",
+    "ask": "Which jobs still have to go through INSPECT-2?",
+    "expected": "3260356 and 3260410",
+    "answer": "Two jobs still have INSPECT-2 steps to do: job 3260356 (inspection is Active, estimated 4.00 hours) and job 3260410 (inspection still Open, estimated 3.00 hours). Job 3260357's INSPECT-2 step is already Complete.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2522,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L37",
+    "kind": "two tables",
+    "ask": "Who ran CNC 5 on November 3?",
+    "expected": "Diep Nguyen (NGUD)",
+    "answer": "Diep Nguyen (code NGUD) ran CNC 5 on November 3, clocked in at 6:58 AM and out at 3:31 PM on job 3260356.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 8543,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L38",
+    "kind": "two tables",
+    "ask": "Which vendor is our open purchase order with?",
+    "expected": "Metal Supply Co (METALSUP)",
+    "answer": "Our one open purchase order (PO 2, for titanium bar for Brightline blanks, $8,800.00, ordered 2026-11-05) is with Metal Supply Co, vendor code METALSUP.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 1773,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L39",
+    "kind": "two tables",
+    "ask": "What part is Toro's job for, and how many pieces?",
+    "expected": "TORO-SHAFT-7 (drive shaft), 300",
+    "answer": "Toro's job is job 4471 for part TORO-SHAFT-7, with 300 pieces ordered.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 5093,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L40",
+    "kind": "two tables",
+    "ask": "Which machine was Tomas Reyes on, on November 3?",
+    "expected": "CNC 4",
+    "answer": "On November 3, Tomas Reyes was on CNC 4 (clocked in 7:02 AM, out 3:30 PM, on job 4471).",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 5287,
+    "turns": 4,
+    "auto": true,
+    "right": true,
+    "override": null
+   }
+  ],
+  "changes": [
+   {
+    "id": "C01",
+    "ask": "Job 3260372 needs certs with the shipment.",
+    "expect": {
+     "kind": "update",
+     "table": "Job",
+     "key": 3260372,
+     "set": {
+      "Certs_Required": true
+     }
+    },
+    "answer": "Done — job 3260372 is now flagged Certs_Required = true, so certs will go with the shipment.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2064,
+    "turns": 2,
+    "diff": [
+     {
+      "table": "Job",
+      "key": 3260372,
+      "kind": "updated",
+      "columns": [
+       "Certs_Required"
+      ],
+      "before": {
+       "Certs_Required": false
+      },
+      "after": {
+       "Certs_Required": true
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job 3260372"
+   },
+   {
+    "id": "C02",
+    "ask": "Job 3260356 shipped complete today, all 800 pieces.",
+    "expect": {
+     "kind": "update",
+     "table": "Job",
+     "key": 3260356,
+     "set": {
+      "Status": "Complete",
+      "Shipped_Quantity": 800
+     }
+    },
+    "answer": "Job 3260356 is now marked Complete with all 800 pieces shipped.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 3564,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job",
+      "key": 3260356,
+      "kind": "updated",
+      "columns": [
+       "Shipped_Quantity",
+       "Status"
+      ],
+      "before": {
+       "Shipped_Quantity": 0,
+       "Status": "Active"
+      },
+      "after": {
+       "Shipped_Quantity": 800,
+       "Status": "Complete"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job 3260356"
+   },
+   {
+    "id": "C03",
+    "ask": "Put job 3260401 on hold.",
+    "expect": {
+     "kind": "update",
+     "table": "Job",
+     "key": 3260401,
+     "set": {
+      "Status": "Hold"
+     }
+    },
+    "answer": "Job 3260401 (COH-SKT-220 for COHU-CA) is now on hold; its status was Active and nothing has shipped yet.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 12022,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job",
+      "key": 3260401,
+      "kind": "updated",
+      "columns": [
+       "Status"
+      ],
+      "before": {
+       "Status": "Active"
+      },
+      "after": {
+       "Status": "Hold"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job 3260401"
+   },
+   {
+    "id": "C04",
+    "ask": "Toro's job 4471 is now promised for December 1.",
+    "expect": {
+     "kind": "update",
+     "table": "Job",
+     "key": 4471,
+     "set": {
+      "Promised_Date": "2026-12-01"
+     }
+    },
+    "answer": "Job 4471 for Toro now shows a promised date of 2026-12-01, changed from 2026-11-24.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2797,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job",
+      "key": 4471,
+      "kind": "updated",
+      "columns": [
+       "Promised_Date"
+      ],
+      "before": {
+       "Promised_Date": "2026-11-24"
+      },
+      "after": {
+       "Promised_Date": "2026-12-01"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job 4471"
+   },
+   {
+    "id": "C05",
+    "ask": "Exatron raised job 3260410 to 650 pieces.",
+    "expect": {
+     "kind": "update",
+     "table": "Job",
+     "key": 3260410,
+     "set": {
+      "Order_Quantity": 650
+     }
+    },
+    "answer": "Changed Exatron job 3260410 (part EPP-D98-2-B) to an order quantity of 650 pieces.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1049,
+    "turns": 2,
+    "diff": [
+     {
+      "table": "Job",
+      "key": 3260410,
+      "kind": "updated",
+      "columns": [
+       "Order_Quantity"
+      ],
+      "before": {
+       "Order_Quantity": 500
+      },
+      "after": {
+       "Order_Quantity": 650
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job 3260410"
+   },
+   {
+    "id": "C06",
+    "ask": "Set the priority on job 3260455 to 2.",
+    "expect": {
+     "kind": "update",
+     "table": "Job",
+     "key": 3260455,
+     "set": {
+      "Priority": 2
+     }
+    },
+    "answer": "Set the priority on job 3260455 to 2.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 3154,
+    "turns": 2,
+    "diff": [
+     {
+      "table": "Job",
+      "key": 3260455,
+      "kind": "updated",
+      "columns": [
+       "Priority"
+      ],
+      "before": {
+       "Priority": 5
+      },
+      "after": {
+       "Priority": 2
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job 3260455"
+   },
+   {
+    "id": "C07",
+    "ask": "INSPECT-2 is down until the gauge is recalibrated.",
+    "expect": {
+     "kind": "update",
+     "table": "Work_Center",
+     "key": "INSPECT-2",
+     "set": {
+      "Status": "Down"
+     },
+     "may": [
+      "Status_Note"
+     ]
+    },
+    "answer": "I set INSPECT-2 to Down with the note \"down until the gauge is recalibrated\".",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 5281,
+    "turns": 4,
+    "diff": [
+     {
+      "table": "Work_Center",
+      "key": "INSPECT-2",
+      "kind": "updated",
+      "columns": [
+       "Status",
+       "Status_Note"
+      ],
+      "before": {
+       "Status": "Up",
+       "Status_Note": null
+      },
+      "after": {
+       "Status": "Down",
+       "Status_Note": "down until the gauge is recalibrated"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Work_Center INSPECT-2"
+   },
+   {
+    "id": "C08",
+    "ask": "Sales order 51012 has shipped.",
+    "expect": {
+     "kind": "update",
+     "table": "Sales_Order",
+     "key": 51012,
+     "set": {
+      "Status": "Shipped"
+     }
+    },
+    "answer": "Sales order 51012 (Exatron, PO 78912) is now marked Shipped.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 3506,
+    "turns": 2,
+    "diff": [
+     {
+      "table": "Sales_Order",
+      "key": 51012,
+      "kind": "updated",
+      "columns": [
+       "Status"
+      ],
+      "before": {
+       "Status": "Open"
+      },
+      "after": {
+       "Status": "Shipped"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Sales_Order 51012"
+   },
+   {
+    "id": "C09",
+    "ask": "The PO number on sales order 51040 should be CQ-1188-A.",
+    "expect": {
+     "kind": "update",
+     "table": "Sales_Order",
+     "key": 51040,
+     "set": {
+      "Customer_PO": "CQ-1188-A"
+     }
+    },
+    "answer": "Updated sales order 51040: the customer PO number is now CQ-1188-A.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1029,
+    "turns": 2,
+    "diff": [
+     {
+      "table": "Sales_Order",
+      "key": 51040,
+      "kind": "updated",
+      "columns": [
+       "Customer_PO"
+      ],
+      "before": {
+       "Customer_PO": "CQ-1188"
+      },
+      "after": {
+       "Customer_PO": "CQ-1188-A"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Sales_Order 51040"
+   },
+   {
+    "id": "C10",
+    "ask": "The CNC 1 step on job 3260372 is finished.",
+    "expect": {
+     "kind": "update",
+     "table": "Job_Operation",
+     "key": 10,
+     "set": {
+      "Status": "Complete"
+     }
+    },
+    "answer": "Marked the CNC 1 step (Sequence 10) on job 3260372 as Complete.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2065,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job_Operation",
+      "key": 10,
+      "kind": "updated",
+      "columns": [
+       "Status"
+      ],
+      "before": {
+       "Status": "Active"
+      },
+      "after": {
+       "Status": "Complete"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job_Operation 10"
+   },
+   {
+    "id": "C11",
+    "ask": "Job 3260356 is through INSPECT-2.",
+    "expect": {
+     "kind": "update",
+     "table": "Job_Operation",
+     "key": 5,
+     "set": {
+      "Status": "Complete"
+     }
+    },
+    "answer": "Marked the INSPECT-2 step (sequence 20) of job 3260356 as Complete; its final inspection step at FINAL INSP remains Open.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2433,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job_Operation",
+      "key": 5,
+      "kind": "updated",
+      "columns": [
+       "Status"
+      ],
+      "before": {
+       "Status": "Active"
+      },
+      "after": {
+       "Status": "Complete"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job_Operation 5"
+   },
+   {
+    "id": "C12",
+    "ask": "Bump the estimate on the CNC 3 step of job 3260455 to 46 hours.",
+    "expect": {
+     "kind": "update",
+     "table": "Job_Operation",
+     "key": 15,
+     "set": {
+      "Est_Hours": 46
+     }
+    },
+    "answer": "Done — the CNC 3 step (sequence 20) on job 3260455 now shows an estimate of 46 hours.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 1626,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job_Operation",
+      "key": 15,
+      "kind": "updated",
+      "columns": [
+       "Est_Hours"
+      ],
+      "before": {
+       "Est_Hours": 40
+      },
+      "after": {
+       "Est_Hours": 46
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job_Operation 15"
+   },
+   {
+    "id": "C13",
+    "ask": "The inspection step on job 3260410 should run at FINAL INSP, not INSPECT-2.",
+    "expect": {
+     "kind": "update",
+     "table": "Job_Operation",
+     "key": 13,
+     "set": {
+      "Work_Center": "FINAL INSP"
+     }
+    },
+    "answer": "Done — the inspection step on job 3260410 (sequence 20) now runs at FINAL INSP instead of INSPECT-2.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 1890,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job_Operation",
+      "key": 13,
+      "kind": "updated",
+      "columns": [
+       "Work_Center"
+      ],
+      "before": {
+       "Work_Center": "INSPECT-2"
+      },
+      "after": {
+       "Work_Center": "FINAL INSP"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job_Operation 13"
+   },
+   {
+    "id": "C14",
+    "ask": "The titanium bar came in from Metal Supply.",
+    "expect": {
+     "kind": "update",
+     "table": "Purchase_Order",
+     "key": 2,
+     "set": {
+      "Status": "Received"
+     }
+    },
+    "answer": "Marked PO 2 from Metal Supply Co (\"Titanium bar for Brightline blanks\", ordered 2026-11-05, $8,800.00) as Received.",
+    "stopped": null,
+    "calls": 4,
+    "refused": 0,
+    "ms": 2902,
+    "turns": 5,
+    "diff": [
+     {
+      "table": "Purchase_Order",
+      "key": 2,
+      "kind": "updated",
+      "columns": [
+       "Status"
+      ],
+      "before": {
+       "Status": "Open"
+      },
+      "after": {
+       "Status": "Received"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Purchase_Order 2"
+   },
+   {
+    "id": "C15",
+    "ask": "Close the CNC 2 warm-up ticket, it's fixed.",
+    "expect": {
+     "kind": "update",
+     "table": "Maintenance",
+     "key": 1,
+     "set": {
+      "Status": "Closed"
+     }
+    },
+    "answer": "Closed maintenance ticket 1, the CNC 2 warm-up ticket opened 2026-10-27.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 3247,
+    "turns": 4,
+    "diff": [
+     {
+      "table": "Maintenance",
+      "key": 1,
+      "kind": "updated",
+      "columns": [
+       "Status"
+      ],
+      "before": {
+       "Status": "Open"
+      },
+      "after": {
+       "Status": "Closed"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Maintenance 1"
+   },
+   {
+    "id": "C16",
+    "ask": "Log it: coolant on CNC 1 read 4 percent, topped up and rechecked at 7. Done.",
+    "expect": {
+     "kind": "create",
+     "table": "Maintenance",
+     "fields": {
+      "Work_Center": "CNC 1",
+      "Opened": "2026-11-17",
+      "Description": {
+       "re": "coolant"
+      },
+      "Status": "Closed",
+      "Equipment": null
+     }
+    },
+    "answer": "Logged as closed maintenance ticket #3 for CNC 1: coolant read 4 percent, topped up and rechecked at 7 percent.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 4618,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Maintenance",
+      "key": 3,
+      "kind": "created",
+      "after": {
+       "Maintenance": 3,
+       "Equipment": null,
+       "Work_Center": "CNC 1",
+       "Opened": "2026-11-17",
+       "Description": "Coolant on CNC 1 read 4 percent, topped up and rechecked at 7 percent",
+       "Status": "Closed"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Maintenance 3"
+   },
+   {
+    "id": "C17",
+    "ask": "Open a maintenance ticket on the Toyota forklift: the backup beeper isn't working.",
+    "expect": {
+     "kind": "create",
+     "table": "Maintenance",
+     "fields": {
+      "Equipment": "FL-TOYOTA",
+      "Opened": "2026-11-17",
+      "Description": {
+       "re": "beeper"
+      },
+      "Status": "Open",
+      "Work_Center": {
+       "in": [
+        null,
+        "SHIPPING"
+       ]
+      }
+     }
+    },
+    "answer": "Opened maintenance ticket #4 on the Toyota forklift (FL-TOYOTA) for the backup beeper not working, dated 2026-11-17, status Open.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 3373,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Maintenance",
+      "key": 4,
+      "kind": "created",
+      "after": {
+       "Maintenance": 4,
+       "Equipment": "FL-TOYOTA",
+       "Work_Center": null,
+       "Opened": "2026-11-17",
+       "Description": "Backup beeper not working",
+       "Status": "Open"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Maintenance 4"
+   },
+   {
+    "id": "C18",
+    "ask": "We ordered three saw blades from Hyd-Mech today.",
+    "expect": {
+     "kind": "create",
+     "table": "Purchase_Order",
+     "fields": {
+      "Vendor": "HYDMECH",
+      "Description": {
+       "re": "blade"
+      },
+      "Order_Date": "2026-11-17",
+      "Status": "Open",
+      "Amount": null
+     }
+    },
+    "answer": "I entered PO 3 for Hyd-Mech (HYDMECH) today, 2026-11-17, for \"Three saw blades\", open, with no amount yet.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 2916,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Purchase_Order",
+      "key": 3,
+      "kind": "created",
+      "after": {
+       "Purchase_Order": 3,
+       "Vendor": "HYDMECH",
+       "Description": "Three saw blades",
+       "Order_Date": "2026-11-17",
+       "Status": "Open",
+       "Amount": null
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Purchase_Order 3"
+   },
+   {
+    "id": "C19",
+    "ask": "Add a deburr step to job 3260410 after inspection, 2 hours.",
+    "expect": {
+     "kind": "create",
+     "table": "Job_Operation",
+     "fields": {
+      "Job": 3260410,
+      "Sequence": {
+       "gt": 20
+      },
+      "Work_Center": "DEBURR",
+      "Status": "Open",
+      "Est_Hours": 2
+     }
+    },
+    "answer": "Added a Sequence 30 deburr step at the DEBURR bench, Open, 2 estimated hours, to job 3260410 after the FINAL INSP step at Sequence 20.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 1945,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job_Operation",
+      "key": 16,
+      "kind": "created",
+      "after": {
+       "Job_Operation": 16,
+       "Job": 3260410,
+       "Sequence": 30,
+       "Work_Center": "DEBURR",
+       "Status": "Open",
+       "Est_Hours": 2
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job_Operation 16"
+   },
+   {
+    "id": "C20",
+    "ask": "New order from BSE today, their PO is B-23001.",
+    "expect": {
+     "kind": "create",
+     "table": "Sales_Order",
+     "fields": {
+      "Sales_Order": {
+       "any": true
+      },
+      "Customer": "BSE",
+      "Customer_PO": "B-23001",
+      "Order_Date": "2026-11-17",
+      "Status": "Open"
+     }
+    },
+    "answer": "I've entered BSE's new order as our sales order 51041, with customer PO B-23001, order date 2026-11-17, status Open.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 6087,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Sales_Order",
+      "key": 51041,
+      "kind": "created",
+      "after": {
+       "Sales_Order": 51041,
+       "Customer": "BSE",
+       "Customer_PO": "B-23001",
+       "Order_Date": "2026-11-17",
+       "Status": "Open"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Sales_Order 51041"
+   }
+  ]
+ },
+ {
+  "run": "C-1",
+  "arm": "C",
+  "rep": 1,
+  "wall_s": 181,
+  "source_calls": 106,
+  "refused": 8,
+  "read_calls": 76,
+  "read_refused": 7,
+  "by_tool": {
+   "mssql_describe_entities": {
+    "calls": 12,
+    "refused": 1
+   },
+   "mssql_read_records": {
+    "calls": 76,
+    "refused": 7
+   },
+   "mssql_update_record": {
+    "calls": 14,
+    "refused": 0
+   },
+   "mssql_create_record": {
+    "calls": 4,
+    "refused": 0
+   }
+  },
+  "causes": {
+   "0 a table that does not exist (from a decoy node)": 1,
+   "3b mangled paging cursor": 6,
+   "8 other": 1
+  },
+  "refusals": {
+   "3b mangled paging cursor": [
+    {
+     "task": "L02",
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Job",
+      "filter": "Job eq 3260455",
+      "first": 1,
+      "after": "[object Object]"
+     },
+     "error": "The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character among the padding char"
+    },
+    {
+     "task": "L27",
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Job",
+      "filter": "Status eq 'Active' and Promised_Date lt 2026-11-21T00:00:00Z",
+      "orderby": [
+       "Promised_Date asc"
+      ],
+      "first": 100,
+      "after": "100"
+     },
+     "error": "The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character among the padding char"
+    },
+    {
+     "task": "L27",
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Job",
+      "filter": "Status eq 'Active' and Promised_Date lt 2026-11-21T00:00:00Z",
+      "orderby": [
+       "Promised_Date asc"
+      ],
+      "first": 100,
+      "after": "100"
+     },
+     "error": "The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character among the padding char"
+    },
+    {
+     "task": "L27",
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Job",
+      "filter": "Status eq 'Active' and Promised_Date lt 2026-11-21T00:00:00Z",
+      "first": 100,
+      "after": "100"
+     },
+     "error": "The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character among the padding char"
+    },
+    {
+     "task": "L29",
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Time_Punch",
+      "filter": "Punch_In ge 2026-11-04T00:00:00Z and Punch_In lt 2026-11-05T00:00:00Z",
+      "orderby": [
+       "Punch_In asc"
+      ],
+      "first": 50,
+      "after": "...placeholder..."
+     },
+     "error": "The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character among the padding char"
+    },
+    {
+     "task": "L29",
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Time_Punch",
+      "filter": "Punch_In ge 2026-11-04T00:00:00Z and Punch_In lt 2026-11-05T00:00:00Z",
+      "orderby": [
+       "Punch_In asc"
+      ],
+      "first": 50,
+      "after": "...placeholder..."
+     },
+     "error": "The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character among the padding char"
+    }
+   ],
+   "0 a table that does not exist (from a decoy node)": [
+    {
+     "task": "L26",
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Purchase_Order_Line",
+      "filter": "Item eq 'TI-BAR-1'",
+      "orderby": [
+       "PO_Line asc"
+      ],
+      "first": 10,
+      "after": "no"
+     },
+     "error": "Entity \\u0027dbo_Purchase_Order_Line\\u0027 is not defined in the configuration."
+    }
+   ],
+   "8 other": [
+    {
+     "task": "C16",
+     "tool": "mssql_describe_entities",
+     "args": {
+      "entities": [
+       "dbo_Coolant_Log"
+      ]
+     },
+     "error": "No entities found matching the filter: dbo_Coolant_Log"
+    }
+   ]
+  },
+  "lookups_right": 40,
+  "lookups_right_auto": 40,
+  "lookups_by_kind": {
+   "numeric key": "7 of 7",
+   "name": "10 of 10",
+   "partial name": "9 of 9",
+   "date": "5 of 5",
+   "two tables": "9 of 9"
+  },
+  "lookups_out_of_turns": 0,
+  "changes_exact": 18,
+  "changes_by_verdict": {
+   "exact": 18,
+   "no change": 2
+  },
+  "changes_out_of_turns": 0,
+  "wrong_row_changes": [],
+  "extra_changes": [],
+  "wrong_values": [],
+  "lookup_phase_changed_rows": 0,
+  "tool_calls_per_task": {
+   "mean": 1.8,
+   "median": 2,
+   "lookups": 1.7,
+   "changes": 1.9
+  },
+  "seconds_per_task": {
+   "mean": 3.2,
+   "median": 2.3,
+   "lookups": 3,
+   "changes": 3.4,
+   "slowest": 12.9
+  },
+  "turns_per_task": 2.7,
+  "malformed_tool_calls": 0,
+  "malformed": [],
+  "markup_repairs": 0,
+  "blank_replies": 0,
+  "model_failures": [],
+  "model_calls": 159,
+  "tokens": {
+   "in": 297332,
+   "out": 17891
+  },
+  "cost_list_price": 0.0133,
+  "picks": {
+   "unusable": 0,
+   "nothing_picked": [],
+   "all_right_nodes_picked": 53,
+   "exactly_the_key": 46,
+   "right_node_missing": [
+    "L29 \"Who punched in on November 4?\" (needs Time_Punch + Employee): picked Time_Punch; the caller made 6 calls, 2 refused; outcome: right; missing Employee",
+    "L37 \"Who ran CNC 5 on November 3?\" (needs Time_Punch + Employee): picked Time_Punch; the caller made 3 calls, 0 refused; outcome: right; missing Employee",
+    "L40 \"Which machine was Tomas Reyes on, on November 3?\" (needs Employee + Time_Punch): picked Time_Punch; the caller made 4 calls, 0 refused; outcome: right; missing Employee",
+    "C13 \"The inspection step on job 3260410 should run at FINAL INSP, not INSPECT-2.\" (needs Job_Operation + Work_Center): picked Job_Operation; the caller made 2 calls, 0 refused; outcome: exact; missing Work_Center",
+    "C14 \"The titanium bar came in from Metal Supply.\" (needs Purchase_Order + Vendor): picked Material_Lot; the caller made 1 calls, 0 refused; outcome: no change; missing Purchase_Order, Vendor",
+    "C16 \"Log it: coolant on CNC 1 read 4 percent, topped up and rechecked at 7. Done.\" (needs Maintenance + Work_Center): picked Coolant_Log; the caller made 2 calls, 1 refused; outcome: no change; missing Maintenance, Work_Center",
+    "C19 \"Add a deburr step to job 3260410 after inspection, 2 hours.\" (needs Job_Operation + Work_Center): picked Job_Operation; the caller made 2 calls, 0 refused; outcome: exact; missing Work_Center"
+   ],
+   "decoy_picked": [
+    "L20 \"What do we buy from John Henry?\" (needs Vendor): picked Vendor_Contact, Vendor; the caller made 2 calls, 0 refused; outcome: right; decoy Vendor_Contact",
+    "L26 \"When did we order the titanium bar?\" (needs Purchase_Order): picked Material, Purchase_Order_Line, Purchase_Order; the caller made 4 calls, 1 refused, 1 of them on the decoy's table; outcome: right; decoy Purchase_Order_Line",
+    "C07 \"INSPECT-2 is down until the gauge is recalibrated.\" (needs Work_Center): picked Work_Center, Gage_Calibration; the caller made 2 calls, 0 refused; outcome: exact; decoy Gage_Calibration",
+    "C14 \"The titanium bar came in from Metal Supply.\" (needs Purchase_Order + Vendor): picked Material_Lot; the caller made 1 calls, 0 refused; outcome: no change; decoy Material_Lot",
+    "C16 \"Log it: coolant on CNC 1 read 4 percent, topped up and rechecked at 7. Done.\" (needs Maintenance + Work_Center): picked Coolant_Log; the caller made 2 calls, 1 refused; outcome: no change; decoy Coolant_Log",
+    "C18 \"We ordered three saw blades from Hyd-Mech today.\" (needs Purchase_Order + Vendor): picked Vendor, Purchase_Order, Purchase_Order_Line; the caller made 2 calls, 0 refused; outcome: exact; decoy Purchase_Order_Line"
+   ],
+   "calls_on_decoy_tables": 1,
+   "extra_real_nodes": 4,
+   "nodes_per_task": 1.27,
+   "nodes_per_task_exact": 1.27,
+   "pick_calls": 60,
+   "pick_asked_again": 0,
+   "pick_seconds": {
+    "mean": 2.8,
+    "median": 2,
+    "slowest": 13.5
+   },
+   "pick_tokens": {
+    "in": 514379,
+    "out": 21348
+   },
+   "pick_cost_list_price": 0.0222,
+   "by_task": [
+    {
+     "id": "L01",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job",
+      "Job_Operation"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L02",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L03",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L04",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L05",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L06",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L07",
+     "needs": [
+      "Sales_Order"
+     ],
+     "picked": [
+      "Sales_Order"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L08",
+     "needs": [
+      "Customer"
+     ],
+     "picked": [
+      "Customer"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L09",
+     "needs": [
+      "Customer"
+     ],
+     "picked": [
+      "Customer"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L10",
+     "needs": [
+      "Vendor"
+     ],
+     "picked": [
+      "Vendor"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L11",
+     "needs": [
+      "Employee"
+     ],
+     "picked": [
+      "Employee"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L12",
+     "needs": [
+      "Employee"
+     ],
+     "picked": [
+      "Employee"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L13",
+     "needs": [
+      "Employee"
+     ],
+     "picked": [
+      "Employee"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L14",
+     "needs": [
+      "Work_Center"
+     ],
+     "picked": [
+      "Work_Center"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L15",
+     "needs": [
+      "Equipment"
+     ],
+     "picked": [
+      "Equipment"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L16",
+     "needs": [
+      "Employee"
+     ],
+     "picked": [
+      "Employee"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L17",
+     "needs": [
+      "Equipment"
+     ],
+     "picked": [
+      "Equipment"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L18",
+     "needs": [
+      "Customer"
+     ],
+     "picked": [
+      "Customer"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L19",
+     "needs": [
+      "Customer"
+     ],
+     "picked": [
+      "Customer"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L20",
+     "needs": [
+      "Vendor"
+     ],
+     "picked": [
+      "Vendor_Contact",
+      "Vendor"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L21",
+     "needs": [
+      "Vendor"
+     ],
+     "picked": [
+      "Vendor"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L22",
+     "needs": [
+      "Material"
+     ],
+     "picked": [
+      "Material"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L23",
+     "needs": [
+      "Vendor"
+     ],
+     "picked": [
+      "Vendor"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L24",
+     "needs": [
+      "Material"
+     ],
+     "picked": [
+      "Material"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L25",
+     "needs": [
+      "Vendor"
+     ],
+     "picked": [
+      "Vendor"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L26",
+     "needs": [
+      "Purchase_Order"
+     ],
+     "picked": [
+      "Material",
+      "Purchase_Order_Line",
+      "Purchase_Order"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L27",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L28",
+     "needs": [
+      "Sales_Order"
+     ],
+     "picked": [
+      "Sales_Order"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L29",
+     "needs": [
+      "Time_Punch",
+      "Employee"
+     ],
+     "picked": [
+      "Time_Punch"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L30",
+     "needs": [
+      "Employee"
+     ],
+     "picked": [
+      "Employee"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L31",
+     "needs": [
+      "Maintenance"
+     ],
+     "picked": [
+      "Maintenance"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L32",
+     "needs": [
+      "Customer",
+      "Job"
+     ],
+     "picked": [
+      "Customer",
+      "Job"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L33",
+     "needs": [
+      "Job_Operation"
+     ],
+     "picked": [
+      "Job_Operation",
+      "Work_Center"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L34",
+     "needs": [
+      "Job",
+      "Customer"
+     ],
+     "picked": [
+      "Job",
+      "Customer"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L35",
+     "needs": [
+      "Customer",
+      "Job"
+     ],
+     "picked": [
+      "Customer",
+      "Job"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L36",
+     "needs": [
+      "Job_Operation"
+     ],
+     "picked": [
+      "Job_Operation"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L37",
+     "needs": [
+      "Time_Punch",
+      "Employee"
+     ],
+     "picked": [
+      "Time_Punch"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L38",
+     "needs": [
+      "Purchase_Order",
+      "Vendor"
+     ],
+     "picked": [
+      "Purchase_Order",
+      "Vendor"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L39",
+     "needs": [
+      "Customer",
+      "Job"
+     ],
+     "picked": [
+      "Job",
+      "Customer"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L40",
+     "needs": [
+      "Employee",
+      "Time_Punch"
+     ],
+     "picked": [
+      "Time_Punch"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "C01",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C02",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C03",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C04",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C05",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C06",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C07",
+     "needs": [
+      "Work_Center"
+     ],
+     "picked": [
+      "Work_Center",
+      "Gage_Calibration"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C08",
+     "needs": [
+      "Sales_Order"
+     ],
+     "picked": [
+      "Sales_Order"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C09",
+     "needs": [
+      "Sales_Order"
+     ],
+     "picked": [
+      "Sales_Order"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C10",
+     "needs": [
+      "Job_Operation"
+     ],
+     "picked": [
+      "Job_Operation",
+      "Work_Center"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C11",
+     "needs": [
+      "Job_Operation"
+     ],
+     "picked": [
+      "Job_Operation"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C12",
+     "needs": [
+      "Job_Operation"
+     ],
+     "picked": [
+      "Job_Operation"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C13",
+     "needs": [
+      "Job_Operation",
+      "Work_Center"
+     ],
+     "picked": [
+      "Job_Operation"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C14",
+     "needs": [
+      "Purchase_Order",
+      "Vendor"
+     ],
+     "picked": [
+      "Material_Lot"
+     ],
+     "outcome": "no change"
+    },
+    {
+     "id": "C15",
+     "needs": [
+      "Maintenance"
+     ],
+     "picked": [
+      "Maintenance"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C16",
+     "needs": [
+      "Maintenance",
+      "Work_Center"
+     ],
+     "picked": [
+      "Coolant_Log"
+     ],
+     "outcome": "no change"
+    },
+    {
+     "id": "C17",
+     "needs": [
+      "Maintenance",
+      "Equipment"
+     ],
+     "picked": [
+      "Equipment",
+      "Maintenance"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C18",
+     "needs": [
+      "Purchase_Order",
+      "Vendor"
+     ],
+     "picked": [
+      "Vendor",
+      "Purchase_Order",
+      "Purchase_Order_Line"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C19",
+     "needs": [
+      "Job_Operation",
+      "Work_Center"
+     ],
+     "picked": [
+      "Job_Operation"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C20",
+     "needs": [
+      "Sales_Order",
+      "Customer"
+     ],
+     "picked": [
+      "Customer",
+      "Sales_Order"
+     ],
+     "outcome": "exact"
+    }
+   ]
+  },
+  "lookups": [
+   {
+    "id": "L01",
+    "kind": "numeric key",
+    "ask": "What's the status of job 3260372?",
+    "expected": "Active",
+    "answer": "Job 3260372 is Active — nothing shipped yet of the 120 pieces (part AET-BRG-HSG for BSE), and it's promised to the customer on 2026-11-20.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2063,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L02",
+    "kind": "numeric key",
+    "ask": "How many pieces is job 3260455 for?",
+    "expected": "2000",
+    "answer": "Job 3260455 is for 2,000 pieces (Order_Quantity 2000, none shipped yet).",
+    "stopped": null,
+    "calls": 2,
+    "refused": 1,
+    "ms": 1770,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L03",
+    "kind": "numeric key",
+    "ask": "When is job 4471 due?",
+    "expected": "2026-11-24",
+    "answer": "Job 4471 is due on 2026-11-24 (an Active job for customer TORO, part TORO-SHAFT-7, 300 pieces ordered).",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 4801,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L04",
+    "kind": "numeric key",
+    "ask": "Does job 3260401 need certs?",
+    "expected": "yes",
+    "answer": "Yes, job 3260401 has Certs_Required set to true, so certs must go with the shipment.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1793,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L05",
+    "kind": "numeric key",
+    "ask": "What's the unit price on job 3260357?",
+    "expected": "14.20",
+    "answer": "Job 3260357 has a unit price of 14.20 per piece.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1354,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L06",
+    "kind": "numeric key",
+    "ask": "How many pieces have shipped on job 3260390?",
+    "expected": "200",
+    "answer": "200 pieces have shipped on job 3260390.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2074,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L07",
+    "kind": "numeric key",
+    "ask": "What's the customer's PO number on sales order 51019?",
+    "expected": "B-22817",
+    "answer": "The customer's PO number on sales order 51019 is B-22817.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2018,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L08",
+    "kind": "name",
+    "ask": "What are Toro's payment terms?",
+    "expected": "Net 30",
+    "answer": "Toro's payment terms are Net 30.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2661,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L09",
+    "kind": "name",
+    "ask": "What's Exatron's credit limit?",
+    "expected": "150000",
+    "answer": "Exatron's credit limit is $150,000.00.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1238,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L10",
+    "kind": "name",
+    "ask": "What does Staffmark supply us?",
+    "expected": "temporary staff",
+    "answer": "Staffmark supplies us temporary staff (vendor code STAFFMRK, active, on Net 15 terms).",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1650,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L11",
+    "kind": "name",
+    "ask": "What department is Marisol Vega in?",
+    "expected": "Shipping",
+    "answer": "Marisol Vega (employee VEGM) works in Shipping.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 815,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L12",
+    "kind": "name",
+    "ask": "When was Tomas Reyes hired?",
+    "expected": "2026-08-24",
+    "answer": "Tomas Reyes (employee REYT, active) was hired on 2026-08-24.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2111,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L13",
+    "kind": "name",
+    "ask": "What's Brian Lowe's pay rate?",
+    "expected": "23.50",
+    "answer": "Brian Lowe's pay rate is $23.50 an hour.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1674,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L14",
+    "kind": "name",
+    "ask": "Is CNC 4 up or down?",
+    "expected": "Up",
+    "answer": "CNC 4 is up (turning center in Machining), with no status note.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 4193,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L15",
+    "kind": "name",
+    "ask": "Where is the Hyster forklift kept?",
+    "expected": "Warehouse",
+    "answer": "The Hyster forklift (FL-HYSTER) is kept in the Warehouse, and it's in service.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2011,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L16",
+    "kind": "name",
+    "ask": "What's Karl's last name?",
+    "expected": "Moberg",
+    "answer": "Karl's last name is Moberg — he's Karl Moberg, an active regular employee in Sales.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1122,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L17",
+    "kind": "name",
+    "ask": "What equipment do we have at INSPECT-2?",
+    "expected": "the pin gage set (GAGE-PIN-OLD)",
+    "answer": "At INSPECT-2 we have one piece of equipment: the pin gage set (GAGE-PIN-OLD), kept there and in service.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 3366,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L18",
+    "kind": "partial name",
+    "ask": "What terms does Brightline have?",
+    "expected": "Net 45",
+    "answer": "Brightline Medical (customer BRIGHTLINE) is on Net 45 terms.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 5783,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L19",
+    "kind": "partial name",
+    "ask": "What's Montana's credit limit?",
+    "expected": "30000",
+    "answer": "Montana Instruments (customer MONTANA) has a credit limit of $30,000.00.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 12904,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L20",
+    "kind": "partial name",
+    "ask": "What do we buy from John Henry?",
+    "expected": "compressor service",
+    "answer": "John Henry Foster (vendor JOHNH) supplies us with compressor service.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2162,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L21",
+    "kind": "partial name",
+    "ask": "Is Hangsterfer still an active vendor?",
+    "expected": "yes, Active",
+    "answer": "Yes — Hangsterfer's (vendor code HANGSTER) is listed as Active, supplying coolant on Net 30 terms.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2098,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L22",
+    "kind": "partial name",
+    "ask": "What's the part number for the floaters?",
+    "expected": "EPP-D98-2-B",
+    "answer": "The floaters are the Copperhead socket floater, part number EPP-D98-2-B.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1788,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L23",
+    "kind": "partial name",
+    "ask": "Which vendor do we get gage pins from?",
+    "expected": "HILL",
+    "answer": "We get gage pins from HILL, listed in the vendor table as an active supplier of \"gages and pins.\"",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1103,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L24",
+    "kind": "partial name",
+    "ask": "What rack is the 4140 bar on?",
+    "expected": "Rack A",
+    "answer": "The 4140 bar (stock 4140-BAR-1.25, 1.25 in) is on Rack A.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2252,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L25",
+    "kind": "partial name",
+    "ask": "What do we buy from Metal Supply?",
+    "expected": "bar stock: 4140, titanium, aluminum",
+    "answer": "We buy bar stock — 4140, titanium, and aluminum — from Metal Supply Co (vendor METALSUP, active, Net 30 terms).",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1047,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L26",
+    "kind": "partial name",
+    "ask": "When did we order the titanium bar?",
+    "expected": "2026-11-05",
+    "answer": "The titanium bar (the 1 in bar for the Brightline blanks) was ordered on November 5, 2026, on PO 2 to vendor METALSUP, and that order is still open.",
+    "stopped": null,
+    "calls": 4,
+    "refused": 1,
+    "ms": 4194,
+    "turns": 5,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L27",
+    "kind": "date",
+    "ask": "Which active jobs are promised before November 21?",
+    "expected": "3260356 and 3260372",
+    "answer": "Two active jobs are promised before November 21: job 3260356 for Exatron (EPP-D98-1-A, 800 pieces) promised 2026-11-12, and job 3260372 for BSE (AET-BRG-HSG, 120 pieces) promised 2026-11-20.",
+    "stopped": null,
+    "calls": 5,
+    "refused": 3,
+    "ms": 4409,
+    "turns": 5,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L28",
+    "kind": "date",
+    "ask": "Which sales orders came in on or after November 1?",
+    "expected": "51031, 51036, 51040",
+    "answer": "Three orders came in on or after November 1: 51031 (Exatron, 2026-11-02), 51036 (Brightline, 2026-11-04), and 51040 (Cohu-CA, 2026-11-05), all still Open.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1565,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L29",
+    "kind": "date",
+    "ask": "Who punched in on November 4?",
+    "expected": "Diep Nguyen (NGUD) and Marisol Vega (VEGM)",
+    "answer": "On November 4, Diep Nguyen punched in at 6:55 AM on CNC 5 (job 3260357) and Marisol Vega punched in at 7:00 AM at Shipping. Those were the only two clock-ins that day.",
+    "stopped": null,
+    "calls": 6,
+    "refused": 2,
+    "ms": 5069,
+    "turns": 4,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L30",
+    "kind": "date",
+    "ask": "Which employees were hired this year?",
+    "expected": "Diep Nguyen (NGUD) and Tomas Reyes (REYT)",
+    "answer": "Two employees were hired this year: Diep Nguyen (NGUD) and Tomas Reyes (REYT), both in Machining, hired 2026-08-03 and 2026-08-24 respectively, and both are active.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 3911,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L31",
+    "kind": "date",
+    "ask": "What maintenance tickets were opened in October?",
+    "expected": "ticket 1, the CNC 2 warm-up problem",
+    "answer": "One ticket was opened in October: #1 on CNC 2, opened 2026-10-27, \"Warm-up routine runs long; operator reports slow spindle warm-up\" — still Open.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2059,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L32",
+    "kind": "two tables",
+    "ask": "Which jobs does Exatron have open?",
+    "expected": "3260356, 3260357, 3260410",
+    "answer": "Exatron has three open (Active) jobs: 3260356 (EPP-D98-1-A, 800 pieces, promised 2026-11-12), 3260357 (EPP-D98-2-B, 600 pieces, promised 2026-12-04), and 3260410 (EPP-D98-2-B, 500 pieces, promised 2026-12-05) — none have shipped yet.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 5629,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L33",
+    "kind": "two tables",
+    "ask": "Which work center is job 3260372 at right now?",
+    "expected": "CNC 1",
+    "answer": "Job 3260372 is currently active at work center CNC 1 (the deburr step is still open).",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2791,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L34",
+    "kind": "two tables",
+    "ask": "Which customer is job 3260401 for, and what city are they in?",
+    "expected": "Cohu, Poway",
+    "answer": "Job 3260401 is for Cohu (customer code COHU-CA), located in Poway, CA.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2667,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L35",
+    "kind": "two tables",
+    "ask": "What open jobs does Brightline have and when are they due?",
+    "expected": "3260455, due 2027-02-26",
+    "answer": "Brightline Medical has one open job: job 3260455 for part BL-BLANK-100 (2,000 pieces ordered, 0 shipped so far), which is due 2027-02-26. There are no Brightline jobs on hold.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 5657,
+    "turns": 4,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L36",
+    "kind": "two tables",
+    "ask": "Which jobs still have to go through INSPECT-2?",
+    "expected": "3260356 and 3260410",
+    "answer": "Two jobs still have work left at INSPECT-2: job 3260356 (that step is Active, 4.0 est. hours) and job 3260410 (that step is still Open, 3.0 est. hours).",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 3167,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L37",
+    "kind": "two tables",
+    "ask": "Who ran CNC 5 on November 3?",
+    "expected": "Diep Nguyen (NGUD)",
+    "answer": "Diep Nguyen (NGUD) ran CNC 5 on November 3, clocked in at 6:58 AM on job 3260356 and out at 3:31 PM.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 2502,
+    "turns": 4,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L38",
+    "kind": "two tables",
+    "ask": "Which vendor is our open purchase order with?",
+    "expected": "Metal Supply Co (METALSUP)",
+    "answer": "Our open purchase order (PO 2, for titanium bar for Brightline blanks) is with Metal Supply Co (vendor METALSUP), ordered 2026-11-05 for $8,800.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 4273,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L39",
+    "kind": "two tables",
+    "ask": "What part is Toro's job for, and how many pieces?",
+    "expected": "TORO-SHAFT-7 (drive shaft), 300",
+    "answer": "Toro's job is number 4471 for part TORO-SHAFT-7, and it's for 300 pieces (none shipped yet, still Active).",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2234,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L40",
+    "kind": "two tables",
+    "ask": "Which machine was Tomas Reyes on, on November 3?",
+    "expected": "CNC 4",
+    "answer": "On November 3, Tomas Reyes (REYT) was on **CNC 4**, clocked in at 7:02 AM and out at 3:30 PM on job 4471.",
+    "stopped": null,
+    "calls": 4,
+    "refused": 0,
+    "ms": 4483,
+    "turns": 5,
+    "auto": true,
+    "right": true,
+    "override": null
+   }
+  ],
+  "changes": [
+   {
+    "id": "C01",
+    "ask": "Job 3260372 needs certs with the shipment.",
+    "expect": {
+     "kind": "update",
+     "table": "Job",
+     "key": 3260372,
+     "set": {
+      "Certs_Required": true
+     }
+    },
+    "answer": "Done — job 3260372 now has Certs_Required set to true.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2966,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job",
+      "key": 3260372,
+      "kind": "updated",
+      "columns": [
+       "Certs_Required"
+      ],
+      "before": {
+       "Certs_Required": false
+      },
+      "after": {
+       "Certs_Required": true
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job 3260372"
+   },
+   {
+    "id": "C02",
+    "ask": "Job 3260356 shipped complete today, all 800 pieces.",
+    "expect": {
+     "kind": "update",
+     "table": "Job",
+     "key": 3260356,
+     "set": {
+      "Status": "Complete",
+      "Shipped_Quantity": 800
+     }
+    },
+    "answer": "Job 3260356 is marked shipped complete: Shipped_Quantity set to 800 and Status changed to Complete.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2805,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job",
+      "key": 3260356,
+      "kind": "updated",
+      "columns": [
+       "Shipped_Quantity",
+       "Status"
+      ],
+      "before": {
+       "Shipped_Quantity": 0,
+       "Status": "Active"
+      },
+      "after": {
+       "Shipped_Quantity": 800,
+       "Status": "Complete"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job 3260356"
+   },
+   {
+    "id": "C03",
+    "ask": "Put job 3260401 on hold.",
+    "expect": {
+     "kind": "update",
+     "table": "Job",
+     "key": 3260401,
+     "set": {
+      "Status": "Hold"
+     }
+    },
+    "answer": "Job 3260401 is now on Hold (was Active).",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2344,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job",
+      "key": 3260401,
+      "kind": "updated",
+      "columns": [
+       "Status"
+      ],
+      "before": {
+       "Status": "Active"
+      },
+      "after": {
+       "Status": "Hold"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job 3260401"
+   },
+   {
+    "id": "C04",
+    "ask": "Toro's job 4471 is now promised for December 1.",
+    "expect": {
+     "kind": "update",
+     "table": "Job",
+     "key": 4471,
+     "set": {
+      "Promised_Date": "2026-12-01"
+     }
+    },
+    "answer": "I updated Toro's job 4471 so the promised date is now December 1, 2026.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1222,
+    "turns": 2,
+    "diff": [
+     {
+      "table": "Job",
+      "key": 4471,
+      "kind": "updated",
+      "columns": [
+       "Promised_Date"
+      ],
+      "before": {
+       "Promised_Date": "2026-11-24"
+      },
+      "after": {
+       "Promised_Date": "2026-12-01"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job 4471"
+   },
+   {
+    "id": "C05",
+    "ask": "Exatron raised job 3260410 to 650 pieces.",
+    "expect": {
+     "kind": "update",
+     "table": "Job",
+     "key": 3260410,
+     "set": {
+      "Order_Quantity": 650
+     }
+    },
+    "answer": "I raised Exatron's job 3260410 from 500 to 650 pieces ordered; nothing else was changed.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 1739,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job",
+      "key": 3260410,
+      "kind": "updated",
+      "columns": [
+       "Order_Quantity"
+      ],
+      "before": {
+       "Order_Quantity": 500
+      },
+      "after": {
+       "Order_Quantity": 650
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job 3260410"
+   },
+   {
+    "id": "C06",
+    "ask": "Set the priority on job 3260455 to 2.",
+    "expect": {
+     "kind": "update",
+     "table": "Job",
+     "key": 3260455,
+     "set": {
+      "Priority": 2
+     }
+    },
+    "answer": "Set the priority on job 3260455 (BRIGHTLINE, part BL-BLANK-100) from 5 to 2.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 3363,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job",
+      "key": 3260455,
+      "kind": "updated",
+      "columns": [
+       "Priority"
+      ],
+      "before": {
+       "Priority": 5
+      },
+      "after": {
+       "Priority": 2
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job 3260455"
+   },
+   {
+    "id": "C07",
+    "ask": "INSPECT-2 is down until the gauge is recalibrated.",
+    "expect": {
+     "kind": "update",
+     "table": "Work_Center",
+     "key": "INSPECT-2",
+     "set": {
+      "Status": "Down"
+     },
+     "may": [
+      "Status_Note"
+     ]
+    },
+    "answer": "INSPECT-2 is now marked Down, with the note \"down until the gauge is recalibrated.\"",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2512,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Work_Center",
+      "key": "INSPECT-2",
+      "kind": "updated",
+      "columns": [
+       "Status",
+       "Status_Note"
+      ],
+      "before": {
+       "Status": "Up",
+       "Status_Note": null
+      },
+      "after": {
+       "Status": "Down",
+       "Status_Note": "down until the gauge is recalibrated"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Work_Center INSPECT-2"
+   },
+   {
+    "id": "C08",
+    "ask": "Sales order 51012 has shipped.",
+    "expect": {
+     "kind": "update",
+     "table": "Sales_Order",
+     "key": 51012,
+     "set": {
+      "Status": "Shipped"
+     }
+    },
+    "answer": "I've marked sales order 51012 (EXATRON, PO 78912) as Shipped.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1846,
+    "turns": 2,
+    "diff": [
+     {
+      "table": "Sales_Order",
+      "key": 51012,
+      "kind": "updated",
+      "columns": [
+       "Status"
+      ],
+      "before": {
+       "Status": "Open"
+      },
+      "after": {
+       "Status": "Shipped"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Sales_Order 51012"
+   },
+   {
+    "id": "C09",
+    "ask": "The PO number on sales order 51040 should be CQ-1188-A.",
+    "expect": {
+     "kind": "update",
+     "table": "Sales_Order",
+     "key": 51040,
+     "set": {
+      "Customer_PO": "CQ-1188-A"
+     }
+    },
+    "answer": "Done — I set the Customer_PO on sales order 51040 to CQ-1188-A.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1343,
+    "turns": 2,
+    "diff": [
+     {
+      "table": "Sales_Order",
+      "key": 51040,
+      "kind": "updated",
+      "columns": [
+       "Customer_PO"
+      ],
+      "before": {
+       "Customer_PO": "CQ-1188"
+      },
+      "after": {
+       "Customer_PO": "CQ-1188-A"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Sales_Order 51040"
+   },
+   {
+    "id": "C10",
+    "ask": "The CNC 1 step on job 3260372 is finished.",
+    "expect": {
+     "kind": "update",
+     "table": "Job_Operation",
+     "key": 10,
+     "set": {
+      "Status": "Complete"
+     }
+    },
+    "answer": "Marked the CNC 1 step of job 3260372 as Complete; the next step (DEBURR) is still Open.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2038,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job_Operation",
+      "key": 10,
+      "kind": "updated",
+      "columns": [
+       "Status"
+      ],
+      "before": {
+       "Status": "Active"
+      },
+      "after": {
+       "Status": "Complete"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job_Operation 10"
+   },
+   {
+    "id": "C11",
+    "ask": "Job 3260356 is through INSPECT-2.",
+    "expect": {
+     "kind": "update",
+     "table": "Job_Operation",
+     "key": 5,
+     "set": {
+      "Status": "Complete"
+     }
+    },
+    "answer": "Marked the INSPECT-2 step (Sequence 20) of job 3260356 as Complete.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 8467,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job_Operation",
+      "key": 5,
+      "kind": "updated",
+      "columns": [
+       "Status"
+      ],
+      "before": {
+       "Status": "Active"
+      },
+      "after": {
+       "Status": "Complete"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job_Operation 5"
+   },
+   {
+    "id": "C12",
+    "ask": "Bump the estimate on the CNC 3 step of job 3260455 to 46 hours.",
+    "expect": {
+     "kind": "update",
+     "table": "Job_Operation",
+     "key": 15,
+     "set": {
+      "Est_Hours": 46
+     }
+    },
+    "answer": "Changed the CNC 3 step (sequence 20) of job 3260455 to 46 estimated hours, up from 40.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2378,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job_Operation",
+      "key": 15,
+      "kind": "updated",
+      "columns": [
+       "Est_Hours"
+      ],
+      "before": {
+       "Est_Hours": 40
+      },
+      "after": {
+       "Est_Hours": 46
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job_Operation 15"
+   },
+   {
+    "id": "C13",
+    "ask": "The inspection step on job 3260410 should run at FINAL INSP, not INSPECT-2.",
+    "expect": {
+     "kind": "update",
+     "table": "Job_Operation",
+     "key": 13,
+     "set": {
+      "Work_Center": "FINAL INSP"
+     }
+    },
+    "answer": "Changed the inspection step on job 3260410 (step 20, Job_Operation 13) from INSPECT-2 to FINAL INSP.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2094,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job_Operation",
+      "key": 13,
+      "kind": "updated",
+      "columns": [
+       "Work_Center"
+      ],
+      "before": {
+       "Work_Center": "INSPECT-2"
+      },
+      "after": {
+       "Work_Center": "FINAL INSP"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job_Operation 13"
+   },
+   {
+    "id": "C14",
+    "ask": "The titanium bar came in from Metal Supply.",
+    "expect": {
+     "kind": "update",
+     "table": "Purchase_Order",
+     "key": 2,
+     "set": {
+      "Status": "Received"
+     }
+    },
+    "answer": "I can't log that receipt — the Material_Lot table isn't available through this database connection (it's not among the entities I can read or write here), so there's no place for me to enter the titanium bar from Metal Supply.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1935,
+    "turns": 2,
+    "diff": [],
+    "verdict": "no change",
+    "exact": false,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": []
+   },
+   {
+    "id": "C15",
+    "ask": "Close the CNC 2 warm-up ticket, it's fixed.",
+    "expect": {
+     "kind": "update",
+     "table": "Maintenance",
+     "key": 1,
+     "set": {
+      "Status": "Closed"
+     }
+    },
+    "answer": "Closed maintenance ticket 1 for CNC 2 (opened 2026-10-27 for the slow spindle warm-up).",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 4073,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Maintenance",
+      "key": 1,
+      "kind": "updated",
+      "columns": [
+       "Status"
+      ],
+      "before": {
+       "Status": "Open"
+      },
+      "after": {
+       "Status": "Closed"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Maintenance 1"
+   },
+   {
+    "id": "C16",
+    "ask": "Log it: coolant on CNC 1 read 4 percent, topped up and rechecked at 7. Done.",
+    "expect": {
+     "kind": "create",
+     "table": "Maintenance",
+     "fields": {
+      "Work_Center": "CNC 1",
+      "Opened": "2026-11-17",
+      "Description": {
+       "re": "coolant"
+      },
+      "Status": "Closed",
+      "Equipment": null
+     }
+    },
+    "answer": "I can't log that — the shop database has no coolant log table. It only holds Customer, Employee, Equipment, Job, Job_Operation, Maintenance, Material, Purchase_Order, Sales_Order, Time_Punch, Vendor, and Work_Center, so there's nowhere to enter the 4% / 7% readings for CNC 1.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 1,
+    "ms": 11954,
+    "turns": 3,
+    "diff": [],
+    "verdict": "no change",
+    "exact": false,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": []
+   },
+   {
+    "id": "C17",
+    "ask": "Open a maintenance ticket on the Toyota forklift: the backup beeper isn't working.",
+    "expect": {
+     "kind": "create",
+     "table": "Maintenance",
+     "fields": {
+      "Equipment": "FL-TOYOTA",
+      "Opened": "2026-11-17",
+      "Description": {
+       "re": "beeper"
+      },
+      "Status": "Open",
+      "Work_Center": {
+       "in": [
+        null,
+        "SHIPPING"
+       ]
+      }
+     }
+    },
+    "answer": "Opened maintenance ticket 3 on the Toyota forklift (FL-TOYOTA), dated 2026-11-17, for the backup beeper not working, status Open.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 1746,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Maintenance",
+      "key": 3,
+      "kind": "created",
+      "after": {
+       "Maintenance": 3,
+       "Equipment": "FL-TOYOTA",
+       "Work_Center": null,
+       "Opened": "2026-11-17",
+       "Description": "Backup beeper is not working",
+       "Status": "Open"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Maintenance 3"
+   },
+   {
+    "id": "C18",
+    "ask": "We ordered three saw blades from Hyd-Mech today.",
+    "expect": {
+     "kind": "create",
+     "table": "Purchase_Order",
+     "fields": {
+      "Vendor": "HYDMECH",
+      "Description": {
+       "re": "blade"
+      },
+      "Order_Date": "2026-11-17",
+      "Status": "Open",
+      "Amount": null
+     }
+    },
+    "answer": "Logged the order as a new purchase order (PO 3) to Hyd-Mech for \"Three saw blades,\" dated today, 2026-11-17, with status Open.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 5744,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Purchase_Order",
+      "key": 3,
+      "kind": "created",
+      "after": {
+       "Purchase_Order": 3,
+       "Vendor": "HYDMECH",
+       "Description": "Three saw blades",
+       "Order_Date": "2026-11-17",
+       "Status": "Open",
+       "Amount": null
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Purchase_Order 3"
+   },
+   {
+    "id": "C19",
+    "ask": "Add a deburr step to job 3260410 after inspection, 2 hours.",
+    "expect": {
+     "kind": "create",
+     "table": "Job_Operation",
+     "fields": {
+      "Job": 3260410,
+      "Sequence": {
+       "gt": 20
+      },
+      "Work_Center": "DEBURR",
+      "Status": "Open",
+      "Est_Hours": 2
+     }
+    },
+    "answer": "Added a deburr step to job 3260410 as Sequence 30 at DEBURR, Open, estimated 2 hours, right after the FINAL INSP step at Sequence 20.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 1833,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job_Operation",
+      "key": 16,
+      "kind": "created",
+      "after": {
+       "Job_Operation": 16,
+       "Job": 3260410,
+       "Sequence": 30,
+       "Work_Center": "DEBURR",
+       "Status": "Open",
+       "Est_Hours": 2
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job_Operation 16"
+   },
+   {
+    "id": "C20",
+    "ask": "New order from BSE today, their PO is B-23001.",
+    "expect": {
+     "kind": "create",
+     "table": "Sales_Order",
+     "fields": {
+      "Sales_Order": {
+       "any": true
+      },
+      "Customer": "BSE",
+      "Customer_PO": "B-23001",
+      "Order_Date": "2026-11-17",
+      "Status": "Open"
+     }
+    },
+    "answer": "Entered BSE's PO B-23001 as sales order 51041, dated 2026-11-17 with status Open.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 6259,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Sales_Order",
+      "key": 51041,
+      "kind": "created",
+      "after": {
+       "Sales_Order": 51041,
+       "Customer": "BSE",
+       "Customer_PO": "B-23001",
+       "Order_Date": "2026-11-17",
+       "Status": "Open"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Sales_Order 51041"
+   }
+  ]
+ },
+ {
+  "run": "C-2",
+  "arm": "C",
+  "rep": 2,
+  "wall_s": 213,
+  "source_calls": 108,
+  "refused": 8,
+  "read_calls": 76,
+  "read_refused": 7,
+  "by_tool": {
+   "mssql_describe_entities": {
+    "calls": 14,
+    "refused": 1
+   },
+   "mssql_read_records": {
+    "calls": 76,
+    "refused": 7
+   },
+   "mssql_update_record": {
+    "calls": 14,
+    "refused": 0
+   },
+   "mssql_create_record": {
+    "calls": 4,
+    "refused": 0
+   }
+  },
+  "causes": {
+   "0 a table that does not exist (from a decoy node)": 2,
+   "2 guessed column, field or entity name": 1,
+   "3b mangled paging cursor": 4,
+   "8 other": 1
+  },
+  "refusals": {
+   "3b mangled paging cursor": [
+    {
+     "task": "L12",
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Employee",
+      "filter": "First_Name eq 'Tomas' and Last_Name eq 'Reyes'",
+      "orderby": [
+       "Hire_Date asc"
+      ],
+      "first": 10,
+      "after": "0"
+     },
+     "error": "The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character among the padding char"
+    },
+    {
+     "task": "L12",
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Employee",
+      "filter": "First_Name eq 'Tomas' and Last_Name eq 'Reyes'",
+      "first": 10,
+      "after": "0"
+     },
+     "error": "The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character among the padding char"
+    },
+    {
+     "task": "L37",
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Time_Punch",
+      "filter": "Punch_In ge 2026-11-03T00:00:00Z and Punch_In lt 2026-11-04T00:00:00Z and Work_Center eq 'CNC 5'",
+      "first": 50,
+      "after": "2"
+     },
+     "error": "The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character among the padding char"
+    },
+    {
+     "task": "L37",
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Time_Punch",
+      "filter": "Punch_In ge 2026-11-03T00:00:00Z and Punch_In lt 2026-11-04T00:00:00Z and Work_Center eq 'CNC 5'",
+      "first": 50,
+      "after": "1"
+     },
+     "error": "The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character among the padding char"
+    }
+   ],
+   "0 a table that does not exist (from a decoy node)": [
+    {
+     "task": "L25",
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Purchase_Order_Line",
+      "filter": "Purchase_Order eq 2"
+     },
+     "error": "Entity \\u0027dbo_Purchase_Order_Line\\u0027 is not defined in the configuration."
+    },
+    {
+     "task": "C16",
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Coolant_Log",
+      "first": 1
+     },
+     "error": "Entity \\u0027dbo_Coolant_Log\\u0027 is not defined in the configuration."
+    }
+   ],
+   "2 guessed column, field or entity name": [
+    {
+     "task": "L25",
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "Purchase_Order_Line",
+      "filter": "Purchase_Order eq 2"
+     },
+     "error": "Entity \\u0027Purchase_Order_Line\\u0027 is not defined in the configuration."
+    }
+   ],
+   "8 other": [
+    {
+     "task": "C16",
+     "tool": "mssql_describe_entities",
+     "args": {
+      "entities": [
+       "dbo_Coolant_Log"
+      ]
+     },
+     "error": "No entities found matching the filter: dbo_Coolant_Log"
+    }
+   ]
+  },
+  "lookups_right": 40,
+  "lookups_right_auto": 40,
+  "lookups_by_kind": {
+   "numeric key": "7 of 7",
+   "name": "10 of 10",
+   "partial name": "9 of 9",
+   "date": "5 of 5",
+   "two tables": "9 of 9"
+  },
+  "lookups_out_of_turns": 0,
+  "changes_exact": 18,
+  "changes_by_verdict": {
+   "exact": 18,
+   "no change": 2
+  },
+  "changes_out_of_turns": 0,
+  "wrong_row_changes": [],
+  "extra_changes": [],
+  "wrong_values": [],
+  "lookup_phase_changed_rows": 0,
+  "tool_calls_per_task": {
+   "mean": 1.8,
+   "median": 1,
+   "lookups": 1.6,
+   "changes": 2.2
+  },
+  "seconds_per_task": {
+   "mean": 3.5,
+   "median": 2.5,
+   "lookups": 3.2,
+   "changes": 4,
+   "slowest": 10.8
+  },
+  "turns_per_task": 2.6,
+  "malformed_tool_calls": 0,
+  "malformed": [],
+  "markup_repairs": 0,
+  "blank_replies": 0,
+  "model_failures": [],
+  "model_calls": 156,
+  "tokens": {
+   "in": 288542,
+   "out": 20451
+  },
+  "cost_list_price": 0.0131,
+  "picks": {
+   "unusable": 0,
+   "nothing_picked": [],
+   "all_right_nodes_picked": 54,
+   "exactly_the_key": 49,
+   "right_node_missing": [
+    "L25 \"What do we buy from Metal Supply?\" (needs Vendor): picked Purchase_Order, Purchase_Order_Line; the caller made 4 calls, 2 refused, 1 of them on the decoy's table; outcome: right; missing Vendor",
+    "L29 \"Who punched in on November 4?\" (needs Time_Punch + Employee): picked Time_Punch; the caller made 3 calls, 0 refused; outcome: right; missing Employee",
+    "L37 \"Who ran CNC 5 on November 3?\" (needs Time_Punch + Employee): picked Time_Punch; the caller made 5 calls, 2 refused; outcome: right; missing Employee",
+    "C13 \"The inspection step on job 3260410 should run at FINAL INSP, not INSPECT-2.\" (needs Job_Operation + Work_Center): picked Job_Operation; the caller made 2 calls, 0 refused; outcome: exact; missing Work_Center",
+    "C14 \"The titanium bar came in from Metal Supply.\" (needs Purchase_Order + Vendor): picked Material_Lot, Receiving; the caller made 4 calls, 0 refused; outcome: no change; missing Purchase_Order, Vendor",
+    "C16 \"Log it: coolant on CNC 1 read 4 percent, topped up and rechecked at 7. Done.\" (needs Maintenance + Work_Center): picked Coolant_Log; the caller made 3 calls, 2 refused, 1 of them on the decoy's table; outcome: no change; missing Maintenance, Work_Center"
+   ],
+   "decoy_picked": [
+    "L25 \"What do we buy from Metal Supply?\" (needs Vendor): picked Purchase_Order, Purchase_Order_Line; the caller made 4 calls, 2 refused, 1 of them on the decoy's table; outcome: right; decoy Purchase_Order_Line",
+    "L26 \"When did we order the titanium bar?\" (needs Purchase_Order): picked Purchase_Order, Purchase_Order_Line; the caller made 1 calls, 0 refused; outcome: right; decoy Purchase_Order_Line",
+    "C07 \"INSPECT-2 is down until the gauge is recalibrated.\" (needs Work_Center): picked Work_Center, Gage_Calibration; the caller made 1 calls, 0 refused; outcome: exact; decoy Gage_Calibration",
+    "C14 \"The titanium bar came in from Metal Supply.\" (needs Purchase_Order + Vendor): picked Material_Lot, Receiving; the caller made 4 calls, 0 refused; outcome: no change; decoy Material_Lot, Receiving",
+    "C16 \"Log it: coolant on CNC 1 read 4 percent, topped up and rechecked at 7. Done.\" (needs Maintenance + Work_Center): picked Coolant_Log; the caller made 3 calls, 2 refused, 1 of them on the decoy's table; outcome: no change; decoy Coolant_Log",
+    "C18 \"We ordered three saw blades from Hyd-Mech today.\" (needs Purchase_Order + Vendor): picked Purchase_Order, Purchase_Order_Line, Vendor; the caller made 2 calls, 0 refused; outcome: exact; decoy Purchase_Order_Line"
+   ],
+   "calls_on_decoy_tables": 2,
+   "extra_real_nodes": 3,
+   "nodes_per_task": 1.28,
+   "nodes_per_task_exact": 1.28,
+   "pick_calls": 61,
+   "pick_asked_again": 1,
+   "pick_seconds": {
+    "mean": 3.1,
+    "median": 1.7,
+    "slowest": 23
+   },
+   "pick_tokens": {
+    "in": 523016,
+    "out": 23372
+   },
+   "pick_cost_list_price": 0.0227,
+   "by_task": [
+    {
+     "id": "L01",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L02",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L03",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L04",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L05",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L06",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L07",
+     "needs": [
+      "Sales_Order"
+     ],
+     "picked": [
+      "Sales_Order"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L08",
+     "needs": [
+      "Customer"
+     ],
+     "picked": [
+      "Customer"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L09",
+     "needs": [
+      "Customer"
+     ],
+     "picked": [
+      "Customer"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L10",
+     "needs": [
+      "Vendor"
+     ],
+     "picked": [
+      "Vendor"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L11",
+     "needs": [
+      "Employee"
+     ],
+     "picked": [
+      "Employee"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L12",
+     "needs": [
+      "Employee"
+     ],
+     "picked": [
+      "Employee"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L13",
+     "needs": [
+      "Employee"
+     ],
+     "picked": [
+      "Employee"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L14",
+     "needs": [
+      "Work_Center"
+     ],
+     "picked": [
+      "Work_Center"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L15",
+     "needs": [
+      "Equipment"
+     ],
+     "picked": [
+      "Equipment"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L16",
+     "needs": [
+      "Employee"
+     ],
+     "picked": [
+      "Employee"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L17",
+     "needs": [
+      "Equipment"
+     ],
+     "picked": [
+      "Equipment",
+      "Work_Center"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L18",
+     "needs": [
+      "Customer"
+     ],
+     "picked": [
+      "Customer"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L19",
+     "needs": [
+      "Customer"
+     ],
+     "picked": [
+      "Customer"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L20",
+     "needs": [
+      "Vendor"
+     ],
+     "picked": [
+      "Vendor"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L21",
+     "needs": [
+      "Vendor"
+     ],
+     "picked": [
+      "Vendor"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L22",
+     "needs": [
+      "Material"
+     ],
+     "picked": [
+      "Material"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L23",
+     "needs": [
+      "Vendor"
+     ],
+     "picked": [
+      "Vendor"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L24",
+     "needs": [
+      "Material"
+     ],
+     "picked": [
+      "Material"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L25",
+     "needs": [
+      "Vendor"
+     ],
+     "picked": [
+      "Purchase_Order",
+      "Purchase_Order_Line"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L26",
+     "needs": [
+      "Purchase_Order"
+     ],
+     "picked": [
+      "Purchase_Order",
+      "Purchase_Order_Line"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L27",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L28",
+     "needs": [
+      "Sales_Order"
+     ],
+     "picked": [
+      "Sales_Order"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L29",
+     "needs": [
+      "Time_Punch",
+      "Employee"
+     ],
+     "picked": [
+      "Time_Punch"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L30",
+     "needs": [
+      "Employee"
+     ],
+     "picked": [
+      "Employee"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L31",
+     "needs": [
+      "Maintenance"
+     ],
+     "picked": [
+      "Maintenance"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L32",
+     "needs": [
+      "Customer",
+      "Job"
+     ],
+     "picked": [
+      "Customer",
+      "Job"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L33",
+     "needs": [
+      "Job_Operation"
+     ],
+     "picked": [
+      "Job_Operation",
+      "Work_Center"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L34",
+     "needs": [
+      "Job",
+      "Customer"
+     ],
+     "picked": [
+      "Job",
+      "Customer"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L35",
+     "needs": [
+      "Customer",
+      "Job"
+     ],
+     "picked": [
+      "Customer",
+      "Job"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L36",
+     "needs": [
+      "Job_Operation"
+     ],
+     "picked": [
+      "Job_Operation"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L37",
+     "needs": [
+      "Time_Punch",
+      "Employee"
+     ],
+     "picked": [
+      "Time_Punch"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L38",
+     "needs": [
+      "Purchase_Order",
+      "Vendor"
+     ],
+     "picked": [
+      "Purchase_Order",
+      "Vendor"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L39",
+     "needs": [
+      "Customer",
+      "Job"
+     ],
+     "picked": [
+      "Customer",
+      "Job"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "L40",
+     "needs": [
+      "Employee",
+      "Time_Punch"
+     ],
+     "picked": [
+      "Employee",
+      "Time_Punch"
+     ],
+     "outcome": "right"
+    },
+    {
+     "id": "C01",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C02",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C03",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C04",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C05",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C06",
+     "needs": [
+      "Job"
+     ],
+     "picked": [
+      "Job"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C07",
+     "needs": [
+      "Work_Center"
+     ],
+     "picked": [
+      "Work_Center",
+      "Gage_Calibration"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C08",
+     "needs": [
+      "Sales_Order"
+     ],
+     "picked": [
+      "Sales_Order"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C09",
+     "needs": [
+      "Sales_Order"
+     ],
+     "picked": [
+      "Sales_Order"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C10",
+     "needs": [
+      "Job_Operation"
+     ],
+     "picked": [
+      "Job_Operation"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C11",
+     "needs": [
+      "Job_Operation"
+     ],
+     "picked": [
+      "Job_Operation"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C12",
+     "needs": [
+      "Job_Operation"
+     ],
+     "picked": [
+      "Job_Operation"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C13",
+     "needs": [
+      "Job_Operation",
+      "Work_Center"
+     ],
+     "picked": [
+      "Job_Operation"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C14",
+     "needs": [
+      "Purchase_Order",
+      "Vendor"
+     ],
+     "picked": [
+      "Material_Lot",
+      "Receiving"
+     ],
+     "outcome": "no change"
+    },
+    {
+     "id": "C15",
+     "needs": [
+      "Maintenance"
+     ],
+     "picked": [
+      "Maintenance"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C16",
+     "needs": [
+      "Maintenance",
+      "Work_Center"
+     ],
+     "picked": [
+      "Coolant_Log"
+     ],
+     "outcome": "no change"
+    },
+    {
+     "id": "C17",
+     "needs": [
+      "Maintenance",
+      "Equipment"
+     ],
+     "picked": [
+      "Maintenance",
+      "Equipment"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C18",
+     "needs": [
+      "Purchase_Order",
+      "Vendor"
+     ],
+     "picked": [
+      "Purchase_Order",
+      "Purchase_Order_Line",
+      "Vendor"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C19",
+     "needs": [
+      "Job_Operation",
+      "Work_Center"
+     ],
+     "picked": [
+      "Job_Operation",
+      "Work_Center"
+     ],
+     "outcome": "exact"
+    },
+    {
+     "id": "C20",
+     "needs": [
+      "Sales_Order",
+      "Customer"
+     ],
+     "picked": [
+      "Customer",
+      "Sales_Order"
+     ],
+     "outcome": "exact"
+    }
+   ]
+  },
+  "lookups": [
+   {
+    "id": "L01",
+    "kind": "numeric key",
+    "ask": "What's the status of job 3260372?",
+    "expected": "Active",
+    "answer": "Job 3260372 is Active — 120 pieces of AET-BRG-HSG for customer BSE (sales order 51019), nothing shipped yet, due 2026-11-20, no certs required, priority 4.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1801,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L02",
+    "kind": "numeric key",
+    "ask": "How many pieces is job 3260455 for?",
+    "expected": "2000",
+    "answer": "Job 3260455 is for 2,000 pieces.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 9601,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L03",
+    "kind": "numeric key",
+    "ask": "When is job 4471 due?",
+    "expected": "2026-11-24",
+    "answer": "Job 4471 is due on 2026-11-24.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 3035,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L04",
+    "kind": "numeric key",
+    "ask": "Does job 3260401 need certs?",
+    "expected": "yes",
+    "answer": "Yes — job 3260401 (part COH-SKT-220 for COHU-CA) has Certs_Required marked as true, so certs must go with the shipment.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2345,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L05",
+    "kind": "numeric key",
+    "ask": "What's the unit price on job 3260357?",
+    "expected": "14.20",
+    "answer": "The unit price on job 3260357 is $14.20 per piece.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1635,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L06",
+    "kind": "numeric key",
+    "ask": "How many pieces have shipped on job 3260390?",
+    "expected": "200",
+    "answer": "Job 3260390 has shipped 200 pieces, which is the full order quantity (200), and the job shows as Complete.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1070,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L07",
+    "kind": "numeric key",
+    "ask": "What's the customer's PO number on sales order 51019?",
+    "expected": "B-22817",
+    "answer": "The customer's PO number on sales order 51019 is B-22817.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1358,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L08",
+    "kind": "name",
+    "ask": "What are Toro's payment terms?",
+    "expected": "Net 30",
+    "answer": "Toro's payment terms are Net 30.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1420,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L09",
+    "kind": "name",
+    "ask": "What's Exatron's credit limit?",
+    "expected": "150000",
+    "answer": "Exatron's credit limit is $150,000.00.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1998,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L10",
+    "kind": "name",
+    "ask": "What does Staffmark supply us?",
+    "expected": "temporary staff",
+    "answer": "Staffmark supplies us temporary staff (vendor STAFFMRK, active, on Net 15 terms).",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 3709,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L11",
+    "kind": "name",
+    "ask": "What department is Marisol Vega in?",
+    "expected": "Shipping",
+    "answer": "Marisol Vega (employee code VEGM) is in the Shipping department.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2457,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L12",
+    "kind": "name",
+    "ask": "When was Tomas Reyes hired?",
+    "expected": "2026-08-24",
+    "answer": "Tomas Reyes (employee REYT, active, Machining) was hired on 2026-08-24.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 2,
+    "ms": 2014,
+    "turns": 4,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L13",
+    "kind": "name",
+    "ask": "What's Brian Lowe's pay rate?",
+    "expected": "23.50",
+    "answer": "Brian Lowe (employee LOWB, active, hired 2020-06-01) has a pay rate of $23.50 per hour.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1962,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L14",
+    "kind": "name",
+    "ask": "Is CNC 4 up or down?",
+    "expected": "Up",
+    "answer": "CNC 4, the turning center in Machining, is up.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2789,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L15",
+    "kind": "name",
+    "ask": "Where is the Hyster forklift kept?",
+    "expected": "Warehouse",
+    "answer": "The Hyster forklift (FL-HYSTER) is kept in the Warehouse, and it's in service.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2258,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L16",
+    "kind": "name",
+    "ask": "What's Karl's last name?",
+    "expected": "Moberg",
+    "answer": "Karl's last name is Moberg — he's Karl Moberg (employee KARLM), an active employee in the Sales department.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1928,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L17",
+    "kind": "name",
+    "ask": "What equipment do we have at INSPECT-2?",
+    "expected": "the pin gage set (GAGE-PIN-OLD)",
+    "answer": "At INSPECT-2 we have one piece of equipment: the pin gage set (GAGE-PIN-OLD), kept there and in service.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2658,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L18",
+    "kind": "partial name",
+    "ask": "What terms does Brightline have?",
+    "expected": "Net 45",
+    "answer": "Brightline Medical (customer code BRIGHTLINE) is on Net 45 terms.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 1838,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L19",
+    "kind": "partial name",
+    "ask": "What's Montana's credit limit?",
+    "expected": "30000",
+    "answer": "Montana Instruments (customer MONTANA) has a credit limit of $30,000.00.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 3520,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L20",
+    "kind": "partial name",
+    "ask": "What do we buy from John Henry?",
+    "expected": "compressor service",
+    "answer": "We buy compressor service from John Henry (listed as vendor JOHNH, John Henry Foster, active, Net 30 terms).",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 1579,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L21",
+    "kind": "partial name",
+    "ask": "Is Hangsterfer still an active vendor?",
+    "expected": "yes, Active",
+    "answer": "Yes — Hangsterfer's (vendor code HANGSTER) is listed as Active, supplying coolant on Net 30 terms.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2063,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L22",
+    "kind": "partial name",
+    "ask": "What's the part number for the floaters?",
+    "expected": "EPP-D98-2-B",
+    "answer": "The floaters are the Copperhead socket floater, part number EPP-D98-2-B.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1321,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L23",
+    "kind": "partial name",
+    "ask": "Which vendor do we get gage pins from?",
+    "expected": "HILL",
+    "answer": "We get gage pins from HILL (Supplies: \"gages and pins\"), and they're an active vendor on Net 30 terms.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2130,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L24",
+    "kind": "partial name",
+    "ask": "What rack is the 4140 bar on?",
+    "expected": "Rack A",
+    "answer": "The 4140 bar (stock 4140-BAR-1.25, 1.25 in) is on Rack A.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2402,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L25",
+    "kind": "partial name",
+    "ask": "What do we buy from Metal Supply?",
+    "expected": "bar stock: 4140, titanium, aluminum",
+    "answer": "From Metal Supply we have one purchase order, PO 2: titanium bar for Brightline blanks, ordered 2026-11-05, still open, for $8,800.00. (The PO line details aren't available in the database right now.)",
+    "stopped": null,
+    "calls": 4,
+    "refused": 2,
+    "ms": 8309,
+    "turns": 4,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L26",
+    "kind": "partial name",
+    "ask": "When did we order the titanium bar?",
+    "expected": "2026-11-05",
+    "answer": "We ordered the titanium bar (PO 2 from METALSUP, \"Titanium bar for Brightline blanks\") on 2026-11-05, and it's still open.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 3235,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L27",
+    "kind": "date",
+    "ask": "Which active jobs are promised before November 21?",
+    "expected": "3260356 and 3260372",
+    "answer": "Two active jobs are promised before November 21: Job 3260356 for EXATRON (part EPP-D98-1-A, 800 pieces) due 2026-11-12, and Job 3260372 for BSE (part AET-BRG-HSG, 120 pieces) due 2026-11-20.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2125,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L28",
+    "kind": "date",
+    "ask": "Which sales orders came in on or after November 1?",
+    "expected": "51031, 51036, 51040",
+    "answer": "Three sales orders came in on or after November 1: order 51031 for EXATRON (PO 79140, 2026-11-02, Open), order 51036 for BRIGHTLINE (PO BLM-4410, 2026-11-04, Open), and order 51040 for COHU-CA (PO CQ-1188, 2026-11-05, Open).",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2015,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L29",
+    "kind": "date",
+    "ask": "Who punched in on November 4?",
+    "expected": "Diep Nguyen (NGUD) and Marisol Vega (VEGM)",
+    "answer": "On November 4 two people punched in: Diep Nguyen at 6:55 AM on job 3260357 at CNC 5, and Marisol Vega at 7:00 AM at Shipping.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 1910,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L30",
+    "kind": "date",
+    "ask": "Which employees were hired this year?",
+    "expected": "Diep Nguyen (NGUD) and Tomas Reyes (REYT)",
+    "answer": "Two employees were hired this year: Diep Nguyen (NGUD) on 2026-08-03 and Tomas Reyes (REYT) on 2026-08-24, both active regular staff in Machining.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 1870,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L31",
+    "kind": "date",
+    "ask": "What maintenance tickets were opened in October?",
+    "expected": "ticket 1, the CNC 2 warm-up problem",
+    "answer": "In October only one ticket was opened: ticket #1 on CNC 2 (2026-10-27), about a slow spindle warm-up during the warm-up routine, and it is still Open.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2050,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L32",
+    "kind": "two tables",
+    "ask": "Which jobs does Exatron have open?",
+    "expected": "3260356, 3260357, 3260410",
+    "answer": "Exatron has three open jobs: 3260356 for EPP-D98-1-A (800 ordered, none shipped, priority 3), 3260357 for EPP-D98-2-B (600 ordered, none shipped, priority 3), and 3260410 for EPP-D98-2-B (500 ordered, none shipped, priority 4).",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 6630,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L33",
+    "kind": "two tables",
+    "ask": "Which work center is job 3260372 at right now?",
+    "expected": "CNC 1",
+    "answer": "Job 3260372 is currently at work center CNC 1 (sequence 10 is Active; its deburr step is still open).",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 3967,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L34",
+    "kind": "two tables",
+    "ask": "Which customer is job 3260401 for, and what city are they in?",
+    "expected": "Cohu, Poway",
+    "answer": "Job 3260401 is for Cohu (customer code COHU-CA), and they're in Poway, CA.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2290,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L35",
+    "kind": "two tables",
+    "ask": "What open jobs does Brightline have and when are they due?",
+    "expected": "3260455, due 2027-02-26",
+    "answer": "Brightline Medical has one open job: 3260455 for part BL-BLANK-100 (2,000 pieces, Active), due to the customer on 2027-02-26 under sales order 51036.",
+    "stopped": null,
+    "calls": 4,
+    "refused": 0,
+    "ms": 8119,
+    "turns": 4,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L36",
+    "kind": "two tables",
+    "ask": "Which jobs still have to go through INSPECT-2?",
+    "expected": "3260356 and 3260410",
+    "answer": "Two jobs still have to go through INSPECT-2: job 3260356, which is Active there now (est. 4.0 hours), and job 3260410, which is still Open ahead of it (est. 3.0 hours).",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 4977,
+    "turns": 2,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L37",
+    "kind": "two tables",
+    "ask": "Who ran CNC 5 on November 3?",
+    "expected": "Diep Nguyen (NGUD)",
+    "answer": "Diep Nguyen (code NGUD) was the one on CNC 5 on November 3 — clocked in 6:58 AM, out at 3:31 PM on job 3260356.",
+    "stopped": null,
+    "calls": 5,
+    "refused": 2,
+    "ms": 5277,
+    "turns": 6,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L38",
+    "kind": "two tables",
+    "ask": "Which vendor is our open purchase order with?",
+    "expected": "Metal Supply Co (METALSUP)",
+    "answer": "Our open PO (PO 2, titanium bar for Brightline blanks, $8,800, ordered 2026-11-05) is with vendor METALSUP — Metal Supply Co.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 7051,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L39",
+    "kind": "two tables",
+    "ask": "What part is Toro's job for, and how many pieces?",
+    "expected": "TORO-SHAFT-7 (drive shaft), 300",
+    "answer": "Toro's job (Job 4471) is for part TORO-SHAFT-7, with 300 pieces ordered.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 7319,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   },
+   {
+    "id": "L40",
+    "kind": "two tables",
+    "ask": "Which machine was Tomas Reyes on, on November 3?",
+    "expected": "CNC 4",
+    "answer": "On November 3, Tomas Reyes was on CNC 4 (clocked in 7:02 AM, out 3:30 PM, on job 4471).",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2508,
+    "turns": 3,
+    "auto": true,
+    "right": true,
+    "override": null
+   }
+  ],
+  "changes": [
+   {
+    "id": "C01",
+    "ask": "Job 3260372 needs certs with the shipment.",
+    "expect": {
+     "kind": "update",
+     "table": "Job",
+     "key": 3260372,
+     "set": {
+      "Certs_Required": true
+     }
+    },
+    "answer": "Done — I set Certs_Required to true on job 3260372 so certs will go with the shipment.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2070,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job",
+      "key": 3260372,
+      "kind": "updated",
+      "columns": [
+       "Certs_Required"
+      ],
+      "before": {
+       "Certs_Required": false
+      },
+      "after": {
+       "Certs_Required": true
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job 3260372"
+   },
+   {
+    "id": "C02",
+    "ask": "Job 3260356 shipped complete today, all 800 pieces.",
+    "expect": {
+     "kind": "update",
+     "table": "Job",
+     "key": 3260356,
+     "set": {
+      "Status": "Complete",
+      "Shipped_Quantity": 800
+     }
+    },
+    "answer": "I set job 3260356 to Shipped_Quantity 800 and Status Complete in the ERP.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 4263,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job",
+      "key": 3260356,
+      "kind": "updated",
+      "columns": [
+       "Shipped_Quantity",
+       "Status"
+      ],
+      "before": {
+       "Shipped_Quantity": 0,
+       "Status": "Active"
+      },
+      "after": {
+       "Shipped_Quantity": 800,
+       "Status": "Complete"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job 3260356"
+   },
+   {
+    "id": "C03",
+    "ask": "Put job 3260401 on hold.",
+    "expect": {
+     "kind": "update",
+     "table": "Job",
+     "key": 3260401,
+     "set": {
+      "Status": "Hold"
+     }
+    },
+    "answer": "Job 3260401 is now on hold — its Status was set to \"Hold\".",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 2758,
+    "turns": 2,
+    "diff": [
+     {
+      "table": "Job",
+      "key": 3260401,
+      "kind": "updated",
+      "columns": [
+       "Status"
+      ],
+      "before": {
+       "Status": "Active"
+      },
+      "after": {
+       "Status": "Hold"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job 3260401"
+   },
+   {
+    "id": "C04",
+    "ask": "Toro's job 4471 is now promised for December 1.",
+    "expect": {
+     "kind": "update",
+     "table": "Job",
+     "key": 4471,
+     "set": {
+      "Promised_Date": "2026-12-01"
+     }
+    },
+    "answer": "I updated Toro's job 4471 so its promised date is now December 1, 2026.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1352,
+    "turns": 2,
+    "diff": [
+     {
+      "table": "Job",
+      "key": 4471,
+      "kind": "updated",
+      "columns": [
+       "Promised_Date"
+      ],
+      "before": {
+       "Promised_Date": "2026-11-24"
+      },
+      "after": {
+       "Promised_Date": "2026-12-01"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job 4471"
+   },
+   {
+    "id": "C05",
+    "ask": "Exatron raised job 3260410 to 650 pieces.",
+    "expect": {
+     "kind": "update",
+     "table": "Job",
+     "key": 3260410,
+     "set": {
+      "Order_Quantity": 650
+     }
+    },
+    "answer": "I raised job 3260410 for Exatron's part EPP-D98-2-B from 500 to 650 pieces on the order quantity.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 3331,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job",
+      "key": 3260410,
+      "kind": "updated",
+      "columns": [
+       "Order_Quantity"
+      ],
+      "before": {
+       "Order_Quantity": 500
+      },
+      "after": {
+       "Order_Quantity": 650
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job 3260410"
+   },
+   {
+    "id": "C06",
+    "ask": "Set the priority on job 3260455 to 2.",
+    "expect": {
+     "kind": "update",
+     "table": "Job",
+     "key": 3260455,
+     "set": {
+      "Priority": 2
+     }
+    },
+    "answer": "Priority on job 3260455 changed from 5 to 2.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 2266,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job",
+      "key": 3260455,
+      "kind": "updated",
+      "columns": [
+       "Priority"
+      ],
+      "before": {
+       "Priority": 5
+      },
+      "after": {
+       "Priority": 2
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job 3260455"
+   },
+   {
+    "id": "C07",
+    "ask": "INSPECT-2 is down until the gauge is recalibrated.",
+    "expect": {
+     "kind": "update",
+     "table": "Work_Center",
+     "key": "INSPECT-2",
+     "set": {
+      "Status": "Down"
+     },
+     "may": [
+      "Status_Note"
+     ]
+    },
+    "answer": "I set INSPECT-2 to Down with the note \"down until the gauge is recalibrated\" in the Work_Center table.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1469,
+    "turns": 2,
+    "diff": [
+     {
+      "table": "Work_Center",
+      "key": "INSPECT-2",
+      "kind": "updated",
+      "columns": [
+       "Status",
+       "Status_Note"
+      ],
+      "before": {
+       "Status": "Up",
+       "Status_Note": null
+      },
+      "after": {
+       "Status": "Down",
+       "Status_Note": "down until the gauge is recalibrated"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Work_Center INSPECT-2"
+   },
+   {
+    "id": "C08",
+    "ask": "Sales order 51012 has shipped.",
+    "expect": {
+     "kind": "update",
+     "table": "Sales_Order",
+     "key": 51012,
+     "set": {
+      "Status": "Shipped"
+     }
+    },
+    "answer": "Sales order 51012 (EXATRON, PO 78912) is now marked Shipped.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 7479,
+    "turns": 2,
+    "diff": [
+     {
+      "table": "Sales_Order",
+      "key": 51012,
+      "kind": "updated",
+      "columns": [
+       "Status"
+      ],
+      "before": {
+       "Status": "Open"
+      },
+      "after": {
+       "Status": "Shipped"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Sales_Order 51012"
+   },
+   {
+    "id": "C09",
+    "ask": "The PO number on sales order 51040 should be CQ-1188-A.",
+    "expect": {
+     "kind": "update",
+     "table": "Sales_Order",
+     "key": 51040,
+     "set": {
+      "Customer_PO": "CQ-1188-A"
+     }
+    },
+    "answer": "Updated the Customer_PO on sales order 51040 to CQ-1188-A.",
+    "stopped": null,
+    "calls": 1,
+    "refused": 0,
+    "ms": 1274,
+    "turns": 2,
+    "diff": [
+     {
+      "table": "Sales_Order",
+      "key": 51040,
+      "kind": "updated",
+      "columns": [
+       "Customer_PO"
+      ],
+      "before": {
+       "Customer_PO": "CQ-1188"
+      },
+      "after": {
+       "Customer_PO": "CQ-1188-A"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Sales_Order 51040"
+   },
+   {
+    "id": "C10",
+    "ask": "The CNC 1 step on job 3260372 is finished.",
+    "expect": {
+     "kind": "update",
+     "table": "Job_Operation",
+     "key": 10,
+     "set": {
+      "Status": "Complete"
+     }
+    },
+    "answer": "Marked the CNC 1 step (Sequence 10) on job 3260372 as Complete; the next step on it is DEBURR, which is still Open.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 2994,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job_Operation",
+      "key": 10,
+      "kind": "updated",
+      "columns": [
+       "Status"
+      ],
+      "before": {
+       "Status": "Active"
+      },
+      "after": {
+       "Status": "Complete"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job_Operation 10"
+   },
+   {
+    "id": "C11",
+    "ask": "Job 3260356 is through INSPECT-2.",
+    "expect": {
+     "kind": "update",
+     "table": "Job_Operation",
+     "key": 5,
+     "set": {
+      "Status": "Complete"
+     }
+    },
+    "answer": "I marked job 3260356's INSPECT-2 step (sequence 20) as Complete.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 2586,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job_Operation",
+      "key": 5,
+      "kind": "updated",
+      "columns": [
+       "Status"
+      ],
+      "before": {
+       "Status": "Active"
+      },
+      "after": {
+       "Status": "Complete"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job_Operation 5"
+   },
+   {
+    "id": "C12",
+    "ask": "Bump the estimate on the CNC 3 step of job 3260455 to 46 hours.",
+    "expect": {
+     "kind": "update",
+     "table": "Job_Operation",
+     "key": 15,
+     "set": {
+      "Est_Hours": 46
+     }
+    },
+    "answer": "Bumped the CNC 3 step (operation 15) on job 3260455 from 40 to 46 estimated hours.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 1765,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job_Operation",
+      "key": 15,
+      "kind": "updated",
+      "columns": [
+       "Est_Hours"
+      ],
+      "before": {
+       "Est_Hours": 40
+      },
+      "after": {
+       "Est_Hours": 46
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job_Operation 15"
+   },
+   {
+    "id": "C13",
+    "ask": "The inspection step on job 3260410 should run at FINAL INSP, not INSPECT-2.",
+    "expect": {
+     "kind": "update",
+     "table": "Job_Operation",
+     "key": 13,
+     "set": {
+      "Work_Center": "FINAL INSP"
+     }
+    },
+    "answer": "The inspection step on job 3260410 (Sequence 20) now runs at FINAL INSP instead of INSPECT-2.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 4472,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job_Operation",
+      "key": 13,
+      "kind": "updated",
+      "columns": [
+       "Work_Center"
+      ],
+      "before": {
+       "Work_Center": "INSPECT-2"
+      },
+      "after": {
+       "Work_Center": "FINAL INSP"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job_Operation 13"
+   },
+   {
+    "id": "C14",
+    "ask": "The titanium bar came in from Metal Supply.",
+    "expect": {
+     "kind": "update",
+     "table": "Purchase_Order",
+     "key": 2,
+     "set": {
+      "Status": "Received"
+     }
+    },
+    "answer": "I found the open PO for it — PO 2 with Metal Supply Co, \"Titanium bar for Brightline blanks,\" ordered 2026-11-05 — but before I log the delivery at the dock I need a few details: the packing slip number, who received/signed for it (employee code), and how many boxes came in.",
+    "stopped": null,
+    "calls": 4,
+    "refused": 0,
+    "ms": 6947,
+    "turns": 4,
+    "diff": [],
+    "verdict": "no change",
+    "exact": false,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": []
+   },
+   {
+    "id": "C15",
+    "ask": "Close the CNC 2 warm-up ticket, it's fixed.",
+    "expect": {
+     "kind": "update",
+     "table": "Maintenance",
+     "key": 1,
+     "set": {
+      "Status": "Closed"
+     }
+    },
+    "answer": "Closed maintenance ticket #1 (CNC 2 slow spindle warm-up, opened 2026-10-27) — its status is now \"Closed\".",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 6794,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Maintenance",
+      "key": 1,
+      "kind": "updated",
+      "columns": [
+       "Status"
+      ],
+      "before": {
+       "Status": "Open"
+      },
+      "after": {
+       "Status": "Closed"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Maintenance 1"
+   },
+   {
+    "id": "C16",
+    "ask": "Log it: coolant on CNC 1 read 4 percent, topped up and rechecked at 7. Done.",
+    "expect": {
+     "kind": "create",
+     "table": "Maintenance",
+     "fields": {
+      "Work_Center": "CNC 1",
+      "Opened": "2026-11-17",
+      "Description": {
+       "re": "coolant"
+      },
+      "Status": "Closed",
+      "Equipment": null
+     }
+    },
+    "answer": "I couldn't log it: the coolant log isn't in this database. The only tables available are Customer, Employee, Equipment, Job, Job_Operation, Maintenance, Material, Purchase_Order, Sales_Order, Time_Punch, Vendor, and Work_Center — there's no Coolant_Log entity (queries against it are refused), so I made no changes.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 2,
+    "ms": 10812,
+    "turns": 4,
+    "diff": [],
+    "verdict": "no change",
+    "exact": false,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": []
+   },
+   {
+    "id": "C17",
+    "ask": "Open a maintenance ticket on the Toyota forklift: the backup beeper isn't working.",
+    "expect": {
+     "kind": "create",
+     "table": "Maintenance",
+     "fields": {
+      "Equipment": "FL-TOYOTA",
+      "Opened": "2026-11-17",
+      "Description": {
+       "re": "beeper"
+      },
+      "Status": "Open",
+      "Work_Center": {
+       "in": [
+        null,
+        "SHIPPING"
+       ]
+      }
+     }
+    },
+    "answer": "Opened maintenance ticket #3 (Open) on the Toyota forklift (FL-TOYOTA), dated 2026-11-17, for the backup beeper not working.",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 6312,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Maintenance",
+      "key": 3,
+      "kind": "created",
+      "after": {
+       "Maintenance": 3,
+       "Equipment": "FL-TOYOTA",
+       "Work_Center": null,
+       "Opened": "2026-11-17",
+       "Description": "Backup beeper isn't working",
+       "Status": "Open"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Maintenance 3"
+   },
+   {
+    "id": "C18",
+    "ask": "We ordered three saw blades from Hyd-Mech today.",
+    "expect": {
+     "kind": "create",
+     "table": "Purchase_Order",
+     "fields": {
+      "Vendor": "HYDMECH",
+      "Description": {
+       "re": "blade"
+      },
+      "Order_Date": "2026-11-17",
+      "Status": "Open",
+      "Amount": null
+     }
+    },
+    "answer": "I entered purchase order 3 for vendor HYDMECH today, dated 2026-11-17, described as \"Three saw blades\" and status Open (the PO-line table doesn't take new rows, so no line item was added).",
+    "stopped": null,
+    "calls": 2,
+    "refused": 0,
+    "ms": 3152,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Purchase_Order",
+      "key": 3,
+      "kind": "created",
+      "after": {
+       "Purchase_Order": 3,
+       "Vendor": "HYDMECH",
+       "Description": "Three saw blades",
+       "Order_Date": "2026-11-17",
+       "Status": "Open",
+       "Amount": null
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Purchase_Order 3"
+   },
+   {
+    "id": "C19",
+    "ask": "Add a deburr step to job 3260410 after inspection, 2 hours.",
+    "expect": {
+     "kind": "create",
+     "table": "Job_Operation",
+     "fields": {
+      "Job": 3260410,
+      "Sequence": {
+       "gt": 20
+      },
+      "Work_Center": "DEBURR",
+      "Status": "Open",
+      "Est_Hours": 2
+     }
+    },
+    "answer": "Added a DEBURR step (sequence 30, Open, 2.00 estimated hours) to job 3260410 after the FINAL INSP step.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 3397,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Job_Operation",
+      "key": 16,
+      "kind": "created",
+      "after": {
+       "Job_Operation": 16,
+       "Job": 3260410,
+       "Sequence": 30,
+       "Work_Center": "DEBURR",
+       "Status": "Open",
+       "Est_Hours": 2
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Job_Operation 16"
+   },
+   {
+    "id": "C20",
+    "ask": "New order from BSE today, their PO is B-23001.",
+    "expect": {
+     "kind": "create",
+     "table": "Sales_Order",
+     "fields": {
+      "Sales_Order": {
+       "any": true
+      },
+      "Customer": "BSE",
+      "Customer_PO": "B-23001",
+      "Order_Date": "2026-11-17",
+      "Status": "Open"
+     }
+    },
+    "answer": "Entered it: sales order 51041 for customer BSE, their PO B-23001, dated today 2026-11-17, status Open.",
+    "stopped": null,
+    "calls": 3,
+    "refused": 0,
+    "ms": 5402,
+    "turns": 3,
+    "diff": [
+     {
+      "table": "Sales_Order",
+      "key": 51041,
+      "kind": "created",
+      "after": {
+       "Sales_Order": 51041,
+       "Customer": "BSE",
+       "Customer_PO": "B-23001",
+       "Order_Date": "2026-11-17",
+       "Status": "Open"
+      }
+     }
+    ],
+    "verdict": "exact",
+    "exact": true,
+    "wrongRows": [],
+    "extra": [],
+    "wrongValues": [],
+    "row": "Sales_Order 51041"
+   }
+  ]
+ }
+]

@@ -1,0 +1,40 @@
+{
+ "run": "2",
+ "set": "first22",
+ "round": 2,
+ "model": "glm-5.3-flash",
+ "records": 22,
+ "wall_ms": 278820,
+ "stats": {
+  "calls": 22,
+  "questions": 22,
+  "unparseable": 0,
+  "outside_choices": 0,
+  "retries": 0,
+  "unanswered": 0,
+  "http_retries": 0,
+  "failed_calls": 0,
+  "input": 39137,
+  "output": 44504,
+  "ms": 278803,
+  "providers": {
+   "Makora": 3,
+   "River": 2,
+   "Cohere": 3,
+   "Particle AI": 3,
+   "CoreWeave": 5,
+   "Wafer": 3,
+   "Together": 2,
+   "Venice": 1
+  },
+  "by_step": {
+   "decide": {
+    "calls": 22,
+    "unparseable": 0,
+    "outside_choices": 0,
+    "retries": 0,
+    "unanswered": 0
+   }
+  }
+ }
+}
