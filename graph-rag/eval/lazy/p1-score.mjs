@@ -18,7 +18,9 @@ const r1 = (x) => Math.round(x * 10) / 10;
 export function cause(c) {
   const f = String(c.args?.filter ?? "");
   const t = String(c.text ?? "");
-  if (/\b(contains|startswith|endswith|substringof|indexof|tolower|toupper|substring|length|trim|concat)\s*\(/i.test(f)) return "1 contains() or another function in $filter";
+  // any function call in the filter (contains, startswith, year ...), or SQL's LIKE: the DAB takes comparisons only
+  if (/\b(?!(?:and|or|not|eq|ne|gt|ge|lt|le)\s*\()[a-z_]+\s*\(/i.test(f) || /\slike\s/i.test(f)) return "1 contains() or another function in $filter";
+  if (/datetime'/i.test(f)) return "3c bad date literal";
   // the DAB refuses a select list written "A, B": it reads the space into the second name (the names themselves are right)
   if (/Invalid field to be returned requested:\s\s/.test(t) && /,\s/.test(String(c.args?.select ?? ""))) return "3d a space after the comma in select";
   if (/Could not find a property named|is not defined in the configuration|EntityNotFound|Either insufficient or extra fields|Invalid field|not a valid field/i.test(t)) return "2 guessed column, field or entity name";

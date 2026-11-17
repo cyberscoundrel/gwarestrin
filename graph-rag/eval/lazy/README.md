@@ -43,7 +43,7 @@ drivers only hold the stack's own throwaway litellm key (`.run/`, untracked).
 - `lib.mjs`: the node files' parser, a pool, the environment.
 - `p1-run.mjs`, `p1-score.mjs`, `p1-all.sh`: probe 1. The agent loop and model client are `eval/driver/agent.mjs` and
   `eval/driver/models.mjs`, unchanged.
-- `p2-run.mjs`, `p2-score.mjs`, `p2-adjudication.json`: probe 2. The model call is `eval/pipeline/llm.mjs`, unchanged.
+- `p2-run.mjs`, `p2-score.mjs`, `p2-audit.mjs`, `p2-adjudication.json`: probe 2 (the audit prints every entity beside the row the scorer says it stands for; the adjudication file holds the hand rulings). The model call is `eval/pipeline/llm.mjs`, unchanged.
 - `p3-run.mjs`, `p3-score.mjs`, `p3-more.sh`: probe 3.
 - `explore.mjs`: the scratch look at the DAB's tools and query behaviour that the source nodes' hints were written from.
 - `runs/`: every run's raw files and scores.

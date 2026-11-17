@@ -16,6 +16,8 @@ const ADJ = existsSync(new URL("p2-adjudication.json", HERE)) ? read("p2-adjudic
 const FIRST22 = ["marker-1", "marker-2", "marker-3", "marker-4", "marker-5", "marker-6", "ux-note 13", "ux-m01", "ux-t06", "ux-v02", "ux-w11", "ux-w14", "ux-z01", "ux-aa03", "ux-ab02", "ux-ab05", "ux-ag03", "ux-aj02", "ux-ak03", "ux-al04", "ux-as08", "ux-au04"];
 const KEY = notesUnder("r19");
 const PRICE = { in: 0.0399, out: 0.0784 };
+const RECORDS = new Map(read("p2-records.json").records.map((r) => [r.note, [r.document.title, ...r.document.sections.map((x) => x.text)].join("\n")]));
+const WRITERS = new Set(["alice", "bob", "admin"]);
 
 // ---- which row an entity's name stands for ----
 const fold = (s) => String(s ?? "").toLowerCase().replace(/gauge/g, "gage").replace(/'s\b/g, "");
@@ -127,6 +129,26 @@ function scoreRun(dir, subset = null) {
     }
   }
 
+  // links to an entity the note itself does not name (whatever the key says), and links to the note's writer
+  const unnamed = [];
+  let writerLinks = 0;
+  for (const d of decisions) {
+    if (!d.node) continue;
+    const text = RECORDS.get(d.note) ?? "";
+    const noteToks = new Set(toks(text));
+    for (const id of d.links) {
+      const e = ents.get(id);
+      if (WRITERS.has(fold(e.name))) {
+        writerLinks++;
+        continue;
+      }
+      const sig = toks(e.name).filter((w) => !NOISE.has(w));
+      // named: the name run together is in the note, or its first word, every number in it and at least half its words are ("Tomas" for "Tomas Reyes")
+      const named = compact(text).includes(compact(e.name)) || (sig.length > 0 && noteToks.has(sig[0]) && sig.filter((w) => noteToks.has(w)).length * 2 >= sig.length && sig.filter((w) => /^\d+$/.test(w)).every((w) => noteToks.has(w)));
+      if (!named) unnamed.push(d.note + ": linked \"" + e.name + "\" (" + e.kind + "), which the note does not name: " + JSON.stringify(text.split("\n").slice(1).join(" ").slice(0, 110)));
+    }
+  }
+
   // entities: duplicates and orphans (over the whole graph of the run, or the part the subset's records touch)
   const scope = [...ents.values()].filter(inScope);
   const groups = new Map();
@@ -150,7 +172,7 @@ function scoreRun(dir, subset = null) {
   };
 
   // source nodes returned
-  const src = { pieces: 0, pieces_found: 0, returned: 0, returned_expected: 0, missed: [], extra: [], on_markers: 0 };
+  const src = { pieces: 0, pieces_found: 0, returned: 0, returned_expected: 0, missed: [], extra: [], extra_forbidden: [], on_markers: 0 };
   for (const d of decisions) {
     const n = KEY.find((x) => x.id === d.note);
     if (!n) {
@@ -166,7 +188,12 @@ function scoreRun(dir, subset = null) {
     for (const t of d.sources) {
       src.returned++;
       if (want.includes(t)) src.returned_expected++;
-      else src.extra.push(`${n.id}: ${t}`);
+      else {
+        src.extra.push(`${n.id}: ${t}`);
+        // a returned table the key says this note must not write to or change a row of
+        const forbidden = (n.mustNot ?? []).filter((m) => (m.write ?? m.change ?? "").split(":")[1] === `dbo_${t}`);
+        if (forbidden.length) src.extra_forbidden.push(`${n.id}: ${t} (the key: must not ${forbidden.map((m) => (m.write ? `write to ${m.write}` : `change ${m.change}`)).join(", ")})`);
+      }
     }
   }
   const st = usage.stats;
@@ -181,6 +208,8 @@ function scoreRun(dir, subset = null) {
     classes: decisions.reduce((m, d) => (d.node ? ((m[d.class] = (m[d.class] ?? 0) + 1), m) : m), {}),
     node,
     links,
+    unnamed_links: unnamed,
+    writer_links: writerLinks,
     entities: ent,
     sources: src,
     calls,
@@ -202,10 +231,13 @@ row("Records; with a usable answer", (s) => `${s.records}; ${s.answered}`);
 row("Records that became a node", (s) => s.nodes);
 row("Node-or-not right (of the notes the key decides)", (s) => `${s.node.right} of ${s.node.right + s.node.wrong}; ${s.node.either} more accept either`);
 row("Expected things linked", (s) => `${s.links.found} of ${s.links.expected}`);
+row("The same, counting the links in the answer of a record that got no node", (s) => `${s.links.found_as_answered} of ${s.links.expected}`);
 row("Expected things only ambiguously named (not counted)", (s) => s.links.ambiguous);
 row("Expected things missing", (s) => `${s.links.missing} (${s.links.lost_to_no_node} named in the answer of a record that got no node)`);
 row("Links to a wrong row", (s) => s.links.wrong.length);
 row("Links the key forbids", (s) => s.links.must_not.length);
+row("Links to an entity the note does not name", (s) => s.unnamed_links.length);
+row("Links to the note's writer (alice, bob)", (s) => s.writer_links);
 row("Entity nodes made", (s) => s.entities.total);
 row("that name one database row", (s) => s.entities.a_row);
 row("that name more than one row (ambiguous)", (s) => s.entities.ambiguous.length);
@@ -213,6 +245,7 @@ row("Duplicate entity nodes (extra nodes for a thing that already had one)", (s)
 row("Orphans: things not in the database", (s) => `${s.entities.orphans} (${s.entities.orphans_key_accepts.length} the key accepts as new, ${s.entities.orphans_other.length} others, ${s.entities.unjudged.length} unjudged)`);
 row("Source pieces whose table was returned (recall)", (s) => `${s.sources.pieces_found} of ${s.sources.pieces} (${pct(s.sources.pieces_found, s.sources.pieces)})`);
 row("Source nodes returned that the key expects (precision)", (s) => `${s.sources.returned_expected} of ${s.sources.returned} (${pct(s.sources.returned_expected, s.sources.returned)})`);
+row("Returned source nodes for a table the key says the note must not write", (s) => s.sources.extra_forbidden.length);
 row("Model calls per record; records asked again", (s) => `${s.calls_per_record}; ${s.asked_again}`);
 row("Whole run: minutes; tokens in / out; cost at list price", (s) => (s.subset ? "see the run of 68" : `${s.whole_run.wall_min}; ${s.whole_run.tokens.in} / ${s.whole_run.tokens.out}; $${s.whole_run.cost_list_price}`));
 L.push("");
@@ -225,6 +258,7 @@ for (const { label, s } of RUNS) {
   list("Expected things named only ambiguously", s.links.ambiguous_list);
   list("Links to a wrong row", s.links.wrong);
   list("Links the key forbids", s.links.must_not);
+  list("Links to an entity the note does not name", s.unnamed_links);
   list("Duplicate entity nodes", s.entities.duplicates);
   list("Entities that name more than one row", s.entities.ambiguous);
   list("Entities whose kind differs from the row they name", s.entities.kind_differs);
@@ -234,6 +268,7 @@ for (const { label, s } of RUNS) {
   list("Entities not yet judged", s.entities.unjudged);
   list("Source pieces whose table was not returned", s.sources.missed);
   list("Source nodes returned that the key does not expect", s.sources.extra);
+  list("Of those, tables the key says the note must not write", s.sources.extra_forbidden);
 }
 writeFileSync(new URL("runs/p2-summary.md", HERE), `${L.join("\n")}\n`);
 writeFileSync(new URL("runs/p2-summary.json", HERE), `${JSON.stringify(RUNS, null, 1)}\n`);
