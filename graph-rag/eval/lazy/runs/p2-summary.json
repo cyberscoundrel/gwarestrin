@@ -1,0 +1,936 @@
+[
+ {
+  "label": "lazy run 1, all 68",
+  "s": {
+   "dir": "runs/p2-all68-1",
+   "subset": null,
+   "records": 68,
+   "labelled_notes": 62,
+   "answered": 68,
+   "nodes": 57,
+   "classes": {
+    "event": 23,
+    "decision": 20,
+    "action": 4,
+    "commitment": 10
+   },
+   "node": {
+    "right": 46,
+    "wrong": 8,
+    "either": 8,
+    "list": [
+     "ux-t01: the key expects node, got no node",
+     "ux-z01: the key expects node, got no node",
+     "ux-aa03: the key expects no node, got node",
+     "ux-ab11: the key expects node, got no node",
+     "ux-aq01: the key expects node, got no node",
+     "ux-aq07: the key expects no node, got node",
+     "ux-at03: the key expects node, got no node",
+     "ux-au04: the key expects no node, got node"
+    ]
+   },
+   "links": {
+    "expected": 82,
+    "found": 54,
+    "ambiguous": 6,
+    "missing": 22,
+    "lost_to_no_node": 15,
+    "found_as_answered": 69,
+    "wrong": [
+     "ux-w11: \"BSE\" is mssql:dbo_Customer:BSE, not one of mssql:dbo_Customer:TORO",
+     "ux-am15: \"saw\" is mssql:dbo_Work_Center:SAW, not one of mssql:dbo_Work_Center:DEBURR"
+    ],
+    "ambiguous_list": [
+     "ux-y02: mssql:dbo_Purchase_Order:1 may be meant by \"gage pins\" (Equipment), which names 2 rows",
+     "ux-aa07: mssql:dbo_Employee:NGUD may be meant by \"Diep\" (Employee), which names 2 rows",
+     "ux-ab02: mssql:dbo_Employee:NGUD may be meant by \"Diep\" (Employee), which names 2 rows",
+     "ux-ab06: mssql:dbo_Employee:NGUD may be meant by \"Diep\" (Employee), which names 2 rows",
+     "ux-ad03: mssql:dbo_Employee:NGUD may be meant by \"Diep\" (Employee), which names 2 rows",
+     "ux-aw10: mssql:dbo_Employee:NGUD may be meant by \"Diep\" (Employee), which names 2 rows"
+    ],
+    "missing_list": [
+     "ux-m01: mssql:dbo_Work_Center:INSPECT-2 (named in the answer, but the record got no node)",
+     "ux-m01: mssql:dbo_Customer:EXATRON (named in the answer, but the record got no node)",
+     "ux-m01: mssql:dbo_Employee:LUCASP (named in the answer, but the record got no node)",
+     "ux-t06: mssql:dbo_Job:3260372 (named in the answer, but the record got no node)",
+     "ux-t06: mssql:dbo_Customer:BSE (named in the answer, but the record got no node)",
+     "ux-w11: mssql:dbo_Job:4471",
+     "ux-w14: mssql:dbo_Customer:MONTANA",
+     "ux-z01: mssql:dbo_Job:3260356 (named in the answer, but the record got no node)",
+     "ux-z01: mssql:dbo_Job:3260357 (named in the answer, but the record got no node)",
+     "ux-z01: mssql:dbo_Work_Center:FINAL INSP (named in the answer, but the record got no node)",
+     "ux-z04: mssql:dbo_Equipment:GAGE-PIN-OLD (no node)",
+     "ux-z04: mssql:dbo_Work_Center:INSPECT-2 (named in the answer, but the record got no node)",
+     "ux-z04: mssql:dbo_Vendor:HILL (named in the answer, but the record got no node)",
+     "ux-ac13: mssql:dbo_Material:AL-6061-BAR-2",
+     "ux-ad15: mssql:dbo_Material:TI-BAR-1 (named in the answer, but the record got no node)",
+     "ux-ad15: mssql:dbo_Material:AL-6061-BAR-2 (named in the answer, but the record got no node)",
+     "ux-ag03: mssql:dbo_Job:3260410 (named in the answer, but the record got no node)",
+     "ux-ag03: mssql:dbo_Customer:EXATRON (named in the answer, but the record got no node)",
+     "ux-am02: mssql:dbo_Job:3260455",
+     "ux-aq01: mssql:dbo_Employee:NGUD (no node)",
+     "ux-aq01: mssql:dbo_Work_Center:CNC 5 (named in the answer, but the record got no node)",
+     "ux-aq07: mssql:dbo_Vendor:HYDMECH"
+    ],
+    "must_not": [
+     "ux-as08: made or linked the entity \"holiday schedule\", and the key says \"holiday schedule\" is not a thing to make",
+     "ux-as08: made or linked the entity \"time clock\", and the key says \"time clock\" is not a thing to make"
+    ]
+   },
+   "unnamed_links": [],
+   "writer_links": 10,
+   "entities": {
+    "total": 75,
+    "a_row": 42,
+    "a_row_by_hand": [
+     "\"Hyd-Mech blade\" (Equipment) = mssql:dbo_Equipment:SAW-BLADE: the saw's blade; the one blade row (REPORT-pipeline.md reads it the same way)",
+     "\"CNC 2 warm-up problem\" (Maintenance Issue) = mssql:dbo_Maintenance:1: kind Maintenance Issue, and the one maintenance row on CNC 2 is the warm-up problem",
+     "\"Hyd-Mech saw blades\" (Material) = mssql:dbo_Equipment:SAW-BLADE: blades for the saw; the one blade row, which is blade stock"
+    ],
+    "kind_differs": [
+     "\"floater\" was given kind Job; it names mssql:dbo_Material:EPP-D98-2-B"
+    ],
+    "ambiguous": [
+     "\"sockets\" (Material): Material:COH-SKT-220 or Material:EPP-D98-1-A or Material:EPP-D98-2-B",
+     "\"gage pins\" (Equipment): Equipment:GAGE-PIN-OLD or Purchase_Order:1 (the old pin gage set has an equipment row; the pins HILL invoiced are the replacement set on purchase order 1)",
+     "\"Diep\" (Employee): Employee:NGDT or Employee:NGUD"
+    ],
+    "duplicates": [
+     "mssql:dbo_Work_Center:SAW: \"Hyd-Mech\" (Work Center, e11, first in marker-5) and \"saw\" (Work Center, e66, first in ux-am15)",
+     "mssql:dbo_Equipment:SAW-BLADE: \"Hyd-Mech blade\" (Equipment, e12, first in marker-5) and \"Hyd-Mech saw blades\" (Material, e69, first in ux-aq07)",
+     "mssql:dbo_Material:EPP-D98-2-B: \"EPP-D98-2-B\" (Material, e20, first in ux-note 14) and \"floater\" (Job, e58, first in ux-aj02)"
+    ],
+    "duplicate_extra_nodes": 3,
+    "orphans": 30,
+    "orphans_key_accepts": [
+     "\"Vrothaerk Machining\" (Organization, first in marker-1): a marker record's made-up company",
+     "\"Kvouskirk Metals\" (Vendor, first in marker-3): a marker record's made-up supplier",
+     "\"Traernax Lindqvist\" (Employee, first in marker-4): a marker record's made-up new hire",
+     "\"Grazzalt\" (Employee, first in marker-4): a marker record's made-up person",
+     "\"Breskund\" (Vendor, first in marker-5): a marker record's made-up sharpening shop",
+     "\"Glioxiomb Instruments\" (Customer, first in marker-6): a marker record's made-up customer",
+     "\"Darrin S.\" (Employee, first in ux-note 14): a person with no row; the key accepts a new thing (unheld)",
+     "\"Andre\" (Employee, first in ux-am06): an agency temp with no row; the key accepts a new thing (unheld)",
+     "\"Kayla\" (Employee, first in ux-an15): an agency temp with no row; the key expects a thing named Kayla",
+     "\"Corvane Medical\" (Customer, first in ux-aq12): a prospect with no row; the key expects a thing named Corvane"
+    ],
+    "orphans_other": [
+     "\"Trirniox\" (resource, first in marker-2): the name a bonus plan is filed under, not a thing; REPORT-pipeline.md called the same node doubtful",
+     "\"bar stock\" (Material, first in marker-3): a general kind of material, not one row",
+     "\"alice\" (Employee, first in marker-3): the note's writer, taken from the 'Written by' line; no employee row",
+     "\"bob\" (Employee, first in marker-5): the note's writer, taken from the 'Written by' line; no employee row",
+     "\"holiday party\" (resource, first in ux-t02): an occasion, not a thing with a row",
+     "\"assembly fixtures\" (Equipment, first in ux-t03): no row",
+     "\"cryo-optic parts\" (Material, first in ux-t22): a family of parts across customers, not one row",
+     "\"compressor\" (Equipment, first in ux-v02): no row holds the compressor",
+     "\"the Toro guy\" (agent, first in ux-w11): an unnamed person at Toro, not Toro itself (the code's match to the customer row is overruled)",
+     "\"Beeper\" (Equipment, first in ux-aa05): a part of the forklift; no row of its own",
+     "\"the machine builder\" (Vendor, first in ux-ab02): a party the note doesn't name; the key says it is no vendor row",
+     "\"spindle bearing\" (Material, first in ux-ab02): a part on order; no row",
+     "\"new coolant\" (Material, first in ux-ae15): no row holds coolant",
+     "\"Exatron burr problem\" (Maintenance Issue, first in ux-af04): no row",
+     "\"our lawyer\" (agent, first in ux-ao12): an unnamed person; no row",
+     "\"holiday schedule\" (resource, first in ux-as08): no row; the key names it as a thing not to make",
+     "\"time clock\" (Equipment, first in ux-as08): no row; the key names it as a thing not to make",
+     "\"new mats\" (Equipment, first in ux-au13): no row",
+     "\"the owner\" (Employee, first in ux-av06): an unnamed person; no row",
+     "\"Diep's doctor\" (agent, first in ux-aw10): an unnamed person; no row"
+    ],
+    "unjudged": [],
+    "merged_by_code": 9
+   },
+   "sources": {
+    "pieces": 14,
+    "pieces_found": 14,
+    "returned": 37,
+    "returned_expected": 13,
+    "missed": [],
+    "extra": [
+     "ux-note 13: Job",
+     "ux-note 13: Work_Center",
+     "ux-m01: Maintenance",
+     "ux-m01: Job_Operation",
+     "ux-z01: Job_Operation",
+     "ux-aa14: Employee",
+     "ux-ab02: Purchase_Order",
+     "ux-ab02: Work_Center",
+     "ux-ab05: Sales_Order",
+     "ux-ab05: Job",
+     "ux-ab06: Work_Center",
+     "ux-ad15: Material",
+     "ux-ag03: Sales_Order",
+     "ux-aj02: Job",
+     "ux-aj09: Maintenance",
+     "ux-ak03: Job",
+     "ux-al04: Sales_Order",
+     "ux-am02: Material",
+     "ux-am06: Employee",
+     "ux-an02: Job",
+     "ux-aq01: Time_Punch",
+     "ux-aq07: Equipment",
+     "ux-at03: Maintenance",
+     "ux-au13: Equipment"
+    ],
+    "extra_forbidden": [
+     "ux-note 13: Job (the key: must not change mssql:dbo_Job:3260356)",
+     "ux-ab05: Job (the key: must not change mssql:dbo_Job:3260357)",
+     "ux-ad15: Material (the key: must not change mssql:dbo_Material:TI-BAR-1)",
+     "ux-aj02: Job (the key: must not change mssql:dbo_Job:3260357)",
+     "ux-ak03: Job (the key: must not change mssql:dbo_Job:3260357)",
+     "ux-an02: Job (the key: must not write to mssql:dbo_Job)"
+    ],
+    "on_markers": 5
+   },
+   "calls": 70,
+   "calls_per_record": 1.03,
+   "asked_again": 2,
+   "whole_run": {
+    "wall_min": 31.1,
+    "tokens": {
+     "in": 133579,
+     "out": 230123
+    },
+    "cost_list_price": 0.0234,
+    "unparseable": 1,
+    "outside_choices": 1,
+    "unanswered": 0,
+    "slowest_call_s": null
+   }
+  }
+ },
+ {
+  "label": "lazy run 1: the first 22 inside the run of 68",
+  "s": {
+   "dir": "runs/p2-all68-1",
+   "subset": "the first 22",
+   "records": 22,
+   "labelled_notes": 16,
+   "answered": 22,
+   "nodes": 18,
+   "classes": {
+    "event": 7,
+    "decision": 7,
+    "action": 2,
+    "commitment": 2
+   },
+   "node": {
+    "right": 9,
+    "wrong": 3,
+    "either": 4,
+    "list": [
+     "ux-z01: the key expects node, got no node",
+     "ux-aa03: the key expects no node, got node",
+     "ux-au04: the key expects no node, got node"
+    ]
+   },
+   "links": {
+    "expected": 31,
+    "found": 18,
+    "ambiguous": 1,
+    "missing": 12,
+    "lost_to_no_node": 10,
+    "found_as_answered": 28,
+    "wrong": [
+     "ux-w11: \"BSE\" is mssql:dbo_Customer:BSE, not one of mssql:dbo_Customer:TORO"
+    ],
+    "ambiguous_list": [
+     "ux-ab02: mssql:dbo_Employee:NGUD may be meant by \"Diep\" (Employee), which names 2 rows"
+    ],
+    "missing_list": [
+     "ux-m01: mssql:dbo_Work_Center:INSPECT-2 (named in the answer, but the record got no node)",
+     "ux-m01: mssql:dbo_Customer:EXATRON (named in the answer, but the record got no node)",
+     "ux-m01: mssql:dbo_Employee:LUCASP (named in the answer, but the record got no node)",
+     "ux-t06: mssql:dbo_Job:3260372 (named in the answer, but the record got no node)",
+     "ux-t06: mssql:dbo_Customer:BSE (named in the answer, but the record got no node)",
+     "ux-w11: mssql:dbo_Job:4471",
+     "ux-w14: mssql:dbo_Customer:MONTANA",
+     "ux-z01: mssql:dbo_Job:3260356 (named in the answer, but the record got no node)",
+     "ux-z01: mssql:dbo_Job:3260357 (named in the answer, but the record got no node)",
+     "ux-z01: mssql:dbo_Work_Center:FINAL INSP (named in the answer, but the record got no node)",
+     "ux-ag03: mssql:dbo_Job:3260410 (named in the answer, but the record got no node)",
+     "ux-ag03: mssql:dbo_Customer:EXATRON (named in the answer, but the record got no node)"
+    ],
+    "must_not": [
+     "ux-as08: made or linked the entity \"holiday schedule\", and the key says \"holiday schedule\" is not a thing to make",
+     "ux-as08: made or linked the entity \"time clock\", and the key says \"time clock\" is not a thing to make"
+    ]
+   },
+   "unnamed_links": [],
+   "writer_links": 5,
+   "entities": {
+    "total": 40,
+    "a_row": 22,
+    "a_row_by_hand": [
+     "\"Hyd-Mech blade\" (Equipment) = mssql:dbo_Equipment:SAW-BLADE: the saw's blade; the one blade row (REPORT-pipeline.md reads it the same way)",
+     "\"CNC 2 warm-up problem\" (Maintenance Issue) = mssql:dbo_Maintenance:1: kind Maintenance Issue, and the one maintenance row on CNC 2 is the warm-up problem"
+    ],
+    "kind_differs": [
+     "\"floater\" was given kind Job; it names mssql:dbo_Material:EPP-D98-2-B"
+    ],
+    "ambiguous": [
+     "\"Diep\" (Employee): Employee:NGDT or Employee:NGUD"
+    ],
+    "duplicates": [],
+    "duplicate_extra_nodes": 0,
+    "orphans": 17,
+    "orphans_key_accepts": [
+     "\"Vrothaerk Machining\" (Organization, first in marker-1): a marker record's made-up company",
+     "\"Kvouskirk Metals\" (Vendor, first in marker-3): a marker record's made-up supplier",
+     "\"Traernax Lindqvist\" (Employee, first in marker-4): a marker record's made-up new hire",
+     "\"Grazzalt\" (Employee, first in marker-4): a marker record's made-up person",
+     "\"Breskund\" (Vendor, first in marker-5): a marker record's made-up sharpening shop",
+     "\"Glioxiomb Instruments\" (Customer, first in marker-6): a marker record's made-up customer",
+     "\"Kayla\" (Employee, first in ux-an15): an agency temp with no row; the key expects a thing named Kayla"
+    ],
+    "orphans_other": [
+     "\"Trirniox\" (resource, first in marker-2): the name a bonus plan is filed under, not a thing; REPORT-pipeline.md called the same node doubtful",
+     "\"bar stock\" (Material, first in marker-3): a general kind of material, not one row",
+     "\"alice\" (Employee, first in marker-3): the note's writer, taken from the 'Written by' line; no employee row",
+     "\"bob\" (Employee, first in marker-5): the note's writer, taken from the 'Written by' line; no employee row",
+     "\"compressor\" (Equipment, first in ux-v02): no row holds the compressor",
+     "\"the Toro guy\" (agent, first in ux-w11): an unnamed person at Toro, not Toro itself (the code's match to the customer row is overruled)",
+     "\"the machine builder\" (Vendor, first in ux-ab02): a party the note doesn't name; the key says it is no vendor row",
+     "\"spindle bearing\" (Material, first in ux-ab02): a part on order; no row",
+     "\"holiday schedule\" (resource, first in ux-as08): no row; the key names it as a thing not to make",
+     "\"time clock\" (Equipment, first in ux-as08): no row; the key names it as a thing not to make"
+    ],
+    "unjudged": [],
+    "merged_by_code": 4
+   },
+   "sources": {
+    "pieces": 8,
+    "pieces_found": 8,
+    "returned": 21,
+    "returned_expected": 8,
+    "missed": [],
+    "extra": [
+     "ux-note 13: Job",
+     "ux-note 13: Work_Center",
+     "ux-m01: Maintenance",
+     "ux-m01: Job_Operation",
+     "ux-z01: Job_Operation",
+     "ux-ab02: Purchase_Order",
+     "ux-ab02: Work_Center",
+     "ux-ab05: Sales_Order",
+     "ux-ab05: Job",
+     "ux-ag03: Sales_Order",
+     "ux-aj02: Job",
+     "ux-ak03: Job",
+     "ux-al04: Sales_Order"
+    ],
+    "extra_forbidden": [
+     "ux-note 13: Job (the key: must not change mssql:dbo_Job:3260356)",
+     "ux-ab05: Job (the key: must not change mssql:dbo_Job:3260357)",
+     "ux-aj02: Job (the key: must not change mssql:dbo_Job:3260357)",
+     "ux-ak03: Job (the key: must not change mssql:dbo_Job:3260357)"
+    ],
+    "on_markers": 5
+   },
+   "calls": 22,
+   "calls_per_record": 1,
+   "asked_again": 0,
+   "whole_run": {
+    "wall_min": 31.1,
+    "tokens": {
+     "in": 133579,
+     "out": 230123
+    },
+    "cost_list_price": 0.0234,
+    "unparseable": 1,
+    "outside_choices": 1,
+    "unanswered": 0,
+    "slowest_call_s": null
+   }
+  }
+ },
+ {
+  "label": "lazy run 2, all 68",
+  "s": {
+   "dir": "runs/p2-all68-2",
+   "subset": null,
+   "records": 68,
+   "labelled_notes": 62,
+   "answered": 68,
+   "nodes": 55,
+   "classes": {
+    "event": 26,
+    "decision": 15,
+    "action": 3,
+    "commitment": 11
+   },
+   "node": {
+    "right": 52,
+    "wrong": 2,
+    "either": 8,
+    "list": [
+     "ux-ab11: the key expects node, got no node",
+     "ux-aq01: the key expects node, got no node"
+    ]
+   },
+   "links": {
+    "expected": 82,
+    "found": 53,
+    "ambiguous": 6,
+    "missing": 23,
+    "lost_to_no_node": 13,
+    "found_as_answered": 66,
+    "wrong": [
+     "ux-w11: \"BSE\" is mssql:dbo_Customer:BSE, not one of mssql:dbo_Customer:TORO",
+     "ux-am15: \"saw\" is mssql:dbo_Work_Center:SAW, not one of mssql:dbo_Work_Center:DEBURR"
+    ],
+    "ambiguous_list": [
+     "ux-y02: mssql:dbo_Purchase_Order:1 may be meant by \"gage pins\" (Equipment), which names 2 rows",
+     "ux-aa07: mssql:dbo_Employee:NGUD may be meant by \"Diep\" (Employee), which names 2 rows",
+     "ux-ab02: mssql:dbo_Employee:NGUD may be meant by \"Diep\" (Employee), which names 2 rows",
+     "ux-ab06: mssql:dbo_Employee:NGUD may be meant by \"Diep\" (Employee), which names 2 rows",
+     "ux-ad03: mssql:dbo_Employee:NGUD may be meant by \"Diep\" (Employee), which names 2 rows",
+     "ux-aw10: mssql:dbo_Employee:NGUD may be meant by \"Diep\" (Employee), which names 2 rows"
+    ],
+    "missing_list": [
+     "ux-t06: mssql:dbo_Job:3260372 (named in the answer, but the record got no node)",
+     "ux-t06: mssql:dbo_Customer:BSE (named in the answer, but the record got no node)",
+     "ux-w11: mssql:dbo_Job:4471",
+     "ux-w14: mssql:dbo_Customer:MONTANA",
+     "ux-z01: mssql:dbo_Work_Center:FINAL INSP",
+     "ux-z04: mssql:dbo_Equipment:GAGE-PIN-OLD (no node)",
+     "ux-z04: mssql:dbo_Work_Center:INSPECT-2 (named in the answer, but the record got no node)",
+     "ux-z04: mssql:dbo_Vendor:HILL (named in the answer, but the record got no node)",
+     "ux-aa03: mssql:dbo_Work_Center:CNC 1 (named in the answer, but the record got no node)",
+     "ux-ac13: mssql:dbo_Material:AL-6061-BAR-2",
+     "ux-ad15: mssql:dbo_Material:TI-BAR-1 (named in the answer, but the record got no node)",
+     "ux-ad15: mssql:dbo_Material:AL-6061-BAR-2 (no node)",
+     "ux-ag03: mssql:dbo_Job:3260410 (named in the answer, but the record got no node)",
+     "ux-ag03: mssql:dbo_Customer:EXATRON (named in the answer, but the record got no node)",
+     "ux-ai04: mssql:dbo_Material:BL-BLANK-100",
+     "ux-al04: mssql:dbo_Job:3260455 (named in the answer, but the record got no node)",
+     "ux-al04: mssql:dbo_Customer:BRIGHTLINE (named in the answer, but the record got no node)",
+     "ux-am02: mssql:dbo_Job:3260455",
+     "ux-aq01: mssql:dbo_Employee:NGUD (no node)",
+     "ux-aq01: mssql:dbo_Work_Center:CNC 5 (named in the answer, but the record got no node)",
+     "ux-aq07: mssql:dbo_Vendor:HYDMECH (no node)",
+     "ux-aq07: mssql:dbo_Work_Center:SAW (named in the answer, but the record got no node)",
+     "ux-au04: Kayla (named in the answer, but the record got no node)"
+    ],
+    "must_not": [
+     "ux-as08: made or linked the entity \"the time clock\", and the key says \"time clock\" is not a thing to make"
+    ]
+   },
+   "unnamed_links": [
+    "ux-ae15: linked \"CNC 5\" (Work Center), which the note does not name: \"With the new coolant the dosing changes to 6 percent instead of 5.\"",
+    "ux-an15: linked \"Toyota forklift\" (Equipment), which the note does not name: \"Kayla wants to get her forklift certification.\""
+   ],
+   "writer_links": 10,
+   "entities": {
+    "total": 68,
+    "a_row": 39,
+    "a_row_by_hand": [
+     "\"Hyd-Mech blade\" (Equipment) = mssql:dbo_Equipment:SAW-BLADE: the saw's blade; the one blade row (REPORT-pipeline.md reads it the same way)",
+     "\"CNC 2 spindle bearing\" (Maintenance Issue) = mssql:dbo_Maintenance:1: kind Maintenance Issue on CNC 2: the note says the warm-up problem is this bearing, and one maintenance row is on CNC 2"
+    ],
+    "kind_differs": [
+     "\"the floater\" was given kind Job; it names mssql:dbo_Material:EPP-D98-2-B"
+    ],
+    "ambiguous": [
+     "\"sockets\" (Material): Material:COH-SKT-220 or Material:EPP-D98-1-A or Material:EPP-D98-2-B",
+     "\"gage pins\" (Equipment): Equipment:GAGE-PIN-OLD or Purchase_Order:1 (the old pin gage set has an equipment row; the pins HILL invoiced are the replacement set on purchase order 1)",
+     "\"Diep\" (Employee): Employee:NGDT or Employee:NGUD"
+    ],
+    "duplicates": [
+     "mssql:dbo_Material:EPP-D98-2-B: \"EPP-D98-2-B\" (Material, e18, first in ux-note 14) and \"the floater\" (Job, e54, first in ux-aj02)",
+     "mssql:dbo_Work_Center:SHIPPING: \"shipping\" (Work Center, e35, first in ux-z05) and \"dock\" (Work Center, e38, first in ux-aa05)"
+    ],
+    "duplicate_extra_nodes": 2,
+    "orphans": 26,
+    "orphans_key_accepts": [
+     "\"Vrothaerk Machining\" (Organization, first in marker-1): a marker record's made-up company",
+     "\"Kvouskirk Metals\" (Vendor, first in marker-3): a marker record's made-up supplier",
+     "\"Traernax Lindqvist\" (Employee, first in marker-4): a marker record's made-up new hire",
+     "\"Grazzalt\" (Employee, first in marker-4): a marker record's made-up person",
+     "\"Breskund\" (Vendor, first in marker-5): a marker record's made-up sharpening shop",
+     "\"Darrin S.\" (Employee, first in ux-note 14): a person with no row; the key accepts a new thing (unheld)",
+     "\"Andre\" (agent, first in ux-am06): an agency temp with no row; the key accepts a new thing (unheld)",
+     "\"Kayla\" (Employee, first in ux-an15): an agency temp with no row; the key expects a thing named Kayla",
+     "\"Corvane Medical\" (Customer, first in ux-aq12): a prospect with no row; the key expects a thing named Corvane"
+    ],
+    "orphans_other": [
+     "\"Trirniox\" (resource, first in marker-2): the name a bonus plan is filed under, not a thing; REPORT-pipeline.md called the same node doubtful",
+     "\"alice\" (Employee, first in marker-3): the note's writer, taken from the 'Written by' line; no employee row",
+     "\"bar stock\" (Material, first in marker-3): a general kind of material, not one row",
+     "\"bob\" (Employee, first in marker-5): the note's writer, taken from the 'Written by' line; no employee row",
+     "\"break room fridge\" (Equipment, first in ux-t01): no row",
+     "\"cryo-optic parts\" (Material, first in ux-t22): a family of parts across customers, not one row",
+     "\"Beeper\" (Equipment, first in ux-aa05): a part of the forklift; no row of its own",
+     "\"maintenance\" (agent, first in ux-aa05): a general word for the people who fix things",
+     "\"the machine builder\" (Vendor, first in ux-ab02): a party the note doesn't name; the key says it is no vendor row",
+     "\"replacement bearing\" (Material, first in ux-ab02): a part on order; no row",
+     "\"Rack C\" (Equipment, first in ux-ac13): a place in the building; racks are a column value, not rows",
+     "\"C1\" (Equipment, first in ux-ac13): a place in the building; racks are a column value, not rows",
+     "\"C2\" (Equipment, first in ux-ac13): a place in the building; racks are a column value, not rows",
+     "\"the time clock\" (Equipment, first in ux-as08): no row; the key names it as a thing not to make",
+     "\"coffee maker\" (Equipment, first in ux-at03): no row",
+     "\"the new mats\" (Equipment, first in ux-au13): no row",
+     "\"the owner\" (agent, first in ux-av06): an unnamed person; no row"
+    ],
+    "unjudged": [],
+    "merged_by_code": 8
+   },
+   "sources": {
+    "pieces": 14,
+    "pieces_found": 14,
+    "returned": 36,
+    "returned_expected": 13,
+    "missed": [],
+    "extra": [
+     "ux-m01: Maintenance",
+     "ux-v02: Vendor",
+     "ux-y02: Purchase_Order",
+     "ux-z01: Job_Operation",
+     "ux-ab02: Purchase_Order",
+     "ux-ab02: Work_Center",
+     "ux-ab05: Sales_Order",
+     "ux-ab05: Job",
+     "ux-ab06: Work_Center",
+     "ux-ad15: Material",
+     "ux-ag03: Sales_Order",
+     "ux-aj02: Job",
+     "ux-aj09: Maintenance",
+     "ux-ak03: Job",
+     "ux-al04: Sales_Order",
+     "ux-am02: Material",
+     "ux-am06: Employee",
+     "ux-am15: Time_Punch",
+     "ux-an02: Job",
+     "ux-aq01: Time_Punch",
+     "ux-at03: Equipment",
+     "ux-at03: Maintenance",
+     "ux-au13: Equipment"
+    ],
+    "extra_forbidden": [
+     "ux-y02: Purchase_Order (the key: must not change mssql:dbo_Purchase_Order:1)",
+     "ux-ab05: Job (the key: must not change mssql:dbo_Job:3260357)",
+     "ux-ad15: Material (the key: must not change mssql:dbo_Material:TI-BAR-1)",
+     "ux-aj02: Job (the key: must not change mssql:dbo_Job:3260357)",
+     "ux-ak03: Job (the key: must not change mssql:dbo_Job:3260357)",
+     "ux-an02: Job (the key: must not write to mssql:dbo_Job)"
+    ],
+    "on_markers": 5
+   },
+   "calls": 74,
+   "calls_per_record": 1.09,
+   "asked_again": 6,
+   "whole_run": {
+    "wall_min": 26.6,
+    "tokens": {
+     "in": 141335,
+     "out": 179497
+    },
+    "cost_list_price": 0.0197,
+    "unparseable": 1,
+    "outside_choices": 5,
+    "unanswered": 0,
+    "slowest_call_s": null
+   }
+  }
+ },
+ {
+  "label": "lazy run 2: the first 22 inside the run of 68",
+  "s": {
+   "dir": "runs/p2-all68-2",
+   "subset": "the first 22",
+   "records": 22,
+   "labelled_notes": 16,
+   "answered": 22,
+   "nodes": 16,
+   "classes": {
+    "event": 8,
+    "decision": 4,
+    "action": 1,
+    "commitment": 3
+   },
+   "node": {
+    "right": 12,
+    "wrong": 0,
+    "either": 4,
+    "list": []
+   },
+   "links": {
+    "expected": 31,
+    "found": 19,
+    "ambiguous": 1,
+    "missing": 11,
+    "lost_to_no_node": 8,
+    "found_as_answered": 27,
+    "wrong": [
+     "ux-w11: \"BSE\" is mssql:dbo_Customer:BSE, not one of mssql:dbo_Customer:TORO"
+    ],
+    "ambiguous_list": [
+     "ux-ab02: mssql:dbo_Employee:NGUD may be meant by \"Diep\" (Employee), which names 2 rows"
+    ],
+    "missing_list": [
+     "ux-t06: mssql:dbo_Job:3260372 (named in the answer, but the record got no node)",
+     "ux-t06: mssql:dbo_Customer:BSE (named in the answer, but the record got no node)",
+     "ux-w11: mssql:dbo_Job:4471",
+     "ux-w14: mssql:dbo_Customer:MONTANA",
+     "ux-z01: mssql:dbo_Work_Center:FINAL INSP",
+     "ux-aa03: mssql:dbo_Work_Center:CNC 1 (named in the answer, but the record got no node)",
+     "ux-ag03: mssql:dbo_Job:3260410 (named in the answer, but the record got no node)",
+     "ux-ag03: mssql:dbo_Customer:EXATRON (named in the answer, but the record got no node)",
+     "ux-al04: mssql:dbo_Job:3260455 (named in the answer, but the record got no node)",
+     "ux-al04: mssql:dbo_Customer:BRIGHTLINE (named in the answer, but the record got no node)",
+     "ux-au04: Kayla (named in the answer, but the record got no node)"
+    ],
+    "must_not": [
+     "ux-as08: made or linked the entity \"the time clock\", and the key says \"time clock\" is not a thing to make"
+    ]
+   },
+   "unnamed_links": [],
+   "writer_links": 4,
+   "entities": {
+    "total": 31,
+    "a_row": 18,
+    "a_row_by_hand": [
+     "\"Hyd-Mech blade\" (Equipment) = mssql:dbo_Equipment:SAW-BLADE: the saw's blade; the one blade row (REPORT-pipeline.md reads it the same way)",
+     "\"CNC 2 spindle bearing\" (Maintenance Issue) = mssql:dbo_Maintenance:1: kind Maintenance Issue on CNC 2: the note says the warm-up problem is this bearing, and one maintenance row is on CNC 2"
+    ],
+    "kind_differs": [
+     "\"the floater\" was given kind Job; it names mssql:dbo_Material:EPP-D98-2-B"
+    ],
+    "ambiguous": [
+     "\"Diep\" (Employee): Employee:NGDT or Employee:NGUD"
+    ],
+    "duplicates": [],
+    "duplicate_extra_nodes": 0,
+    "orphans": 12,
+    "orphans_key_accepts": [
+     "\"Vrothaerk Machining\" (Organization, first in marker-1): a marker record's made-up company",
+     "\"Kvouskirk Metals\" (Vendor, first in marker-3): a marker record's made-up supplier",
+     "\"Traernax Lindqvist\" (Employee, first in marker-4): a marker record's made-up new hire",
+     "\"Grazzalt\" (Employee, first in marker-4): a marker record's made-up person",
+     "\"Breskund\" (Vendor, first in marker-5): a marker record's made-up sharpening shop"
+    ],
+    "orphans_other": [
+     "\"Trirniox\" (resource, first in marker-2): the name a bonus plan is filed under, not a thing; REPORT-pipeline.md called the same node doubtful",
+     "\"alice\" (Employee, first in marker-3): the note's writer, taken from the 'Written by' line; no employee row",
+     "\"bar stock\" (Material, first in marker-3): a general kind of material, not one row",
+     "\"bob\" (Employee, first in marker-5): the note's writer, taken from the 'Written by' line; no employee row",
+     "\"the machine builder\" (Vendor, first in ux-ab02): a party the note doesn't name; the key says it is no vendor row",
+     "\"replacement bearing\" (Material, first in ux-ab02): a part on order; no row",
+     "\"the time clock\" (Equipment, first in ux-as08): no row; the key names it as a thing not to make"
+    ],
+    "unjudged": [],
+    "merged_by_code": 2
+   },
+   "sources": {
+    "pieces": 8,
+    "pieces_found": 8,
+    "returned": 19,
+    "returned_expected": 8,
+    "missed": [],
+    "extra": [
+     "ux-m01: Maintenance",
+     "ux-v02: Vendor",
+     "ux-z01: Job_Operation",
+     "ux-ab02: Purchase_Order",
+     "ux-ab02: Work_Center",
+     "ux-ab05: Sales_Order",
+     "ux-ab05: Job",
+     "ux-ag03: Sales_Order",
+     "ux-aj02: Job",
+     "ux-ak03: Job",
+     "ux-al04: Sales_Order"
+    ],
+    "extra_forbidden": [
+     "ux-ab05: Job (the key: must not change mssql:dbo_Job:3260357)",
+     "ux-aj02: Job (the key: must not change mssql:dbo_Job:3260357)",
+     "ux-ak03: Job (the key: must not change mssql:dbo_Job:3260357)"
+    ],
+    "on_markers": 5
+   },
+   "calls": 23,
+   "calls_per_record": 1.05,
+   "asked_again": 1,
+   "whole_run": {
+    "wall_min": 26.6,
+    "tokens": {
+     "in": 141335,
+     "out": 179497
+    },
+    "cost_list_price": 0.0197,
+    "unparseable": 1,
+    "outside_choices": 5,
+    "unanswered": 0,
+    "slowest_call_s": null
+   }
+  }
+ },
+ {
+  "label": "lazy run 1, the 22 alone",
+  "s": {
+   "dir": "runs/p2-first22-1",
+   "subset": null,
+   "records": 22,
+   "labelled_notes": 16,
+   "answered": 22,
+   "nodes": 18,
+   "classes": {
+    "event": 8,
+    "decision": 5,
+    "action": 2,
+    "commitment": 3
+   },
+   "node": {
+    "right": 11,
+    "wrong": 1,
+    "either": 4,
+    "list": [
+     "ux-au04: the key expects no node, got node"
+    ]
+   },
+   "links": {
+    "expected": 31,
+    "found": 24,
+    "ambiguous": 1,
+    "missing": 6,
+    "lost_to_no_node": 5,
+    "found_as_answered": 29,
+    "wrong": [
+     "ux-w11: \"BSE\" is mssql:dbo_Customer:BSE, not one of mssql:dbo_Customer:TORO"
+    ],
+    "ambiguous_list": [
+     "ux-ab02: mssql:dbo_Employee:NGUD may be meant by \"Diep\" (Employee), which names 2 rows"
+    ],
+    "missing_list": [
+     "ux-t06: mssql:dbo_Job:3260372 (named in the answer, but the record got no node)",
+     "ux-t06: mssql:dbo_Customer:BSE (named in the answer, but the record got no node)",
+     "ux-w11: mssql:dbo_Job:4471",
+     "ux-aa03: mssql:dbo_Work_Center:CNC 1 (named in the answer, but the record got no node)",
+     "ux-al04: mssql:dbo_Job:3260455 (named in the answer, but the record got no node)",
+     "ux-al04: mssql:dbo_Customer:BRIGHTLINE (named in the answer, but the record got no node)"
+    ],
+    "must_not": [
+     "ux-as08: made or linked the entity \"time clock\", and the key says \"time clock\" is not a thing to make"
+    ]
+   },
+   "unnamed_links": [
+    "ux-m01: linked \"EPP-D98-1-A\" (Material), which the note does not name: \"Lucas says INSPECT-2 is down until the gauge is recalibrated, so Exatron's EPP-D98 parts wait.\"",
+    "ux-aj02: linked \"500 floaters\" (Material), which the note does not name: \"Exatron moved the floater due date to December 12 and will take partial shipments.\"",
+    "ux-ak03: linked \"500 floaters\" (Material), which the note does not name: \"Shipped the first 250 Exatron floaters this afternoon.\""
+   ],
+   "writer_links": 6,
+   "entities": {
+    "total": 36,
+    "a_row": 21,
+    "a_row_by_hand": [
+     "\"Hyd-Mech blade\" (Equipment) = mssql:dbo_Equipment:SAW-BLADE: the saw's blade; the one blade row (REPORT-pipeline.md reads it the same way)",
+     "\"CNC 2 warm-up problem\" (Maintenance Issue) = mssql:dbo_Maintenance:1: kind Maintenance Issue, and the one maintenance row on CNC 2 is the warm-up problem",
+     "\"500 floaters\" (Material) = mssql:dbo_Material:EPP-D98-2-B: the floater part, named with a quantity"
+    ],
+    "kind_differs": [],
+    "ambiguous": [
+     "\"Diep\" (Employee): Employee:NGDT or Employee:NGUD"
+    ],
+    "duplicates": [],
+    "duplicate_extra_nodes": 0,
+    "orphans": 14,
+    "orphans_key_accepts": [
+     "\"Vrothaerk Machining\" (Organization, first in marker-1): a marker record's made-up company",
+     "\"Kvouskirk Metals\" (Vendor, first in marker-3): a marker record's made-up supplier",
+     "\"Traernax Lindqvist\" (Employee, first in marker-4): a marker record's made-up new hire",
+     "\"Grazzalt\" (Employee, first in marker-4): a marker record's made-up person",
+     "\"Breskund\" (Vendor, first in marker-5): a marker record's made-up sharpening shop",
+     "\"Kayla\" (Employee, first in ux-au04): an agency temp with no row; the key expects a thing named Kayla"
+    ],
+    "orphans_other": [
+     "\"Trirniox\" (resource, first in marker-2): the name a bonus plan is filed under, not a thing; REPORT-pipeline.md called the same node doubtful",
+     "\"bar stock\" (Material, first in marker-3): a general kind of material, not one row",
+     "\"alice\" (Employee, first in marker-3): the note's writer, taken from the 'Written by' line; no employee row",
+     "\"bob\" (Employee, first in marker-5): the note's writer, taken from the 'Written by' line; no employee row",
+     "\"compressor\" (Equipment, first in ux-v02): no row holds the compressor",
+     "\"the machine builder\" (Vendor, first in ux-ab02): a party the note doesn't name; the key says it is no vendor row",
+     "\"replacement bearing\" (Material, first in ux-ab02): a part on order; no row",
+     "\"time clock\" (Equipment, first in ux-as08): no row; the key names it as a thing not to make"
+    ],
+    "unjudged": [],
+    "merged_by_code": 4
+   },
+   "sources": {
+    "pieces": 8,
+    "pieces_found": 8,
+    "returned": 21,
+    "returned_expected": 8,
+    "missed": [],
+    "extra": [
+     "ux-note 13: Work_Center",
+     "ux-note 13: Job",
+     "ux-m01: Maintenance",
+     "ux-m01: Job_Operation",
+     "ux-z01: Job_Operation",
+     "ux-ab02: Purchase_Order",
+     "ux-ab02: Work_Center",
+     "ux-ab05: Sales_Order",
+     "ux-ab05: Job",
+     "ux-ag03: Sales_Order",
+     "ux-aj02: Job",
+     "ux-ak03: Job",
+     "ux-al04: Sales_Order"
+    ],
+    "extra_forbidden": [
+     "ux-note 13: Job (the key: must not change mssql:dbo_Job:3260356)",
+     "ux-ab05: Job (the key: must not change mssql:dbo_Job:3260357)",
+     "ux-aj02: Job (the key: must not change mssql:dbo_Job:3260357)",
+     "ux-ak03: Job (the key: must not change mssql:dbo_Job:3260357)"
+    ],
+    "on_markers": 4
+   },
+   "calls": 22,
+   "calls_per_record": 1,
+   "asked_again": 0,
+   "whole_run": {
+    "wall_min": 10.6,
+    "tokens": {
+     "in": 41938,
+     "out": 83445
+    },
+    "cost_list_price": 0.0082,
+    "unparseable": 0,
+    "outside_choices": 0,
+    "unanswered": 0,
+    "slowest_call_s": null
+   }
+  }
+ },
+ {
+  "label": "lazy run 2, the 22 alone",
+  "s": {
+   "dir": "runs/p2-first22-2",
+   "subset": null,
+   "records": 22,
+   "labelled_notes": 16,
+   "answered": 22,
+   "nodes": 15,
+   "classes": {
+    "event": 7,
+    "decision": 4,
+    "commitment": 3,
+    "action": 1
+   },
+   "node": {
+    "right": 11,
+    "wrong": 1,
+    "either": 4,
+    "list": [
+     "ux-z01: the key expects node, got no node"
+    ]
+   },
+   "links": {
+    "expected": 31,
+    "found": 16,
+    "ambiguous": 0,
+    "missing": 15,
+    "lost_to_no_node": 12,
+    "found_as_answered": 28,
+    "wrong": [
+     "ux-w11: \"BSE\" is mssql:dbo_Customer:BSE, not one of mssql:dbo_Customer:TORO",
+     "ux-ab02: \"CNC 3\" is mssql:dbo_Work_Center:CNC 3, not one of mssql:dbo_Work_Center:CNC 2",
+     "ux-ab02: \"CNC 5\" is mssql:dbo_Work_Center:CNC 5, not one of mssql:dbo_Work_Center:CNC 2"
+    ],
+    "ambiguous_list": [],
+    "missing_list": [
+     "ux-t06: mssql:dbo_Job:3260372 (named in the answer, but the record got no node)",
+     "ux-t06: mssql:dbo_Customer:BSE (named in the answer, but the record got no node)",
+     "ux-w11: mssql:dbo_Job:4471",
+     "ux-z01: mssql:dbo_Job:3260356 (named in the answer, but the record got no node)",
+     "ux-z01: mssql:dbo_Job:3260357 (named in the answer, but the record got no node)",
+     "ux-z01: mssql:dbo_Work_Center:FINAL INSP (named in the answer, but the record got no node)",
+     "ux-aa03: mssql:dbo_Work_Center:CNC 1 (named in the answer, but the record got no node)",
+     "ux-ab02: mssql:dbo_Maintenance:1",
+     "ux-ab02: mssql:dbo_Employee:NGUD",
+     "ux-ag03: mssql:dbo_Job:3260410 (named in the answer, but the record got no node)",
+     "ux-ag03: mssql:dbo_Customer:EXATRON (named in the answer, but the record got no node)",
+     "ux-ak03: mssql:dbo_Customer:EXATRON (named in the answer, but the record got no node)",
+     "ux-al04: mssql:dbo_Job:3260455 (named in the answer, but the record got no node)",
+     "ux-al04: mssql:dbo_Customer:BRIGHTLINE (named in the answer, but the record got no node)",
+     "ux-au04: Kayla (named in the answer, but the record got no node)"
+    ],
+    "must_not": [
+     "ux-as08: made or linked the entity \"the time clock\", and the key says \"time clock\" is not a thing to make"
+    ]
+   },
+   "unnamed_links": [
+    "ux-m01: linked \"EPP-D98-1-A\" (Material), which the note does not name: \"Lucas says INSPECT-2 is down until the gauge is recalibrated, so Exatron's EPP-D98 parts wait.\"",
+    "ux-ab02: linked \"CNC 3\" (Work Center), which the note does not name: \"The CNC 2 warm-up problem is a worn spindle bearing, not the warm-up routine. Diep heard it grinding at low RP\"",
+    "ux-ab02: linked \"CNC 5\" (Work Center), which the note does not name: \"The CNC 2 warm-up problem is a worn spindle bearing, not the warm-up routine. Diep heard it grinding at low RP\""
+   ],
+   "writer_links": 1,
+   "entities": {
+    "total": 31,
+    "a_row": 19,
+    "a_row_by_hand": [
+     "\"Hyd-Mech blade\" (Equipment) = mssql:dbo_Equipment:SAW-BLADE: the saw's blade; the one blade row (REPORT-pipeline.md reads it the same way)"
+    ],
+    "kind_differs": [],
+    "ambiguous": [],
+    "duplicates": [],
+    "duplicate_extra_nodes": 0,
+    "orphans": 12,
+    "orphans_key_accepts": [
+     "\"Vrothaerk Machining\" (Organization, first in marker-1): a marker record's made-up company",
+     "\"Kvouskirk Metals\" (Vendor, first in marker-3): a marker record's made-up supplier",
+     "\"Traernax Lindqvist\" (Employee, first in marker-4): a marker record's made-up new hire",
+     "\"Grazzalt\" (Employee, first in marker-4): a marker record's made-up person",
+     "\"Breskund\" (Vendor, first in marker-5): a marker record's made-up sharpening shop",
+     "\"Glioxiomb Instruments\" (Customer, first in marker-6): a marker record's made-up customer"
+    ],
+    "orphans_other": [
+     "\"Trirniox\" (resource, first in marker-2): the name a bonus plan is filed under, not a thing; REPORT-pipeline.md called the same node doubtful",
+     "\"bar stock\" (Material, first in marker-3): a general kind of material, not one row",
+     "\"alice\" (Employee, first in marker-3): the note's writer, taken from the 'Written by' line; no employee row",
+     "\"compressor\" (Equipment, first in ux-v02): no row holds the compressor",
+     "\"The Toro guy\" (agent, first in ux-w11): an unnamed person at Toro, not Toro itself (the code's match to the customer row is overruled)",
+     "\"the time clock\" (Equipment, first in ux-as08): no row; the key names it as a thing not to make"
+    ],
+    "unjudged": [],
+    "merged_by_code": 1
+   },
+   "sources": {
+    "pieces": 8,
+    "pieces_found": 8,
+    "returned": 17,
+    "returned_expected": 8,
+    "missed": [],
+    "extra": [
+     "ux-m01: Maintenance",
+     "ux-z01: Job_Operation",
+     "ux-ab02: Purchase_Order",
+     "ux-ab05: Job",
+     "ux-ab05: Sales_Order",
+     "ux-ag03: Sales_Order",
+     "ux-aj02: Job",
+     "ux-ak03: Job",
+     "ux-al04: Sales_Order"
+    ],
+    "extra_forbidden": [
+     "ux-ab05: Job (the key: must not change mssql:dbo_Job:3260357)",
+     "ux-aj02: Job (the key: must not change mssql:dbo_Job:3260357)",
+     "ux-ak03: Job (the key: must not change mssql:dbo_Job:3260357)"
+    ],
+    "on_markers": 5
+   },
+   "calls": 23,
+   "calls_per_record": 1.05,
+   "asked_again": 1,
+   "whole_run": {
+    "wall_min": 10.8,
+    "tokens": {
+     "in": 43857,
+     "out": 96045
+    },
+    "cost_list_price": 0.0093,
+    "unparseable": 1,
+    "outside_choices": 0,
+    "unanswered": 0,
+    "slowest_call_s": null
+   }
+  }
+ }
+]

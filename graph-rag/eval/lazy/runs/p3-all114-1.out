@@ -1,0 +1,77 @@
+probe 3 (full): 114 nodes (12 real), 75 questions embedded in 7662 ms, 384 dimensions
+  Q02 Job -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Job
+  Q06 Customer -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Customer
+  Q04 Job -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Job
+  Q03 Job -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Job
+  Q08 Customer -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Customer
+  Q07 Customer -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Customer
+  Q10 Vendor -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Vendor
+  Q11 Vendor -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Vendor
+  Q13 Employee -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Employee
+  Q01 Job -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Job
+  Q14 Employee -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Employee
+  Q17 Work_Center -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Work_Center
+  Q18 Work_Center -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Work_Center
+  Q16 Employee -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Employee
+  Q05 Customer -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Customer
+  Q15 Employee -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Employee, Temp_Assignment
+  Q20 Work_Center -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Work_Center
+  Q19 Work_Center -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Work_Center
+  Q21 Equipment -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Equipment
+  Q22 Equipment -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Equipment
+  Q09 Vendor -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Vendor
+  Q23 Equipment -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Equipment
+  Q27 Material -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose (none)
+  Q26 Material -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Material
+  Q28 Material -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Material
+  Q25 Material -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Material
+  Q12 Vendor -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Vendor
+  Q30 Sales_Order -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Sales_Order
+  Q31 Sales_Order -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Sales_Order
+  Q24 Equipment -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Equipment, Work_Center
+  Q29 Sales_Order -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Sales_Order
+  Q32 Sales_Order -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Sales_Order
+  Q37 Time_Punch -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Time_Punch
+  Q36 Job_Operation -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Job_Operation, Inspection_Report
+  Q33 Job_Operation -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Job_Operation
+  Q39 Time_Punch -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Time_Punch
+  Q34 Job_Operation -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Job_Operation
+  Q38 Time_Punch -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Time_Punch
+  Q40 Time_Punch -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Time_Punch
+  Q35 Job_Operation -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Job_Operation, Work_Center
+  Q42 Purchase_Order -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Purchase_Order
+  Q43 Purchase_Order -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Material, Purchase_Order_Line, Purchase_Order
+  Q45 Maintenance -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Work_Center, Maintenance
+  Q46 Maintenance -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Maintenance
+  Q50 Time_Punch+Employee -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Employee, Time_Punch
+  Q48 Maintenance -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Work_Center, Maintenance
+  Q51 Time_Punch+Employee -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Time_Punch
+  Q41 Purchase_Order -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Purchase_Order
+  Q52 Job+Material -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Job, Material
+  Q53 Job_Operation+Work_Center -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Job_Operation, Work_Center
+  Q49 Job+Customer -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Customer, Job
+  Q57 Equipment+Maintenance -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Equipment, Maintenance
+  Q54 Purchase_Order+Vendor -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Purchase_Order, Vendor
+  Q56 Work_Center+Maintenance -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Maintenance, Work_Center
+  Q58 Material+Customer -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Customer, Material
+  Q59 Sales_Order+Customer -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Sales_Order, Customer
+  N01 (none) -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose (none)
+  Q60 Job+Job_Operation -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Material, Job, Job_Operation
+  N02 (none) -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose (none)
+  N05 (none) -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose (none)
+  N04 (none) -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Maintenance
+  N07 (none) -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose (none)
+  Q47 Maintenance -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Equipment, Maintenance
+  N09 (none) -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose (none)
+  N08 (none) -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose (none)
+  N06 (none) -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose (none)
+  N03 (none) -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Customer_RFQ
+  N11 (none) -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose (none)
+  N10 (none) -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose (none)
+  N14 (none) -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose (none)
+  N15 (none) -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose (none)
+  N13 (none) -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose (none)
+  Q44 Purchase_Order -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Vendor, Purchase_Order, Purchase_Order_Line
+  N12 (none) -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose (none)
+  Q55 Job+Sales_Order -> top3 Tax_Code, Customer_RFQ, Routing_Step | chose Job, Sales_Order
+done -> /repo/graph-rag/eval/lazy/runs/p3-all114-1/

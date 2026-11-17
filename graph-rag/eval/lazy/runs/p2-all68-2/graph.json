@@ -1,0 +1,1271 @@
+{
+ "entities": [
+  {
+   "n": 1,
+   "id": "e1",
+   "name": "Vrothaerk Machining",
+   "kind": "Organization",
+   "first": "marker-1",
+   "notes": [
+    "marker-1"
+   ]
+  },
+  {
+   "n": 2,
+   "id": "e2",
+   "name": "Trirniox",
+   "kind": "resource",
+   "first": "marker-2",
+   "notes": [
+    "marker-2"
+   ]
+  },
+  {
+   "n": 3,
+   "id": "e3",
+   "name": "alice",
+   "kind": "Employee",
+   "first": "marker-3",
+   "notes": [
+    "marker-3",
+    "ux-note 13",
+    "ux-m03",
+    "ux-w11",
+    "ux-ai04",
+    "ux-am10"
+   ]
+  },
+  {
+   "n": 4,
+   "id": "e4",
+   "name": "Kvouskirk Metals",
+   "kind": "Vendor",
+   "first": "marker-3",
+   "notes": [
+    "marker-3"
+   ]
+  },
+  {
+   "n": 5,
+   "id": "e5",
+   "name": "bar stock",
+   "kind": "Material",
+   "first": "marker-3",
+   "notes": [
+    "marker-3"
+   ]
+  },
+  {
+   "n": 6,
+   "id": "e6",
+   "name": "Traernax Lindqvist",
+   "kind": "Employee",
+   "first": "marker-4",
+   "notes": [
+    "marker-4"
+   ]
+  },
+  {
+   "n": 7,
+   "id": "e7",
+   "name": "Grazzalt",
+   "kind": "Employee",
+   "first": "marker-4",
+   "notes": [
+    "marker-4"
+   ]
+  },
+  {
+   "n": 8,
+   "id": "e8",
+   "name": "CNC 3",
+   "kind": "Work Center",
+   "first": "marker-4",
+   "notes": [
+    "marker-4",
+    "ux-ab06",
+    "ux-ad03",
+    "ux-au13"
+   ]
+  },
+  {
+   "n": 9,
+   "id": "e9",
+   "name": "CNC 5",
+   "kind": "Work Center",
+   "first": "marker-4",
+   "notes": [
+    "marker-4",
+    "ux-ae15"
+   ]
+  },
+  {
+   "n": 10,
+   "id": "e10",
+   "name": "Hyd-Mech blade",
+   "kind": "Equipment",
+   "first": "marker-5",
+   "notes": [
+    "marker-5"
+   ]
+  },
+  {
+   "n": 11,
+   "id": "e11",
+   "name": "Breskund",
+   "kind": "Vendor",
+   "first": "marker-5",
+   "notes": [
+    "marker-5"
+   ]
+  },
+  {
+   "n": 12,
+   "id": "e12",
+   "name": "bob",
+   "kind": "Employee",
+   "first": "marker-5",
+   "notes": [
+    "marker-5",
+    "ux-t02",
+    "ux-ab06",
+    "ux-au13"
+   ]
+  },
+  {
+   "n": 13,
+   "id": "e13",
+   "name": "Alexander",
+   "kind": "Employee",
+   "first": "ux-note 13",
+   "notes": [
+    "ux-note 13"
+   ]
+  },
+  {
+   "n": 14,
+   "id": "e14",
+   "name": "inspect",
+   "kind": "Work Center",
+   "first": "ux-note 13",
+   "notes": [
+    "ux-note 13",
+    "ux-m01",
+    "ux-t22"
+   ]
+  },
+  {
+   "n": 15,
+   "id": "e15",
+   "name": "job 3260356",
+   "kind": "Job",
+   "first": "ux-note 13",
+   "notes": [
+    "ux-note 13",
+    "ux-z01"
+   ]
+  },
+  {
+   "n": 16,
+   "id": "e16",
+   "name": "Exatron",
+   "kind": "Customer",
+   "first": "ux-note 13",
+   "notes": [
+    "ux-note 13",
+    "ux-note 14",
+    "ux-m01",
+    "ux-w05",
+    "ux-z01",
+    "ux-ab05",
+    "ux-af04",
+    "ux-aj02",
+    "ux-ak03",
+    "ux-an02",
+    "ux-ao12",
+    "ux-aq10"
+   ]
+  },
+  {
+   "n": 17,
+   "id": "e17",
+   "name": "EPP-D98-1-A",
+   "kind": "Material",
+   "first": "ux-note 13",
+   "notes": [
+    "ux-note 13"
+   ]
+  },
+  {
+   "n": 18,
+   "id": "e18",
+   "name": "EPP-D98-2-B",
+   "kind": "Material",
+   "first": "ux-note 14",
+   "notes": [
+    "ux-note 14"
+   ]
+  },
+  {
+   "n": 19,
+   "id": "e19",
+   "name": "Darrin S.",
+   "kind": "Employee",
+   "first": "ux-note 14",
+   "notes": [
+    "ux-note 14"
+   ]
+  },
+  {
+   "n": 20,
+   "id": "e20",
+   "name": "Lucas",
+   "kind": "Employee",
+   "first": "ux-m01",
+   "notes": [
+    "ux-m01",
+    "ux-w05"
+   ]
+  },
+  {
+   "n": 21,
+   "id": "e21",
+   "name": "Aetrium",
+   "kind": "Customer",
+   "first": "ux-m03",
+   "notes": [
+    "ux-m03"
+   ]
+  },
+  {
+   "n": 22,
+   "id": "e22",
+   "name": "Karl",
+   "kind": "Employee",
+   "first": "ux-m03",
+   "notes": [
+    "ux-m03"
+   ]
+  },
+  {
+   "n": 23,
+   "id": "e23",
+   "name": "break room fridge",
+   "kind": "Equipment",
+   "first": "ux-t01",
+   "notes": [
+    "ux-t01"
+   ]
+  },
+  {
+   "n": 24,
+   "id": "e24",
+   "name": "John F.",
+   "kind": "Employee",
+   "first": "ux-t03",
+   "notes": [
+    "ux-t03"
+   ]
+  },
+  {
+   "n": 25,
+   "id": "e25",
+   "name": "Cohu",
+   "kind": "Customer",
+   "first": "ux-t07",
+   "notes": [
+    "ux-t07"
+   ]
+  },
+  {
+   "n": 26,
+   "id": "e26",
+   "name": "sockets",
+   "kind": "Material",
+   "first": "ux-t07",
+   "notes": [
+    "ux-t07"
+   ]
+  },
+  {
+   "n": 27,
+   "id": "e27",
+   "name": "cryo-optic parts",
+   "kind": "Material",
+   "first": "ux-t22",
+   "notes": [
+    "ux-t22"
+   ]
+  },
+  {
+   "n": 28,
+   "id": "e28",
+   "name": "John Henry Foster",
+   "kind": "Vendor",
+   "first": "ux-v02",
+   "notes": [
+    "ux-v02"
+   ]
+  },
+  {
+   "n": 29,
+   "id": "e29",
+   "name": "Toro",
+   "kind": "Customer",
+   "first": "ux-w11",
+   "notes": [
+    "ux-w11"
+   ]
+  },
+  {
+   "n": 30,
+   "id": "e30",
+   "name": "PO 4471",
+   "kind": "Sales Order",
+   "first": "ux-w11",
+   "notes": [
+    "ux-w11"
+   ]
+  },
+  {
+   "n": 31,
+   "id": "e31",
+   "name": "BSE",
+   "kind": "Customer",
+   "first": "ux-w11",
+   "notes": [
+    "ux-w11"
+   ]
+  },
+  {
+   "n": 32,
+   "id": "e32",
+   "name": "HILL",
+   "kind": "Vendor",
+   "first": "ux-y02",
+   "notes": [
+    "ux-y02"
+   ]
+  },
+  {
+   "n": 33,
+   "id": "e33",
+   "name": "gage pins",
+   "kind": "Equipment",
+   "first": "ux-y02",
+   "notes": [
+    "ux-y02"
+   ]
+  },
+  {
+   "n": 34,
+   "id": "e34",
+   "name": "3260357",
+   "kind": "Job",
+   "first": "ux-z01",
+   "notes": [
+    "ux-z01",
+    "ux-ab05"
+   ]
+  },
+  {
+   "n": 35,
+   "id": "e35",
+   "name": "shipping",
+   "kind": "Work Center",
+   "first": "ux-z05",
+   "notes": [
+    "ux-z05",
+    "ux-aa14"
+   ]
+  },
+  {
+   "n": 36,
+   "id": "e36",
+   "name": "Toyota forklift",
+   "kind": "Equipment",
+   "first": "ux-aa05",
+   "notes": [
+    "ux-aa05",
+    "ux-an15"
+   ]
+  },
+  {
+   "n": 37,
+   "id": "e37",
+   "name": "Beeper",
+   "kind": "Equipment",
+   "first": "ux-aa05",
+   "notes": [
+    "ux-aa05"
+   ]
+  },
+  {
+   "n": 38,
+   "id": "e38",
+   "name": "dock",
+   "kind": "Work Center",
+   "first": "ux-aa05",
+   "notes": [
+    "ux-aa05"
+   ]
+  },
+  {
+   "n": 39,
+   "id": "e39",
+   "name": "maintenance",
+   "kind": "agent",
+   "first": "ux-aa05",
+   "notes": [
+    "ux-aa05"
+   ]
+  },
+  {
+   "n": 40,
+   "id": "e40",
+   "name": "Diep",
+   "kind": "Employee",
+   "first": "ux-aa07",
+   "notes": [
+    "ux-aa07",
+    "ux-ab02",
+    "ux-ab06",
+    "ux-ad03",
+    "ux-aw10"
+   ]
+  },
+  {
+   "n": 41,
+   "id": "e41",
+   "name": "CNC 2",
+   "kind": "Work Center",
+   "first": "ux-aa13",
+   "notes": [
+    "ux-aa13",
+    "ux-ab02"
+   ]
+  },
+  {
+   "n": 42,
+   "id": "e42",
+   "name": "Marisol Vega",
+   "kind": "Employee",
+   "first": "ux-aa14",
+   "notes": [
+    "ux-aa14"
+   ]
+  },
+  {
+   "n": 43,
+   "id": "e43",
+   "name": "Brian",
+   "kind": "Employee",
+   "first": "ux-aa14",
+   "notes": [
+    "ux-aa14"
+   ]
+  },
+  {
+   "n": 44,
+   "id": "e44",
+   "name": "the machine builder",
+   "kind": "Vendor",
+   "first": "ux-ab02",
+   "notes": [
+    "ux-ab02"
+   ]
+  },
+  {
+   "n": 45,
+   "id": "e45",
+   "name": "CNC 2 spindle bearing",
+   "kind": "Maintenance Issue",
+   "first": "ux-ab02",
+   "notes": [
+    "ux-ab02"
+   ]
+  },
+  {
+   "n": 46,
+   "id": "e46",
+   "name": "replacement bearing",
+   "kind": "Material",
+   "first": "ux-ab02",
+   "notes": [
+    "ux-ab02"
+   ]
+  },
+  {
+   "n": 47,
+   "id": "e47",
+   "name": "4140 bar",
+   "kind": "Material",
+   "first": "ux-ab05",
+   "notes": [
+    "ux-ab05"
+   ]
+  },
+  {
+   "n": 48,
+   "id": "e48",
+   "name": "Rack C",
+   "kind": "Equipment",
+   "first": "ux-ac13",
+   "notes": [
+    "ux-ac13"
+   ]
+  },
+  {
+   "n": 49,
+   "id": "e49",
+   "name": "C1",
+   "kind": "Equipment",
+   "first": "ux-ac13",
+   "notes": [
+    "ux-ac13"
+   ]
+  },
+  {
+   "n": 50,
+   "id": "e50",
+   "name": "C2",
+   "kind": "Equipment",
+   "first": "ux-ac13",
+   "notes": [
+    "ux-ac13"
+   ]
+  },
+  {
+   "n": 51,
+   "id": "e51",
+   "name": "Brightline titanium bar",
+   "kind": "Material",
+   "first": "ux-ac13",
+   "notes": [
+    "ux-ac13"
+   ]
+  },
+  {
+   "n": 52,
+   "id": "e52",
+   "name": "Tomas Reyes",
+   "kind": "Employee",
+   "first": "ux-ad03",
+   "notes": [
+    "ux-ad03",
+    "ux-aj10",
+    "ux-am12",
+    "ux-am15"
+   ]
+  },
+  {
+   "n": 53,
+   "id": "e53",
+   "name": "Brightline",
+   "kind": "Customer",
+   "first": "ux-ai04",
+   "notes": [
+    "ux-ai04",
+    "ux-am02"
+   ]
+  },
+  {
+   "n": 54,
+   "id": "e54",
+   "name": "the floater",
+   "kind": "Job",
+   "first": "ux-aj02",
+   "notes": [
+    "ux-aj02",
+    "ux-ak03",
+    "ux-an02"
+   ]
+  },
+  {
+   "n": 55,
+   "id": "e55",
+   "name": "Brightline blanks",
+   "kind": "Material",
+   "first": "ux-am02",
+   "notes": [
+    "ux-am02"
+   ]
+  },
+  {
+   "n": 56,
+   "id": "e56",
+   "name": "Andre",
+   "kind": "agent",
+   "first": "ux-am06",
+   "notes": [
+    "ux-am06"
+   ]
+  },
+  {
+   "n": 57,
+   "id": "e57",
+   "name": "Staffmark",
+   "kind": "Vendor",
+   "first": "ux-am06",
+   "notes": [
+    "ux-am06"
+   ]
+  },
+  {
+   "n": 58,
+   "id": "e58",
+   "name": "Master Fluid",
+   "kind": "Vendor",
+   "first": "ux-am10",
+   "notes": [
+    "ux-am10"
+   ]
+  },
+  {
+   "n": 59,
+   "id": "e59",
+   "name": "Blaser",
+   "kind": "Vendor",
+   "first": "ux-am10",
+   "notes": [
+    "ux-am10"
+   ]
+  },
+  {
+   "n": 60,
+   "id": "e60",
+   "name": "Hangsterfer's",
+   "kind": "Vendor",
+   "first": "ux-am10",
+   "notes": [
+    "ux-am10"
+   ]
+  },
+  {
+   "n": 61,
+   "id": "e61",
+   "name": "deburr bench",
+   "kind": "Work Center",
+   "first": "ux-am15",
+   "notes": [
+    "ux-am15"
+   ]
+  },
+  {
+   "n": 62,
+   "id": "e62",
+   "name": "saw",
+   "kind": "Work Center",
+   "first": "ux-am15",
+   "notes": [
+    "ux-am15"
+   ]
+  },
+  {
+   "n": 63,
+   "id": "e63",
+   "name": "Kayla",
+   "kind": "Employee",
+   "first": "ux-an15",
+   "notes": [
+    "ux-an15",
+    "ux-ao04"
+   ]
+  },
+  {
+   "n": 64,
+   "id": "e64",
+   "name": "Corvane Medical",
+   "kind": "Customer",
+   "first": "ux-aq12",
+   "notes": [
+    "ux-aq12",
+    "ux-ar02"
+   ]
+  },
+  {
+   "n": 65,
+   "id": "e65",
+   "name": "the time clock",
+   "kind": "Equipment",
+   "first": "ux-as08",
+   "notes": [
+    "ux-as08"
+   ]
+  },
+  {
+   "n": 66,
+   "id": "e66",
+   "name": "coffee maker",
+   "kind": "Equipment",
+   "first": "ux-at03",
+   "notes": [
+    "ux-at03"
+   ]
+  },
+  {
+   "n": 67,
+   "id": "e67",
+   "name": "the new mats",
+   "kind": "Equipment",
+   "first": "ux-au13",
+   "notes": [
+    "ux-au13"
+   ]
+  },
+  {
+   "n": 68,
+   "id": "e68",
+   "name": "the owner",
+   "kind": "agent",
+   "first": "ux-av06",
+   "notes": [
+    "ux-av06"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "note": "marker-1",
+   "class": "event",
+   "links": [
+    "e1"
+   ],
+   "sources": []
+  },
+  {
+   "note": "marker-2",
+   "class": "decision",
+   "links": [
+    "e2"
+   ],
+   "sources": []
+  },
+  {
+   "note": "marker-3",
+   "class": "decision",
+   "links": [
+    "e3",
+    "e4",
+    "e5"
+   ],
+   "sources": [
+    "Vendor"
+   ]
+  },
+  {
+   "note": "marker-4",
+   "class": "decision",
+   "links": [
+    "e6",
+    "e7",
+    "e8",
+    "e9"
+   ],
+   "sources": [
+    "Employee"
+   ]
+  },
+  {
+   "note": "marker-5",
+   "class": "action",
+   "links": [
+    "e10",
+    "e11",
+    "e12"
+   ],
+   "sources": [
+    "Equipment",
+    "Maintenance"
+   ]
+  },
+  {
+   "note": "ux-note 13",
+   "class": "event",
+   "links": [
+    "e3",
+    "e13",
+    "e14",
+    "e15",
+    "e16",
+    "e17"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-note 14",
+   "class": "commitment",
+   "links": [
+    "e16",
+    "e18",
+    "e19"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-m01",
+   "class": "event",
+   "links": [
+    "e14",
+    "e16",
+    "e20"
+   ],
+   "sources": [
+    "Work_Center",
+    "Maintenance"
+   ]
+  },
+  {
+   "note": "ux-m03",
+   "class": "decision",
+   "links": [
+    "e21",
+    "e22",
+    "e3"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-t01",
+   "class": "event",
+   "links": [
+    "e23"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-t02",
+   "class": "event",
+   "links": [
+    "e12"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-t03",
+   "class": "commitment",
+   "links": [
+    "e24"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-t07",
+   "class": "decision",
+   "links": [
+    "e25",
+    "e26"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-t22",
+   "class": "event",
+   "links": [
+    "e14",
+    "e27"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-v02",
+   "class": "event",
+   "links": [
+    "e28"
+   ],
+   "sources": [
+    "Vendor"
+   ]
+  },
+  {
+   "note": "ux-w05",
+   "class": "commitment",
+   "links": [
+    "e20",
+    "e16"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-w11",
+   "class": "commitment",
+   "links": [
+    "e3",
+    "e29",
+    "e30",
+    "e31"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-w14",
+   "class": "event",
+   "links": [],
+   "sources": []
+  },
+  {
+   "note": "ux-y02",
+   "class": "action",
+   "links": [
+    "e32",
+    "e33"
+   ],
+   "sources": [
+    "Purchase_Order"
+   ]
+  },
+  {
+   "note": "ux-z01",
+   "class": "event",
+   "links": [
+    "e16",
+    "e15",
+    "e34"
+   ],
+   "sources": [
+    "Job",
+    "Job_Operation"
+   ]
+  },
+  {
+   "note": "ux-z05",
+   "class": "event",
+   "links": [
+    "e35"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-aa05",
+   "class": "event",
+   "links": [
+    "e36",
+    "e37",
+    "e38",
+    "e39"
+   ],
+   "sources": [
+    "Maintenance"
+   ]
+  },
+  {
+   "note": "ux-aa07",
+   "class": "decision",
+   "links": [
+    "e40"
+   ],
+   "sources": [
+    "Employee"
+   ]
+  },
+  {
+   "note": "ux-aa13",
+   "class": "event",
+   "links": [
+    "e41"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-aa14",
+   "class": "commitment",
+   "links": [
+    "e42",
+    "e43",
+    "e35"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-ab02",
+   "class": "decision",
+   "links": [
+    "e41",
+    "e40",
+    "e44",
+    "e45",
+    "e46"
+   ],
+   "sources": [
+    "Maintenance",
+    "Purchase_Order",
+    "Work_Center"
+   ]
+  },
+  {
+   "note": "ux-ab05",
+   "class": "commitment",
+   "links": [
+    "e16",
+    "e34",
+    "e47"
+   ],
+   "sources": [
+    "Sales_Order",
+    "Job"
+   ]
+  },
+  {
+   "note": "ux-ab06",
+   "class": "action",
+   "links": [
+    "e8",
+    "e40",
+    "e12"
+   ],
+   "sources": [
+    "Work_Center"
+   ]
+  },
+  {
+   "note": "ux-ac13",
+   "class": "event",
+   "links": [
+    "e48",
+    "e49",
+    "e50",
+    "e51"
+   ],
+   "sources": [
+    "Material"
+   ]
+  },
+  {
+   "note": "ux-ad03",
+   "class": "event",
+   "links": [
+    "e52",
+    "e8",
+    "e40"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-ae15",
+   "class": "decision",
+   "links": [
+    "e9"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-af04",
+   "class": "event",
+   "links": [
+    "e16"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-ai04",
+   "class": "commitment",
+   "links": [
+    "e53",
+    "e3"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-ai06",
+   "class": "commitment",
+   "links": [],
+   "sources": []
+  },
+  {
+   "note": "ux-aj02",
+   "class": "commitment",
+   "links": [
+    "e16",
+    "e54"
+   ],
+   "sources": [
+    "Job"
+   ]
+  },
+  {
+   "note": "ux-aj10",
+   "class": "event",
+   "links": [
+    "e52"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-ak03",
+   "class": "event",
+   "links": [
+    "e16",
+    "e54"
+   ],
+   "sources": [
+    "Job"
+   ]
+  },
+  {
+   "note": "ux-ak06",
+   "class": "decision",
+   "links": [],
+   "sources": []
+  },
+  {
+   "note": "ux-am02",
+   "class": "event",
+   "links": [
+    "e53",
+    "e55"
+   ],
+   "sources": [
+    "Material"
+   ]
+  },
+  {
+   "note": "ux-am06",
+   "class": "decision",
+   "links": [
+    "e56",
+    "e57"
+   ],
+   "sources": [
+    "Employee"
+   ]
+  },
+  {
+   "note": "ux-am10",
+   "class": "event",
+   "links": [
+    "e3",
+    "e58",
+    "e59",
+    "e60"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-am12",
+   "class": "event",
+   "links": [
+    "e52"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-am15",
+   "class": "decision",
+   "links": [
+    "e52",
+    "e61",
+    "e62"
+   ],
+   "sources": [
+    "Time_Punch"
+   ]
+  },
+  {
+   "note": "ux-an02",
+   "class": "decision",
+   "links": [
+    "e16",
+    "e54"
+   ],
+   "sources": [
+    "Job"
+   ]
+  },
+  {
+   "note": "ux-an15",
+   "class": "commitment",
+   "links": [
+    "e63",
+    "e36"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-ao04",
+   "class": "decision",
+   "links": [
+    "e63"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-ao12",
+   "class": "event",
+   "links": [
+    "e16"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-aq10",
+   "class": "decision",
+   "links": [
+    "e16"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-aq12",
+   "class": "commitment",
+   "links": [
+    "e64"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-ar02",
+   "class": "event",
+   "links": [
+    "e64"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-as08",
+   "class": "event",
+   "links": [
+    "e65"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-at03",
+   "class": "event",
+   "links": [
+    "e66"
+   ],
+   "sources": [
+    "Equipment",
+    "Maintenance"
+   ]
+  },
+  {
+   "note": "ux-au13",
+   "class": "event",
+   "links": [
+    "e8",
+    "e67",
+    "e12"
+   ],
+   "sources": [
+    "Equipment"
+   ]
+  },
+  {
+   "note": "ux-av06",
+   "class": "decision",
+   "links": [
+    "e68"
+   ],
+   "sources": []
+  },
+  {
+   "note": "ux-aw10",
+   "class": "event",
+   "links": [
+    "e40"
+   ],
+   "sources": []
+  }
+ ]
+}

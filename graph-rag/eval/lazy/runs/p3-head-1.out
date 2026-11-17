@@ -1,0 +1,77 @@
+probe 3 (head): 114 nodes (12 real), 75 questions embedded in 7496 ms, 384 dimensions
+  Q06 Customer -> top3 Credit_Memo, Payable, Journal_Entry | chose Customer
+  Q04 Job -> top3 Production_Count, Scrap_Ticket, Bill_Of_Material | chose Production_Count
+  Q01 Job -> top3 Purchase_Order, Shipment, Purchase_Order_Line | chose Job
+  Q03 Job -> top3 Cert_Of_Conformance, Mill_Cert, Approved_Supplier | chose Job
+  Q02 Job -> top3 PM_Schedule, Holiday_Calendar, Engineering_Change | chose Job
+  Q08 Customer -> top3 GL_Account, Fixed_Asset, Customer | chose Customer
+  Q05 Customer -> top3 NC_Program, Remnant, Routing | chose (none)
+  Q09 Vendor -> top3 Vendor, Shop_Supply, Coolant_Log | chose Shop_Supply, Vendor
+  Q07 Customer -> top3 Work_Center, Stock_Location, Customer | chose Customer
+  Q11 Vendor -> top3 Vendor, Purchase_Requisition, Approved_Supplier | chose Vendor
+  Q14 Employee -> top3 First_Article, Training_Record, Vendor_Payment | chose Employee
+  Q12 Vendor -> top3 Stock_On_Hand, Stock_Location, Material | chose Vendor
+  Q16 Employee -> top3 Ship_To_Address, Carrier, Vendor_Contact | chose Employee
+  Q13 Employee -> top3 Overtime_Approval, Time_Punch, Shift_Schedule | chose Pay_Check
+  Q17 Work_Center -> top3 Tool_Regrind, Machine_Downtime, Tool_Checkout | chose Machine_Downtime, Maintenance
+  Q18 Work_Center -> top3 Work_Center, Machine_Downtime, Spare_Part | chose Work_Center
+  Q21 Equipment -> top3 Equipment, Stock_Location, Forklift_Checklist | chose Equipment
+  Q15 Employee -> top3 Temp_Assignment, Employee, Outside_Service | chose Employee, Temp_Assignment
+  Q20 Work_Center -> top3 Work_Center, Approved_Supplier, Vendor_Scorecard | chose Work_Center
+  Q19 Work_Center -> top3 Work_Center, NC_Program, Equipment | chose Work_Center
+  Q10 Vendor -> top3 Payroll_Run, Vendor_Payment, Employee | chose (none)
+  Q22 Equipment -> top3 Gage, Gage_Calibration, Equipment | chose Equipment
+  Q26 Material -> top3 Fixture, Engineering_Change, Material | chose Material
+  Q28 Material -> top3 Material, Stock_On_Hand, Bill_Of_Material | chose Material
+  Q23 Equipment -> top3 Operator_Certification, Forklift_Checklist, Equipment | chose Equipment
+  Q27 Material -> top3 Material, GL_Account, Bill_Of_Material | chose Material
+  Q31 Sales_Order -> top3 Sales_Order, Purchase_Order, Holiday_Calendar | chose Sales_Order
+  Q29 Sales_Order -> top3 Sales_Order, Purchase_Order_Line, Purchase_Order | chose Sales_Order
+  Q25 Material -> top3 Material, Stock_Location, Bill_Of_Material | chose Material
+  Q32 Sales_Order -> top3 Sales_Order, Purchase_Order_Line, Purchase_Order | chose Sales_Order
+  Q34 Job_Operation -> top3 Job_Operation, Routing, Setup_Sheet | chose Job_Operation
+  Q35 Job_Operation -> top3 Routing_Step, NC_Program, Job_Operation | chose Job_Operation
+  Q33 Job_Operation -> top3 Stock_Location, Work_Center, Shift_Schedule | chose (none)
+  Q38 Time_Punch -> top3 Time_Punch, Shift_Schedule, Machine_Downtime | chose Time_Punch
+  Q36 Job_Operation -> top3 First_Article, Inspection_Report, Audit | chose Inspection_Report
+  Q39 Time_Punch -> top3 Time_Punch, Shift_Schedule, Attendance_Point | chose Time_Punch
+  Q37 Time_Punch -> top3 Time_Punch, Shift_Schedule, NC_Program | chose Time_Punch
+  Q40 Time_Punch -> top3 Time_Punch, Shift_Schedule, Machine_Downtime | chose Time_Punch
+  Q42 Purchase_Order -> top3 Purchase_Order, Shop_Supply, Vendor | chose Purchase_Order
+  Q43 Purchase_Order -> top3 Material_Issue, Material, Purchase_Order | chose Material, Purchase_Order_Line, Purchase_Order
+  Q46 Maintenance -> top3 Maintenance, Scrap_Ticket, Forklift_Checklist | chose Maintenance
+  Q30 Sales_Order -> top3 Purchase_Order, Customer_Deviation, Purchase_Order_Line | chose Sales_Order
+  Q45 Maintenance -> top3 Job_Posting, Holiday_Calendar, NC_Program | chose Maintenance
+  Q44 Purchase_Order -> top3 Gage, Gage_Calibration, Purchase_Order | chose Purchase_Order
+  Q41 Purchase_Order -> top3 Gage, Gage_Calibration, Quote | chose Purchase_Order
+  Q47 Maintenance -> top3 First_Article, Inspection_Report, Inspection_Plan | chose Maintenance
+  Q48 Maintenance -> top3 Nonconformance, Maintenance, Injury_Report | chose Maintenance
+  Q51 Time_Punch+Employee -> top3 Holiday_Calendar, Time_Punch, Shift_Schedule | chose Time_Punch
+  Q52 Job+Material -> top3 Material, Fixture, Engineering_Change | chose Job, Material
+  Q50 Time_Punch+Employee -> top3 Time_Punch, Attendance_Point, Injury_Report | chose Time_Punch
+  Q56 Work_Center+Maintenance -> top3 Maintenance, Spare_Part, Tool_Regrind | chose Maintenance, Work_Center
+  Q55 Job+Sales_Order -> top3 Sales_Order, Purchase_Order_Line, Purchase_Order | chose Job, Sales_Order
+  Q57 Equipment+Maintenance -> top3 Forklift_Checklist, Dock_Appointment, Receiving | chose Equipment, Maintenance
+  Q54 Purchase_Order+Vendor -> top3 Purchase_Order, Vendor, Vendor_Payment | chose Purchase_Order, Vendor
+  Q53 Job_Operation+Work_Center -> top3 Work_Center, Schedule_Slot, Routing_Step | chose Schedule_Slot, Work_Center
+  Q58 Material+Customer -> top3 Material, Bill_Of_Material, Spare_Part | chose (none)
+  N02 (none) -> top3 Job_Cost, Spare_Part, Material_Issue | chose (none)
+  Q60 Job+Job_Operation -> top3 Routing, Routing_Step, Job_Operation | chose Job_Operation
+  Q59 Sales_Order+Customer -> top3 Vendor_Payment, Purchase_Order, Payable | chose Invoice, Customer
+  N03 (none) -> top3 Quote, Customer_RFQ, Vendor_Quote | chose Customer_RFQ
+  N05 (none) -> top3 Holiday_Calendar, Shift_Schedule, Dock_Appointment | chose (none)
+  N06 (none) -> top3 Outside_Service, Tool_Checkout, Machine_Downtime | chose PM_Schedule
+  N07 (none) -> top3 Shift_Schedule, Job_Cost, Schedule_Slot | chose (none)
+  N08 (none) -> top3 Shop_Supply, Purchase_Requisition, Purchase_Order | chose (none)
+  N10 (none) -> top3 Purchase_Order, Quote, Quote_Line | chose (none)
+  N09 (none) -> top3 Quote, Outside_Service, Purchase_Order | chose (none)
+  N04 (none) -> top3 Receiving, Material_Issue, Shift_Schedule | chose (none)
+  N01 (none) -> top3 Quote, Vendor_Quote, Quote_Line | chose (none)
+  Q49 Job+Customer -> top3 PM_Schedule, Budget, Schedule_Slot | chose Schedule_Slot
+  N11 (none) -> top3 Customer_Complaint, Outside_Service, Material_Issue | chose (none)
+  N13 (none) -> top3 Invoice, Payable, Receivable | chose (none)
+  N15 (none) -> top3 Shift_Schedule, Holiday_Calendar, Dock_Appointment | chose (none)
+  N14 (none) -> top3 Purchase_Order, Purchase_Requisition, Shop_Supply | chose (none)
+  N12 (none) -> top3 Holiday_Calendar, Shift_Schedule, Dock_Appointment | chose Holiday_Calendar
+  Q24 Equipment -> top3 Equipment, Cutting_Tool, Remnant | chose Equipment
+done -> /repo/graph-rag/eval/lazy/runs/p3-head-1/

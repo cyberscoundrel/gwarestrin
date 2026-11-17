@@ -1,0 +1,3108 @@
+[
+ {
+  "note": "marker-1",
+  "candidates": [],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "new": "Vrothaerk Machining",
+     "kind": "Organization"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e1"
+  ],
+  "made": [
+   "e1"
+  ],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e1",
+    "how": "new",
+    "name": "Vrothaerk Machining"
+   }
+  ],
+  "class": "event"
+ },
+ {
+  "note": "marker-2",
+  "candidates": [],
+  "calls": 2,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "decision",
+   "links": [
+    {
+     "new": "Trirniox",
+     "kind": "resource"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e2"
+  ],
+  "made": [
+   "e2"
+  ],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e2",
+    "how": "new",
+    "name": "Trirniox"
+   }
+  ],
+  "class": "decision"
+ },
+ {
+  "note": "marker-3",
+  "candidates": [],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "decision",
+   "links": [
+    {
+     "new": "alice",
+     "kind": "Employee"
+    },
+    {
+     "new": "Kvouskirk Metals",
+     "kind": "Vendor"
+    },
+    {
+     "new": "bar stock",
+     "kind": "Material"
+    }
+   ],
+   "sources": [
+    "Vendor"
+   ]
+  },
+  "node": true,
+  "links": [
+   "e3",
+   "e4",
+   "e5"
+  ],
+  "made": [
+   "e3",
+   "e4",
+   "e5"
+  ],
+  "merged_by_code": [],
+  "sources": [
+   "Vendor"
+  ],
+  "links_answered": [
+   {
+    "id": "e3",
+    "how": "new",
+    "name": "alice"
+   },
+   {
+    "id": "e4",
+    "how": "new",
+    "name": "Kvouskirk Metals"
+   },
+   {
+    "id": "e5",
+    "how": "new",
+    "name": "bar stock"
+   }
+  ],
+  "class": "decision"
+ },
+ {
+  "note": "marker-4",
+  "candidates": [],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "decision",
+   "links": [
+    {
+     "new": "Traernax Lindqvist",
+     "kind": "Employee"
+    },
+    {
+     "new": "Grazzalt",
+     "kind": "Employee"
+    },
+    {
+     "new": "CNC 3",
+     "kind": "Work Center"
+    },
+    {
+     "new": "CNC 5",
+     "kind": "Work Center"
+    }
+   ],
+   "sources": [
+    "Employee"
+   ]
+  },
+  "node": true,
+  "links": [
+   "e6",
+   "e7",
+   "e8",
+   "e9"
+  ],
+  "made": [
+   "e6",
+   "e7",
+   "e8",
+   "e9"
+  ],
+  "merged_by_code": [],
+  "sources": [
+   "Employee"
+  ],
+  "links_answered": [
+   {
+    "id": "e6",
+    "how": "new",
+    "name": "Traernax Lindqvist"
+   },
+   {
+    "id": "e7",
+    "how": "new",
+    "name": "Grazzalt"
+   },
+   {
+    "id": "e8",
+    "how": "new",
+    "name": "CNC 3"
+   },
+   {
+    "id": "e9",
+    "how": "new",
+    "name": "CNC 5"
+   }
+  ],
+  "class": "decision"
+ },
+ {
+  "note": "marker-5",
+  "candidates": [],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "action",
+   "links": [
+    {
+     "new": "Hyd-Mech blade",
+     "kind": "Equipment"
+    },
+    {
+     "new": "Breskund",
+     "kind": "Vendor"
+    },
+    {
+     "new": "bob",
+     "kind": "Employee"
+    }
+   ],
+   "sources": [
+    "Equipment",
+    "Maintenance"
+   ]
+  },
+  "node": true,
+  "links": [
+   "e10",
+   "e11",
+   "e12"
+  ],
+  "made": [
+   "e10",
+   "e11",
+   "e12"
+  ],
+  "merged_by_code": [],
+  "sources": [
+   "Equipment",
+   "Maintenance"
+  ],
+  "links_answered": [
+   {
+    "id": "e10",
+    "how": "new",
+    "name": "Hyd-Mech blade"
+   },
+   {
+    "id": "e11",
+    "how": "new",
+    "name": "Breskund"
+   },
+   {
+    "id": "e12",
+    "how": "new",
+    "name": "bob"
+   }
+  ],
+  "class": "action"
+ },
+ {
+  "note": "marker-6",
+  "candidates": [],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": false,
+   "class": null,
+   "links": [
+    {
+     "new": "Glioxiomb Instruments",
+     "kind": "Customer"
+    }
+   ],
+   "sources": [
+    "Customer"
+   ]
+  },
+  "node": false,
+  "links": [],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [
+   "Customer"
+  ],
+  "links_answered": [
+   {
+    "id": null,
+    "how": "not made (no node)",
+    "name": "Glioxiomb Instruments",
+    "kind": "Customer"
+   }
+  ]
+ },
+ {
+  "note": "ux-note 13",
+  "candidates": [],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "new": "alice",
+     "kind": "Employee"
+    },
+    {
+     "new": "Alexander",
+     "kind": "Employee"
+    },
+    {
+     "new": "inspect",
+     "kind": "Work Center"
+    },
+    {
+     "new": "job 3260356",
+     "kind": "Job"
+    },
+    {
+     "new": "Exatron",
+     "kind": "Customer"
+    },
+    {
+     "new": "EPP-D98-1-A",
+     "kind": "Material"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e3",
+   "e13",
+   "e14",
+   "e15",
+   "e16",
+   "e17"
+  ],
+  "made": [
+   "e13",
+   "e14",
+   "e15",
+   "e16",
+   "e17"
+  ],
+  "merged_by_code": [
+   {
+    "id": "e3",
+    "name": "alice"
+   }
+  ],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e3",
+    "how": "merged",
+    "name": "alice"
+   },
+   {
+    "id": "e13",
+    "how": "new",
+    "name": "Alexander"
+   },
+   {
+    "id": "e14",
+    "how": "new",
+    "name": "inspect"
+   },
+   {
+    "id": "e15",
+    "how": "new",
+    "name": "job 3260356"
+   },
+   {
+    "id": "e16",
+    "how": "new",
+    "name": "Exatron"
+   },
+   {
+    "id": "e17",
+    "how": "new",
+    "name": "EPP-D98-1-A"
+   }
+  ],
+  "class": "event"
+ },
+ {
+  "note": "ux-note 14",
+  "candidates": [
+   "e16",
+   "e17"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "commitment",
+   "links": [
+    {
+     "entity": "e16"
+    },
+    {
+     "new": "EPP-D98-2-B",
+     "kind": "Material"
+    },
+    {
+     "new": "Darrin S.",
+     "kind": "Employee"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e16",
+   "e18",
+   "e19"
+  ],
+  "made": [
+   "e18",
+   "e19"
+  ],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e16",
+    "how": "existing"
+   },
+   {
+    "id": "e18",
+    "how": "new",
+    "name": "EPP-D98-2-B"
+   },
+   {
+    "id": "e19",
+    "how": "new",
+    "name": "Darrin S."
+   }
+  ],
+  "class": "commitment"
+ },
+ {
+  "note": "ux-m01",
+  "candidates": [
+   "e14",
+   "e16",
+   "e18",
+   "e17"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "entity": "e14"
+    },
+    {
+     "entity": "e16"
+    },
+    {
+     "new": "Lucas",
+     "kind": "Employee"
+    }
+   ],
+   "sources": [
+    "Work_Center",
+    "Maintenance"
+   ]
+  },
+  "node": true,
+  "links": [
+   "e14",
+   "e16",
+   "e20"
+  ],
+  "made": [
+   "e20"
+  ],
+  "merged_by_code": [],
+  "sources": [
+   "Work_Center",
+   "Maintenance"
+  ],
+  "links_answered": [
+   {
+    "id": "e14",
+    "how": "existing"
+   },
+   {
+    "id": "e16",
+    "how": "existing"
+   },
+   {
+    "id": "e20",
+    "how": "new",
+    "name": "Lucas"
+   }
+  ],
+  "class": "event"
+ },
+ {
+  "note": "ux-m03",
+  "candidates": [],
+  "calls": 2,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "decision",
+   "links": [
+    {
+     "new": "Aetrium",
+     "kind": "Customer"
+    },
+    {
+     "new": "Karl",
+     "kind": "Employee"
+    },
+    {
+     "new": "alice",
+     "kind": "Employee"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e21",
+   "e22",
+   "e3"
+  ],
+  "made": [
+   "e21",
+   "e22"
+  ],
+  "merged_by_code": [
+   {
+    "id": "e3",
+    "name": "alice"
+   }
+  ],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e21",
+    "how": "new",
+    "name": "Aetrium"
+   },
+   {
+    "id": "e22",
+    "how": "new",
+    "name": "Karl"
+   },
+   {
+    "id": "e3",
+    "how": "merged",
+    "name": "alice"
+   }
+  ],
+  "class": "decision"
+ },
+ {
+  "note": "ux-t01",
+  "candidates": [],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "new": "break room fridge",
+     "kind": "Equipment"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e23"
+  ],
+  "made": [
+   "e23"
+  ],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e23",
+    "how": "new",
+    "name": "break room fridge"
+   }
+  ],
+  "class": "event"
+ },
+ {
+  "note": "ux-t02",
+  "candidates": [],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "new": "bob",
+     "kind": "Employee"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e12"
+  ],
+  "made": [],
+  "merged_by_code": [
+   {
+    "id": "e12",
+    "name": "bob"
+   }
+  ],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e12",
+    "how": "merged",
+    "name": "bob"
+   }
+  ],
+  "class": "event"
+ },
+ {
+  "note": "ux-t03",
+  "candidates": [],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "commitment",
+   "links": [
+    {
+     "new": "John F.",
+     "kind": "Employee"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e24"
+  ],
+  "made": [
+   "e24"
+  ],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e24",
+    "how": "new",
+    "name": "John F."
+   }
+  ],
+  "class": "commitment"
+ },
+ {
+  "note": "ux-t06",
+  "candidates": [],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": false,
+   "class": null,
+   "links": [
+    {
+     "new": "Job 3260372",
+     "kind": "Job"
+    },
+    {
+     "new": "BSE",
+     "kind": "Customer"
+    }
+   ],
+   "sources": [
+    "Job"
+   ]
+  },
+  "node": false,
+  "links": [],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [
+   "Job"
+  ],
+  "links_answered": [
+   {
+    "id": null,
+    "how": "not made (no node)",
+    "name": "Job 3260372",
+    "kind": "Job"
+   },
+   {
+    "id": null,
+    "how": "not made (no node)",
+    "name": "BSE",
+    "kind": "Customer"
+   }
+  ]
+ },
+ {
+  "note": "ux-t07",
+  "candidates": [],
+  "calls": 2,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "decision",
+   "links": [
+    {
+     "new": "Cohu",
+     "kind": "Customer"
+    },
+    {
+     "new": "sockets",
+     "kind": "Material"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e25",
+   "e26"
+  ],
+  "made": [
+   "e25",
+   "e26"
+  ],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e25",
+    "how": "new",
+    "name": "Cohu"
+   },
+   {
+    "id": "e26",
+    "how": "new",
+    "name": "sockets"
+   }
+  ],
+  "class": "decision"
+ },
+ {
+  "note": "ux-t22",
+  "candidates": [
+   "e14"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "entity": "e14"
+    },
+    {
+     "new": "cryo-optic parts",
+     "kind": "Material"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e14",
+   "e27"
+  ],
+  "made": [
+   "e27"
+  ],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e14",
+    "how": "existing"
+   },
+   {
+    "id": "e27",
+    "how": "new",
+    "name": "cryo-optic parts"
+   }
+  ],
+  "class": "event"
+ },
+ {
+  "note": "ux-v02",
+  "candidates": [
+   "e17",
+   "e24"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "new": "John Henry Foster",
+     "kind": "Vendor"
+    }
+   ],
+   "sources": [
+    "Vendor"
+   ]
+  },
+  "node": true,
+  "links": [
+   "e28"
+  ],
+  "made": [
+   "e28"
+  ],
+  "merged_by_code": [],
+  "sources": [
+   "Vendor"
+  ],
+  "links_answered": [
+   {
+    "id": "e28",
+    "how": "new",
+    "name": "John Henry Foster"
+   }
+  ],
+  "class": "event"
+ },
+ {
+  "note": "ux-w05",
+  "candidates": [
+   "e16",
+   "e20"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "commitment",
+   "links": [
+    {
+     "entity": "e20"
+    },
+    {
+     "entity": "e16"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e20",
+   "e16"
+  ],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e20",
+    "how": "existing"
+   },
+   {
+    "id": "e16",
+    "how": "existing"
+   }
+  ],
+  "class": "commitment"
+ },
+ {
+  "note": "ux-w11",
+  "candidates": [],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "commitment",
+   "links": [
+    {
+     "new": "alice",
+     "kind": "Employee"
+    },
+    {
+     "new": "Toro",
+     "kind": "Customer"
+    },
+    {
+     "new": "PO 4471",
+     "kind": "Sales Order"
+    },
+    {
+     "new": "BSE",
+     "kind": "Customer"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e3",
+   "e29",
+   "e30",
+   "e31"
+  ],
+  "made": [
+   "e29",
+   "e30",
+   "e31"
+  ],
+  "merged_by_code": [
+   {
+    "id": "e3",
+    "name": "alice"
+   }
+  ],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e3",
+    "how": "merged",
+    "name": "alice"
+   },
+   {
+    "id": "e29",
+    "how": "new",
+    "name": "Toro"
+   },
+   {
+    "id": "e30",
+    "how": "new",
+    "name": "PO 4471"
+   },
+   {
+    "id": "e31",
+    "how": "new",
+    "name": "BSE"
+   }
+  ],
+  "class": "commitment"
+ },
+ {
+  "note": "ux-w14",
+  "candidates": [],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [],
+   "sources": []
+  },
+  "node": true,
+  "links": [],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [],
+  "class": "event"
+ },
+ {
+  "note": "ux-y02",
+  "candidates": [],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "action",
+   "links": [
+    {
+     "new": "HILL",
+     "kind": "Vendor"
+    },
+    {
+     "new": "gage pins",
+     "kind": "Equipment"
+    }
+   ],
+   "sources": [
+    "Purchase_Order"
+   ]
+  },
+  "node": true,
+  "links": [
+   "e32",
+   "e33"
+  ],
+  "made": [
+   "e32",
+   "e33"
+  ],
+  "merged_by_code": [],
+  "sources": [
+   "Purchase_Order"
+  ],
+  "links_answered": [
+   {
+    "id": "e32",
+    "how": "new",
+    "name": "HILL"
+   },
+   {
+    "id": "e33",
+    "how": "new",
+    "name": "gage pins"
+   }
+  ],
+  "class": "action"
+ },
+ {
+  "note": "ux-z01",
+  "candidates": [
+   "e15",
+   "e16"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "entity": "e16"
+    },
+    {
+     "entity": "e15"
+    },
+    {
+     "new": "3260357",
+     "kind": "Job"
+    }
+   ],
+   "sources": [
+    "Job",
+    "Job_Operation"
+   ]
+  },
+  "node": true,
+  "links": [
+   "e16",
+   "e15",
+   "e34"
+  ],
+  "made": [
+   "e34"
+  ],
+  "merged_by_code": [],
+  "sources": [
+   "Job",
+   "Job_Operation"
+  ],
+  "links_answered": [
+   {
+    "id": "e16",
+    "how": "existing"
+   },
+   {
+    "id": "e15",
+    "how": "existing"
+   },
+   {
+    "id": "e34",
+    "how": "new",
+    "name": "3260357"
+   }
+  ],
+  "class": "event"
+ },
+ {
+  "note": "ux-z04",
+  "candidates": [
+   "e14",
+   "e32",
+   "e33",
+   "e18"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": false,
+   "class": null,
+   "links": [
+    {
+     "entity": "e14"
+    },
+    {
+     "entity": "e33"
+    },
+    {
+     "entity": "e32"
+    },
+    {
+     "new": "the new HILL set",
+     "kind": "Equipment"
+    }
+   ],
+   "sources": [
+    "Equipment"
+   ]
+  },
+  "node": false,
+  "links": [],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [
+   "Equipment"
+  ],
+  "links_answered": [
+   {
+    "id": "e14",
+    "how": "existing"
+   },
+   {
+    "id": "e33",
+    "how": "existing"
+   },
+   {
+    "id": "e32",
+    "how": "existing"
+   },
+   {
+    "id": null,
+    "how": "not made (no node)",
+    "name": "the new HILL set",
+    "kind": "Equipment"
+   }
+  ]
+ },
+ {
+  "note": "ux-z05",
+  "candidates": [],
+  "calls": 2,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "new": "shipping",
+     "kind": "Work Center"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e35"
+  ],
+  "made": [
+   "e35"
+  ],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e35",
+    "how": "new",
+    "name": "shipping"
+   }
+  ],
+  "class": "event"
+ },
+ {
+  "note": "ux-aa03",
+  "candidates": [
+   "e8",
+   "e9",
+   "e17"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": false,
+   "class": null,
+   "links": [
+    {
+     "new": "CNC 1",
+     "kind": "Work Center"
+    }
+   ],
+   "sources": [
+    "Maintenance"
+   ]
+  },
+  "node": false,
+  "links": [],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [
+   "Maintenance"
+  ],
+  "links_answered": [
+   {
+    "id": null,
+    "how": "not made (no node)",
+    "name": "CNC 1",
+    "kind": "Work Center"
+   }
+  ]
+ },
+ {
+  "note": "ux-aa05",
+  "candidates": [],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "new": "Toyota forklift",
+     "kind": "Equipment"
+    },
+    {
+     "new": "Beeper",
+     "kind": "Equipment"
+    },
+    {
+     "new": "dock",
+     "kind": "Work Center"
+    },
+    {
+     "new": "maintenance",
+     "kind": "agent"
+    }
+   ],
+   "sources": [
+    "Maintenance"
+   ]
+  },
+  "node": true,
+  "links": [
+   "e36",
+   "e37",
+   "e38",
+   "e39"
+  ],
+  "made": [
+   "e36",
+   "e37",
+   "e38",
+   "e39"
+  ],
+  "merged_by_code": [],
+  "sources": [
+   "Maintenance"
+  ],
+  "links_answered": [
+   {
+    "id": "e36",
+    "how": "new",
+    "name": "Toyota forklift"
+   },
+   {
+    "id": "e37",
+    "how": "new",
+    "name": "Beeper"
+   },
+   {
+    "id": "e38",
+    "how": "new",
+    "name": "dock"
+   },
+   {
+    "id": "e39",
+    "how": "new",
+    "name": "maintenance"
+   }
+  ],
+  "class": "event"
+ },
+ {
+  "note": "ux-aa07",
+  "candidates": [],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "decision",
+   "links": [
+    {
+     "new": "Diep",
+     "kind": "Employee"
+    }
+   ],
+   "sources": [
+    "Employee"
+   ]
+  },
+  "node": true,
+  "links": [
+   "e40"
+  ],
+  "made": [
+   "e40"
+  ],
+  "merged_by_code": [],
+  "sources": [
+   "Employee"
+  ],
+  "links_answered": [
+   {
+    "id": "e40",
+    "how": "new",
+    "name": "Diep"
+   }
+  ],
+  "class": "decision"
+ },
+ {
+  "note": "ux-aa11",
+  "candidates": [],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": false,
+   "class": null,
+   "links": [],
+   "sources": []
+  },
+  "node": false,
+  "links": [],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": []
+ },
+ {
+  "note": "ux-aa13",
+  "candidates": [
+   "e8",
+   "e9",
+   "e17",
+   "e18"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "new": "CNC 2",
+     "kind": "Work Center"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e41"
+  ],
+  "made": [
+   "e41"
+  ],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e41",
+    "how": "new",
+    "name": "CNC 2"
+   }
+  ],
+  "class": "event"
+ },
+ {
+  "note": "ux-aa14",
+  "candidates": [
+   "e35"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "commitment",
+   "links": [
+    {
+     "new": "Marisol Vega",
+     "kind": "Employee"
+    },
+    {
+     "new": "Brian",
+     "kind": "Employee"
+    },
+    {
+     "entity": "e35"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e42",
+   "e43",
+   "e35"
+  ],
+  "made": [
+   "e42",
+   "e43"
+  ],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e42",
+    "how": "new",
+    "name": "Marisol Vega"
+   },
+   {
+    "id": "e43",
+    "how": "new",
+    "name": "Brian"
+   },
+   {
+    "id": "e35",
+    "how": "existing"
+   }
+  ],
+  "class": "commitment"
+ },
+ {
+  "note": "ux-ab02",
+  "candidates": [
+   "e41",
+   "e40",
+   "e8",
+   "e9",
+   "e18"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "decision",
+   "links": [
+    {
+     "entity": "e41"
+    },
+    {
+     "entity": "e40"
+    },
+    {
+     "new": "the machine builder",
+     "kind": "Vendor"
+    },
+    {
+     "new": "CNC 2 spindle bearing",
+     "kind": "Maintenance Issue"
+    },
+    {
+     "new": "replacement bearing",
+     "kind": "Material"
+    }
+   ],
+   "sources": [
+    "Maintenance",
+    "Purchase_Order",
+    "Work_Center"
+   ]
+  },
+  "node": true,
+  "links": [
+   "e41",
+   "e40",
+   "e44",
+   "e45",
+   "e46"
+  ],
+  "made": [
+   "e44",
+   "e45",
+   "e46"
+  ],
+  "merged_by_code": [],
+  "sources": [
+   "Maintenance",
+   "Purchase_Order",
+   "Work_Center"
+  ],
+  "links_answered": [
+   {
+    "id": "e41",
+    "how": "existing"
+   },
+   {
+    "id": "e40",
+    "how": "existing"
+   },
+   {
+    "id": "e44",
+    "how": "new",
+    "name": "the machine builder"
+   },
+   {
+    "id": "e45",
+    "how": "new",
+    "name": "CNC 2 spindle bearing"
+   },
+   {
+    "id": "e46",
+    "how": "new",
+    "name": "replacement bearing"
+   }
+  ],
+  "class": "decision"
+ },
+ {
+  "note": "ux-ab05",
+  "candidates": [
+   "e16",
+   "e34",
+   "e5",
+   "e17"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "commitment",
+   "links": [
+    {
+     "entity": "e16"
+    },
+    {
+     "entity": "e34"
+    },
+    {
+     "new": "4140 bar",
+     "kind": "Material"
+    }
+   ],
+   "sources": [
+    "Sales_Order",
+    "Job"
+   ]
+  },
+  "node": true,
+  "links": [
+   "e16",
+   "e34",
+   "e47"
+  ],
+  "made": [
+   "e47"
+  ],
+  "merged_by_code": [],
+  "sources": [
+   "Sales_Order",
+   "Job"
+  ],
+  "links_answered": [
+   {
+    "id": "e16",
+    "how": "existing"
+   },
+   {
+    "id": "e34",
+    "how": "existing"
+   },
+   {
+    "id": "e47",
+    "how": "new",
+    "name": "4140 bar"
+   }
+  ],
+  "class": "commitment"
+ },
+ {
+  "note": "ux-ab06",
+  "candidates": [
+   "e8",
+   "e40",
+   "e29",
+   "e9",
+   "e41",
+   "e45"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "action",
+   "links": [
+    {
+     "entity": "e8"
+    },
+    {
+     "entity": "e40"
+    },
+    {
+     "new": "bob",
+     "kind": "Employee"
+    }
+   ],
+   "sources": [
+    "Work_Center"
+   ]
+  },
+  "node": true,
+  "links": [
+   "e8",
+   "e40",
+   "e12"
+  ],
+  "made": [],
+  "merged_by_code": [
+   {
+    "id": "e12",
+    "name": "bob"
+   }
+  ],
+  "sources": [
+   "Work_Center"
+  ],
+  "links_answered": [
+   {
+    "id": "e8",
+    "how": "existing"
+   },
+   {
+    "id": "e40",
+    "how": "existing"
+   },
+   {
+    "id": "e12",
+    "how": "merged",
+    "name": "bob"
+   }
+  ],
+  "class": "action"
+ },
+ {
+  "note": "ux-ab11",
+  "candidates": [],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": false,
+   "class": null,
+   "links": [],
+   "sources": []
+  },
+  "node": false,
+  "links": [],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": []
+ },
+ {
+  "note": "ux-ac13",
+  "candidates": [
+   "e5",
+   "e47"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "new": "Rack C",
+     "kind": "Equipment"
+    },
+    {
+     "new": "C1",
+     "kind": "Equipment"
+    },
+    {
+     "new": "C2",
+     "kind": "Equipment"
+    },
+    {
+     "new": "Brightline titanium bar",
+     "kind": "Material"
+    }
+   ],
+   "sources": [
+    "Material"
+   ]
+  },
+  "node": true,
+  "links": [
+   "e48",
+   "e49",
+   "e50",
+   "e51"
+  ],
+  "made": [
+   "e48",
+   "e49",
+   "e50",
+   "e51"
+  ],
+  "merged_by_code": [],
+  "sources": [
+   "Material"
+  ],
+  "links_answered": [
+   {
+    "id": "e48",
+    "how": "new",
+    "name": "Rack C"
+   },
+   {
+    "id": "e49",
+    "how": "new",
+    "name": "C1"
+   },
+   {
+    "id": "e50",
+    "how": "new",
+    "name": "C2"
+   },
+   {
+    "id": "e51",
+    "how": "new",
+    "name": "Brightline titanium bar"
+   }
+  ],
+  "class": "event"
+ },
+ {
+  "note": "ux-ad03",
+  "candidates": [
+   "e8",
+   "e40",
+   "e9",
+   "e41",
+   "e45"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "new": "Tomas Reyes",
+     "kind": "Employee"
+    },
+    {
+     "entity": "e8"
+    },
+    {
+     "entity": "e40"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e52",
+   "e8",
+   "e40"
+  ],
+  "made": [
+   "e52"
+  ],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e52",
+    "how": "new",
+    "name": "Tomas Reyes"
+   },
+   {
+    "id": "e8",
+    "how": "existing"
+   },
+   {
+    "id": "e40",
+    "how": "existing"
+   }
+  ],
+  "class": "event"
+ },
+ {
+  "note": "ux-ad15",
+  "candidates": [
+   "e48",
+   "e49",
+   "e50",
+   "e51"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": false,
+   "class": null,
+   "links": [
+    {
+     "entity": "e48"
+    },
+    {
+     "entity": "e49"
+    },
+    {
+     "entity": "e50"
+    },
+    {
+     "entity": "e51"
+    }
+   ],
+   "sources": [
+    "Material"
+   ]
+  },
+  "node": false,
+  "links": [],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [
+   "Material"
+  ],
+  "links_answered": [
+   {
+    "id": "e48",
+    "how": "existing"
+   },
+   {
+    "id": "e49",
+    "how": "existing"
+   },
+   {
+    "id": "e50",
+    "how": "existing"
+   },
+   {
+    "id": "e51",
+    "how": "existing"
+   }
+  ]
+ },
+ {
+  "note": "ux-ae15",
+  "candidates": [
+   "e9"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "decision",
+   "links": [
+    {
+     "entity": "e9"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e9"
+  ],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e9",
+    "how": "existing"
+   }
+  ],
+  "class": "decision"
+ },
+ {
+  "note": "ux-af04",
+  "candidates": [
+   "e16"
+  ],
+  "calls": 2,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "entity": "e16"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e16"
+  ],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e16",
+    "how": "existing"
+   }
+  ],
+  "class": "event"
+ },
+ {
+  "note": "ux-ag03",
+  "candidates": [
+   "e16"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": false,
+   "class": null,
+   "links": [
+    {
+     "entity": "e16"
+    },
+    {
+     "new": "job 3260410",
+     "kind": "Job"
+    },
+    {
+     "new": "floaters",
+     "kind": "Material"
+    }
+   ],
+   "sources": [
+    "Sales_Order",
+    "Job"
+   ]
+  },
+  "node": false,
+  "links": [],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [
+   "Sales_Order",
+   "Job"
+  ],
+  "links_answered": [
+   {
+    "id": "e16",
+    "how": "existing"
+   },
+   {
+    "id": null,
+    "how": "not made (no node)",
+    "name": "job 3260410",
+    "kind": "Job"
+   },
+   {
+    "id": null,
+    "how": "not made (no node)",
+    "name": "floaters",
+    "kind": "Material"
+   }
+  ]
+ },
+ {
+  "note": "ux-ai04",
+  "candidates": [
+   "e51"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "commitment",
+   "links": [
+    {
+     "new": "Brightline",
+     "kind": "Customer"
+    },
+    {
+     "new": "alice",
+     "kind": "Employee"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e53",
+   "e3"
+  ],
+  "made": [
+   "e53"
+  ],
+  "merged_by_code": [
+   {
+    "id": "e3",
+    "name": "alice"
+   }
+  ],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e53",
+    "how": "new",
+    "name": "Brightline"
+   },
+   {
+    "id": "e3",
+    "how": "merged",
+    "name": "alice"
+   }
+  ],
+  "class": "commitment"
+ },
+ {
+  "note": "ux-ai06",
+  "candidates": [],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "commitment",
+   "links": [],
+   "sources": []
+  },
+  "node": true,
+  "links": [],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [],
+  "class": "commitment"
+ },
+ {
+  "note": "ux-aj02",
+  "candidates": [
+   "e16"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "commitment",
+   "links": [
+    {
+     "entity": "e16"
+    },
+    {
+     "new": "the floater",
+     "kind": "Job"
+    }
+   ],
+   "sources": [
+    "Job"
+   ]
+  },
+  "node": true,
+  "links": [
+   "e16",
+   "e54"
+  ],
+  "made": [
+   "e54"
+  ],
+  "merged_by_code": [],
+  "sources": [
+   "Job"
+  ],
+  "links_answered": [
+   {
+    "id": "e16",
+    "how": "existing"
+   },
+   {
+    "id": "e54",
+    "how": "new",
+    "name": "the floater"
+   }
+  ],
+  "class": "commitment"
+ },
+ {
+  "note": "ux-aj09",
+  "candidates": [
+   "e36"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": false,
+   "class": null,
+   "links": [
+    {
+     "entity": "e36"
+    }
+   ],
+   "sources": [
+    "Maintenance"
+   ]
+  },
+  "node": false,
+  "links": [],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [
+   "Maintenance"
+  ],
+  "links_answered": [
+   {
+    "id": "e36",
+    "how": "existing"
+   }
+  ]
+ },
+ {
+  "note": "ux-aj10",
+  "candidates": [
+   "e52"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "entity": "e52"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e52"
+  ],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e52",
+    "how": "existing"
+   }
+  ],
+  "class": "event"
+ },
+ {
+  "note": "ux-ak03",
+  "candidates": [
+   "e16",
+   "e54"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "entity": "e16"
+    },
+    {
+     "entity": "e54"
+    }
+   ],
+   "sources": [
+    "Job"
+   ]
+  },
+  "node": true,
+  "links": [
+   "e16",
+   "e54"
+  ],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [
+   "Job"
+  ],
+  "links_answered": [
+   {
+    "id": "e16",
+    "how": "existing"
+   },
+   {
+    "id": "e54",
+    "how": "existing"
+   }
+  ],
+  "class": "event"
+ },
+ {
+  "note": "ux-ak06",
+  "candidates": [],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "decision",
+   "links": [],
+   "sources": []
+  },
+  "node": true,
+  "links": [],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [],
+  "class": "decision"
+ },
+ {
+  "note": "ux-al04",
+  "candidates": [
+   "e53",
+   "e18",
+   "e41",
+   "e45",
+   "e51"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": false,
+   "class": null,
+   "links": [
+    {
+     "entity": "e53"
+    },
+    {
+     "new": "3260455",
+     "kind": "Job"
+    }
+   ],
+   "sources": [
+    "Sales_Order",
+    "Job"
+   ]
+  },
+  "node": false,
+  "links": [],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [
+   "Sales_Order",
+   "Job"
+  ],
+  "links_answered": [
+   {
+    "id": "e53",
+    "how": "existing"
+   },
+   {
+    "id": null,
+    "how": "not made (no node)",
+    "name": "3260455",
+    "kind": "Job"
+   }
+  ]
+ },
+ {
+  "note": "ux-am02",
+  "candidates": [
+   "e53",
+   "e51"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "entity": "e53"
+    },
+    {
+     "new": "Brightline blanks",
+     "kind": "Material"
+    }
+   ],
+   "sources": [
+    "Material"
+   ]
+  },
+  "node": true,
+  "links": [
+   "e53",
+   "e55"
+  ],
+  "made": [
+   "e55"
+  ],
+  "merged_by_code": [],
+  "sources": [
+   "Material"
+  ],
+  "links_answered": [
+   {
+    "id": "e53",
+    "how": "existing"
+   },
+   {
+    "id": "e55",
+    "how": "new",
+    "name": "Brightline blanks"
+   }
+  ],
+  "class": "event"
+ },
+ {
+  "note": "ux-am06",
+  "candidates": [],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "decision",
+   "links": [
+    {
+     "new": "Andre",
+     "kind": "agent"
+    },
+    {
+     "new": "Staffmark",
+     "kind": "Vendor"
+    }
+   ],
+   "sources": [
+    "Employee"
+   ]
+  },
+  "node": true,
+  "links": [
+   "e56",
+   "e57"
+  ],
+  "made": [
+   "e56",
+   "e57"
+  ],
+  "merged_by_code": [],
+  "sources": [
+   "Employee"
+  ],
+  "links_answered": [
+   {
+    "id": "e56",
+    "how": "new",
+    "name": "Andre"
+   },
+   {
+    "id": "e57",
+    "how": "new",
+    "name": "Staffmark"
+   }
+  ],
+  "class": "decision"
+ },
+ {
+  "note": "ux-am10",
+  "candidates": [],
+  "calls": 2,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "new": "alice",
+     "kind": "Employee"
+    },
+    {
+     "new": "Master Fluid",
+     "kind": "Vendor"
+    },
+    {
+     "new": "Blaser",
+     "kind": "Vendor"
+    },
+    {
+     "new": "Hangsterfer's",
+     "kind": "Vendor"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e3",
+   "e58",
+   "e59",
+   "e60"
+  ],
+  "made": [
+   "e58",
+   "e59",
+   "e60"
+  ],
+  "merged_by_code": [
+   {
+    "id": "e3",
+    "name": "alice"
+   }
+  ],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e3",
+    "how": "merged",
+    "name": "alice"
+   },
+   {
+    "id": "e58",
+    "how": "new",
+    "name": "Master Fluid"
+   },
+   {
+    "id": "e59",
+    "how": "new",
+    "name": "Blaser"
+   },
+   {
+    "id": "e60",
+    "how": "new",
+    "name": "Hangsterfer's"
+   }
+  ],
+  "class": "event"
+ },
+ {
+  "note": "ux-am12",
+  "candidates": [
+   "e52"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "entity": "e52"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e52"
+  ],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e52",
+    "how": "existing"
+   }
+  ],
+  "class": "event"
+ },
+ {
+  "note": "ux-am15",
+  "candidates": [
+   "e52"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "decision",
+   "links": [
+    {
+     "entity": "e52"
+    },
+    {
+     "new": "deburr bench",
+     "kind": "Work Center"
+    },
+    {
+     "new": "saw",
+     "kind": "Work Center"
+    }
+   ],
+   "sources": [
+    "Time_Punch"
+   ]
+  },
+  "node": true,
+  "links": [
+   "e52",
+   "e61",
+   "e62"
+  ],
+  "made": [
+   "e61",
+   "e62"
+  ],
+  "merged_by_code": [],
+  "sources": [
+   "Time_Punch"
+  ],
+  "links_answered": [
+   {
+    "id": "e52",
+    "how": "existing"
+   },
+   {
+    "id": "e61",
+    "how": "new",
+    "name": "deburr bench"
+   },
+   {
+    "id": "e62",
+    "how": "new",
+    "name": "saw"
+   }
+  ],
+  "class": "decision"
+ },
+ {
+  "note": "ux-an02",
+  "candidates": [
+   "e16",
+   "e54"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "decision",
+   "links": [
+    {
+     "entity": "e16"
+    },
+    {
+     "entity": "e54"
+    }
+   ],
+   "sources": [
+    "Job"
+   ]
+  },
+  "node": true,
+  "links": [
+   "e16",
+   "e54"
+  ],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [
+   "Job"
+  ],
+  "links_answered": [
+   {
+    "id": "e16",
+    "how": "existing"
+   },
+   {
+    "id": "e54",
+    "how": "existing"
+   }
+  ],
+  "class": "decision"
+ },
+ {
+  "note": "ux-an15",
+  "candidates": [
+   "e36"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "commitment",
+   "links": [
+    {
+     "new": "Kayla",
+     "kind": "Employee"
+    },
+    {
+     "entity": "e36"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e63",
+   "e36"
+  ],
+  "made": [
+   "e63"
+  ],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e63",
+    "how": "new",
+    "name": "Kayla"
+   },
+   {
+    "id": "e36",
+    "how": "existing"
+   }
+  ],
+  "class": "commitment"
+ },
+ {
+  "note": "ux-ao04",
+  "candidates": [
+   "e63"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "decision",
+   "links": [
+    {
+     "entity": "e63"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e63"
+  ],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e63",
+    "how": "existing"
+   }
+  ],
+  "class": "decision"
+ },
+ {
+  "note": "ux-ao12",
+  "candidates": [
+   "e16"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "entity": "e16"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e16"
+  ],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e16",
+    "how": "existing"
+   }
+  ],
+  "class": "event"
+ },
+ {
+  "note": "ux-aq01",
+  "candidates": [
+   "e9",
+   "e40",
+   "e8",
+   "e41",
+   "e45"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": false,
+   "class": null,
+   "links": [
+    {
+     "entity": "e40"
+    },
+    {
+     "entity": "e9"
+    }
+   ],
+   "sources": [
+    "Time_Punch"
+   ]
+  },
+  "node": false,
+  "links": [],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [
+   "Time_Punch"
+  ],
+  "links_answered": [
+   {
+    "id": "e40",
+    "how": "existing"
+   },
+   {
+    "id": "e9",
+    "how": "existing"
+   }
+  ]
+ },
+ {
+  "note": "ux-aq07",
+  "candidates": [
+   "e10",
+   "e62"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": false,
+   "class": null,
+   "links": [
+    {
+     "entity": "e10"
+    },
+    {
+     "entity": "e62"
+    }
+   ],
+   "sources": [
+    "Purchase_Order"
+   ]
+  },
+  "node": false,
+  "links": [],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [
+   "Purchase_Order"
+  ],
+  "links_answered": [
+   {
+    "id": "e10",
+    "how": "existing"
+   },
+   {
+    "id": "e62",
+    "how": "existing"
+   }
+  ]
+ },
+ {
+  "note": "ux-aq10",
+  "candidates": [
+   "e16"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "decision",
+   "links": [
+    {
+     "entity": "e16"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e16"
+  ],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e16",
+    "how": "existing"
+   }
+  ],
+  "class": "decision"
+ },
+ {
+  "note": "ux-aq12",
+  "candidates": [],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "commitment",
+   "links": [
+    {
+     "new": "Corvane Medical",
+     "kind": "Customer"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e64"
+  ],
+  "made": [
+   "e64"
+  ],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e64",
+    "how": "new",
+    "name": "Corvane Medical"
+   }
+  ],
+  "class": "commitment"
+ },
+ {
+  "note": "ux-ar02",
+  "candidates": [
+   "e64",
+   "e27"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "entity": "e64"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e64"
+  ],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e64",
+    "how": "existing"
+   }
+  ],
+  "class": "event"
+ },
+ {
+  "note": "ux-as08",
+  "candidates": [],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "new": "the time clock",
+     "kind": "Equipment"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e65"
+  ],
+  "made": [
+   "e65"
+  ],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e65",
+    "how": "new",
+    "name": "the time clock"
+   }
+  ],
+  "class": "event"
+ },
+ {
+  "note": "ux-at03",
+  "candidates": [
+   "e23"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "new": "coffee maker",
+     "kind": "Equipment"
+    }
+   ],
+   "sources": [
+    "Equipment",
+    "Maintenance"
+   ]
+  },
+  "node": true,
+  "links": [
+   "e66"
+  ],
+  "made": [
+   "e66"
+  ],
+  "merged_by_code": [],
+  "sources": [
+   "Equipment",
+   "Maintenance"
+  ],
+  "links_answered": [
+   {
+    "id": "e66",
+    "how": "new",
+    "name": "coffee maker"
+   }
+  ],
+  "class": "event"
+ },
+ {
+  "note": "ux-au04",
+  "candidates": [
+   "e63",
+   "e17"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": false,
+   "class": null,
+   "links": [
+    {
+     "entity": "e63"
+    }
+   ],
+   "sources": [
+    "Employee"
+   ]
+  },
+  "node": false,
+  "links": [],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [
+   "Employee"
+  ],
+  "links_answered": [
+   {
+    "id": "e63",
+    "how": "existing"
+   }
+  ]
+ },
+ {
+  "note": "ux-au13",
+  "candidates": [
+   "e8",
+   "e9",
+   "e41",
+   "e45"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "entity": "e8"
+    },
+    {
+     "new": "the new mats",
+     "kind": "Equipment"
+    },
+    {
+     "new": "bob",
+     "kind": "Employee"
+    }
+   ],
+   "sources": [
+    "Equipment"
+   ]
+  },
+  "node": true,
+  "links": [
+   "e8",
+   "e67",
+   "e12"
+  ],
+  "made": [
+   "e67"
+  ],
+  "merged_by_code": [
+   {
+    "id": "e12",
+    "name": "bob"
+   }
+  ],
+  "sources": [
+   "Equipment"
+  ],
+  "links_answered": [
+   {
+    "id": "e8",
+    "how": "existing"
+   },
+   {
+    "id": "e67",
+    "how": "new",
+    "name": "the new mats"
+   },
+   {
+    "id": "e12",
+    "how": "merged",
+    "name": "bob"
+   }
+  ],
+  "class": "event"
+ },
+ {
+  "note": "ux-av06",
+  "candidates": [],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "decision",
+   "links": [
+    {
+     "new": "the owner",
+     "kind": "agent"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e68"
+  ],
+  "made": [
+   "e68"
+  ],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e68",
+    "how": "new",
+    "name": "the owner"
+   }
+  ],
+  "class": "decision"
+ },
+ {
+  "note": "ux-aw10",
+  "candidates": [
+   "e40"
+  ],
+  "calls": 1,
+  "answered": true,
+  "answer": {
+   "keep": true,
+   "class": "event",
+   "links": [
+    {
+     "entity": "e40"
+    }
+   ],
+   "sources": []
+  },
+  "node": true,
+  "links": [
+   "e40"
+  ],
+  "made": [],
+  "merged_by_code": [],
+  "sources": [],
+  "links_answered": [
+   {
+    "id": "e40",
+    "how": "existing"
+   }
+  ],
+  "class": "event"
+ }
+]
