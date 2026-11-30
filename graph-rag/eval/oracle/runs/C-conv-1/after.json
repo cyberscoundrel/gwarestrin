@@ -1,0 +1,817 @@
+{
+ "Customer": {
+  "pk": "Customer",
+  "rows": [
+   {
+    "Customer": "AETRIUM",
+    "Name": "Aetrium",
+    "Status": "Active",
+    "City": "North Branch",
+    "State": "MN",
+    "Terms": "Net 30",
+    "Credit_Limit": 40000
+   },
+   {
+    "Customer": "BRIGHTLINE",
+    "Name": "Brightline Medical",
+    "Status": "Active",
+    "City": "Plymouth",
+    "State": "MN",
+    "Terms": "Net 45",
+    "Credit_Limit": 120000
+   },
+   {
+    "Customer": "BSE",
+    "Name": "BSE",
+    "Status": "Active",
+    "City": "Eagan",
+    "State": "MN",
+    "Terms": "Net 30",
+    "Credit_Limit": 25000
+   },
+   {
+    "Customer": "COHU-CA",
+    "Name": "Cohu",
+    "Status": "Active",
+    "City": "Poway",
+    "State": "CA",
+    "Terms": "Net 30",
+    "Credit_Limit": 60000
+   },
+   {
+    "Customer": "EXATRON",
+    "Name": "Exatron",
+    "Status": "Active",
+    "City": "San Jose",
+    "State": "CA",
+    "Terms": "Net 30",
+    "Credit_Limit": 150000
+   },
+   {
+    "Customer": "MONTANA",
+    "Name": "Montana Instruments",
+    "Status": "Active",
+    "City": "Bozeman",
+    "State": "MT",
+    "Terms": "Net 30",
+    "Credit_Limit": 30000
+   },
+   {
+    "Customer": "TORO",
+    "Name": "Toro",
+    "Status": "Active",
+    "City": "Bloomington",
+    "State": "MN",
+    "Terms": "Net 30",
+    "Credit_Limit": 50000
+   }
+  ]
+ },
+ "Vendor": {
+  "pk": "Vendor",
+  "rows": [
+   {
+    "Vendor": "BLASER",
+    "Name": "Blaser",
+    "Status": "Active",
+    "Supplies": "coolant",
+    "Terms": "Net 30"
+   },
+   {
+    "Vendor": "HANGSTER",
+    "Name": "Hangsterfer's",
+    "Status": "Active",
+    "Supplies": "coolant",
+    "Terms": "Net 30"
+   },
+   {
+    "Vendor": "HILL",
+    "Name": "HILL",
+    "Status": "Active",
+    "Supplies": "gages and pins",
+    "Terms": "Net 30"
+   },
+   {
+    "Vendor": "HYDMECH",
+    "Name": "Hyd-Mech",
+    "Status": "Active",
+    "Supplies": "saw parts and blades",
+    "Terms": "Net 30"
+   },
+   {
+    "Vendor": "JOHNH",
+    "Name": "John Henry Foster",
+    "Status": "Active",
+    "Supplies": "compressor service",
+    "Terms": "Net 30"
+   },
+   {
+    "Vendor": "MASTERFL",
+    "Name": "Master Fluid",
+    "Status": "Active",
+    "Supplies": "coolant",
+    "Terms": "Net 30"
+   },
+   {
+    "Vendor": "METALSUP",
+    "Name": "Metal Supply Co",
+    "Status": "Active",
+    "Supplies": "bar stock: 4140, titanium, aluminum",
+    "Terms": "Net 30"
+   },
+   {
+    "Vendor": "STAFFMRK",
+    "Name": "Staffmark",
+    "Status": "Active",
+    "Supplies": "temporary staff",
+    "Terms": "Net 15"
+   }
+  ]
+ },
+ "Work_Center": {
+  "pk": "Work_Center",
+  "rows": [
+   {
+    "Work_Center": "CNC 1",
+    "Description": "Vertical machining center",
+    "Department": "Machining",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "CNC 2",
+    "Description": "Vertical machining center",
+    "Department": "Machining",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "CNC 3",
+    "Description": "Horizontal machining center",
+    "Department": "Machining",
+    "Status": "Up",
+    "Status_Note": "Second shift from 2026-11-02"
+   },
+   {
+    "Work_Center": "CNC 4",
+    "Description": "Turning center",
+    "Department": "Machining",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "CNC 5",
+    "Description": "Turning center with bar feeder",
+    "Department": "Machining",
+    "Status": "Up",
+    "Status_Note": "Second shift from 2026-11-02"
+   },
+   {
+    "Work_Center": "DEBURR",
+    "Description": "Deburr bench",
+    "Department": "Finishing",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "FINAL INSP",
+    "Description": "Final inspection",
+    "Department": "Quality",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "INSPECT-2",
+    "Description": "In-process inspection, gage bench",
+    "Department": "Quality",
+    "Status": "Down",
+    "Status_Note": "Down until the gauge is recalibrated"
+   },
+   {
+    "Work_Center": "SAW",
+    "Description": "Hyd-Mech band saw",
+    "Department": "Material",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "SHIPPING",
+    "Description": "Shipping and receiving dock",
+    "Department": "Shipping",
+    "Status": "Up",
+    "Status_Note": null
+   }
+  ]
+ },
+ "Employee": {
+  "pk": "Employee",
+  "rows": [
+   {
+    "Employee": "ALEXR",
+    "First_Name": "Alexander",
+    "Last_Name": "Ruiz",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Quality",
+    "Hire_Date": "2019-04-15",
+    "Pay_Rate": 27
+   },
+   {
+    "Employee": "FRAJ",
+    "First_Name": "John",
+    "Last_Name": "Fraley",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Assembly",
+    "Hire_Date": "2016-09-06",
+    "Pay_Rate": 29.25
+   },
+   {
+    "Employee": "KARLM",
+    "First_Name": "Karl",
+    "Last_Name": "Moberg",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Sales",
+    "Hire_Date": "2012-01-09",
+    "Pay_Rate": null
+   },
+   {
+    "Employee": "LOWB",
+    "First_Name": "Brian",
+    "Last_Name": "Lowe",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Shipping",
+    "Hire_Date": "2020-06-01",
+    "Pay_Rate": 23.5
+   },
+   {
+    "Employee": "LUCASP",
+    "First_Name": "Lucas",
+    "Last_Name": "Petit",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Quality",
+    "Hire_Date": "2021-03-22",
+    "Pay_Rate": 25.75
+   },
+   {
+    "Employee": "NGDT",
+    "First_Name": "Diep",
+    "Last_Name": "Nguyen",
+    "Status": "Inactive",
+    "Type": "Regular",
+    "Department": "Machining",
+    "Hire_Date": "2014-05-12",
+    "Pay_Rate": 22
+   },
+   {
+    "Employee": "NGUD",
+    "First_Name": "Diep",
+    "Last_Name": "Nguyen",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Machining",
+    "Hire_Date": "2026-08-03",
+    "Pay_Rate": null
+   },
+   {
+    "Employee": "REYT",
+    "First_Name": "Tomas",
+    "Last_Name": "Reyes",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Machining",
+    "Hire_Date": "2026-08-24",
+    "Pay_Rate": 20
+   },
+   {
+    "Employee": "VEGM",
+    "First_Name": "Marisol",
+    "Last_Name": "Vega",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Shipping",
+    "Hire_Date": "2017-11-13",
+    "Pay_Rate": 26
+   }
+  ]
+ },
+ "Equipment": {
+  "pk": "Equipment",
+  "rows": [
+   {
+    "Equipment": "FL-HYSTER",
+    "Description": "Hyster forklift",
+    "Location": "Warehouse",
+    "Status": "In service",
+    "Work_Center": null
+   },
+   {
+    "Equipment": "FL-TOYOTA",
+    "Description": "Toyota forklift",
+    "Location": "Dock",
+    "Status": "In service",
+    "Work_Center": "SHIPPING"
+   },
+   {
+    "Equipment": "GAGE-PIN-OLD",
+    "Description": "Pin gage set",
+    "Location": "INSPECT-2",
+    "Status": "In service",
+    "Work_Center": "INSPECT-2"
+   },
+   {
+    "Equipment": "SAW-BLADE",
+    "Description": "Band saw blade stock",
+    "Location": "Saw",
+    "Status": "In service",
+    "Work_Center": "SAW"
+   }
+  ]
+ },
+ "Material": {
+  "pk": "Material",
+  "rows": [
+   {
+    "Material": "4140-BAR-1.25",
+    "Description": "4140 bar 1.25 in",
+    "Type": "Raw",
+    "Customer": null,
+    "Unit_Price": null,
+    "Location": "Rack A"
+   },
+   {
+    "Material": "AET-BRG-HSG",
+    "Description": "Bearing housing",
+    "Type": "Finished",
+    "Customer": "AETRIUM",
+    "Unit_Price": 32,
+    "Location": null
+   },
+   {
+    "Material": "AL-6061-BAR-2",
+    "Description": "6061 aluminum bar 2 in",
+    "Type": "Raw",
+    "Customer": null,
+    "Unit_Price": null,
+    "Location": "Rack C"
+   },
+   {
+    "Material": "BL-BLANK-100",
+    "Description": "Titanium blank",
+    "Type": "Finished",
+    "Customer": "BRIGHTLINE",
+    "Unit_Price": 41,
+    "Location": null
+   },
+   {
+    "Material": "COH-SKT-220",
+    "Description": "Socket body",
+    "Type": "Finished",
+    "Customer": "COHU-CA",
+    "Unit_Price": 18.4,
+    "Location": null
+   },
+   {
+    "Material": "EPP-D98-1-A",
+    "Description": "COPPERHEAD SOCKET BASE",
+    "Type": "Finished",
+    "Customer": "EXATRON",
+    "Unit_Price": 12.75,
+    "Location": null
+   },
+   {
+    "Material": "EPP-D98-2-B",
+    "Description": "COPPERHEAD SOCKET FLOATER",
+    "Type": "Finished",
+    "Customer": "EXATRON",
+    "Unit_Price": 14.2,
+    "Location": null
+   },
+   {
+    "Material": "TI-BAR-1",
+    "Description": "Titanium bar 1 in (Brightline)",
+    "Type": "Raw",
+    "Customer": null,
+    "Unit_Price": null,
+    "Location": "Rack C"
+   },
+   {
+    "Material": "TORO-SHAFT-7",
+    "Description": "Drive shaft",
+    "Type": "Finished",
+    "Customer": "TORO",
+    "Unit_Price": 9.6,
+    "Location": null
+   }
+  ]
+ },
+ "Sales_Order": {
+  "pk": "Sales_Order",
+  "rows": [
+   {
+    "Sales_Order": 51007,
+    "Customer": "TORO",
+    "Customer_PO": "4471",
+    "Order_Date": "2026-10-12",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 51012,
+    "Customer": "EXATRON",
+    "Customer_PO": "78912",
+    "Order_Date": "2026-10-20",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 51019,
+    "Customer": "BSE",
+    "Customer_PO": "B-22817",
+    "Order_Date": "2026-10-23",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 51031,
+    "Customer": "EXATRON",
+    "Customer_PO": "79140",
+    "Order_Date": "2026-11-02",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 51036,
+    "Customer": "BRIGHTLINE",
+    "Customer_PO": "BLM-4410",
+    "Order_Date": "2026-11-04",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 51040,
+    "Customer": "COHU-CA",
+    "Customer_PO": "CQ-1188",
+    "Order_Date": "2026-11-05",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 51041,
+    "Customer": "EXATRON",
+    "Customer_PO": "",
+    "Order_Date": "2026-11-10",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 51042,
+    "Customer": "EXATRON",
+    "Customer_PO": "",
+    "Order_Date": "2026-11-15",
+    "Status": "Open"
+   }
+  ]
+ },
+ "Job": {
+  "pk": "Job",
+  "rows": [
+   {
+    "Job": 4471,
+    "Customer": "TORO",
+    "Sales_Order": 51007,
+    "Part_Number": "TORO-SHAFT-7",
+    "Order_Quantity": 300,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 9.6,
+    "Status": "Active",
+    "Promised_Date": "2026-11-24",
+    "Certs_Required": false,
+    "Priority": 5
+   },
+   {
+    "Job": 3260356,
+    "Customer": "EXATRON",
+    "Sales_Order": 51012,
+    "Part_Number": "EPP-D98-1-A",
+    "Order_Quantity": 800,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 12.75,
+    "Status": "Complete",
+    "Promised_Date": "2026-11-12",
+    "Certs_Required": false,
+    "Priority": 3
+   },
+   {
+    "Job": 3260357,
+    "Customer": "EXATRON",
+    "Sales_Order": 51012,
+    "Part_Number": "EPP-D98-2-B",
+    "Order_Quantity": 600,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 14.2,
+    "Status": "Active",
+    "Promised_Date": "2026-12-12",
+    "Certs_Required": false,
+    "Priority": 3
+   },
+   {
+    "Job": 3260372,
+    "Customer": "BSE",
+    "Sales_Order": 51019,
+    "Part_Number": "AET-BRG-HSG",
+    "Order_Quantity": 120,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 32,
+    "Status": "Active",
+    "Promised_Date": "2026-11-20",
+    "Certs_Required": true,
+    "Priority": 4
+   },
+   {
+    "Job": 3260390,
+    "Customer": "AETRIUM",
+    "Sales_Order": null,
+    "Part_Number": "AET-BRG-HSG",
+    "Order_Quantity": 200,
+    "Shipped_Quantity": 200,
+    "Unit_Price": 32,
+    "Status": "Complete",
+    "Promised_Date": "2026-10-30",
+    "Certs_Required": false,
+    "Priority": 5
+   },
+   {
+    "Job": 3260401,
+    "Customer": "COHU-CA",
+    "Sales_Order": 51040,
+    "Part_Number": "COH-SKT-220",
+    "Order_Quantity": 1000,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 18.4,
+    "Status": "Active",
+    "Promised_Date": "2026-12-15",
+    "Certs_Required": true,
+    "Priority": 5
+   },
+   {
+    "Job": 3260410,
+    "Customer": "EXATRON",
+    "Sales_Order": 51031,
+    "Part_Number": "EPP-D98-2-B",
+    "Order_Quantity": 500,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 14.2,
+    "Status": "Active",
+    "Promised_Date": "2026-12-12",
+    "Certs_Required": false,
+    "Priority": 4
+   },
+   {
+    "Job": 3260455,
+    "Customer": "BRIGHTLINE",
+    "Sales_Order": 51036,
+    "Part_Number": "BL-BLANK-100",
+    "Order_Quantity": 2000,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 41,
+    "Status": "Active",
+    "Promised_Date": "2027-02-26",
+    "Certs_Required": true,
+    "Priority": 5
+   }
+  ]
+ },
+ "Job_Operation": {
+  "pk": "Job_Operation",
+  "rows": [
+   {
+    "Job_Operation": 1,
+    "Job": 4471,
+    "Sequence": 10,
+    "Work_Center": "SAW",
+    "Status": "Complete",
+    "Est_Hours": 2
+   },
+   {
+    "Job_Operation": 2,
+    "Job": 4471,
+    "Sequence": 20,
+    "Work_Center": "CNC 4",
+    "Status": "Active",
+    "Est_Hours": 9
+   },
+   {
+    "Job_Operation": 3,
+    "Job": 4471,
+    "Sequence": 30,
+    "Work_Center": "FINAL INSP",
+    "Status": "Open",
+    "Est_Hours": 2
+   },
+   {
+    "Job_Operation": 4,
+    "Job": 3260356,
+    "Sequence": 10,
+    "Work_Center": "CNC 5",
+    "Status": "Complete",
+    "Est_Hours": 14
+   },
+   {
+    "Job_Operation": 5,
+    "Job": 3260356,
+    "Sequence": 20,
+    "Work_Center": "INSPECT-2",
+    "Status": "Active",
+    "Est_Hours": 4
+   },
+   {
+    "Job_Operation": 6,
+    "Job": 3260356,
+    "Sequence": 30,
+    "Work_Center": "FINAL INSP",
+    "Status": "Open",
+    "Est_Hours": 3
+   },
+   {
+    "Job_Operation": 7,
+    "Job": 3260357,
+    "Sequence": 10,
+    "Work_Center": "CNC 5",
+    "Status": "Complete",
+    "Est_Hours": 11
+   },
+   {
+    "Job_Operation": 8,
+    "Job": 3260357,
+    "Sequence": 20,
+    "Work_Center": "INSPECT-2",
+    "Status": "Complete",
+    "Est_Hours": 3
+   },
+   {
+    "Job_Operation": 9,
+    "Job": 3260357,
+    "Sequence": 30,
+    "Work_Center": "FINAL INSP",
+    "Status": "Active",
+    "Est_Hours": 3
+   },
+   {
+    "Job_Operation": 10,
+    "Job": 3260372,
+    "Sequence": 10,
+    "Work_Center": "CNC 1",
+    "Status": "Active",
+    "Est_Hours": 16
+   },
+   {
+    "Job_Operation": 11,
+    "Job": 3260372,
+    "Sequence": 20,
+    "Work_Center": "DEBURR",
+    "Status": "Open",
+    "Est_Hours": 3
+   },
+   {
+    "Job_Operation": 12,
+    "Job": 3260410,
+    "Sequence": 10,
+    "Work_Center": "CNC 5",
+    "Status": "Open",
+    "Est_Hours": 8
+   },
+   {
+    "Job_Operation": 13,
+    "Job": 3260410,
+    "Sequence": 20,
+    "Work_Center": "INSPECT-2",
+    "Status": "Open",
+    "Est_Hours": 3
+   },
+   {
+    "Job_Operation": 14,
+    "Job": 3260455,
+    "Sequence": 10,
+    "Work_Center": "SAW",
+    "Status": "Open",
+    "Est_Hours": 6
+   },
+   {
+    "Job_Operation": 15,
+    "Job": 3260455,
+    "Sequence": 20,
+    "Work_Center": "CNC 3",
+    "Status": "Open",
+    "Est_Hours": 40
+   }
+  ]
+ },
+ "Time_Punch": {
+  "pk": "Time_Punch",
+  "rows": [
+   {
+    "Time_Punch": 1,
+    "Employee": "NGUD",
+    "Job": 3260356,
+    "Work_Center": "CNC 5",
+    "Punch_In": "2026-11-03T06:58:00",
+    "Punch_Out": "2026-11-03T15:31:00"
+   },
+   {
+    "Time_Punch": 2,
+    "Employee": "REYT",
+    "Job": 4471,
+    "Work_Center": "CNC 4",
+    "Punch_In": "2026-11-03T07:02:00",
+    "Punch_Out": "2026-11-03T15:30:00"
+   },
+   {
+    "Time_Punch": 3,
+    "Employee": "LUCASP",
+    "Job": 3260356,
+    "Work_Center": "INSPECT-2",
+    "Punch_In": "2026-11-03T07:00:00",
+    "Punch_Out": "2026-11-03T15:30:00"
+   },
+   {
+    "Time_Punch": 4,
+    "Employee": "NGUD",
+    "Job": 3260357,
+    "Work_Center": "CNC 5",
+    "Punch_In": "2026-11-04T06:55:00",
+    "Punch_Out": "2026-11-04T15:29:00"
+   },
+   {
+    "Time_Punch": 5,
+    "Employee": "VEGM",
+    "Job": null,
+    "Work_Center": "SHIPPING",
+    "Punch_In": "2026-11-04T07:00:00",
+    "Punch_Out": "2026-11-04T15:30:00"
+   }
+  ]
+ },
+ "Purchase_Order": {
+  "pk": "Purchase_Order",
+  "rows": [
+   {
+    "Purchase_Order": 1,
+    "Vendor": "HILL",
+    "Description": "Pin gage set, replacement for INSPECT-2",
+    "Order_Date": "2026-10-28",
+    "Status": "Received",
+    "Amount": 612
+   },
+   {
+    "Purchase_Order": 2,
+    "Vendor": "METALSUP",
+    "Description": "Titanium bar for Brightline blanks",
+    "Order_Date": "2026-11-05",
+    "Status": "Open",
+    "Amount": 8800
+   },
+   {
+    "Purchase_Order": 3,
+    "Vendor": "",
+    "Description": "Replacement spindle bearing for CNC 2, ordered from the machine builder; about 10 days out",
+    "Order_Date": "2026-11-10",
+    "Status": "Open",
+    "Amount": null
+   }
+  ]
+ },
+ "Maintenance": {
+  "pk": "Maintenance",
+  "rows": [
+   {
+    "Maintenance": 1,
+    "Equipment": null,
+    "Work_Center": "CNC 2",
+    "Opened": "2026-10-27",
+    "Description": "Worn spindle bearing, not the warm-up routine; Diep Nguyen heard it grinding at low RPM.",
+    "Status": "Open"
+   },
+   {
+    "Maintenance": 2,
+    "Equipment": "FL-HYSTER",
+    "Work_Center": null,
+    "Opened": "2026-09-14",
+    "Description": "Annual inspection",
+    "Status": "Closed"
+   },
+   {
+    "Maintenance": 3,
+    "Equipment": "SAW-BLADE",
+    "Work_Center": null,
+    "Opened": "2026-11-01",
+    "Description": "Swapped the Hyd-Mech blade; the old one goes back to Breskund for resharpening.",
+    "Status": "Closed"
+   },
+   {
+    "Maintenance": 4,
+    "Equipment": null,
+    "Work_Center": "CNC 1",
+    "Opened": "2026-11-09",
+    "Description": "Coolant concentration on CNC 1 read 4 percent, below the 6 to 8 percent target. Topped up and rechecked at 7.",
+    "Status": "Closed"
+   }
+  ]
+ }
+}

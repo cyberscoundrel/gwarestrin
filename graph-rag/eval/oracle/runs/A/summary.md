@@ -74,7 +74,7 @@ Chosen for the end-to-end runs, on the first 22 records only: **lookahead-text a
 
 ## comparison: the hand tree, GLM 5.3 Flash rating 0 to 10
 
-19 classes, 3 levels deep, 0 scored on the name alone (no description). 1700 scores (0 failed), 25 a note. Median call 490 ms; cost per call $0; 0 needed more than one call; how the score was read: {"rating":1700}. Scores at or below 0: 798; at or above 10: 104; in between: 798.
+19 classes, 3 levels deep, 0 scored on the name alone (no description). 1700 scores (0 failed), 25 a note. Median call 490 ms; cost per call $0.0000087; 0 needed more than one call; how the score was read: {"rating":1700}. Scores at or below 0: 798; at or above 10: 104; in between: 798.
 
 | variant | threshold | first 22: every expected class reached | held-out 46: every expected class reached | held-out: expected classes reached, one by one | classes reached a note (first 22 / held-out) | table-backed classes reached (held-out) | scoring calls a note (first 22 / held-out) |
 |---|--:|--:|--:|--:|--:|--:|--:|
@@ -117,7 +117,7 @@ Chosen for the end-to-end runs, on the first 22 records only: **lookahead-text a
 
 ## comparison: the hand tree, GLM 5.3 Flash P(yes)
 
-19 classes, 3 levels deep, 0 scored on the name alone (no description). 1700 scores (0 failed), 25 a note. Median call 585 ms; cost per call $0; 465 needed more than one call; how the score was read: {"logprob":1655,"word":45}. Scores at or below 0.05: 989; at or above 0.95: 638; in between: 73.
+19 classes, 3 levels deep, 0 scored on the name alone (no description). 1700 scores (0 failed), 25 a note. Median call 585 ms; cost per call $0.0000106; 465 needed more than one call; how the score was read: {"logprob":1655,"word":45}. Scores at or below 0.05: 989; at or above 0.95: 638; in between: 73.
 
 | variant | threshold | first 22: every expected class reached | held-out 46: every expected class reached | held-out: expected classes reached, one by one | classes reached a note (first 22 / held-out) | table-backed classes reached (held-out) | scoring calls a note (first 22 / held-out) |
 |---|--:|--:|--:|--:|--:|--:|--:|
@@ -166,5 +166,46 @@ Held-out 46:
 |---|--:|--:|--:|--:|--:|--:|--:|
 | A: the hand tree (19 classes), the decision model | 20 of 20 | 31 of 32 | 46 of 47 | 11.46 | 15.57 | 2597 ms | $0.000253 |
 | A2: run C-2's tree (32 classes), the decision model | 19 of 20 | 31 of 32 | 46 of 47 | 14.39 | 24.54 | 4114 ms | $0.000434 |
-| comparison: the hand tree, GLM 5.3 Flash P(yes) | 17 of 20 | 29 of 32 | 43 of 47 | 6.11 | 12.17 | 10934 ms | $0 |
+| comparison: the hand tree, GLM 5.3 Flash P(yes) | 17 of 20 | 29 of 32 | 43 of 47 | 6.11 | 12.17 | 10934 ms | $0.000137 |
+
+## Compact: the held-out 46 records at three thresholds
+
+Each cell: records with every expected class reached (of those with a key); classes reached a note; scoring calls a note.
+
+| A: the hand tree (19 classes), the decision model | at 0.05 | at 0.25 | at 0.5 |
+|---|--:|--:|--:|
+| prune | 31 of 32; 11.98; 16.76 | 27 of 32; 6.65; 13.33 | 24 of 32; 4.78; 11.5 |
+| lookahead-text | 31 of 32; 11.46; 15.57 | 27 of 32; 6.28; 12.11 | 24 of 32; 4.76; 11.02 |
+| lookahead-child | 31 of 32; 12.65; 18.83 | 27 of 32; 7.26; 18.09 | 24 of 32; 5.22; 17.72 |
+| all | 31 of 32; 12.39; 19 | 27 of 32; 7.11; 19 | 24 of 32; 5.04; 19 |
+
+| A2: run C-2's tree (32 classes), the decision model | at 0.05 | at 0.25 | at 0.5 |
+|---|--:|--:|--:|
+| prune | 31 of 32; 14.87; 28.35 | 23 of 32; 6.04; 16.54 | 9 of 32; 2.33; 9.59 |
+| lookahead-text | 31 of 32; 14.39; 24.54 | 26 of 32; 6.63; 16.09 | 22 of 32; 4.02; 12.39 |
+| lookahead-child | 31 of 32; 16.59; 31.85 | 26 of 32; 9.04; 30.41 | 23 of 32; 6.04; 29.02 |
+| all | 31 of 32; 16.04; 32 | 26 of 32; 8.2; 32 | 23 of 32; 4.76; 32 |
+
+| comparison: the hand tree, GLM 5.3 Flash rating 0 to 10 | at 1 | at 5 | at 8 |
+|---|--:|--:|--:|
+| prune | 29 of 32; 7.57; 13.54 | 25 of 32; 4.83; 10.59 | 19 of 32; 2.43; 7.98 |
+| lookahead-text | 29 of 32; 7.63; 13.48 | 27 of 32; 5.48; 11.61 | 19 of 32; 3.04; 9.13 |
+| lookahead-child | 31 of 32; 9.17; 18.35 | 29 of 32; 6.3; 17.78 | 24 of 32; 3.85; 17.33 |
+| all | 32 of 32; 8.61; 19 | 29 of 32; 5.74; 19 | 25 of 32; 3.33; 19 |
+
+| comparison: the hand tree, GLM 5.3 Flash P(yes) | at 0.05 | at 0.25 | at 0.5 |
+|---|--:|--:|--:|
+| prune | 27 of 32; 5.72; 11.8 | 27 of 32; 5.52; 11.54 | 27 of 32; 5.41; 11.46 |
+| lookahead-text | 29 of 32; 6.11; 12.17 | 29 of 32; 5.93; 11.93 | 29 of 32; 5.87; 11.87 |
+| lookahead-child | 29 of 32; 7; 18.07 | 29 of 32; 6.67; 17.98 | 29 of 32; 6.57; 17.89 |
+| all | 29 of 32; 6.54; 19 | 29 of 32; 6.24; 19 | 29 of 32; 6.13; 19 |
+
+## What each arm's scoring cost
+
+| arm | scores | median call | cost a call | all scores | wall seconds (side by side) |
+|---|--:|--:|--:|--:|--:|
+| A: the hand tree (19 classes), the decision model | 1700 | 164 ms | $0.0000162 | $0.0276 | 24 |
+| A2: run C-2's tree (32 classes), the decision model | 2788 | 165 ms | $0.0000172 | $0.0479 | 39 |
+| comparison: the hand tree, GLM 5.3 Flash rating 0 to 10 | 1700 | 490 ms | $0.0000087 | $0.0147 | 65 |
+| comparison: the hand tree, GLM 5.3 Flash P(yes) | 1700 | 585 ms | $0.0000106 | $0.0181 | 95 |
 

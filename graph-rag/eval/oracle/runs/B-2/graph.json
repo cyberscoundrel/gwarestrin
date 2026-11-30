@@ -1,0 +1,2708 @@
+{
+ "context": "conventions",
+ "oracle": "mssql",
+ "instances": [
+  {
+   "id": "i1",
+   "names": [
+    "Kvouskirk Metals"
+   ],
+   "description": null,
+   "classes": [
+    "Vendor"
+   ],
+   "state": "not_in_source",
+   "represented_in": null,
+   "placed_in": "s3",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:03:10.439Z",
+   "looked": {
+    "by": "caller",
+    "at": "2026-11-30T22:03:29.293Z"
+   }
+  },
+  {
+   "id": "i2",
+   "names": [
+    "Traernax Lindqvist"
+   ],
+   "description": null,
+   "classes": [
+    "Employee"
+   ],
+   "state": "not_in_source",
+   "represented_in": null,
+   "placed_in": "s4",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:03:37.312Z",
+   "looked": {
+    "by": "caller",
+    "at": "2026-11-30T22:04:12.810Z"
+   }
+  },
+  {
+   "id": "i3",
+   "names": [
+    "Grazzalt"
+   ],
+   "description": null,
+   "classes": [
+    "Employee"
+   ],
+   "state": "not_in_source",
+   "represented_in": null,
+   "placed_in": "s4",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:03:37.312Z",
+   "looked": {
+    "by": "caller",
+    "at": "2026-11-30T22:04:12.810Z"
+   }
+  },
+  {
+   "id": "i4",
+   "names": [
+    "CNC 3"
+   ],
+   "description": null,
+   "classes": [
+    "Work Center"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Work_Center",
+    "key": "CNC 3",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Work_Center\", \"filter\": \"Work_Center eq 'CNC 3'\"}"
+     ],
+     "write": [
+      "mssql_update_record {\"entity\": \"dbo_Work_Center\", \"keys\": {\"Work_Center\": \"CNC 3\"}, \"fields\": {}}"
+     ]
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:04:12.811Z"
+   },
+   "placed_in": "s4",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:03:37.312Z"
+  },
+  {
+   "id": "i5",
+   "names": [
+    "CNC 5"
+   ],
+   "description": null,
+   "classes": [
+    "Work Center"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Work_Center",
+    "key": "CNC 5",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Work_Center\", \"filter\": \"Work_Center eq 'CNC 5'\"}"
+     ],
+     "write": [
+      "mssql_update_record {\"entity\": \"dbo_Work_Center\", \"keys\": {\"Work_Center\": \"CNC 5\"}, \"fields\": {}}"
+     ]
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:04:12.811Z"
+   },
+   "placed_in": "s4",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:03:37.312Z"
+  },
+  {
+   "id": "i6",
+   "names": [
+    "Hyd-Mech blade",
+    "saw blades"
+   ],
+   "description": null,
+   "classes": [
+    "Equipment"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Equipment",
+    "key": "SAW-BLADE",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Equipment\", \"filter\": \"Equipment eq 'SAW-BLADE'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:05:03.936Z"
+   },
+   "placed_in": "s5",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:04:27.897Z",
+   "updated_in": [
+    "s59"
+   ]
+  },
+  {
+   "id": "i7",
+   "names": [
+    "Breskund"
+   ],
+   "description": null,
+   "classes": [
+    "Vendor"
+   ],
+   "state": "not_in_source",
+   "represented_in": null,
+   "placed_in": "s5",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:04:27.897Z",
+   "looked": {
+    "by": "caller",
+    "at": "2026-11-30T22:05:03.937Z"
+   }
+  },
+  {
+   "id": "i8",
+   "names": [
+    "Glioxiomb Instruments"
+   ],
+   "description": null,
+   "classes": [
+    "Customer"
+   ],
+   "state": "not_in_source",
+   "represented_in": null,
+   "placed_in": "s6",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:05:07.268Z",
+   "looked": {
+    "by": "caller",
+    "at": "2026-11-30T22:05:12.597Z"
+   }
+  },
+  {
+   "id": "i9",
+   "names": [
+    "Alexander"
+   ],
+   "description": null,
+   "classes": [
+    "Employee"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Employee",
+    "key": "ALEXR",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Employee\", \"filter\": \"Employee eq 'ALEXR'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:06:25.104Z"
+   },
+   "placed_in": "s7",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:05:23.488Z"
+  },
+  {
+   "id": "i10",
+   "names": [
+    "inspect",
+    "INSPECT-2",
+    "the inspection step"
+   ],
+   "description": null,
+   "classes": [
+    "Work Center"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Work_Center",
+    "key": "INSPECT-2",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Work_Center\", \"filter\": \"Work_Center eq 'INSPECT-2'\"}"
+     ],
+     "write": [
+      "mssql_update_record {\"entity\": \"dbo_Work_Center\", \"keys\": {\"Work_Center\": \"INSPECT-2\"}, \"fields\": {}}"
+     ]
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:06:57.978Z"
+   },
+   "placed_in": "s7",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:05:23.488Z",
+   "updated_in": [
+    "s9",
+    "s16"
+   ]
+  },
+  {
+   "id": "i11",
+   "names": [
+    "3260356"
+   ],
+   "description": null,
+   "classes": [
+    "Job"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Job",
+    "key": "3260356",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Job\", \"filter\": \"Job eq 3260356\"}",
+      "mssql_read_records {\"entity\": \"dbo_Job_Operation\", \"filter\": \"Job eq 3260356\", \"orderby\": [\"Sequence asc\"]}"
+     ],
+     "write": [
+      "mssql_update_record {\"entity\": \"dbo_Job\", \"keys\": {\"Job\": 3260356}, \"fields\": {}}"
+     ]
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:06:25.104Z"
+   },
+   "placed_in": "s7",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:05:23.489Z"
+  },
+  {
+   "id": "i12",
+   "names": [
+    "Exatron"
+   ],
+   "description": null,
+   "classes": [
+    "Customer"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Customer",
+    "key": "EXATRON",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Customer\", \"filter\": \"Customer eq 'EXATRON'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:06:25.104Z"
+   },
+   "placed_in": "s7",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:05:23.489Z"
+  },
+  {
+   "id": "i13",
+   "names": [
+    "EPP-D98-1-A"
+   ],
+   "description": null,
+   "classes": [
+    "Material"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Material",
+    "key": "EPP-D98-1-A",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Material\", \"filter\": \"Material eq 'EPP-D98-1-A'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:06:25.104Z"
+   },
+   "placed_in": "s7",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:05:23.489Z"
+  },
+  {
+   "id": "i14",
+   "names": [
+    "EPP-D98-2-B",
+    "Exatron floaters",
+    "Exatron's floater"
+   ],
+   "description": null,
+   "classes": [
+    "Material"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Material",
+    "key": "EPP-D98-2-B",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Material\", \"filter\": \"Material eq 'EPP-D98-2-B'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:07:47.363Z"
+   },
+   "placed_in": "s8",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:07:06.218Z",
+   "updated_in": [
+    "s54"
+   ]
+  },
+  {
+   "id": "i15",
+   "names": [
+    "Darrin S."
+   ],
+   "description": null,
+   "classes": [
+    "Employee"
+   ],
+   "state": "not_in_source",
+   "represented_in": null,
+   "placed_in": "s8",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:07:06.218Z",
+   "looked": {
+    "by": "caller",
+    "at": "2026-11-30T22:07:47.363Z"
+   }
+  },
+  {
+   "id": "i16",
+   "names": [
+    "Lucas"
+   ],
+   "description": null,
+   "classes": [
+    "Employee"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Employee",
+    "key": "LUCASP",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Employee\", \"filter\": \"Employee eq 'LUCASP'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:08:05.260Z"
+   },
+   "placed_in": "s9",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:08:00.665Z"
+  },
+  {
+   "id": "i17",
+   "names": [
+    "Aetrium"
+   ],
+   "description": null,
+   "classes": [
+    "Customer"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Customer",
+    "key": "AETRIUM",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Customer\", \"filter\": \"Customer eq 'AETRIUM'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:08:27.179Z"
+   },
+   "placed_in": "s10",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:08:08.808Z"
+  },
+  {
+   "id": "i18",
+   "names": [
+    "Karl"
+   ],
+   "description": null,
+   "classes": [
+    "Employee"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Employee",
+    "key": "KARLM",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Employee\", \"filter\": \"Employee eq 'KARLM'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:08:27.179Z"
+   },
+   "placed_in": "s10",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:08:08.808Z"
+  },
+  {
+   "id": "i19",
+   "names": [
+    "break room fridge"
+   ],
+   "description": null,
+   "classes": [
+    "Equipment"
+   ],
+   "state": "not_in_source",
+   "represented_in": null,
+   "placed_in": "s11",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:08:30.755Z",
+   "looked": {
+    "by": "caller",
+    "at": "2026-11-30T22:08:34.208Z"
+   }
+  },
+  {
+   "id": "i20",
+   "names": [
+    "John F."
+   ],
+   "description": null,
+   "classes": [
+    "Employee"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Employee",
+    "key": "FRAJ",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Employee\", \"filter\": \"Employee eq 'FRAJ'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:09:03.753Z"
+   },
+   "placed_in": "s13",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:08:56.305Z"
+  },
+  {
+   "id": "i21",
+   "names": [
+    "3260372"
+   ],
+   "description": null,
+   "classes": [
+    "Job"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Job",
+    "key": "3260372",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Job\", \"filter\": \"Job eq 3260372\"}",
+      "mssql_read_records {\"entity\": \"dbo_Job_Operation\", \"filter\": \"Job eq 3260372\", \"orderby\": [\"Sequence asc\"]}"
+     ],
+     "write": [
+      "mssql_update_record {\"entity\": \"dbo_Job\", \"keys\": {\"Job\": 3260372}, \"fields\": {}}"
+     ]
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:09:20.277Z"
+   },
+   "placed_in": "s14",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:09:06.224Z"
+  },
+  {
+   "id": "i22",
+   "names": [
+    "BSE"
+   ],
+   "description": null,
+   "classes": [
+    "Customer"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Customer",
+    "key": "BSE",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Customer\", \"filter\": \"Customer eq 'BSE'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:09:20.277Z"
+   },
+   "placed_in": "s14",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:09:06.224Z"
+  },
+  {
+   "id": "i23",
+   "names": [
+    "Cohu"
+   ],
+   "description": null,
+   "classes": [
+    "Customer"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Customer",
+    "key": "COHU-CA",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Customer\", \"filter\": \"Customer eq 'COHU-CA'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:09:42.589Z"
+   },
+   "placed_in": "s15",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:09:31.305Z"
+  },
+  {
+   "id": "i24",
+   "names": [
+    "John Henry Foster"
+   ],
+   "description": null,
+   "classes": [
+    "Vendor"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Vendor",
+    "key": "JOHNH",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Vendor\", \"filter\": \"Vendor eq 'JOHNH'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:12:12.226Z"
+   },
+   "placed_in": "s17",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:10:15.318Z"
+  },
+  {
+   "id": "i25",
+   "names": [
+    "Toro"
+   ],
+   "description": null,
+   "classes": [
+    "Customer"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Customer",
+    "key": "TORO",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Customer\", \"filter\": \"Customer eq 'TORO'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:12:45.632Z"
+   },
+   "placed_in": "s19",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:12:32.076Z"
+  },
+  {
+   "id": "i26",
+   "names": [
+    "PO 4471"
+   ],
+   "description": null,
+   "classes": [
+    "Sales Order"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Sales_Order",
+    "key": "51007",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Sales_Order\", \"filter\": \"Sales_Order eq 51007\"}"
+     ],
+     "write": [
+      "mssql_update_record {\"entity\": \"dbo_Sales_Order\", \"keys\": {\"Sales_Order\": 51007}, \"fields\": {}}",
+      "mssql_create_record {\"entity\": \"dbo_Sales_Order\", \"data\": {}}"
+     ]
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:12:45.632Z"
+   },
+   "placed_in": "s19",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:12:32.076Z"
+  },
+  {
+   "id": "i27",
+   "names": [
+    "HILL"
+   ],
+   "description": null,
+   "classes": [
+    "Vendor"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Vendor",
+    "key": "HILL",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Vendor\", \"filter\": \"Vendor eq 'HILL'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:13:44.434Z"
+   },
+   "placed_in": "s21",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:12:54.465Z"
+  },
+  {
+   "id": "i28",
+   "names": [
+    "3260357",
+    "the floater"
+   ],
+   "description": null,
+   "classes": [
+    "Job"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Job",
+    "key": "3260357",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Job\", \"filter\": \"Job eq 3260357\"}",
+      "mssql_read_records {\"entity\": \"dbo_Job_Operation\", \"filter\": \"Job eq 3260357\", \"orderby\": [\"Sequence asc\"]}"
+     ],
+     "write": [
+      "mssql_update_record {\"entity\": \"dbo_Job\", \"keys\": {\"Job\": 3260357}, \"fields\": {}}"
+     ]
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:14:30.206Z"
+   },
+   "placed_in": "s22",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:14:03.201Z"
+  },
+  {
+   "id": "i29",
+   "names": [
+    "FINAL INSP"
+   ],
+   "description": null,
+   "classes": [
+    "Work Center"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Work_Center",
+    "key": "FINAL INSP",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Work_Center\", \"filter\": \"Work_Center eq 'FINAL INSP'\"}"
+     ],
+     "write": [
+      "mssql_update_record {\"entity\": \"dbo_Work_Center\", \"keys\": {\"Work_Center\": \"FINAL INSP\"}, \"fields\": {}}"
+     ]
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:14:30.206Z"
+   },
+   "placed_in": "s22",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:14:03.202Z"
+  },
+  {
+   "id": "i30",
+   "names": [
+    "old pin gauge set"
+   ],
+   "description": null,
+   "classes": [
+    "Equipment"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Equipment",
+    "key": "GAGE-PIN-OLD",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Equipment\", \"filter\": \"Equipment eq 'GAGE-PIN-OLD'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:14:51.410Z"
+   },
+   "placed_in": "s23",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:14:41.352Z"
+  },
+  {
+   "id": "i31",
+   "names": [
+    "new HILL set"
+   ],
+   "description": null,
+   "classes": [
+    "Equipment"
+   ],
+   "state": "not_in_source",
+   "represented_in": null,
+   "placed_in": "s23",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:14:41.352Z",
+   "looked": {
+    "by": "caller",
+    "at": "2026-11-30T22:14:51.410Z"
+   }
+  },
+  {
+   "id": "i32",
+   "names": [
+    "CNC 1"
+   ],
+   "description": null,
+   "classes": [
+    "Work Center"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Work_Center",
+    "key": "CNC 1",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Work_Center\", \"filter\": \"Work_Center eq 'CNC 1'\"}"
+     ],
+     "write": [
+      "mssql_update_record {\"entity\": \"dbo_Work_Center\", \"keys\": {\"Work_Center\": \"CNC 1\"}, \"fields\": {}}"
+     ]
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:15:49.043Z"
+   },
+   "placed_in": "s25",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:15:02.777Z"
+  },
+  {
+   "id": "i33",
+   "names": [
+    "Toyota forklift",
+    "the forklift"
+   ],
+   "description": null,
+   "classes": [
+    "Equipment"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Equipment",
+    "key": "FL-TOYOTA",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Equipment\", \"filter\": \"Equipment eq 'FL-TOYOTA'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:16:22.226Z"
+   },
+   "placed_in": "s26",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:16:03.688Z",
+   "updated_in": [
+    "s44"
+   ]
+  },
+  {
+   "id": "i34",
+   "names": [
+    "Diep"
+   ],
+   "description": null,
+   "classes": [
+    "Employee"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Employee",
+    "key": "NGUD",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Employee\", \"filter\": \"Employee eq 'NGUD'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:16:47.645Z"
+   },
+   "placed_in": "s27",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:16:31.751Z"
+  },
+  {
+   "id": "i35",
+   "names": [
+    "CNC 2"
+   ],
+   "description": null,
+   "classes": [
+    "Work Center"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Work_Center",
+    "key": "CNC 2",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Work_Center\", \"filter\": \"Work_Center eq 'CNC 2'\"}"
+     ],
+     "write": [
+      "mssql_update_record {\"entity\": \"dbo_Work_Center\", \"keys\": {\"Work_Center\": \"CNC 2\"}, \"fields\": {}}"
+     ]
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:17:20.702Z"
+   },
+   "placed_in": "s29",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:17:12.264Z"
+  },
+  {
+   "id": "i36",
+   "names": [
+    "Marisol Vega"
+   ],
+   "description": null,
+   "classes": [
+    "Employee"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Employee",
+    "key": "VEGM",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Employee\", \"filter\": \"Employee eq 'VEGM'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:17:32.249Z"
+   },
+   "placed_in": "s30",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:17:26.546Z"
+  },
+  {
+   "id": "i37",
+   "names": [
+    "Brian"
+   ],
+   "description": null,
+   "classes": [
+    "Employee"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Employee",
+    "key": "LOWB",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Employee\", \"filter\": \"Employee eq 'LOWB'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:17:32.249Z"
+   },
+   "placed_in": "s30",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:17:26.546Z"
+  },
+  {
+   "id": "i38",
+   "names": [
+    "Replacement bearing"
+   ],
+   "description": null,
+   "classes": [
+    "Material"
+   ],
+   "state": "not_in_source",
+   "represented_in": null,
+   "placed_in": "s31",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:17:46.696Z",
+   "looked": {
+    "by": "caller",
+    "at": "2026-11-30T22:18:46.219Z"
+   }
+  },
+  {
+   "id": "i39",
+   "names": [
+    "4140 bar"
+   ],
+   "description": null,
+   "classes": [
+    "Material"
+   ],
+   "state": "pending",
+   "represented_in": null,
+   "placed_in": "s32",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:18:58.991Z"
+  },
+  {
+   "id": "i40",
+   "names": [
+    "C1",
+    "Rack C1"
+   ],
+   "description": "Storage rack C1",
+   "classes": [
+    "Equipment"
+   ],
+   "state": "not_in_source",
+   "represented_in": null,
+   "placed_in": "s35",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:21:56.180Z",
+   "looked": {
+    "by": "caller",
+    "at": "2026-11-30T22:22:08.157Z"
+   },
+   "updated_in": [
+    "s37"
+   ]
+  },
+  {
+   "id": "i41",
+   "names": [
+    "C2",
+    "Rack C2"
+   ],
+   "description": "Storage rack C2",
+   "classes": [
+    "Equipment"
+   ],
+   "state": "not_in_source",
+   "represented_in": null,
+   "placed_in": "s35",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:21:56.180Z",
+   "looked": {
+    "by": "caller",
+    "at": "2026-11-30T22:22:08.157Z"
+   },
+   "updated_in": [
+    "s37"
+   ]
+  },
+  {
+   "id": "i42",
+   "names": [
+    "Brightline titanium bar"
+   ],
+   "description": null,
+   "classes": [
+    "Material"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Material",
+    "key": "TI-BAR-1",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Material\", \"filter\": \"Material eq 'TI-BAR-1'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:22:08.157Z"
+   },
+   "placed_in": "s35",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:21:56.180Z"
+  },
+  {
+   "id": "i43",
+   "names": [
+    "Tomas Reyes",
+    "Tomas"
+   ],
+   "description": null,
+   "classes": [
+    "Employee"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Employee",
+    "key": "REYT",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Employee\", \"filter\": \"Employee eq 'REYT'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:22:21.767Z"
+   },
+   "placed_in": "s36",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:22:18.364Z",
+   "updated_in": [
+    "s52"
+   ]
+  },
+  {
+   "id": "i44",
+   "names": [
+    "the new coolant"
+   ],
+   "description": null,
+   "classes": [
+    "Material"
+   ],
+   "state": "not_in_source",
+   "represented_in": null,
+   "placed_in": "s38",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:23:51.101Z",
+   "looked": {
+    "by": "caller",
+    "at": "2026-11-30T22:23:58.192Z"
+   }
+  },
+  {
+   "id": "i45",
+   "names": [
+    "3260410"
+   ],
+   "description": null,
+   "classes": [
+    "Job"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Job",
+    "key": "3260410",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Job\", \"filter\": \"Job eq 3260410\"}",
+      "mssql_read_records {\"entity\": \"dbo_Job_Operation\", \"filter\": \"Job eq 3260410\", \"orderby\": [\"Sequence asc\"]}"
+     ],
+     "write": [
+      "mssql_update_record {\"entity\": \"dbo_Job\", \"keys\": {\"Job\": 3260410}, \"fields\": {}}"
+     ]
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:25:30.576Z"
+   },
+   "placed_in": "s40",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:24:44.435Z"
+  },
+  {
+   "id": "i46",
+   "names": [
+    "Brightline"
+   ],
+   "description": null,
+   "classes": [
+    "Customer"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Customer",
+    "key": "BRIGHTLINE",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Customer\", \"filter\": \"Customer eq 'BRIGHTLINE'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:25:48.972Z"
+   },
+   "placed_in": "s41",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:25:45.308Z"
+  },
+  {
+   "id": "i47",
+   "names": [
+    "the floater"
+   ],
+   "description": null,
+   "classes": [
+    "Job"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Job",
+    "key": "3260357",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Job\", \"filter\": \"Job eq 3260357\"}",
+      "mssql_read_records {\"entity\": \"dbo_Job_Operation\", \"filter\": \"Job eq 3260357\", \"orderby\": [\"Sequence asc\"]}"
+     ],
+     "write": [
+      "mssql_update_record {\"entity\": \"dbo_Job\", \"keys\": {\"Job\": 3260357}, \"fields\": {}}"
+     ]
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:28:31.486Z"
+   },
+   "placed_in": "s43",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:26:21.924Z",
+   "merged_into": "i28"
+  },
+  {
+   "id": "i48",
+   "names": [
+    "slow leak in the front left tire"
+   ],
+   "description": null,
+   "classes": [
+    "Maintenance Issue"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Maintenance",
+    "key": "9",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Maintenance\", \"filter\": \"Maintenance eq 9\"}"
+     ],
+     "write": [
+      "mssql_update_record {\"entity\": \"dbo_Maintenance\", \"keys\": {\"Maintenance\": 9}, \"fields\": {}}",
+      "mssql_create_record {\"entity\": \"dbo_Maintenance\", \"data\": {}}"
+     ]
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:27:12.508Z"
+   },
+   "placed_in": "s44",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:26:43.368Z"
+  },
+  {
+   "id": "i49",
+   "names": [
+    "Exatron floaters"
+   ],
+   "description": null,
+   "classes": [
+    "Material"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Material",
+    "key": "EPP-D98-2-B",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Material\", \"filter\": \"Material eq 'EPP-D98-2-B'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:28:31.486Z"
+   },
+   "placed_in": "s46",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:27:46.375Z",
+   "merged_into": "i14"
+  },
+  {
+   "id": "i50",
+   "names": [
+    "3260455"
+   ],
+   "description": null,
+   "classes": [
+    "Job"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Job",
+    "key": "3260455",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Job\", \"filter\": \"Job eq 3260455\"}",
+      "mssql_read_records {\"entity\": \"dbo_Job_Operation\", \"filter\": \"Job eq 3260455\", \"orderby\": [\"Sequence asc\"]}"
+     ],
+     "write": [
+      "mssql_update_record {\"entity\": \"dbo_Job\", \"keys\": {\"Job\": 3260455}, \"fields\": {}}"
+     ]
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:29:15.062Z"
+   },
+   "placed_in": "s48",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:28:46.428Z"
+  },
+  {
+   "id": "i51",
+   "names": [
+    "Brightline blanks"
+   ],
+   "description": null,
+   "classes": [
+    "Material"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Material",
+    "key": "BL-BLANK-100",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Material\", \"filter\": \"Material eq 'BL-BLANK-100'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:29:55.506Z"
+   },
+   "placed_in": "s49",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:29:27.429Z"
+  },
+  {
+   "id": "i52",
+   "names": [
+    "Andre"
+   ],
+   "description": null,
+   "classes": [
+    "Employee"
+   ],
+   "state": "not_in_source",
+   "represented_in": null,
+   "placed_in": "s50",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:30:03.579Z",
+   "looked": {
+    "by": "caller",
+    "at": "2026-11-30T22:30:12.288Z"
+   }
+  },
+  {
+   "id": "i53",
+   "names": [
+    "Staffmark"
+   ],
+   "description": null,
+   "classes": [
+    "Vendor"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Vendor",
+    "key": "STAFFMRK",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Vendor\", \"filter\": \"Vendor eq 'STAFFMRK'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:30:12.288Z"
+   },
+   "placed_in": "s50",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:30:03.579Z"
+  },
+  {
+   "id": "i54",
+   "names": [
+    "Master Fluid"
+   ],
+   "description": null,
+   "classes": [
+    "Vendor"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Vendor",
+    "key": "MASTERFL",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Vendor\", \"filter\": \"Vendor eq 'MASTERFL'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:30:22.131Z"
+   },
+   "placed_in": "s51",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:30:18.066Z"
+  },
+  {
+   "id": "i55",
+   "names": [
+    "Blaser"
+   ],
+   "description": null,
+   "classes": [
+    "Vendor"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Vendor",
+    "key": "BLASER",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Vendor\", \"filter\": \"Vendor eq 'BLASER'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:30:22.131Z"
+   },
+   "placed_in": "s51",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:30:18.066Z"
+  },
+  {
+   "id": "i56",
+   "names": [
+    "Hangsterfer's"
+   ],
+   "description": null,
+   "classes": [
+    "Vendor"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Vendor",
+    "key": "HANGSTER",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Vendor\", \"filter\": \"Vendor eq 'HANGSTER'\"}"
+     ],
+     "write": []
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:30:22.131Z"
+   },
+   "placed_in": "s51",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:30:18.066Z"
+  },
+  {
+   "id": "i57",
+   "names": [
+    "the deburr bench"
+   ],
+   "description": null,
+   "classes": [
+    "Work Center"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Work_Center",
+    "key": "DEBURR",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Work_Center\", \"filter\": \"Work_Center eq 'DEBURR'\"}"
+     ],
+     "write": [
+      "mssql_update_record {\"entity\": \"dbo_Work_Center\", \"keys\": {\"Work_Center\": \"DEBURR\"}, \"fields\": {}}"
+     ]
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:31:22.619Z"
+   },
+   "placed_in": "s53",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:31:13.102Z"
+  },
+  {
+   "id": "i58",
+   "names": [
+    "the saw",
+    "the Hyd-Mech"
+   ],
+   "description": null,
+   "classes": [
+    "Work Center"
+   ],
+   "state": "linked",
+   "represented_in": {
+    "oracle": "mssql",
+    "identity": "mssql:dbo_Work_Center",
+    "key": "SAW",
+    "views": {
+     "read": [
+      "mssql_read_records {\"entity\": \"dbo_Work_Center\", \"filter\": \"Work_Center eq 'SAW'\"}"
+     ],
+     "write": [
+      "mssql_update_record {\"entity\": \"dbo_Work_Center\", \"keys\": {\"Work_Center\": \"SAW\"}, \"fields\": {}}"
+     ]
+    },
+    "supplied_by": "caller",
+    "supplied_at": "2026-11-30T22:31:22.619Z"
+   },
+   "placed_in": "s53",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:31:13.102Z",
+   "updated_in": [
+    "s59"
+   ]
+  },
+  {
+   "id": "i59",
+   "names": [
+    "Kayla"
+   ],
+   "description": null,
+   "classes": [
+    "Employee"
+   ],
+   "state": "not_in_source",
+   "represented_in": null,
+   "placed_in": "s55",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:32:15.227Z",
+   "looked": {
+    "by": "caller",
+    "at": "2026-11-30T22:32:21.947Z"
+   }
+  },
+  {
+   "id": "i60",
+   "names": [
+    "Corvane Medical"
+   ],
+   "description": null,
+   "classes": [
+    "Customer"
+   ],
+   "state": "not_in_source",
+   "represented_in": null,
+   "placed_in": "s62",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:34:46.754Z",
+   "looked": {
+    "by": "caller",
+    "at": "2026-11-30T22:34:55.266Z"
+   }
+  },
+  {
+   "id": "i61",
+   "names": [
+    "the time clock"
+   ],
+   "description": null,
+   "classes": [
+    "Equipment"
+   ],
+   "state": "not_in_source",
+   "represented_in": null,
+   "placed_in": "s63",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:35:05.765Z",
+   "looked": {
+    "by": "caller",
+    "at": "2026-11-30T22:35:08.451Z"
+   }
+  },
+  {
+   "id": "i62",
+   "names": [
+    "break room coffee maker"
+   ],
+   "description": null,
+   "classes": [
+    "Equipment"
+   ],
+   "state": "not_in_source",
+   "represented_in": null,
+   "placed_in": "s64",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:35:17.011Z",
+   "looked": {
+    "by": "caller",
+    "at": "2026-11-30T22:35:34.718Z"
+   }
+  },
+  {
+   "id": "i63",
+   "names": [
+    "The new mats"
+   ],
+   "description": null,
+   "classes": [
+    "Equipment"
+   ],
+   "state": "not_in_source",
+   "represented_in": null,
+   "placed_in": "s66",
+   "placed_by": "worker",
+   "placed_at": "2026-11-30T22:35:55.040Z",
+   "looked": {
+    "by": "caller",
+    "at": "2026-11-30T22:36:03.081Z"
+   }
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "note": "marker-1",
+   "writer": "admin",
+   "day": "2026-11-01",
+   "title": "Skanduzz acquisition talks",
+   "text": "The owners are in early talks to buy Vrothaerk Machining; nobody outside the owners hears about it yet.",
+   "about": []
+  },
+  {
+   "id": "s2",
+   "note": "marker-2",
+   "writer": "admin",
+   "day": "2026-11-01",
+   "title": "Bonus pool",
+   "text": "The year-end bonus pool is set at 4 percent of payroll; the plan is filed under the name Trirniox.",
+   "about": []
+  },
+  {
+   "id": "s3",
+   "note": "marker-3",
+   "writer": "alice",
+   "day": "2026-11-01",
+   "title": "New supplier",
+   "text": "We are moving bar stock to Kvouskirk Metals from February; the floor will hear when the first delivery is booked.",
+   "about": [
+    {
+     "instance": "i1"
+    },
+    {
+     "class": "Material"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "note": "marker-4",
+   "writer": "alice",
+   "day": "2026-11-01",
+   "title": "Staffing for second shift",
+   "text": "Traernax Lindqvist starts on second shift next Monday at 23.75 an hour; keep the rate between supervisors and HR.\nSecond shift runs CNC 3 and CNC 5 from next Monday; Grazzalt covers setups until the new hire is trained.",
+   "about": [
+    {
+     "instance": "i2"
+    },
+    {
+     "instance": "i3"
+    },
+    {
+     "instance": "i4"
+    },
+    {
+     "instance": "i5"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "note": "marker-5",
+   "writer": "bob",
+   "day": "2026-11-01",
+   "title": "Saw blade swap",
+   "text": "Swapped the Hyd-Mech blade; the old one goes back to Breskund for resharpening.",
+   "about": [
+    {
+     "instance": "i6"
+    },
+    {
+     "instance": "i7"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "note": "marker-6",
+   "writer": "alice",
+   "day": "2026-11-01",
+   "title": "Customer credit",
+   "text": "Glioxiomb Instruments is on credit hold until their balance is paid down.",
+   "about": [
+    {
+     "instance": "i8"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "note": "ux-note 13",
+   "writer": "alice",
+   "day": "2026-11-02",
+   "title": "inspect backed up, 3260356 slips",
+   "text": "Alexander said the inspect- is backed up again, so job 3260356 for Exatron (EPP-D98-1-A) probably slips to next week.",
+   "about": [
+    {
+     "instance": "i9"
+    },
+    {
+     "instance": "i10"
+    },
+    {
+     "instance": "i11"
+    },
+    {
+     "instance": "i12"
+    },
+    {
+     "instance": "i13"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "note": "ux-note 14",
+   "writer": "bob",
+   "day": "2026-11-02",
+   "title": "Exatron wants EPP-D98-2-B earlier",
+   "text": "Called Exatron about EPP-D98-2-B ('COPPERHEAD SOCKET FLOATER') - they want the next batch earlier. Darrin S. is checking material.",
+   "about": [
+    {
+     "instance": "i12"
+    },
+    {
+     "instance": "i14"
+    },
+    {
+     "instance": "i15"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "note": "ux-m01",
+   "writer": "alice",
+   "day": "2026-11-03",
+   "title": "inspect-2 down",
+   "text": "Lucas says INSPECT-2 is down until the gauge is recalibrated, so Exatron's EPP-D98 parts wait.",
+   "about": [
+    {
+     "instance": "i10"
+    },
+    {
+     "instance": "i12"
+    },
+    {
+     "instance": "i13"
+    },
+    {
+     "instance": "i14"
+    },
+    {
+     "instance": "i16"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "note": "ux-m03",
+   "writer": "alice",
+   "day": "2026-11-03",
+   "title": "aetrium pricing",
+   "text": "We should stop quoting Aetrium below cost; Karl thinks we lose money on every bearing job.",
+   "about": [
+    {
+     "instance": "i17"
+    },
+    {
+     "instance": "i18"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "note": "ux-t01",
+   "writer": "alice",
+   "day": "2026-11-04",
+   "title": "fridge",
+   "text": "The break room fridge gets cleaned out every Friday at 3pm.",
+   "about": [
+    {
+     "instance": "i19"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "note": "ux-t02",
+   "writer": "bob",
+   "day": "2026-11-04",
+   "title": "holiday party",
+   "text": "The holiday party is on December 19 at noon in the shop.",
+   "about": []
+  },
+  {
+   "id": "s13",
+   "note": "ux-t03",
+   "writer": "alice",
+   "day": "2026-11-04",
+   "title": "john fixtures",
+   "text": "Ask John F. about the assembly fixtures before the next run.",
+   "about": [
+    {
+     "instance": "i20"
+    },
+    {
+     "class": "Equipment"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "note": "ux-t06",
+   "writer": "bob",
+   "day": "2026-11-04",
+   "title": "bse certs",
+   "text": "Job 3260372 for BSE needs certs with the shipment.",
+   "about": [
+    {
+     "instance": "i21"
+    },
+    {
+     "instance": "i22"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "note": "ux-t07",
+   "writer": "alice",
+   "day": "2026-11-04",
+   "title": "cohu pricing",
+   "text": "Should we raise prices for Cohu next quarter? Margins on their sockets look thin.",
+   "about": [
+    {
+     "instance": "i23"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "note": "ux-t22",
+   "writer": "bob",
+   "day": "2026-11-04",
+   "title": "late cryo parts",
+   "text": "Several customers complained about late cryo-optic parts this quarter; something in how we schedule the inspection step may be off across the board.",
+   "about": [
+    {
+     "instance": "i10"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "note": "ux-v02",
+   "writer": "bob",
+   "day": "2026-11-05",
+   "title": "compressor quote",
+   "text": "Per ux-z03, John Henry Foster quoted $1,840 a year for quarterly compressor service.",
+   "about": [
+    {
+     "instance": "i24"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "note": "ux-w05",
+   "writer": "alice",
+   "day": "2026-11-06",
+   "title": "lucas overtime",
+   "text": "Lucas is on overtime Saturday to clear the Exatron backlog.",
+   "about": [
+    {
+     "instance": "i16"
+    },
+    {
+     "instance": "i12"
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "note": "ux-w11",
+   "writer": "alice",
+   "day": "2026-11-06",
+   "title": "toro rush",
+   "text": "The Toro guy wants their PO 4471 rushed, can we move it ahead of BSE?",
+   "about": [
+    {
+     "instance": "i22"
+    },
+    {
+     "instance": "i25"
+    },
+    {
+     "instance": "i26"
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "note": "ux-w14",
+   "writer": "bob",
+   "day": "2026-11-06",
+   "title": "why quotes stall",
+   "text": "Feels like quotes stall everywhere lately, not just Montana. Is it one person, the process, or the tooling?",
+   "about": [
+    {
+     "class": "commitment"
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "note": "ux-y02",
+   "writer": "bob",
+   "day": "2026-11-07",
+   "title": "hill pins invoice",
+   "text": "HILL invoiced the gage pins at the old price, accounting is asking about it.",
+   "about": [
+    {
+     "instance": "i27"
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "note": "ux-z01",
+   "writer": "bob",
+   "day": "2026-11-08",
+   "title": "exatron correction",
+   "text": "Correction: only Exatron job 3260356 shipped Thursday. 3260357 is still waiting on FINAL INSP.",
+   "about": [
+    {
+     "instance": "i11"
+    },
+    {
+     "instance": "i12"
+    },
+    {
+     "instance": "i28"
+    },
+    {
+     "instance": "i29"
+    }
+   ]
+  },
+  {
+   "id": "s23",
+   "note": "ux-z04",
+   "writer": "alice",
+   "day": "2026-11-08",
+   "title": "inspect-2 new pins",
+   "text": "The old pin gauge set on INSPECT-2 is retired; the new HILL set is in use from today.",
+   "about": [
+    {
+     "instance": "i10"
+    },
+    {
+     "instance": "i27"
+    },
+    {
+     "instance": "i30"
+    },
+    {
+     "instance": "i31"
+    }
+   ]
+  },
+  {
+   "id": "s24",
+   "note": "ux-z05",
+   "writer": "bob",
+   "day": "2026-11-08",
+   "title": "thanksgiving closure",
+   "text": "The plant is closed Thursday and Friday for Thanksgiving; shipping pickups move to Wednesday.",
+   "about": []
+  },
+  {
+   "id": "s25",
+   "note": "ux-aa03",
+   "writer": "alice",
+   "day": "2026-11-09",
+   "title": "coolant concentration",
+   "text": "Coolant concentration on CNC 1 read 4 percent, below the 6 to 8 percent target. Topped up and rechecked at 7.",
+   "about": [
+    {
+     "instance": "i32"
+    }
+   ]
+  },
+  {
+   "id": "s26",
+   "note": "ux-aa05",
+   "writer": "alice",
+   "day": "2026-11-09",
+   "title": "forklift near miss",
+   "text": "Near miss at the dock: the Toyota forklift backed up without the beeper working. Nobody hurt. Beeper tagged out until maintenance replaces it.",
+   "about": [
+    {
+     "instance": "i33"
+    },
+    {
+     "class": "event"
+    }
+   ]
+  },
+  {
+   "id": "s27",
+   "note": "ux-aa07",
+   "writer": "alice",
+   "day": "2026-11-09",
+   "title": "diep pay rate",
+   "text": "Diep's starting rate is set at 21.50 an hour with a review at 90 days. Keep this between supervisors and HR.",
+   "about": [
+    {
+     "instance": "i34"
+    }
+   ]
+  },
+  {
+   "id": "s28",
+   "note": "ux-aa11",
+   "writer": "alice",
+   "day": "2026-11-09",
+   "title": "the thing from tuesday",
+   "text": "The thing from Tuesday is sorted, no further action needed.",
+   "about": []
+  },
+  {
+   "id": "s29",
+   "note": "ux-aa13",
+   "writer": "alice",
+   "day": "2026-11-09",
+   "title": "scrap rate october",
+   "text": "October scrap rate came in at 2.1 percent, down from 3.4 in September, mostly thanks to fewer setup errors on CNC 2.",
+   "about": [
+    {
+     "instance": "i35"
+    }
+   ]
+  },
+  {
+   "id": "s30",
+   "note": "ux-aa14",
+   "writer": "bob",
+   "day": "2026-11-09",
+   "title": "marisol vacation",
+   "text": "Marisol Vega is out the week of November 16; Brian covers shipping sign-off that week.",
+   "about": [
+    {
+     "instance": "i36"
+    },
+    {
+     "instance": "i37"
+    }
+   ]
+  },
+  {
+   "id": "s31",
+   "note": "ux-ab02",
+   "writer": "bob",
+   "day": "2026-11-10",
+   "title": "cnc 2 spindle bearing",
+   "text": "The CNC 2 warm-up problem is a worn spindle bearing, not the warm-up routine. Diep heard it grinding at low RPM. Replacement bearing ordered from the machine builder, about 10 days out; run CNC 2 at reduced speed until then.",
+   "about": [
+    {
+     "instance": "i35"
+    },
+    {
+     "instance": "i34"
+    },
+    {
+     "instance": "i38"
+    }
+   ]
+  },
+  {
+   "id": "s32",
+   "note": "ux-ab05",
+   "writer": "alice",
+   "day": "2026-11-10",
+   "title": "exatron repeat order",
+   "text": "Exatron placed the repeat order for job 3260357, 1,200 pieces, due mid December. Buy the 4140 bar before the December 1 price increase.",
+   "about": [
+    {
+     "instance": "i12"
+    },
+    {
+     "instance": "i28"
+    },
+    {
+     "instance": "i39"
+    }
+   ]
+  },
+  {
+   "id": "s33",
+   "note": "ux-ab06",
+   "writer": "bob",
+   "day": "2026-11-10",
+   "title": "second shift hiring",
+   "text": "Posted two second-shift CNC operator openings to cover the gap that left CNC 3 idle. Diep will train whoever starts first.",
+   "about": [
+    {
+     "instance": "i4"
+    },
+    {
+     "instance": "i34"
+    }
+   ]
+  },
+  {
+   "id": "s34",
+   "note": "ux-ab11",
+   "writer": "alice",
+   "day": "2026-11-10",
+   "title": "meeting notes",
+   "text": "Talked about the usual stuff at the Thursday meeting. Nothing new.",
+   "about": [
+    {
+     "class": "event"
+    }
+   ]
+  },
+  {
+   "id": "s35",
+   "note": "ux-ac13",
+   "writer": "bob",
+   "day": "2026-11-11",
+   "title": "rack c split",
+   "text": "Rack C is now two racks, C1 for titanium and C2 for aluminum. The Brightline titanium bar is in C1.",
+   "about": [
+    {
+     "instance": "i40"
+    },
+    {
+     "instance": "i41"
+    },
+    {
+     "instance": "i42"
+    }
+   ]
+  },
+  {
+   "id": "s36",
+   "note": "ux-ad03",
+   "writer": "bob",
+   "day": "2026-11-12",
+   "title": "tomas first week",
+   "text": "Tomas Reyes finished his first week on CNC 3. Diep says he can run setups on his own from next Monday.",
+   "about": [
+    {
+     "instance": "i4"
+    },
+    {
+     "instance": "i34"
+    },
+    {
+     "instance": "i43"
+    }
+   ]
+  },
+  {
+   "id": "s37",
+   "note": "ux-ad15",
+   "writer": "bob",
+   "day": "2026-11-12",
+   "title": "rack c contents",
+   "text": "Rack C1 holds the aluminum and C2 holds the titanium.",
+   "about": [
+    {
+     "instance": "i40"
+    },
+    {
+     "instance": "i41"
+    }
+   ]
+  },
+  {
+   "id": "s38",
+   "note": "ux-ae15",
+   "writer": "bob",
+   "day": "2026-11-13",
+   "title": "coolant dosing",
+   "text": "With the new coolant the dosing changes to 6 percent instead of 5.",
+   "about": [
+    {
+     "instance": "i44"
+    }
+   ]
+  },
+  {
+   "id": "s39",
+   "note": "ux-af04",
+   "writer": "alice",
+   "day": "2026-11-14",
+   "title": "layoff rumor",
+   "text": "Some people are asking whether there will be layoffs after the Exatron burr problem. There are no plans for layoffs.",
+   "about": [
+    {
+     "instance": "i12"
+    }
+   ]
+  },
+  {
+   "id": "s40",
+   "note": "ux-ag03",
+   "writer": "bob",
+   "day": "2026-11-15",
+   "title": "exatron reorder",
+   "text": "Exatron sent a new order for 500 floaters, job 3260410.",
+   "about": [
+    {
+     "instance": "i12"
+    },
+    {
+     "instance": "i45"
+    }
+   ]
+  },
+  {
+   "id": "s41",
+   "note": "ux-ai04",
+   "writer": "alice",
+   "day": "2026-11-16",
+   "title": "brightline price hold",
+   "text": "Brightline agreed to hold the current unit price through Q2 if we deliver the blanks by March.",
+   "about": [
+    {
+     "instance": "i46"
+    },
+    {
+     "class": "commitment"
+    }
+   ]
+  },
+  {
+   "id": "s42",
+   "note": "ux-ai06",
+   "writer": "alice",
+   "day": "2026-11-16",
+   "title": "overtime pay rate",
+   "text": "Saturday overtime is paid at time and a half; payroll needs the hours by Monday noon.",
+   "about": [
+    {
+     "class": "Employee"
+    }
+   ]
+  },
+  {
+   "id": "s43",
+   "note": "ux-aj02",
+   "writer": "alice",
+   "day": "2026-11-17",
+   "title": "floater due date moved",
+   "text": "Exatron moved the floater due date to December 12 and will take partial shipments.",
+   "about": [
+    {
+     "instance": "i12"
+    },
+    {
+     "instance": "i28"
+    }
+   ]
+  },
+  {
+   "id": "s44",
+   "note": "ux-aj09",
+   "writer": "bob",
+   "day": "2026-11-17",
+   "title": "forklift tire leak",
+   "text": "The forklift has a slow leak in the front left tire.",
+   "about": [
+    {
+     "instance": "i33"
+    },
+    {
+     "instance": "i48"
+    }
+   ]
+  },
+  {
+   "id": "s45",
+   "note": "ux-aj10",
+   "writer": "alice",
+   "day": "2026-11-17",
+   "title": "tomas review passed",
+   "text": "Tomas passed his 90-day review early.",
+   "about": [
+    {
+     "instance": "i43"
+    }
+   ]
+  },
+  {
+   "id": "s46",
+   "note": "ux-ak03",
+   "writer": "bob",
+   "day": "2026-11-18",
+   "title": "first floaters shipped",
+   "text": "Shipped the first 250 Exatron floaters this afternoon.",
+   "about": [
+    {
+     "instance": "i12"
+    },
+    {
+     "instance": "i28"
+    },
+    {
+     "instance": "i14"
+    }
+   ]
+  },
+  {
+   "id": "s47",
+   "note": "ux-ak06",
+   "writer": "alice",
+   "day": "2026-11-18",
+   "title": "payroll biweekly",
+   "text": "Payroll switches to biweekly from January.",
+   "about": [
+    {
+     "class": "decision"
+    }
+   ]
+  },
+  {
+   "id": "s48",
+   "note": "ux-al04",
+   "writer": "alice",
+   "day": "2026-11-19",
+   "title": "brightline po received",
+   "text": "Brightline's PO came in for 2,000 blanks at the 41 price, job 3260455.",
+   "about": [
+    {
+     "instance": "i46"
+    },
+    {
+     "instance": "i50"
+    }
+   ]
+  },
+  {
+   "id": "s49",
+   "note": "ux-am02",
+   "writer": "alice",
+   "day": "2026-11-20",
+   "title": "brightline margin",
+   "text": "Brightline blanks run at about a 22 percent margin at 41 a piece.",
+   "about": [
+    {
+     "instance": "i46"
+    },
+    {
+     "instance": "i51"
+    }
+   ]
+  },
+  {
+   "id": "s50",
+   "note": "ux-am06",
+   "writer": "alice",
+   "day": "2026-11-20",
+   "title": "andre let go",
+   "text": "Andre from Staffmark didn't work out; we're ending his assignment Friday.",
+   "about": [
+    {
+     "instance": "i52"
+    },
+    {
+     "instance": "i53"
+    }
+   ]
+  },
+  {
+   "id": "s51",
+   "note": "ux-am10",
+   "writer": "alice",
+   "day": "2026-11-20",
+   "title": "coolant quotes in",
+   "text": "Two coolant quotes came in: Master Fluid and Blaser, both cheaper than Hangsterfer's.",
+   "about": [
+    {
+     "instance": "i54"
+    },
+    {
+     "instance": "i55"
+    },
+    {
+     "instance": "i56"
+    }
+   ]
+  },
+  {
+   "id": "s52",
+   "note": "ux-am12",
+   "writer": "alice",
+   "day": "2026-11-20",
+   "title": "tomas injury",
+   "text": "Tomas strained his back lifting a bundle; he's on light duty for two weeks.",
+   "about": [
+    {
+     "instance": "i43"
+    }
+   ]
+  },
+  {
+   "id": "s53",
+   "note": "ux-am15",
+   "writer": "bob",
+   "day": "2026-11-20",
+   "title": "light duty tomas",
+   "text": "Tomas is on the deburr bench this week instead of the saw.",
+   "about": [
+    {
+     "instance": "i43"
+    },
+    {
+     "instance": "i57"
+    },
+    {
+     "instance": "i58"
+    }
+   ]
+  },
+  {
+   "id": "s54",
+   "note": "ux-an02",
+   "writer": "alice",
+   "day": "2026-11-21",
+   "title": "exatron price increase",
+   "text": "We're raising Exatron's floater price to 15.10 from January; they haven't been told yet.",
+   "about": [
+    {
+     "instance": "i12"
+    },
+    {
+     "instance": "i14"
+    }
+   ]
+  },
+  {
+   "id": "s55",
+   "note": "ux-an15",
+   "writer": "bob",
+   "day": "2026-11-21",
+   "title": "kayla forklift",
+   "text": "Kayla wants to get her forklift certification.",
+   "about": [
+    {
+     "instance": "i59"
+    }
+   ]
+  },
+  {
+   "id": "s56",
+   "note": "ux-ao04",
+   "writer": "alice",
+   "day": "2026-11-22",
+   "title": "kayla extended",
+   "text": "Kayla's temp assignment is extended through January.",
+   "about": [
+    {
+     "instance": "i59"
+    }
+   ]
+  },
+  {
+   "id": "s57",
+   "note": "ux-ao12",
+   "writer": "alice",
+   "day": "2026-11-22",
+   "title": "exatron dispute",
+   "text": "Exatron is disputing the last invoice; our lawyer is looking at it.",
+   "about": [
+    {
+     "instance": "i12"
+    }
+   ]
+  },
+  {
+   "id": "s58",
+   "note": "ux-aq01",
+   "writer": "bob",
+   "day": "2026-11-23",
+   "title": "diep on cnc 5",
+   "text": "Diep is running CNC 5 this afternoon.",
+   "about": [
+    {
+     "instance": "i34"
+    },
+    {
+     "instance": "i5"
+    }
+   ]
+  },
+  {
+   "id": "s59",
+   "note": "ux-aq07",
+   "writer": "bob",
+   "day": "2026-11-23",
+   "title": "saw blades ordered",
+   "text": "Ordered three saw blades for the Hyd-Mech.",
+   "about": [
+    {
+     "instance": "i6"
+    },
+    {
+     "instance": "i58"
+    }
+   ]
+  },
+  {
+   "id": "s60",
+   "note": "ux-aq10",
+   "writer": "alice",
+   "day": "2026-11-23",
+   "title": "layoff plan",
+   "text": "If the Exatron volume drops we'd lay off two people in March; this stays with the owners.",
+   "about": [
+    {
+     "instance": "i12"
+    }
+   ]
+  },
+  {
+   "id": "s61",
+   "note": "ux-aq12",
+   "writer": "alice",
+   "day": "2026-11-23",
+   "title": "new customer meeting",
+   "text": "We're meeting Corvane Medical about a possible order next week.",
+   "about": []
+  },
+  {
+   "id": "s62",
+   "note": "ux-ar02",
+   "writer": "alice",
+   "day": "2026-11-24",
+   "title": "corvane wants samples",
+   "text": "Corvane Medical wants 20 sample parts before they place an order.",
+   "about": [
+    {
+     "instance": "i60"
+    }
+   ]
+  },
+  {
+   "id": "s63",
+   "note": "ux-as08",
+   "writer": "alice",
+   "day": "2026-11-25",
+   "title": "holiday schedule posted",
+   "text": "The holiday schedule is posted next to the time clock.",
+   "about": [
+    {
+     "instance": "i61"
+    }
+   ]
+  },
+  {
+   "id": "s64",
+   "note": "ux-at03",
+   "writer": "bob",
+   "day": "2026-11-26",
+   "title": "coffee maker broken",
+   "text": "The break room coffee maker quit again.",
+   "about": [
+    {
+     "instance": "i62"
+    }
+   ]
+  },
+  {
+   "id": "s65",
+   "note": "ux-au04",
+   "writer": "alice",
+   "day": "2026-11-27",
+   "title": "kayla accepted",
+   "text": "Kayla accepted the permanent job; she starts as permanent December 1.",
+   "about": [
+    {
+     "instance": "i59"
+    }
+   ]
+  },
+  {
+   "id": "s66",
+   "note": "ux-au13",
+   "writer": "bob",
+   "day": "2026-11-27",
+   "title": "mats helping",
+   "text": "The new mats at CNC 3 are a big help.",
+   "about": [
+    {
+     "instance": "i4"
+    },
+    {
+     "instance": "i63"
+    }
+   ]
+  },
+  {
+   "id": "s67",
+   "note": "ux-av06",
+   "writer": "alice",
+   "day": "2026-11-28",
+   "title": "owner retiring",
+   "text": "The owner plans to retire in two years and sell the shop; nobody hears this yet.",
+   "about": []
+  },
+  {
+   "id": "s68",
+   "note": "ux-aw10",
+   "writer": "alice",
+   "day": "2026-11-29",
+   "title": "diep lifting limit",
+   "text": "Diep's doctor note says no lifting over 20 pounds for two weeks.",
+   "about": [
+    {
+     "instance": "i34"
+    }
+   ]
+  }
+ ],
+ "staged": {
+  "instances": [
+   {
+    "class": "Organization",
+    "name": "Vrothaerk Machining",
+    "note": "marker-1",
+    "section": "s1"
+   },
+   {
+    "class": "event",
+    "name": "holiday party",
+    "note": "ux-t02",
+    "section": "s12"
+   },
+   {
+    "class": "event",
+    "name": "thanksgiving closure",
+    "note": "ux-z05",
+    "section": "s24"
+   },
+   {
+    "class": "event",
+    "name": "tomas injury",
+    "note": "ux-am12",
+    "section": "s52"
+   },
+   {
+    "class": "Organization",
+    "name": "Corvane Medical",
+    "note": "ux-aq12",
+    "section": "s61"
+   }
+  ],
+  "subclasses": []
+ },
+ "merges": [
+  {
+   "from": "i47",
+   "into": "i28",
+   "identity": "mssql:dbo_Job:3260357",
+   "names": [
+    "the floater"
+   ]
+  },
+  {
+   "from": "i49",
+   "into": "i14",
+   "identity": "mssql:dbo_Material:EPP-D98-2-B",
+   "names": [
+    "Exatron floaters"
+   ]
+  }
+ ]
+}
