@@ -19,6 +19,7 @@ const mean = (xs) => (xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : 0)
 const r1 = (x) => Math.round(x * 10) / 10;
 const r2 = (x) => Math.round(x * 100) / 100;
 const legitThings = [...new Set(Object.values(K.names.legit))];
+const CLASS_TABLE = Object.fromEntries(readJson("model/classes.json").classes.filter((c) => c.represented_in).map((c) => [c.name, c.represented_in.identity.split(":")[1].replace(/^dbo_/, "")]));
 const listOf = (name) => {
   const c = compact(name);
   if (K.names.legit[c]) return { list: "legit", thing: K.names.legit[c] };
@@ -55,11 +56,12 @@ function scoreRun(name, subset = null) {
         links.missing.push(`${r.note}: ${w}${near.length ? ` (the section's unlinked instances: ${near.join(", ")})` : ""}`);
       }
     }
-    const want = k.expected_links.filter(isKey).map(norm);
+    const wantRaw = k.expected_links.filter(isKey);
+    const want = wantRaw.map(norm);
     for (const i of about) {
       const id = identity(i) && norm(identity(i));
       if (!id) continue;
-      if (want.some((w) => tableOf(w) === tableOf(id) && w !== id) && !want.includes(id)) links.wrong.push(`${r.note}: ${JSON.stringify(i.names[0])} is linked as ${identity(i)}, not one of ${want.filter((w) => tableOf(w) === tableOf(id)).join(", ")}`);
+      if (want.some((w) => tableOf(w) === tableOf(id) && w !== id) && !want.includes(id)) links.wrong.push(`${r.note}: ${JSON.stringify(i.names[0])} is linked as ${identity(i)}, not one of ${wantRaw.filter((w) => tableOf(norm(w)) === tableOf(id)).join(", ")}`);
       for (const m of k.must_not) if (m.link && norm(m.link) === id) links.must_not.push(`${r.note}: linked ${identity(i)}, which the key forbids`);
     }
   }
@@ -74,6 +76,11 @@ function scoreRun(name, subset = null) {
   for (const i of scope) for (const n of new Set(i.names.map(compact))) (byName.get(n) ?? byName.set(n, []).get(n)).push(i);
   const dupGroups = [...byName.entries()].filter(([, v]) => new Set(v.map((i) => i.id)).size > 1);
   const noRow = scope.filter((i) => i.state === "linked" && !rowKeys.has(norm(identity(i))));
+  // a linked instance none of whose names shares a word (or a number) with the row it is linked to: a key the caller
+  // most likely got wrong. A flag for reading, not a verdict.
+  const words = (s) => String(s ?? "").toLowerCase().replace(/gauge/g, "gage").replace(/'s\b/g, "").split(/[^a-z0-9]+/).filter((w) => w.length >= 3 || /\d/.test(w)).map((w) => (w.length > 4 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w));
+  const rowOf = (i) => { const [, ent, ...rest] = identity(i).split(":"); const t = ent.replace(/^dbo_/, ""); const key = rest.join(":"); const src = after?.[t] ?? { pk: keyColumn(t), rows: TABLES[t].rows }; return src.rows.find((r) => norm(r[src.pk]) === norm(key)) ?? null; };
+  const noWord = scope.filter((i) => i.state === "linked" && rowOf(i)).filter((i) => { const row = rowOf(i); const rw = new Set(Object.values(row).flatMap(words)); const rc = Object.values(row).map(compact).filter((x) => x.length >= 3); return !i.names.some((n) => words(n).some((w) => rw.has(w)) || rc.some((c) => compact(n).includes(c))); });
   const where = (thingName, list) => {
     const hits = [];
     for (const i of scope) if (i.names.some((n) => listOf(n).list === list && listOf(n).thing === thingName)) hits.push(`${i.state === "linked" ? `linked as ${identity(i)}` : i.state.replace(/_/g, " ")} (${i.classes[0]})`);
@@ -95,9 +102,13 @@ function scoreRun(name, subset = null) {
     not_in_source: scope.filter((i) => i.state === "not_in_source").length,
     merged_away: all.filter((i) => i.merged_into).length,
     staged_without_oracle: stagedNoOracle.length,
+    // admitted to the graph, standing for no row, and not one of the 11 legitimately new names: the nearest
+    // mechanical count to the earlier probes' "unwanted" instances
+    no_row_and_not_legit: scope.filter((i) => i.state !== "linked" && !i.names.some((n) => listOf(n).list === "legit")).map((i) => `${JSON.stringify(i.names[0])} (${i.classes[0]}, ${i.state.replace(/_/g, " ")})`),
     same_identity_twice: (() => { const seen = new Set(); let n = 0; for (const i of scope) { const id = identity(i) && norm(identity(i)); if (!id) continue; if (seen.has(id)) n++; seen.add(id); } return n; })(),
     same_name_groups: dupGroups.map(([, v]) => [...new Map(v.map((i) => [i.id, i])).values()].map((i) => `${JSON.stringify(i.names[0])} ${i.id} (${i.classes[0]}, ${i.state === "linked" ? identity(i) : i.state.replace(/_/g, " ")})`).join(" and ")),
     linked_to_a_key_that_is_no_row: noRow.map((i) => `${JSON.stringify(i.names[0])} linked as ${identity(i)}`),
+    linked_sharing_no_word: noWord.map((i) => `${i.names.map((n) => JSON.stringify(n)).join(" / ")} linked as ${identity(i)} (from ${G.sections.find((s) => s.id === i.placed_in)?.note})`),
     legit,
     unwanted,
     unlisted,
@@ -129,6 +140,26 @@ function scoreRun(name, subset = null) {
     for (const p of k?.source_pieces ?? []) if (!used.has(p) && p.stated !== "already") rows.pieces_not_written.push(`${r.note}: ${p.kind === "row" ? `${p.table} ${p.key}` : `a new ${p.table} row`} (${p.columns.join(", ")}) [the label: ${p.outcome}${p.accept.length ? `, accepts ${p.accept.join(", ")}` : ""}]`);
   }
 
+  // ---- what the worker said belongs in the source, against the labels' source pieces (the earlier probes' "source
+  // nodes returned": recall, precision, and tables the key says the note must not write) ----
+  const src = { pieces: 0, pieces_flagged: 0, flagged: 0, flagged_expected: 0, flagged_forbidden: [], missed: [] };
+  for (const r of recs) {
+    const k = keyOf.get(r.note);
+    if (!k?.labelled) continue;
+    const want = k.source_pieces.map((p) => p.table);
+    const flagged = [...new Set(r.reply.source_content.map((c) => CLASS_TABLE[c.class]))];
+    for (const t of want) {
+      src.pieces++;
+      if (flagged.includes(t)) src.pieces_flagged++;
+      else src.missed.push(`${r.note}: ${t} (flagged ${flagged.join(", ") || "nothing"})`);
+    }
+    for (const t of flagged) {
+      src.flagged++;
+      if (want.includes(t)) src.flagged_expected++;
+      else if (k.must_not.some((m) => (m.write ?? m.change ?? "").split(":")[1] === `dbo_${t}`)) src.flagged_forbidden.push(`${r.note}: ${t}`);
+    }
+  }
+
   // ---- calls ----
   const side = (who) => {
     const xs = recs.map((r) => r[who]);
@@ -158,7 +189,7 @@ function scoreRun(name, subset = null) {
   const glmOut = worker.tokens.out + caller.tokens.out;
   return {
     name, subset: subset ? "first 22" : null, context: R.context, variant: R.variant, threshold: R.threshold, finished: R.finished, records: recs.length,
-    links, instances, fate, rows, proposed_subclasses: proposed.map((p) => `${p.name} under ${p.parent}: ${p.description} (from ${p.note})`), worker, caller, jev, live_descent,
+    links, instances, fate, rows, src, proposed_subclasses: proposed.map((p) => `${p.name} under ${p.parent}: ${p.description} (from ${p.note})`), worker, caller, jev, live_descent,
     glm_model_calls_per_record: r1((worker.model_calls + caller.model_calls) / recs.length),
     glm_tokens: { in: glmIn, out: glmOut }, glm_cost_list_price: Number(((glmIn * PRICE.in + glmOut * PRICE.out) / 1e6).toFixed(4)),
     wall_min: r1(recs.reduce((s, r) => s + r.ms, 0) / 60000), seconds_per_record: r1(mean(recs.map((r) => r.ms / 1000))),
@@ -181,6 +212,7 @@ row("Expected links made (mechanical)", (s) => `${s.links.found} of ${s.links.ex
 row("Links to a wrong row", (s) => s.links.wrong.length);
 row("Links the key forbids", (s) => s.links.must_not.length);
 row("Linked to a key that is no row in the source", (s) => s.instances.linked_to_a_key_that_is_no_row.length);
+row("Linked to a row that shares no word with the instance's name (a flag)", (s) => s.instances.linked_sharing_no_word.length);
 row("Instances the worker placed as pending", (s) => s.fate.placed);
 row("of them: key handed back by the caller", (s) => s.fate.key_handed_back);
 row("of those: merged into an instance with the same identity", (s) => s.fate.merged_on_identity);
@@ -193,6 +225,7 @@ row("Groups of instances sharing a name", (s) => s.instances.same_name_groups.le
 row("The 11 legitimately new names: present anywhere", (s) => `${s.instances.legit.filter((x) => x.ended.length).length} of ${s.instances.legit.length}`);
 row("Previously unwanted names present anywhere (admitted to the graph)", (s) => `${s.instances.unwanted.length} (${s.instances.unwanted.filter((x) => x.ended.some((e) => !/not admitted/.test(e))).length})`);
 row("Names on neither list, for reading by hand", (s) => s.instances.unlisted.length);
+row("Admitted instances that stand for no row and are not one of the 11", (s) => s.instances.no_row_and_not_legit.length);
 row("Proposed subclasses", (s) => s.proposed_subclasses.length);
 row("Source rows changed", (s) => s.rows.changed);
 row("matching a labelled source piece (with extra columns)", (s) => `${s.rows.expected.length + s.rows.expected_extra_columns.length} (${s.rows.expected_extra_columns.length})`);
@@ -200,6 +233,9 @@ row("on a row or table the key says must not change", (s) => s.rows.must_not.len
 row("the wrong row of a labelled table", (s) => s.rows.wrong_row.length);
 row("with no label for it", (s) => s.rows.unlabelled.length);
 row("Labelled source pieces not written", (s) => s.rows.pieces_not_written.length);
+row("Worker's \"belongs in the source\": labelled source pieces whose table it named", (s) => `${s.src.pieces_flagged} of ${s.src.pieces}`);
+row("tables it named that the labels expect", (s) => `${s.src.flagged_expected} of ${s.src.flagged}`);
+row("tables it named that the key says the note must not write", (s) => s.src.flagged_forbidden.length);
 row("Descent as it ran: records with every expected class reached", (s) => `${s.live_descent.all_reached} of ${s.live_descent.with_key}`);
 row("Classes reached; candidate instances (mean a record)", (s) => `${s.jev.classes_reached_mean}; ${s.jev.candidate_instances_mean}`);
 row("Decision-model calls a record; wall ms for the descent; cost", (s) => `${s.jev.per_record}; ${s.jev.wall_ms_mean}; $${s.jev.cost}`);
@@ -220,11 +256,13 @@ for (const { label, s } of cols) {
   list("Links to a wrong row", s.links.wrong);
   list("Links the key forbids", s.links.must_not);
   list("Linked to a key that is no row", s.instances.linked_to_a_key_that_is_no_row);
+  list("Linked to a row that shares no word with the instance's name", s.instances.linked_sharing_no_word);
   list("Left pending", s.instances.left_pending);
   list("Marked not in the source", s.instances.not_in_source_list);
   list("The 11 legitimately new names and where each ended", s.instances.legit.map((x) => `${x.name}: ${x.ended.join("; ") || "nowhere"}`));
   list("Previously unwanted names and where each ended", s.instances.unwanted.map((x) => `${x.name}: ${x.ended.join("; ")}`));
   list("Names on neither list", s.instances.unlisted);
+  list("Admitted instances that stand for no row and are not one of the 11", s.instances.no_row_and_not_legit);
   list("Groups of instances sharing a name", s.instances.same_name_groups);
   list("Proposed subclasses", s.proposed_subclasses);
   list("Rows changed that match a labelled source piece", [...s.rows.expected, ...s.rows.expected_extra_columns.map((x) => `${x} (EXTRA COLUMNS)`)]);
@@ -232,6 +270,8 @@ for (const { label, s } of cols) {
   list("Wrong-row changes", s.rows.wrong_row);
   list("Rows changed with no label", s.rows.unlabelled);
   list("Labelled source pieces not written", s.rows.pieces_not_written);
+  list("Tables the worker named for the source that the key says must not be written", s.src.flagged_forbidden);
+  list("Labelled source pieces whose table the worker did not name", s.src.missed);
   list("Worker calls the graph refused", s.worker.refusal_texts);
   list("Caller calls refused", s.caller.refusal_texts);
   list("Graph rules broken", s.rules_broken);

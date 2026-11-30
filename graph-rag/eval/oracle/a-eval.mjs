@@ -11,6 +11,8 @@ import { THRESHOLDS, VARIANTS, descend, treeOf } from "./descent.mjs";
 import { HERE, readJson } from "./lib.mjs";
 
 const keys = readJson("keys/keys.json").records;
+// a call's cost: what the decision model reported, or for GLM its tokens at list price (dollars a million in / out)
+const costOf = (c) => c?.cost ?? (c?.tokens ? (c.tokens.in * 0.0399 + c.tokens.out * 0.0784) / 1e6 : 0);
 const ARMS = [
   { id: "A", tree: "hand", scorer: "jev", label: "A: the hand tree (19 classes), the decision model" },
   { id: "A2", tree: "c2", scorer: "jev", label: "A2: run C-2's tree (32 classes), the decision model" },
@@ -36,7 +38,7 @@ for (const arm of ARMS) {
         const d = await descend({ tree, variant, threshold, score: (name, text) => t[`${name}|${text}`]?.score ?? -1 });
         const reached = new Set(d.reached);
         const hit = k.expected_classes.filter((alts) => alts.some((c) => reached.has(c)));
-        per.push({ note: k.note, first22: k.first22, expected: k.expected_classes.length, hit: hit.length, missed: k.expected_classes.filter((alts) => !alts.some((c) => reached.has(c))).map((x) => x.join(" or ")), reached: d.reached.length, backed: d.reached.filter((c) => backed.has(c)).length, calls: d.calls, call_ms: Object.keys(d.scores).reduce((s, cell) => s + (t[cell]?.ms ?? 0), 0), cost: Object.keys(d.scores).reduce((s, cell) => s + (t[cell]?.cost ?? 0), 0) });
+        per.push({ note: k.note, first22: k.first22, expected: k.expected_classes.length, hit: hit.length, missed: k.expected_classes.filter((alts) => !alts.some((c) => reached.has(c))).map((x) => x.join(" or ")), reached: d.reached.length, backed: d.reached.filter((c) => backed.has(c)).length, calls: d.calls, call_ms: Object.keys(d.scores).reduce((s, cell) => s + (t[cell]?.ms ?? 0), 0), cost: Object.keys(d.scores).reduce((s, cell) => s + costOf(t[cell]), 0) });
       }
       const part = (rows) => {
         const withKey = rows.filter((r) => r.expected);
@@ -46,7 +48,7 @@ for (const arm of ARMS) {
     }
   }
   const cells = Object.values(S.table).flatMap((t) => Object.values(t)).filter((c) => c.score !== null);
-  out.push({ ...arm, classes: classes.length, no_description: classes.filter((c) => !c.description).length, depth: Math.max(...classes.map((c) => { let d = 1; let p = c; while (p.parents.length) { p = tree.by.get(p.parents[0]); d++; } return d; })), texts_per_note: S.texts_per_note, cells: cells.length, failed: S.failed, call_ms_median: median(cells.map((c) => c.ms)), cost_per_call: Number(mean(cells.map((c) => c.cost ?? 0)).toFixed(7)), how: cells.reduce((m, c) => ((m[c.how] = (m[c.how] ?? 0) + 1), m), {}), retried: cells.filter((c) => c.calls > 1).length, score_spread: { at_or_below_0_05: cells.filter((c) => c.score <= (arm.scorer === "rating" ? 0 : 0.05)).length, at_or_above_0_95: cells.filter((c) => c.score >= (arm.scorer === "rating" ? 10 : 0.95)).length, between: cells.filter((c) => (arm.scorer === "rating" ? c.score > 0 && c.score < 10 : c.score > 0.05 && c.score < 0.95)).length }, settings });
+  out.push({ ...arm, classes: classes.length, no_description: classes.filter((c) => !c.description).length, depth: Math.max(...classes.map((c) => { let d = 1; let p = c; while (p.parents.length) { p = tree.by.get(p.parents[0]); d++; } return d; })), texts_per_note: S.texts_per_note, cells: cells.length, failed: S.failed, call_ms_median: median(cells.map((c) => c.ms)), cost_per_call: Number(mean(cells.map(costOf)).toFixed(7)), total_cost: Number(cells.reduce((s, c) => s + costOf(c), 0).toFixed(4)), wall_s: Math.round((S.wall_ms ?? 0) / 1000), how: cells.reduce((m, c) => ((m[c.how] = (m[c.how] ?? 0) + 1), m), {}), retried: cells.filter((c) => c.calls > 1).length, score_spread: { at_or_below_0_05: cells.filter((c) => c.score <= (arm.scorer === "rating" ? 0 : 0.05)).length, at_or_above_0_95: cells.filter((c) => c.score >= (arm.scorer === "rating" ? 10 : 0.95)).length, between: cells.filter((c) => (arm.scorer === "rating" ? c.score > 0 && c.score < 10 : c.score > 0.05 && c.score < 0.95)).length }, settings });
 }
 
 // the choice, by the frozen rule, on arm A's first 22 only
@@ -84,6 +86,18 @@ if (chosen) {
   }
   L.push("");
 }
+// a compact view for the report: the held-out 46 at three thresholds, each cell "records with every expected class
+// reached; classes reached a note; scoring calls a note"
+L.push("## Compact: the held-out 46 records at three thresholds", "", "Each cell: records with every expected class reached (of those with a key); classes reached a note; scoring calls a note.", "");
+for (const a of out) {
+  const ts = a.scorer === "rating" ? [1, 5, 8] : [0.05, 0.25, 0.5];
+  L.push(`| ${a.label} | at ${ts[0]} | at ${ts[1]} | at ${ts[2]} |`, "|---|--:|--:|--:|");
+  for (const v of VARIANTS) L.push(`| ${v} | ${ts.map((t) => { const s = a.settings.find((x) => x.variant === v && x.threshold === t).heldout; return `${s.all_reached} of ${s.with_key}; ${s.mean_reached}; ${s.mean_calls}`; }).join(" | ")} |`);
+  L.push("");
+}
+L.push("## What each arm's scoring cost", "", "| arm | scores | median call | cost a call | all scores | wall seconds (side by side) |", "|---|--:|--:|--:|--:|--:|");
+for (const a of out) L.push(`| ${a.label} | ${a.cells} | ${a.call_ms_median} ms | $${a.cost_per_call} | $${a.total_cost} | ${a.wall_s} |`);
+L.push("");
 writeFileSync(new URL("runs/A/summary.md", HERE), `${L.join("\n")}\n`);
 writeFileSync(new URL("runs/A/summary.json", HERE), `${JSON.stringify({ chosen, arms: out }, null, 1)}\n`);
 console.log(L.slice(0, 6).join("\n"));
