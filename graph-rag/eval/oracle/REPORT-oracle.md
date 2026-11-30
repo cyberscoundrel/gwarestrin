@@ -17,7 +17,7 @@ same 68 records as the earlier probes. How it is built and run is in [README.md]
    little on the shallow hand tree and a lot on the deeper one. GLM's own 0 to 10 rating did the job as well as the
    decision model here.
 
-Spend: $0.84 by the account's balance. Wall time: about 85 minutes.
+Spend: $0.84 by the account's balance. Wall time: about 65 minutes, 35 of them the end-to-end runs.
 
 ## What was built
 
