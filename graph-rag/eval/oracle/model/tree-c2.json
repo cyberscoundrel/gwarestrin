@@ -1,0 +1,253 @@
+{
+ "about": "The class tree of run C-2 (GLM 5.3 Flash's discovery plus the classes its workers added), copied from eval/runs/C-2/snapshot.json in the integrator worktree. Descriptions are the run's own.",
+ "classes": [
+  {
+   "name": "agent",
+   "parents": [],
+   "description": null,
+   "table": null
+  },
+  {
+   "name": "commitment",
+   "parents": [],
+   "description": null,
+   "table": null
+  },
+  {
+   "name": "event",
+   "parents": [],
+   "description": null,
+   "table": null
+  },
+  {
+   "name": "resource",
+   "parents": [],
+   "description": null,
+   "table": null
+  },
+  {
+   "name": "decision",
+   "parents": [
+    "event"
+   ],
+   "description": null,
+   "table": null
+  },
+  {
+   "name": "action",
+   "parents": [
+    "event"
+   ],
+   "description": null,
+   "table": null
+  },
+  {
+   "name": "Top of the organization",
+   "parents": [
+    "agent"
+   ],
+   "description": "owners and admins: pay, dismissal, prices and margins",
+   "table": null
+  },
+  {
+   "name": "Operations",
+   "parents": [
+    "Top of the organization"
+   ],
+   "description": "orders, customers, suppliers, staffing",
+   "table": null
+  },
+  {
+   "name": "Production floor",
+   "parents": [
+    "Operations"
+   ],
+   "description": "jobs, machines, shifts, maintenance",
+   "table": null
+  },
+  {
+   "name": "Employee",
+   "parents": [
+    "agent"
+   ],
+   "description": "A person employed by the shop, with department, employment type, hire date and status. Pay rate exists in the source but is personal detail, not filed in the graph.",
+   "table": "mssql:dbo_Employee"
+  },
+  {
+   "name": "Department",
+   "parents": [
+    "agent"
+   ],
+   "description": "A department of the shop (Machining, Quality, Assembly, Finishing, Material, Shipping, Sales). No table of its own; seen as the Department column on employees and work centers.",
+   "table": null
+  },
+  {
+   "name": "Material",
+   "parents": [
+    "resource"
+   ],
+   "description": "A stock item the shop controls: raw bar stock held at a rack location, or a finished part made for a specific customer.",
+   "table": "mssql:dbo_Material"
+  },
+  {
+   "name": "Work Center",
+   "parents": [
+    "resource"
+   ],
+   "description": "A production resource group (machine, inspection bench, saw, shipping dock) with a department and an Up/Down status. Operations are routed through work centers.",
+   "table": "mssql:dbo_Work_Center"
+  },
+  {
+   "name": "Equipment",
+   "parents": [
+    "resource"
+   ],
+   "description": "A piece of shop equipment (forklifts, gage sets, saw blades), located at a place, optionally tied to a work center, with an in-service status.",
+   "table": "mssql:dbo_Equipment"
+  },
+  {
+   "name": "Organization",
+   "parents": [
+    "agent"
+   ],
+   "description": "An outside organization the shop does business with. Seen through its two roles below: customer and vendor.",
+   "table": null
+  },
+  {
+   "name": "Customer",
+   "parents": [
+    "Organization"
+   ],
+   "description": "An outside organization that buys the shop's work. Carries terms and a credit limit.",
+   "table": "mssql:dbo_Customer"
+  },
+  {
+   "name": "Vendor",
+   "parents": [
+    "Organization"
+   ],
+   "description": "An outside organization that supplies the shop with material, tooling, service or staffing, on stated payment terms.",
+   "table": "mssql:dbo_Vendor"
+  },
+  {
+   "name": "Sales Order",
+   "parents": [
+    "commitment"
+   ],
+   "description": "A customer's purchase commitment received by the shop, dated and open until filled. One sales order may cover several jobs.",
+   "table": "mssql:dbo_Sales_Order"
+  },
+  {
+   "name": "Purchase Order",
+   "parents": [
+    "commitment"
+   ],
+   "description": "The shop's commitment to a vendor to buy something, dated and open until received.",
+   "table": "mssql:dbo_Purchase_Order"
+  },
+  {
+   "name": "Job",
+   "parents": [
+    "commitment"
+   ],
+   "description": "A production order the shop runs against a customer's sales order: a part, a quantity ordered vs shipped, a promised date, a priority and certifications flag.",
+   "table": "mssql:dbo_Job"
+  },
+  {
+   "name": "Job Operation",
+   "parents": [
+    "Job"
+   ],
+   "description": "A step of a job at a work center, sequenced, with estimated hours and a status (Complete/Active/Open). Transactional: stays in the source.",
+   "table": "mssql:dbo_Job_Operation"
+  },
+  {
+   "name": "Time Punch",
+   "parents": [
+    "event"
+   ],
+   "description": "An employee clocking in and out on a job at a work center, with times. Transactional: stays in the source.",
+   "table": "mssql:dbo_Time_Punch"
+  },
+  {
+   "name": "Maintenance Issue",
+   "parents": [
+    "event"
+   ],
+   "description": "A maintenance need raised against equipment or a work center, opened on a date, open or closed.",
+   "table": "mssql:dbo_Maintenance"
+  },
+  {
+   "name": "Acquisition",
+   "parents": [
+    "decision"
+   ],
+   "description": "Talks or a decision by the owners to buy or merge with an outside organization, from first approach to completion or walk-away. Confidential while in early talks.",
+   "table": null
+  },
+  {
+   "name": "Bonus Plan",
+   "parents": [
+    "commitment"
+   ],
+   "description": "A compensation pool or plan set by the owners, e.g. a year-end bonus pool as a percent of payroll, filed under its plan name, open until paid out.",
+   "table": null
+  },
+  {
+   "name": "Vendor Change",
+   "parents": [
+    "decision"
+   ],
+   "description": "A decision to move sourcing of a material or service to a different vendor, effective from a stated date, until the switch completes or is reversed.",
+   "table": null
+  },
+  {
+   "name": "Shift",
+   "parents": [
+    "event"
+   ],
+   "description": "A scheduled shift on which specific work centers run, starting from a stated date, with staffing and coverage arrangements during ramp-up.",
+   "table": null
+  },
+  {
+   "name": "Equipment Service",
+   "parents": [
+    "commitment"
+   ],
+   "description": "A piece of equipment or tooling sent out to a vendor for service (resharpening, repair, calibration); open until it returns to service.",
+   "table": null
+  },
+  {
+   "name": "Credit Hold",
+   "parents": [
+    "decision"
+   ],
+   "description": "A decision by the shop to place a customer on credit hold — no new work released until their balance is paid down — from the hold until it is released.",
+   "table": null
+  },
+  {
+   "name": "Vendor Quote",
+   "parents": [
+    "commitment"
+   ],
+   "description": "A vendor's offer to supply goods or a service at a stated price, quoted to the shop. Open until accepted, declined, superseded or expired; not itself a purchase — acceptance becomes a purchase order or service agreement.",
+   "table": null
+  },
+  {
+   "name": "Holiday Schedule",
+   "parents": [
+    "commitment"
+   ],
+   "description": "A schedule of days the shop closes (or runs altered hours) for holidays, posted for employees next to the time clock and elsewhere. Open from when it is posted until the holidays on it have passed. No source table of its own; it lives in records.",
+   "table": null
+  },
+  {
+   "name": "Employment",
+   "parents": [
+    "commitment"
+   ],
+   "description": "A person's employment arrangement with the shop: who is employed, the employment type (regular/permanent or temporary, mirroring the Employee Type column), and from when it holds, until it ends. Formed when an offer is accepted; the start date is when it takes effect. No source table of its own; employment type also appears in the source Employee table.",
+   "table": null
+  }
+ ]
+}
