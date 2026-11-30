@@ -1,0 +1,2 @@
+part A scores: tree c2 (32 classes, 41 texts a note), scorer jev, 68 notes, 2788 cells
+done in 39 s: 2788 scores, 0 failed; median call 165 ms; by how: {"jev":2788}; cost reported 0.0479 -> /repo/graph-rag/eval/oracle/runs/A/scores-c2-jev.json

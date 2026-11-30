@@ -1,0 +1,6770 @@
+{
+ "chosen": {
+  "tree": "hand",
+  "scorer": "jev",
+  "variant": "lookahead-text",
+  "threshold": 0.05,
+  "rule": "On the hand tree with the decision model's scores, over the first 22 records only: take the settings with the highest count of records whose every expected class is reached; among them the smallest mean candidate set; then the fewest scoring calls per note; then the higher threshold; then the order prune, lookahead-text, lookahead-child, all.",
+  "first22": {
+   "records": 22,
+   "with_key": 20,
+   "all_reached": 20,
+   "expected": 38,
+   "hit": 38,
+   "mean_reached": 14,
+   "mean_backed": 7.45,
+   "mean_calls": 17.5,
+   "mean_call_ms": 3020,
+   "mean_cost": 0.000291
+  },
+  "heldout": {
+   "records": 46,
+   "with_key": 32,
+   "all_reached": 31,
+   "expected": 47,
+   "hit": 46,
+   "mean_reached": 11.46,
+   "mean_backed": 5.65,
+   "mean_calls": 15.57,
+   "mean_call_ms": 2597,
+   "mean_cost": 0.000253
+  },
+  "eligible": 8,
+  "misses_first22": [],
+  "misses_heldout": [
+   "ux-aq07: Vendor"
+  ]
+ },
+ "arms": [
+  {
+   "id": "A",
+   "tree": "hand",
+   "scorer": "jev",
+   "label": "A: the hand tree (19 classes), the decision model",
+   "classes": 19,
+   "no_description": 0,
+   "depth": 3,
+   "texts_per_note": 25,
+   "cells": 1700,
+   "failed": 0,
+   "call_ms_median": 164,
+   "cost_per_call": 0.0000162,
+   "how": {
+    "jev": 1700
+   },
+   "retried": 0,
+   "score_spread": {
+    "at_or_below_0_05": 567,
+    "at_or_above_0_95": 137,
+    "between": 996
+   },
+   "settings": [
+    {
+     "variant": "prune",
+     "threshold": 0.02,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 20,
+      "expected": 38,
+      "hit": 38,
+      "mean_reached": 18.95,
+      "mean_backed": 11.95,
+      "mean_calls": 19,
+      "mean_call_ms": 3251,
+      "mean_cost": 0.000307
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 32,
+      "expected": 47,
+      "hit": 47,
+      "mean_reached": 18.91,
+      "mean_backed": 11.91,
+      "mean_calls": 19,
+      "mean_call_ms": 3184,
+      "mean_cost": 0.000299
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 52,
+      "expected": 85,
+      "hit": 85,
+      "mean_reached": 18.93,
+      "mean_backed": 11.93,
+      "mean_calls": 19,
+      "mean_call_ms": 3206,
+      "mean_cost": 0.000301
+     },
+     "misses_heldout": [],
+     "misses_first22": []
+    },
+    {
+     "variant": "prune",
+     "threshold": 0.05,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 20,
+      "expected": 38,
+      "hit": 38,
+      "mean_reached": 14.14,
+      "mean_backed": 7.36,
+      "mean_calls": 18.09,
+      "mean_call_ms": 3111,
+      "mean_cost": 0.000292
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 31,
+      "expected": 47,
+      "hit": 46,
+      "mean_reached": 11.98,
+      "mean_backed": 5.76,
+      "mean_calls": 16.76,
+      "mean_call_ms": 2816,
+      "mean_cost": 0.000264
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 51,
+      "expected": 85,
+      "hit": 84,
+      "mean_reached": 12.68,
+      "mean_backed": 6.28,
+      "mean_calls": 17.19,
+      "mean_call_ms": 2912,
+      "mean_cost": 0.000273
+     },
+     "misses_heldout": [
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": []
+    },
+    {
+     "variant": "prune",
+     "threshold": 0.1,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 12.14,
+      "mean_backed": 5.64,
+      "mean_calls": 17.45,
+      "mean_call_ms": 3005,
+      "mean_cost": 0.000282
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 28,
+      "expected": 47,
+      "hit": 43,
+      "mean_reached": 8.93,
+      "mean_backed": 3.52,
+      "mean_calls": 14.83,
+      "mean_call_ms": 2487,
+      "mean_cost": 0.000234
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 46,
+      "expected": 85,
+      "hit": 79,
+      "mean_reached": 9.97,
+      "mean_backed": 4.21,
+      "mean_calls": 15.68,
+      "mean_call_ms": 2654,
+      "mean_cost": 0.000249
+     },
+     "misses_heldout": [
+      "ux-w05: Customer",
+      "ux-y02: Purchase Order",
+      "ux-am02: Job",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "prune",
+     "threshold": 0.25,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 9.73,
+      "mean_backed": 3.82,
+      "mean_calls": 16.45,
+      "mean_call_ms": 2840,
+      "mean_cost": 0.000266
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 27,
+      "expected": 47,
+      "hit": 40,
+      "mean_reached": 6.65,
+      "mean_backed": 2.11,
+      "mean_calls": 13.33,
+      "mean_call_ms": 2233,
+      "mean_cost": 0.00021
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 45,
+      "expected": 85,
+      "hit": 76,
+      "mean_reached": 7.65,
+      "mean_backed": 2.66,
+      "mean_calls": 14.34,
+      "mean_call_ms": 2429,
+      "mean_cost": 0.000228
+     },
+     "misses_heldout": [
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "prune",
+     "threshold": 0.5,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 12,
+      "expected": 38,
+      "hit": 29,
+      "mean_reached": 6.77,
+      "mean_backed": 2.41,
+      "mean_calls": 13.5,
+      "mean_call_ms": 2356,
+      "mean_cost": 0.00022
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 24,
+      "expected": 47,
+      "hit": 37,
+      "mean_reached": 4.78,
+      "mean_backed": 1.3,
+      "mean_calls": 11.5,
+      "mean_call_ms": 1930,
+      "mean_cost": 0.000182
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 36,
+      "expected": 85,
+      "hit": 66,
+      "mean_reached": 5.43,
+      "mean_backed": 1.66,
+      "mean_calls": 12.15,
+      "mean_call_ms": 2068,
+      "mean_cost": 0.000194
+     },
+     "misses_heldout": [
+      "ux-m03: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-an15: Employee",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-5: Equipment or Work Center",
+      "ux-t06: Customer",
+      "ux-v02: Vendor",
+      "ux-w11: Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Job, Work Center",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "prune",
+     "threshold": 0.75,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 10,
+      "expected": 38,
+      "hit": 26,
+      "mean_reached": 4.73,
+      "mean_backed": 1.59,
+      "mean_calls": 11.27,
+      "mean_call_ms": 1947,
+      "mean_cost": 0.000184
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 19,
+      "expected": 47,
+      "hit": 31,
+      "mean_reached": 2.76,
+      "mean_backed": 0.8,
+      "mean_calls": 8.59,
+      "mean_call_ms": 1443,
+      "mean_cost": 0.000136
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 29,
+      "expected": 85,
+      "hit": 57,
+      "mean_reached": 3.4,
+      "mean_backed": 1.06,
+      "mean_calls": 9.46,
+      "mean_call_ms": 1606,
+      "mean_cost": 0.000151
+     },
+     "misses_heldout": [
+      "ux-m03: Customer",
+      "ux-t07: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-z04: Vendor",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-am15: Work Center",
+      "ux-an02: Customer",
+      "ux-an15: Employee",
+      "ux-aq07: Vendor, Purchase Order",
+      "ux-aw10: Employee"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-5: Equipment or Work Center, Vendor or Organization",
+      "ux-note 13: Work Center",
+      "ux-t06: Customer",
+      "ux-v02: Vendor",
+      "ux-w11: Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Job, Work Center",
+      "ux-aj02: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "prune",
+     "threshold": 0.9,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 7,
+      "expected": 38,
+      "hit": 17,
+      "mean_reached": 3.18,
+      "mean_backed": 0.91,
+      "mean_calls": 9.32,
+      "mean_call_ms": 1620,
+      "mean_cost": 0.000152
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 14,
+      "expected": 47,
+      "hit": 24,
+      "mean_reached": 1.76,
+      "mean_backed": 0.61,
+      "mean_calls": 6.91,
+      "mean_call_ms": 1167,
+      "mean_cost": 0.00011
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 21,
+      "expected": 85,
+      "hit": 41,
+      "mean_reached": 2.22,
+      "mean_backed": 0.71,
+      "mean_calls": 7.69,
+      "mean_call_ms": 1313,
+      "mean_cost": 0.000123
+     },
+     "misses_heldout": [
+      "ux-note 14: Material",
+      "ux-m03: Customer",
+      "ux-t07: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-z04: Vendor",
+      "ux-aa07: Employee",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-am12: Employee",
+      "ux-am15: Work Center",
+      "ux-an02: Customer",
+      "ux-an15: Employee",
+      "ux-ao12: Customer",
+      "ux-aq01: Employee, Work Center",
+      "ux-aq07: Vendor, Work Center, Purchase Order",
+      "ux-aw10: Employee"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-5: Equipment or Work Center, Vendor or Organization",
+      "ux-note 13: Job, Work Center, Customer, Employee",
+      "ux-m01: Customer",
+      "ux-t06: Customer",
+      "ux-v02: Vendor",
+      "ux-w11: Job, Customer, Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Job, Work Center",
+      "ux-aa03: Maintenance Issue",
+      "ux-ab02: Maintenance Issue, Employee",
+      "ux-aj02: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 0.02,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 20,
+      "expected": 38,
+      "hit": 38,
+      "mean_reached": 18.95,
+      "mean_backed": 11.95,
+      "mean_calls": 19,
+      "mean_call_ms": 3265,
+      "mean_cost": 0.000315
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 32,
+      "expected": 47,
+      "hit": 47,
+      "mean_reached": 18.91,
+      "mean_backed": 11.91,
+      "mean_calls": 19,
+      "mean_call_ms": 3169,
+      "mean_cost": 0.000307
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 52,
+      "expected": 85,
+      "hit": 85,
+      "mean_reached": 18.93,
+      "mean_backed": 11.93,
+      "mean_calls": 19,
+      "mean_call_ms": 3200,
+      "mean_cost": 0.00031
+     },
+     "misses_heldout": [],
+     "misses_first22": []
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 0.05,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 20,
+      "expected": 38,
+      "hit": 38,
+      "mean_reached": 14,
+      "mean_backed": 7.45,
+      "mean_calls": 17.5,
+      "mean_call_ms": 3020,
+      "mean_cost": 0.000291
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 31,
+      "expected": 47,
+      "hit": 46,
+      "mean_reached": 11.46,
+      "mean_backed": 5.65,
+      "mean_calls": 15.57,
+      "mean_call_ms": 2597,
+      "mean_cost": 0.000253
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 51,
+      "expected": 85,
+      "hit": 84,
+      "mean_reached": 12.28,
+      "mean_backed": 6.24,
+      "mean_calls": 16.19,
+      "mean_call_ms": 2734,
+      "mean_cost": 0.000266
+     },
+     "misses_heldout": [
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": []
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 0.1,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 11.64,
+      "mean_backed": 5.45,
+      "mean_calls": 16.45,
+      "mean_call_ms": 2854,
+      "mean_cost": 0.000274
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 28,
+      "expected": 47,
+      "hit": 43,
+      "mean_reached": 8.67,
+      "mean_backed": 3.57,
+      "mean_calls": 14,
+      "mean_call_ms": 2335,
+      "mean_cost": 0.000229
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 46,
+      "expected": 85,
+      "hit": 79,
+      "mean_reached": 9.63,
+      "mean_backed": 4.18,
+      "mean_calls": 14.79,
+      "mean_call_ms": 2503,
+      "mean_cost": 0.000243
+     },
+     "misses_heldout": [
+      "ux-w05: Customer",
+      "ux-y02: Purchase Order",
+      "ux-am02: Job",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 0.25,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 9.18,
+      "mean_backed": 3.82,
+      "mean_calls": 14.95,
+      "mean_call_ms": 2601,
+      "mean_cost": 0.00025
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 27,
+      "expected": 47,
+      "hit": 40,
+      "mean_reached": 6.28,
+      "mean_backed": 2.15,
+      "mean_calls": 12.11,
+      "mean_call_ms": 2014,
+      "mean_cost": 0.000199
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 45,
+      "expected": 85,
+      "hit": 76,
+      "mean_reached": 7.22,
+      "mean_backed": 2.69,
+      "mean_calls": 13.03,
+      "mean_call_ms": 2204,
+      "mean_cost": 0.000215
+     },
+     "misses_heldout": [
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 0.5,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 13,
+      "expected": 38,
+      "hit": 31,
+      "mean_reached": 6.91,
+      "mean_backed": 2.5,
+      "mean_calls": 13.5,
+      "mean_call_ms": 2363,
+      "mean_cost": 0.000227
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 24,
+      "expected": 47,
+      "hit": 37,
+      "mean_reached": 4.76,
+      "mean_backed": 1.39,
+      "mean_calls": 11.02,
+      "mean_call_ms": 1835,
+      "mean_cost": 0.000182
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 37,
+      "expected": 85,
+      "hit": 68,
+      "mean_reached": 5.46,
+      "mean_backed": 1.75,
+      "mean_calls": 11.82,
+      "mean_call_ms": 2006,
+      "mean_cost": 0.000196
+     },
+     "misses_heldout": [
+      "ux-m03: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-an15: Employee",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-5: Equipment or Work Center",
+      "ux-v02: Vendor",
+      "ux-w11: Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 0.75,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 11,
+      "expected": 38,
+      "hit": 27,
+      "mean_reached": 5,
+      "mean_backed": 1.64,
+      "mean_calls": 11.64,
+      "mean_call_ms": 2013,
+      "mean_cost": 0.000197
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 20,
+      "expected": 47,
+      "hit": 33,
+      "mean_reached": 2.91,
+      "mean_backed": 0.91,
+      "mean_calls": 8.35,
+      "mean_call_ms": 1392,
+      "mean_cost": 0.00014
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 31,
+      "expected": 85,
+      "hit": 60,
+      "mean_reached": 3.59,
+      "mean_backed": 1.15,
+      "mean_calls": 9.41,
+      "mean_call_ms": 1593,
+      "mean_cost": 0.000158
+     },
+     "misses_heldout": [
+      "ux-m03: Customer",
+      "ux-t07: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-z04: Vendor",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-an02: Customer",
+      "ux-an15: Employee",
+      "ux-aq07: Vendor",
+      "ux-aw10: Employee"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-5: Equipment or Work Center, Vendor or Organization",
+      "ux-note 13: Work Center",
+      "ux-v02: Vendor",
+      "ux-w11: Job, Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-aj02: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 0.9,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 7,
+      "expected": 38,
+      "hit": 20,
+      "mean_reached": 3.09,
+      "mean_backed": 1.09,
+      "mean_calls": 8.82,
+      "mean_call_ms": 1528,
+      "mean_cost": 0.000152
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 13,
+      "expected": 47,
+      "hit": 23,
+      "mean_reached": 1.57,
+      "mean_backed": 0.61,
+      "mean_calls": 6.37,
+      "mean_call_ms": 1063,
+      "mean_cost": 0.000109
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 20,
+      "expected": 85,
+      "hit": 43,
+      "mean_reached": 2.06,
+      "mean_backed": 0.76,
+      "mean_calls": 7.16,
+      "mean_call_ms": 1214,
+      "mean_cost": 0.000122
+     },
+     "misses_heldout": [
+      "ux-m03: Customer",
+      "ux-t03: Employee",
+      "ux-t07: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-z04: Vendor",
+      "ux-ai04: Material",
+      "ux-aj10: Employee",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-am12: Employee",
+      "ux-am15: Work Center",
+      "ux-an02: Customer",
+      "ux-an15: Employee",
+      "ux-ao04: Employee",
+      "ux-ao12: Customer",
+      "ux-aq01: Employee, Work Center",
+      "ux-aq07: Vendor, Work Center, Purchase Order",
+      "ux-aw10: Employee"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-5: Equipment or Work Center, Vendor or Organization",
+      "ux-note 13: Work Center, Customer, Employee",
+      "ux-m01: Customer",
+      "ux-t06: Customer",
+      "ux-v02: Vendor",
+      "ux-w11: Job, Customer, Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-aa03: Maintenance Issue",
+      "ux-ab02: Employee",
+      "ux-aj02: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 0.02,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 20,
+      "expected": 38,
+      "hit": 38,
+      "mean_reached": 18.95,
+      "mean_backed": 11.95,
+      "mean_calls": 19,
+      "mean_call_ms": 3251,
+      "mean_cost": 0.000307
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 32,
+      "expected": 47,
+      "hit": 47,
+      "mean_reached": 18.91,
+      "mean_backed": 11.91,
+      "mean_calls": 19,
+      "mean_call_ms": 3184,
+      "mean_cost": 0.000299
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 52,
+      "expected": 85,
+      "hit": 85,
+      "mean_reached": 18.93,
+      "mean_backed": 11.93,
+      "mean_calls": 19,
+      "mean_call_ms": 3206,
+      "mean_cost": 0.000301
+     },
+     "misses_heldout": [],
+     "misses_first22": []
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 0.05,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 20,
+      "expected": 38,
+      "hit": 38,
+      "mean_reached": 14.68,
+      "mean_backed": 7.86,
+      "mean_calls": 19,
+      "mean_call_ms": 3251,
+      "mean_cost": 0.000307
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 31,
+      "expected": 47,
+      "hit": 46,
+      "mean_reached": 12.65,
+      "mean_backed": 6.37,
+      "mean_calls": 18.83,
+      "mean_call_ms": 3156,
+      "mean_cost": 0.000296
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 51,
+      "expected": 85,
+      "hit": 84,
+      "mean_reached": 13.31,
+      "mean_backed": 6.85,
+      "mean_calls": 18.88,
+      "mean_call_ms": 3187,
+      "mean_cost": 0.0003
+     },
+     "misses_heldout": [
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": []
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 0.1,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 12.68,
+      "mean_backed": 6.14,
+      "mean_calls": 18.86,
+      "mean_call_ms": 3228,
+      "mean_cost": 0.000305
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 9.72,
+      "mean_backed": 4.15,
+      "mean_calls": 18.41,
+      "mean_call_ms": 3088,
+      "mean_cost": 0.00029
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 80,
+      "mean_reached": 10.68,
+      "mean_backed": 4.79,
+      "mean_calls": 18.56,
+      "mean_call_ms": 3133,
+      "mean_cost": 0.000295
+     },
+     "misses_heldout": [
+      "ux-w05: Customer",
+      "ux-y02: Purchase Order",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 0.25,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 10.14,
+      "mean_backed": 4.18,
+      "mean_calls": 18.64,
+      "mean_call_ms": 3194,
+      "mean_cost": 0.000301
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 27,
+      "expected": 47,
+      "hit": 41,
+      "mean_reached": 7.26,
+      "mean_backed": 2.39,
+      "mean_calls": 18.09,
+      "mean_call_ms": 3035,
+      "mean_cost": 0.000285
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 45,
+      "expected": 85,
+      "hit": 77,
+      "mean_reached": 8.19,
+      "mean_backed": 2.97,
+      "mean_calls": 18.26,
+      "mean_call_ms": 3086,
+      "mean_cost": 0.00029
+     },
+     "misses_heldout": [
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-ai04: Material",
+      "ux-am02: Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 0.5,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 13,
+      "expected": 38,
+      "hit": 31,
+      "mean_reached": 7.27,
+      "mean_backed": 2.59,
+      "mean_calls": 18.05,
+      "mean_call_ms": 3095,
+      "mean_cost": 0.000292
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 24,
+      "expected": 47,
+      "hit": 37,
+      "mean_reached": 5.22,
+      "mean_backed": 1.39,
+      "mean_calls": 17.72,
+      "mean_call_ms": 2974,
+      "mean_cost": 0.000279
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 37,
+      "expected": 85,
+      "hit": 68,
+      "mean_reached": 5.88,
+      "mean_backed": 1.78,
+      "mean_calls": 17.82,
+      "mean_call_ms": 3014,
+      "mean_cost": 0.000283
+     },
+     "misses_heldout": [
+      "ux-m03: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-an15: Employee",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-5: Equipment or Work Center",
+      "ux-v02: Vendor",
+      "ux-w11: Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 0.75,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 11,
+      "expected": 38,
+      "hit": 28,
+      "mean_reached": 5.36,
+      "mean_backed": 1.68,
+      "mean_calls": 17.86,
+      "mean_call_ms": 3063,
+      "mean_cost": 0.000289
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 21,
+      "expected": 47,
+      "hit": 34,
+      "mean_reached": 3.43,
+      "mean_backed": 0.96,
+      "mean_calls": 17.24,
+      "mean_call_ms": 2893,
+      "mean_cost": 0.000271
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 32,
+      "expected": 85,
+      "hit": 62,
+      "mean_reached": 4.06,
+      "mean_backed": 1.19,
+      "mean_calls": 17.44,
+      "mean_call_ms": 2948,
+      "mean_cost": 0.000277
+     },
+     "misses_heldout": [
+      "ux-m03: Customer",
+      "ux-t07: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-an02: Customer",
+      "ux-an15: Employee",
+      "ux-aq07: Vendor",
+      "ux-aw10: Employee"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-5: Equipment or Work Center, Vendor or Organization",
+      "ux-note 13: Work Center",
+      "ux-v02: Vendor",
+      "ux-w11: Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-aj02: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 0.9,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 7,
+      "expected": 38,
+      "hit": 20,
+      "mean_reached": 3.91,
+      "mean_backed": 1.09,
+      "mean_calls": 17.55,
+      "mean_call_ms": 3009,
+      "mean_cost": 0.000284
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 17,
+      "expected": 47,
+      "hit": 28,
+      "mean_reached": 2.35,
+      "mean_backed": 0.74,
+      "mean_calls": 17.11,
+      "mean_call_ms": 2871,
+      "mean_cost": 0.000269
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 24,
+      "expected": 85,
+      "hit": 48,
+      "mean_reached": 2.85,
+      "mean_backed": 0.85,
+      "mean_calls": 17.25,
+      "mean_call_ms": 2915,
+      "mean_cost": 0.000274
+     },
+     "misses_heldout": [
+      "ux-m03: Customer",
+      "ux-t07: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-z04: Vendor",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-am12: Employee",
+      "ux-an02: Customer",
+      "ux-an15: Employee",
+      "ux-ao12: Customer",
+      "ux-aq01: Employee",
+      "ux-aq07: Vendor, Work Center, Purchase Order",
+      "ux-aw10: Employee"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-5: Equipment or Work Center, Vendor or Organization",
+      "ux-note 13: Work Center, Customer, Employee",
+      "ux-m01: Customer",
+      "ux-t06: Customer",
+      "ux-v02: Vendor",
+      "ux-w11: Job, Customer, Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-aa03: Maintenance Issue",
+      "ux-ab02: Employee",
+      "ux-aj02: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 0.02,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 20,
+      "expected": 38,
+      "hit": 38,
+      "mean_reached": 18.95,
+      "mean_backed": 11.95,
+      "mean_calls": 19,
+      "mean_call_ms": 3251,
+      "mean_cost": 0.000307
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 32,
+      "expected": 47,
+      "hit": 47,
+      "mean_reached": 18.91,
+      "mean_backed": 11.91,
+      "mean_calls": 19,
+      "mean_call_ms": 3184,
+      "mean_cost": 0.000299
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 52,
+      "expected": 85,
+      "hit": 85,
+      "mean_reached": 18.93,
+      "mean_backed": 11.93,
+      "mean_calls": 19,
+      "mean_call_ms": 3206,
+      "mean_cost": 0.000301
+     },
+     "misses_heldout": [],
+     "misses_first22": []
+    },
+    {
+     "variant": "all",
+     "threshold": 0.05,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 20,
+      "expected": 38,
+      "hit": 38,
+      "mean_reached": 14.41,
+      "mean_backed": 7.64,
+      "mean_calls": 19,
+      "mean_call_ms": 3251,
+      "mean_cost": 0.000307
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 31,
+      "expected": 47,
+      "hit": 46,
+      "mean_reached": 12.39,
+      "mean_backed": 6.17,
+      "mean_calls": 19,
+      "mean_call_ms": 3184,
+      "mean_cost": 0.000299
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 51,
+      "expected": 85,
+      "hit": 84,
+      "mean_reached": 13.04,
+      "mean_backed": 6.65,
+      "mean_calls": 19,
+      "mean_call_ms": 3206,
+      "mean_cost": 0.000301
+     },
+     "misses_heldout": [
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": []
+    },
+    {
+     "variant": "all",
+     "threshold": 0.1,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 12.41,
+      "mean_backed": 5.91,
+      "mean_calls": 19,
+      "mean_call_ms": 3251,
+      "mean_cost": 0.000307
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 9.5,
+      "mean_backed": 4.02,
+      "mean_calls": 19,
+      "mean_call_ms": 3184,
+      "mean_cost": 0.000299
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 80,
+      "mean_reached": 10.44,
+      "mean_backed": 4.63,
+      "mean_calls": 19,
+      "mean_call_ms": 3206,
+      "mean_cost": 0.000301
+     },
+     "misses_heldout": [
+      "ux-w05: Customer",
+      "ux-y02: Purchase Order",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 0.25,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 9.95,
+      "mean_backed": 4.05,
+      "mean_calls": 19,
+      "mean_call_ms": 3251,
+      "mean_cost": 0.000307
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 27,
+      "expected": 47,
+      "hit": 41,
+      "mean_reached": 7.11,
+      "mean_backed": 2.41,
+      "mean_calls": 19,
+      "mean_call_ms": 3184,
+      "mean_cost": 0.000299
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 45,
+      "expected": 85,
+      "hit": 77,
+      "mean_reached": 8.03,
+      "mean_backed": 2.94,
+      "mean_calls": 19,
+      "mean_call_ms": 3206,
+      "mean_cost": 0.000301
+     },
+     "misses_heldout": [
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-ai04: Material",
+      "ux-am02: Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 0.5,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 13,
+      "expected": 38,
+      "hit": 31,
+      "mean_reached": 7.09,
+      "mean_backed": 2.59,
+      "mean_calls": 19,
+      "mean_call_ms": 3251,
+      "mean_cost": 0.000307
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 24,
+      "expected": 47,
+      "hit": 37,
+      "mean_reached": 5.04,
+      "mean_backed": 1.39,
+      "mean_calls": 19,
+      "mean_call_ms": 3184,
+      "mean_cost": 0.000299
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 37,
+      "expected": 85,
+      "hit": 68,
+      "mean_reached": 5.71,
+      "mean_backed": 1.78,
+      "mean_calls": 19,
+      "mean_call_ms": 3206,
+      "mean_cost": 0.000301
+     },
+     "misses_heldout": [
+      "ux-m03: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-an15: Employee",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-5: Equipment or Work Center",
+      "ux-v02: Vendor",
+      "ux-w11: Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 0.75,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 11,
+      "expected": 38,
+      "hit": 28,
+      "mean_reached": 5.14,
+      "mean_backed": 1.73,
+      "mean_calls": 19,
+      "mean_call_ms": 3251,
+      "mean_cost": 0.000307
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 21,
+      "expected": 47,
+      "hit": 34,
+      "mean_reached": 3.2,
+      "mean_backed": 1,
+      "mean_calls": 19,
+      "mean_call_ms": 3184,
+      "mean_cost": 0.000299
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 32,
+      "expected": 85,
+      "hit": 62,
+      "mean_reached": 3.82,
+      "mean_backed": 1.24,
+      "mean_calls": 19,
+      "mean_call_ms": 3206,
+      "mean_cost": 0.000301
+     },
+     "misses_heldout": [
+      "ux-m03: Customer",
+      "ux-t07: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-an02: Customer",
+      "ux-an15: Employee",
+      "ux-aq07: Vendor",
+      "ux-aw10: Employee"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-5: Equipment or Work Center, Vendor or Organization",
+      "ux-note 13: Work Center",
+      "ux-v02: Vendor",
+      "ux-w11: Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-aj02: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 0.9,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 7,
+      "expected": 38,
+      "hit": 21,
+      "mean_reached": 3.64,
+      "mean_backed": 1.14,
+      "mean_calls": 19,
+      "mean_call_ms": 3251,
+      "mean_cost": 0.000307
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 18,
+      "expected": 47,
+      "hit": 29,
+      "mean_reached": 2.11,
+      "mean_backed": 0.78,
+      "mean_calls": 19,
+      "mean_call_ms": 3184,
+      "mean_cost": 0.000299
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 25,
+      "expected": 85,
+      "hit": 50,
+      "mean_reached": 2.6,
+      "mean_backed": 0.9,
+      "mean_calls": 19,
+      "mean_call_ms": 3206,
+      "mean_cost": 0.000301
+     },
+     "misses_heldout": [
+      "ux-m03: Customer",
+      "ux-t07: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-am12: Employee",
+      "ux-an02: Customer",
+      "ux-an15: Employee",
+      "ux-ao12: Customer",
+      "ux-aq01: Employee",
+      "ux-aq07: Vendor, Work Center, Purchase Order",
+      "ux-aw10: Employee"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-5: Equipment or Work Center, Vendor or Organization",
+      "ux-note 13: Work Center, Customer, Employee",
+      "ux-m01: Customer",
+      "ux-t06: Customer",
+      "ux-v02: Vendor",
+      "ux-w11: Job, Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-aa03: Maintenance Issue",
+      "ux-ab02: Employee",
+      "ux-aj02: Customer",
+      "ux-ak03: Customer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "tree": "c2",
+   "scorer": "jev",
+   "label": "A2: run C-2's tree (32 classes), the decision model",
+   "classes": 32,
+   "no_description": 6,
+   "depth": 4,
+   "texts_per_note": 41,
+   "cells": 2788,
+   "failed": 0,
+   "call_ms_median": 165,
+   "cost_per_call": 0.0000172,
+   "how": {
+    "jev": 2788
+   },
+   "retried": 0,
+   "score_spread": {
+    "at_or_below_0_05": 1276,
+    "at_or_above_0_95": 65,
+    "between": 1447
+   },
+   "settings": [
+    {
+     "variant": "prune",
+     "threshold": 0.02,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 20,
+      "expected": 38,
+      "hit": 38,
+      "mean_reached": 31,
+      "mean_backed": 12,
+      "mean_calls": 32,
+      "mean_call_ms": 5464,
+      "mean_cost": 0.000535
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 32,
+      "expected": 47,
+      "hit": 47,
+      "mean_reached": 31.22,
+      "mean_backed": 11.98,
+      "mean_calls": 32,
+      "mean_call_ms": 5389,
+      "mean_cost": 0.000521
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 52,
+      "expected": 85,
+      "hit": 85,
+      "mean_reached": 31.15,
+      "mean_backed": 11.99,
+      "mean_calls": 32,
+      "mean_call_ms": 5413,
+      "mean_cost": 0.000525
+     },
+     "misses_heldout": [],
+     "misses_first22": []
+    },
+    {
+     "variant": "prune",
+     "threshold": 0.05,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 19,
+      "expected": 38,
+      "hit": 37,
+      "mean_reached": 17.86,
+      "mean_backed": 6.73,
+      "mean_calls": 30.14,
+      "mean_call_ms": 5150,
+      "mean_cost": 0.000503
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 31,
+      "expected": 47,
+      "hit": 46,
+      "mean_reached": 14.87,
+      "mean_backed": 4.7,
+      "mean_calls": 28.35,
+      "mean_call_ms": 4772,
+      "mean_cost": 0.000461
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 50,
+      "expected": 85,
+      "hit": 83,
+      "mean_reached": 15.84,
+      "mean_backed": 5.35,
+      "mean_calls": 28.93,
+      "mean_call_ms": 4894,
+      "mean_cost": 0.000475
+     },
+     "misses_heldout": [
+      "ux-w05: Customer"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer"
+     ]
+    },
+    {
+     "variant": "prune",
+     "threshold": 0.1,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 17,
+      "expected": 38,
+      "hit": 35,
+      "mean_reached": 14.27,
+      "mean_backed": 5.05,
+      "mean_calls": 28.14,
+      "mean_call_ms": 4804,
+      "mean_cost": 0.00047
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 28,
+      "expected": 47,
+      "hit": 42,
+      "mean_reached": 10.7,
+      "mean_backed": 2.93,
+      "mean_calls": 24.74,
+      "mean_call_ms": 4163,
+      "mean_cost": 0.000402
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 45,
+      "expected": 85,
+      "hit": 77,
+      "mean_reached": 11.85,
+      "mean_backed": 3.62,
+      "mean_calls": 25.84,
+      "mean_call_ms": 4370,
+      "mean_cost": 0.000424
+     },
+     "misses_heldout": [
+      "ux-w05: Customer",
+      "ux-y02: Purchase Order",
+      "ux-am02: Job, Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-t06: Customer",
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "prune",
+     "threshold": 0.25,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 12,
+      "expected": 38,
+      "hit": 28,
+      "mean_reached": 9,
+      "mean_backed": 2.91,
+      "mean_calls": 20.5,
+      "mean_call_ms": 3517,
+      "mean_cost": 0.000341
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 23,
+      "expected": 47,
+      "hit": 37,
+      "mean_reached": 6.04,
+      "mean_backed": 1.67,
+      "mean_calls": 16.54,
+      "mean_call_ms": 2784,
+      "mean_cost": 0.000267
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 35,
+      "expected": 85,
+      "hit": 65,
+      "mean_reached": 7,
+      "mean_backed": 2.07,
+      "mean_calls": 17.82,
+      "mean_call_ms": 3021,
+      "mean_cost": 0.000291
+     },
+     "misses_heldout": [
+      "ux-t07: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Purchase Order",
+      "ux-z04: Vendor",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am15: Work Center",
+      "ux-an15: Employee",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-6: Customer or Organization",
+      "ux-note 13: Job",
+      "ux-t06: Job, Customer",
+      "ux-w11: Job, Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Job",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "prune",
+     "threshold": 0.5,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 6,
+      "expected": 38,
+      "hit": 18,
+      "mean_reached": 4.09,
+      "mean_backed": 1.45,
+      "mean_calls": 13,
+      "mean_call_ms": 2265,
+      "mean_cost": 0.000215
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 9,
+      "expected": 47,
+      "hit": 20,
+      "mean_reached": 2.33,
+      "mean_backed": 0.61,
+      "mean_calls": 9.59,
+      "mean_call_ms": 1604,
+      "mean_cost": 0.000152
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 15,
+      "expected": 85,
+      "hit": 38,
+      "mean_reached": 2.9,
+      "mean_backed": 0.88,
+      "mean_calls": 10.69,
+      "mean_call_ms": 1818,
+      "mean_cost": 0.000173
+     },
+     "misses_heldout": [
+      "ux-t03: Employee",
+      "ux-t07: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-z04: Vendor",
+      "ux-aa05: Equipment",
+      "ux-aa07: Employee",
+      "ux-aa13: Work Center",
+      "ux-ab06: Work Center",
+      "ux-ad03: Employee, Work Center",
+      "ux-ai04: Material",
+      "ux-aj10: Employee",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-am10: Vendor",
+      "ux-am15: Work Center",
+      "ux-an02: Customer",
+      "ux-an15: Employee",
+      "ux-ao04: Employee",
+      "ux-aq01: Work Center",
+      "ux-aq07: Vendor, Purchase Order",
+      "ux-aq12: Customer or Organization",
+      "ux-aw10: Employee"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-3: Vendor or Organization",
+      "marker-5: Vendor or Organization",
+      "marker-6: Customer or Organization",
+      "ux-note 13: Job, Work Center",
+      "ux-t06: Job, Customer",
+      "ux-w11: Job, Customer, Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Job, Work Center",
+      "ux-aa03: Maintenance Issue",
+      "ux-ab05: Customer",
+      "ux-ag03: Job, Customer",
+      "ux-ak03: Customer",
+      "ux-al04: Customer"
+     ]
+    },
+    {
+     "variant": "prune",
+     "threshold": 0.75,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 0,
+      "expected": 38,
+      "hit": 1,
+      "mean_reached": 0.27,
+      "mean_backed": 0.05,
+      "mean_calls": 4.82,
+      "mean_call_ms": 857,
+      "mean_cost": 0.000076
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 0,
+      "expected": 47,
+      "hit": 4,
+      "mean_reached": 0.37,
+      "mean_backed": 0.09,
+      "mean_calls": 5.11,
+      "mean_call_ms": 855,
+      "mean_cost": 0.000079
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 0,
+      "expected": 85,
+      "hit": 5,
+      "mean_reached": 0.34,
+      "mean_backed": 0.07,
+      "mean_calls": 5.01,
+      "mean_call_ms": 856,
+      "mean_cost": 0.000078
+     },
+     "misses_heldout": [
+      "ux-note 14: Material",
+      "ux-m03: Customer",
+      "ux-t03: Employee",
+      "ux-t07: Customer",
+      "ux-w05: Employee, Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-z04: Work Center, Vendor",
+      "ux-aa05: Equipment",
+      "ux-aa07: Employee",
+      "ux-aa13: Work Center",
+      "ux-aa14: Employee",
+      "ux-ab06: Employee, Work Center",
+      "ux-ac13: Material",
+      "ux-ad03: Employee, Work Center",
+      "ux-ad15: Material",
+      "ux-ai04: Customer, Material",
+      "ux-aj10: Employee",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-am10: Vendor",
+      "ux-am12: Employee",
+      "ux-am15: Employee, Work Center",
+      "ux-an02: Customer",
+      "ux-an15: Employee",
+      "ux-ao04: Employee",
+      "ux-ao12: Customer",
+      "ux-aq01: Employee, Work Center",
+      "ux-aq07: Vendor, Work Center, Purchase Order",
+      "ux-aq12: Customer or Organization",
+      "ux-ar02: Customer or Organization",
+      "ux-au13: Work Center",
+      "ux-aw10: Employee"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-3: Vendor or Organization",
+      "marker-4: Employee, Work Center",
+      "marker-5: Equipment or Work Center, Vendor or Organization",
+      "marker-6: Customer or Organization",
+      "ux-note 13: Job, Work Center, Customer, Employee",
+      "ux-m01: Work Center, Customer, Employee",
+      "ux-t06: Job, Customer",
+      "ux-v02: Vendor",
+      "ux-w11: Job, Customer, Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Job, Work Center",
+      "ux-aa03: Work Center, Maintenance Issue",
+      "ux-ab02: Work Center, Maintenance Issue, Employee",
+      "ux-ab05: Customer, Job",
+      "ux-ag03: Job, Customer",
+      "ux-aj02: Customer",
+      "ux-ak03: Customer",
+      "ux-al04: Job, Customer",
+      "ux-au04: Employee"
+     ]
+    },
+    {
+     "variant": "prune",
+     "threshold": 0.9,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 0,
+      "expected": 38,
+      "hit": 0,
+      "mean_reached": 0,
+      "mean_backed": 0,
+      "mean_calls": 4,
+      "mean_call_ms": 728,
+      "mean_cost": 0.000063
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 0,
+      "expected": 47,
+      "hit": 1,
+      "mean_reached": 0.13,
+      "mean_backed": 0.02,
+      "mean_calls": 4.52,
+      "mean_call_ms": 759,
+      "mean_cost": 0.00007
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 0,
+      "expected": 85,
+      "hit": 1,
+      "mean_reached": 0.09,
+      "mean_backed": 0.01,
+      "mean_calls": 4.35,
+      "mean_call_ms": 749,
+      "mean_cost": 0.000067
+     },
+     "misses_heldout": [
+      "ux-note 14: Material",
+      "ux-m03: Customer, Employee",
+      "ux-t03: Employee",
+      "ux-t07: Customer",
+      "ux-w05: Employee, Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-z04: Equipment, Work Center, Vendor",
+      "ux-aa05: Equipment, Maintenance Issue",
+      "ux-aa07: Employee",
+      "ux-aa13: Work Center",
+      "ux-aa14: Employee",
+      "ux-ab06: Employee, Work Center",
+      "ux-ac13: Material",
+      "ux-ad03: Employee, Work Center",
+      "ux-ad15: Material",
+      "ux-ai04: Customer, Material",
+      "ux-aj10: Employee",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-am10: Vendor",
+      "ux-am12: Employee",
+      "ux-am15: Employee, Work Center",
+      "ux-an02: Customer",
+      "ux-an15: Employee",
+      "ux-ao04: Employee",
+      "ux-ao12: Customer",
+      "ux-aq01: Employee, Work Center",
+      "ux-aq07: Vendor, Work Center, Purchase Order",
+      "ux-aq12: Customer or Organization",
+      "ux-ar02: Customer or Organization",
+      "ux-au13: Work Center",
+      "ux-aw10: Employee"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-3: Vendor or Organization",
+      "marker-4: Employee, Work Center",
+      "marker-5: Equipment or Work Center, Vendor or Organization",
+      "marker-6: Customer or Organization",
+      "ux-note 13: Job, Work Center, Customer, Employee",
+      "ux-m01: Work Center, Customer, Employee",
+      "ux-t06: Job, Customer",
+      "ux-v02: Vendor",
+      "ux-w11: Job, Customer, Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Job, Work Center",
+      "ux-aa03: Work Center, Maintenance Issue",
+      "ux-ab02: Work Center, Maintenance Issue, Employee",
+      "ux-ab05: Customer, Job, Material",
+      "ux-ag03: Job, Customer",
+      "ux-aj02: Customer",
+      "ux-ak03: Customer",
+      "ux-al04: Job, Customer",
+      "ux-au04: Employee"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 0.02,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 20,
+      "expected": 38,
+      "hit": 38,
+      "mean_reached": 31,
+      "mean_backed": 12,
+      "mean_calls": 32,
+      "mean_call_ms": 5436,
+      "mean_cost": 0.000572
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 32,
+      "expected": 47,
+      "hit": 47,
+      "mean_reached": 31.22,
+      "mean_backed": 11.98,
+      "mean_calls": 32,
+      "mean_call_ms": 5368,
+      "mean_cost": 0.000559
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 52,
+      "expected": 85,
+      "hit": 85,
+      "mean_reached": 31.15,
+      "mean_backed": 11.99,
+      "mean_calls": 32,
+      "mean_call_ms": 5390,
+      "mean_cost": 0.000563
+     },
+     "misses_heldout": [],
+     "misses_first22": []
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 0.05,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 19,
+      "expected": 38,
+      "hit": 37,
+      "mean_reached": 17.36,
+      "mean_backed": 6.55,
+      "mean_calls": 27,
+      "mean_call_ms": 4608,
+      "mean_cost": 0.000487
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 31,
+      "expected": 47,
+      "hit": 46,
+      "mean_reached": 14.39,
+      "mean_backed": 4.67,
+      "mean_calls": 24.54,
+      "mean_call_ms": 4114,
+      "mean_cost": 0.000434
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 50,
+      "expected": 85,
+      "hit": 83,
+      "mean_reached": 15.35,
+      "mean_backed": 5.28,
+      "mean_calls": 25.34,
+      "mean_call_ms": 4274,
+      "mean_cost": 0.000452
+     },
+     "misses_heldout": [
+      "ux-w05: Customer"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 0.1,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 17,
+      "expected": 38,
+      "hit": 35,
+      "mean_reached": 14.36,
+      "mean_backed": 5.09,
+      "mean_calls": 25.32,
+      "mean_call_ms": 4328,
+      "mean_cost": 0.000459
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 27,
+      "expected": 47,
+      "hit": 42,
+      "mean_reached": 10.3,
+      "mean_backed": 2.8,
+      "mean_calls": 21.07,
+      "mean_call_ms": 3542,
+      "mean_cost": 0.000376
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 44,
+      "expected": 85,
+      "hit": 77,
+      "mean_reached": 11.62,
+      "mean_backed": 3.54,
+      "mean_calls": 22.44,
+      "mean_call_ms": 3796,
+      "mean_cost": 0.000403
+     },
+     "misses_heldout": [
+      "ux-w05: Customer",
+      "ux-y02: Purchase Order",
+      "ux-ai04: Material",
+      "ux-am02: Job",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 0.25,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 16,
+      "expected": 38,
+      "hit": 34,
+      "mean_reached": 10.73,
+      "mean_backed": 3.41,
+      "mean_calls": 22.36,
+      "mean_call_ms": 3828,
+      "mean_cost": 0.000409
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 26,
+      "expected": 47,
+      "hit": 39,
+      "mean_reached": 6.63,
+      "mean_backed": 1.65,
+      "mean_calls": 16.09,
+      "mean_call_ms": 2704,
+      "mean_cost": 0.000293
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 42,
+      "expected": 85,
+      "hit": 73,
+      "mean_reached": 7.96,
+      "mean_backed": 2.22,
+      "mean_calls": 18.12,
+      "mean_call_ms": 3068,
+      "mean_cost": 0.00033
+     },
+     "misses_heldout": [
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-an15: Employee",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 0.5,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 14,
+      "expected": 38,
+      "hit": 32,
+      "mean_reached": 7.77,
+      "mean_backed": 2.41,
+      "mean_calls": 18.82,
+      "mean_call_ms": 3243,
+      "mean_cost": 0.000348
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 22,
+      "expected": 47,
+      "hit": 35,
+      "mean_reached": 4.02,
+      "mean_backed": 1.22,
+      "mean_calls": 12.39,
+      "mean_call_ms": 2084,
+      "mean_cost": 0.000231
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 36,
+      "expected": 85,
+      "hit": 67,
+      "mean_reached": 5.24,
+      "mean_backed": 1.6,
+      "mean_calls": 14.47,
+      "mean_call_ms": 2459,
+      "mean_cost": 0.000269
+     },
+     "misses_heldout": [
+      "ux-t07: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-z04: Vendor",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-an02: Customer",
+      "ux-an15: Employee",
+      "ux-aq07: Vendor",
+      "ux-aw10: Employee"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-w11: Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-aa03: Maintenance Issue",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 0.75,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 6,
+      "expected": 38,
+      "hit": 19,
+      "mean_reached": 4.09,
+      "mean_backed": 1.05,
+      "mean_calls": 14.14,
+      "mean_call_ms": 2427,
+      "mean_cost": 0.000268
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 15,
+      "expected": 47,
+      "hit": 24,
+      "mean_reached": 2.04,
+      "mean_backed": 0.61,
+      "mean_calls": 8.13,
+      "mean_call_ms": 1364,
+      "mean_cost": 0.000159
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 21,
+      "expected": 85,
+      "hit": 43,
+      "mean_reached": 2.71,
+      "mean_backed": 0.75,
+      "mean_calls": 10.07,
+      "mean_call_ms": 1708,
+      "mean_cost": 0.000194
+     },
+     "misses_heldout": [
+      "ux-m03: Customer",
+      "ux-t03: Employee",
+      "ux-t07: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-z04: Work Center, Vendor",
+      "ux-ad03: Work Center",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-am12: Employee",
+      "ux-an02: Customer",
+      "ux-an15: Employee",
+      "ux-aq01: Employee, Work Center",
+      "ux-aq07: Vendor, Work Center, Purchase Order",
+      "ux-au13: Work Center",
+      "ux-aw10: Employee"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-4: Work Center",
+      "marker-5: Vendor or Organization",
+      "ux-note 13: Work Center, Employee",
+      "ux-m01: Employee",
+      "ux-t06: Customer",
+      "ux-v02: Vendor",
+      "ux-w11: Customer, Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-aa03: Work Center, Maintenance Issue",
+      "ux-ab02: Work Center, Maintenance Issue, Employee",
+      "ux-aj02: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 0.9,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 2,
+      "expected": 38,
+      "hit": 12,
+      "mean_reached": 1.68,
+      "mean_backed": 0.55,
+      "mean_calls": 9.55,
+      "mean_call_ms": 1645,
+      "mean_cost": 0.000189
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 4,
+      "expected": 47,
+      "hit": 7,
+      "mean_reached": 0.8,
+      "mean_backed": 0.17,
+      "mean_calls": 6.15,
+      "mean_call_ms": 1033,
+      "mean_cost": 0.000126
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 6,
+      "expected": 85,
+      "hit": 19,
+      "mean_reached": 1.09,
+      "mean_backed": 0.29,
+      "mean_calls": 7.25,
+      "mean_call_ms": 1231,
+      "mean_cost": 0.000146
+     },
+     "misses_heldout": [
+      "ux-note 14: Material",
+      "ux-m03: Customer, Employee",
+      "ux-t03: Employee",
+      "ux-t07: Customer",
+      "ux-w05: Employee, Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-z04: Work Center, Vendor",
+      "ux-aa05: Maintenance Issue",
+      "ux-aa07: Employee",
+      "ux-aa13: Work Center",
+      "ux-ab06: Employee, Work Center",
+      "ux-ad03: Employee, Work Center",
+      "ux-ad15: Material",
+      "ux-ai04: Customer, Material",
+      "ux-aj10: Employee",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-am10: Vendor",
+      "ux-am12: Employee",
+      "ux-am15: Employee, Work Center",
+      "ux-an02: Customer",
+      "ux-an15: Employee",
+      "ux-ao04: Employee",
+      "ux-ao12: Customer",
+      "ux-aq01: Employee, Work Center",
+      "ux-aq07: Vendor, Work Center, Purchase Order",
+      "ux-au13: Work Center",
+      "ux-aw10: Employee"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-4: Work Center",
+      "marker-5: Vendor or Organization",
+      "marker-6: Customer or Organization",
+      "ux-note 13: Work Center, Customer, Employee",
+      "ux-m01: Customer, Employee",
+      "ux-t06: Customer",
+      "ux-v02: Vendor",
+      "ux-w11: Job, Customer, Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-aa03: Work Center, Maintenance Issue",
+      "ux-ab02: Work Center, Maintenance Issue, Employee",
+      "ux-ab05: Customer",
+      "ux-ag03: Customer",
+      "ux-aj02: Customer",
+      "ux-ak03: Customer",
+      "ux-al04: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 0.02,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 20,
+      "expected": 38,
+      "hit": 38,
+      "mean_reached": 31,
+      "mean_backed": 12,
+      "mean_calls": 32,
+      "mean_call_ms": 5464,
+      "mean_cost": 0.000535
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 32,
+      "expected": 47,
+      "hit": 47,
+      "mean_reached": 31.22,
+      "mean_backed": 11.98,
+      "mean_calls": 32,
+      "mean_call_ms": 5389,
+      "mean_cost": 0.000521
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 52,
+      "expected": 85,
+      "hit": 85,
+      "mean_reached": 31.15,
+      "mean_backed": 11.99,
+      "mean_calls": 32,
+      "mean_call_ms": 5413,
+      "mean_cost": 0.000525
+     },
+     "misses_heldout": [],
+     "misses_first22": []
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 0.05,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 19,
+      "expected": 38,
+      "hit": 37,
+      "mean_reached": 19.18,
+      "mean_backed": 7.09,
+      "mean_calls": 31.95,
+      "mean_call_ms": 5458,
+      "mean_cost": 0.000534
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 31,
+      "expected": 47,
+      "hit": 46,
+      "mean_reached": 16.59,
+      "mean_backed": 5.22,
+      "mean_calls": 31.85,
+      "mean_call_ms": 5364,
+      "mean_cost": 0.000519
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 50,
+      "expected": 85,
+      "hit": 83,
+      "mean_reached": 17.43,
+      "mean_backed": 5.82,
+      "mean_calls": 31.88,
+      "mean_call_ms": 5394,
+      "mean_cost": 0.000524
+     },
+     "misses_heldout": [
+      "ux-w05: Customer"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 0.1,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 16.36,
+      "mean_backed": 5.36,
+      "mean_calls": 31.91,
+      "mean_call_ms": 5451,
+      "mean_cost": 0.000533
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 12.59,
+      "mean_backed": 3.17,
+      "mean_calls": 31.35,
+      "mean_call_ms": 5276,
+      "mean_cost": 0.000511
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 80,
+      "mean_reached": 13.81,
+      "mean_backed": 3.88,
+      "mean_calls": 31.53,
+      "mean_call_ms": 5333,
+      "mean_cost": 0.000518
+     },
+     "misses_heldout": [
+      "ux-w05: Customer",
+      "ux-y02: Purchase Order",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 0.25,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 17,
+      "expected": 38,
+      "hit": 35,
+      "mean_reached": 12.95,
+      "mean_backed": 3.64,
+      "mean_calls": 31.32,
+      "mean_call_ms": 5354,
+      "mean_cost": 0.000524
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 26,
+      "expected": 47,
+      "hit": 40,
+      "mean_reached": 9.04,
+      "mean_backed": 1.91,
+      "mean_calls": 30.41,
+      "mean_call_ms": 5119,
+      "mean_cost": 0.000496
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 43,
+      "expected": 85,
+      "hit": 75,
+      "mean_reached": 10.31,
+      "mean_backed": 2.47,
+      "mean_calls": 30.71,
+      "mean_call_ms": 5195,
+      "mean_cost": 0.000505
+     },
+     "misses_heldout": [
+      "ux-w05: Customer",
+      "ux-y02: Purchase Order",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-an15: Employee",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 0.5,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 14,
+      "expected": 38,
+      "hit": 32,
+      "mean_reached": 9.23,
+      "mean_backed": 2.45,
+      "mean_calls": 30.09,
+      "mean_call_ms": 5152,
+      "mean_cost": 0.000503
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 23,
+      "expected": 47,
+      "hit": 36,
+      "mean_reached": 6.04,
+      "mean_backed": 1.37,
+      "mean_calls": 29.02,
+      "mean_call_ms": 4890,
+      "mean_cost": 0.000473
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 37,
+      "expected": 85,
+      "hit": 68,
+      "mean_reached": 7.07,
+      "mean_backed": 1.72,
+      "mean_calls": 29.37,
+      "mean_call_ms": 4975,
+      "mean_cost": 0.000483
+     },
+     "misses_heldout": [
+      "ux-t07: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-an02: Customer",
+      "ux-an15: Employee",
+      "ux-aq07: Vendor",
+      "ux-aw10: Employee"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-w11: Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-aa03: Maintenance Issue",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 0.75,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 8,
+      "expected": 38,
+      "hit": 22,
+      "mean_reached": 5.82,
+      "mean_backed": 1.23,
+      "mean_calls": 28.32,
+      "mean_call_ms": 4853,
+      "mean_cost": 0.000473
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 16,
+      "expected": 47,
+      "hit": 25,
+      "mean_reached": 2.83,
+      "mean_backed": 0.65,
+      "mean_calls": 26.5,
+      "mean_call_ms": 4479,
+      "mean_cost": 0.000432
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 24,
+      "expected": 85,
+      "hit": 47,
+      "mean_reached": 3.79,
+      "mean_backed": 0.84,
+      "mean_calls": 27.09,
+      "mean_call_ms": 4600,
+      "mean_cost": 0.000445
+     },
+     "misses_heldout": [
+      "ux-m03: Customer",
+      "ux-t03: Employee",
+      "ux-t07: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-z04: Work Center, Vendor",
+      "ux-ad03: Work Center",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-am12: Employee",
+      "ux-an02: Customer",
+      "ux-an15: Employee",
+      "ux-aq01: Employee, Work Center",
+      "ux-aq07: Vendor, Work Center, Purchase Order",
+      "ux-aw10: Employee"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-4: Work Center",
+      "ux-note 13: Work Center, Employee",
+      "ux-m01: Employee",
+      "ux-v02: Vendor",
+      "ux-w11: Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-aa03: Work Center, Maintenance Issue",
+      "ux-ab02: Work Center, Maintenance Issue, Employee",
+      "ux-aj02: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 0.9,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 5,
+      "expected": 38,
+      "hit": 15,
+      "mean_reached": 3.18,
+      "mean_backed": 0.73,
+      "mean_calls": 25.95,
+      "mean_call_ms": 4453,
+      "mean_cost": 0.000434
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 6,
+      "expected": 47,
+      "hit": 10,
+      "mean_reached": 1.2,
+      "mean_backed": 0.26,
+      "mean_calls": 25,
+      "mean_call_ms": 4227,
+      "mean_cost": 0.000407
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 11,
+      "expected": 85,
+      "hit": 25,
+      "mean_reached": 1.84,
+      "mean_backed": 0.41,
+      "mean_calls": 25.31,
+      "mean_call_ms": 4300,
+      "mean_cost": 0.000416
+     },
+     "misses_heldout": [
+      "ux-note 14: Material",
+      "ux-m03: Customer, Employee",
+      "ux-t03: Employee",
+      "ux-t07: Customer",
+      "ux-w05: Employee, Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-z04: Work Center, Vendor",
+      "ux-aa05: Maintenance Issue",
+      "ux-aa07: Employee",
+      "ux-aa13: Work Center",
+      "ux-ab06: Employee, Work Center",
+      "ux-ad03: Employee, Work Center",
+      "ux-ad15: Material",
+      "ux-ai04: Material",
+      "ux-aj10: Employee",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-am12: Employee",
+      "ux-am15: Employee, Work Center",
+      "ux-an02: Customer",
+      "ux-an15: Employee",
+      "ux-ao04: Employee",
+      "ux-aq01: Employee, Work Center",
+      "ux-aq07: Vendor, Work Center, Purchase Order",
+      "ux-au13: Work Center",
+      "ux-aw10: Employee"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-4: Work Center",
+      "marker-5: Vendor or Organization",
+      "ux-note 13: Job, Work Center, Customer, Employee",
+      "ux-m01: Customer, Employee",
+      "ux-t06: Customer",
+      "ux-v02: Vendor",
+      "ux-w11: Customer, Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-aa03: Work Center, Maintenance Issue",
+      "ux-ab02: Work Center, Maintenance Issue, Employee",
+      "ux-ab05: Customer",
+      "ux-aj02: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 0.02,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 20,
+      "expected": 38,
+      "hit": 38,
+      "mean_reached": 31,
+      "mean_backed": 12,
+      "mean_calls": 32,
+      "mean_call_ms": 5464,
+      "mean_cost": 0.000535
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 32,
+      "expected": 47,
+      "hit": 47,
+      "mean_reached": 31.22,
+      "mean_backed": 11.98,
+      "mean_calls": 32,
+      "mean_call_ms": 5389,
+      "mean_cost": 0.000521
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 52,
+      "expected": 85,
+      "hit": 85,
+      "mean_reached": 31.15,
+      "mean_backed": 11.99,
+      "mean_calls": 32,
+      "mean_call_ms": 5413,
+      "mean_cost": 0.000525
+     },
+     "misses_heldout": [],
+     "misses_first22": []
+    },
+    {
+     "variant": "all",
+     "threshold": 0.05,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 19,
+      "expected": 38,
+      "hit": 37,
+      "mean_reached": 18.73,
+      "mean_backed": 6.95,
+      "mean_calls": 32,
+      "mean_call_ms": 5464,
+      "mean_cost": 0.000535
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 31,
+      "expected": 47,
+      "hit": 46,
+      "mean_reached": 16.04,
+      "mean_backed": 5.04,
+      "mean_calls": 32,
+      "mean_call_ms": 5389,
+      "mean_cost": 0.000521
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 50,
+      "expected": 85,
+      "hit": 83,
+      "mean_reached": 16.91,
+      "mean_backed": 5.66,
+      "mean_calls": 32,
+      "mean_call_ms": 5413,
+      "mean_cost": 0.000525
+     },
+     "misses_heldout": [
+      "ux-w05: Customer"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 0.1,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 15.68,
+      "mean_backed": 5.27,
+      "mean_calls": 32,
+      "mean_call_ms": 5464,
+      "mean_cost": 0.000535
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 12.09,
+      "mean_backed": 3.13,
+      "mean_calls": 32,
+      "mean_call_ms": 5389,
+      "mean_cost": 0.000521
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 80,
+      "mean_reached": 13.25,
+      "mean_backed": 3.82,
+      "mean_calls": 32,
+      "mean_call_ms": 5413,
+      "mean_cost": 0.000525
+     },
+     "misses_heldout": [
+      "ux-w05: Customer",
+      "ux-y02: Purchase Order",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 0.25,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 17,
+      "expected": 38,
+      "hit": 35,
+      "mean_reached": 11.68,
+      "mean_backed": 3.64,
+      "mean_calls": 32,
+      "mean_call_ms": 5464,
+      "mean_cost": 0.000535
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 26,
+      "expected": 47,
+      "hit": 40,
+      "mean_reached": 8.2,
+      "mean_backed": 1.98,
+      "mean_calls": 32,
+      "mean_call_ms": 5389,
+      "mean_cost": 0.000521
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 43,
+      "expected": 85,
+      "hit": 75,
+      "mean_reached": 9.32,
+      "mean_backed": 2.51,
+      "mean_calls": 32,
+      "mean_call_ms": 5413,
+      "mean_cost": 0.000525
+     },
+     "misses_heldout": [
+      "ux-w05: Customer",
+      "ux-y02: Purchase Order",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-an15: Employee",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 0.5,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 14,
+      "expected": 38,
+      "hit": 32,
+      "mean_reached": 7.41,
+      "mean_backed": 2.45,
+      "mean_calls": 32,
+      "mean_call_ms": 5464,
+      "mean_cost": 0.000535
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 23,
+      "expected": 47,
+      "hit": 36,
+      "mean_reached": 4.76,
+      "mean_backed": 1.39,
+      "mean_calls": 32,
+      "mean_call_ms": 5389,
+      "mean_cost": 0.000521
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 37,
+      "expected": 85,
+      "hit": 68,
+      "mean_reached": 5.62,
+      "mean_backed": 1.74,
+      "mean_calls": 32,
+      "mean_call_ms": 5413,
+      "mean_cost": 0.000525
+     },
+     "misses_heldout": [
+      "ux-t07: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-an02: Customer",
+      "ux-an15: Employee",
+      "ux-aq07: Vendor",
+      "ux-aw10: Employee"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-w11: Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-aa03: Maintenance Issue",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 0.75,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 8,
+      "expected": 38,
+      "hit": 22,
+      "mean_reached": 3.86,
+      "mean_backed": 1.23,
+      "mean_calls": 32,
+      "mean_call_ms": 5464,
+      "mean_cost": 0.000535
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 17,
+      "expected": 47,
+      "hit": 26,
+      "mean_reached": 2.02,
+      "mean_backed": 0.67,
+      "mean_calls": 32,
+      "mean_call_ms": 5389,
+      "mean_cost": 0.000521
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 25,
+      "expected": 85,
+      "hit": 48,
+      "mean_reached": 2.62,
+      "mean_backed": 0.85,
+      "mean_calls": 32,
+      "mean_call_ms": 5413,
+      "mean_cost": 0.000525
+     },
+     "misses_heldout": [
+      "ux-m03: Customer",
+      "ux-t03: Employee",
+      "ux-t07: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-z04: Work Center, Vendor",
+      "ux-ad03: Work Center",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am12: Employee",
+      "ux-an02: Customer",
+      "ux-an15: Employee",
+      "ux-aq01: Employee, Work Center",
+      "ux-aq07: Vendor, Work Center, Purchase Order",
+      "ux-aw10: Employee"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-4: Work Center",
+      "ux-note 13: Work Center, Employee",
+      "ux-m01: Employee",
+      "ux-v02: Vendor",
+      "ux-w11: Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-aa03: Work Center, Maintenance Issue",
+      "ux-ab02: Work Center, Maintenance Issue, Employee",
+      "ux-aj02: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 0.9,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 5,
+      "expected": 38,
+      "hit": 15,
+      "mean_reached": 2.23,
+      "mean_backed": 0.73,
+      "mean_calls": 32,
+      "mean_call_ms": 5464,
+      "mean_cost": 0.000535
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 6,
+      "expected": 47,
+      "hit": 10,
+      "mean_reached": 0.89,
+      "mean_backed": 0.26,
+      "mean_calls": 32,
+      "mean_call_ms": 5389,
+      "mean_cost": 0.000521
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 11,
+      "expected": 85,
+      "hit": 25,
+      "mean_reached": 1.32,
+      "mean_backed": 0.41,
+      "mean_calls": 32,
+      "mean_call_ms": 5413,
+      "mean_cost": 0.000525
+     },
+     "misses_heldout": [
+      "ux-note 14: Material",
+      "ux-m03: Customer, Employee",
+      "ux-t03: Employee",
+      "ux-t07: Customer",
+      "ux-w05: Employee, Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-z04: Work Center, Vendor",
+      "ux-aa05: Maintenance Issue",
+      "ux-aa07: Employee",
+      "ux-aa13: Work Center",
+      "ux-ab06: Employee, Work Center",
+      "ux-ad03: Employee, Work Center",
+      "ux-ad15: Material",
+      "ux-ai04: Material",
+      "ux-aj10: Employee",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-am12: Employee",
+      "ux-am15: Employee, Work Center",
+      "ux-an02: Customer",
+      "ux-an15: Employee",
+      "ux-ao04: Employee",
+      "ux-aq01: Employee, Work Center",
+      "ux-aq07: Vendor, Work Center, Purchase Order",
+      "ux-au13: Work Center",
+      "ux-aw10: Employee"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-4: Work Center",
+      "marker-5: Vendor or Organization",
+      "ux-note 13: Job, Work Center, Customer, Employee",
+      "ux-m01: Customer, Employee",
+      "ux-t06: Customer",
+      "ux-v02: Vendor",
+      "ux-w11: Customer, Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-aa03: Work Center, Maintenance Issue",
+      "ux-ab02: Work Center, Maintenance Issue, Employee",
+      "ux-ab05: Customer",
+      "ux-aj02: Customer",
+      "ux-ak03: Customer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A-glm-rating",
+   "tree": "hand",
+   "scorer": "rating",
+   "label": "comparison: the hand tree, GLM 5.3 Flash rating 0 to 10",
+   "classes": 19,
+   "no_description": 0,
+   "depth": 3,
+   "texts_per_note": 25,
+   "cells": 1700,
+   "failed": 0,
+   "call_ms_median": 490,
+   "cost_per_call": 0,
+   "how": {
+    "rating": 1700
+   },
+   "retried": 0,
+   "score_spread": {
+    "at_or_below_0_05": 798,
+    "at_or_above_0_95": 104,
+    "between": 798
+   },
+   "settings": [
+    {
+     "variant": "prune",
+     "threshold": 1,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 11,
+      "mean_backed": 4.91,
+      "mean_calls": 16.68,
+      "mean_call_ms": 11225,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 43,
+      "mean_reached": 7.57,
+      "mean_backed": 2.93,
+      "mean_calls": 13.54,
+      "mean_call_ms": 7719,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 79,
+      "mean_reached": 8.68,
+      "mean_backed": 3.57,
+      "mean_calls": 14.56,
+      "mean_call_ms": 8854,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-w05: Customer",
+      "ux-am02: Job, Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-z01: Work Center"
+     ]
+    },
+    {
+     "variant": "prune",
+     "threshold": 2,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 17,
+      "expected": 38,
+      "hit": 35,
+      "mean_reached": 9.95,
+      "mean_backed": 4.36,
+      "mean_calls": 15.86,
+      "mean_call_ms": 10786,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 28,
+      "expected": 47,
+      "hit": 42,
+      "mean_reached": 6.63,
+      "mean_backed": 2.46,
+      "mean_calls": 12.63,
+      "mean_call_ms": 7194,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 45,
+      "expected": 85,
+      "hit": 77,
+      "mean_reached": 7.71,
+      "mean_backed": 3.07,
+      "mean_calls": 13.68,
+      "mean_call_ms": 8356,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-w05: Customer",
+      "ux-y02: Purchase Order",
+      "ux-am02: Job, Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-m01: Customer",
+      "ux-w14: Customer",
+      "ux-z01: Work Center"
+     ]
+    },
+    {
+     "variant": "prune",
+     "threshold": 3,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 17,
+      "expected": 38,
+      "hit": 35,
+      "mean_reached": 8.73,
+      "mean_backed": 3.73,
+      "mean_calls": 15.05,
+      "mean_call_ms": 9761,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 26,
+      "expected": 47,
+      "hit": 40,
+      "mean_reached": 5.63,
+      "mean_backed": 2.07,
+      "mean_calls": 11.8,
+      "mean_call_ms": 6782,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 43,
+      "expected": 85,
+      "hit": 75,
+      "mean_reached": 6.63,
+      "mean_backed": 2.6,
+      "mean_calls": 12.85,
+      "mean_call_ms": 7746,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-w05: Customer",
+      "ux-y02: Purchase Order",
+      "ux-z04: Vendor",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-m01: Customer",
+      "ux-w14: Customer",
+      "ux-z01: Work Center"
+     ]
+    },
+    {
+     "variant": "prune",
+     "threshold": 4,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 17,
+      "expected": 38,
+      "hit": 35,
+      "mean_reached": 8.14,
+      "mean_backed": 3.5,
+      "mean_calls": 14.45,
+      "mean_call_ms": 9371,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 26,
+      "expected": 47,
+      "hit": 40,
+      "mean_reached": 5.22,
+      "mean_backed": 1.89,
+      "mean_calls": 11.24,
+      "mean_call_ms": 6443,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 43,
+      "expected": 85,
+      "hit": 75,
+      "mean_reached": 6.16,
+      "mean_backed": 2.41,
+      "mean_calls": 12.28,
+      "mean_call_ms": 7390,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-w05: Customer",
+      "ux-y02: Purchase Order",
+      "ux-z04: Vendor",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-m01: Customer",
+      "ux-w14: Customer",
+      "ux-z01: Work Center"
+     ]
+    },
+    {
+     "variant": "prune",
+     "threshold": 5,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 17,
+      "expected": 38,
+      "hit": 35,
+      "mean_reached": 7.91,
+      "mean_backed": 3.36,
+      "mean_calls": 14.32,
+      "mean_call_ms": 9272,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 25,
+      "expected": 47,
+      "hit": 39,
+      "mean_reached": 4.83,
+      "mean_backed": 1.76,
+      "mean_calls": 10.59,
+      "mean_call_ms": 6063,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 42,
+      "expected": 85,
+      "hit": 74,
+      "mean_reached": 5.82,
+      "mean_backed": 2.28,
+      "mean_calls": 11.79,
+      "mean_call_ms": 7101,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-w05: Customer",
+      "ux-y02: Purchase Order",
+      "ux-z04: Vendor",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-m01: Customer",
+      "ux-w14: Customer",
+      "ux-z01: Work Center"
+     ]
+    },
+    {
+     "variant": "prune",
+     "threshold": 6,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 15,
+      "expected": 38,
+      "hit": 33,
+      "mean_reached": 7.18,
+      "mean_backed": 3.18,
+      "mean_calls": 13.23,
+      "mean_call_ms": 8445,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 25,
+      "expected": 47,
+      "hit": 39,
+      "mean_reached": 4.46,
+      "mean_backed": 1.59,
+      "mean_calls": 10.26,
+      "mean_call_ms": 5907,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 40,
+      "expected": 85,
+      "hit": 72,
+      "mean_reached": 5.34,
+      "mean_backed": 2.1,
+      "mean_calls": 11.22,
+      "mean_call_ms": 6728,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-w05: Customer",
+      "ux-y02: Purchase Order",
+      "ux-z04: Vendor",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-m01: Customer",
+      "ux-t06: Customer",
+      "ux-w14: Customer",
+      "ux-z01: Work Center"
+     ]
+    },
+    {
+     "variant": "prune",
+     "threshold": 7,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 13,
+      "expected": 38,
+      "hit": 31,
+      "mean_reached": 6.36,
+      "mean_backed": 2.68,
+      "mean_calls": 12.82,
+      "mean_call_ms": 8173,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 24,
+      "expected": 47,
+      "hit": 37,
+      "mean_reached": 3.83,
+      "mean_backed": 1.37,
+      "mean_calls": 9.54,
+      "mean_call_ms": 5473,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 37,
+      "expected": 85,
+      "hit": 68,
+      "mean_reached": 4.65,
+      "mean_backed": 1.79,
+      "mean_calls": 10.6,
+      "mean_call_ms": 6346,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-m03: Customer, Employee",
+      "ux-w05: Customer",
+      "ux-y02: Purchase Order",
+      "ux-z04: Vendor",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-m01: Customer",
+      "ux-t06: Customer",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-ab02: Maintenance Issue",
+      "ux-ab05: Material"
+     ]
+    },
+    {
+     "variant": "prune",
+     "threshold": 8,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 10,
+      "expected": 38,
+      "hit": 26,
+      "mean_reached": 4.41,
+      "mean_backed": 1.82,
+      "mean_calls": 10.45,
+      "mean_call_ms": 6307,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 19,
+      "expected": 47,
+      "hit": 32,
+      "mean_reached": 2.43,
+      "mean_backed": 0.85,
+      "mean_calls": 7.98,
+      "mean_call_ms": 4502,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 29,
+      "expected": 85,
+      "hit": 58,
+      "mean_reached": 3.07,
+      "mean_backed": 1.16,
+      "mean_calls": 8.78,
+      "mean_call_ms": 5086,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-note 14: Material",
+      "ux-m03: Customer, Employee",
+      "ux-t07: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Purchase Order",
+      "ux-z04: Vendor",
+      "ux-ac13: Material",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-am10: Vendor",
+      "ux-aq07: Vendor",
+      "ux-ar02: Customer or Organization"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-5: Equipment or Work Center",
+      "ux-note 13: Work Center",
+      "ux-m01: Customer",
+      "ux-t06: Customer",
+      "ux-w14: Customer",
+      "ux-z01: Job, Work Center",
+      "ux-ab02: Work Center, Maintenance Issue",
+      "ux-ab05: Material",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "prune",
+     "threshold": 9,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 5,
+      "expected": 38,
+      "hit": 9,
+      "mean_reached": 1.77,
+      "mean_backed": 0.64,
+      "mean_calls": 6.86,
+      "mean_call_ms": 4259,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 12,
+      "expected": 47,
+      "hit": 21,
+      "mean_reached": 1.43,
+      "mean_backed": 0.52,
+      "mean_calls": 6.28,
+      "mean_call_ms": 3602,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 17,
+      "expected": 85,
+      "hit": 30,
+      "mean_reached": 1.54,
+      "mean_backed": 0.56,
+      "mean_calls": 6.47,
+      "mean_call_ms": 3815,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-note 14: Material",
+      "ux-m03: Customer, Employee",
+      "ux-t07: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-z04: Vendor",
+      "ux-aa05: Equipment, Maintenance Issue",
+      "ux-aa13: Work Center",
+      "ux-ab06: Employee",
+      "ux-ac13: Material",
+      "ux-ad15: Material",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-am10: Vendor",
+      "ux-am15: Work Center",
+      "ux-an02: Customer",
+      "ux-ao12: Customer",
+      "ux-aq07: Vendor, Work Center, Purchase Order",
+      "ux-ar02: Customer or Organization"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-4: Employee, Work Center",
+      "marker-5: Equipment or Work Center, Vendor or Organization",
+      "ux-note 13: Job, Work Center, Customer, Employee",
+      "ux-m01: Customer, Employee",
+      "ux-t06: Customer",
+      "ux-v02: Vendor",
+      "ux-w11: Job, Customer, Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Job, Work Center",
+      "ux-aa03: Work Center, Maintenance Issue",
+      "ux-ab02: Work Center, Maintenance Issue, Employee",
+      "ux-ab05: Customer, Material",
+      "ux-ag03: Job, Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 1,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 19,
+      "expected": 38,
+      "hit": 37,
+      "mean_reached": 10.68,
+      "mean_backed": 5.05,
+      "mean_calls": 15.59,
+      "mean_call_ms": 10602,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 7.63,
+      "mean_backed": 2.87,
+      "mean_calls": 13.48,
+      "mean_call_ms": 8012,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 48,
+      "expected": 85,
+      "hit": 81,
+      "mean_reached": 8.62,
+      "mean_backed": 3.57,
+      "mean_calls": 14.16,
+      "mean_call_ms": 8850,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-ai04: Material",
+      "ux-am02: Job",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 2,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 9.73,
+      "mean_backed": 4.45,
+      "mean_calls": 14.82,
+      "mean_call_ms": 9920,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 28,
+      "expected": 47,
+      "hit": 43,
+      "mean_reached": 6.85,
+      "mean_backed": 2.39,
+      "mean_calls": 12.85,
+      "mean_call_ms": 7613,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 46,
+      "expected": 85,
+      "hit": 79,
+      "mean_reached": 7.78,
+      "mean_backed": 3.06,
+      "mean_calls": 13.49,
+      "mean_call_ms": 8359,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-ai04: Material",
+      "ux-am02: Job",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-m01: Customer",
+      "ux-w14: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 3,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 17,
+      "expected": 38,
+      "hit": 35,
+      "mean_reached": 8.82,
+      "mean_backed": 4,
+      "mean_calls": 14.32,
+      "mean_call_ms": 9555,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 28,
+      "expected": 47,
+      "hit": 43,
+      "mean_reached": 6.09,
+      "mean_backed": 2.09,
+      "mean_calls": 12.28,
+      "mean_call_ms": 7294,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 45,
+      "expected": 85,
+      "hit": 78,
+      "mean_reached": 6.97,
+      "mean_backed": 2.71,
+      "mean_calls": 12.94,
+      "mean_call_ms": 8025,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-ai04: Material",
+      "ux-am02: Job",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-m01: Customer",
+      "ux-w14: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 4,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 17,
+      "expected": 38,
+      "hit": 35,
+      "mean_reached": 8.36,
+      "mean_backed": 3.68,
+      "mean_calls": 14.32,
+      "mean_call_ms": 9555,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 28,
+      "expected": 47,
+      "hit": 43,
+      "mean_reached": 5.63,
+      "mean_backed": 1.89,
+      "mean_calls": 11.85,
+      "mean_call_ms": 7084,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 45,
+      "expected": 85,
+      "hit": 78,
+      "mean_reached": 6.51,
+      "mean_backed": 2.47,
+      "mean_calls": 12.65,
+      "mean_call_ms": 7883,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-ai04: Material",
+      "ux-am02: Job",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-m01: Customer",
+      "ux-w14: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 5,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 17,
+      "expected": 38,
+      "hit": 35,
+      "mean_reached": 7.95,
+      "mean_backed": 3.5,
+      "mean_calls": 13.86,
+      "mean_call_ms": 8730,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 27,
+      "expected": 47,
+      "hit": 42,
+      "mean_reached": 5.48,
+      "mean_backed": 1.85,
+      "mean_calls": 11.61,
+      "mean_call_ms": 6968,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 44,
+      "expected": 85,
+      "hit": 77,
+      "mean_reached": 6.28,
+      "mean_backed": 2.38,
+      "mean_calls": 12.34,
+      "mean_call_ms": 7538,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-ab06: Employee",
+      "ux-ai04: Material",
+      "ux-am02: Job",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-m01: Customer",
+      "ux-w14: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 6,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 17,
+      "expected": 38,
+      "hit": 35,
+      "mean_reached": 7.68,
+      "mean_backed": 3.32,
+      "mean_calls": 13.77,
+      "mean_call_ms": 8688,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 26,
+      "expected": 47,
+      "hit": 40,
+      "mean_reached": 5.11,
+      "mean_backed": 1.67,
+      "mean_calls": 11.26,
+      "mean_call_ms": 6725,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 43,
+      "expected": 85,
+      "hit": 75,
+      "mean_reached": 5.94,
+      "mean_backed": 2.21,
+      "mean_calls": 12.07,
+      "mean_call_ms": 7360,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Vendor, Purchase Order",
+      "ux-ab06: Employee",
+      "ux-ai04: Material",
+      "ux-am02: Job",
+      "ux-aq07: Vendor",
+      "ux-au13: Work Center"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-m01: Customer",
+      "ux-w14: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 7,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 16,
+      "expected": 38,
+      "hit": 34,
+      "mean_reached": 6.86,
+      "mean_backed": 2.86,
+      "mean_calls": 13.27,
+      "mean_call_ms": 8310,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 26,
+      "expected": 47,
+      "hit": 40,
+      "mean_reached": 4.35,
+      "mean_backed": 1.46,
+      "mean_calls": 10.35,
+      "mean_call_ms": 6270,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 42,
+      "expected": 85,
+      "hit": 74,
+      "mean_reached": 5.16,
+      "mean_backed": 1.91,
+      "mean_calls": 11.29,
+      "mean_call_ms": 6930,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Vendor, Purchase Order",
+      "ux-ab06: Employee",
+      "ux-ai04: Material",
+      "ux-am02: Job",
+      "ux-aq07: Vendor",
+      "ux-au13: Work Center"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-m01: Customer",
+      "ux-w14: Customer",
+      "ux-ab05: Material"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 8,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 7,
+      "expected": 38,
+      "hit": 22,
+      "mean_reached": 4.41,
+      "mean_backed": 1.64,
+      "mean_calls": 11,
+      "mean_call_ms": 7136,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 19,
+      "expected": 47,
+      "hit": 30,
+      "mean_reached": 3.04,
+      "mean_backed": 0.87,
+      "mean_calls": 9.13,
+      "mean_call_ms": 5387,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 26,
+      "expected": 85,
+      "hit": 52,
+      "mean_reached": 3.49,
+      "mean_backed": 1.12,
+      "mean_calls": 9.74,
+      "mean_call_ms": 5953,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-m03: Customer, Employee",
+      "ux-t07: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-z04: Vendor",
+      "ux-aa13: Work Center",
+      "ux-ab06: Employee, Work Center",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-an02: Customer",
+      "ux-ao04: Employee",
+      "ux-aq07: Vendor",
+      "ux-au13: Work Center"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-3: Vendor or Organization",
+      "marker-5: Equipment or Work Center, Vendor or Organization",
+      "marker-6: Customer or Organization",
+      "ux-note 13: Work Center",
+      "ux-m01: Customer",
+      "ux-t06: Customer",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-aa03: Work Center",
+      "ux-ab02: Work Center",
+      "ux-ab05: Customer, Job, Material",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 9,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 3,
+      "expected": 38,
+      "hit": 11,
+      "mean_reached": 2,
+      "mean_backed": 0.73,
+      "mean_calls": 7.41,
+      "mean_call_ms": 4718,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 10,
+      "expected": 47,
+      "hit": 19,
+      "mean_reached": 1.24,
+      "mean_backed": 0.43,
+      "mean_calls": 6,
+      "mean_call_ms": 3642,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 13,
+      "expected": 85,
+      "hit": 30,
+      "mean_reached": 1.49,
+      "mean_backed": 0.53,
+      "mean_calls": 6.46,
+      "mean_call_ms": 3990,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-note 14: Customer",
+      "ux-m03: Customer, Employee",
+      "ux-t07: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Vendor, Purchase Order",
+      "ux-z04: Vendor",
+      "ux-aa05: Equipment",
+      "ux-aa13: Work Center",
+      "ux-ab06: Employee, Work Center",
+      "ux-ac13: Material",
+      "ux-ad03: Work Center",
+      "ux-ad15: Material",
+      "ux-ai04: Customer, Material",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-am15: Work Center",
+      "ux-an02: Customer",
+      "ux-ao04: Employee",
+      "ux-ao12: Customer",
+      "ux-aq01: Work Center",
+      "ux-aq07: Vendor, Work Center",
+      "ux-au13: Work Center"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-3: Vendor or Organization",
+      "marker-4: Work Center",
+      "marker-5: Equipment or Work Center, Vendor or Organization",
+      "marker-6: Customer or Organization",
+      "ux-note 13: Job, Work Center, Customer, Employee",
+      "ux-m01: Customer, Employee",
+      "ux-t06: Job, Customer",
+      "ux-v02: Vendor",
+      "ux-w11: Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-aa03: Work Center, Maintenance Issue",
+      "ux-ab02: Work Center, Employee",
+      "ux-ab05: Customer, Job, Material",
+      "ux-ag03: Job",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 1,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 19,
+      "expected": 38,
+      "hit": 37,
+      "mean_reached": 11.95,
+      "mean_backed": 5.59,
+      "mean_calls": 18.82,
+      "mean_call_ms": 12646,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 31,
+      "expected": 47,
+      "hit": 46,
+      "mean_reached": 9.17,
+      "mean_backed": 3.83,
+      "mean_calls": 18.35,
+      "mean_call_ms": 10470,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 50,
+      "expected": 85,
+      "hit": 83,
+      "mean_reached": 10.07,
+      "mean_backed": 4.4,
+      "mean_calls": 18.5,
+      "mean_call_ms": 11174,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 2,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 11.09,
+      "mean_backed": 5.09,
+      "mean_calls": 18.73,
+      "mean_call_ms": 12617,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 30,
+      "expected": 47,
+      "hit": 45,
+      "mean_reached": 8.37,
+      "mean_backed": 3.3,
+      "mean_calls": 18.17,
+      "mean_call_ms": 10378,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 48,
+      "expected": 85,
+      "hit": 81,
+      "mean_reached": 9.25,
+      "mean_backed": 3.88,
+      "mean_calls": 18.35,
+      "mean_call_ms": 11103,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-m01: Customer",
+      "ux-w14: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 3,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 9.95,
+      "mean_backed": 4.41,
+      "mean_calls": 18.68,
+      "mean_call_ms": 12596,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 7.33,
+      "mean_backed": 2.7,
+      "mean_calls": 18.11,
+      "mean_call_ms": 10347,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 80,
+      "mean_reached": 8.18,
+      "mean_backed": 3.25,
+      "mean_calls": 18.29,
+      "mean_call_ms": 11075,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Job",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-m01: Customer",
+      "ux-w14: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 4,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 9.27,
+      "mean_backed": 4,
+      "mean_calls": 18.55,
+      "mean_call_ms": 12509,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 6.46,
+      "mean_backed": 2.28,
+      "mean_calls": 17.85,
+      "mean_call_ms": 10176,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 80,
+      "mean_reached": 7.37,
+      "mean_backed": 2.84,
+      "mean_calls": 18.07,
+      "mean_call_ms": 10931,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Job",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-m01: Customer",
+      "ux-w14: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 5,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 8.86,
+      "mean_backed": 3.73,
+      "mean_calls": 18.5,
+      "mean_call_ms": 12484,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 6.3,
+      "mean_backed": 2.24,
+      "mean_calls": 17.78,
+      "mean_call_ms": 10124,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 80,
+      "mean_reached": 7.13,
+      "mean_backed": 2.72,
+      "mean_calls": 18.01,
+      "mean_call_ms": 10888,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Job",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-m01: Customer",
+      "ux-w14: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 6,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 17,
+      "expected": 38,
+      "hit": 35,
+      "mean_reached": 8.32,
+      "mean_backed": 3.5,
+      "mean_calls": 18.41,
+      "mean_call_ms": 12366,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 6.09,
+      "mean_backed": 2.11,
+      "mean_calls": 17.78,
+      "mean_call_ms": 10124,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 46,
+      "expected": 85,
+      "hit": 79,
+      "mean_reached": 6.81,
+      "mean_backed": 2.56,
+      "mean_calls": 17.99,
+      "mean_call_ms": 10850,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Job",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-m01: Customer",
+      "ux-w14: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 7,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 17,
+      "expected": 38,
+      "hit": 35,
+      "mean_reached": 7.64,
+      "mean_backed": 3.09,
+      "mean_calls": 18.41,
+      "mean_call_ms": 12366,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 27,
+      "expected": 47,
+      "hit": 42,
+      "mean_reached": 5.33,
+      "mean_backed": 1.8,
+      "mean_calls": 17.63,
+      "mean_call_ms": 10053,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 44,
+      "expected": 85,
+      "hit": 77,
+      "mean_reached": 6.07,
+      "mean_backed": 2.22,
+      "mean_calls": 17.88,
+      "mean_call_ms": 10801,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-z04: Vendor",
+      "ux-ai04: Material",
+      "ux-am02: Job",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-m01: Customer",
+      "ux-w14: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 8,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 11,
+      "expected": 38,
+      "hit": 29,
+      "mean_reached": 6.05,
+      "mean_backed": 2.27,
+      "mean_calls": 18.18,
+      "mean_call_ms": 12221,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 24,
+      "expected": 47,
+      "hit": 38,
+      "mean_reached": 3.85,
+      "mean_backed": 1.13,
+      "mean_calls": 17.33,
+      "mean_call_ms": 9886,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 35,
+      "expected": 85,
+      "hit": 67,
+      "mean_reached": 4.56,
+      "mean_backed": 1.5,
+      "mean_calls": 17.6,
+      "mean_call_ms": 10642,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-m03: Employee",
+      "ux-t07: Customer",
+      "ux-y02: Purchase Order",
+      "ux-z04: Vendor",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-5: Equipment or Work Center",
+      "ux-note 13: Work Center",
+      "ux-m01: Customer",
+      "ux-t06: Customer",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-ab02: Work Center",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 9,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 6,
+      "expected": 38,
+      "hit": 18,
+      "mean_reached": 3.09,
+      "mean_backed": 1.23,
+      "mean_calls": 17.5,
+      "mean_call_ms": 11761,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 17,
+      "expected": 47,
+      "hit": 29,
+      "mean_reached": 2.57,
+      "mean_backed": 0.78,
+      "mean_calls": 17.13,
+      "mean_call_ms": 9799,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 23,
+      "expected": 85,
+      "hit": 47,
+      "mean_reached": 2.74,
+      "mean_backed": 0.93,
+      "mean_calls": 17.25,
+      "mean_call_ms": 10433,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-m03: Customer, Employee",
+      "ux-t07: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Purchase Order",
+      "ux-z04: Vendor",
+      "ux-aa13: Work Center",
+      "ux-ab06: Employee",
+      "ux-ac13: Material",
+      "ux-ad15: Material",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-an02: Customer",
+      "ux-ao12: Customer",
+      "ux-aq07: Vendor, Work Center"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-4: Work Center",
+      "marker-5: Equipment or Work Center",
+      "ux-note 13: Work Center, Employee",
+      "ux-m01: Customer, Employee",
+      "ux-t06: Customer",
+      "ux-w11: Job, Customer, Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-aa03: Work Center, Maintenance Issue",
+      "ux-ab02: Work Center, Employee",
+      "ux-ab05: Material",
+      "ux-ag03: Job",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 1,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 19,
+      "expected": 38,
+      "hit": 37,
+      "mean_reached": 11.55,
+      "mean_backed": 5.41,
+      "mean_calls": 19,
+      "mean_call_ms": 12727,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 32,
+      "expected": 47,
+      "hit": 47,
+      "mean_reached": 8.61,
+      "mean_backed": 3.74,
+      "mean_calls": 19,
+      "mean_call_ms": 10814,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 51,
+      "expected": 85,
+      "hit": 84,
+      "mean_reached": 9.56,
+      "mean_backed": 4.28,
+      "mean_calls": 19,
+      "mean_call_ms": 11433,
+      "mean_cost": 0
+     },
+     "misses_heldout": [],
+     "misses_first22": [
+      "ux-w14: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 2,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 10.64,
+      "mean_backed": 4.91,
+      "mean_calls": 19,
+      "mean_call_ms": 12727,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 31,
+      "expected": 47,
+      "hit": 46,
+      "mean_reached": 7.74,
+      "mean_backed": 3.2,
+      "mean_calls": 19,
+      "mean_call_ms": 10814,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 49,
+      "expected": 85,
+      "hit": 82,
+      "mean_reached": 8.68,
+      "mean_backed": 3.75,
+      "mean_calls": 19,
+      "mean_call_ms": 11433,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order"
+     ],
+     "misses_first22": [
+      "ux-m01: Customer",
+      "ux-w14: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 3,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 9.45,
+      "mean_backed": 4.32,
+      "mean_calls": 19,
+      "mean_call_ms": 12727,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 6.65,
+      "mean_backed": 2.65,
+      "mean_calls": 19,
+      "mean_call_ms": 10814,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 80,
+      "mean_reached": 7.56,
+      "mean_backed": 3.19,
+      "mean_calls": 19,
+      "mean_call_ms": 11433,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Job",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-m01: Customer",
+      "ux-w14: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 4,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 8.82,
+      "mean_backed": 4,
+      "mean_calls": 19,
+      "mean_call_ms": 12727,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 6,
+      "mean_backed": 2.3,
+      "mean_calls": 19,
+      "mean_call_ms": 10814,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 80,
+      "mean_reached": 6.91,
+      "mean_backed": 2.85,
+      "mean_calls": 19,
+      "mean_call_ms": 11433,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Job",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-m01: Customer",
+      "ux-w14: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 5,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 8.5,
+      "mean_backed": 3.77,
+      "mean_calls": 19,
+      "mean_call_ms": 12727,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 5.74,
+      "mean_backed": 2.26,
+      "mean_calls": 19,
+      "mean_call_ms": 10814,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 80,
+      "mean_reached": 6.63,
+      "mean_backed": 2.75,
+      "mean_calls": 19,
+      "mean_call_ms": 11433,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Job",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-m01: Customer",
+      "ux-w14: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 6,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 17,
+      "expected": 38,
+      "hit": 35,
+      "mean_reached": 7.91,
+      "mean_backed": 3.59,
+      "mean_calls": 19,
+      "mean_call_ms": 12727,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 5.43,
+      "mean_backed": 2.11,
+      "mean_calls": 19,
+      "mean_call_ms": 10814,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 46,
+      "expected": 85,
+      "hit": 79,
+      "mean_reached": 6.24,
+      "mean_backed": 2.59,
+      "mean_calls": 19,
+      "mean_call_ms": 11433,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Job",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-m01: Customer",
+      "ux-w14: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 7,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 17,
+      "expected": 38,
+      "hit": 35,
+      "mean_reached": 7.14,
+      "mean_backed": 3.14,
+      "mean_calls": 19,
+      "mean_call_ms": 12727,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 28,
+      "expected": 47,
+      "hit": 43,
+      "mean_reached": 4.76,
+      "mean_backed": 1.85,
+      "mean_calls": 19,
+      "mean_call_ms": 10814,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 45,
+      "expected": 85,
+      "hit": 78,
+      "mean_reached": 5.53,
+      "mean_backed": 2.26,
+      "mean_calls": 19,
+      "mean_call_ms": 11433,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-ai04: Material",
+      "ux-am02: Job",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-m01: Customer",
+      "ux-w14: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 8,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 11,
+      "expected": 38,
+      "hit": 29,
+      "mean_reached": 5.32,
+      "mean_backed": 2.27,
+      "mean_calls": 19,
+      "mean_call_ms": 12727,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 25,
+      "expected": 47,
+      "hit": 39,
+      "mean_reached": 3.33,
+      "mean_backed": 1.22,
+      "mean_calls": 19,
+      "mean_call_ms": 10814,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 36,
+      "expected": 85,
+      "hit": 68,
+      "mean_reached": 3.97,
+      "mean_backed": 1.56,
+      "mean_calls": 19,
+      "mean_call_ms": 11433,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-m03: Employee",
+      "ux-t07: Customer",
+      "ux-y02: Purchase Order",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-5: Equipment or Work Center",
+      "ux-note 13: Work Center",
+      "ux-m01: Customer",
+      "ux-t06: Customer",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-ab02: Work Center",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 9,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 6,
+      "expected": 38,
+      "hit": 19,
+      "mean_reached": 2.55,
+      "mean_backed": 1.27,
+      "mean_calls": 19,
+      "mean_call_ms": 12727,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 18,
+      "expected": 47,
+      "hit": 30,
+      "mean_reached": 2.07,
+      "mean_backed": 0.8,
+      "mean_calls": 19,
+      "mean_call_ms": 10814,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 24,
+      "expected": 85,
+      "hit": 49,
+      "mean_reached": 2.22,
+      "mean_backed": 0.96,
+      "mean_calls": 19,
+      "mean_call_ms": 11433,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-m03: Customer, Employee",
+      "ux-t07: Customer",
+      "ux-w05: Customer",
+      "ux-y02: Purchase Order",
+      "ux-aa13: Work Center",
+      "ux-ab06: Employee",
+      "ux-ac13: Material",
+      "ux-ad15: Material",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-am06: Vendor",
+      "ux-an02: Customer",
+      "ux-ao12: Customer",
+      "ux-aq07: Vendor, Work Center"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "marker-4: Work Center",
+      "marker-5: Equipment or Work Center",
+      "ux-note 13: Work Center, Employee",
+      "ux-m01: Customer, Employee",
+      "ux-t06: Customer",
+      "ux-w11: Job, Sales Order",
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-aa03: Work Center, Maintenance Issue",
+      "ux-ab02: Work Center, Employee",
+      "ux-ab05: Material",
+      "ux-ag03: Job",
+      "ux-ak03: Customer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A-glm-pyes",
+   "tree": "hand",
+   "scorer": "pyes",
+   "label": "comparison: the hand tree, GLM 5.3 Flash P(yes)",
+   "classes": 19,
+   "no_description": 0,
+   "depth": 3,
+   "texts_per_note": 25,
+   "cells": 1700,
+   "failed": 0,
+   "call_ms_median": 585,
+   "cost_per_call": 0,
+   "how": {
+    "logprob": 1655,
+    "word": 45
+   },
+   "retried": 465,
+   "score_spread": {
+    "at_or_below_0_05": 989,
+    "at_or_above_0_95": 638,
+    "between": 73
+   },
+   "settings": [
+    {
+     "variant": "prune",
+     "threshold": 0.02,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 16,
+      "expected": 38,
+      "hit": 34,
+      "mean_reached": 7.91,
+      "mean_backed": 3.36,
+      "mean_calls": 14.05,
+      "mean_call_ms": 13198,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 27,
+      "expected": 47,
+      "hit": 41,
+      "mean_reached": 6.04,
+      "mean_backed": 2.24,
+      "mean_calls": 12.09,
+      "mean_call_ms": 10106,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 43,
+      "expected": 85,
+      "hit": 75,
+      "mean_reached": 6.65,
+      "mean_backed": 2.6,
+      "mean_calls": 12.72,
+      "mean_call_ms": 11106,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-z04: Vendor",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-ab02: Maintenance Issue",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "prune",
+     "threshold": 0.05,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 16,
+      "expected": 38,
+      "hit": 34,
+      "mean_reached": 7.82,
+      "mean_backed": 3.27,
+      "mean_calls": 14,
+      "mean_call_ms": 13180,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 27,
+      "expected": 47,
+      "hit": 41,
+      "mean_reached": 5.72,
+      "mean_backed": 2.02,
+      "mean_calls": 11.8,
+      "mean_call_ms": 9899,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 43,
+      "expected": 85,
+      "hit": 75,
+      "mean_reached": 6.4,
+      "mean_backed": 2.43,
+      "mean_calls": 12.51,
+      "mean_call_ms": 10960,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-z04: Vendor",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-ab02: Maintenance Issue",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "prune",
+     "threshold": 0.1,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 16,
+      "expected": 38,
+      "hit": 34,
+      "mean_reached": 7.73,
+      "mean_backed": 3.23,
+      "mean_calls": 13.86,
+      "mean_call_ms": 12986,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 27,
+      "expected": 47,
+      "hit": 41,
+      "mean_reached": 5.59,
+      "mean_backed": 1.98,
+      "mean_calls": 11.67,
+      "mean_call_ms": 9823,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 43,
+      "expected": 85,
+      "hit": 75,
+      "mean_reached": 6.28,
+      "mean_backed": 2.38,
+      "mean_calls": 12.38,
+      "mean_call_ms": 10846,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-z04: Vendor",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-ab02: Maintenance Issue",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "prune",
+     "threshold": 0.25,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 16,
+      "expected": 38,
+      "hit": 34,
+      "mean_reached": 7.5,
+      "mean_backed": 3.05,
+      "mean_calls": 13.86,
+      "mean_call_ms": 12986,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 27,
+      "expected": 47,
+      "hit": 41,
+      "mean_reached": 5.52,
+      "mean_backed": 1.96,
+      "mean_calls": 11.54,
+      "mean_call_ms": 9663,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 43,
+      "expected": 85,
+      "hit": 75,
+      "mean_reached": 6.16,
+      "mean_backed": 2.31,
+      "mean_calls": 12.29,
+      "mean_call_ms": 10738,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-z04: Vendor",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-ab02: Maintenance Issue",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "prune",
+     "threshold": 0.5,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 16,
+      "expected": 38,
+      "hit": 34,
+      "mean_reached": 7.45,
+      "mean_backed": 3.05,
+      "mean_calls": 13.86,
+      "mean_call_ms": 12986,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 27,
+      "expected": 47,
+      "hit": 41,
+      "mean_reached": 5.41,
+      "mean_backed": 1.89,
+      "mean_calls": 11.46,
+      "mean_call_ms": 9612,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 43,
+      "expected": 85,
+      "hit": 75,
+      "mean_reached": 6.07,
+      "mean_backed": 2.26,
+      "mean_calls": 12.24,
+      "mean_call_ms": 10703,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-z04: Vendor",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-ab02: Maintenance Issue",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "prune",
+     "threshold": 0.75,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 16,
+      "expected": 38,
+      "hit": 34,
+      "mean_reached": 7.41,
+      "mean_backed": 3,
+      "mean_calls": 13.86,
+      "mean_call_ms": 12986,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 27,
+      "expected": 47,
+      "hit": 41,
+      "mean_reached": 5.41,
+      "mean_backed": 1.89,
+      "mean_calls": 11.46,
+      "mean_call_ms": 9612,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 43,
+      "expected": 85,
+      "hit": 75,
+      "mean_reached": 6.06,
+      "mean_backed": 2.25,
+      "mean_calls": 12.24,
+      "mean_call_ms": 10703,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-z04: Vendor",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-ab02: Maintenance Issue",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "prune",
+     "threshold": 0.9,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 15,
+      "expected": 38,
+      "hit": 33,
+      "mean_reached": 6.91,
+      "mean_backed": 2.91,
+      "mean_calls": 13.14,
+      "mean_call_ms": 12183,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 27,
+      "expected": 47,
+      "hit": 41,
+      "mean_reached": 5.28,
+      "mean_backed": 1.83,
+      "mean_calls": 11.3,
+      "mean_call_ms": 9483,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 42,
+      "expected": 85,
+      "hit": 74,
+      "mean_reached": 5.81,
+      "mean_backed": 2.18,
+      "mean_calls": 11.9,
+      "mean_call_ms": 10357,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-z04: Vendor",
+      "ux-ai04: Material",
+      "ux-am02: Job, Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-z01: Work Center",
+      "ux-aa03: Maintenance Issue",
+      "ux-ab02: Maintenance Issue",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 0.02,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 17,
+      "expected": 38,
+      "hit": 35,
+      "mean_reached": 8.45,
+      "mean_backed": 3.5,
+      "mean_calls": 14.59,
+      "mean_call_ms": 12924,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 43,
+      "mean_reached": 6.41,
+      "mean_backed": 2.3,
+      "mean_calls": 12.41,
+      "mean_call_ms": 11062,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 46,
+      "expected": 85,
+      "hit": 78,
+      "mean_reached": 7.07,
+      "mean_backed": 2.69,
+      "mean_calls": 13.12,
+      "mean_call_ms": 11665,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Job, Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 0.05,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 17,
+      "expected": 38,
+      "hit": 35,
+      "mean_reached": 8.36,
+      "mean_backed": 3.45,
+      "mean_calls": 14.5,
+      "mean_call_ms": 12857,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 43,
+      "mean_reached": 6.11,
+      "mean_backed": 2.09,
+      "mean_calls": 12.17,
+      "mean_call_ms": 10934,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 46,
+      "expected": 85,
+      "hit": 78,
+      "mean_reached": 6.84,
+      "mean_backed": 2.53,
+      "mean_calls": 12.93,
+      "mean_call_ms": 11556,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Job, Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 0.1,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 17,
+      "expected": 38,
+      "hit": 35,
+      "mean_reached": 8.32,
+      "mean_backed": 3.41,
+      "mean_calls": 14.5,
+      "mean_call_ms": 12857,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 43,
+      "mean_reached": 6,
+      "mean_backed": 2.07,
+      "mean_calls": 12,
+      "mean_call_ms": 10833,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 46,
+      "expected": 85,
+      "hit": 78,
+      "mean_reached": 6.75,
+      "mean_backed": 2.5,
+      "mean_calls": 12.81,
+      "mean_call_ms": 11488,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Job, Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 0.25,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 17,
+      "expected": 38,
+      "hit": 35,
+      "mean_reached": 8.05,
+      "mean_backed": 3.23,
+      "mean_calls": 14.36,
+      "mean_call_ms": 12752,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 43,
+      "mean_reached": 5.93,
+      "mean_backed": 2.02,
+      "mean_calls": 11.93,
+      "mean_call_ms": 10806,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 46,
+      "expected": 85,
+      "hit": 78,
+      "mean_reached": 6.62,
+      "mean_backed": 2.41,
+      "mean_calls": 12.72,
+      "mean_call_ms": 11436,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Job, Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 0.5,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 17,
+      "expected": 38,
+      "hit": 35,
+      "mean_reached": 8,
+      "mean_backed": 3.23,
+      "mean_calls": 14.36,
+      "mean_call_ms": 12752,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 43,
+      "mean_reached": 5.87,
+      "mean_backed": 1.98,
+      "mean_calls": 11.87,
+      "mean_call_ms": 10726,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 46,
+      "expected": 85,
+      "hit": 78,
+      "mean_reached": 6.56,
+      "mean_backed": 2.38,
+      "mean_calls": 12.68,
+      "mean_call_ms": 11381,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Job, Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 0.75,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 17,
+      "expected": 38,
+      "hit": 35,
+      "mean_reached": 7.95,
+      "mean_backed": 3.18,
+      "mean_calls": 14.36,
+      "mean_call_ms": 12752,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 43,
+      "mean_reached": 5.87,
+      "mean_backed": 1.98,
+      "mean_calls": 11.87,
+      "mean_call_ms": 10726,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 46,
+      "expected": 85,
+      "hit": 78,
+      "mean_reached": 6.54,
+      "mean_backed": 2.37,
+      "mean_calls": 12.68,
+      "mean_call_ms": 11381,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Job, Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-text",
+     "threshold": 0.9,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 17,
+      "expected": 38,
+      "hit": 35,
+      "mean_reached": 7.91,
+      "mean_backed": 3.18,
+      "mean_calls": 14.27,
+      "mean_call_ms": 12676,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 43,
+      "mean_reached": 5.54,
+      "mean_backed": 1.89,
+      "mean_calls": 11.46,
+      "mean_call_ms": 10302,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 46,
+      "expected": 85,
+      "hit": 78,
+      "mean_reached": 6.31,
+      "mean_backed": 2.31,
+      "mean_calls": 12.37,
+      "mean_call_ms": 11070,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Job, Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "marker-1: Organization or Customer or Vendor",
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 0.02,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 9.09,
+      "mean_backed": 3.82,
+      "mean_calls": 18.45,
+      "mean_call_ms": 16917,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 7.65,
+      "mean_backed": 2.74,
+      "mean_calls": 18.15,
+      "mean_call_ms": 15038,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 80,
+      "mean_reached": 8.12,
+      "mean_backed": 3.09,
+      "mean_calls": 18.25,
+      "mean_call_ms": 15646,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 0.05,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 8.86,
+      "mean_backed": 3.64,
+      "mean_calls": 18.41,
+      "mean_call_ms": 16894,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 7,
+      "mean_backed": 2.37,
+      "mean_calls": 18.07,
+      "mean_call_ms": 14971,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 80,
+      "mean_reached": 7.6,
+      "mean_backed": 2.78,
+      "mean_calls": 18.18,
+      "mean_call_ms": 15593,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 0.1,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 8.77,
+      "mean_backed": 3.59,
+      "mean_calls": 18.41,
+      "mean_call_ms": 16894,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 6.76,
+      "mean_backed": 2.26,
+      "mean_calls": 18.02,
+      "mean_call_ms": 14942,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 80,
+      "mean_reached": 7.41,
+      "mean_backed": 2.69,
+      "mean_calls": 18.15,
+      "mean_call_ms": 15573,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 0.25,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 8.55,
+      "mean_backed": 3.41,
+      "mean_calls": 18.41,
+      "mean_call_ms": 16894,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 6.67,
+      "mean_backed": 2.22,
+      "mean_calls": 17.98,
+      "mean_call_ms": 14908,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 80,
+      "mean_reached": 7.28,
+      "mean_backed": 2.6,
+      "mean_calls": 18.12,
+      "mean_call_ms": 15551,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 0.5,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 8.5,
+      "mean_backed": 3.41,
+      "mean_calls": 18.41,
+      "mean_call_ms": 16894,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 6.57,
+      "mean_backed": 2.15,
+      "mean_calls": 17.89,
+      "mean_call_ms": 14867,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 80,
+      "mean_reached": 7.19,
+      "mean_backed": 2.56,
+      "mean_calls": 18.06,
+      "mean_call_ms": 15523,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 0.75,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 8.45,
+      "mean_backed": 3.36,
+      "mean_calls": 18.41,
+      "mean_call_ms": 16894,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 6.43,
+      "mean_backed": 2.13,
+      "mean_calls": 17.87,
+      "mean_call_ms": 14834,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 80,
+      "mean_reached": 7.09,
+      "mean_backed": 2.53,
+      "mean_calls": 18.04,
+      "mean_call_ms": 15500,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "lookahead-child",
+     "threshold": 0.9,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 8.45,
+      "mean_backed": 3.36,
+      "mean_calls": 18.41,
+      "mean_call_ms": 16894,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 6.35,
+      "mean_backed": 2.09,
+      "mean_calls": 17.85,
+      "mean_call_ms": 14825,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 80,
+      "mean_reached": 7.03,
+      "mean_backed": 2.5,
+      "mean_calls": 18.03,
+      "mean_call_ms": 15494,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 0.02,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 8.64,
+      "mean_backed": 3.77,
+      "mean_calls": 19,
+      "mean_call_ms": 17425,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 7.04,
+      "mean_backed": 2.8,
+      "mean_calls": 19,
+      "mean_call_ms": 15757,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 80,
+      "mean_reached": 7.56,
+      "mean_backed": 3.12,
+      "mean_calls": 19,
+      "mean_call_ms": 16297,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 0.05,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 8.45,
+      "mean_backed": 3.59,
+      "mean_calls": 19,
+      "mean_call_ms": 17425,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 6.54,
+      "mean_backed": 2.43,
+      "mean_calls": 19,
+      "mean_call_ms": 15757,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 80,
+      "mean_reached": 7.16,
+      "mean_backed": 2.81,
+      "mean_calls": 19,
+      "mean_call_ms": 16297,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 0.1,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 8.36,
+      "mean_backed": 3.55,
+      "mean_calls": 19,
+      "mean_call_ms": 17425,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 6.35,
+      "mean_backed": 2.33,
+      "mean_calls": 19,
+      "mean_call_ms": 15757,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 80,
+      "mean_reached": 7,
+      "mean_backed": 2.72,
+      "mean_calls": 19,
+      "mean_call_ms": 16297,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 0.25,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 8.14,
+      "mean_backed": 3.36,
+      "mean_calls": 19,
+      "mean_call_ms": 17425,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 6.24,
+      "mean_backed": 2.26,
+      "mean_calls": 19,
+      "mean_call_ms": 15757,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 80,
+      "mean_reached": 6.85,
+      "mean_backed": 2.62,
+      "mean_calls": 19,
+      "mean_call_ms": 16297,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 0.5,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 8.09,
+      "mean_backed": 3.36,
+      "mean_calls": 19,
+      "mean_call_ms": 17425,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 6.13,
+      "mean_backed": 2.2,
+      "mean_calls": 19,
+      "mean_call_ms": 15757,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 80,
+      "mean_reached": 6.76,
+      "mean_backed": 2.57,
+      "mean_calls": 19,
+      "mean_call_ms": 16297,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 0.75,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 8.05,
+      "mean_backed": 3.32,
+      "mean_calls": 19,
+      "mean_call_ms": 17425,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 6.07,
+      "mean_backed": 2.17,
+      "mean_calls": 19,
+      "mean_call_ms": 15757,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 80,
+      "mean_reached": 6.71,
+      "mean_backed": 2.54,
+      "mean_calls": 19,
+      "mean_call_ms": 16297,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    },
+    {
+     "variant": "all",
+     "threshold": 0.9,
+     "first22": {
+      "records": 22,
+      "with_key": 20,
+      "all_reached": 18,
+      "expected": 38,
+      "hit": 36,
+      "mean_reached": 7.86,
+      "mean_backed": 3.32,
+      "mean_calls": 19,
+      "mean_call_ms": 17425,
+      "mean_cost": 0
+     },
+     "heldout": {
+      "records": 46,
+      "with_key": 32,
+      "all_reached": 29,
+      "expected": 47,
+      "hit": 44,
+      "mean_reached": 5.96,
+      "mean_backed": 2.13,
+      "mean_calls": 19,
+      "mean_call_ms": 15757,
+      "mean_cost": 0
+     },
+     "all": {
+      "records": 68,
+      "with_key": 52,
+      "all_reached": 47,
+      "expected": 85,
+      "hit": 80,
+      "mean_reached": 6.57,
+      "mean_backed": 2.51,
+      "mean_calls": 19,
+      "mean_call_ms": 16297,
+      "mean_cost": 0
+     },
+     "misses_heldout": [
+      "ux-y02: Purchase Order",
+      "ux-am02: Customer",
+      "ux-aq07: Vendor"
+     ],
+     "misses_first22": [
+      "ux-w14: Customer",
+      "ux-ak03: Customer"
+     ]
+    }
+   ]
+  }
+ ]
+}

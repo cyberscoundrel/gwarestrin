@@ -1,0 +1,2 @@
+part A scores: tree hand (19 classes, 25 texts a note), scorer jev, 68 notes, 1700 cells
+done in 24 s: 1700 scores, 0 failed; median call 164 ms; by how: {"jev":1700}; cost reported 0.0276 -> /repo/graph-rag/eval/oracle/runs/A/scores-hand-jev.json

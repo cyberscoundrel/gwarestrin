@@ -1,0 +1,36 @@
+{
+ "tree": "hand",
+ "scorer": "jev",
+ "variant": "lookahead-text",
+ "threshold": 0.05,
+ "rule": "On the hand tree with the decision model's scores, over the first 22 records only: take the settings with the highest count of records whose every expected class is reached; among them the smallest mean candidate set; then the fewest scoring calls per note; then the higher threshold; then the order prune, lookahead-text, lookahead-child, all.",
+ "first22": {
+  "records": 22,
+  "with_key": 20,
+  "all_reached": 20,
+  "expected": 38,
+  "hit": 38,
+  "mean_reached": 14,
+  "mean_backed": 7.45,
+  "mean_calls": 17.5,
+  "mean_call_ms": 3020,
+  "mean_cost": 0.000291
+ },
+ "heldout": {
+  "records": 46,
+  "with_key": 32,
+  "all_reached": 31,
+  "expected": 47,
+  "hit": 46,
+  "mean_reached": 11.46,
+  "mean_backed": 5.65,
+  "mean_calls": 15.57,
+  "mean_call_ms": 2597,
+  "mean_cost": 0.000253
+ },
+ "eligible": 8,
+ "misses_first22": [],
+ "misses_heldout": [
+  "ux-aq07: Vendor"
+ ]
+}
