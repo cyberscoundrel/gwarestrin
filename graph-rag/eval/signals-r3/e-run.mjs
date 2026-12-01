@@ -22,7 +22,7 @@ function glmClient() {
   return {
     model: MODEL,
     async chat({ messages }) {
-      const body = { model: MODEL, max_tokens: 16384, messages, response_format: { type: "json_object" }, provider: { ignore: ["OpenInference"] }, usage: { include: true } };
+      const body = { model: MODEL, max_tokens: MAX_TOKENS, messages, response_format: { type: "json_object" }, provider: { ignore: ["OpenInference"] }, usage: { include: true } };
       const t0 = Date.now();
       let res = null;
       let last = null;
@@ -64,8 +64,13 @@ const madeUp = {
   classes: [{ name: "agent", parents: [], description: "A person, an organization or an AI agent." }, { name: "resource", parents: [], description: "Anything of value the organization controls." }, { name: "Drill", parents: ["resource"], description: "A drill press." }, { name: "Grinder", parents: ["resource"], description: "A grinder." }],
   instances: [["i1", "agent", "Olaf", "dbo_Employee"], ["i2", "agent", "Petra", "dbo_Employee"], ["i3", "agent", "Norsk Steel", "dbo_Vendor"], ["i4", "agent", "Fjord Tooling", "dbo_Vendor"], ["i5", "Drill", "drill press 2", "dbo_Work_Center"], ["i6", "Grinder", "the surface grinder", "dbo_Work_Center"]].map(([id, c, name, table]) => ({ id, names: [name], classes: [c], class_history: [], relationships: [{ oracle: "x", state: "resolved", table, key: id, resolved_at: "2026-01-01T00:00:00Z" }], signals: { not_found: [] }, made_in: "s1", made_at: "2026-01-01T00:00:00Z" })),
 };
-const PLAN = MADE_UP ? [{ graph: "made-up", arm: "signals", rep: 1 }] : RULE_ONLY ? FULL.filter((p) => p.arm === "rule") : FULL;
-const OUT = MADE_UP ? "made-up" : RULE_ONLY ? "rule-only" : "reviews";
+// ADDED AFTER THE FREEZE, and reported apart from the frozen results: --unanswered runs again, with twice the output
+// allowance, only the reviews of runs/E/reviews.json that ended with no usable answer (every one of them was a reply
+// cut off at the output limit before any answer was written). It writes runs/E/reviews-more.json.
+const UNANSWERED = process.argv.includes("--unanswered");
+const MAX_TOKENS = UNANSWERED ? 32768 : 16384;
+const PLAN = MADE_UP ? [{ graph: "made-up", arm: "signals", rep: 1 }] : RULE_ONLY ? FULL.filter((p) => p.arm === "rule") : UNANSWERED ? readJson("runs/E/reviews.json").reviews.filter((r) => !r.answered).map((r) => ({ graph: r.graph, arm: r.arm, rep: r.rep, ...(r.half ? { half: true } : {}) })) : FULL;
+const OUT = MADE_UP ? "made-up" : RULE_ONLY ? "rule-only" : UNANSWERED ? "reviews-more" : "reviews";
 mkdirSync(new URL("runs/E/", HERE), { recursive: true });
 const log = jsonl(new URL(`runs/E/${OUT === "reviews" ? "calls" : `${OUT}-calls`}.jsonl`, HERE).pathname);
 const client = RULE_ONLY ? null : glmClient();

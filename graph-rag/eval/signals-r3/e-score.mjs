@@ -9,8 +9,9 @@ import { rowId, standsFor } from "./names.mjs";
 import { HAND, LEAF, depths, matchTree } from "./tree.mjs";
 
 // --rule-only scores the plumbing check's file (the no-model reviews alone) into runs/E/rule-only-summary.*
-const RULE_ONLY = process.argv.includes("--rule-only");
-const { reviews } = readJson(`runs/E/${RULE_ONLY ? "rule-only" : "reviews"}.json`);
+// --more (added after the freeze) scores the reviews run again with a larger output allowance into more-summary.*
+const RULE_ONLY = process.argv.includes("--rule-only") ? "rule-only" : process.argv.includes("--more") ? "more" : false;
+const { reviews } = readJson(`runs/E/${RULE_ONLY === "rule-only" ? "rule-only" : RULE_ONLY === "more" ? "reviews-more" : "reviews"}.json`);
 const { tables: owner } = readJson("model/oracles.json");
 const ORACLES = ["production", "people", "trade"];
 const handUp = (name) => { const out = []; const walk = (n) => (HAND.find((c) => c.name === n)?.parents ?? []).forEach((p) => (out.push(p), walk(p))); walk(name); return out; };
@@ -183,6 +184,6 @@ for (const g of groups) {
 }
 const total = (f) => out.reduce((s, o) => s + f(o), 0);
 L.push("## Calls", "", `${total((o) => o.calls)} model calls, ${total((o) => o.asked_again)} asked again, ${out.filter((o) => !o.answered).length} with no usable answer; ${total((o) => o.tokens.in)} / ${total((o) => o.tokens.out)} tokens; $${total((o) => o.cost).toFixed(4)}.`, "");
-writeFileSync(new URL(`runs/E/${RULE_ONLY ? "rule-only-" : ""}summary.md`, HERE), `${L.join("\n")}\n`);
-writeFileSync(new URL(`runs/E/${RULE_ONLY ? "rule-only-" : ""}summary.json`, HERE), `${JSON.stringify(out, null, 1)}\n`);
+writeFileSync(new URL(`runs/E/${RULE_ONLY ? `${RULE_ONLY}-` : ""}summary.md`, HERE), `${L.join("\n")}\n`);
+writeFileSync(new URL(`runs/E/${RULE_ONLY ? `${RULE_ONLY}-` : ""}summary.json`, HERE), `${JSON.stringify(out, null, 1)}\n`);
 console.log(L.filter((x) => x.startsWith("|") || x.startsWith("## ")).join("\n"));
