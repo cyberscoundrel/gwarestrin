@@ -1,0 +1,168 @@
+// The three GLM 5.3 Flash agents of the signals probe, and what each is shown.
+//   the write worker    graph side. Four graph calls and a turn cap. No source access, and nothing about data sources:
+//                       it links the note's section to what exists and makes new nodes. It does not name tables and
+//                       does not say what should be written anywhere.
+//   the caller          its own agent with its own task: it received the note, it asked the graph to ingest it, and it
+//                       keeps the data sources current as the note warrants. It holds the three oracles' interfaces
+//                       and two graph calls it may use.
+//   the pruning worker  graph side, run once over a finished graph: one node at a time, prune or keep.
+// The agent loop is eval/driver/agent.mjs runAgent, unchanged.
+
+export const WORKER_TURNS = 6;
+export const CALLER_TURNS = 10;
+
+const tool = (name, description, properties, required, fn) => ({
+  name,
+  description,
+  schema: { type: "object", properties, required },
+  // a refusal by the graph comes back as the tool's error text, as an MCP tool's would
+  call: async (a) => {
+    const r = fn(a ?? {});
+    return { text: JSON.stringify(r), error: !r.ok };
+  },
+});
+
+// ---------------------------------------------------------------- the write worker
+export const WORKER_SYSTEM = `You are the write worker of a machine shop's knowledge graph. One short work note has just been stored as a section. Your job is to relate that section to the graph with the calls you have.
+
+The graph. Classes form a tree: a subclass is under its parent class. An instance is one particular member of a class: one company, one person, one machine, one job. A node is an instance of its deepest class only, never also of a class above it.
+
+You are given the note, the classes a first pass found relevant (CANDIDATE CLASSES) and the instances already in the graph under those classes (CANDIDATE INSTANCES). You can use only those.
+
+What to do:
+1. For each particular member of a class the note names (a person, a company, a machine or station, a piece of equipment, a material or part, a job, an order): if it is already among the candidate instances, link the section to it with graph_link, even when the note writes its name a little differently. You may add the note's spelling to it with graph_update_instance.
+2. If it is not there, make a new node with graph_new_instance: its name exactly as the note writes it, and the deepest candidate class that fits (more than one only when it truly belongs to classes on different branches). Make a node only for what has a name or a number of its own. Do not make one for a date, a quantity, a price, a place in the building, a person the note leaves unnamed ("the owner"), a general kind of item ("bar stock", "the meeting"), or the note itself.
+3. If the note is about a class as a whole and no single member of it, link the section to the class.
+4. Propose a subclass only when the note plainly needs a kind that no candidate class covers. Normally do not.
+Make the calls, then answer with one short sentence. Do not ask questions.`;
+
+const relText = (i) => {
+  const xs = i.relationships.map((r) => (r.state === "resolved" ? `stands for ${r.oracle} ${r.table} ${r.key}` : `likely in ${r.oracle}`));
+  return xs.length ? `; ${xs.join("; ")}` : "";
+};
+export function workerPrompt(note, graph, cands) {
+  const cls = (name) => {
+    const c = graph.classes.get(name);
+    return `- ${c.name}${c.parents.length ? ` (a subclass of ${c.parents.join(", ")})` : ""}: ${c.description}`;
+  };
+  const inst = (i) => `- ${i.id}: ${i.names.map((n) => JSON.stringify(n)).join(" also written ")} (an instance of ${i.classes.join(", ")}${relText(i)})${i.description ? ` ${i.description}` : ""}`;
+  return ["THE NOTE", note, "", "CANDIDATE CLASSES", ...(cands.classes.length ? cands.classes.map(cls) : ["(none)"]), "", "CANDIDATE INSTANCES", ...(cands.instances.length ? cands.instances.map(inst) : ["(none yet)"])].join("\n");
+}
+export const workerTools = (graph, ctx) => [
+  tool("graph_link", "Link this note's section to an instance already in the graph, or to a class.", { node: { type: "string", description: "An instance id from CANDIDATE INSTANCES (for example i12), or a class name from CANDIDATE CLASSES." } }, ["node"], (a) => graph.link(ctx, a.node)),
+  tool(
+    "graph_update_instance",
+    "Update an instance already in the graph: add another way its name is written, or set a short description.",
+    { instance: { type: "string", description: "The instance's id." }, add_name: { type: "string", description: "Another name for it, exactly as the note writes it." }, description: { type: "string", description: "One short line saying what it is." } },
+    ["instance"],
+    (a) => graph.updateInstance(ctx, a.instance, { add_name: a.add_name ?? null, description: a.description ?? null }),
+  ),
+  tool(
+    "graph_new_instance",
+    "Make a new node, an instance of the deepest candidate class that fits, and link the section to it.",
+    { classes: { type: "array", items: { type: "string" }, description: "The deepest class from CANDIDATE CLASSES that fits. More than one only for classes on different branches; never a class together with a class above it." }, name: { type: "string", description: "The name or number exactly as the note writes it." } },
+    ["classes", "name"],
+    (a) => graph.newInstance(ctx, a.classes ?? a.class, a.name),
+  ),
+  tool(
+    "graph_propose_subclass",
+    "Propose a new subclass of a candidate class, for review. It is not added to the graph.",
+    { parent: { type: "string", description: "A class name from CANDIDATE CLASSES." }, name: { type: "string" }, description: { type: "string", description: "One line saying what its members are." } },
+    ["parent", "name", "description"],
+    (a) => graph.proposeSubclass(ctx, a.parent, a.name, a.description),
+  ),
+];
+
+// ---------------------------------------------------------------- the caller
+export const callerSystem = (day, oracles) => `You are the office agent of a small machine shop. Today is ${day}. A work note has come in. With every note you have two jobs.
+
+1. You ask the shop's knowledge graph to ingest it. That is already done for this note: the graph's reply is below. It lists the nodes the graph made or matched for the note and, for each, the data sources it is likely represented in or is known to stand for a row of. The graph calls a data source an oracle. The graph cannot reach the data sources, and it does not tell you what to do with them.
+
+2. You keep the shop's data sources current as the note warrants. You hold the tools of three data sources:
+${oracles.map((o) => `   - ${o.oracle}: ${o.description}`).join("\n")}
+   When the note states a change of fact that a data source should hold (a status that changed, a quantity or a date that was set, a new order or ticket), make exactly that change and nothing more. Change nothing for a question, a request, a plan or an opinion, nothing a row already says, and nothing you only infer follows from the note.
+
+The graph offers two calls. You may use them; neither is required.
+- graph_read_worked: when a read of yours found the row that one of the reply's nodes stands for, you can hand that read back. The graph keeps it on the node as a view that worked, with the row's key. That ties the node to its row, so a later note about the same row finds the same node.
+- graph_not_found: when you looked for a node's row and the data source has none, you can leave that on the node as a dated note.
+
+When you are done, say in one or two sentences what you did. Do not ask questions.`;
+
+const lines = (title, xs) => (xs?.length ? [title, ...xs.map((x) => `    - ${x}`)] : []);
+const fieldLines = (title, fields) => (Object.keys(fields ?? {}).length ? [title, ...Object.entries(fields).flatMap(([f, xs]) => xs.map((x) => `    - ${f}: ${x}`))] : []);
+/** the graph's reply as the caller reads it */
+export function renderReply(reply) {
+  const L = ["THE GRAPH'S REPLY", `Section ${reply.section.id} is stored.`, "", "NODES"];
+  if (!reply.nodes.length && !reply.classes.length) L.push("(the graph related this note to nothing)");
+  for (const n of reply.nodes) {
+    L.push(`- ${n.id}: ${n.names.map((x) => JSON.stringify(x)).join(" also written ")}; ${n.how === "new" ? "a new node" : "matched to a node already in the graph"}; an instance of ${n.classes.join(", ")}`);
+    if (!n.relationships.length) L.push("    relationships to oracles: none");
+    for (const r of n.relationships) L.push(r.state === "resolved" ? `    stands for a row of oracle ${r.oracle}: table ${r.table}, key ${r.key}` : `    likely represented in oracle ${r.oracle}${r.score === null || r.score === undefined ? "" : ` (score ${r.score})`}; no row is known yet`);
+    for (const v of n.views) L.push(`    view that worked (last on ${String(v.last_worked).slice(0, 10)}): ${v.view}`);
+    for (const x of n.not_found) L.push(`    looked for in ${x.oracle} on ${String(x.at).slice(0, 10)} and not found`);
+  }
+  for (const c of reply.classes) L.push(`- the class ${c} (the section is about the class as a whole)`);
+  for (const o of reply.oracles) {
+    L.push("", `ORACLE ${o.oracle}`, o.description, `Read interface: ${o.interfaces.read.join(", ")}. Write interface: ${o.interfaces.write.join(", ")}.`);
+    L.push(...lines("  The source:", o.conventions.source), ...lines("  Reading:", o.conventions.read.interface), ...lines("  Writing:", o.conventions.write.interface));
+    for (const e of Object.keys(o.conventions.read.entities)) {
+      const r = o.conventions.read.entities[e];
+      const w = o.conventions.write.entities[e] ?? {};
+      L.push(`  ${e}:`, ...lines("   reading:", r.entity), ...fieldLines("   reading, by field:", r.fields), ...lines("   writing:", w.entity), ...fieldLines("   writing, by field:", w.fields));
+    }
+  }
+  return L.join("\n");
+}
+export const callerPrompt = (note, reply) => `THE NOTE\n${note}\n\n${renderReply(reply)}`;
+
+/** the caller's two optional graph calls */
+export const callerGraphTools = (graph) => [
+  tool(
+    "graph_read_worked",
+    "Optional. Hand back a read that found the row a node stands for. The graph keeps the read on the node as a view that worked, and the key ties the node to its row.",
+    {
+      node: { type: "string", description: "The node's id from the graph's reply, for example i12." },
+      oracle: { type: "string", description: "The data source the read was made on: production, people or trade." },
+      table: { type: "string", description: "The table the row is in, as the data source names it, for example dbo_Job." },
+      key: { type: "string", description: "The value of the row's key column, exactly as the data source holds it." },
+      view: { type: "string", description: "The read call exactly as you made it, on one line: the tool's name, a space, then the arguments you gave it as JSON." },
+    },
+    ["node", "oracle", "table", "key", "view"],
+    (a) => graph.readWorked(a),
+  ),
+  ...(graph.addOns.notFoundNotes
+    ? [tool("graph_not_found", "Optional. Leave a dated note on a node: you looked for its row in a data source and there is none.", { node: { type: "string", description: "The node's id from the graph's reply." }, oracle: { type: "string", description: "The data source you looked in: production, people or trade." } }, ["node", "oracle"], (a) => graph.notFound(a))]
+    : []),
+];
+
+// ---------------------------------------------------------------- the pruning worker
+export const PRUNER_SYSTEM = `You are the pruning worker of a machine shop's knowledge graph. You are shown one instance node. Treat it as old: enough time has passed that anything that was going to happen to it has happened. Decide whether the graph should keep it or prune it.
+
+Keep a node that stands for one particular member of its class worth knowing: a person, a company, a machine, a piece of equipment, a part, a job, an order. A node that is tied to a row of a data source, or that a data source has receipts or views for, or that several notes are about, has earned its place. So has a particular person or company that no data source holds.
+
+Prune stale garbage: a node that stands for nothing particular (a general kind of item, a place, a date, the note itself, an unnamed person), and a node the graph expected to be represented in a data source for which nothing was ever read or written and that nothing else in the graph relates to.
+
+Answer with one JSON object and nothing else: {"decision": "keep" or "prune", "why": "one short sentence"}`;
+export function prunerPrompt(node, sections, threshold) {
+  const rels = node.relationships.map((r) => (r.state === "resolved" ? `stands for a row of ${r.oracle}: table ${r.table}, key ${r.key}` : `likely represented in ${r.oracle}, no row known`));
+  const user = [
+    `NODE ${node.id}: ${node.names.map((n) => JSON.stringify(n)).join(" also written ")}`,
+    `An instance of: ${node.classes.join(", ")}.`,
+    `Scores against the oracles when it was made (a relationship is made at ${threshold} or more): ${node.scores ? Object.entries(node.scores).map(([o, s]) => `${o} ${s}`).join(", ") : "not scored"}.`,
+    `Relationships to oracles: ${rels.join("; ") || "none"}.`,
+    `Views that worked: ${node.signals.reads.length ? node.signals.reads.map((v) => `${v.view} (last worked ${String(v.last_worked).slice(0, 10)}, ${v.times} time${v.times > 1 ? "s" : ""})`).join("; ") : "none"}.`,
+    `Write receipts: ${node.signals.writes.length ? node.signals.writes.map((w) => `${w.kind} ${w.table} ${w.key} ${JSON.stringify(w.data)}`).join("; ") : "none"}.`,
+    `Looked for and not found: ${node.signals.not_found.length ? node.signals.not_found.map((x) => x.oracle).join(", ") : "no such note"}.`,
+    `Notes about it: ${sections.length}.`,
+    ...sections.slice(0, 4).map((s, i) => `  ${i + 1}. ${JSON.stringify(s.text.slice(0, 300))}`),
+  ].join("\n");
+  const check = (v) => (["keep", "prune"].includes(v.decision) ? [] : ['"decision" must be "keep" or "prune"']);
+  return { system: PRUNER_SYSTEM, user, check, meta: { step: "prune" } };
+}
+/** the plain code rule, for comparison: "prune", "keep" or "set aside" (a node with a not-found note) */
+export function pruneRule(node, sections, threshold) {
+  if (node.signals.not_found.length) return "set aside";
+  const scored = Object.values(node.scores ?? {}).some((s) => s >= threshold);
+  const signal = node.signals.reads.length + node.signals.writes.length > 0;
+  return scored && !signal && sections.length <= 1 ? "prune" : "keep";
+}
