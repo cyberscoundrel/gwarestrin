@@ -22,6 +22,10 @@ const expRow = (w) => rowId(w.split(":")[1], w.split(":").slice(2).join(":"));
 const expOracle = (w) => owner[w.split(":")[1]];
 const tableOfRow = (r) => r.split(":")[0];
 const oracleOfRow = (r) => owner[Object.keys(owner).find((e) => e.toLowerCase() === `dbo_${tableOfRow(r)}`)];
+const CLASSES = readJson("model/classes.json").classes;
+const ancestorsOf = (name) => { const out = []; const walk = (n) => (CLASSES.find((c) => c.name === n)?.parents ?? []).forEach((p) => (out.push(p), walk(p))); walk(name); return out; };
+// the class of each table's rows, in this probe's class tree
+const LEAF = { customer: "Customer", vendor: "Vendor", employee: "Employee", job: "Job", job_operation: "Job Operation", sales_order: "Sales Order", purchase_order: "Purchase Order", maintenance: "Maintenance Issue", time_punch: "Time Punch", equipment: "Equipment", material: "Material", work_center: "Work Center" };
 const mean = (xs) => (xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : 0);
 const r1 = (x) => Math.round(x * 10) / 10;
 const pctOf = (x, n) => (n ? `${Math.round((1000 * x) / n) / 10}%` : "n/a");
@@ -57,7 +61,7 @@ function scoreRun(name, subset = null) {
   }
 
   // ---- links ----
-  const links = { expected: 0, found: 0, by_name_only_expectations: 0, right_oracle_no_key: [], names_row_no_right_oracle: [], ambiguous_name: [], missing: [], wrong: [], must_not: [] };
+  const links = { expected: 0, found: 0, found_on_a_relationship_a_signal_made: 0, by_name_only_expectations: 0, right_oracle_no_key: [], names_row_no_right_oracle: [], ambiguous_name: [], missing: [], wrong: [], must_not: [] };
   for (const r of recs) {
     const k = keyOf.get(r.note);
     if (!k?.labelled) continue;
@@ -72,8 +76,11 @@ function scoreRun(name, subset = null) {
         continue;
       }
       const want = expRow(w);
-      if (about.some((i) => resolved(i).includes(want))) {
+      const tied = about.find((i) => resolved(i).includes(want));
+      if (tied) {
         links.found++;
+        // added after the freeze (scorer only): the link rests on a relationship that a signal made, not a score
+        if (tied.relationships.some((x) => x.state === "resolved" && rowId(x.table, x.key) === want && x.made_by === "signal")) links.found_on_a_relationship_a_signal_made++;
         continue;
       }
       const named = about.filter((i) => !resolved(i).length && labels.get(i.id)?.row === want);
@@ -113,12 +120,23 @@ function scoreRun(name, subset = null) {
     resolved_key_is_no_row: live.filter((i) => resolved(i).some((row) => !rowKeys.has(row))).map((i) => `${JSON.stringify(i.names[0])} tied to ${resolved(i).join(", ")}`),
     key_and_name_disagree: live.filter((i) => resolved(i).length && labels.get(i.id).by_name.kind === "row" && !resolved(i).includes(labels.get(i.id).by_name.row)).map((i) => `${JSON.stringify(i.names[0])}: tied to ${resolved(i).join(", ")}, its name names ${labels.get(i.id).by_name.row}`),
     key_shares_no_word_with_name: noWord.map((i) => `${i.names.map((n) => JSON.stringify(n)).join(" / ")} tied to ${resolved(i).join(", ")}`),
+    // added after the freeze (scorer only): the user's rule is the outermost class a node can have, which the code
+    // rule (no class together with its ancestor) does not by itself guarantee. For a node that has a row, the
+    // outermost class is the class of that row's table.
+    ...(() => {
+      const withRow = live.filter((i) => labels.get(i.id).row);
+      const leafOf = (i) => LEAF[tableOfRow(labels.get(i.id).row)];
+      const above = withRow.filter((i) => !i.classes.includes(leafOf(i)) && i.classes.some((c) => ancestorsOf(leafOf(i)).includes(c)));
+      const other = withRow.filter((i) => !i.classes.includes(leafOf(i)) && !above.includes(i));
+      const line = (i) => `${JSON.stringify(i.names[0])} is an instance of ${i.classes.join(", ")}; its row ${labels.get(i.id).row} is of ${leafOf(i)}`;
+      return { nodes_with_a_row_at_their_outermost_class: withRow.length - above.length - other.length, nodes_with_a_row_at_a_class_above_it: above.map(line), nodes_with_a_row_under_another_class: other.map(line) };
+    })(),
     proposed_subclasses: G.proposed_subclasses.filter((p) => !subset || subset.includes(p.note)).map((p) => `${p.name} under ${p.parent} (from ${p.note})`),
     deepest_class_rejected: G.deepest_class_rejected.filter((x) => !subset || subset.includes(x.note)).map((x) => `${x.note}: ${JSON.stringify(x.name)} as ${x.classes.join(" + ")}`),
   };
 
   // ---- oracle scoring, as it ran ----
-  const sc = { nodes: 0, with_row: 0, right_related: 0, right_not_related: 0, wrong_related: 0, no_row: 0, no_row_none_related: 0, no_row_some_related: 0, unknown: 0, calls: 0, cost: 0, skipped_matched: 0, wall_ms: [], list_wrong: [], list_missed: [], list_no_row_related: [] };
+  const sc = { nodes: 0, with_row: 0, right_related: 0, right_related_then_resolved: 0, right_not_related: 0, right_not_related_then_resolved: 0, wrong_related: 0, no_row: 0, no_row_none_related: 0, no_row_some_related: 0, unknown: 0, calls: 0, cost: 0, skipped_matched: 0, wall_ms: [], list_wrong: [], list_missed: [], list_no_row_related: [] };
   for (const r of recs) {
     sc.calls += r.scoring.calls;
     sc.cost += r.scoring.cost;
@@ -134,8 +152,10 @@ function scoreRun(name, subset = null) {
       if (row) {
         const truth = oracleOfRow(row);
         sc.with_row++;
-        if (n.related_to.includes(truth)) sc.right_related++;
-        else (sc.right_not_related++, sc.list_missed.push(`${line}; true ${truth}`));
+        // added after the freeze (scorer only): did the caller tie the node to its row all the same
+        const gotKey = resolved(fin).includes(row);
+        if (n.related_to.includes(truth)) (sc.right_related++, gotKey && sc.right_related_then_resolved++);
+        else (sc.right_not_related++, gotKey && sc.right_not_related_then_resolved++, sc.list_missed.push(`${line}; true ${truth}${gotKey ? "; the caller tied it to its row all the same" : ""}`));
         const wrong = n.related_to.filter((o) => o !== truth);
         sc.wrong_related += wrong.length;
         if (wrong.length) sc.list_wrong.push(`${line}; true ${truth}`);
@@ -146,7 +166,11 @@ function scoreRun(name, subset = null) {
       } else sc.unknown++;
     }
   }
-  const scoring = { ...sc, wall_ms_mean: Math.round(mean(sc.wall_ms)), cost: Number(sc.cost.toFixed(5)), relationships_by_score: G.counts.relationships_by_score, relationships_by_signal: G.counts.relationships_by_signal };
+  // changed after the freeze (scorer only): counted from the nodes made in these records, so the first-22 column is its own
+  const madeHere = G.instances.filter((i) => !subset || subset.includes(noteOfSection.get(i.made_in)));
+  const relsBy = (how) => madeHere.reduce((s, i) => s + i.relationships.filter((x) => x.made_by === how).length, 0);
+  const whole = (x) => (subset ? "(whole run)" : x);
+  const scoring = { ...sc, wall_ms_mean: Math.round(mean(sc.wall_ms)), cost: Number(sc.cost.toFixed(5)), relationships_by_score: relsBy("score"), relationships_by_signal: relsBy("signal") };
   delete scoring.wall_ms;
 
   // ---- views ----
@@ -169,12 +193,18 @@ function scoreRun(name, subset = null) {
   const views = {
     stored: checks.length,
     return_exactly_their_row: checks.filter((v) => v.ok).length,
+    // added after the freeze (scorer only): why a stored view does not return exactly its row
+    not_a_call_as_stored: checks.filter((v) => !v.ok && /not a call|not a read call/.test(v.why)).length,
+    not_a_call_but_its_text_filters_on_the_key: checks.filter((v) => !v.ok && /not a call|not a read call/.test(v.why) && /filter/i.test(v.view) && v.view.toLowerCase().includes(String(v.key).toLowerCase())).length,
+    more_rows_with_the_keyed_row_among_them: checks.filter((v) => !v.ok && /the keyed row among them/.test(v.why)).length,
+    no_row_with_the_key: checks.filter((v) => !v.ok && /none with the key/.test(v.why)).length,
+    other_failures: checks.filter((v) => !v.ok && !/not a call|not a read call|the keyed row among them|none with the key/.test(v.why)).length,
     not: checks.filter((v) => !v.ok).map((v) => `${JSON.stringify(v.name)} ${v.oracle} ${v.table} ${v.key}: ${v.why}; ${v.view.slice(0, 140)}`),
     nodes_with_a_row: rowNodes.length,
     of_them_with_a_view: withView.length,
     of_those_with_no_stored_example_in_the_reply: noExample.length,
     stored_views_run_again_by_a_later_caller: recs.reduce((s, r) => s + (r.stored_views_reused ?? 0), 0),
-    same_view_handed_back_again: G.counts.read_signals_repeated,
+    same_view_handed_back_again: whole(G.counts.read_signals_repeated),
     classes_with_two_or_more_views: classesWithTwo.length,
     classes_whose_views_differ_only_in_the_key: classesWithTwo.filter(([, v]) => new Set(v).size === 1).length,
     classes_detail: classesWithTwo.map(([c, v]) => `${c}: ${v.length} views, ${new Set(v).size} form${new Set(v).size > 1 ? "s" : ""}`),
@@ -187,8 +217,8 @@ function scoreRun(name, subset = null) {
   const signals = {
     receipts_posted: recs.reduce((s, r) => s + r.receipts.length, 0),
     receipts_attached_at_once: recs.reduce((s, r) => s + r.receipts.filter((x) => x.attached).length, 0),
-    receipts_attached_later: G.counts.receipts_attached_later,
-    receipts_unattached_at_the_end: G.receipts_unattached.length,
+    receipts_attached_later: whole(G.counts.receipts_attached_later),
+    receipts_unattached_at_the_end: whole(G.receipts_unattached.length),
     unattached: G.receipts_unattached.map((x) => `${x.kind} ${x.oracle} ${x.table} ${x.key} ${JSON.stringify(x.data).slice(0, 120)}`),
     reads_that_worked: readsWorked,
     read_signals_handed_back: handed.length,
@@ -290,6 +320,7 @@ L.push(`| | ${cols.map((c) => c.label).join(" | ")} |`, `|---|${cols.map(() => "
 const row = (label, f) => L.push(`| ${label} | ${cols.map((c) => f(c.s)).join(" | ")} |`);
 row("Records; run finished", (s) => `${s.records}; ${s.finished ? "yes" : "NO"}`);
 row("Expected links made (by resolved key)", (s) => `${s.links.found} of ${s.links.expected}`);
+row("of them resting on a relationship a signal made, not a score (an addition)", (s) => s.links.found_on_a_relationship_a_signal_made);
 row("Expected links with the right oracle relationship, the node naming the row, and no resolved key", (s) => s.links.right_oracle_no_key.length);
 row("Expected links whose node names the row but has no relationship to the right oracle", (s) => s.links.names_row_no_right_oracle.length);
 row("Expected links whose node names more than one row", (s) => s.links.ambiguous_name.length);
@@ -303,12 +334,15 @@ row("Two nodes for one row (by key or by name)", (s) => s.instances.two_nodes_on
 row("Two nodes with one resolved key", (s) => s.instances.two_nodes_one_resolved_key);
 row("Resolved keys that are no row; key and name disagree; key shares no word with the name", (s) => `${s.instances.resolved_key_is_no_row.length}; ${s.instances.key_and_name_disagree.length}; ${s.instances.key_shares_no_word_with_name.length}`);
 row("Deepest-class violations rejected; proposed subclasses (not admitted)", (s) => `${s.instances.deepest_class_rejected.length}; ${s.instances.proposed_subclasses.length}`);
+row("Nodes that have a row: at their outermost class / at a class above it / under another class", (s) => `${s.instances.nodes_with_a_row_at_their_outermost_class} / ${s.instances.nodes_with_a_row_at_a_class_above_it.length} / ${s.instances.nodes_with_a_row_under_another_class.length}`);
 row("Oracle scoring: new nodes scored; scorings skipped (node matched an existing instance)", (s) => `${s.scoring.nodes}; ${s.scoring.skipped_matched}`);
 row("New nodes that have a row: the right oracle related / not related", (s) => `${s.scoring.right_related} / ${s.scoring.right_not_related} of ${s.scoring.with_row}`);
+row("of those, tied to their row by the caller afterwards: the related / the not related", (s) => `${s.scoring.right_related_then_resolved} of ${s.scoring.right_related} / ${s.scoring.right_not_related_then_resolved} of ${s.scoring.right_not_related}`);
 row("Wrong-oracle relationships made on those nodes", (s) => s.scoring.wrong_related);
 row("New nodes with no row (valid or unwanted): none related / some related", (s) => `${s.scoring.no_row_none_related} / ${s.scoring.no_row_some_related} of ${s.scoring.no_row}`);
 row("New nodes whose label is unknown (unlabelled or ambiguous name)", (s) => s.scoring.unknown);
 row("Stored views; return exactly the row their key names when run again", (s) => `${s.views.stored}; ${s.views.return_exactly_their_row}`);
+row("Stored views that do not: not a call as stored (of which the text filters on the key) / more rows, the keyed row among them / no row with the key / other", (s) => `${s.views.not_a_call_as_stored} (${s.views.not_a_call_but_its_text_filters_on_the_key}) / ${s.views.more_rows_with_the_keyed_row_among_them} / ${s.views.no_row_with_the_key} / ${s.views.other_failures}`);
 row("Nodes that have a row; with a stored view; of those, no stored example in the reply", (s) => `${s.views.nodes_with_a_row}; ${s.views.of_them_with_a_view}; ${s.views.of_those_with_no_stored_example_in_the_reply}`);
 row("A stored view run again by a later caller; the same view handed back again", (s) => `${s.views.stored_views_run_again_by_a_later_caller}; ${s.views.same_view_handed_back_again}`);
 row("Classes with two or more views; whose views differ only in the key", (s) => `${s.views.classes_with_two_or_more_views}; ${s.views.classes_whose_views_differ_only_in_the_key}`);
@@ -358,6 +392,8 @@ for (const { label, s } of cols) {
   list("Key and name disagree", s.instances.key_and_name_disagree);
   list("Key shares no word with the name", s.instances.key_shares_no_word_with_name);
   list("Deepest-class violations rejected", s.instances.deepest_class_rejected);
+  list("Nodes that have a row and sit at a class above its own", s.instances.nodes_with_a_row_at_a_class_above_it);
+  list("Nodes that have a row and sit under another class", s.instances.nodes_with_a_row_under_another_class);
   list("Proposed subclasses", s.instances.proposed_subclasses);
   list("Oracle scoring: nodes with a row whose oracle was not related", s.scoring.list_missed);
   list("Oracle scoring: nodes with a row and a wrong-oracle relationship", s.scoring.list_wrong);
