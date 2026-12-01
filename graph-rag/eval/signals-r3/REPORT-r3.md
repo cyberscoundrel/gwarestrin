@@ -383,7 +383,7 @@ Before the freeze, on two made-up notes in the roots arm, three plumbing checks.
 
 ## Rules
 
-None broken that I know of. Nothing ran on the Mac but the ssh client; the key was passed by path and never read; the stack was its own compose project (`gwsynth-eval-signals-r3`) and is removed; the pre-existing containers were listed before and after. I read `~/reviews/design-rulings.md` on the host, as asked, and changed nothing there.
+One slip to report. After the runs, a commit message with two apostrophes in it broke the quoting of one ssh command. The host ran the first part (it made the runs commit with a cut-off message, which I then corrected by amending that one unpushed commit). The remainder reached the Mac's own shell as a single command name, which the shell refused as too long; it printed nothing and, as far as I can tell, ran nothing. Otherwise nothing ran on the Mac but the ssh client; the key was passed by path and never read; the stack was its own compose project (`gwsynth-eval-signals-r3`) and is removed; the pre-existing containers were listed before and after. I read `~/reviews/design-rulings.md` on the host, as asked, and changed nothing there.
 
 ## Recompute
 
