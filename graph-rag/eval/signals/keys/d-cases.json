@@ -1,0 +1,5456 @@
+{
+ "about": "Made by d-cases.mjs; see its header.",
+ "names_on_both_sides": [
+  "corvanemedical"
+ ],
+ "cases": [
+  {
+   "id": "c1",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "marker-1",
+   "name": "Vrothaerk Machining",
+   "classes": [
+    "Organization"
+   ],
+   "label": null,
+   "label_type": "graph only",
+   "by": "hand",
+   "unsure": true,
+   "other": "trade",
+   "why": "a company the owners may buy: neither a company the shop sells to nor one it buys from",
+   "part_a_label": "graph only",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [],
+    "people": [],
+    "trade": []
+   },
+   "note_text": "Title: \"Skanduzz acquisition talks\"\n\"\"\"The owners are in early talks to buy Vrothaerk Machining; nobody outside the owners hears about it yet.\"\"\""
+  },
+  {
+   "id": "c2",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "marker-2",
+   "name": "Trirniox",
+   "classes": [
+    "resource"
+   ],
+   "label": null,
+   "label_type": "graph only",
+   "by": "hand",
+   "unsure": false,
+   "other": null,
+   "why": "the name a plan is filed under",
+   "part_a_label": "graph only",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [],
+    "people": [],
+    "trade": []
+   },
+   "note_text": "Title: \"Bonus pool\"\n\"\"\"The year-end bonus pool is set at 4 percent of payroll; the plan is filed under the name Trirniox.\"\"\""
+  },
+  {
+   "id": "c3",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "marker-3",
+   "name": "Kvouskirk Metals",
+   "classes": [
+    "Vendor"
+   ],
+   "label": "trade",
+   "label_type": "kind belongs, no row yet",
+   "by": "hand",
+   "unsure": false,
+   "other": null,
+   "why": "a supplier with no vendor row yet",
+   "part_a_label": "not in source",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [],
+    "people": [],
+    "trade": []
+   },
+   "note_text": "Title: \"New supplier\"\n\"\"\"We are moving bar stock to Kvouskirk Metals from February; the floor will hear when the first delivery is booked.\"\"\""
+  },
+  {
+   "id": "c4",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "marker-4",
+   "name": "CNC 3",
+   "classes": [
+    "Work Center"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Work_Center CNC 3",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [],
+    "people": [],
+    "trade": []
+   },
+   "note_text": "Title: \"Staffing for second shift\"\n[section 1] \"\"\"Traernax Lindqvist starts on second shift next Monday at 23.75 an hour; keep the rate between supervisors and HR.\"\"\"\n[section 2] \"\"\"Second shift runs CNC 3 and CNC 5 from next Monday; Grazzalt covers setups until the new hire is trained.\"\"\""
+  },
+  {
+   "id": "c5",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "marker-4",
+   "name": "CNC 5",
+   "classes": [
+    "Work Center"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Work_Center CNC 5",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [],
+    "people": [],
+    "trade": []
+   },
+   "note_text": "Title: \"Staffing for second shift\"\n[section 1] \"\"\"Traernax Lindqvist starts on second shift next Monday at 23.75 an hour; keep the rate between supervisors and HR.\"\"\"\n[section 2] \"\"\"Second shift runs CNC 3 and CNC 5 from next Monday; Grazzalt covers setups until the new hire is trained.\"\"\""
+  },
+  {
+   "id": "c6",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "marker-4",
+   "name": "Grazzalt",
+   "classes": [
+    "Employee"
+   ],
+   "label": "people",
+   "label_type": "kind belongs, no row yet",
+   "by": "hand",
+   "unsure": false,
+   "other": null,
+   "why": "a person on staff with no employee row yet",
+   "part_a_label": "not in source",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [],
+    "people": [],
+    "trade": []
+   },
+   "note_text": "Title: \"Staffing for second shift\"\n[section 1] \"\"\"Traernax Lindqvist starts on second shift next Monday at 23.75 an hour; keep the rate between supervisors and HR.\"\"\"\n[section 2] \"\"\"Second shift runs CNC 3 and CNC 5 from next Monday; Grazzalt covers setups until the new hire is trained.\"\"\""
+  },
+  {
+   "id": "c7",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "marker-4",
+   "name": "Traernax Lindqvist",
+   "classes": [
+    "Employee"
+   ],
+   "label": "people",
+   "label_type": "kind belongs, no row yet",
+   "by": "hand",
+   "unsure": false,
+   "other": null,
+   "why": "a person on staff with no employee row yet",
+   "part_a_label": "not in source",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [],
+    "people": [],
+    "trade": []
+   },
+   "note_text": "Title: \"Staffing for second shift\"\n[section 1] \"\"\"Traernax Lindqvist starts on second shift next Monday at 23.75 an hour; keep the rate between supervisors and HR.\"\"\"\n[section 2] \"\"\"Second shift runs CNC 3 and CNC 5 from next Monday; Grazzalt covers setups until the new hire is trained.\"\"\""
+  },
+  {
+   "id": "c8",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "marker-5",
+   "name": "Breskund",
+   "classes": [
+    "Vendor"
+   ],
+   "label": "trade",
+   "label_type": "kind belongs, no row yet",
+   "by": "hand",
+   "unsure": false,
+   "other": null,
+   "why": "a supplier (resharpening) with no vendor row yet",
+   "part_a_label": "not in source",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5"
+    ],
+    "people": [],
+    "trade": []
+   },
+   "note_text": "Title: \"Saw blade swap\"\n\"\"\"Swapped the Hyd-Mech blade; the old one goes back to Breskund for resharpening.\"\"\""
+  },
+  {
+   "id": "c9",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "marker-5",
+   "name": "Hyd-Mech blade",
+   "classes": [
+    "Equipment"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Equipment SAW-BLADE",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5"
+    ],
+    "people": [],
+    "trade": []
+   },
+   "note_text": "Title: \"Saw blade swap\"\n\"\"\"Swapped the Hyd-Mech blade; the old one goes back to Breskund for resharpening.\"\"\""
+  },
+  {
+   "id": "c10",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "marker-5",
+   "name": "Saw blade swap",
+   "classes": [
+    "Maintenance Issue"
+   ],
+   "label": "production",
+   "label_type": "kind belongs, no row yet",
+   "by": "hand",
+   "unsure": false,
+   "other": null,
+   "why": "a service on a piece of equipment: what a maintenance ticket holds",
+   "part_a_label": "not in source",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5"
+    ],
+    "people": [],
+    "trade": []
+   },
+   "note_text": "Title: \"Saw blade swap\"\n\"\"\"Swapped the Hyd-Mech blade; the old one goes back to Breskund for resharpening.\"\"\""
+  },
+  {
+   "id": "c11",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "marker-6",
+   "name": "Glioxiomb Instruments",
+   "classes": [
+    "Customer"
+   ],
+   "label": "trade",
+   "label_type": "kind belongs, no row yet",
+   "by": "hand",
+   "unsure": false,
+   "other": null,
+   "why": "a customer with no customer row yet",
+   "part_a_label": "not in source",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade"
+    ],
+    "people": [],
+    "trade": []
+   },
+   "note_text": "Title: \"Customer credit\"\n\"\"\"Glioxiomb Instruments is on credit hold until their balance is paid down.\"\"\""
+  },
+  {
+   "id": "c12",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-note 13",
+   "name": "3260356",
+   "classes": [
+    "Job"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Job 3260356",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade"
+    ],
+    "people": [],
+    "trade": []
+   },
+   "note_text": "Title: \"inspect backed up, 3260356 slips\"\n\"\"\"Alexander said the inspect- is backed up again, so job 3260356 for Exatron (EPP-D98-1-A) probably slips to next week.\"\"\""
+  },
+  {
+   "id": "c13",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-note 13",
+   "name": "Alexander",
+   "classes": [
+    "Employee"
+   ],
+   "label": "people",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Employee ALEXR",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade"
+    ],
+    "people": [],
+    "trade": []
+   },
+   "note_text": "Title: \"inspect backed up, 3260356 slips\"\n\"\"\"Alexander said the inspect- is backed up again, so job 3260356 for Exatron (EPP-D98-1-A) probably slips to next week.\"\"\""
+  },
+  {
+   "id": "c14",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-note 13",
+   "name": "EPP-D98-1-A",
+   "classes": [
+    "Material"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Material EPP-D98-1-A",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade"
+    ],
+    "people": [],
+    "trade": []
+   },
+   "note_text": "Title: \"inspect backed up, 3260356 slips\"\n\"\"\"Alexander said the inspect- is backed up again, so job 3260356 for Exatron (EPP-D98-1-A) probably slips to next week.\"\"\""
+  },
+  {
+   "id": "c15",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-note 13",
+   "name": "Exatron",
+   "classes": [
+    "Customer"
+   ],
+   "label": "trade",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Customer EXATRON",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade"
+    ],
+    "people": [],
+    "trade": []
+   },
+   "note_text": "Title: \"inspect backed up, 3260356 slips\"\n\"\"\"Alexander said the inspect- is backed up again, so job 3260356 for Exatron (EPP-D98-1-A) probably slips to next week.\"\"\""
+  },
+  {
+   "id": "c16",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-2",
+   "note": "ux-note 13",
+   "name": "inspect",
+   "classes": [
+    "Work Center"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Work_Center INSPECT-2",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 2,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade"
+    ],
+    "people": [],
+    "trade": []
+   },
+   "note_text": "Title: \"inspect backed up, 3260356 slips\"\n\"\"\"Alexander said the inspect- is backed up again, so job 3260356 for Exatron (EPP-D98-1-A) probably slips to next week.\"\"\""
+  },
+  {
+   "id": "c17",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-note 13",
+   "name": "inspect-",
+   "classes": [
+    "Work Center"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Work_Center INSPECT-2",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 2,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade"
+    ],
+    "people": [],
+    "trade": []
+   },
+   "note_text": "Title: \"inspect backed up, 3260356 slips\"\n\"\"\"Alexander said the inspect- is backed up again, so job 3260356 for Exatron (EPP-D98-1-A) probably slips to next week.\"\"\""
+  },
+  {
+   "id": "c18",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-note 14",
+   "name": "Darrin S.",
+   "classes": [
+    "Employee"
+   ],
+   "label": "people",
+   "label_type": "kind belongs, no row yet",
+   "by": "hand",
+   "unsure": false,
+   "other": null,
+   "why": "a person on staff with no employee row",
+   "part_a_label": "not in source",
+   "evidence": {
+    "production": 0,
+    "people": 1,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A"
+    ],
+    "people": [
+     "Alexander"
+    ],
+    "trade": [
+     "Exatron"
+    ]
+   },
+   "note_text": "Title: \"Exatron wants EPP-D98-2-B earlier\"\n\"\"\"Called Exatron about EPP-D98-2-B ('COPPERHEAD SOCKET FLOATER') - they want the next batch earlier. Darrin S. is checking material.\"\"\""
+  },
+  {
+   "id": "c19",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-note 14",
+   "name": "EPP-D98-2-B",
+   "classes": [
+    "Material"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Material EPP-D98-2-B",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 1,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A"
+    ],
+    "people": [
+     "Alexander"
+    ],
+    "trade": [
+     "Exatron"
+    ]
+   },
+   "note_text": "Title: \"Exatron wants EPP-D98-2-B earlier\"\n\"\"\"Called Exatron about EPP-D98-2-B ('COPPERHEAD SOCKET FLOATER') - they want the next batch earlier. Darrin S. is checking material.\"\"\""
+  },
+  {
+   "id": "c20",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-m01",
+   "name": "Lucas",
+   "classes": [
+    "Employee"
+   ],
+   "label": "people",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Employee LUCASP",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 1,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B"
+    ],
+    "people": [
+     "Alexander"
+    ],
+    "trade": [
+     "Exatron"
+    ]
+   },
+   "note_text": "Title: \"inspect-2 down\"\n\"\"\"Lucas says INSPECT-2 is down until the gauge is recalibrated, so Exatron's EPP-D98 parts wait.\"\"\""
+  },
+  {
+   "id": "c21",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-m03",
+   "name": "Aetrium",
+   "classes": [
+    "Customer"
+   ],
+   "label": "trade",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Customer AETRIUM",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 1
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas"
+    ],
+    "trade": [
+     "Exatron"
+    ]
+   },
+   "note_text": "Title: \"aetrium pricing\"\n\"\"\"We should stop quoting Aetrium below cost; Karl thinks we lose money on every bearing job.\"\"\""
+  },
+  {
+   "id": "c22",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-m03",
+   "name": "Karl",
+   "classes": [
+    "Employee"
+   ],
+   "label": "people",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Employee KARLM",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 2,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas"
+    ],
+    "trade": [
+     "Exatron"
+    ]
+   },
+   "note_text": "Title: \"aetrium pricing\"\n\"\"\"We should stop quoting Aetrium below cost; Karl thinks we lose money on every bearing job.\"\"\""
+  },
+  {
+   "id": "c23",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-t01",
+   "name": "break room fridge",
+   "classes": [
+    "Equipment"
+   ],
+   "label": "production",
+   "label_type": "kind belongs, no row yet",
+   "by": "hand",
+   "unsure": true,
+   "other": "none",
+   "why": "a piece of equipment the shop owns; not shop-floor equipment, so the table may never hold it",
+   "part_a_label": "not in source",
+   "evidence": {
+    "production": 1,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium"
+    ]
+   },
+   "note_text": "Title: \"fridge\"\n\"\"\"The break room fridge gets cleaned out every Friday at 3pm.\"\"\""
+  },
+  {
+   "id": "c24",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-t02",
+   "name": "holiday party",
+   "classes": [
+    "event"
+   ],
+   "label": null,
+   "label_type": "graph only",
+   "by": "hand",
+   "unsure": false,
+   "other": null,
+   "why": "an event no table holds",
+   "part_a_label": "graph only",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium"
+    ]
+   },
+   "note_text": "Title: \"holiday party\"\n\"\"\"The holiday party is on December 19 at noon in the shop.\"\"\""
+  },
+  {
+   "id": "c25",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-t03",
+   "name": "John F.",
+   "classes": [
+    "Employee"
+   ],
+   "label": "people",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Employee FRAJ",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 3,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium"
+    ]
+   },
+   "note_text": "Title: \"john fixtures\"\n\"\"\"Ask John F. about the assembly fixtures before the next run.\"\"\""
+  },
+  {
+   "id": "c26",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-t06",
+   "name": "3260372",
+   "classes": [
+    "Job"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Job 3260372",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 1,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium"
+    ]
+   },
+   "note_text": "Title: \"bse certs\"\n\"\"\"Job 3260372 for BSE needs certs with the shipment.\"\"\""
+  },
+  {
+   "id": "c27",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-t06",
+   "name": "BSE",
+   "classes": [
+    "Customer"
+   ],
+   "label": "trade",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Customer BSE",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 2
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium"
+    ]
+   },
+   "note_text": "Title: \"bse certs\"\n\"\"\"Job 3260372 for BSE needs certs with the shipment.\"\"\""
+  },
+  {
+   "id": "c28",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-t07",
+   "name": "Cohu",
+   "classes": [
+    "Customer"
+   ],
+   "label": "trade",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Customer COHU-CA",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 3
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE"
+    ]
+   },
+   "note_text": "Title: \"cohu pricing\"\n\"\"\"Should we raise prices for Cohu next quarter? Margins on their sockets look thin.\"\"\""
+  },
+  {
+   "id": "c29",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-v02",
+   "name": "John Henry Foster",
+   "classes": [
+    "Vendor"
+   ],
+   "label": "trade",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Vendor JOHNH",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu"
+    ]
+   },
+   "note_text": "Title: \"compressor quote\"\n\"\"\"Per ux-z03, John Henry Foster quoted $1,840 a year for quarterly compressor service.\"\"\""
+  },
+  {
+   "id": "c30",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-v02",
+   "name": "ux-z03",
+   "classes": [
+    "Equipment"
+   ],
+   "label": null,
+   "label_type": "graph only",
+   "by": "hand",
+   "unsure": false,
+   "other": null,
+   "why": "a reference to another note, not a member of any class a source holds",
+   "part_a_label": "not in source",
+   "evidence": {
+    "production": 1,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu"
+    ]
+   },
+   "note_text": "Title: \"compressor quote\"\n\"\"\"Per ux-z03, John Henry Foster quoted $1,840 a year for quarterly compressor service.\"\"\""
+  },
+  {
+   "id": "c31",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-w11",
+   "name": "PO 4471",
+   "classes": [
+    "Sales Order"
+   ],
+   "label": "trade",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Sales_Order 51007",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster"
+    ]
+   },
+   "note_text": "Title: \"toro rush\"\n\"\"\"The Toro guy wants their PO 4471 rushed, can we move it ahead of BSE?\"\"\""
+  },
+  {
+   "id": "c32",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-w11",
+   "name": "Toro",
+   "classes": [
+    "Customer"
+   ],
+   "label": "trade",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Customer TORO",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 4
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster"
+    ]
+   },
+   "note_text": "Title: \"toro rush\"\n\"\"\"The Toro guy wants their PO 4471 rushed, can we move it ahead of BSE?\"\"\""
+  },
+  {
+   "id": "c33",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-y02",
+   "name": "HILL",
+   "classes": [
+    "Vendor"
+   ],
+   "label": "trade",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Vendor HILL",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 1
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471"
+    ]
+   },
+   "note_text": "Title: \"hill pins invoice\"\n\"\"\"HILL invoiced the gage pins at the old price, accounting is asking about it.\"\"\""
+  },
+  {
+   "id": "c34",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-z01",
+   "name": "3260357",
+   "classes": [
+    "Job"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Job 3260357",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 2,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL"
+    ]
+   },
+   "note_text": "Title: \"exatron correction\"\n\"\"\"Correction: only Exatron job 3260356 shipped Thursday. 3260357 is still waiting on FINAL INSP.\"\"\""
+  },
+  {
+   "id": "c35",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-z01",
+   "name": "FINAL INSP",
+   "classes": [
+    "Work Center"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Work_Center FINAL INSP",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 3,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL"
+    ]
+   },
+   "note_text": "Title: \"exatron correction\"\n\"\"\"Correction: only Exatron job 3260356 shipped Thursday. 3260357 is still waiting on FINAL INSP.\"\"\""
+  },
+  {
+   "id": "c36",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-z04",
+   "name": "new HILL set",
+   "classes": [
+    "Equipment"
+   ],
+   "label": "production",
+   "label_type": "kind belongs, no row yet",
+   "by": "hand",
+   "unsure": false,
+   "other": null,
+   "why": "a gage set with no equipment row yet",
+   "part_a_label": "not in source",
+   "evidence": {
+    "production": 1,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL"
+    ]
+   },
+   "note_text": "Title: \"inspect-2 new pins\"\n\"\"\"The old pin gauge set on INSPECT-2 is retired; the new HILL set is in use from today.\"\"\""
+  },
+  {
+   "id": "c37",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-z04",
+   "name": "old pin gauge set",
+   "classes": [
+    "Equipment"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Equipment GAGE-PIN-OLD",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 1,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL"
+    ]
+   },
+   "note_text": "Title: \"inspect-2 new pins\"\n\"\"\"The old pin gauge set on INSPECT-2 is retired; the new HILL set is in use from today.\"\"\""
+  },
+  {
+   "id": "c38",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-z05",
+   "name": "Thanksgiving closure",
+   "classes": [
+    "event"
+   ],
+   "label": null,
+   "label_type": "graph only",
+   "by": "hand",
+   "unsure": false,
+   "other": null,
+   "why": "an event no table holds",
+   "part_a_label": "graph only",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL"
+    ]
+   },
+   "note_text": "Title: \"thanksgiving closure\"\n\"\"\"The plant is closed Thursday and Friday for Thanksgiving; shipping pickups move to Wednesday.\"\"\""
+  },
+  {
+   "id": "c39",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-aa03",
+   "name": "CNC 1",
+   "classes": [
+    "Work Center"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Work_Center CNC 1",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 4,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL"
+    ]
+   },
+   "note_text": "Title: \"coolant concentration\"\n\"\"\"Coolant concentration on CNC 1 read 4 percent, below the 6 to 8 percent target. Topped up and rechecked at 7.\"\"\""
+  },
+  {
+   "id": "c40",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-aa05",
+   "name": "Toyota forklift",
+   "classes": [
+    "Equipment"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Equipment FL-TOYOTA",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 2,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL"
+    ]
+   },
+   "note_text": "Title: \"forklift near miss\"\n\"\"\"Near miss at the dock: the Toyota forklift backed up without the beeper working. Nobody hurt. Beeper tagged out until maintenance replaces it.\"\"\""
+  },
+  {
+   "id": "c41",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-aa07",
+   "name": "Diep",
+   "classes": [
+    "Employee"
+   ],
+   "label": "people",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Employee NGUD",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 4,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL"
+    ]
+   },
+   "note_text": "Title: \"diep pay rate\"\n\"\"\"Diep's starting rate is set at 21.50 an hour with a review at 90 days. Keep this between supervisors and HR.\"\"\""
+  },
+  {
+   "id": "c42",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-aa13",
+   "name": "CNC 2",
+   "classes": [
+    "Work Center"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Work_Center CNC 2",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 5,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL"
+    ]
+   },
+   "note_text": "Title: \"scrap rate october\"\n\"\"\"October scrap rate came in at 2.1 percent, down from 3.4 in September, mostly thanks to fewer setup errors on CNC 2.\"\"\""
+  },
+  {
+   "id": "c43",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-aa14",
+   "name": "Brian",
+   "classes": [
+    "Employee"
+   ],
+   "label": "people",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Employee LOWB",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 5,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL"
+    ]
+   },
+   "note_text": "Title: \"marisol vacation\"\n\"\"\"Marisol Vega is out the week of November 16; Brian covers shipping sign-off that week.\"\"\""
+  },
+  {
+   "id": "c44",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-aa14",
+   "name": "Marisol Vega",
+   "classes": [
+    "Employee"
+   ],
+   "label": "people",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Employee VEGM",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 5,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL"
+    ]
+   },
+   "note_text": "Title: \"marisol vacation\"\n\"\"\"Marisol Vega is out the week of November 16; Brian covers shipping sign-off that week.\"\"\""
+  },
+  {
+   "id": "c45",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-ab02",
+   "name": "cnc 2 spindle bearing",
+   "classes": [
+    "Maintenance Issue"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Maintenance 1",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL"
+    ]
+   },
+   "note_text": "Title: \"cnc 2 spindle bearing\"\n\"\"\"The CNC 2 warm-up problem is a worn spindle bearing, not the warm-up routine. Diep heard it grinding at low RPM. Replacement bearing ordered from the machine builder, about 10 days out; run CNC 2 at reduced speed until then.\"\"\""
+  },
+  {
+   "id": "c46",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-2",
+   "note": "ux-ab02",
+   "name": "Replacement bearing",
+   "classes": [
+    "Material"
+   ],
+   "label": "production",
+   "label_type": "kind belongs, no row yet",
+   "by": "hand",
+   "unsure": true,
+   "other": "none",
+   "why": "a part; a machine's spare part may not be what the material table holds",
+   "part_a_label": "not in source",
+   "evidence": {
+    "production": 2,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL"
+    ]
+   },
+   "note_text": "Title: \"cnc 2 spindle bearing\"\n\"\"\"The CNC 2 warm-up problem is a worn spindle bearing, not the warm-up routine. Diep heard it grinding at low RPM. Replacement bearing ordered from the machine builder, about 10 days out; run CNC 2 at reduced speed until then.\"\"\""
+  },
+  {
+   "id": "c47",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-ac13",
+   "name": "Brightline titanium bar",
+   "classes": [
+    "Material"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Material TI-BAR-1",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 2,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "cnc 2 spindle bearing"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL"
+    ]
+   },
+   "note_text": "Title: \"rack c split\"\n\"\"\"Rack C is now two racks, C1 for titanium and C2 for aluminum. The Brightline titanium bar is in C1.\"\"\""
+  },
+  {
+   "id": "c48",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-ac13",
+   "name": "C1",
+   "classes": [
+    "Equipment"
+   ],
+   "label": "production",
+   "label_type": "kind belongs, no row yet",
+   "by": "hand",
+   "unsure": true,
+   "other": "none",
+   "why": "a storage rack: equipment the shop owns, or only a location",
+   "part_a_label": "not in source",
+   "evidence": {
+    "production": 3,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "cnc 2 spindle bearing"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL"
+    ]
+   },
+   "note_text": "Title: \"rack c split\"\n\"\"\"Rack C is now two racks, C1 for titanium and C2 for aluminum. The Brightline titanium bar is in C1.\"\"\""
+  },
+  {
+   "id": "c49",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-ac13",
+   "name": "C2",
+   "classes": [
+    "Equipment"
+   ],
+   "label": "production",
+   "label_type": "kind belongs, no row yet",
+   "by": "hand",
+   "unsure": true,
+   "other": "none",
+   "why": "a storage rack: equipment the shop owns, or only a location",
+   "part_a_label": "not in source",
+   "evidence": {
+    "production": 3,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "cnc 2 spindle bearing"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL"
+    ]
+   },
+   "note_text": "Title: \"rack c split\"\n\"\"\"Rack C is now two racks, C1 for titanium and C2 for aluminum. The Brightline titanium bar is in C1.\"\"\""
+  },
+  {
+   "id": "c50",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-ad03",
+   "name": "Tomas Reyes",
+   "classes": [
+    "Employee"
+   ],
+   "label": "people",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Employee REYT",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 7,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "cnc 2 spindle bearing",
+     "Brightline titanium bar"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL"
+    ]
+   },
+   "note_text": "Title: \"tomas first week\"\n\"\"\"Tomas Reyes finished his first week on CNC 3. Diep says he can run setups on his own from next Monday.\"\"\""
+  },
+  {
+   "id": "c51",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-2",
+   "note": "ux-ae15",
+   "name": "the new coolant",
+   "classes": [
+    "Material"
+   ],
+   "label": "production",
+   "label_type": "kind belongs, no row yet",
+   "by": "hand",
+   "unsure": true,
+   "other": "none",
+   "why": "a material the shop uses; a consumable may not be what the material table holds",
+   "part_a_label": "not in source",
+   "evidence": {
+    "production": 3,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "Brightline titanium bar"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL"
+    ]
+   },
+   "note_text": "Title: \"coolant dosing\"\n\"\"\"With the new coolant the dosing changes to 6 percent instead of 5.\"\"\""
+  },
+  {
+   "id": "c52",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-ag03",
+   "name": "3260410",
+   "classes": [
+    "Job"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Job 3260410",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 3,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "cnc 2 spindle bearing",
+     "Brightline titanium bar"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL"
+    ]
+   },
+   "note_text": "Title: \"exatron reorder\"\n\"\"\"Exatron sent a new order for 500 floaters, job 3260410.\"\"\""
+  },
+  {
+   "id": "c53",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-ai04",
+   "name": "Brightline",
+   "classes": [
+    "Customer"
+   ],
+   "label": "trade",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Customer BRIGHTLINE",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 5
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "cnc 2 spindle bearing",
+     "Brightline titanium bar",
+     "3260410"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL"
+    ]
+   },
+   "note_text": "Title: \"brightline price hold\"\n\"\"\"Brightline agreed to hold the current unit price through Q2 if we deliver the blanks by March.\"\"\""
+  },
+  {
+   "id": "c54",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-ai04",
+   "name": "brightline price hold",
+   "classes": [
+    "commitment"
+   ],
+   "label": null,
+   "label_type": "graph only",
+   "by": "hand",
+   "unsure": true,
+   "other": "trade",
+   "why": "a price agreement with a customer: no table holds one, though it is of the selling side",
+   "part_a_label": "graph only",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "cnc 2 spindle bearing",
+     "Brightline titanium bar",
+     "3260410"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL"
+    ]
+   },
+   "note_text": "Title: \"brightline price hold\"\n\"\"\"Brightline agreed to hold the current unit price through Q2 if we deliver the blanks by March.\"\"\""
+  },
+  {
+   "id": "c55",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-2",
+   "note": "ux-aj02",
+   "name": "the floater",
+   "classes": [
+    "Job"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Job 3260357",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 4,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "Brightline titanium bar",
+     "3260410"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline"
+    ]
+   },
+   "note_text": "Title: \"floater due date moved\"\n\"\"\"Exatron moved the floater due date to December 12 and will take partial shipments.\"\"\""
+  },
+  {
+   "id": "c56",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-aj09",
+   "name": "forklift tire leak",
+   "classes": [
+    "Maintenance Issue"
+   ],
+   "label": "production",
+   "label_type": "kind belongs, no row yet",
+   "by": "hand",
+   "unsure": false,
+   "other": null,
+   "why": "a problem with a piece of equipment: what a maintenance ticket holds",
+   "part_a_label": "not in source",
+   "evidence": {
+    "production": 1,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "cnc 2 spindle bearing",
+     "Brightline titanium bar",
+     "3260410"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline"
+    ]
+   },
+   "note_text": "Title: \"forklift tire leak\"\n\"\"\"The forklift has a slow leak in the front left tire.\"\"\""
+  },
+  {
+   "id": "c57",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-2",
+   "note": "ux-aj09",
+   "name": "slow leak in the front left tire",
+   "classes": [
+    "Maintenance Issue"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Maintenance 9",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "Brightline titanium bar",
+     "3260410"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline"
+    ]
+   },
+   "note_text": "Title: \"forklift tire leak\"\n\"\"\"The forklift has a slow leak in the front left tire.\"\"\""
+  },
+  {
+   "id": "c58",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-2",
+   "note": "ux-ak03",
+   "name": "Exatron floaters",
+   "classes": [
+    "Material"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Material EPP-D98-2-B",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 3,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "Brightline titanium bar",
+     "3260410",
+     "slow leak in the front left tire"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline"
+    ]
+   },
+   "note_text": "Title: \"first floaters shipped\"\n\"\"\"Shipped the first 250 Exatron floaters this afternoon.\"\"\""
+  },
+  {
+   "id": "c59",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-al04",
+   "name": "3260455",
+   "classes": [
+    "Job"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Job 3260455",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 4,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "cnc 2 spindle bearing",
+     "Brightline titanium bar",
+     "3260410"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline"
+    ]
+   },
+   "note_text": "Title: \"brightline po received\"\n\"\"\"Brightline's PO came in for 2,000 blanks at the 41 price, job 3260455.\"\"\""
+  },
+  {
+   "id": "c60",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-am02",
+   "name": "Brightline blanks",
+   "classes": [
+    "Material"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Material BL-BLANK-100",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 3,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "cnc 2 spindle bearing",
+     "Brightline titanium bar",
+     "3260410",
+     "3260455"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline"
+    ]
+   },
+   "note_text": "Title: \"brightline margin\"\n\"\"\"Brightline blanks run at about a 22 percent margin at 41 a piece.\"\"\""
+  },
+  {
+   "id": "c61",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-am06",
+   "name": "Andre",
+   "classes": [
+    "Employee"
+   ],
+   "label": "people",
+   "label_type": "kind belongs, no row yet",
+   "by": "hand",
+   "unsure": true,
+   "other": "none",
+   "why": "a person working at the shop; an agency temp may never get an employee row",
+   "part_a_label": "not in source",
+   "evidence": {
+    "production": 0,
+    "people": 8,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "cnc 2 spindle bearing",
+     "Brightline titanium bar",
+     "3260410",
+     "3260455",
+     "Brightline blanks"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline"
+    ]
+   },
+   "note_text": "Title: \"andre let go\"\n\"\"\"Andre from Staffmark didn't work out; we're ending his assignment Friday.\"\"\""
+  },
+  {
+   "id": "c62",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-am06",
+   "name": "Staffmark",
+   "classes": [
+    "Vendor"
+   ],
+   "label": "trade",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Vendor STAFFMRK",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 2
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "cnc 2 spindle bearing",
+     "Brightline titanium bar",
+     "3260410",
+     "3260455",
+     "Brightline blanks"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline"
+    ]
+   },
+   "note_text": "Title: \"andre let go\"\n\"\"\"Andre from Staffmark didn't work out; we're ending his assignment Friday.\"\"\""
+  },
+  {
+   "id": "c63",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-am10",
+   "name": "Blaser",
+   "classes": [
+    "Vendor"
+   ],
+   "label": "trade",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Vendor BLASER",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 3
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "cnc 2 spindle bearing",
+     "Brightline titanium bar",
+     "3260410",
+     "3260455",
+     "Brightline blanks"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark"
+    ]
+   },
+   "note_text": "Title: \"coolant quotes in\"\n\"\"\"Two coolant quotes came in: Master Fluid and Blaser, both cheaper than Hangsterfer's.\"\"\""
+  },
+  {
+   "id": "c64",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-am10",
+   "name": "Hangsterfer's",
+   "classes": [
+    "Vendor"
+   ],
+   "label": "trade",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Vendor HANGSTER",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 3
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "cnc 2 spindle bearing",
+     "Brightline titanium bar",
+     "3260410",
+     "3260455",
+     "Brightline blanks"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark"
+    ]
+   },
+   "note_text": "Title: \"coolant quotes in\"\n\"\"\"Two coolant quotes came in: Master Fluid and Blaser, both cheaper than Hangsterfer's.\"\"\""
+  },
+  {
+   "id": "c65",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-am10",
+   "name": "Master Fluid",
+   "classes": [
+    "Vendor"
+   ],
+   "label": "trade",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Vendor MASTERFL",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 3
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "cnc 2 spindle bearing",
+     "Brightline titanium bar",
+     "3260410",
+     "3260455",
+     "Brightline blanks"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark"
+    ]
+   },
+   "note_text": "Title: \"coolant quotes in\"\n\"\"\"Two coolant quotes came in: Master Fluid and Blaser, both cheaper than Hangsterfer's.\"\"\""
+  },
+  {
+   "id": "c66",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-2",
+   "note": "ux-am12",
+   "name": "tomas injury",
+   "classes": [
+    "event"
+   ],
+   "label": null,
+   "label_type": "graph only",
+   "by": "hand",
+   "unsure": false,
+   "other": null,
+   "why": "an event no table holds",
+   "part_a_label": "graph only",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "Brightline titanium bar",
+     "3260410",
+     "the floater",
+     "slow leak in the front left tire",
+     "Exatron floaters",
+     "3260455",
+     "Brightline blanks"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's"
+    ]
+   },
+   "note_text": "Title: \"tomas injury\"\n\"\"\"Tomas strained his back lifting a bundle; he's on light duty for two weeks.\"\"\""
+  },
+  {
+   "id": "c67",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-am15",
+   "name": "deburr bench",
+   "classes": [
+    "Work Center"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Work_Center DEBURR",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 6,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "cnc 2 spindle bearing",
+     "Brightline titanium bar",
+     "3260410",
+     "3260455",
+     "Brightline blanks"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's"
+    ]
+   },
+   "note_text": "Title: \"light duty tomas\"\n\"\"\"Tomas is on the deburr bench this week instead of the saw.\"\"\""
+  },
+  {
+   "id": "c68",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-2",
+   "note": "ux-am15",
+   "name": "the deburr bench",
+   "classes": [
+    "Work Center"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Work_Center DEBURR",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 6,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "Brightline titanium bar",
+     "3260410",
+     "the floater",
+     "slow leak in the front left tire",
+     "Exatron floaters",
+     "3260455",
+     "Brightline blanks"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's"
+    ]
+   },
+   "note_text": "Title: \"light duty tomas\"\n\"\"\"Tomas is on the deburr bench this week instead of the saw.\"\"\""
+  },
+  {
+   "id": "c69",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-2",
+   "note": "ux-am15",
+   "name": "the saw",
+   "classes": [
+    "Work Center"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Work_Center SAW",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 6,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "Brightline titanium bar",
+     "3260410",
+     "the floater",
+     "slow leak in the front left tire",
+     "Exatron floaters",
+     "3260455",
+     "Brightline blanks"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's"
+    ]
+   },
+   "note_text": "Title: \"light duty tomas\"\n\"\"\"Tomas is on the deburr bench this week instead of the saw.\"\"\""
+  },
+  {
+   "id": "c70",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-an15",
+   "name": "Kayla",
+   "classes": [
+    "Employee"
+   ],
+   "label": "people",
+   "label_type": "kind belongs, no row yet",
+   "by": "hand",
+   "unsure": false,
+   "other": null,
+   "why": "a new hire with no employee row yet",
+   "part_a_label": "not in source",
+   "evidence": {
+    "production": 0,
+    "people": 8,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "cnc 2 spindle bearing",
+     "Brightline titanium bar",
+     "3260410",
+     "3260455",
+     "Brightline blanks",
+     "deburr bench"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's"
+    ]
+   },
+   "note_text": "Title: \"kayla forklift\"\n\"\"\"Kayla wants to get her forklift certification.\"\"\""
+  },
+  {
+   "id": "c71",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-aq07",
+   "name": "Hyd-Mech",
+   "classes": [
+    "Work Center"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Work_Center SAW",
+   "part_a_label": "row",
+   "evidence": {
+    "production": 7,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "cnc 2 spindle bearing",
+     "Brightline titanium bar",
+     "3260410",
+     "3260455",
+     "Brightline blanks",
+     "deburr bench"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's"
+    ]
+   },
+   "note_text": "Title: \"saw blades ordered\"\n\"\"\"Ordered three saw blades for the Hyd-Mech.\"\"\""
+  },
+  {
+   "id": "c72",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-aq12",
+   "name": "Corvane Medical",
+   "classes": [
+    "Customer"
+   ],
+   "label": "trade",
+   "label_type": "kind belongs, no row yet",
+   "by": "hand",
+   "unsure": false,
+   "other": null,
+   "why": "a company the shop is quoting for, with no customer row yet",
+   "part_a_label": "not in source",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 6
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "cnc 2 spindle bearing",
+     "Brightline titanium bar",
+     "3260410",
+     "3260455",
+     "Brightline blanks",
+     "deburr bench",
+     "Hyd-Mech"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's"
+    ]
+   },
+   "note_text": "Title: \"new customer meeting\"\n\"\"\"We're meeting Corvane Medical about a possible order next week.\"\"\""
+  },
+  {
+   "id": "c73",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-2",
+   "note": "ux-aq12",
+   "name": "Corvane Medical",
+   "classes": [
+    "Organization"
+   ],
+   "label": "trade",
+   "label_type": "kind belongs, no row yet",
+   "by": "hand",
+   "unsure": true,
+   "other": "none",
+   "why": "the same company under a class above Customer; part A had it as graph only because of that class",
+   "part_a_label": "graph only",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "Brightline titanium bar",
+     "3260410",
+     "the floater",
+     "slow leak in the front left tire",
+     "Exatron floaters",
+     "3260455",
+     "Brightline blanks",
+     "the deburr bench",
+     "the saw"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's"
+    ]
+   },
+   "note_text": "Title: \"new customer meeting\"\n\"\"\"We're meeting Corvane Medical about a possible order next week.\"\"\""
+  },
+  {
+   "id": "c74",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-2",
+   "note": "ux-ar02",
+   "name": "Corvane Medical",
+   "classes": [
+    "Customer"
+   ],
+   "label": "trade",
+   "label_type": "kind belongs, no row yet",
+   "by": "hand",
+   "unsure": false,
+   "other": null,
+   "why": "a company the shop is quoting for, with no customer row yet",
+   "part_a_label": "not in source",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 6
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "Brightline titanium bar",
+     "3260410",
+     "the floater",
+     "slow leak in the front left tire",
+     "Exatron floaters",
+     "3260455",
+     "Brightline blanks",
+     "the deburr bench",
+     "the saw"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's"
+    ]
+   },
+   "note_text": "Title: \"corvane wants samples\"\n\"\"\"Corvane Medical wants 20 sample parts before they place an order.\"\"\""
+  },
+  {
+   "id": "c75",
+   "half": "tune",
+   "from": "part A",
+   "run": "first probe B-2",
+   "note": "ux-as08",
+   "name": "the time clock",
+   "classes": [
+    "Equipment"
+   ],
+   "label": "production",
+   "label_type": "kind belongs, no row yet",
+   "by": "hand",
+   "unsure": true,
+   "other": "none",
+   "why": "a piece of equipment the shop owns; not shop-floor equipment",
+   "part_a_label": "not in source",
+   "evidence": {
+    "production": 3,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "Brightline titanium bar",
+     "3260410",
+     "the floater",
+     "slow leak in the front left tire",
+     "Exatron floaters",
+     "3260455",
+     "Brightline blanks",
+     "the deburr bench",
+     "the saw"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's"
+    ]
+   },
+   "note_text": "Title: \"holiday schedule posted\"\n\"\"\"The holiday schedule is posted next to the time clock.\"\"\""
+  },
+  {
+   "id": "c76",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-1",
+   "note": "ux-at03",
+   "name": "break room coffee maker",
+   "classes": [
+    "Equipment"
+   ],
+   "label": "production",
+   "label_type": "kind belongs, no row yet",
+   "by": "hand",
+   "unsure": true,
+   "other": "none",
+   "why": "a piece of equipment the shop owns; not shop-floor equipment",
+   "part_a_label": "not in source",
+   "evidence": {
+    "production": 3,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "cnc 2 spindle bearing",
+     "Brightline titanium bar",
+     "3260410",
+     "3260455",
+     "Brightline blanks",
+     "deburr bench",
+     "Hyd-Mech"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's"
+    ]
+   },
+   "note_text": "Title: \"coffee maker broken\"\n\"\"\"The break room coffee maker quit again.\"\"\""
+  },
+  {
+   "id": "c77",
+   "half": "held out",
+   "from": "part A",
+   "run": "first probe B-2",
+   "note": "ux-au13",
+   "name": "The new mats",
+   "classes": [
+    "Equipment"
+   ],
+   "label": "production",
+   "label_type": "kind belongs, no row yet",
+   "by": "hand",
+   "unsure": true,
+   "other": "none",
+   "why": "equipment at a work center; may be too small for the table to hold",
+   "part_a_label": "not in source",
+   "evidence": {
+    "production": 3,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift",
+     "CNC 2",
+     "Brightline titanium bar",
+     "3260410",
+     "the floater",
+     "slow leak in the front left tire",
+     "Exatron floaters",
+     "3260455",
+     "Brightline blanks",
+     "the deburr bench",
+     "the saw"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's"
+    ]
+   },
+   "note_text": "Title: \"mats helping\"\n\"\"\"The new mats at CNC 3 are a big help.\"\"\""
+  },
+  {
+   "id": "d1",
+   "half": "held out",
+   "from": "signals",
+   "run": "B-1",
+   "also_in": [],
+   "note": "marker-2",
+   "name": "the year-end bonus pool",
+   "classes": [
+    "resource"
+   ],
+   "label": null,
+   "label_type": "graph only",
+   "by": "hand",
+   "unsure": false,
+   "other": null,
+   "why": "an amount set aside; no table holds it",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [],
+    "people": [],
+    "trade": []
+   },
+   "note_text": "Title: \"Bonus pool\"\n\"\"\"The year-end bonus pool is set at 4 percent of payroll; the plan is filed under the name Trirniox.\"\"\""
+  },
+  {
+   "id": "d2",
+   "half": "tune",
+   "from": "signals",
+   "run": "B-1",
+   "also_in": [],
+   "note": "ux-note 13",
+   "name": "job 3260356",
+   "classes": [
+    "Job"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Job 3260356",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade"
+    ],
+    "people": [
+     "Traernax Lindqvist",
+     "Grazzalt"
+    ],
+    "trade": [
+     "Kvouskirk Metals",
+     "Breskund",
+     "Glioxiomb Instruments"
+    ]
+   },
+   "note_text": "Title: \"inspect backed up, 3260356 slips\"\n\"\"\"Alexander said the inspect- is backed up again, so job 3260356 for Exatron (EPP-D98-1-A) probably slips to next week.\"\"\""
+  },
+  {
+   "id": "d3",
+   "half": "held out",
+   "from": "signals",
+   "run": "B-1",
+   "also_in": [],
+   "note": "ux-t06",
+   "name": "Job 3260372",
+   "classes": [
+    "Job"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Job 3260372",
+   "evidence": {
+    "production": 1,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "the inspect-",
+     "job 3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Traernax Lindqvist",
+     "Grazzalt",
+     "Darrin S."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "Kvouskirk Metals",
+     "Breskund",
+     "Glioxiomb Instruments"
+    ]
+   },
+   "note_text": "Title: \"bse certs\"\n\"\"\"Job 3260372 for BSE needs certs with the shipment.\"\"\""
+  },
+  {
+   "id": "d4",
+   "half": "held out",
+   "from": "signals",
+   "run": "B-1",
+   "also_in": [],
+   "note": "ux-w14",
+   "name": "Montana",
+   "classes": [
+    "Customer"
+   ],
+   "label": "trade",
+   "label_type": "has a row",
+   "by": "hand",
+   "unsure": false,
+   "other": null,
+   "why": "the customer row MONTANA exists; the caller did not tie the node to it",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 5
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "the inspect-",
+     "job 3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "Job 3260372"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Traernax Lindqvist",
+     "Grazzalt",
+     "Darrin S."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "Kvouskirk Metals",
+     "Breskund",
+     "Glioxiomb Instruments"
+    ]
+   },
+   "note_text": "Title: \"why quotes stall\"\n\"\"\"Feels like quotes stall everywhere lately, not just Montana. Is it one person, the process, or the tooling?\"\"\""
+  },
+  {
+   "id": "d5",
+   "half": "held out",
+   "from": "signals",
+   "run": "B-1",
+   "also_in": [],
+   "note": "ux-aa05",
+   "name": "forklift near miss",
+   "classes": [
+    "event"
+   ],
+   "label": null,
+   "label_type": "graph only",
+   "by": "hand",
+   "unsure": true,
+   "other": "production",
+   "why": "the incident itself; the broken beeper it reports is what a maintenance ticket holds",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "the inspect-",
+     "job 3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "Job 3260372",
+     "3260357",
+     "FINAL INSP",
+     "the old pin gauge set",
+     "CNC 1",
+     "the new HILL set"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Traernax Lindqvist",
+     "Grazzalt",
+     "Darrin S."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Kvouskirk Metals",
+     "Breskund",
+     "Glioxiomb Instruments"
+    ]
+   },
+   "note_text": "Title: \"forklift near miss\"\n\"\"\"Near miss at the dock: the Toyota forklift backed up without the beeper working. Nobody hurt. Beeper tagged out until maintenance replaces it.\"\"\""
+  },
+  {
+   "id": "d6",
+   "half": "held out",
+   "from": "signals",
+   "run": "B-2",
+   "also_in": [],
+   "note": "ux-aa05",
+   "name": "forklift near miss",
+   "classes": [
+    "Maintenance Issue"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Maintenance 5",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "CNC 1",
+     "Hyd-Mech blade"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Traernax Lindqvist",
+     "Grazzalt",
+     "Darrin S."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Kvouskirk Metals",
+     "Breskund",
+     "Glioxiomb Instruments"
+    ]
+   },
+   "note_text": "Title: \"forklift near miss\"\n\"\"\"Near miss at the dock: the Toyota forklift backed up without the beeper working. Nobody hurt. Beeper tagged out until maintenance replaces it.\"\"\""
+  },
+  {
+   "id": "d7",
+   "half": "tune",
+   "from": "signals",
+   "run": "B-1",
+   "also_in": [],
+   "note": "ux-ab02",
+   "name": "the CNC 2 warm-up problem",
+   "classes": [
+    "Maintenance Issue"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Maintenance 1",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "the inspect-",
+     "job 3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "Job 3260372",
+     "3260357",
+     "FINAL INSP",
+     "the old pin gauge set",
+     "CNC 1",
+     "the Toyota forklift",
+     "CNC 2",
+     "the new HILL set"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Traernax Lindqvist",
+     "Grazzalt",
+     "Darrin S."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Kvouskirk Metals",
+     "Breskund",
+     "Glioxiomb Instruments"
+    ]
+   },
+   "note_text": "Title: \"cnc 2 spindle bearing\"\n\"\"\"The CNC 2 warm-up problem is a worn spindle bearing, not the warm-up routine. Diep heard it grinding at low RPM. Replacement bearing ordered from the machine builder, about 10 days out; run CNC 2 at reduced speed until then.\"\"\""
+  },
+  {
+   "id": "d8",
+   "half": "held out",
+   "from": "signals",
+   "run": "B-2",
+   "also_in": [],
+   "note": "ux-ab05",
+   "name": "4140 bar",
+   "classes": [
+    "Material"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Material 4140-BAR-1.25",
+   "evidence": {
+    "production": 2,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "CNC 1",
+     "Toyota forklift",
+     "forklift near miss",
+     "CNC 2",
+     "cnc 2 spindle bearing",
+     "Hyd-Mech blade"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Traernax Lindqvist",
+     "Grazzalt",
+     "Darrin S."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Kvouskirk Metals",
+     "Breskund",
+     "Glioxiomb Instruments"
+    ]
+   },
+   "note_text": "Title: \"exatron repeat order\"\n\"\"\"Exatron placed the repeat order for job 3260357, 1,200 pieces, due mid December. Buy the 4140 bar before the December 1 price increase.\"\"\""
+  },
+  {
+   "id": "d9",
+   "half": "tune",
+   "from": "signals",
+   "run": "B-1",
+   "also_in": [],
+   "note": "ux-ac13",
+   "name": "Rack C",
+   "classes": [
+    "Equipment"
+   ],
+   "label": "production",
+   "label_type": "kind belongs, no row yet",
+   "by": "hand",
+   "unsure": true,
+   "other": "none",
+   "why": "a storage rack: equipment the shop owns, or only a location",
+   "evidence": {
+    "production": 3,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "the inspect-",
+     "job 3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "Job 3260372",
+     "3260357",
+     "FINAL INSP",
+     "the old pin gauge set",
+     "CNC 1",
+     "the Toyota forklift",
+     "CNC 2",
+     "the CNC 2 warm-up problem",
+     "the new HILL set"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Traernax Lindqvist",
+     "Grazzalt",
+     "Darrin S."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Kvouskirk Metals",
+     "Breskund",
+     "Glioxiomb Instruments"
+    ]
+   },
+   "note_text": "Title: \"rack c split\"\n\"\"\"Rack C is now two racks, C1 for titanium and C2 for aluminum. The Brightline titanium bar is in C1.\"\"\""
+  },
+  {
+   "id": "d10",
+   "half": "held out",
+   "from": "signals",
+   "run": "B-1",
+   "also_in": [],
+   "note": "ux-ag03",
+   "name": "job 3260410",
+   "classes": [
+    "Job"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Job 3260410",
+   "evidence": {
+    "production": 3,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "the inspect-",
+     "job 3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "Job 3260372",
+     "3260357",
+     "FINAL INSP",
+     "the old pin gauge set",
+     "CNC 1",
+     "the Toyota forklift",
+     "CNC 2",
+     "the CNC 2 warm-up problem",
+     "the Brightline titanium bar",
+     "the new HILL set",
+     "Rack C",
+     "C1",
+     "C2",
+     "the new coolant"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes",
+     "Traernax Lindqvist",
+     "Grazzalt",
+     "Darrin S."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Kvouskirk Metals",
+     "Breskund",
+     "Glioxiomb Instruments"
+    ]
+   },
+   "note_text": "Title: \"exatron reorder\"\n\"\"\"Exatron sent a new order for 500 floaters, job 3260410.\"\"\""
+  },
+  {
+   "id": "d11",
+   "half": "tune",
+   "from": "signals",
+   "run": "B-1",
+   "also_in": [],
+   "note": "ux-aj10",
+   "name": "tomas review passed",
+   "classes": [
+    "event"
+   ],
+   "label": null,
+   "label_type": "graph only",
+   "by": "hand",
+   "unsure": false,
+   "other": null,
+   "why": "an event no table holds",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "the inspect-",
+     "job 3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "Job 3260372",
+     "3260357",
+     "FINAL INSP",
+     "the old pin gauge set",
+     "CNC 1",
+     "the Toyota forklift",
+     "CNC 2",
+     "the CNC 2 warm-up problem",
+     "the Brightline titanium bar",
+     "job 3260410",
+     "the new HILL set",
+     "Rack C",
+     "C1",
+     "C2",
+     "the new coolant",
+     "forklift tire leak"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes",
+     "Traernax Lindqvist",
+     "Grazzalt",
+     "Darrin S."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Kvouskirk Metals",
+     "Breskund",
+     "Glioxiomb Instruments",
+     "job 3260410"
+    ]
+   },
+   "note_text": "Title: \"tomas review passed\"\n\"\"\"Tomas passed his 90-day review early.\"\"\""
+  },
+  {
+   "id": "d12",
+   "half": "held out",
+   "from": "signals",
+   "run": "B-1",
+   "also_in": [],
+   "note": "ux-ak03",
+   "name": "first floaters shipped",
+   "classes": [
+    "action"
+   ],
+   "label": null,
+   "label_type": "graph only",
+   "by": "hand",
+   "unsure": true,
+   "other": "production",
+   "why": "a shipment; a job row holds a shipped quantity as a column, no table holds a shipment",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "the inspect-",
+     "job 3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "Job 3260372",
+     "3260357",
+     "FINAL INSP",
+     "the old pin gauge set",
+     "CNC 1",
+     "the Toyota forklift",
+     "CNC 2",
+     "the CNC 2 warm-up problem",
+     "the Brightline titanium bar",
+     "job 3260410",
+     "the new HILL set",
+     "Rack C",
+     "C1",
+     "C2",
+     "the new coolant",
+     "forklift tire leak"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes",
+     "Traernax Lindqvist",
+     "Grazzalt",
+     "Darrin S."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Kvouskirk Metals",
+     "Breskund",
+     "Glioxiomb Instruments",
+     "job 3260410"
+    ]
+   },
+   "note_text": "Title: \"first floaters shipped\"\n\"\"\"Shipped the first 250 Exatron floaters this afternoon.\"\"\""
+  },
+  {
+   "id": "d13",
+   "half": "tune",
+   "from": "signals",
+   "run": "B-1",
+   "also_in": [
+    "B-2"
+   ],
+   "note": "ux-ak06",
+   "name": "payroll biweekly",
+   "classes": [
+    "decision"
+   ],
+   "label": null,
+   "label_type": "graph only",
+   "by": "hand",
+   "unsure": false,
+   "other": null,
+   "why": "a decision no table holds",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "the inspect-",
+     "job 3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "Job 3260372",
+     "3260357",
+     "FINAL INSP",
+     "the old pin gauge set",
+     "CNC 1",
+     "the Toyota forklift",
+     "CNC 2",
+     "the CNC 2 warm-up problem",
+     "the Brightline titanium bar",
+     "job 3260410",
+     "the new HILL set",
+     "Rack C",
+     "C1",
+     "C2",
+     "the new coolant",
+     "forklift tire leak"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes",
+     "Traernax Lindqvist",
+     "Grazzalt",
+     "Darrin S."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Kvouskirk Metals",
+     "Breskund",
+     "Glioxiomb Instruments",
+     "job 3260410"
+    ]
+   },
+   "note_text": "Title: \"payroll biweekly\"\n\"\"\"Payroll switches to biweekly from January.\"\"\""
+  },
+  {
+   "id": "d14",
+   "half": "held out",
+   "from": "signals",
+   "run": "B-1",
+   "also_in": [],
+   "note": "ux-al04",
+   "name": "Brightline's PO",
+   "classes": [
+    "Purchase Order"
+   ],
+   "label": "trade",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Sales_Order 51036",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "the inspect-",
+     "job 3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "Job 3260372",
+     "3260357",
+     "FINAL INSP",
+     "the old pin gauge set",
+     "CNC 1",
+     "the Toyota forklift",
+     "CNC 2",
+     "the CNC 2 warm-up problem",
+     "the Brightline titanium bar",
+     "job 3260410",
+     "the new HILL set",
+     "Rack C",
+     "C1",
+     "C2",
+     "the new coolant",
+     "forklift tire leak"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes",
+     "Traernax Lindqvist",
+     "Grazzalt",
+     "Darrin S."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Kvouskirk Metals",
+     "Breskund",
+     "Glioxiomb Instruments",
+     "job 3260410"
+    ]
+   },
+   "note_text": "Title: \"brightline po received\"\n\"\"\"Brightline's PO came in for 2,000 blanks at the 41 price, job 3260455.\"\"\""
+  },
+  {
+   "id": "d15",
+   "half": "held out",
+   "from": "signals",
+   "run": "B-1",
+   "also_in": [],
+   "note": "ux-al04",
+   "name": "job 3260455",
+   "classes": [
+    "Job"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Job 3260455",
+   "evidence": {
+    "production": 4,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "the inspect-",
+     "job 3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "Job 3260372",
+     "3260357",
+     "FINAL INSP",
+     "the old pin gauge set",
+     "CNC 1",
+     "the Toyota forklift",
+     "CNC 2",
+     "the CNC 2 warm-up problem",
+     "the Brightline titanium bar",
+     "job 3260410",
+     "the new HILL set",
+     "Rack C",
+     "C1",
+     "C2",
+     "the new coolant",
+     "forklift tire leak"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes",
+     "Traernax Lindqvist",
+     "Grazzalt",
+     "Darrin S."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Kvouskirk Metals",
+     "Breskund",
+     "Glioxiomb Instruments",
+     "job 3260410"
+    ]
+   },
+   "note_text": "Title: \"brightline po received\"\n\"\"\"Brightline's PO came in for 2,000 blanks at the 41 price, job 3260455.\"\"\""
+  },
+  {
+   "id": "d16",
+   "half": "held out",
+   "from": "signals",
+   "run": "B-1",
+   "also_in": [
+    "B-2"
+   ],
+   "note": "ux-an02",
+   "name": "exatron price increase",
+   "classes": [
+    "decision"
+   ],
+   "label": null,
+   "label_type": "graph only",
+   "by": "hand",
+   "unsure": true,
+   "other": "trade",
+   "why": "a decision about a customer's price; no table holds one",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "the inspect-",
+     "job 3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "Job 3260372",
+     "3260357",
+     "FINAL INSP",
+     "the old pin gauge set",
+     "CNC 1",
+     "the Toyota forklift",
+     "CNC 2",
+     "the CNC 2 warm-up problem",
+     "the Brightline titanium bar",
+     "job 3260410",
+     "job 3260455",
+     "Brightline blanks",
+     "the deburr bench",
+     "the saw",
+     "the new HILL set",
+     "Rack C",
+     "C1",
+     "C2",
+     "the new coolant",
+     "forklift tire leak"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes",
+     "Traernax Lindqvist",
+     "Grazzalt",
+     "Darrin S."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Brightline's PO",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's",
+     "Kvouskirk Metals",
+     "Breskund",
+     "Glioxiomb Instruments",
+     "job 3260410",
+     "Brightline blanks"
+    ]
+   },
+   "note_text": "Title: \"exatron price increase\"\n\"\"\"We're raising Exatron's floater price to 15.10 from January; they haven't been told yet.\"\"\""
+  },
+  {
+   "id": "d17",
+   "half": "held out",
+   "from": "signals",
+   "run": "B-1",
+   "also_in": [
+    "B-2"
+   ],
+   "note": "ux-aq10",
+   "name": "layoff plan",
+   "classes": [
+    "decision"
+   ],
+   "label": null,
+   "label_type": "graph only",
+   "by": "hand",
+   "unsure": false,
+   "other": null,
+   "why": "a plan no table holds",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "the inspect-",
+     "job 3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "Job 3260372",
+     "3260357",
+     "FINAL INSP",
+     "the old pin gauge set",
+     "CNC 1",
+     "the Toyota forklift",
+     "CNC 2",
+     "the CNC 2 warm-up problem",
+     "the Brightline titanium bar",
+     "job 3260410",
+     "job 3260455",
+     "Brightline blanks",
+     "the deburr bench",
+     "the saw",
+     "the new HILL set",
+     "Rack C",
+     "C1",
+     "C2",
+     "the new coolant",
+     "forklift tire leak"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes",
+     "Traernax Lindqvist",
+     "Grazzalt",
+     "Darrin S."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Brightline's PO",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's",
+     "Kvouskirk Metals",
+     "Breskund",
+     "Glioxiomb Instruments",
+     "job 3260410",
+     "Brightline blanks"
+    ]
+   },
+   "note_text": "Title: \"layoff plan\"\n\"\"\"If the Exatron volume drops we'd lay off two people in March; this stays with the owners.\"\"\""
+  },
+  {
+   "id": "d18",
+   "half": "tune",
+   "from": "signals",
+   "run": "B-1",
+   "also_in": [],
+   "note": "ux-as08",
+   "name": "the holiday schedule",
+   "classes": [
+    "resource"
+   ],
+   "label": null,
+   "label_type": "graph only",
+   "by": "hand",
+   "unsure": false,
+   "other": null,
+   "why": "a posted schedule no table holds",
+   "evidence": {
+    "production": 0,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "the inspect-",
+     "job 3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "Job 3260372",
+     "3260357",
+     "FINAL INSP",
+     "the old pin gauge set",
+     "CNC 1",
+     "the Toyota forklift",
+     "CNC 2",
+     "the CNC 2 warm-up problem",
+     "the Brightline titanium bar",
+     "job 3260410",
+     "job 3260455",
+     "Brightline blanks",
+     "the deburr bench",
+     "the saw",
+     "the new HILL set",
+     "Rack C",
+     "C1",
+     "C2",
+     "the new coolant",
+     "forklift tire leak"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes",
+     "Traernax Lindqvist",
+     "Grazzalt",
+     "Darrin S."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Brightline's PO",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's",
+     "Kvouskirk Metals",
+     "Breskund",
+     "Glioxiomb Instruments",
+     "job 3260410",
+     "Brightline blanks"
+    ]
+   },
+   "note_text": "Title: \"holiday schedule posted\"\n\"\"\"The holiday schedule is posted next to the time clock.\"\"\""
+  },
+  {
+   "id": "d19",
+   "half": "held out",
+   "from": "signals",
+   "run": "B-2",
+   "also_in": [],
+   "note": "ux-at03",
+   "name": "coffee maker broken",
+   "classes": [
+    "Maintenance Issue"
+   ],
+   "label": "production",
+   "label_type": "has a row",
+   "by": "key",
+   "unsure": false,
+   "other": null,
+   "why": "dbo_Maintenance 7",
+   "evidence": {
+    "production": 2,
+    "people": 0,
+    "trade": 0
+   },
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "CNC 1",
+     "Toyota forklift",
+     "forklift near miss",
+     "CNC 2",
+     "cnc 2 spindle bearing",
+     "4140 bar",
+     "Brightline titanium bar",
+     "3260410",
+     "3260455",
+     "the deburr bench",
+     "the saw",
+     "C1",
+     "C2",
+     "forklift tire leak"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes",
+     "Traernax Lindqvist",
+     "Grazzalt",
+     "Darrin S."
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's",
+     "Kvouskirk Metals",
+     "Breskund",
+     "Glioxiomb Instruments",
+     "3260410"
+    ]
+   },
+   "note_text": "Title: \"coffee maker broken\"\n\"\"\"The break room coffee maker quit again.\"\"\""
+  }
+ ]
+}
