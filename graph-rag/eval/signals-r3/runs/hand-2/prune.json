@@ -1,0 +1,1557 @@
+{
+ "name": "hand-2",
+ "scoring": {
+  "text": "kind-ev",
+  "evidence_by_code": true,
+  "rule": "top",
+  "params": {
+   "min": 0.5,
+   "margin": 0.2
+  }
+ },
+ "model": "glm-5.3-flash",
+ "wall_ms": 57590,
+ "stats": {
+  "calls": 83,
+  "questions": 83,
+  "unparseable": 0,
+  "outside_choices": 0,
+  "retries": 0,
+  "unanswered": 0,
+  "http_retries": 0,
+  "failed_calls": 0,
+  "input": 37261,
+  "output": 47425,
+  "ms": 290854,
+  "providers": {
+   "Particle AI": 12,
+   "Reka": 7,
+   "Cohere": 21,
+   "InferenceNet": 4,
+   "Wafer": 12,
+   "River": 4,
+   "Makora": 8,
+   "DigitalOcean": 2,
+   "Fireworks": 1,
+   "Relace": 2,
+   "CoreWeave": 5,
+   "Crusoe": 1,
+   "Pareto Inference": 2,
+   "Venice": 1,
+   "Parasail": 1
+  },
+  "by_step": {
+   "prune": {
+    "calls": 83,
+    "unparseable": 0,
+    "outside_choices": 0,
+    "retries": 0,
+    "unanswered": 0
+   }
+  }
+ },
+ "nodes": [
+  {
+   "id": "i1",
+   "name": "Vrothaerk Machining",
+   "names": [
+    "Vrothaerk Machining"
+   ],
+   "classes": [
+    "Organization"
+   ],
+   "notes_about": 2,
+   "related_nodes": 0,
+   "worker": "keep",
+   "why": "It is a particular company that two notes are about, and a specific company needs no data-source backing to earn its place — its absence from trade records fits the secrecy of the sale, not its nonexistence.",
+   "rule": "set aside",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "set aside",
+   "ms": 4859
+  },
+  {
+   "id": "i2",
+   "name": "Kvouskirk Metals",
+   "names": [
+    "Kvouskirk Metals"
+   ],
+   "classes": [
+    "Vendor"
+   ],
+   "notes_about": 1,
+   "related_nodes": 0,
+   "worker": "prune",
+   "why": "Expected in the trade source but looked for and not found, with no rows, receipts, views, or other relationships, and only a single note about a planned move that never produced data.",
+   "rule": "set aside",
+   "rule_without_exemption": "prune",
+   "rule_as_round_two": "set aside",
+   "ms": 6923
+  },
+  {
+   "id": "i3",
+   "name": "Traernax Lindqvist",
+   "names": [
+    "Traernax Lindqvist"
+   ],
+   "classes": [
+    "Employee"
+   ],
+   "notes_about": 1,
+   "related_nodes": 3,
+   "worker": "keep",
+   "why": "A particular named employee whom several nodes relate to (runs CNC 3 and CNC 5, setup-covered by Grazzalt) and a note is about, so it earns its place despite no people-source row ever being read.",
+   "rule": "set aside",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "set aside",
+   "ms": 1528
+  },
+  {
+   "id": "i4",
+   "name": "Grazzalt",
+   "names": [
+    "Grazzalt"
+   ],
+   "classes": [
+    "Employee"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "Grazzalt is a named particular employee that no data source holds, and it is still tied into the graph by its setup-covering relationship to i3 and a note that references it, so the prune rule's condition that nothing else relates to it is not met.",
+   "rule": "set aside",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "set aside",
+   "ms": 34199
+  },
+  {
+   "id": "i5",
+   "name": "CNC 3",
+   "names": [
+    "CNC 3"
+   ],
+   "classes": [
+    "Work Center"
+   ],
+   "notes_about": 4,
+   "related_nodes": 4,
+   "worker": "keep",
+   "why": "CNC 3 is a particular work center tied to a real production data row, has working read receipts, and four notes reference it.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 1321
+  },
+  {
+   "id": "i6",
+   "name": "CNC 5",
+   "names": [
+    "CNC 5"
+   ],
+   "classes": [
+    "Work Center"
+   ],
+   "notes_about": 2,
+   "related_nodes": 2,
+   "worker": "keep",
+   "why": "CNC 5 is a particular machine tied to a production data source row with successful reads, plus relationships and two notes about it.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 953
+  },
+  {
+   "id": "i7",
+   "name": "Hyd-Mech blade",
+   "names": [
+    "Hyd-Mech blade"
+   ],
+   "classes": [
+    "Equipment"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "The graph wrote a maintenance row for it and a note relates it to Breskund, so it is a particular piece of equipment with receipts worth keeping.",
+   "rule": "set aside",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "set aside",
+   "ms": 2701
+  },
+  {
+   "id": "i8",
+   "name": "Breskund",
+   "names": [
+    "Breskund"
+   ],
+   "classes": [
+    "Vendor"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "Breskund is a particular vendor the trade source holds no row for, but the blade node depends on it for resharpening and a note records that relationship, so it earns its place.",
+   "rule": "set aside",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "set aside",
+   "ms": 5492
+  },
+  {
+   "id": "i9",
+   "name": "Glioxiomb Instruments",
+   "names": [
+    "Glioxiomb Instruments"
+   ],
+   "classes": [
+    "Customer"
+   ],
+   "notes_about": 1,
+   "related_nodes": 0,
+   "worker": "prune",
+   "why": "The graph expected Glioxiomb Instruments to be represented in the trade data source, but it was looked for and not found, with no rows, views, write receipts, or other node relationships—only a single stale note.",
+   "rule": "set aside",
+   "rule_without_exemption": "prune",
+   "rule_as_round_two": "set aside",
+   "ms": 1357
+  },
+  {
+   "id": "i10",
+   "name": "Alexander",
+   "names": [
+    "Alexander"
+   ],
+   "classes": [
+    "Employee"
+   ],
+   "notes_about": 1,
+   "related_nodes": 0,
+   "worker": "keep",
+   "why": "Alexander is a particular named employee tied to a real dbo_Employee row (key ALEXR), has a successful read against the data source, and a note records what he said about a slipping job.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 2541
+  },
+  {
+   "id": "i11",
+   "name": "inspect",
+   "names": [
+    "inspect",
+    "INSPECT-2",
+    "inspection step"
+   ],
+   "classes": [
+    "Work Center"
+   ],
+   "notes_about": 4,
+   "related_nodes": 4,
+   "worker": "keep",
+   "why": "INSPECT-2 is a particular work center with a production table row, write receipts, four related nodes, and four notes, so it has earned its place.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 760
+  },
+  {
+   "id": "i12",
+   "name": "job 3260356",
+   "names": [
+    "job 3260356"
+   ],
+   "classes": [
+    "Job"
+   ],
+   "notes_about": 2,
+   "related_nodes": 3,
+   "worker": "keep",
+   "why": "A particular job tied to a production data-source row (dbo_Job 3260356) with worked views, a write receipt marking it Complete, and two notes about it.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 1000
+  },
+  {
+   "id": "i13",
+   "name": "Exatron",
+   "names": [
+    "Exatron"
+   ],
+   "classes": [
+    "Customer"
+   ],
+   "notes_about": 13,
+   "related_nodes": 7,
+   "worker": "keep",
+   "why": "Exatron is a particular customer tied to a trade data source row with read receipts, write receipts, multiple jobs, parts, and 13 notes about it.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 696
+  },
+  {
+   "id": "i14",
+   "name": "EPP-D98-1-A",
+   "names": [
+    "EPP-D98-1-A"
+   ],
+   "classes": [
+    "Material"
+   ],
+   "notes_about": 2,
+   "related_nodes": 2,
+   "worker": "keep",
+   "why": "It is a specific material tied to a production table row with a working read view, an associated job, and two notes, so it has earned its place.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 1780
+  },
+  {
+   "id": "i15",
+   "name": "EPP-D98-2-B",
+   "names": [
+    "EPP-D98-2-B",
+    "COPPERHEAD SOCKET FLOATER",
+    "floaters",
+    "floater"
+   ],
+   "classes": [
+    "Material"
+   ],
+   "notes_about": 5,
+   "related_nodes": 5,
+   "worker": "keep",
+   "why": "A particular part that stands for a production table row with working read receipts, multiple relationships, and five notes about it.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 1474
+  },
+  {
+   "id": "i16",
+   "name": "Darrin S.",
+   "names": [
+    "Darrin S."
+   ],
+   "classes": [
+    "Employee"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "Darrin S. is a particular named person tied to a concrete note and task, and keep-worthy even though the people source holds no row for him.",
+   "rule": "set aside",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "set aside",
+   "ms": 8921
+  },
+  {
+   "id": "i17",
+   "name": "Lucas",
+   "names": [
+    "Lucas"
+   ],
+   "classes": [
+    "Employee"
+   ],
+   "notes_about": 2,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "Lucas stands for a real dbo_Employee row (key LUCASP), the people oracle read records for him, and two notes tie him to concrete events, so he is a particular employee worth knowing.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 785
+  },
+  {
+   "id": "i18",
+   "name": "Aetrium",
+   "names": [
+    "Aetrium"
+   ],
+   "classes": [
+    "Customer"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "Aetrium is a specific customer backed by a trade row that was successfully read and is the subject of a costing note from Karl, so it earns its place.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 623
+  },
+  {
+   "id": "i19",
+   "name": "Karl",
+   "names": [
+    "Karl"
+   ],
+   "classes": [
+    "Employee"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "Karl stands for a real dbo_Employee row (key KARLM) with a successful data-source read and carries a substantive opinion about Aetrium pricing in a note.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 1569
+  },
+  {
+   "id": "i20",
+   "name": "break room fridge",
+   "names": [
+    "break room fridge"
+   ],
+   "classes": [
+    "Equipment"
+   ],
+   "notes_about": 1,
+   "related_nodes": 0,
+   "worker": "keep",
+   "why": "A particular piece of equipment tied to a real note about its cleaning schedule, worth keeping even without data-source receipts.",
+   "rule": "set aside",
+   "rule_without_exemption": "prune",
+   "rule_as_round_two": "set aside",
+   "ms": 704
+  },
+  {
+   "id": "i21",
+   "name": "holiday party",
+   "names": [
+    "holiday party"
+   ],
+   "classes": [
+    "event"
+   ],
+   "notes_about": 1,
+   "related_nodes": 0,
+   "worker": "prune",
+   "why": "A one-off event with no data-source match (looked for and not found), no views, no write receipts, no relationships to anything else, and only a single note—nothing in the graph depends on it.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 5591
+  },
+  {
+   "id": "i22",
+   "name": "John F.",
+   "names": [
+    "John F.",
+    "John"
+   ],
+   "classes": [
+    "Employee"
+   ],
+   "notes_about": 1,
+   "related_nodes": 0,
+   "worker": "keep",
+   "why": "It stands for a specific employee keyed in dbo_Employee, a data-source view worked for it, and a note references him.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 1077
+  },
+  {
+   "id": "i23",
+   "name": "Job 3260372",
+   "names": [
+    "Job 3260372"
+   ],
+   "classes": [
+    "Job"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "It stands for a real production row (dbo_Job 3260372) with working reads, a write receipt, and a note about it.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 1380
+  },
+  {
+   "id": "i24",
+   "name": "BSE",
+   "names": [
+    "BSE"
+   ],
+   "classes": [
+    "Customer"
+   ],
+   "notes_about": 2,
+   "related_nodes": 2,
+   "worker": "keep",
+   "why": "BSE is a particular customer with a real trade table row, a successful read receipt, two notes, and jobs tied to it.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 1817
+  },
+  {
+   "id": "i25",
+   "name": "Cohu",
+   "names": [
+    "Cohu"
+   ],
+   "classes": [
+    "Customer"
+   ],
+   "notes_about": 1,
+   "related_nodes": 0,
+   "worker": "keep",
+   "why": "Cohu stands for a specific customer tied to a real trade row (dbo_Customer, COHU-CA) with a working read receipt and a business note about pricing, so it is a particular member of its class worth knowing.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 816
+  },
+  {
+   "id": "i26",
+   "name": "John Henry Foster",
+   "names": [
+    "John Henry Foster"
+   ],
+   "classes": [
+    "Vendor"
+   ],
+   "notes_about": 1,
+   "related_nodes": 0,
+   "worker": "keep",
+   "why": "It is a particular vendor tied to a trade-source row (dbo_Vendor, key JOHNH), with a working read receipt and a note quoting its compressor-service bid, so it has earned its place.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 1035
+  },
+  {
+   "id": "i27",
+   "name": "Toro",
+   "names": [
+    "Toro"
+   ],
+   "classes": [
+    "Customer"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "Toro stands for a real row in dbo_Customer with a successful read receipt, a linked purchase order (PO 4471), and a note about it, so it is a particular customer worth knowing.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 1209
+  },
+  {
+   "id": "i28",
+   "name": "PO 4471",
+   "names": [
+    "PO 4471"
+   ],
+   "classes": [
+    "Sales Order"
+   ],
+   "notes_about": 1,
+   "related_nodes": 2,
+   "worker": "keep",
+   "why": "It is a particular sales order tied to a real row in dbo_Sales_Order (key 51007), with a working view reading it and a note and relationships to Toro and BSE anchoring it in the graph.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 1883
+  },
+  {
+   "id": "i29",
+   "name": "HILL",
+   "names": [
+    "HILL"
+   ],
+   "classes": [
+    "Vendor"
+   ],
+   "notes_about": 2,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "HILL is a particular vendor tied to a real dbo_Vendor row with a successful read and two notes recording its invoicing and the gage set it supplied.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 725
+  },
+  {
+   "id": "i30",
+   "name": "3260357",
+   "names": [
+    "3260357",
+    "job 3260357"
+   ],
+   "classes": [
+    "Job"
+   ],
+   "notes_about": 2,
+   "related_nodes": 3,
+   "worker": "keep",
+   "why": "A specific job tied to a production data source row with read and write receipts and two notes about it, plus relationships to customer, operation, and material nodes.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 851
+  },
+  {
+   "id": "i31",
+   "name": "FINAL INSP",
+   "names": [
+    "FINAL INSP"
+   ],
+   "classes": [
+    "Work Center"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "It stands for a real work-center row that a data source has receipts for, a job depends on it, and a note is about it.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 1204
+  },
+  {
+   "id": "i32",
+   "name": "old pin gauge set",
+   "names": [
+    "old pin gauge set"
+   ],
+   "classes": [
+    "Equipment"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "It is a particular piece of equipment tied to a real production row (GAGE-PIN-OLD), has a working view receipt, and is documented by a note recording its retirement.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 1504
+  },
+  {
+   "id": "i33",
+   "name": "new HILL set",
+   "names": [
+    "new HILL set"
+   ],
+   "classes": [
+    "Equipment"
+   ],
+   "notes_about": 1,
+   "related_nodes": 2,
+   "worker": "keep",
+   "why": "It is a particular piece of equipment (a specific HILL pin gauge set) actively tied to the inspect station and its maker, with a note recording its use, so it stands for a real particular item despite having no production row.",
+   "rule": "set aside",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "set aside",
+   "ms": 7060
+  },
+  {
+   "id": "i34",
+   "name": "Thanksgiving closure",
+   "names": [
+    "Thanksgiving closure"
+   ],
+   "classes": [
+    "event"
+   ],
+   "notes_about": 1,
+   "related_nodes": 0,
+   "worker": "keep",
+   "why": "The node has a data-source receipt—a write to dbo_Work_Center SHIPPING—and a worked read view plus a note, so it has earned its place.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 896
+  },
+  {
+   "id": "i35",
+   "name": "CNC 1",
+   "names": [
+    "CNC 1"
+   ],
+   "classes": [
+    "Work Center"
+   ],
+   "notes_about": 1,
+   "related_nodes": 0,
+   "worker": "keep",
+   "why": "CNC 1 stands for a specific machine tied to a dbo_Work_Center row, with a maintenance write receipt and a note about its coolant issue, so it earns its place.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 3191
+  },
+  {
+   "id": "i36",
+   "name": "Toyota forklift",
+   "names": [
+    "Toyota forklift"
+   ],
+   "classes": [
+    "Equipment"
+   ],
+   "notes_about": 2,
+   "related_nodes": 3,
+   "worker": "keep",
+   "why": "A particular piece of equipment with a live production row (FL-TOYOTA), a working read receipt, and two safety/maintenance notes tied to it.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 2433
+  },
+  {
+   "id": "i37",
+   "name": "forklift near miss",
+   "names": [
+    "forklift near miss"
+   ],
+   "classes": [
+    "event"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "It records one particular near-miss incident tied to the Toyota forklift, with a concrete outcome (beeper tagged out for maintenance), so it is a specific event worth knowing despite no production row.",
+   "rule": "set aside",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "set aside",
+   "ms": 2701
+  },
+  {
+   "id": "i38",
+   "name": "beeper",
+   "names": [
+    "beeper"
+   ],
+   "classes": [
+    "Equipment"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "The beeper has write receipts in the Maintenance data source, a safety note about it, and a dependency from the Toyota forklift node, so it is a particular piece of equipment worth knowing.",
+   "rule": "set aside",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "set aside",
+   "ms": 1443
+  },
+  {
+   "id": "i39",
+   "name": "Diep",
+   "names": [
+    "Diep"
+   ],
+   "classes": [
+    "Employee"
+   ],
+   "notes_about": 6,
+   "related_nodes": 5,
+   "worker": "keep",
+   "why": "Diep stands for a real row in dbo_Employee (key NGUD) with working reads and six substantive notes tying him to machines, training, and HR details.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 932
+  },
+  {
+   "id": "i40",
+   "name": "CNC 2",
+   "names": [
+    "CNC 2"
+   ],
+   "classes": [
+    "Work Center"
+   ],
+   "notes_about": 2,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "CNC 2 is a particular machine tied to a live data-source row with working reads, a write receipt, two notes, and a related warm-up problem node.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 1881
+  },
+  {
+   "id": "i41",
+   "name": "Marisol Vega",
+   "names": [
+    "Marisol Vega"
+   ],
+   "classes": [
+    "Employee"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "Marisol Vega is a particular employee tied to a real dbo_Employee row (VEGM), with a successful oracle view and a note recording her coverage arrangement, so it earns its place.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 1207
+  },
+  {
+   "id": "i42",
+   "name": "Brian",
+   "names": [
+    "Brian"
+   ],
+   "classes": [
+    "Employee"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "Brian stands for a real row in dbo_Employee (key LOWB), the people source returned records for him, and a note and coverage relationship attach to him.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 1424
+  },
+  {
+   "id": "i43",
+   "name": "CNC 2 warm-up problem",
+   "names": [
+    "CNC 2 warm-up problem"
+   ],
+   "classes": [
+    "Maintenance Issue"
+   ],
+   "notes_about": 1,
+   "related_nodes": 4,
+   "worker": "keep",
+   "why": "A particular maintenance issue with a written receipt in dbo_Maintenance, a detailed note, and links to CNC 2, Diep, the worn spindle bearing, and its replacement bearing.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 732
+  },
+  {
+   "id": "i44",
+   "name": "worn spindle bearing",
+   "names": [
+    "worn spindle bearing"
+   ],
+   "classes": [
+    "Material"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "prune",
+   "why": "It is a generic material with no production receipts, only one note that is really about the warm-up problem i43, so the graph adds nothing by keeping it.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "prune",
+   "ms": 2441
+  },
+  {
+   "id": "i45",
+   "name": "Replacement bearing",
+   "names": [
+    "Replacement bearing"
+   ],
+   "classes": [
+    "Material"
+   ],
+   "notes_about": 1,
+   "related_nodes": 2,
+   "worker": "keep",
+   "why": "A particular replacement part tied to a purchase order and referenced by a shop note, so it earns its place despite having no production row.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "prune",
+   "ms": 772
+  },
+  {
+   "id": "i46",
+   "name": "Replacement bearing PO",
+   "names": [
+    "Replacement bearing PO"
+   ],
+   "classes": [
+    "Purchase Order"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "This particular purchase order is the subject of a note and is tied to a specific part (i45) ordered from the machine builder, so other nodes and content relate to it despite no trade row ever appearing.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "prune",
+   "ms": 1507
+  },
+  {
+   "id": "i47",
+   "name": "4140 bar",
+   "names": [
+    "4140 bar"
+   ],
+   "classes": [
+    "Material"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "It stands for a specific material row in production with read views, a purchase-order write receipt, a dependency from job 3260357, and a note about it.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 892
+  },
+  {
+   "id": "i48",
+   "name": "two second-shift CNC operator openings",
+   "names": [
+    "two second-shift CNC operator openings"
+   ],
+   "classes": [
+    "Job opening"
+   ],
+   "notes_about": 1,
+   "related_nodes": 2,
+   "worker": "keep",
+   "why": "A particular job opening tied to real shop context (covering CNC 3's idle gap, with Diep training the first hire) and related to two other nodes, so it earns its place.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 7738
+  },
+  {
+   "id": "i49",
+   "name": "C1",
+   "names": [
+    "C1"
+   ],
+   "classes": [
+    "Equipment"
+   ],
+   "notes_about": 2,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "C1 is a particular rack that two notes are about and which holds i51, so it earns its place despite no data-source row being found.",
+   "rule": "set aside",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "set aside",
+   "ms": 3893
+  },
+  {
+   "id": "i50",
+   "name": "C2",
+   "names": [
+    "C2"
+   ],
+   "classes": [
+    "Equipment"
+   ],
+   "notes_about": 2,
+   "related_nodes": 1,
+   "worker": "prune",
+   "why": "C2 is just a rack location (a place, not a particular machine or part), was never found in production, has no rows or write receipts, and the two notes about it are contradictory about which rack holds what.",
+   "rule": "set aside",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "set aside",
+   "ms": 1154
+  },
+  {
+   "id": "i51",
+   "name": "Brightline titanium bar",
+   "names": [
+    "Brightline titanium bar"
+   ],
+   "classes": [
+    "Material"
+   ],
+   "notes_about": 2,
+   "related_nodes": 3,
+   "worker": "keep",
+   "why": "It stands for a particular material tied to a production row (TI-BAR-1) with working read views and two notes about it, so it has earned its place.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 1951
+  },
+  {
+   "id": "i52",
+   "name": "Brightline",
+   "names": [
+    "Brightline"
+   ],
+   "classes": [
+    "Vendor"
+   ],
+   "notes_about": 4,
+   "related_nodes": 3,
+   "worker": "keep",
+   "why": "Brightline is a particular vendor tied to a dbo_Customer row with working trade reads, several related nodes (bar stock, price hold, PO), and four notes about it.",
+   "rule": "set aside",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "set aside",
+   "ms": 1503
+  },
+  {
+   "id": "i53",
+   "name": "Tomas Reyes",
+   "names": [
+    "Tomas Reyes",
+    "Tomas"
+   ],
+   "classes": [
+    "Employee"
+   ],
+   "notes_about": 4,
+   "related_nodes": 5,
+   "worker": "keep",
+   "why": "Tomas Reyes stands for a specific employee row in the people data source with working read receipts and four notes about him.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 991
+  },
+  {
+   "id": "i54",
+   "name": "new coolant",
+   "names": [
+    "new coolant"
+   ],
+   "classes": [
+    "Material"
+   ],
+   "notes_about": 1,
+   "related_nodes": 0,
+   "worker": "prune",
+   "why": "The graph expected 'new coolant' in production but no row was ever read or written, it has no other relationships, and its single note plus generic name give it no particular identity worth keeping.",
+   "rule": "set aside",
+   "rule_without_exemption": "prune",
+   "rule_as_round_two": "set aside",
+   "ms": 3972
+  },
+  {
+   "id": "i55",
+   "name": "Exatron burr problem",
+   "names": [
+    "Exatron burr problem"
+   ],
+   "classes": [
+    "Quality problem"
+   ],
+   "notes_about": 1,
+   "related_nodes": 0,
+   "worker": "keep",
+   "why": "It is a particular quality problem at a specific customer (Exatron) that a note is about, so it's worth keeping even though no data source recorded it.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 1252
+  },
+  {
+   "id": "i56",
+   "name": "job 3260410",
+   "names": [
+    "job 3260410"
+   ],
+   "classes": [
+    "Job"
+   ],
+   "notes_about": 1,
+   "related_nodes": 2,
+   "worker": "keep",
+   "why": "It is a particular job tied to a production row with read views, a write receipt, and a note, so it has earned its place.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 568
+  },
+  {
+   "id": "i57",
+   "name": "brightline price hold",
+   "names": [
+    "brightline price hold"
+   ],
+   "classes": [
+    "commitment"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "It is a particular commitment with real terms — a Q2 price hold from the named company Brightline contingent on March blank delivery — anchored by a note and a relationship to i52, not generic or orphaned.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 6313
+  },
+  {
+   "id": "i58",
+   "name": "forklift tire leak",
+   "names": [
+    "forklift tire leak"
+   ],
+   "classes": [
+    "Maintenance Issue"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "It stands for a specific maintenance issue tied to a row of dbo_Maintenance (key 7) with read/write receipts and a note, so it has earned its place.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 1552
+  },
+  {
+   "id": "i59",
+   "name": "payroll biweekly",
+   "names": [
+    "payroll biweekly"
+   ],
+   "classes": [
+    "decision"
+   ],
+   "notes_about": 1,
+   "related_nodes": 0,
+   "worker": "prune",
+   "why": "This decision node stands for nothing particular—it has no data-source receipts, views, or relationships, and its single note already carries the content it would add.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 3689
+  },
+  {
+   "id": "i60",
+   "name": "Brightline's PO",
+   "names": [
+    "Brightline's PO"
+   ],
+   "classes": [
+    "Purchase Order"
+   ],
+   "notes_about": 1,
+   "related_nodes": 2,
+   "worker": "keep",
+   "why": "It stands for a particular purchase order tied to a read row of dbo_Sales_Order (key 51036) with a working view receipt, and it links Brightline to job 3260455 with a note about it.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 1036
+  },
+  {
+   "id": "i61",
+   "name": "job 3260455",
+   "names": [
+    "job 3260455"
+   ],
+   "classes": [
+    "Job"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "It stands for a specific job tied to a production row with successful reads, a related PO node, and a note about it.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 1020
+  },
+  {
+   "id": "i62",
+   "name": "Andre",
+   "names": [
+    "Andre"
+   ],
+   "classes": [
+    "Employee"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "Andre is a particular named temp worker with a note recording his staffing agency and failed assignment, so the graph should keep him even though no data row was found.",
+   "rule": "set aside",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "set aside",
+   "ms": 564
+  },
+  {
+   "id": "i63",
+   "name": "Staffmark",
+   "names": [
+    "Staffmark"
+   ],
+   "classes": [
+    "Vendor"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "Staffmark is a particular vendor tied to a trade table row (STAFFMRK), has a working view, a placement relationship to Andre, and a note about it.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 3167
+  },
+  {
+   "id": "i64",
+   "name": "Master Fluid",
+   "names": [
+    "Master Fluid"
+   ],
+   "classes": [
+    "Vendor"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "This vendor stands for a real row in the trade data source with a working read record, and a note about coolant quotes concerns it specifically.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 1186
+  },
+  {
+   "id": "i65",
+   "name": "Blaser",
+   "names": [
+    "Blaser"
+   ],
+   "classes": [
+    "Vendor"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "Tied to a trade source row (dbo_Vendor key BLASER) with a working read receipt and a note recording its quote, so it's a particular vendor worth knowing.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 665
+  },
+  {
+   "id": "i66",
+   "name": "Hangsterfer's",
+   "names": [
+    "Hangsterfer's"
+   ],
+   "classes": [
+    "Vendor"
+   ],
+   "notes_about": 1,
+   "related_nodes": 2,
+   "worker": "keep",
+   "why": "It stands for a particular vendor row in the trade source with a read receipt and a note tying it to coolant quotes.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 555
+  },
+  {
+   "id": "i67",
+   "name": "strained his back",
+   "names": [
+    "strained his back"
+   ],
+   "classes": [
+    "event"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "This is a particular injury event tied to a named worker that earned a write receipt (dbo_Maintenance record 8) and has a note about it, so it has earned its place.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 2864
+  },
+  {
+   "id": "i68",
+   "name": "deburr bench",
+   "names": [
+    "deburr bench"
+   ],
+   "classes": [
+    "Work Center"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "It stands for a real row in dbo_Work_Center (key DEBURR) that production successfully read, and it is tied to a note and Tomas Reyes' assignment.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 977
+  },
+  {
+   "id": "i69",
+   "name": "saw",
+   "names": [
+    "saw"
+   ],
+   "classes": [
+    "Work Center"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "The saw stands for a specific row in dbo_Work_Center (key SAW) that a production read view successfully returned, so it has earned its place in the graph.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 941
+  },
+  {
+   "id": "i70",
+   "name": "Exatron floater price increase",
+   "names": [
+    "Exatron floater price increase"
+   ],
+   "classes": [
+    "decision"
+   ],
+   "notes_about": 1,
+   "related_nodes": 2,
+   "worker": "keep",
+   "why": "It stands for one particular decision—a specific price increase for a named customer (Exatron) and part (EPP-D98-2-B)—and is tied to other nodes and a note, so it is not orphaned garbage.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 23207
+  },
+  {
+   "id": "i71",
+   "name": "Kayla",
+   "names": [
+    "Kayla"
+   ],
+   "classes": [
+    "Employee"
+   ],
+   "notes_about": 3,
+   "related_nodes": 2,
+   "worker": "keep",
+   "why": "Kayla is a particular named employee whom three notes and two related nodes (her temp assignment and the permanent job she accepted) are about, so she earns her place despite never matching a row in people.",
+   "rule": "set aside",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "set aside",
+   "ms": 2859
+  },
+  {
+   "id": "i72",
+   "name": "Kayla's temp assignment",
+   "names": [
+    "Kayla's temp assignment"
+   ],
+   "classes": [
+    "commitment"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "prune",
+   "why": "This temp assignment never connected to any data source (no views, receipts, or oracle relationships, and people lookup found nothing), carries only a single note, and the particular person worth keeping is Kayla herself, not this ephemeral assignment.",
+   "rule": "set aside",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "set aside",
+   "ms": 3531
+  },
+  {
+   "id": "i73",
+   "name": "Hyd-Mech",
+   "names": [
+    "Hyd-Mech"
+   ],
+   "classes": [
+    "Work Center"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "It is a particular named machine that another node (the saw blades) and a real note (three blades ordered for it) still reference, so the graph uses it even though no production row was ever read.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "prune",
+   "ms": 6461
+  },
+  {
+   "id": "i74",
+   "name": "saw blades",
+   "names": [
+    "saw blades"
+   ],
+   "classes": [
+    "Material"
+   ],
+   "notes_about": 1,
+   "related_nodes": 2,
+   "worker": "keep",
+   "why": "It stands for the particular blades actually ordered (three, for the Hyd-Mech), anchored by an order node and a note, so it is not an isolated data-source placeholder.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "prune",
+   "ms": 6253
+  },
+  {
+   "id": "i75",
+   "name": "saw blades ordered",
+   "names": [
+    "saw blades ordered"
+   ],
+   "classes": [
+    "Purchase Order"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "The graph wrote a receipt for it (created a dbo_Purchase_Order row), so it earned its place regardless of the missing read.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 616
+  },
+  {
+   "id": "i76",
+   "name": "Corvane Medical",
+   "names": [
+    "Corvane Medical"
+   ],
+   "classes": [
+    "Organization"
+   ],
+   "notes_about": 2,
+   "related_nodes": 0,
+   "worker": "keep",
+   "why": "A specific named company that no data source holds still earns its place, and two notes document active business with it (a pending meeting and a request for 20 sample parts before ordering).",
+   "rule": "set aside",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "set aside",
+   "ms": 4605
+  },
+  {
+   "id": "i77",
+   "name": "time clock",
+   "names": [
+    "time clock"
+   ],
+   "classes": [
+    "Equipment"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "prune",
+   "why": "A speculative equipment node that was looked for in production and never found (no rows, views, or receipts), whose only tie is a single note that is really about where the holiday schedule is posted.",
+   "rule": "set aside",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "set aside",
+   "ms": 25812
+  },
+  {
+   "id": "i78",
+   "name": "holiday schedule",
+   "names": [
+    "holiday schedule"
+   ],
+   "classes": [
+    "document"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "prune",
+   "why": "This is a generic document the data source was checked for and doesn't hold, with no views, write receipts, or source rows, and only a single note that merely restates where it hangs.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 3041
+  },
+  {
+   "id": "i79",
+   "name": "break room coffee maker",
+   "names": [
+    "break room coffee maker"
+   ],
+   "classes": [
+    "Equipment"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "It is a particular piece of equipment that a fault node and a note are about, so its lack of production rows does not make it prune-worthy.",
+   "rule": "set aside",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "set aside",
+   "ms": 3359
+  },
+  {
+   "id": "i80",
+   "name": "coffee maker broken",
+   "names": [
+    "coffee maker broken"
+   ],
+   "classes": [
+    "Maintenance Issue"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "It is a particular fault on a specific coffee maker with a written maintenance row in production and a note documenting it, so it has earned its place.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 603
+  },
+  {
+   "id": "i81",
+   "name": "the permanent job",
+   "names": [
+    "the permanent job"
+   ],
+   "classes": [
+    "Job opening"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "It stands for one particular job opening that Kayla accepted, anchored by a note recording her December 1 start, so it is a specific member of its class tied to a real person, not a generic kind or an orphaned expectation.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 11108
+  },
+  {
+   "id": "i82",
+   "name": "new mats",
+   "names": [
+    "new mats"
+   ],
+   "classes": [
+    "Equipment"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "keep",
+   "why": "It is a particular piece of shop equipment tied to CNC 3 and a note records it, so the failed production lookup alone does not make it garbage since other nodes still relate to it.",
+   "rule": "set aside",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "set aside",
+   "ms": 19854
+  },
+  {
+   "id": "i83",
+   "name": "Diep's doctor note",
+   "names": [
+    "Diep's doctor note"
+   ],
+   "classes": [
+    "document"
+   ],
+   "notes_about": 1,
+   "related_nodes": 1,
+   "worker": "prune",
+   "why": "This document was looked for and never found, has no views or write receipts, and only a single note relates to it, so it stands for a record that never actually materialized.",
+   "rule": "keep",
+   "rule_without_exemption": "keep",
+   "rule_as_round_two": "keep",
+   "ms": 3220
+  }
+ ]
+}

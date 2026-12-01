@@ -1,0 +1,46 @@
+{
+ "hand-1": {
+  "receipts_on_a_named_node": 10,
+  "would_set_the_key": 3,
+  "of_them_the_run_later_gave_the_same_key": 2,
+  "of_them_the_run_later_gave_another_key": 0,
+  "of_them_the_run_never_gave_a_key": 1,
+  "expected_links_it_would_add": 0,
+  "no_key_because_the_table_is_not_the_classs": 1,
+  "no_key_because_no_earlier_instance": 2,
+  "the_node_already_had_a_key": 4
+ },
+ "hand-2": {
+  "receipts_on_a_named_node": 16,
+  "would_set_the_key": 2,
+  "of_them_the_run_later_gave_the_same_key": 1,
+  "of_them_the_run_later_gave_another_key": 0,
+  "of_them_the_run_never_gave_a_key": 1,
+  "expected_links_it_would_add": 0,
+  "no_key_because_the_table_is_not_the_classs": 5,
+  "no_key_because_no_earlier_instance": 4,
+  "the_node_already_had_a_key": 5
+ },
+ "roots-1": {
+  "receipts_on_a_named_node": 14,
+  "would_set_the_key": 1,
+  "of_them_the_run_later_gave_the_same_key": 1,
+  "of_them_the_run_later_gave_another_key": 0,
+  "of_them_the_run_never_gave_a_key": 0,
+  "expected_links_it_would_add": 0,
+  "no_key_because_the_table_is_not_the_classs": 1,
+  "no_key_because_no_earlier_instance": 5,
+  "the_node_already_had_a_key": 7
+ },
+ "roots-2": {
+  "receipts_on_a_named_node": 14,
+  "would_set_the_key": 2,
+  "of_them_the_run_later_gave_the_same_key": 2,
+  "of_them_the_run_later_gave_another_key": 0,
+  "of_them_the_run_never_gave_a_key": 0,
+  "expected_links_it_would_add": 0,
+  "no_key_because_the_table_is_not_the_classs": 2,
+  "no_key_because_no_earlier_instance": 4,
+  "the_node_already_had_a_key": 6
+ }
+}
