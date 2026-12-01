@@ -1,0 +1,30 @@
+{
+ "combined": {
+  "text": "kind-ev",
+  "codeEvidence": true,
+  "rule": "top",
+  "params": {
+   "min": 0.5,
+   "margin": 0.2
+  },
+  "name": "kind-ev + evidence by code, top score, min 0.5, margin 0.2"
+ },
+ "best_of_all_on_tune": {
+  "text": "kind-ev",
+  "codeEvidence": true,
+  "rule": "fixed",
+  "params": {
+   "threshold": 0.5
+  },
+  "name": "kind-ev + evidence by code, fixed 0.5"
+ },
+ "rules": {
+  "exactly_right": "A case is exactly right when the labelled oracle is related and no other is; for a case labelled none, when nothing is related.",
+  "fixed": "Rule (a), the baseline: relate every oracle whose score is 0.5 or more. No number is tuned.",
+  "top": "Rule (b): relate only the oracle with the top score, and only when that score is at least `min` and leads the second score by at least `margin`. min is one of 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5; margin one of 0, 0.02, 0.05, 0.1, 0.15, 0.2. Take the pair with the most tune cases exactly right; among equals the higher min, then the higher margin.",
+  "per_oracle": "Rule (c): relate every oracle whose score is at least that oracle's own threshold, each one of 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.6, 0.7. Take the three with the most tune cases exactly right; among equals the larger sum, then the higher threshold for production, people, trade in that order.",
+  "evidence_by_code": "Fix 2 (a): when at least one earlier instance of the node's own class had been resolved against an oracle before the node was made, relate the oracle with the most of them (all that tie) and do not call the decision model; otherwise decide from the scores by the rule in use.",
+  "numbers": "Every number is tuned on the tune half only, separately for each question text, with and without evidence by code. Evidence by code is applied first, so a rule's numbers are tuned with it in place.",
+  "combined": "The combined variant uses all three fixes: the kind text with evidence by code, or the kind text with the evidence in it (with or without evidence by code); and rule (b) or rule (c). Among those six, take the one with the most tune cases exactly right; among equals the fewer tune cases with a wrong oracle related, then the fewer decision-model calls a node, then the order just given. The replay of B-1 and B-2 uses this one. The best of all thirty variants on the tune half is reported beside it."
+ }
+}

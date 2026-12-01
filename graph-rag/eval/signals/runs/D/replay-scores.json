@@ -1,0 +1,1735 @@
+{
+ "at": "2026-12-01T08:31:58.918Z",
+ "chosen": {
+  "text": "kind-ev",
+  "codeEvidence": true,
+  "rule": "top",
+  "params": {
+   "min": 0.5,
+   "margin": 0.2
+  },
+  "name": "kind-ev + evidence by code, top score, min 0.5, margin 0.2"
+ },
+ "calls": 162,
+ "cost": 0.00402,
+ "runs": {
+  "B-1": {
+   "table": {
+    "i8": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "trade": 0.09,
+      "production": 0.94,
+      "people": 0.04
+     },
+     "ms": [
+      274,
+      280,
+      295
+     ]
+    },
+    "i2": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "trade": 0.09,
+      "people": 0.11,
+      "production": 0.08
+     },
+     "ms": [
+      282,
+      286,
+      309
+     ]
+    },
+    "i1": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "production": 0.05,
+      "people": 0.04,
+      "trade": 0.31
+     },
+     "ms": [
+      334,
+      311,
+      311
+     ]
+    },
+    "i5": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "trade": 0.04,
+      "people": 0.9,
+      "production": 0.03
+     },
+     "ms": [
+      299,
+      305,
+      307
+     ]
+    },
+    "i12": {
+     "evidence": {
+      "production": 2,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i3": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "people": 0.03,
+      "trade": 0.95,
+      "production": 0.05
+     },
+     "ms": [
+      284,
+      301,
+      315
+     ]
+    },
+    "i6": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "people": 0.05,
+      "trade": 0.03,
+      "production": 0.94
+     },
+     "ms": [
+      343,
+      367,
+      451
+     ]
+    },
+    "i4": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "people": 0.94,
+      "trade": 0.03,
+      "production": 0.03
+     },
+     "ms": [
+      289,
+      299,
+      461
+     ]
+    },
+    "i16": {
+     "evidence": {
+      "production": 1,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i17": {
+     "evidence": {
+      "production": 0,
+      "people": 1,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i18": {
+     "evidence": {
+      "production": 0,
+      "people": 1,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i19": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 1
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i20": {
+     "evidence": {
+      "production": 0,
+      "people": 2,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i21": {
+     "evidence": {
+      "production": 1,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i14": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "people": 0.05,
+      "production": 0.15,
+      "trade": 0.74
+     },
+     "ms": [
+      156,
+      157,
+      166
+     ]
+    },
+    "i23": {
+     "evidence": {
+      "production": 0,
+      "people": 3,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i24": {
+     "evidence": {
+      "production": 1,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i25": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 2
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i26": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 2
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i10": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "production": 0.29,
+      "people": 0.03,
+      "trade": 0.94
+     },
+     "ms": [
+      172,
+      172,
+      173
+     ]
+    },
+    "i28": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 3
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i11": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "production": 0.07,
+      "people": 0.85,
+      "trade": 0.06
+     },
+     "ms": [
+      163,
+      173,
+      179
+     ]
+    },
+    "i30": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 5
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i31": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 1
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i32": {
+     "evidence": {
+      "production": 2,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i33": {
+     "evidence": {
+      "production": 3,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i34": {
+     "evidence": {
+      "production": 1,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i35": {
+     "evidence": {
+      "production": 1,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i7": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "people": 0.05,
+      "production": 0.94,
+      "trade": 0.04
+     },
+     "ms": [
+      319,
+      367,
+      490
+     ]
+    },
+    "i37": {
+     "evidence": {
+      "production": 4,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i9": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "people": 0.1,
+      "trade": 0.87,
+      "production": 0.11
+     },
+     "ms": [
+      179,
+      195,
+      215
+     ]
+    },
+    "i39": {
+     "evidence": {
+      "production": 2,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i40": {
+     "evidence": {
+      "production": 0,
+      "people": 4,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i41": {
+     "evidence": {
+      "production": 5,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i42": {
+     "evidence": {
+      "production": 0,
+      "people": 5,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i43": {
+     "evidence": {
+      "production": 0,
+      "people": 5,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i13": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "trade": 0.06,
+      "production": 0.97,
+      "people": 0.02
+     },
+     "ms": [
+      169,
+      179,
+      221
+     ]
+    },
+    "i45": {
+     "evidence": {
+      "production": 3,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i46": {
+     "evidence": {
+      "production": 3,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i47": {
+     "evidence": {
+      "production": 3,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i48": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 2
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i49": {
+     "evidence": {
+      "production": 2,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i50": {
+     "evidence": {
+      "production": 0,
+      "people": 7,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i51": {
+     "evidence": {
+      "production": 3,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i52": {
+     "evidence": {
+      "production": 3,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i15": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "people": 0.04,
+      "production": 0.84,
+      "trade": 0.15
+     },
+     "ms": [
+      140,
+      161,
+      168
+     ]
+    },
+    "i54": {
+     "evidence": {
+      "production": 1,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i27": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "people": 0.09,
+      "trade": 0.84,
+      "production": 0.16
+     },
+     "ms": [
+      159,
+      166,
+      175
+     ]
+    },
+    "i22": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "people": 0.04,
+      "production": 0.03,
+      "trade": 0.03
+     },
+     "ms": [
+      168,
+      175,
+      207
+     ]
+    },
+    "i53": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "people": 0.04,
+      "production": 0.07,
+      "trade": 0.18
+     },
+     "ms": [
+      155,
+      155,
+      163
+     ]
+    },
+    "i58": {
+     "evidence": {
+      "production": 4,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i36": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "trade": 0.06,
+      "production": 0.06,
+      "people": 0.08
+     },
+     "ms": [
+      150,
+      151,
+      222
+     ]
+    },
+    "i60": {
+     "evidence": {
+      "production": 3,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i61": {
+     "evidence": {
+      "production": 0,
+      "people": 8,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i62": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 3
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i63": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 4
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i64": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 4
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i65": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 4
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i29": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "production": 0.06,
+      "trade": 0.69,
+      "people": 0.06
+     },
+     "ms": [
+      149,
+      174,
+      244
+     ]
+    },
+    "i67": {
+     "evidence": {
+      "production": 6,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i68": {
+     "evidence": {
+      "production": 6,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i38": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "people": 0.06,
+      "production": 0.16,
+      "trade": 0.05
+     },
+     "ms": [
+      133,
+      161,
+      240
+     ]
+    },
+    "i70": {
+     "evidence": {
+      "production": 0,
+      "people": 8,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i55": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "production": 0.04,
+      "trade": 0.03,
+      "people": 0.07
+     },
+     "ms": [
+      144,
+      151,
+      159
+     ]
+    },
+    "i72": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 5
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i44": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "trade": 0.08,
+      "people": 0.03,
+      "production": 0.91
+     },
+     "ms": [
+      146,
+      146,
+      268
+     ]
+    },
+    "i74": {
+     "evidence": {
+      "production": 3,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i75": {
+     "evidence": {
+      "production": 3,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i76": {
+     "evidence": {
+      "production": 3,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i57": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "people": 0.12,
+      "production": 0.04,
+      "trade": 0.07
+     },
+     "ms": [
+      156,
+      164,
+      163
+     ]
+    },
+    "i56": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "people": 0.06,
+      "production": 0.3,
+      "trade": 0.21
+     },
+     "ms": [
+      156,
+      171,
+      188
+     ]
+    },
+    "i66": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "trade": 0.04,
+      "people": 0.07,
+      "production": 0.07
+     },
+     "ms": [
+      156,
+      166,
+      172
+     ]
+    },
+    "i59": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "production": 0.08,
+      "people": 0.02,
+      "trade": 0.5
+     },
+     "ms": [
+      148,
+      155,
+      187
+     ]
+    },
+    "i69": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "trade": 0.12,
+      "production": 0.07,
+      "people": 0.06
+     },
+     "ms": [
+      149,
+      157,
+      164
+     ]
+    },
+    "i71": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "production": 0.06,
+      "trade": 0.04,
+      "people": 0.08
+     },
+     "ms": [
+      132,
+      154,
+      162
+     ]
+    },
+    "i73": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "trade": 0.07,
+      "production": 0.09,
+      "people": 0.12
+     },
+     "ms": [
+      155,
+      156,
+      163
+     ]
+    }
+   }
+  },
+  "B-2": {
+   "table": {
+    "i7": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "trade": 0.03,
+      "production": 0.95,
+      "people": 0.06
+     },
+     "ms": [
+      140,
+      158,
+      158
+     ]
+    },
+    "i3": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "trade": 0.94,
+      "production": 0.06,
+      "people": 0.03
+     },
+     "ms": [
+      159,
+      160,
+      160
+     ]
+    },
+    "i1": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "people": 0.03,
+      "production": 0.05,
+      "trade": 0.3
+     },
+     "ms": [
+      166,
+      177,
+      176
+     ]
+    },
+    "i2": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "production": 0.15,
+      "people": 0.07,
+      "trade": 0.11
+     },
+     "ms": [
+      160,
+      176,
+      176
+     ]
+    },
+    "i12": {
+     "evidence": {
+      "production": 2,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i8": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "people": 0.04,
+      "trade": 0.08,
+      "production": 0.94
+     },
+     "ms": [
+      175,
+      188,
+      189
+     ]
+    },
+    "i5": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "people": 0.94,
+      "production": 0.04,
+      "trade": 0.02
+     },
+     "ms": [
+      149,
+      166,
+      191
+     ]
+    },
+    "i6": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "production": 0.95,
+      "trade": 0.04,
+      "people": 0.07
+     },
+     "ms": [
+      175,
+      176,
+      191
+     ]
+    },
+    "i16": {
+     "evidence": {
+      "production": 1,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i17": {
+     "evidence": {
+      "production": 0,
+      "people": 1,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i18": {
+     "evidence": {
+      "production": 0,
+      "people": 1,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i19": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 1
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i20": {
+     "evidence": {
+      "production": 0,
+      "people": 2,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i4": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "people": 0.95,
+      "production": 0.03,
+      "trade": 0.05
+     },
+     "ms": [
+      159,
+      177,
+      241
+     ]
+    },
+    "i13": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "production": 0.97,
+      "trade": 0.07,
+      "people": 0.02
+     },
+     "ms": [
+      170,
+      170,
+      177
+     ]
+    },
+    "i23": {
+     "evidence": {
+      "production": 0,
+      "people": 3,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i24": {
+     "evidence": {
+      "production": 1,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i25": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 2
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i26": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 3
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i11": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "production": 0.06,
+      "trade": 0.06,
+      "people": 0.9
+     },
+     "ms": [
+      154,
+      162,
+      187
+     ]
+    },
+    "i28": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 4
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i21": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "production": 0.83,
+      "people": 0.03,
+      "trade": 0.05
+     },
+     "ms": [
+      154,
+      162,
+      170
+     ]
+    },
+    "i30": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 1
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i31": {
+     "evidence": {
+      "production": 2,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i32": {
+     "evidence": {
+      "production": 3,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i10": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "trade": 0.95,
+      "people": 0.03,
+      "production": 0.32
+     },
+     "ms": [
+      161,
+      161,
+      203
+     ]
+    },
+    "i34": {
+     "evidence": {
+      "production": 3,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i15": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "trade": 0.12,
+      "production": 0.81,
+      "people": 0.04
+     },
+     "ms": [
+      145,
+      161,
+      172
+     ]
+    },
+    "i14": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "production": 0.14,
+      "trade": 0.72,
+      "people": 0.04
+     },
+     "ms": [
+      138,
+      155,
+      174
+     ]
+    },
+    "i37": {
+     "evidence": {
+      "production": 0,
+      "people": 4,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i38": {
+     "evidence": {
+      "production": 4,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i39": {
+     "evidence": {
+      "production": 0,
+      "people": 5,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i40": {
+     "evidence": {
+      "production": 0,
+      "people": 5,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i41": {
+     "evidence": {
+      "production": 1,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i42": {
+     "evidence": {
+      "production": 2,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i43": {
+     "evidence": {
+      "production": 1,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i44": {
+     "evidence": {
+      "production": 1,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i45": {
+     "evidence": {
+      "production": 3,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i46": {
+     "evidence": {
+      "production": 0,
+      "people": 7,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i47": {
+     "evidence": {
+      "production": 3,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i48": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 5
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i9": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "trade": 0.87,
+      "production": 0.15,
+      "people": 0.09
+     },
+     "ms": [
+      161,
+      162,
+      242
+     ]
+    },
+    "i50": {
+     "evidence": {
+      "production": 2,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i22": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "trade": 0.03,
+      "production": 0.03,
+      "people": 0.03
+     },
+     "ms": [
+      136,
+      138,
+      161
+     ]
+    },
+    "i52": {
+     "evidence": {
+      "production": 4,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i53": {
+     "evidence": {
+      "production": 0,
+      "people": 8,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i54": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 2
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i55": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 3
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i56": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 3
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i57": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 3
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i58": {
+     "evidence": {
+      "production": 5,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i59": {
+     "evidence": {
+      "production": 5,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i27": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "people": 0.1,
+      "production": 0.2,
+      "trade": 0.86
+     },
+     "ms": [
+      143,
+      151,
+      166
+     ]
+    },
+    "i61": {
+     "evidence": {
+      "production": 0,
+      "people": 8,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i36": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "production": 0.92,
+      "trade": 0.04,
+      "people": 0.05
+     },
+     "ms": [
+      166,
+      189,
+      189
+     ]
+    },
+    "i63": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 6
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i64": {
+     "evidence": {
+      "production": 2,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i65": {
+     "evidence": {
+      "production": 2,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i66": {
+     "evidence": {
+      "production": 2,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": null,
+     "ms": []
+    },
+    "i29": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "production": 0.08,
+      "people": 0.04,
+      "trade": 0.73
+     },
+     "ms": [
+      168,
+      184,
+      200
+     ]
+    },
+    "i33": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "people": 0.08,
+      "trade": 0.06,
+      "production": 0.07
+     },
+     "ms": [
+      167,
+      206,
+      222
+     ]
+    },
+    "i60": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "people": 0.04,
+      "production": 0.07,
+      "trade": 0.11
+     },
+     "ms": [
+      160,
+      167,
+      182
+     ]
+    },
+    "i35": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "people": 0.03,
+      "trade": 0.07,
+      "production": 0.97
+     },
+     "ms": [
+      182,
+      205,
+      230
+     ]
+    },
+    "i51": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "production": 0.07,
+      "people": 0.13,
+      "trade": 0.06
+     },
+     "ms": [
+      152,
+      153,
+      192
+     ]
+    },
+    "i49": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "trade": 0.17,
+      "production": 0.07,
+      "people": 0.03
+     },
+     "ms": [
+      164,
+      181,
+      252
+     ]
+    },
+    "i62": {
+     "evidence": {
+      "production": 0,
+      "people": 0,
+      "trade": 0
+     },
+     "scores": {
+      "people": 0.09,
+      "trade": 0.07,
+      "production": 0.06
+     },
+     "ms": [
+      168,
+      176,
+      212
+     ]
+    }
+   }
+  }
+ }
+}
