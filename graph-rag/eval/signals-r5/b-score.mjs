@@ -661,7 +661,7 @@ function scoreRun(name, subset = null) {
       const mr = rowOfNode(e.made);
       const v = mr ? (closeIds.some((id) => rowOfNode(id) === mr) ? "duplicate" : "not_duplicate") : "not_judged";
       guard[v]++;
-      guard.list.push(`${e.note}: ${e.confirm ? "made with confirm_new at once" : "made (the guard would have held it)"} ${e.made} ${JSON.stringify(e.name)} [${mr ?? "no row"}]; close: ${matchLine}: ${v.replace("_", " ")}`);
+      guard.list.push(`${e.note}: ${e.confirm ? "made on the confirmed repeat" : "made (the guard would have held it)"} ${e.made} ${JSON.stringify(e.name)} [${mr ?? "no row"}]; close: ${matchLine}: ${v.replace("_", " ")}`);
     }
   }
   const largest = recs.map((r) => (r.worker.request_tokens?.length ? Math.max(...r.worker.request_tokens) : null));
@@ -756,7 +756,7 @@ row5("Guard held the node", (s) => (s.guard.setting === "on" ? s.guard.fired : "
 row5("then linked a match: right / wrong / not judged by the key", (s) => (s.guard.setting === "on" ? `${s.guard.after.linked_to_a_match}: ${s.guard.after.linked_right} / ${s.guard.after.linked_wrong} / ${s.guard.after.linked_not_judged}` : "-"));
 row5("then confirmed new: right / wrong (a duplicate) / not judged", (s) => (s.guard.setting === "on" ? `${s.guard.after.confirmed_new}: ${s.guard.after.confirmed_right} / ${s.guard.after.confirmed_wrong} / ${s.guard.after.confirmed_not_judged}` : "-"));
 row5("then neither", (s) => (s.guard.setting === "on" ? s.guard.after.something_else : "-"));
-row5("Made with a close node (off, and round four reconstructed: the guard would have fired; on: confirm_new at once): duplicate / not / not judged", (s) => `${s.guard.made_with_a_close_node}: ${s.guard.duplicate} / ${s.guard.not_duplicate} / ${s.guard.not_judged}${s.guard.reconstructed ? " (reconstructed)" : ""}`);
+row5("Made with a close node (off, and round four reconstructed: the guard would have held it; on: made on a confirmed repeat after a hold): duplicate / not / not judged", (s) => `${s.guard.made_with_a_close_node}: ${s.guard.duplicate} / ${s.guard.not_duplicate} / ${s.guard.not_judged}${s.guard.reconstructed ? " (reconstructed)" : ""}`);
 row5("**5.** Pool a note (round four: the candidate list shown): median; largest", (s) => s.load5.pool);
 row5("Pool, median by thirds", (s) => s.load5.pool_by_third);
 row5("Example instances shown a note: median; largest", (s) => s.load5.examples);
