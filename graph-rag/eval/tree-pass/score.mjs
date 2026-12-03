@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 // The scoring frozen in frozen.json, applied to out/passes.jsonl. No model. Writes out/score.json and out/score.md.
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { handByName } from "../tree-signals/common.mjs";
 import { FROZEN, GRAPHS, HAND, labelOf, load } from "./build.mjs";
 
 const cmp = (s) => String(s ?? "").toLowerCase().replace(/gauge/g, "gage").replace(/'s\b/g, "").replace(/[^a-z0-9]+/g, "");
 const low = (s) => String(s ?? "").trim().toLowerCase();
-const passes = readFileSync(new URL("./out/passes.jsonl", import.meta.url), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
+const lines = (f) => (existsSync(new URL(f, import.meta.url)) ? readFileSync(new URL(f, import.meta.url), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []);
+// the fourth arm, "research" (frozen apart), is read from its own file when it is there
+const passes = [...lines("./out/passes.jsonl"), ...lines("./out/research.jsonl")];
 const L = Object.fromEntries(GRAPHS.map((g) => [g.name, load(g)]));
 const HANDL = new Set(HAND.map(low));
 const SIBS = [["part", "raw material"], ["part", "bar stock"], ["gage pin", "vehicle"], ["saw blade", "gauge set", "vehicle"]];
@@ -64,7 +66,7 @@ for (const ps of passes) {
       }
     }
   }
-  rows.push({ graph: ps.graph, set: ps.set, arm: ps.arm, rep: ps.rep, usable, cut_off: ps.finish === "length", error: ps.error ?? null, no_change_because: ps.parsed?.no_change_because ?? null, props, harm, good });
+  rows.push({ ms: ps.ms ?? null, tokens_in: ps.usage?.input ?? null, tokens_out: ps.usage?.output ?? null, turns: ps.turns ?? 1, stopped: ps.stopped ?? null, read_calls: ps.read_calls ?? null, graph: ps.graph, set: ps.set, arm: ps.arm, rep: ps.rep, usable, cut_off: ps.finish === "length", error: ps.error ?? null, no_change_because: ps.parsed?.no_change_because ?? null, props, harm, good });
 }
 // the same proposal
 const sig = (p) => `${p.kind}|${p.source ?? ""}|${p.target.join("+")}`;
@@ -100,17 +102,24 @@ for (const r of rows) {
   }
 }
 // the table by arm
-const ARMS = ["bare", "signals", "all"];
+const ARMS = ["bare", "signals", "all", ...(passes.some((p) => p.arm === "research") ? ["research"] : [])];
 const by = (set) => Object.fromEntries(ARMS.map((a) => { const rs = rows.filter((r) => r.arm === a && r.set === set); const props = rs.flatMap((r) => r.props); return [a, { passes: rs.length, usable: rs.filter((r) => r.usable).length, cut_off: rs.filter((r) => r.cut_off).length, no_proposal: rs.filter((r) => r.usable && !r.props.length).length, proposals: props.length, per_pass: +(props.length / Math.max(1, rs.length)).toFixed(1), harm: rs.reduce((x, r) => x + r.harm.length, 0), good: rs.reduce((x, r) => x + r.good.length, 0), in_two_or_three_repeats: props.filter((p) => p.repeats >= 2).length, in_all_three: props.filter((p) => p.repeats === 3).length, by_kind: props.reduce((m, p) => ((m[p.kind] = (m[p.kind] ?? 0) + 1), m), {}) }]; }));
-const result = { table: { main: by("main"), secondary: by("secondary") }, coverage, rows: rows.map((r) => ({ ...r, props: r.props.map((p) => ({ kind: p.kind, name: p.name, target: p.target, source: p.source, members: p.members.map((i) => `${i.id} ${i.names[0]}`), evidence: p.evidence, repeats: p.repeats })) })), clusters: clusters.map((c) => ({ kind: c.rep.kind, name: c.rep.name, target: c.rep.target, source: c.rep.source ?? null, members: c.rep.members.map((i) => i.names[0]), members_are: c.rep.raw.members_are ?? (c.rep.raw.into ?? []).map?.((x) => x.members_are).join(" / ") ?? null, evidence: c.rep.evidence, passes: c.passes.length, by_arm: Object.fromEntries(ARMS.map((a) => [a, c.passes.filter((x) => x.arm === a).length])), graphs: [...new Set(c.passes.map((x) => x.graph))], harmful: c.passes.some((x) => x.harm) })).sort((a, b) => b.passes - a.passes) };
+const med = (xs) => { const a = [...xs].sort((x, y) => x - y); return a.length ? a[a.length >> 1] : 0; };
+const loadBy = Object.fromEntries(ARMS.map((a) => { const rs = rows.filter((r) => r.arm === a); return [a, { seconds_median: Math.round(med(rs.map((r) => r.ms ?? 0)) / 1000), seconds_largest: Math.round(Math.max(0, ...rs.map((r) => r.ms ?? 0)) / 1000), tokens_in_median: med(rs.map((r) => r.tokens_in ?? 0)), tokens_out_median: med(rs.map((r) => r.tokens_out ?? 0)), turns_median: med(rs.map((r) => r.turns ?? 1)), stopped_at_the_turn_cap: rs.filter((r) => /no answer within/.test(r.stopped ?? "")).length, failed: rs.filter((r) => r.stopped && !/no answer within/.test(r.stopped)).length }]; }));
+const rsr = rows.filter((r) => r.arm === "research");
+const research = rsr.length ? { reads_per_pass_median: med(rsr.map((r) => r.read_calls.length)), reads_largest: Math.max(...rsr.map((r) => r.read_calls.length)), passes_with_no_read: rsr.filter((r) => !r.read_calls.length).length, describe_calls: rsr.reduce((x, r) => x + r.read_calls.filter((c) => /describe_entities/.test(c.tool)).length, 0), tables_read: rsr.flatMap((r) => r.read_calls.filter((c) => /read_records/.test(c.tool)).map((c) => String(c.args?.entity ?? "?"))).reduce((m, t) => ((m[t] = (m[t] ?? 0) + 1), m), {}), refused_reads: rsr.reduce((x, r) => x + r.read_calls.filter((c) => c.error).length, 0), proposals: rsr.reduce((x, r) => x + r.props.length, 0), proposals_citing_the_sources: rsr.reduce((x, r) => x + r.props.filter((p) => String(p.raw.checked_in_sources ?? "").trim().length > 0).length, 0) } : null;
+const result = { load: loadBy, research, table: { main: by("main"), secondary: by("secondary") }, coverage, rows: rows.map((r) => ({ ...r, props: r.props.map((p) => ({ kind: p.kind, name: p.name, target: p.target, source: p.source, members: p.members.map((i) => `${i.id} ${i.names[0]}`), evidence: p.evidence, repeats: p.repeats })) })), clusters: clusters.map((c) => ({ kind: c.rep.kind, name: c.rep.name, target: c.rep.target, source: c.rep.source ?? null, members: c.rep.members.map((i) => i.names[0]), members_are: c.rep.raw.members_are ?? (c.rep.raw.into ?? []).map?.((x) => x.members_are).join(" / ") ?? null, evidence: c.rep.evidence, passes: c.passes.length, by_arm: Object.fromEntries(ARMS.map((a) => [a, c.passes.filter((x) => x.arm === a).length])), graphs: [...new Set(c.passes.map((x) => x.graph))], harmful: c.passes.some((x) => x.harm) })).sort((a, b) => b.passes - a.passes) };
 writeFileSync(new URL("./out/score.json", import.meta.url), `${JSON.stringify(result, null, 1)}\n`);
 const M = ["# Tree pass: scores", ""];
 for (const set of ["main", "secondary"]) {
-  M.push(`## ${set} graphs`, "", "| | bare | signals | all |", "|---|--:|--:|--:|");
+  M.push(`## ${set} graphs`, "", `| | ${ARMS.join(" | ")} |`, `|---|${ARMS.map(() => "--:").join("|")}|`);
   for (const k of ["passes", "usable", "cut_off", "no_proposal", "proposals", "per_pass", "harm", "good", "in_two_or_three_repeats", "in_all_three"]) M.push(`| ${k.replace(/_/g, " ")} | ${ARMS.map((a) => result.table[set][a][k]).join(" | ")} |`);
   M.push(`| by kind | ${ARMS.map((a) => Object.entries(result.table[set][a].by_kind).map(([k, n]) => `${k} ${n}`).join(", ")).join(" | ")} |`, "");
 }
-M.push("## Coverage of the recurring unplaced names and notes (passes, by arm: how)", "");
+M.push("## Load per pass, by arm", "", `| | ${ARMS.join(" | ")} |`, `|---|${ARMS.map(() => "--:").join("|")}|`);
+for (const k of ["seconds_median", "seconds_largest", "tokens_in_median", "tokens_out_median", "turns_median", "stopped_at_the_turn_cap", "failed"]) M.push(`| ${k.replace(/_/g, " ")} | ${ARMS.map((a) => loadBy[a][k]).join(" | ")} |`);
+if (research) M.push("", "## Research behaviour", "", ...Object.entries(research).map(([k, v]) => `- ${k.replace(/_/g, " ")}: ${typeof v === "object" ? JSON.stringify(v) : v}`));
+M.push("", "## Coverage of the recurring unplaced names and notes (passes, by arm: how)", "");
 for (const [it, v] of Object.entries(coverage)) M.push(`- ${it}: ${ARMS.map((a) => `${a} ${Object.entries(v[a] ?? {}).map(([h, n]) => `${h} ${n}`).join(", ") || "-"}`).join(" | ")}`);
 M.push("", "## Harm, every case", "", ...rows.flatMap((r) => r.harm.map((h) => `- ${r.graph} ${r.arm} ${r.rep}: ${h}`)), "", "## Good, every case", "", ...rows.flatMap((r) => r.good.map((h) => `- ${r.graph} ${r.arm} ${r.rep}: ${h}`)), "", "## Distinct proposals, most passes first", "");
 for (const c of result.clusters) M.push(`- [${c.passes} passes: bare ${c.by_arm.bare}, signals ${c.by_arm.signals}, all ${c.by_arm.all}; ${c.graphs.length} graph${c.graphs.length > 1 ? "s" : ""}${c.harmful ? "; HARM" : ""}] ${c.kind} ${c.name}${c.kind === "new_subclass" ? ` under ${c.target.join(", ")}` : ""}${c.members.length ? `: ${c.members.join(", ")}` : ""}${c.members_are ? ` (members are: ${c.members_are})` : ""}. Evidence: ${String(c.evidence).slice(0, 300)}`);

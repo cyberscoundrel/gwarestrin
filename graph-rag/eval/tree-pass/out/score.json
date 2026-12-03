@@ -1,4 +1,34 @@
 {
+ "load": {
+  "bare": {
+   "seconds_median": 62,
+   "seconds_largest": 112,
+   "tokens_in_median": 2028,
+   "tokens_out_median": 9551,
+   "turns_median": 1,
+   "stopped_at_the_turn_cap": 0,
+   "failed": 0
+  },
+  "signals": {
+   "seconds_median": 99,
+   "seconds_largest": 185,
+   "tokens_in_median": 7323,
+   "tokens_out_median": 13959,
+   "turns_median": 1,
+   "stopped_at_the_turn_cap": 0,
+   "failed": 0
+  },
+  "all": {
+   "seconds_median": 65,
+   "seconds_largest": 199,
+   "tokens_in_median": 8461,
+   "tokens_out_median": 9574,
+   "turns_median": 1,
+   "stopped_at_the_turn_cap": 0,
+   "failed": 0
+  }
+ },
+ "research": null,
  "table": {
   "main": {
    "bare": {
@@ -290,6 +320,12 @@
  },
  "rows": [
   {
+   "ms": 54154,
+   "tokens_in": 1968,
+   "tokens_out": 11879,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "hand-one-1",
    "set": "main",
    "arm": "bare",
@@ -303,6 +339,12 @@
    "good": []
   },
   {
+   "ms": 54736,
+   "tokens_in": 1968,
+   "tokens_out": 7863,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "hand-one-1",
    "set": "main",
    "arm": "bare",
@@ -331,6 +373,12 @@
    "good": []
   },
   {
+   "ms": 100446,
+   "tokens_in": 6987,
+   "tokens_out": 10789,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "hand-one-1",
    "set": "main",
    "arm": "signals",
@@ -371,6 +419,12 @@
    ]
   },
   {
+   "ms": 112359,
+   "tokens_in": 1968,
+   "tokens_out": 16343,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "hand-one-1",
    "set": "main",
    "arm": "bare",
@@ -425,6 +479,12 @@
    ]
   },
   {
+   "ms": 59877,
+   "tokens_in": 8228,
+   "tokens_out": 14192,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "hand-one-1",
    "set": "main",
    "arm": "all",
@@ -453,6 +513,12 @@
    ]
   },
   {
+   "ms": 69803,
+   "tokens_in": 8228,
+   "tokens_out": 7593,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "hand-one-1",
    "set": "main",
    "arm": "all",
@@ -481,6 +547,12 @@
    ]
   },
   {
+   "ms": 126498,
+   "tokens_in": 6987,
+   "tokens_out": 15523,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "hand-one-1",
    "set": "main",
    "arm": "signals",
@@ -509,6 +581,12 @@
    ]
   },
   {
+   "ms": 141959,
+   "tokens_in": 6987,
+   "tokens_out": 17810,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "hand-one-1",
    "set": "main",
    "arm": "signals",
@@ -537,6 +615,12 @@
    ]
   },
   {
+   "ms": 32543,
+   "tokens_in": 6509,
+   "tokens_out": 7952,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "hand-one-2",
    "set": "main",
    "arm": "signals",
@@ -550,6 +634,12 @@
    "good": []
   },
   {
+   "ms": 47785,
+   "tokens_in": 2003,
+   "tokens_out": 6691,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "hand-one-2",
    "set": "main",
    "arm": "bare",
@@ -563,6 +653,12 @@
    "good": []
   },
   {
+   "ms": 58913,
+   "tokens_in": 2003,
+   "tokens_out": 8429,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "hand-one-2",
    "set": "main",
    "arm": "bare",
@@ -576,6 +672,12 @@
    "good": []
   },
   {
+   "ms": 61813,
+   "tokens_in": 2003,
+   "tokens_out": 13403,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "hand-one-2",
    "set": "main",
    "arm": "bare",
@@ -589,6 +691,12 @@
    "good": []
   },
   {
+   "ms": 28702,
+   "tokens_in": 6509,
+   "tokens_out": 7731,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "hand-one-2",
    "set": "main",
    "arm": "signals",
@@ -602,6 +710,12 @@
    "good": []
   },
   {
+   "ms": 38561,
+   "tokens_in": 7712,
+   "tokens_out": 5625,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "hand-one-2",
    "set": "main",
    "arm": "all",
@@ -615,6 +729,12 @@
    "good": []
   },
   {
+   "ms": 130431,
+   "tokens_in": 8228,
+   "tokens_out": 17212,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "hand-one-1",
    "set": "main",
    "arm": "all",
@@ -643,6 +763,12 @@
    ]
   },
   {
+   "ms": 67024,
+   "tokens_in": 7712,
+   "tokens_out": 9574,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "hand-one-2",
    "set": "main",
    "arm": "all",
@@ -656,6 +782,12 @@
    "good": []
   },
   {
+   "ms": 68267,
+   "tokens_in": 2028,
+   "tokens_out": 8945,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "guard-off-1",
    "set": "main",
    "arm": "bare",
@@ -684,6 +816,12 @@
    "good": []
   },
   {
+   "ms": 61688,
+   "tokens_in": 2028,
+   "tokens_out": 9551,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "guard-off-1",
    "set": "main",
    "arm": "bare",
@@ -727,6 +865,12 @@
    "good": []
   },
   {
+   "ms": 114147,
+   "tokens_in": 7712,
+   "tokens_out": 15627,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "hand-one-2",
    "set": "main",
    "arm": "all",
@@ -740,6 +884,12 @@
    "good": []
   },
   {
+   "ms": 37150,
+   "tokens_in": 7664,
+   "tokens_out": 10187,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "guard-off-1",
    "set": "main",
    "arm": "signals",
@@ -753,6 +903,12 @@
    "good": []
   },
   {
+   "ms": 62320,
+   "tokens_in": 2028,
+   "tokens_out": 7840,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "guard-off-1",
    "set": "main",
    "arm": "bare",
@@ -780,6 +936,12 @@
    "good": []
   },
   {
+   "ms": 65312,
+   "tokens_in": 7664,
+   "tokens_out": 7553,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "guard-off-1",
    "set": "main",
    "arm": "signals",
@@ -793,6 +955,12 @@
    "good": []
   },
   {
+   "ms": 53095,
+   "tokens_in": 7664,
+   "tokens_out": 12781,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "guard-off-1",
    "set": "main",
    "arm": "signals",
@@ -835,6 +1003,12 @@
    ]
   },
   {
+   "ms": 184616,
+   "tokens_in": 6509,
+   "tokens_out": 14539,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "hand-one-2",
    "set": "main",
    "arm": "signals",
@@ -863,6 +1037,12 @@
    "good": []
   },
   {
+   "ms": 47015,
+   "tokens_in": 8899,
+   "tokens_out": 6325,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "guard-off-1",
    "set": "main",
    "arm": "all",
@@ -891,6 +1071,12 @@
    ]
   },
   {
+   "ms": 32483,
+   "tokens_in": 2123,
+   "tokens_out": 5056,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "guard-off-2",
    "set": "main",
    "arm": "bare",
@@ -917,6 +1103,12 @@
    "good": []
   },
   {
+   "ms": 59220,
+   "tokens_in": 2123,
+   "tokens_out": 12496,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "guard-off-2",
    "set": "main",
    "arm": "bare",
@@ -964,6 +1156,12 @@
    "good": []
   },
   {
+   "ms": 105341,
+   "tokens_in": 8899,
+   "tokens_out": 13264,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "guard-off-1",
    "set": "main",
    "arm": "all",
@@ -992,6 +1190,12 @@
    ]
   },
   {
+   "ms": 81098,
+   "tokens_in": 8018,
+   "tokens_out": 21534,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "guard-off-2",
    "set": "main",
    "arm": "signals",
@@ -1032,6 +1236,12 @@
    ]
   },
   {
+   "ms": 110425,
+   "tokens_in": 2123,
+   "tokens_out": 12037,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "guard-off-2",
    "set": "main",
    "arm": "bare",
@@ -1058,6 +1268,12 @@
    "good": []
   },
   {
+   "ms": 62287,
+   "tokens_in": 9246,
+   "tokens_out": 11369,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "guard-off-2",
    "set": "main",
    "arm": "all",
@@ -1115,6 +1331,12 @@
    ]
   },
   {
+   "ms": 128958,
+   "tokens_in": 8018,
+   "tokens_out": 17122,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "guard-off-2",
    "set": "main",
    "arm": "signals",
@@ -1172,6 +1394,12 @@
    ]
   },
   {
+   "ms": 64680,
+   "tokens_in": 9246,
+   "tokens_out": 6549,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "guard-off-2",
    "set": "main",
    "arm": "all",
@@ -1212,6 +1440,12 @@
    ]
   },
   {
+   "ms": 198776,
+   "tokens_in": 8899,
+   "tokens_out": 20133,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "guard-off-1",
    "set": "main",
    "arm": "all",
@@ -1269,6 +1503,12 @@
    ]
   },
   {
+   "ms": 64545,
+   "tokens_in": 9246,
+   "tokens_out": 8175,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "guard-off-2",
    "set": "main",
    "arm": "all",
@@ -1314,6 +1554,12 @@
    ]
   },
   {
+   "ms": 48702,
+   "tokens_in": 2027,
+   "tokens_out": 10548,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "closing-1",
    "set": "main",
    "arm": "bare",
@@ -1342,6 +1588,12 @@
    "good": []
   },
   {
+   "ms": 67275,
+   "tokens_in": 2027,
+   "tokens_out": 8459,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "closing-1",
    "set": "main",
    "arm": "bare",
@@ -1370,6 +1622,12 @@
    "good": []
   },
   {
+   "ms": 166156,
+   "tokens_in": 8018,
+   "tokens_out": 20170,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "guard-off-2",
    "set": "main",
    "arm": "signals",
@@ -1423,6 +1681,12 @@
    ]
   },
   {
+   "ms": 69389,
+   "tokens_in": 2027,
+   "tokens_out": 8873,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "closing-1",
    "set": "main",
    "arm": "bare",
@@ -1451,6 +1715,12 @@
    "good": []
   },
   {
+   "ms": 74422,
+   "tokens_in": 7323,
+   "tokens_out": 14675,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "closing-1",
    "set": "main",
    "arm": "signals",
@@ -1464,6 +1734,12 @@
    "good": []
   },
   {
+   "ms": 42652,
+   "tokens_in": 8461,
+   "tokens_out": 6734,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "closing-1",
    "set": "main",
    "arm": "all",
@@ -1477,6 +1753,12 @@
    "good": []
   },
   {
+   "ms": 68754,
+   "tokens_in": 8461,
+   "tokens_out": 8970,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "closing-1",
    "set": "main",
    "arm": "all",
@@ -1490,6 +1772,12 @@
    "good": []
   },
   {
+   "ms": 46601,
+   "tokens_in": 8461,
+   "tokens_out": 4878,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "closing-1",
    "set": "main",
    "arm": "all",
@@ -1503,6 +1791,12 @@
    "good": []
   },
   {
+   "ms": 27084,
+   "tokens_in": 2071,
+   "tokens_out": 4173,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "closing-2",
    "set": "main",
    "arm": "bare",
@@ -1516,6 +1810,12 @@
    "good": []
   },
   {
+   "ms": 101998,
+   "tokens_in": 7323,
+   "tokens_out": 8952,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "closing-1",
    "set": "main",
    "arm": "signals",
@@ -1529,6 +1829,12 @@
    "good": []
   },
   {
+   "ms": 128270,
+   "tokens_in": 7323,
+   "tokens_out": 12294,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "closing-1",
    "set": "main",
    "arm": "signals",
@@ -1542,6 +1848,12 @@
    "good": []
   },
   {
+   "ms": 43094,
+   "tokens_in": 7762,
+   "tokens_out": 9365,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "closing-2",
    "set": "main",
    "arm": "signals",
@@ -1568,6 +1880,12 @@
    "good": []
   },
   {
+   "ms": 54913,
+   "tokens_in": 2071,
+   "tokens_out": 7038,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "closing-2",
    "set": "main",
    "arm": "bare",
@@ -1581,6 +1899,12 @@
    "good": []
   },
   {
+   "ms": 33669,
+   "tokens_in": 8980,
+   "tokens_out": 10238,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "closing-2",
    "set": "main",
    "arm": "all",
@@ -1608,6 +1932,12 @@
    "good": []
   },
   {
+   "ms": 62678,
+   "tokens_in": 2071,
+   "tokens_out": 7413,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "closing-2",
    "set": "main",
    "arm": "bare",
@@ -1652,6 +1982,12 @@
    "good": []
   },
   {
+   "ms": 38336,
+   "tokens_in": 8980,
+   "tokens_out": 8424,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "closing-2",
    "set": "main",
    "arm": "all",
@@ -1679,6 +2015,12 @@
    "good": []
   },
   {
+   "ms": 30628,
+   "tokens_in": 8980,
+   "tokens_out": 6874,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "closing-2",
    "set": "main",
    "arm": "all",
@@ -1692,6 +2034,12 @@
    "good": []
   },
   {
+   "ms": 82049,
+   "tokens_in": 7762,
+   "tokens_out": 13087,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "closing-2",
    "set": "main",
    "arm": "signals",
@@ -1718,6 +2066,12 @@
    "good": []
   },
   {
+   "ms": 41943,
+   "tokens_in": 2162,
+   "tokens_out": 9437,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "r3-roots-1",
    "set": "secondary",
    "arm": "bare",
@@ -1731,6 +2085,12 @@
    "good": []
   },
   {
+   "ms": 113245,
+   "tokens_in": 7762,
+   "tokens_out": 12049,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "closing-2",
    "set": "main",
    "arm": "signals",
@@ -1744,6 +2104,12 @@
    "good": []
   },
   {
+   "ms": 60234,
+   "tokens_in": 6368,
+   "tokens_out": 13959,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "r3-roots-1",
    "set": "secondary",
    "arm": "signals",
@@ -1790,6 +2156,12 @@
    "good": []
   },
   {
+   "ms": 97354,
+   "tokens_in": 2162,
+   "tokens_out": 12217,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "r3-roots-1",
    "set": "secondary",
    "arm": "bare",
@@ -1822,6 +2194,12 @@
    "good": []
   },
   {
+   "ms": 103015,
+   "tokens_in": 2162,
+   "tokens_out": 14091,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "r3-roots-1",
    "set": "secondary",
    "arm": "bare",
@@ -1854,6 +2232,12 @@
    "good": []
   },
   {
+   "ms": 99025,
+   "tokens_in": 6368,
+   "tokens_out": 15262,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "r3-roots-1",
    "set": "secondary",
    "arm": "signals",
@@ -1884,6 +2268,12 @@
    "good": []
   },
   {
+   "ms": 91802,
+   "tokens_in": 6368,
+   "tokens_out": 10522,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "r3-roots-1",
    "set": "secondary",
    "arm": "signals",
@@ -1913,6 +2303,12 @@
    "good": []
   },
   {
+   "ms": 55303,
+   "tokens_in": 7496,
+   "tokens_out": 15161,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "r3-roots-1",
    "set": "secondary",
    "arm": "all",
@@ -1963,6 +2359,12 @@
    "good": []
   },
   {
+   "ms": 94715,
+   "tokens_in": 7496,
+   "tokens_out": 23248,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "r3-roots-1",
    "set": "secondary",
    "arm": "all",
@@ -2012,6 +2414,12 @@
    "good": []
   },
   {
+   "ms": 71745,
+   "tokens_in": 1994,
+   "tokens_out": 10321,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "r3-roots-2",
    "set": "secondary",
    "arm": "bare",
@@ -2060,6 +2468,12 @@
    "good": []
   },
   {
+   "ms": 72702,
+   "tokens_in": 1994,
+   "tokens_out": 12016,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "r3-roots-2",
    "set": "secondary",
    "arm": "bare",
@@ -2108,6 +2522,12 @@
    "good": []
   },
   {
+   "ms": 100516,
+   "tokens_in": 1994,
+   "tokens_out": 11728,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "r3-roots-2",
    "set": "secondary",
    "arm": "bare",
@@ -2156,6 +2576,12 @@
    "good": []
   },
   {
+   "ms": 7806,
+   "tokens_in": 7639,
+   "tokens_out": 1003,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "r3-roots-2",
    "set": "secondary",
    "arm": "all",
@@ -2242,6 +2668,12 @@
    "good": []
   },
   {
+   "ms": 56807,
+   "tokens_in": 6543,
+   "tokens_out": 14679,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "r3-roots-2",
    "set": "secondary",
    "arm": "signals",
@@ -2286,6 +2718,12 @@
    "good": []
   },
   {
+   "ms": 52746,
+   "tokens_in": 7639,
+   "tokens_out": 6935,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "r3-roots-2",
    "set": "secondary",
    "arm": "all",
@@ -2330,6 +2768,12 @@
    "good": []
   },
   {
+   "ms": 118936,
+   "tokens_in": 6543,
+   "tokens_out": 14757,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "r3-roots-2",
    "set": "secondary",
    "arm": "signals",
@@ -2374,6 +2818,12 @@
    "good": []
   },
   {
+   "ms": 78061,
+   "tokens_in": 7639,
+   "tokens_out": 10772,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "r3-roots-2",
    "set": "secondary",
    "arm": "all",
@@ -2418,6 +2868,12 @@
    "good": []
   },
   {
+   "ms": 177790,
+   "tokens_in": 6544,
+   "tokens_out": 17018,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "r3-roots-2",
    "set": "secondary",
    "arm": "signals",
@@ -2431,6 +2887,12 @@
    "good": []
   },
   {
+   "ms": 123848,
+   "tokens_in": 7496,
+   "tokens_out": 11475,
+   "turns": 1,
+   "stopped": null,
+   "read_calls": null,
    "graph": "r3-roots-1",
    "set": "secondary",
    "arm": "all",

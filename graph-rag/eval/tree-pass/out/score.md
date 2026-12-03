@@ -32,6 +32,18 @@
 | in all three | 6 | 0 | 6 |
 | by kind | new_subclass 8 | new_subclass 8 | new_subclass 12, merge 2, no_change_note 1, possible_move_note 2 |
 
+## Load per pass, by arm
+
+| | bare | signals | all |
+|---|--:|--:|--:|
+| seconds median | 62 | 99 | 65 |
+| seconds largest | 112 | 185 | 199 |
+| tokens in median | 2028 | 7323 | 8461 |
+| tokens out median | 9551 | 13959 | 9574 |
+| turns median | 1 | 1 | 1 |
+| stopped at the turn cap | 0 | 0 | 0 |
+| failed | 0 | 0 | 0 |
+
 ## Coverage of the recurring unplaced names and notes (passes, by arm: how)
 
 - c1: bare nothing 23, new class 1 | signals nothing 24 | all nothing 24
