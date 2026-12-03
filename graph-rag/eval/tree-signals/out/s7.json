@@ -1,0 +1,316 @@
+{
+ "overall": {
+  "pairs": 1650,
+  "auc_names": 0.803,
+  "auc_profiles": 0.835,
+  "at_half_names": {
+   "same_at_or_above": 525,
+   "same": 784,
+   "different_below": 680,
+   "different": 866
+  },
+  "at_half_profiles": {
+   "same_at_or_above": 527,
+   "same": 784,
+   "different_below": 706,
+   "different": 866
+  }
+ },
+ "by_class": {
+  "agent": {
+   "pairs": 595,
+   "same": 127,
+   "auc_names": 0.745,
+   "auc_profiles": 0.813,
+   "at_half_names": {
+    "same_at_or_above": 77,
+    "same": 127,
+    "different_below": 347,
+    "different": 468
+   }
+  },
+  "commitment": {
+   "pairs": 47,
+   "same": 37,
+   "auc_names": 0.951,
+   "auc_profiles": 0.932,
+   "at_half_names": {
+    "same_at_or_above": 33,
+    "same": 37,
+    "different_below": 9,
+    "different": 10
+   }
+  },
+  "resource": {
+   "pairs": 366,
+   "same": 78,
+   "auc_names": 0.791,
+   "auc_profiles": 0.839,
+   "at_half_names": {
+    "same_at_or_above": 43,
+    "same": 78,
+    "different_below": 255,
+    "different": 288
+   }
+  },
+  "company": {
+   "pairs": 102,
+   "same": 31,
+   "auc_names": 0.575,
+   "auc_profiles": 0.577,
+   "at_half_names": {
+    "same_at_or_above": 17,
+    "same": 31,
+    "different_below": 47,
+    "different": 71
+   }
+  },
+  "Employee": {
+   "pairs": 113,
+   "same": 106,
+   "auc_names": 1,
+   "auc_profiles": 1,
+   "at_half_names": {
+    "same_at_or_above": 106,
+    "same": 106,
+    "different_below": 6,
+    "different": 7
+   }
+  },
+  "Vendor": {
+   "pairs": 84,
+   "same": 66,
+   "auc_names": 0.467,
+   "auc_profiles": 0.354,
+   "at_half_names": {
+    "same_at_or_above": 23,
+    "same": 66,
+    "different_below": 12,
+    "different": 18
+   }
+  },
+  "Material": {
+   "pairs": 43,
+   "same": 39,
+   "auc_names": 0.965,
+   "auc_profiles": 0.728,
+   "at_half_names": {
+    "same_at_or_above": 21,
+    "same": 39,
+    "different_below": 4,
+    "different": 4
+   }
+  },
+  "Work Center": {
+   "pairs": 126,
+   "same": 126,
+   "auc_names": null,
+   "auc_profiles": null,
+   "at_half_names": {
+    "same_at_or_above": 84,
+    "same": 126,
+    "different_below": 0,
+    "different": 0
+   }
+  },
+  "machine": {
+   "pairs": 9,
+   "same": 9,
+   "auc_names": null,
+   "auc_profiles": null,
+   "at_half_names": {
+    "same_at_or_above": 5,
+    "same": 9,
+    "different_below": 0,
+    "different": 0
+   }
+  },
+  "Equipment": {
+   "pairs": 7,
+   "same": 7,
+   "auc_names": null,
+   "auc_profiles": null,
+   "at_half_names": {
+    "same_at_or_above": 2,
+    "same": 7,
+    "different_below": 0,
+    "different": 0
+   }
+  },
+  "Job": {
+   "pairs": 48,
+   "same": 48,
+   "auc_names": null,
+   "auc_profiles": null,
+   "at_half_names": {
+    "same_at_or_above": 48,
+    "same": 48,
+    "different_below": 0,
+    "different": 0
+   }
+  },
+  "Customer": {
+   "pairs": 71,
+   "same": 71,
+   "auc_names": null,
+   "auc_profiles": null,
+   "at_half_names": {
+    "same_at_or_above": 34,
+    "same": 71,
+    "different_below": 0,
+    "different": 0
+   }
+  },
+  "Machine": {
+   "pairs": 18,
+   "same": 18,
+   "auc_names": null,
+   "auc_profiles": null,
+   "at_half_names": {
+    "same_at_or_above": 12,
+    "same": 18,
+    "different_below": 0,
+    "different": 0
+   }
+  },
+  "Sales Order": {
+   "pairs": 3,
+   "same": 3,
+   "auc_names": null,
+   "auc_profiles": null,
+   "at_half_names": {
+    "same_at_or_above": 3,
+    "same": 3,
+    "different_below": 0,
+    "different": 0
+   }
+  },
+  "person": {
+   "pairs": 10,
+   "same": 10,
+   "auc_names": null,
+   "auc_profiles": null,
+   "at_half_names": {
+    "same_at_or_above": 10,
+    "same": 10,
+    "different_below": 0,
+    "different": 0
+   }
+  },
+  "part": {
+   "pairs": 1,
+   "same": 1,
+   "auc_names": null,
+   "auc_profiles": null,
+   "at_half_names": {
+    "same_at_or_above": 1,
+    "same": 1,
+    "different_below": 0,
+    "different": 0
+   }
+  },
+  "Person": {
+   "pairs": 5,
+   "same": 5,
+   "auc_names": null,
+   "auc_profiles": null,
+   "at_half_names": {
+    "same_at_or_above": 4,
+    "same": 5,
+    "different_below": 0,
+    "different": 0
+   }
+  },
+  "Part": {
+   "pairs": 1,
+   "same": 1,
+   "auc_names": null,
+   "auc_profiles": null,
+   "at_half_names": {
+    "same_at_or_above": 1,
+    "same": 1,
+    "different_below": 0,
+    "different": 0
+   }
+  },
+  "Raw material": {
+   "pairs": 1,
+   "same": 1,
+   "auc_names": null,
+   "auc_profiles": null,
+   "at_half_names": {
+    "same_at_or_above": 1,
+    "same": 1,
+    "different_below": 0,
+    "different": 0
+   }
+  }
+ },
+ "grouping": {
+  "agent (names)": [
+   {
+    "Customer": 5,
+    "Employee": 7,
+    "Vendor": 5
+   },
+   {
+    "Vendor": 1
+   }
+  ],
+  "agent (names and relationships)": [
+   {
+    "Customer": 5,
+    "Employee": 7,
+    "Vendor": 6
+   }
+  ],
+  "resource (names)": [
+   {
+    "Work Center": 6,
+    "Material": 2,
+    "Equipment": 2
+   },
+   {
+    "Material": 2
+   },
+   {
+    "Equipment": 1
+   },
+   {
+    "Work Center": 1
+   }
+  ],
+  "resource (names and relationships)": [
+   {
+    "Work Center": 6,
+    "Equipment": 1
+   },
+   {
+    "Equipment": 1,
+    "Material": 2
+   },
+   {
+    "Material": 2
+   },
+   {
+    "Work Center": 1
+   },
+   {
+    "Equipment": 1
+   }
+  ],
+  "commitment (names)": [
+   {
+    "Job": 5
+   }
+  ],
+  "commitment (names and relationships)": [
+   {
+    "Job": 4
+   },
+   {
+    "Job": 1
+   }
+  ]
+ }
+}
