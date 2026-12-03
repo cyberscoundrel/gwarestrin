@@ -1,0 +1,3675 @@
+{
+ "Customer": {
+  "pk": "Customer",
+  "rows": [
+   {
+    "Customer": "AETRIUM",
+    "Name": "Aetrium",
+    "Status": "Active",
+    "City": "North Branch",
+    "State": "MN",
+    "Terms": "Net 30",
+    "Credit_Limit": 40000
+   },
+   {
+    "Customer": "ALTAVEX",
+    "Name": "Altavex Automation",
+    "Status": "Active",
+    "City": "Fargo",
+    "State": "SD",
+    "Terms": "Net 45",
+    "Credit_Limit": 65000
+   },
+   {
+    "Customer": "ASHGROVE",
+    "Name": "Ashgrove Products",
+    "Status": "Active",
+    "City": "Madison",
+    "State": "WI",
+    "Terms": "Net 45",
+    "Credit_Limit": 130000
+   },
+   {
+    "Customer": "BIRCHMON",
+    "Name": "Birchmont Industries",
+    "Status": "Active",
+    "City": "Tucson",
+    "State": "WI",
+    "Terms": "Net 45",
+    "Credit_Limit": 140000
+   },
+   {
+    "Customer": "BRANDELL",
+    "Name": "Brandell Robotics",
+    "Status": "Active",
+    "City": "Reno",
+    "State": "IA",
+    "Terms": "Net 30",
+    "Credit_Limit": 50000
+   },
+   {
+    "Customer": "BRIGHTLINE",
+    "Name": "Brightline Medical",
+    "Status": "Active",
+    "City": "Plymouth",
+    "State": "MN",
+    "Terms": "Net 45",
+    "Credit_Limit": 120000
+   },
+   {
+    "Customer": "BSE",
+    "Name": "BSE",
+    "Status": "Active",
+    "City": "Eagan",
+    "State": "MN",
+    "Terms": "Net 30",
+    "Credit_Limit": 25000
+   },
+   {
+    "Customer": "CALDERON",
+    "Name": "Calderon Robotics",
+    "Status": "Active",
+    "City": "Rochester",
+    "State": "NV",
+    "Terms": "Net 60",
+    "Credit_Limit": 115000
+   },
+   {
+    "Customer": "COHU-CA",
+    "Name": "Cohu",
+    "Status": "Active",
+    "City": "Poway",
+    "State": "CA",
+    "Terms": "Net 30",
+    "Credit_Limit": 60000
+   },
+   {
+    "Customer": "DELMORA",
+    "Name": "Delmora Controls",
+    "Status": "Active",
+    "City": "Omaha",
+    "State": "NE",
+    "Terms": "Net 45",
+    "Credit_Limit": 125000
+   },
+   {
+    "Customer": "DUNMORE",
+    "Name": "Dunmore Technologies",
+    "Status": "Inactive",
+    "City": "Reno",
+    "State": "IA",
+    "Terms": "Net 60",
+    "Credit_Limit": 85000
+   },
+   {
+    "Customer": "ELKHORN",
+    "Name": "Elkhorn Industries",
+    "Status": "Active",
+    "City": "Madison",
+    "State": "ND",
+    "Terms": "Net 60",
+    "Credit_Limit": 60000
+   },
+   {
+    "Customer": "EVRANT",
+    "Name": "Evrant Instruments",
+    "Status": "Active",
+    "City": "Omaha",
+    "State": "NV",
+    "Terms": "Net 45",
+    "Credit_Limit": 55000
+   },
+   {
+    "Customer": "EXATRON",
+    "Name": "Exatron",
+    "Status": "Active",
+    "City": "San Jose",
+    "State": "CA",
+    "Terms": "Net 30",
+    "Credit_Limit": 150000
+   },
+   {
+    "Customer": "FALCREST",
+    "Name": "Falcrest Instruments",
+    "Status": "Active",
+    "City": "Boise",
+    "State": "AZ",
+    "Terms": "Net 30",
+    "Credit_Limit": 145000
+   },
+   {
+    "Customer": "FENWICK",
+    "Name": "Fenwick Robotics",
+    "Status": "Active",
+    "City": "Tucson",
+    "State": "ND",
+    "Terms": "Net 30",
+    "Credit_Limit": 100000
+   },
+   {
+    "Customer": "GARNELL",
+    "Name": "Garnell Systems",
+    "Status": "Active",
+    "City": "Omaha",
+    "State": "WI",
+    "Terms": "Net 30",
+    "Credit_Limit": 135000
+   },
+   {
+    "Customer": "GLENFORD",
+    "Name": "Glenford Medical",
+    "Status": "Inactive",
+    "City": "Madison",
+    "State": "NE",
+    "Terms": "Net 45",
+    "Credit_Limit": 140000
+   },
+   {
+    "Customer": "HARLOW",
+    "Name": "Harlow Systems",
+    "Status": "Active",
+    "City": "Tucson",
+    "State": "NV",
+    "Terms": "Net 30",
+    "Credit_Limit": 5000
+   },
+   {
+    "Customer": "HOLVANE",
+    "Name": "Holvane Instruments",
+    "Status": "Active",
+    "City": "Tucson",
+    "State": "ND",
+    "Terms": "Net 30",
+    "Credit_Limit": 65000
+   },
+   {
+    "Customer": "ISTRATA",
+    "Name": "Istrata Automation",
+    "Status": "Active",
+    "City": "Rochester",
+    "State": "IA",
+    "Terms": "Net 60",
+    "Credit_Limit": 115000
+   },
+   {
+    "Customer": "IVESDALE",
+    "Name": "Ivesdale Devices",
+    "Status": "Active",
+    "City": "Sioux Falls",
+    "State": "AZ",
+    "Terms": "Net 45",
+    "Credit_Limit": 45000
+   },
+   {
+    "Customer": "JARROW",
+    "Name": "Jarrow Instruments",
+    "Status": "Active",
+    "City": "Tucson",
+    "State": "IA",
+    "Terms": "Net 60",
+    "Credit_Limit": 55000
+   },
+   {
+    "Customer": "KELBOURN",
+    "Name": "Kelbourne Products",
+    "Status": "Active",
+    "City": "Boise",
+    "State": "IA",
+    "Terms": "Net 60",
+    "Credit_Limit": 20000
+   },
+   {
+    "Customer": "KESTREL",
+    "Name": "Kestrel Instruments",
+    "Status": "Active",
+    "City": "Omaha",
+    "State": "AZ",
+    "Terms": "Net 30",
+    "Credit_Limit": 110000
+   },
+   {
+    "Customer": "LARKFIEL",
+    "Name": "Larkfield Products",
+    "Status": "Active",
+    "City": "Omaha",
+    "State": "NV",
+    "Terms": "Net 45",
+    "Credit_Limit": 85000
+   },
+   {
+    "Customer": "LOMARCK",
+    "Name": "Lomarck Products",
+    "Status": "Active",
+    "City": "Sioux Falls",
+    "State": "WI",
+    "Terms": "Net 60",
+    "Credit_Limit": 75000
+   },
+   {
+    "Customer": "MEROVIA",
+    "Name": "Merovia Robotics",
+    "Status": "Active",
+    "City": "Rochester",
+    "State": "ND",
+    "Terms": "Net 60",
+    "Credit_Limit": 15000
+   },
+   {
+    "Customer": "MONTANA",
+    "Name": "Montana Instruments",
+    "Status": "Active",
+    "City": "Bozeman",
+    "State": "MT",
+    "Terms": "Net 30",
+    "Credit_Limit": 30000
+   },
+   {
+    "Customer": "NORVELL",
+    "Name": "Norvell Devices",
+    "Status": "Active",
+    "City": "Des Moines",
+    "State": "NV",
+    "Terms": "Net 30",
+    "Credit_Limit": 110000
+   },
+   {
+    "Customer": "OAKHURST",
+    "Name": "Oakhurst Products",
+    "Status": "Active",
+    "City": "Reno",
+    "State": "NE",
+    "Terms": "Net 45",
+    "Credit_Limit": 10000
+   },
+   {
+    "Customer": "PELLSTON",
+    "Name": "Pellston Devices",
+    "Status": "Active",
+    "City": "Madison",
+    "State": "SD",
+    "Terms": "Net 45",
+    "Credit_Limit": 95000
+   },
+   {
+    "Customer": "QUINTARA",
+    "Name": "Quintara Products",
+    "Status": "Active",
+    "City": "Des Moines",
+    "State": "AZ",
+    "Terms": "Net 45",
+    "Credit_Limit": 145000
+   },
+   {
+    "Customer": "ROSMERE",
+    "Name": "Rosmere Industries",
+    "Status": "Inactive",
+    "City": "Duluth",
+    "State": "NV",
+    "Terms": "Net 30",
+    "Credit_Limit": 40000
+   },
+   {
+    "Customer": "STANWICK",
+    "Name": "Stanwick Medical",
+    "Status": "Inactive",
+    "City": "Tucson",
+    "State": "MN",
+    "Terms": "Net 60",
+    "Credit_Limit": 5000
+   },
+   {
+    "Customer": "TELLURAN",
+    "Name": "Tellurant Technologies",
+    "Status": "Active",
+    "City": "Sioux Falls",
+    "State": "NV",
+    "Terms": "Net 30",
+    "Credit_Limit": 40000
+   },
+   {
+    "Customer": "TORO",
+    "Name": "Toro",
+    "Status": "Active",
+    "City": "Bloomington",
+    "State": "MN",
+    "Terms": "Net 30",
+    "Credit_Limit": 50000
+   },
+   {
+    "Customer": "ULMARA",
+    "Name": "Ulmara Controls",
+    "Status": "Active",
+    "City": "Boise",
+    "State": "NV",
+    "Terms": "Net 60",
+    "Credit_Limit": 115000
+   },
+   {
+    "Customer": "VARDEN",
+    "Name": "Varden Systems",
+    "Status": "Active",
+    "City": "Rochester",
+    "State": "IA",
+    "Terms": "Net 60",
+    "Credit_Limit": 115000
+   },
+   {
+    "Customer": "WESTBROO",
+    "Name": "Westbrook Devices",
+    "Status": "Active",
+    "City": "Duluth",
+    "State": "IA",
+    "Terms": "Net 30",
+    "Credit_Limit": 95000
+   },
+   {
+    "Customer": "YARDLEY",
+    "Name": "Yardley Technologies",
+    "Status": "Active",
+    "City": "Duluth",
+    "State": "NE",
+    "Terms": "Net 30",
+    "Credit_Limit": 100000
+   },
+   {
+    "Customer": "ZENTRIX",
+    "Name": "Zentrix Robotics",
+    "Status": "Active",
+    "City": "Rochester",
+    "State": "IA",
+    "Terms": "Net 45",
+    "Credit_Limit": 90000
+   }
+  ]
+ },
+ "Vendor": {
+  "pk": "Vendor",
+  "rows": [
+   {
+    "Vendor": "AINSDALE",
+    "Name": "Ainsdale Fasteners",
+    "Status": "Active",
+    "Supplies": "fasteners",
+    "Terms": "Net 45"
+   },
+   {
+    "Vendor": "ARDENT",
+    "Name": "Ardent Services",
+    "Status": "Active",
+    "Supplies": "calibration service",
+    "Terms": "Net 45"
+   },
+   {
+    "Vendor": "BELLCOUR",
+    "Name": "Bellcourt Metals",
+    "Status": "Active",
+    "Supplies": "rod and plate",
+    "Terms": "Net 45"
+   },
+   {
+    "Vendor": "BLASER",
+    "Name": "Blaser",
+    "Status": "Active",
+    "Supplies": "coolant",
+    "Terms": "Net 30"
+   },
+   {
+    "Vendor": "BRACKLEY",
+    "Name": "Brackley Abrasives",
+    "Status": "Active",
+    "Supplies": "abrasive belts and wheels",
+    "Terms": "Net 30"
+   },
+   {
+    "Vendor": "CARROW",
+    "Name": "Carrow Abrasives",
+    "Status": "Active",
+    "Supplies": "abrasive belts and wheels",
+    "Terms": "Net 15"
+   },
+   {
+    "Vendor": "CRESSWEL",
+    "Name": "Cresswell Tooling",
+    "Status": "Active",
+    "Supplies": "carbide inserts",
+    "Terms": "Net 30"
+   },
+   {
+    "Vendor": "DENHOLM",
+    "Name": "Denholm Services",
+    "Status": "Active",
+    "Supplies": "calibration service",
+    "Terms": "Net 15"
+   },
+   {
+    "Vendor": "DRAYCOTT",
+    "Name": "Draycott Steel",
+    "Status": "Active",
+    "Supplies": "steel plate",
+    "Terms": "Net 45"
+   },
+   {
+    "Vendor": "EASTCOTE",
+    "Name": "Eastcote Supply",
+    "Status": "Active",
+    "Supplies": "shop supplies",
+    "Terms": "Net 45"
+   },
+   {
+    "Vendor": "EMBERLY",
+    "Name": "Emberly Plastics",
+    "Status": "Active",
+    "Supplies": "Delrin and nylon rod",
+    "Terms": "Net 15"
+   },
+   {
+    "Vendor": "FARLEIGH",
+    "Name": "Farleigh Abrasives",
+    "Status": "Active",
+    "Supplies": "abrasive belts and wheels",
+    "Terms": "Net 15"
+   },
+   {
+    "Vendor": "FOXLEY",
+    "Name": "Foxley Plastics",
+    "Status": "Active",
+    "Supplies": "Delrin and nylon rod",
+    "Terms": "Net 45"
+   },
+   {
+    "Vendor": "GOSFORD",
+    "Name": "Gosford Supply",
+    "Status": "Active",
+    "Supplies": "shop supplies",
+    "Terms": "Net 45"
+   },
+   {
+    "Vendor": "GRANTON",
+    "Name": "Granton Packaging",
+    "Status": "Active",
+    "Supplies": "boxes and foam",
+    "Terms": "Net 45"
+   },
+   {
+    "Vendor": "HADLEY",
+    "Name": "Hadley Supply",
+    "Status": "Active",
+    "Supplies": "shop supplies",
+    "Terms": "Net 45"
+   },
+   {
+    "Vendor": "HANGSTER",
+    "Name": "Hangsterfer's",
+    "Status": "Active",
+    "Supplies": "coolant",
+    "Terms": "Net 30"
+   },
+   {
+    "Vendor": "HARTWELL",
+    "Name": "Hartwell Staffing",
+    "Status": "Active",
+    "Supplies": "temporary staff",
+    "Terms": "Net 45"
+   },
+   {
+    "Vendor": "HILL",
+    "Name": "HILL",
+    "Status": "Active",
+    "Supplies": "gages and pins",
+    "Terms": "Net 30"
+   },
+   {
+    "Vendor": "HYDMECH",
+    "Name": "Hyd-Mech",
+    "Status": "Active",
+    "Supplies": "saw parts and blades",
+    "Terms": "Net 30"
+   },
+   {
+    "Vendor": "IDDESLEY",
+    "Name": "Iddesley Tooling",
+    "Status": "Active",
+    "Supplies": "carbide inserts",
+    "Terms": "Net 45"
+   },
+   {
+    "Vendor": "INVERLY",
+    "Name": "Inverly Steel",
+    "Status": "Active",
+    "Supplies": "steel plate",
+    "Terms": "Net 30"
+   },
+   {
+    "Vendor": "JESSOP",
+    "Name": "Jessop Services",
+    "Status": "Active",
+    "Supplies": "calibration service",
+    "Terms": "Net 15"
+   },
+   {
+    "Vendor": "JOHNH",
+    "Name": "John Henry Foster",
+    "Status": "Active",
+    "Supplies": "compressor service",
+    "Terms": "Net 30"
+   },
+   {
+    "Vendor": "KENYON",
+    "Name": "Kenyon Metals",
+    "Status": "Active",
+    "Supplies": "rod and plate",
+    "Terms": "Net 45"
+   },
+   {
+    "Vendor": "LOWTHER",
+    "Name": "Lowther Services",
+    "Status": "Active",
+    "Supplies": "calibration service",
+    "Terms": "Net 30"
+   },
+   {
+    "Vendor": "LUDGATE",
+    "Name": "Ludgate Fasteners",
+    "Status": "Active",
+    "Supplies": "fasteners",
+    "Terms": "Net 45"
+   },
+   {
+    "Vendor": "MARLOW",
+    "Name": "Marlow Metals",
+    "Status": "Active",
+    "Supplies": "rod and plate",
+    "Terms": "Net 45"
+   },
+   {
+    "Vendor": "MASTERFL",
+    "Name": "Master Fluid",
+    "Status": "Active",
+    "Supplies": "coolant",
+    "Terms": "Net 30"
+   },
+   {
+    "Vendor": "METALSUP",
+    "Name": "Metal Supply Co",
+    "Status": "Active",
+    "Supplies": "bar stock: 4140, titanium, aluminum",
+    "Terms": "Net 30"
+   },
+   {
+    "Vendor": "MORETON",
+    "Name": "Moreton Staffing",
+    "Status": "Active",
+    "Supplies": "temporary staff",
+    "Terms": "Net 30"
+   },
+   {
+    "Vendor": "NETHERBY",
+    "Name": "Netherby Plastics",
+    "Status": "Active",
+    "Supplies": "Delrin and nylon rod",
+    "Terms": "Net 15"
+   },
+   {
+    "Vendor": "OTTOWAY",
+    "Name": "Ottoway Staffing",
+    "Status": "Active",
+    "Supplies": "temporary staff",
+    "Terms": "Net 45"
+   },
+   {
+    "Vendor": "PENROSE",
+    "Name": "Penrose Steel",
+    "Status": "Active",
+    "Supplies": "steel plate",
+    "Terms": "Net 45"
+   },
+   {
+    "Vendor": "QUARRING",
+    "Name": "Quarrington Abrasives",
+    "Status": "Active",
+    "Supplies": "abrasive belts and wheels",
+    "Terms": "Net 15"
+   },
+   {
+    "Vendor": "RADLEY",
+    "Name": "Radley Supply",
+    "Status": "Active",
+    "Supplies": "shop supplies",
+    "Terms": "Net 30"
+   },
+   {
+    "Vendor": "SEFTON",
+    "Name": "Sefton Fasteners",
+    "Status": "Active",
+    "Supplies": "fasteners",
+    "Terms": "Net 15"
+   },
+   {
+    "Vendor": "STAFFMRK",
+    "Name": "Staffmark",
+    "Status": "Active",
+    "Supplies": "temporary staff",
+    "Terms": "Net 15"
+   },
+   {
+    "Vendor": "THORLEY",
+    "Name": "Thorley Packaging",
+    "Status": "Active",
+    "Supplies": "boxes and foam",
+    "Terms": "Net 30"
+   },
+   {
+    "Vendor": "UPWOOD",
+    "Name": "Upwood Metals",
+    "Status": "Active",
+    "Supplies": "rod and plate",
+    "Terms": "Net 45"
+   },
+   {
+    "Vendor": "VICKERY",
+    "Name": "Vickery Metals",
+    "Status": "Active",
+    "Supplies": "rod and plate",
+    "Terms": "Net 45"
+   },
+   {
+    "Vendor": "WHITLOW",
+    "Name": "Whitlow Tool",
+    "Status": "Active",
+    "Supplies": "end mills and drills",
+    "Terms": "Net 15"
+   },
+   {
+    "Vendor": "YELLAND",
+    "Name": "Yelland Plastics",
+    "Status": "Active",
+    "Supplies": "Delrin and nylon rod",
+    "Terms": "Net 15"
+   }
+  ]
+ },
+ "Work_Center": {
+  "pk": "Work_Center",
+  "rows": [
+   {
+    "Work_Center": "CNC 1",
+    "Description": "Vertical machining center",
+    "Department": "Machining",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "CNC 2",
+    "Description": "Vertical machining center",
+    "Department": "Machining",
+    "Status": "Up",
+    "Status_Note": "Worn spindle bearing — run at reduced speed until replacement bearing installed (ETA ~2026-11-20)"
+   },
+   {
+    "Work_Center": "CNC 24",
+    "Description": "Five-axis machining center",
+    "Department": "Machining",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "CNC 26",
+    "Description": "Vertical mill, pallet changer",
+    "Department": "Machining",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "CNC 27",
+    "Description": "Horizontal mill",
+    "Department": "Machining",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "CNC 28",
+    "Description": "Twin-turret turning center",
+    "Department": "Machining",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "CNC 29",
+    "Description": "Swiss-type lathe",
+    "Department": "Machining",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "CNC 3",
+    "Description": "Horizontal machining center",
+    "Department": "Machining",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "CNC 4",
+    "Description": "Turning center",
+    "Department": "Machining",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "CNC 5",
+    "Description": "Turning center with bar feeder",
+    "Department": "Machining",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "DEBURR",
+    "Description": "Deburr bench",
+    "Department": "Finishing",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "DRILL-A",
+    "Description": "Radial drill press",
+    "Department": "Machining",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "EDM-A",
+    "Description": "Wire EDM",
+    "Department": "Machining",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "FINAL INSP",
+    "Description": "Final inspection",
+    "Department": "Quality",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "GRIND-A",
+    "Description": "Surface grinder",
+    "Department": "Machining",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "HONE",
+    "Description": "Honing station",
+    "Department": "Finishing",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "INSPECT-2",
+    "Description": "In-process inspection, gage bench",
+    "Department": "Quality",
+    "Status": "Down",
+    "Status_Note": "Down until gauge recalibrated"
+   },
+   {
+    "Work_Center": "LASER",
+    "Description": "Laser marker",
+    "Department": "Finishing",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "SAW",
+    "Description": "Hyd-Mech band saw",
+    "Department": "Material",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "SHIPPING",
+    "Description": "Shipping and receiving dock",
+    "Department": "Shipping",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "WASH",
+    "Description": "Parts washer",
+    "Department": "Finishing",
+    "Status": "Up",
+    "Status_Note": null
+   },
+   {
+    "Work_Center": "WELD-A",
+    "Description": "Welding cell",
+    "Department": "Fabrication",
+    "Status": "Up",
+    "Status_Note": null
+   }
+  ]
+ },
+ "Employee": {
+  "pk": "Employee",
+  "rows": [
+   {
+    "Employee": "ABERE",
+    "First_Name": "Esther",
+    "Last_Name": "Abernathy",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Material",
+    "Hire_Date": "2017-10-02",
+    "Pay_Rate": 27.75
+   },
+   {
+    "Employee": "ALEXR",
+    "First_Name": "Alexander",
+    "Last_Name": "Ruiz",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Quality",
+    "Hire_Date": "2019-04-15",
+    "Pay_Rate": 27
+   },
+   {
+    "Employee": "ASHBD",
+    "First_Name": "Dmitri",
+    "Last_Name": "Ashby",
+    "Status": "Active",
+    "Type": "Temp",
+    "Department": "Assembly",
+    "Hire_Date": "2015-04-02",
+    "Pay_Rate": 30.25
+   },
+   {
+    "Employee": "BERGT",
+    "First_Name": "Teresa",
+    "Last_Name": "Bergstrom",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Finishing",
+    "Hire_Date": "2014-10-20",
+    "Pay_Rate": 29.75
+   },
+   {
+    "Employee": "BRAMC",
+    "First_Name": "Curtis",
+    "Last_Name": "Bramwell",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Material",
+    "Hire_Date": "2024-11-20",
+    "Pay_Rate": 23.5
+   },
+   {
+    "Employee": "BRANE",
+    "First_Name": "Elena",
+    "Last_Name": "Brandt",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Finishing",
+    "Hire_Date": "2017-02-22",
+    "Pay_Rate": 30.75
+   },
+   {
+    "Employee": "CARDJ",
+    "First_Name": "Jamal",
+    "Last_Name": "Cardenas",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Office",
+    "Hire_Date": "2025-09-23",
+    "Pay_Rate": null
+   },
+   {
+    "Employee": "CASTC",
+    "First_Name": "Curtis",
+    "Last_Name": "Castellano",
+    "Status": "Active",
+    "Type": "Temp",
+    "Department": "Material",
+    "Hire_Date": "2012-03-23",
+    "Pay_Rate": 33
+   },
+   {
+    "Employee": "COYLL",
+    "First_Name": "Leon",
+    "Last_Name": "Coyle",
+    "Status": "Inactive",
+    "Type": "Regular",
+    "Department": "Sales",
+    "Hire_Date": "2012-11-27",
+    "Pay_Rate": 34.25
+   },
+   {
+    "Employee": "DAHLC",
+    "First_Name": "Carlos",
+    "Last_Name": "Dahlgren",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Sales",
+    "Hire_Date": "2016-02-27",
+    "Pay_Rate": 26.5
+   },
+   {
+    "Employee": "DORSD",
+    "First_Name": "Dana",
+    "Last_Name": "Dorsey",
+    "Status": "Inactive",
+    "Type": "Temp",
+    "Department": "Sales",
+    "Hire_Date": "2010-03-05",
+    "Pay_Rate": 25.75
+   },
+   {
+    "Employee": "ENGSJ",
+    "First_Name": "Jamal",
+    "Last_Name": "Engstrom",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Finishing",
+    "Hire_Date": "2021-11-16",
+    "Pay_Rate": 20.25
+   },
+   {
+    "Employee": "ESPOK",
+    "First_Name": "Keiko",
+    "Last_Name": "Esposito",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Machining",
+    "Hire_Date": "2023-12-23",
+    "Pay_Rate": 20.25
+   },
+   {
+    "Employee": "FAIRY",
+    "First_Name": "Yusuf",
+    "Last_Name": "Fairbanks",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Material",
+    "Hire_Date": "2020-02-16",
+    "Pay_Rate": 25.75
+   },
+   {
+    "Employee": "FRAJ",
+    "First_Name": "John",
+    "Last_Name": "Fraley",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Assembly",
+    "Hire_Date": "2016-09-06",
+    "Pay_Rate": 29.25
+   },
+   {
+    "Employee": "FUENP",
+    "First_Name": "Pavel",
+    "Last_Name": "Fuentes",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Shipping",
+    "Hire_Date": "2014-10-23",
+    "Pay_Rate": 29.25
+   },
+   {
+    "Employee": "GUNDF",
+    "First_Name": "Felix",
+    "Last_Name": "Gundersen",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Machining",
+    "Hire_Date": "2024-12-17",
+    "Pay_Rate": 22.5
+   },
+   {
+    "Employee": "HALVA",
+    "First_Name": "Aaron",
+    "Last_Name": "Halvorsen",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Office",
+    "Hire_Date": "2017-10-20",
+    "Pay_Rate": 19.25
+   },
+   {
+    "Employee": "HARGG",
+    "First_Name": "Grace",
+    "Last_Name": "Hargrove",
+    "Status": "Active",
+    "Type": "Temp",
+    "Department": "Quality",
+    "Hire_Date": "2025-11-13",
+    "Pay_Rate": 21
+   },
+   {
+    "Employee": "IBARE",
+    "First_Name": "Esther",
+    "Last_Name": "Ibarra",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Sales",
+    "Hire_Date": "2021-08-11",
+    "Pay_Rate": 23
+   },
+   {
+    "Employee": "IVERT",
+    "First_Name": "Teresa",
+    "Last_Name": "Iverson",
+    "Status": "Active",
+    "Type": "Temp",
+    "Department": "Sales",
+    "Hire_Date": "2020-12-07",
+    "Pay_Rate": 34
+   },
+   {
+    "Employee": "JABLD",
+    "First_Name": "Dmitri",
+    "Last_Name": "Jablonski",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Quality",
+    "Hire_Date": "2019-11-27",
+    "Pay_Rate": null
+   },
+   {
+    "Employee": "KARLM",
+    "First_Name": "Karl",
+    "Last_Name": "Moberg",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Sales",
+    "Hire_Date": "2012-01-09",
+    "Pay_Rate": null
+   },
+   {
+    "Employee": "KINCH",
+    "First_Name": "Hector",
+    "Last_Name": "Kincaid",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Assembly",
+    "Hire_Date": "2019-08-06",
+    "Pay_Rate": 20.75
+   },
+   {
+    "Employee": "KOWAL",
+    "First_Name": "Leon",
+    "Last_Name": "Kowalczyk",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Office",
+    "Hire_Date": "2010-06-14",
+    "Pay_Rate": null
+   },
+   {
+    "Employee": "LINDU",
+    "First_Name": "Umar",
+    "Last_Name": "Lindgren",
+    "Status": "Active",
+    "Type": "Temp",
+    "Department": "Office",
+    "Hire_Date": "2022-10-19",
+    "Pay_Rate": 27
+   },
+   {
+    "Employee": "LOWB",
+    "First_Name": "Brian",
+    "Last_Name": "Lowe",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Shipping",
+    "Hire_Date": "2020-06-01",
+    "Pay_Rate": 23.5
+   },
+   {
+    "Employee": "LUCASP",
+    "First_Name": "Lucas",
+    "Last_Name": "Petit",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Quality",
+    "Hire_Date": "2021-03-22",
+    "Pay_Rate": 25.75
+   },
+   {
+    "Employee": "MARCD",
+    "First_Name": "Dana",
+    "Last_Name": "Marchetti",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Machining",
+    "Hire_Date": "2016-05-21",
+    "Pay_Rate": 26.5
+   },
+   {
+    "Employee": "MORTW",
+    "First_Name": "Wesley",
+    "Last_Name": "Mortensen",
+    "Status": "Active",
+    "Type": "Temp",
+    "Department": "Machining",
+    "Hire_Date": "2011-08-04",
+    "Pay_Rate": 27.75
+   },
+   {
+    "Employee": "NAKAB",
+    "First_Name": "Beatriz",
+    "Last_Name": "Nakamura",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Quality",
+    "Hire_Date": "2016-03-17",
+    "Pay_Rate": null
+   },
+   {
+    "Employee": "NGDT",
+    "First_Name": "Diep",
+    "Last_Name": "Nguyen",
+    "Status": "Inactive",
+    "Type": "Regular",
+    "Department": "Machining",
+    "Hire_Date": "2014-05-12",
+    "Pay_Rate": 22
+   },
+   {
+    "Employee": "NGUD",
+    "First_Name": "Diep",
+    "Last_Name": "Nguyen",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Machining",
+    "Hire_Date": "2026-08-03",
+    "Pay_Rate": null
+   },
+   {
+    "Employee": "NILSN",
+    "First_Name": "Nathan",
+    "Last_Name": "Nilsen",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Quality",
+    "Hire_Date": "2014-01-02",
+    "Pay_Rate": 20.75
+   },
+   {
+    "Employee": "OKAFO",
+    "First_Name": "Olivia",
+    "Last_Name": "Okafor",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Quality",
+    "Hire_Date": "2017-04-07",
+    "Pay_Rate": 25
+   },
+   {
+    "Employee": "OSTRY",
+    "First_Name": "Yusuf",
+    "Last_Name": "Ostrowski",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Office",
+    "Hire_Date": "2019-10-05",
+    "Pay_Rate": 33.75
+   },
+   {
+    "Employee": "PACHB",
+    "First_Name": "Beatriz",
+    "Last_Name": "Pacheco",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Material",
+    "Hire_Date": "2025-05-05",
+    "Pay_Rate": 22.5
+   },
+   {
+    "Employee": "PETRX",
+    "First_Name": "Ximena",
+    "Last_Name": "Petrakis",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Finishing",
+    "Hire_Date": "2012-10-24",
+    "Pay_Rate": 32
+   },
+   {
+    "Employee": "QUILG",
+    "First_Name": "Grace",
+    "Last_Name": "Quillen",
+    "Status": "Inactive",
+    "Type": "Regular",
+    "Department": "Office",
+    "Hire_Date": "2012-06-26",
+    "Pay_Rate": null
+   },
+   {
+    "Employee": "RASME",
+    "First_Name": "Elena",
+    "Last_Name": "Rasmussen",
+    "Status": "Active",
+    "Type": "Temp",
+    "Department": "Shipping",
+    "Hire_Date": "2018-03-05",
+    "Pay_Rate": 29.5
+   },
+   {
+    "Employee": "REYT",
+    "First_Name": "Tomas",
+    "Last_Name": "Reyes",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Machining",
+    "Hire_Date": "2026-08-24",
+    "Pay_Rate": 20
+   },
+   {
+    "Employee": "ROURM",
+    "First_Name": "Maya",
+    "Last_Name": "Rourke",
+    "Status": "Active",
+    "Type": "Temp",
+    "Department": "Machining",
+    "Hire_Date": "2022-06-10",
+    "Pay_Rate": 29.25
+   },
+   {
+    "Employee": "SALIV",
+    "First_Name": "Valerie",
+    "Last_Name": "Salinas",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Material",
+    "Hire_Date": "2025-02-01",
+    "Pay_Rate": 32.25
+   },
+   {
+    "Employee": "SANDF",
+    "First_Name": "Felix",
+    "Last_Name": "Sandoval",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Assembly",
+    "Hire_Date": "2016-09-22",
+    "Pay_Rate": 22.75
+   },
+   {
+    "Employee": "TANAQ",
+    "First_Name": "Quinn",
+    "Last_Name": "Tanaka",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Assembly",
+    "Hire_Date": "2010-08-18",
+    "Pay_Rate": 19.5
+   },
+   {
+    "Employee": "THORP",
+    "First_Name": "Pavel",
+    "Last_Name": "Thorsen",
+    "Status": "Inactive",
+    "Type": "Regular",
+    "Department": "Assembly",
+    "Hire_Date": "2024-06-27",
+    "Pay_Rate": 27.75
+   },
+   {
+    "Employee": "UNDEX",
+    "First_Name": "Ximena",
+    "Last_Name": "Underwood",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Quality",
+    "Hire_Date": "2017-01-11",
+    "Pay_Rate": 32.5
+   },
+   {
+    "Employee": "VALEN",
+    "First_Name": "Nathan",
+    "Last_Name": "Valenzuela",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Quality",
+    "Hire_Date": "2023-10-26",
+    "Pay_Rate": 19
+   },
+   {
+    "Employee": "VEGM",
+    "First_Name": "Marisol",
+    "Last_Name": "Vega",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Shipping",
+    "Hire_Date": "2017-11-13",
+    "Pay_Rate": 26
+   },
+   {
+    "Employee": "VOSSW",
+    "First_Name": "Wesley",
+    "Last_Name": "Voss",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Shipping",
+    "Hire_Date": "2014-12-10",
+    "Pay_Rate": 29.25
+   },
+   {
+    "Employee": "WEXLO",
+    "First_Name": "Olivia",
+    "Last_Name": "Wexler",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Assembly",
+    "Hire_Date": "2023-01-07",
+    "Pay_Rate": 21.75
+   },
+   {
+    "Employee": "WHITC",
+    "First_Name": "Carlos",
+    "Last_Name": "Whitaker",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Material",
+    "Hire_Date": "2025-06-12",
+    "Pay_Rate": 22
+   },
+   {
+    "Employee": "YAMAA",
+    "First_Name": "Aaron",
+    "Last_Name": "Yamada",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Machining",
+    "Hire_Date": "2020-01-28",
+    "Pay_Rate": 24.75
+   },
+   {
+    "Employee": "ZIELM",
+    "First_Name": "Maya",
+    "Last_Name": "Zielinski",
+    "Status": "Active",
+    "Type": "Regular",
+    "Department": "Office",
+    "Hire_Date": "2015-11-09",
+    "Pay_Rate": 21
+   }
+  ]
+ },
+ "Equipment": {
+  "pk": "Equipment",
+  "rows": [
+   {
+    "Equipment": "ARBOR-PRESS",
+    "Description": "Arbor press",
+    "Location": "Tool crib",
+    "Status": "In service",
+    "Work_Center": "EDM-A"
+   },
+   {
+    "Equipment": "BORE-MIC",
+    "Description": "Bore micrometer set",
+    "Location": "Tool crib",
+    "Status": "In service",
+    "Work_Center": null
+   },
+   {
+    "Equipment": "CHIP-VAC",
+    "Description": "Chip vacuum",
+    "Location": "Machining bay",
+    "Status": "In service",
+    "Work_Center": "CNC 29"
+   },
+   {
+    "Equipment": "COMPARATOR",
+    "Description": "Optical comparator",
+    "Location": "Dock",
+    "Status": "In service",
+    "Work_Center": null
+   },
+   {
+    "Equipment": "ENGINE-HOIST",
+    "Description": "Engine hoist",
+    "Location": "Machining bay",
+    "Status": "In service",
+    "Work_Center": null
+   },
+   {
+    "Equipment": "FL-HYSTER",
+    "Description": "Hyster forklift",
+    "Location": "Warehouse",
+    "Status": "In service",
+    "Work_Center": null
+   },
+   {
+    "Equipment": "FL-TOYOTA",
+    "Description": "Toyota forklift",
+    "Location": "Dock",
+    "Status": "In service",
+    "Work_Center": "SHIPPING"
+   },
+   {
+    "Equipment": "GAGE-PIN-OLD",
+    "Description": "Pin gage set",
+    "Location": "INSPECT-2",
+    "Status": "In service",
+    "Work_Center": "INSPECT-2"
+   },
+   {
+    "Equipment": "HARDNESS",
+    "Description": "Hardness tester",
+    "Location": "Tool crib",
+    "Status": "In service",
+    "Work_Center": null
+   },
+   {
+    "Equipment": "HT-STAND",
+    "Description": "Height stand",
+    "Location": "Machining bay",
+    "Status": "In service",
+    "Work_Center": "CNC 29"
+   },
+   {
+    "Equipment": "LABEL-PRN",
+    "Description": "Label printer",
+    "Location": "Quality lab",
+    "Status": "In service",
+    "Work_Center": null
+   },
+   {
+    "Equipment": "PAL-JACK",
+    "Description": "Pallet jack",
+    "Location": "Tool crib",
+    "Status": "In service",
+    "Work_Center": null
+   },
+   {
+    "Equipment": "PED-GRIND",
+    "Description": "Pedestal grinder",
+    "Location": "Tool crib",
+    "Status": "In service",
+    "Work_Center": null
+   },
+   {
+    "Equipment": "PLAT-SCALE",
+    "Description": "Platform scale",
+    "Location": "Dock",
+    "Status": "In service",
+    "Work_Center": null
+   },
+   {
+    "Equipment": "PRESETTER",
+    "Description": "Tool presetter",
+    "Location": "Tool crib",
+    "Status": "In service",
+    "Work_Center": null
+   },
+   {
+    "Equipment": "SAW-BLADE",
+    "Description": "Band saw blade stock",
+    "Location": "Saw",
+    "Status": "In service",
+    "Work_Center": "SAW"
+   },
+   {
+    "Equipment": "SCISSOR-LIFT",
+    "Description": "Scissor lift",
+    "Location": "Warehouse",
+    "Status": "In service",
+    "Work_Center": "DRILL-A"
+   },
+   {
+    "Equipment": "SURF-PLATE",
+    "Description": "Granite surface plate",
+    "Location": "Dock",
+    "Status": "In service",
+    "Work_Center": "CNC 24"
+   },
+   {
+    "Equipment": "THREAD-RINGS",
+    "Description": "Thread ring set",
+    "Location": "Machining bay",
+    "Status": "In service",
+    "Work_Center": "LASER"
+   },
+   {
+    "Equipment": "TORQUE-WR",
+    "Description": "Torque wrench",
+    "Location": "Warehouse",
+    "Status": "Out of service",
+    "Work_Center": null
+   },
+   {
+    "Equipment": "US-CLEANER",
+    "Description": "Ultrasonic cleaner",
+    "Location": "Dock",
+    "Status": "In service",
+    "Work_Center": null
+   },
+   {
+    "Equipment": "VISE-SET",
+    "Description": "Machine vise set",
+    "Location": "Warehouse",
+    "Status": "In service",
+    "Work_Center": "CNC 28"
+   }
+  ]
+ },
+ "Material": {
+  "pk": "Material",
+  "rows": [
+   {
+    "Material": "4140-BAR-1.25",
+    "Description": "4140 bar 1.25 in",
+    "Type": "Raw",
+    "Customer": null,
+    "Unit_Price": null,
+    "Location": "Rack A"
+   },
+   {
+    "Material": "7075-PLT",
+    "Description": "7075 plate",
+    "Type": "Raw",
+    "Customer": null,
+    "Unit_Price": null,
+    "Location": "Rack D"
+   },
+   {
+    "Material": "AET-BRG-HSG",
+    "Description": "Bearing housing",
+    "Type": "Finished",
+    "Customer": "AETRIUM",
+    "Unit_Price": 32,
+    "Location": null
+   },
+   {
+    "Material": "AL-6061-BAR-2",
+    "Description": "6061 aluminum bar 2 in",
+    "Type": "Raw",
+    "Customer": null,
+    "Unit_Price": null,
+    "Location": "Rack C"
+   },
+   {
+    "Material": "ALT-COU-382",
+    "Description": "Coupler",
+    "Type": "Finished",
+    "Customer": "ALTAVEX",
+    "Unit_Price": 5.51,
+    "Location": null
+   },
+   {
+    "Material": "ASH-CLA-844",
+    "Description": "Clamp jaw",
+    "Type": "Finished",
+    "Customer": "ASHGROVE",
+    "Unit_Price": 27.31,
+    "Location": null
+   },
+   {
+    "Material": "BIR-VAL-676",
+    "Description": "Valve seat",
+    "Type": "Finished",
+    "Customer": "BIRCHMON",
+    "Unit_Price": 13.54,
+    "Location": null
+   },
+   {
+    "Material": "BL-BLANK-100",
+    "Description": "Titanium blank",
+    "Type": "Finished",
+    "Customer": "BRIGHTLINE",
+    "Unit_Price": 41,
+    "Location": null
+   },
+   {
+    "Material": "BR-360-HEX",
+    "Description": "Brass 360 hex",
+    "Type": "Raw",
+    "Customer": null,
+    "Unit_Price": null,
+    "Location": "Rack E"
+   },
+   {
+    "Material": "BRA-PRO-406",
+    "Description": "Probe tip",
+    "Type": "Finished",
+    "Customer": "BRANDELL",
+    "Unit_Price": 15.52,
+    "Location": null
+   },
+   {
+    "Material": "CAL-SPA-414",
+    "Description": "Spacer ring",
+    "Type": "Finished",
+    "Customer": "CALDERON",
+    "Unit_Price": 62.75,
+    "Location": null
+   },
+   {
+    "Material": "COH-SKT-220",
+    "Description": "Socket body",
+    "Type": "Finished",
+    "Customer": "COHU-CA",
+    "Unit_Price": 18.4,
+    "Location": null
+   },
+   {
+    "Material": "CS-1018-PLT",
+    "Description": "1018 steel plate",
+    "Type": "Raw",
+    "Customer": null,
+    "Unit_Price": null,
+    "Location": "Rack E"
+   },
+   {
+    "Material": "CU-110-PLT",
+    "Description": "Copper plate",
+    "Type": "Raw",
+    "Customer": null,
+    "Unit_Price": null,
+    "Location": "Rack E"
+   },
+   {
+    "Material": "DEL-LEN-597",
+    "Description": "Lens cell",
+    "Type": "Finished",
+    "Customer": "DELMORA",
+    "Unit_Price": 54.55,
+    "Location": null
+   },
+   {
+    "Material": "DELRIN-ROD",
+    "Description": "Delrin rod",
+    "Type": "Raw",
+    "Customer": null,
+    "Unit_Price": null,
+    "Location": "Rack E"
+   },
+   {
+    "Material": "DUN-SEN-543",
+    "Description": "Sensor mount",
+    "Type": "Finished",
+    "Customer": "DUNMORE",
+    "Unit_Price": 36.41,
+    "Location": null
+   },
+   {
+    "Material": "ELK-CLA-763",
+    "Description": "Clamp jaw",
+    "Type": "Finished",
+    "Customer": "ELKHORN",
+    "Unit_Price": 56.81,
+    "Location": null
+   },
+   {
+    "Material": "EPP-D98-1-A",
+    "Description": "COPPERHEAD SOCKET BASE",
+    "Type": "Finished",
+    "Customer": "EXATRON",
+    "Unit_Price": 12.75,
+    "Location": null
+   },
+   {
+    "Material": "EPP-D98-2-B",
+    "Description": "COPPERHEAD SOCKET FLOATER",
+    "Type": "Finished",
+    "Customer": "EXATRON",
+    "Unit_Price": 14.2,
+    "Location": null
+   },
+   {
+    "Material": "EVR-IMP-504",
+    "Description": "Impeller",
+    "Type": "Finished",
+    "Customer": "EVRANT",
+    "Unit_Price": 53.3,
+    "Location": null
+   },
+   {
+    "Material": "FAL-SEN-442",
+    "Description": "Sensor mount",
+    "Type": "Finished",
+    "Customer": "FALCREST",
+    "Unit_Price": 23.63,
+    "Location": null
+   },
+   {
+    "Material": "FEN-MAN-728",
+    "Description": "Manifold block",
+    "Type": "Finished",
+    "Customer": "FENWICK",
+    "Unit_Price": 51.31,
+    "Location": null
+   },
+   {
+    "Material": "GAR-HAN-491",
+    "Description": "Handle insert",
+    "Type": "Finished",
+    "Customer": "GARNELL",
+    "Unit_Price": 33.64,
+    "Location": null
+   },
+   {
+    "Material": "GLE-HAN-830",
+    "Description": "Handle insert",
+    "Type": "Finished",
+    "Customer": "GLENFORD",
+    "Unit_Price": 34.7,
+    "Location": null
+   },
+   {
+    "Material": "HAR-IMP-742",
+    "Description": "Impeller",
+    "Type": "Finished",
+    "Customer": "HARLOW",
+    "Unit_Price": 54.7,
+    "Location": null
+   },
+   {
+    "Material": "HOL-CLA-567",
+    "Description": "Clamp jaw",
+    "Type": "Finished",
+    "Customer": "HOLVANE",
+    "Unit_Price": 37.98,
+    "Location": null
+   },
+   {
+    "Material": "IST-NOZ-790",
+    "Description": "Nozzle",
+    "Type": "Finished",
+    "Customer": "ISTRATA",
+    "Unit_Price": 27.86,
+    "Location": null
+   },
+   {
+    "Material": "IVE-PRO-736",
+    "Description": "Probe tip",
+    "Type": "Finished",
+    "Customer": "IVESDALE",
+    "Unit_Price": 11.3,
+    "Location": null
+   },
+   {
+    "Material": "JAR-PRO-745",
+    "Description": "Probe tip",
+    "Type": "Finished",
+    "Customer": "JARROW",
+    "Unit_Price": 13.31,
+    "Location": null
+   },
+   {
+    "Material": "KEL-HAN-553",
+    "Description": "Handle insert",
+    "Type": "Finished",
+    "Customer": "KELBOURN",
+    "Unit_Price": 25.47,
+    "Location": null
+   },
+   {
+    "Material": "KES-IMP-762",
+    "Description": "Impeller",
+    "Type": "Finished",
+    "Customer": "KESTREL",
+    "Unit_Price": 41.98,
+    "Location": null
+   },
+   {
+    "Material": "LAR-VAL-791",
+    "Description": "Valve seat",
+    "Type": "Finished",
+    "Customer": "LARKFIEL",
+    "Unit_Price": 61.15,
+    "Location": null
+   },
+   {
+    "Material": "LOM-COU-587",
+    "Description": "Coupler",
+    "Type": "Finished",
+    "Customer": "LOMARCK",
+    "Unit_Price": 25.54,
+    "Location": null
+   },
+   {
+    "Material": "MER-NOZ-442",
+    "Description": "Nozzle",
+    "Type": "Finished",
+    "Customer": "MEROVIA",
+    "Unit_Price": 37.49,
+    "Location": null
+   },
+   {
+    "Material": "NOR-HAN-592",
+    "Description": "Handle insert",
+    "Type": "Finished",
+    "Customer": "NORVELL",
+    "Unit_Price": 30.69,
+    "Location": null
+   },
+   {
+    "Material": "NYLON-ROD",
+    "Description": "Nylon rod",
+    "Type": "Raw",
+    "Customer": null,
+    "Unit_Price": null,
+    "Location": "Rack D"
+   },
+   {
+    "Material": "OAK-MOT-775",
+    "Description": "Motor flange",
+    "Type": "Finished",
+    "Customer": "OAKHURST",
+    "Unit_Price": 40.19,
+    "Location": null
+   },
+   {
+    "Material": "PEEK-ROD",
+    "Description": "PEEK rod",
+    "Type": "Raw",
+    "Customer": null,
+    "Unit_Price": null,
+    "Location": "Rack F"
+   },
+   {
+    "Material": "PEL-GEA-594",
+    "Description": "Gear hub",
+    "Type": "Finished",
+    "Customer": "PELLSTON",
+    "Unit_Price": 8.58,
+    "Location": null
+   },
+   {
+    "Material": "QUI-BRA-537",
+    "Description": "Bracket",
+    "Type": "Finished",
+    "Customer": "QUINTARA",
+    "Unit_Price": 33.41,
+    "Location": null
+   },
+   {
+    "Material": "ROS-LEN-348",
+    "Description": "Lens cell",
+    "Type": "Finished",
+    "Customer": "ROSMERE",
+    "Unit_Price": 49.98,
+    "Location": null
+   },
+   {
+    "Material": "SS-303-ROD",
+    "Description": "303 stainless rod",
+    "Type": "Raw",
+    "Customer": null,
+    "Unit_Price": null,
+    "Location": "Rack E"
+   },
+   {
+    "Material": "SS-316-ROD",
+    "Description": "316 stainless rod",
+    "Type": "Raw",
+    "Customer": null,
+    "Unit_Price": null,
+    "Location": "Rack E"
+   },
+   {
+    "Material": "STA-BRA-845",
+    "Description": "Bracket",
+    "Type": "Finished",
+    "Customer": "STANWICK",
+    "Unit_Price": 9.24,
+    "Location": null
+   },
+   {
+    "Material": "TEL-HAN-723",
+    "Description": "Handle insert",
+    "Type": "Finished",
+    "Customer": "TELLURAN",
+    "Unit_Price": 19.27,
+    "Location": null
+   },
+   {
+    "Material": "TI-BAR-1",
+    "Description": "Titanium bar 1 in (Brightline)",
+    "Type": "Raw",
+    "Customer": null,
+    "Unit_Price": null,
+    "Location": "Rack C"
+   },
+   {
+    "Material": "TOOL-O1-FLT",
+    "Description": "O1 tool steel flat",
+    "Type": "Raw",
+    "Customer": null,
+    "Unit_Price": null,
+    "Location": "Rack F"
+   },
+   {
+    "Material": "TORO-SHAFT-7",
+    "Description": "Drive shaft",
+    "Type": "Finished",
+    "Customer": "TORO",
+    "Unit_Price": 9.6,
+    "Location": null
+   },
+   {
+    "Material": "ULM-PRO-460",
+    "Description": "Probe tip",
+    "Type": "Finished",
+    "Customer": "ULMARA",
+    "Unit_Price": 23.54,
+    "Location": null
+   },
+   {
+    "Material": "VAR-LEN-649",
+    "Description": "Lens cell",
+    "Type": "Finished",
+    "Customer": "VARDEN",
+    "Unit_Price": 26.01,
+    "Location": null
+   },
+   {
+    "Material": "WES-CLA-430",
+    "Description": "Clamp jaw",
+    "Type": "Finished",
+    "Customer": "WESTBROO",
+    "Unit_Price": 39.35,
+    "Location": null
+   },
+   {
+    "Material": "YAR-SEN-658",
+    "Description": "Sensor mount",
+    "Type": "Finished",
+    "Customer": "YARDLEY",
+    "Unit_Price": 57.85,
+    "Location": null
+   },
+   {
+    "Material": "ZEN-GEA-491",
+    "Description": "Gear hub",
+    "Type": "Finished",
+    "Customer": "ZENTRIX",
+    "Unit_Price": 36.22,
+    "Location": null
+   }
+  ]
+ },
+ "Sales_Order": {
+  "pk": "Sales_Order",
+  "rows": [
+   {
+    "Sales_Order": 51007,
+    "Customer": "TORO",
+    "Customer_PO": "4471",
+    "Order_Date": "2026-10-12",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 51012,
+    "Customer": "EXATRON",
+    "Customer_PO": "78912",
+    "Order_Date": "2026-10-20",
+    "Status": "Shipped"
+   },
+   {
+    "Sales_Order": 51019,
+    "Customer": "BSE",
+    "Customer_PO": "B-22817",
+    "Order_Date": "2026-10-23",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 51031,
+    "Customer": "EXATRON",
+    "Customer_PO": "79140",
+    "Order_Date": "2026-11-02",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 51036,
+    "Customer": "BRIGHTLINE",
+    "Customer_PO": "BLM-4410",
+    "Order_Date": "2026-11-04",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 51040,
+    "Customer": "COHU-CA",
+    "Customer_PO": "CQ-1188",
+    "Order_Date": "2026-11-05",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 52007,
+    "Customer": "ALTAVEX",
+    "Customer_PO": "ALT87745",
+    "Order_Date": "2026-09-17",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 52017,
+    "Customer": "BRANDELL",
+    "Customer_PO": "BRA90099",
+    "Order_Date": "2026-09-28",
+    "Status": "Closed"
+   },
+   {
+    "Sales_Order": 52024,
+    "Customer": "DELMORA",
+    "Customer_PO": "DEL82936",
+    "Order_Date": "2026-08-26",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 52031,
+    "Customer": "EVRANT",
+    "Customer_PO": "EVR87826",
+    "Order_Date": "2026-09-23",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 52039,
+    "Customer": "FALCREST",
+    "Customer_PO": "FAL73498",
+    "Order_Date": "2026-08-09",
+    "Status": "Closed"
+   },
+   {
+    "Sales_Order": 52047,
+    "Customer": "GARNELL",
+    "Customer_PO": "GAR84927",
+    "Order_Date": "2026-09-13",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 52056,
+    "Customer": "HOLVANE",
+    "Customer_PO": "HOL81182",
+    "Order_Date": "2026-09-20",
+    "Status": "Closed"
+   },
+   {
+    "Sales_Order": 52062,
+    "Customer": "ISTRATA",
+    "Customer_PO": "IST81631",
+    "Order_Date": "2026-08-12",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 52068,
+    "Customer": "JARROW",
+    "Customer_PO": "JAR74976",
+    "Order_Date": "2026-09-04",
+    "Status": "Closed"
+   },
+   {
+    "Sales_Order": 52077,
+    "Customer": "KELBOURN",
+    "Customer_PO": "KEL71372",
+    "Order_Date": "2026-09-15",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 52087,
+    "Customer": "LARKFIEL",
+    "Customer_PO": "LAR85965",
+    "Order_Date": "2026-09-26",
+    "Status": "Closed"
+   },
+   {
+    "Sales_Order": 52098,
+    "Customer": "MEROVIA",
+    "Customer_PO": "MER71932",
+    "Order_Date": "2026-11-08",
+    "Status": "Closed"
+   },
+   {
+    "Sales_Order": 52108,
+    "Customer": "NORVELL",
+    "Customer_PO": "NOR84560",
+    "Order_Date": "2026-08-21",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 52119,
+    "Customer": "OAKHURST",
+    "Customer_PO": "OAK79531",
+    "Order_Date": "2026-09-28",
+    "Status": "Closed"
+   },
+   {
+    "Sales_Order": 52123,
+    "Customer": "PELLSTON",
+    "Customer_PO": "PEL68389",
+    "Order_Date": "2026-10-01",
+    "Status": "Closed"
+   },
+   {
+    "Sales_Order": 52126,
+    "Customer": "QUINTARA",
+    "Customer_PO": "QUI70061",
+    "Order_Date": "2026-10-20",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 52129,
+    "Customer": "ROSMERE",
+    "Customer_PO": "ROS75589",
+    "Order_Date": "2026-10-21",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 52138,
+    "Customer": "STANWICK",
+    "Customer_PO": "STA81072",
+    "Order_Date": "2026-10-25",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 52141,
+    "Customer": "TELLURAN",
+    "Customer_PO": "TEL81154",
+    "Order_Date": "2026-09-21",
+    "Status": "Closed"
+   },
+   {
+    "Sales_Order": 52148,
+    "Customer": "ULMARA",
+    "Customer_PO": "ULM64418",
+    "Order_Date": "2026-10-15",
+    "Status": "Closed"
+   },
+   {
+    "Sales_Order": 52154,
+    "Customer": "VARDEN",
+    "Customer_PO": "VAR72377",
+    "Order_Date": "2026-09-18",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 52158,
+    "Customer": "WESTBROO",
+    "Customer_PO": "WES89972",
+    "Order_Date": "2026-09-19",
+    "Status": "Closed"
+   },
+   {
+    "Sales_Order": 52165,
+    "Customer": "YARDLEY",
+    "Customer_PO": "YAR83720",
+    "Order_Date": "2026-09-12",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 52175,
+    "Customer": "ZENTRIX",
+    "Customer_PO": "ZEN88389",
+    "Order_Date": "2026-11-05",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 52181,
+    "Customer": "ASHGROVE",
+    "Customer_PO": "ASH99418",
+    "Order_Date": "2026-09-01",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 52190,
+    "Customer": "BIRCHMON",
+    "Customer_PO": "BIR78045",
+    "Order_Date": "2026-09-21",
+    "Status": "Closed"
+   },
+   {
+    "Sales_Order": 52199,
+    "Customer": "CALDERON",
+    "Customer_PO": "CAL85337",
+    "Order_Date": "2026-08-13",
+    "Status": "Closed"
+   },
+   {
+    "Sales_Order": 52202,
+    "Customer": "DUNMORE",
+    "Customer_PO": "DUN82713",
+    "Order_Date": "2026-10-18",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 52212,
+    "Customer": "ELKHORN",
+    "Customer_PO": "ELK96595",
+    "Order_Date": "2026-09-04",
+    "Status": "Closed"
+   },
+   {
+    "Sales_Order": 52220,
+    "Customer": "FENWICK",
+    "Customer_PO": "FEN90963",
+    "Order_Date": "2026-09-12",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 52224,
+    "Customer": "GLENFORD",
+    "Customer_PO": "GLE85005",
+    "Order_Date": "2026-08-04",
+    "Status": "Closed"
+   },
+   {
+    "Sales_Order": 52227,
+    "Customer": "HARLOW",
+    "Customer_PO": "HAR60548",
+    "Order_Date": "2026-08-15",
+    "Status": "Closed"
+   },
+   {
+    "Sales_Order": 52234,
+    "Customer": "IVESDALE",
+    "Customer_PO": "IVE74182",
+    "Order_Date": "2026-08-29",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 52240,
+    "Customer": "KESTREL",
+    "Customer_PO": "KES79898",
+    "Order_Date": "2026-10-27",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 52250,
+    "Customer": "LOMARCK",
+    "Customer_PO": "LOM64017",
+    "Order_Date": "2026-10-20",
+    "Status": "Open"
+   },
+   {
+    "Sales_Order": 52251,
+    "Customer": "EXATRON",
+    "Customer_PO": "",
+    "Order_Date": "2026-11-10",
+    "Status": "Open"
+   }
+  ]
+ },
+ "Job": {
+  "pk": "Job",
+  "rows": [
+   {
+    "Job": 4471,
+    "Customer": "TORO",
+    "Sales_Order": 51007,
+    "Part_Number": "TORO-SHAFT-7",
+    "Order_Quantity": 300,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 9.6,
+    "Status": "Active",
+    "Promised_Date": "2026-11-24",
+    "Certs_Required": false,
+    "Priority": 5
+   },
+   {
+    "Job": 3260356,
+    "Customer": "EXATRON",
+    "Sales_Order": 51012,
+    "Part_Number": "EPP-D98-1-A",
+    "Order_Quantity": 800,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 12.75,
+    "Status": "Complete",
+    "Promised_Date": "2026-11-12",
+    "Certs_Required": false,
+    "Priority": 3
+   },
+   {
+    "Job": 3260357,
+    "Customer": "EXATRON",
+    "Sales_Order": 51012,
+    "Part_Number": "EPP-D98-2-B",
+    "Order_Quantity": 600,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 14.2,
+    "Status": "Complete",
+    "Promised_Date": "2026-12-12",
+    "Certs_Required": false,
+    "Priority": 3
+   },
+   {
+    "Job": 3260372,
+    "Customer": "BSE",
+    "Sales_Order": 51019,
+    "Part_Number": "AET-BRG-HSG",
+    "Order_Quantity": 120,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 32,
+    "Status": "Active",
+    "Promised_Date": "2026-11-20",
+    "Certs_Required": true,
+    "Priority": 4
+   },
+   {
+    "Job": 3260390,
+    "Customer": "AETRIUM",
+    "Sales_Order": null,
+    "Part_Number": "AET-BRG-HSG",
+    "Order_Quantity": 200,
+    "Shipped_Quantity": 200,
+    "Unit_Price": 32,
+    "Status": "Complete",
+    "Promised_Date": "2026-10-30",
+    "Certs_Required": false,
+    "Priority": 5
+   },
+   {
+    "Job": 3260401,
+    "Customer": "COHU-CA",
+    "Sales_Order": 51040,
+    "Part_Number": "COH-SKT-220",
+    "Order_Quantity": 1000,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 18.4,
+    "Status": "Active",
+    "Promised_Date": "2026-12-15",
+    "Certs_Required": true,
+    "Priority": 5
+   },
+   {
+    "Job": 3260410,
+    "Customer": "EXATRON",
+    "Sales_Order": 51031,
+    "Part_Number": "EPP-D98-2-B",
+    "Order_Quantity": 500,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 14.2,
+    "Status": "Active",
+    "Promised_Date": "2026-12-12",
+    "Certs_Required": false,
+    "Priority": 4
+   },
+   {
+    "Job": 3260455,
+    "Customer": "BRIGHTLINE",
+    "Sales_Order": 51036,
+    "Part_Number": "BL-BLANK-100",
+    "Order_Quantity": 2000,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 41,
+    "Status": "Active",
+    "Promised_Date": "2027-02-26",
+    "Certs_Required": true,
+    "Priority": 5
+   },
+   {
+    "Job": 3261021,
+    "Customer": "GARNELL",
+    "Sales_Order": 52047,
+    "Part_Number": "GAR-HAN-491",
+    "Order_Quantity": 650,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 33.64,
+    "Status": "Active",
+    "Promised_Date": "2027-02-21",
+    "Certs_Required": true,
+    "Priority": 2
+   },
+   {
+    "Job": 3261045,
+    "Customer": "IVESDALE",
+    "Sales_Order": 52234,
+    "Part_Number": "IVE-PRO-736",
+    "Order_Quantity": 1350,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 11.3,
+    "Status": "Active",
+    "Promised_Date": "2026-12-10",
+    "Certs_Required": true,
+    "Priority": 2
+   },
+   {
+    "Job": 3261071,
+    "Customer": "NORVELL",
+    "Sales_Order": 52108,
+    "Part_Number": "NOR-HAN-592",
+    "Order_Quantity": 1150,
+    "Shipped_Quantity": 1150,
+    "Unit_Price": 30.69,
+    "Status": "Complete",
+    "Promised_Date": "2026-12-16",
+    "Certs_Required": true,
+    "Priority": 2
+   },
+   {
+    "Job": 3261095,
+    "Customer": "QUINTARA",
+    "Sales_Order": 52126,
+    "Part_Number": "QUI-BRA-537",
+    "Order_Quantity": 1150,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 33.41,
+    "Status": "Active",
+    "Promised_Date": "2027-03-03",
+    "Certs_Required": true,
+    "Priority": 5
+   },
+   {
+    "Job": 3261105,
+    "Customer": "WESTBROO",
+    "Sales_Order": 52158,
+    "Part_Number": "WES-CLA-430",
+    "Order_Quantity": 1200,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 39.35,
+    "Status": "Active",
+    "Promised_Date": "2027-02-02",
+    "Certs_Required": true,
+    "Priority": 5
+   },
+   {
+    "Job": 3261124,
+    "Customer": "DUNMORE",
+    "Sales_Order": 52202,
+    "Part_Number": "DUN-SEN-543",
+    "Order_Quantity": 650,
+    "Shipped_Quantity": 650,
+    "Unit_Price": 36.41,
+    "Status": "Complete",
+    "Promised_Date": "2027-01-13",
+    "Certs_Required": false,
+    "Priority": 3
+   },
+   {
+    "Job": 3261132,
+    "Customer": "GARNELL",
+    "Sales_Order": 52047,
+    "Part_Number": "GAR-HAN-491",
+    "Order_Quantity": 400,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 33.64,
+    "Status": "Active",
+    "Promised_Date": "2027-01-06",
+    "Certs_Required": false,
+    "Priority": 1
+   },
+   {
+    "Job": 3261154,
+    "Customer": "KELBOURN",
+    "Sales_Order": 52077,
+    "Part_Number": "KEL-HAN-553",
+    "Order_Quantity": 1500,
+    "Shipped_Quantity": 1500,
+    "Unit_Price": 25.47,
+    "Status": "Complete",
+    "Promised_Date": "2026-12-06",
+    "Certs_Required": false,
+    "Priority": 2
+   },
+   {
+    "Job": 3261168,
+    "Customer": "CALDERON",
+    "Sales_Order": 52199,
+    "Part_Number": "CAL-SPA-414",
+    "Order_Quantity": 1100,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 62.75,
+    "Status": "Active",
+    "Promised_Date": "2026-11-22",
+    "Certs_Required": true,
+    "Priority": 4
+   },
+   {
+    "Job": 3261193,
+    "Customer": "IVESDALE",
+    "Sales_Order": 52234,
+    "Part_Number": "IVE-PRO-736",
+    "Order_Quantity": 850,
+    "Shipped_Quantity": 850,
+    "Unit_Price": 11.3,
+    "Status": "Complete",
+    "Promised_Date": "2027-03-05",
+    "Certs_Required": false,
+    "Priority": 3
+   },
+   {
+    "Job": 3261217,
+    "Customer": "BIRCHMON",
+    "Sales_Order": 52190,
+    "Part_Number": "BIR-VAL-676",
+    "Order_Quantity": 200,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 13.54,
+    "Status": "Active",
+    "Promised_Date": "2027-03-01",
+    "Certs_Required": false,
+    "Priority": 2
+   },
+   {
+    "Job": 3261232,
+    "Customer": "KELBOURN",
+    "Sales_Order": null,
+    "Part_Number": "KEL-HAN-553",
+    "Order_Quantity": 50,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 25.47,
+    "Status": "Active",
+    "Promised_Date": "2026-11-15",
+    "Certs_Required": true,
+    "Priority": 3
+   },
+   {
+    "Job": 3261249,
+    "Customer": "ALTAVEX",
+    "Sales_Order": 52007,
+    "Part_Number": "ALT-COU-382",
+    "Order_Quantity": 50,
+    "Shipped_Quantity": 50,
+    "Unit_Price": 5.51,
+    "Status": "Complete",
+    "Promised_Date": "2026-11-20",
+    "Certs_Required": false,
+    "Priority": 2
+   },
+   {
+    "Job": 3261267,
+    "Customer": "DUNMORE",
+    "Sales_Order": 52202,
+    "Part_Number": "DUN-SEN-543",
+    "Order_Quantity": 350,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 36.41,
+    "Status": "Active",
+    "Promised_Date": "2026-12-11",
+    "Certs_Required": false,
+    "Priority": 2
+   },
+   {
+    "Job": 3261292,
+    "Customer": "STANWICK",
+    "Sales_Order": 52138,
+    "Part_Number": "STA-BRA-845",
+    "Order_Quantity": 1050,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 9.24,
+    "Status": "Active",
+    "Promised_Date": "2026-11-23",
+    "Certs_Required": false,
+    "Priority": 2
+   },
+   {
+    "Job": 3261315,
+    "Customer": "GLENFORD",
+    "Sales_Order": 52224,
+    "Part_Number": "GLE-HAN-830",
+    "Order_Quantity": 300,
+    "Shipped_Quantity": 300,
+    "Unit_Price": 34.7,
+    "Status": "Complete",
+    "Promised_Date": "2027-03-08",
+    "Certs_Required": true,
+    "Priority": 5
+   },
+   {
+    "Job": 3261322,
+    "Customer": "TELLURAN",
+    "Sales_Order": 52141,
+    "Part_Number": "TEL-HAN-723",
+    "Order_Quantity": 100,
+    "Shipped_Quantity": 100,
+    "Unit_Price": 19.27,
+    "Status": "Complete",
+    "Promised_Date": "2027-01-31",
+    "Certs_Required": false,
+    "Priority": 3
+   },
+   {
+    "Job": 3261347,
+    "Customer": "ZENTRIX",
+    "Sales_Order": 52175,
+    "Part_Number": "ZEN-GEA-491",
+    "Order_Quantity": 1000,
+    "Shipped_Quantity": 1000,
+    "Unit_Price": 36.22,
+    "Status": "Complete",
+    "Promised_Date": "2026-11-28",
+    "Certs_Required": false,
+    "Priority": 3
+   },
+   {
+    "Job": 3261356,
+    "Customer": "KELBOURN",
+    "Sales_Order": 52077,
+    "Part_Number": "KEL-HAN-553",
+    "Order_Quantity": 900,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 25.47,
+    "Status": "Active",
+    "Promised_Date": "2026-12-30",
+    "Certs_Required": false,
+    "Priority": 3
+   },
+   {
+    "Job": 3261364,
+    "Customer": "VARDEN",
+    "Sales_Order": 52154,
+    "Part_Number": "VAR-LEN-649",
+    "Order_Quantity": 450,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 26.01,
+    "Status": "Active",
+    "Promised_Date": "2026-12-10",
+    "Certs_Required": false,
+    "Priority": 3
+   },
+   {
+    "Job": 3261378,
+    "Customer": "PELLSTON",
+    "Sales_Order": 52123,
+    "Part_Number": "PEL-GEA-594",
+    "Order_Quantity": 150,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 8.58,
+    "Status": "Active",
+    "Promised_Date": "2026-12-02",
+    "Certs_Required": false,
+    "Priority": 3
+   },
+   {
+    "Job": 3261396,
+    "Customer": "FALCREST",
+    "Sales_Order": 52039,
+    "Part_Number": "FAL-SEN-442",
+    "Order_Quantity": 950,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 23.63,
+    "Status": "Active",
+    "Promised_Date": "2026-12-11",
+    "Certs_Required": true,
+    "Priority": 1
+   },
+   {
+    "Job": 3261417,
+    "Customer": "YARDLEY",
+    "Sales_Order": 52165,
+    "Part_Number": "YAR-SEN-658",
+    "Order_Quantity": 1050,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 57.85,
+    "Status": "Active",
+    "Promised_Date": "2026-11-16",
+    "Certs_Required": false,
+    "Priority": 1
+   },
+   {
+    "Job": 3261434,
+    "Customer": "YARDLEY",
+    "Sales_Order": 52165,
+    "Part_Number": "YAR-SEN-658",
+    "Order_Quantity": 300,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 57.85,
+    "Status": "Active",
+    "Promised_Date": "2026-12-08",
+    "Certs_Required": false,
+    "Priority": 3
+   },
+   {
+    "Job": 3261453,
+    "Customer": "OAKHURST",
+    "Sales_Order": 52119,
+    "Part_Number": "OAK-MOT-775",
+    "Order_Quantity": 900,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 40.19,
+    "Status": "Active",
+    "Promised_Date": "2027-02-03",
+    "Certs_Required": false,
+    "Priority": 4
+   },
+   {
+    "Job": 3261476,
+    "Customer": "GARNELL",
+    "Sales_Order": 52047,
+    "Part_Number": "GAR-HAN-491",
+    "Order_Quantity": 1250,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 33.64,
+    "Status": "Active",
+    "Promised_Date": "2027-01-27",
+    "Certs_Required": true,
+    "Priority": 4
+   },
+   {
+    "Job": 3261495,
+    "Customer": "IVESDALE",
+    "Sales_Order": 52234,
+    "Part_Number": "IVE-PRO-736",
+    "Order_Quantity": 1200,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 11.3,
+    "Status": "Active",
+    "Promised_Date": "2027-01-16",
+    "Certs_Required": false,
+    "Priority": 5
+   },
+   {
+    "Job": 3261502,
+    "Customer": "YARDLEY",
+    "Sales_Order": 52165,
+    "Part_Number": "YAR-SEN-658",
+    "Order_Quantity": 150,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 57.85,
+    "Status": "Active",
+    "Promised_Date": "2027-02-07",
+    "Certs_Required": false,
+    "Priority": 4
+   },
+   {
+    "Job": 3261510,
+    "Customer": "PELLSTON",
+    "Sales_Order": 52123,
+    "Part_Number": "PEL-GEA-594",
+    "Order_Quantity": 400,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 8.58,
+    "Status": "Active",
+    "Promised_Date": "2027-02-17",
+    "Certs_Required": false,
+    "Priority": 5
+   },
+   {
+    "Job": 3261519,
+    "Customer": "TELLURAN",
+    "Sales_Order": 52141,
+    "Part_Number": "TEL-HAN-723",
+    "Order_Quantity": 1200,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 19.27,
+    "Status": "Active",
+    "Promised_Date": "2026-11-28",
+    "Certs_Required": false,
+    "Priority": 1
+   },
+   {
+    "Job": 3261539,
+    "Customer": "HOLVANE",
+    "Sales_Order": null,
+    "Part_Number": "HOL-CLA-567",
+    "Order_Quantity": 150,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 37.98,
+    "Status": "Active",
+    "Promised_Date": "2026-11-26",
+    "Certs_Required": false,
+    "Priority": 3
+   },
+   {
+    "Job": 3261558,
+    "Customer": "IVESDALE",
+    "Sales_Order": 52234,
+    "Part_Number": "IVE-PRO-736",
+    "Order_Quantity": 400,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 11.3,
+    "Status": "Active",
+    "Promised_Date": "2027-01-21",
+    "Certs_Required": true,
+    "Priority": 5
+   },
+   {
+    "Job": 3261580,
+    "Customer": "GARNELL",
+    "Sales_Order": 52047,
+    "Part_Number": "GAR-HAN-491",
+    "Order_Quantity": 1100,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 33.64,
+    "Status": "Active",
+    "Promised_Date": "2027-01-27",
+    "Certs_Required": false,
+    "Priority": 4
+   },
+   {
+    "Job": 3261592,
+    "Customer": "OAKHURST",
+    "Sales_Order": 52119,
+    "Part_Number": "OAK-MOT-775",
+    "Order_Quantity": 1050,
+    "Shipped_Quantity": 1050,
+    "Unit_Price": 40.19,
+    "Status": "Complete",
+    "Promised_Date": "2027-02-18",
+    "Certs_Required": false,
+    "Priority": 1
+   },
+   {
+    "Job": 3261618,
+    "Customer": "ELKHORN",
+    "Sales_Order": null,
+    "Part_Number": "ELK-CLA-763",
+    "Order_Quantity": 350,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 56.81,
+    "Status": "Active",
+    "Promised_Date": "2027-03-07",
+    "Certs_Required": false,
+    "Priority": 5
+   },
+   {
+    "Job": 3261626,
+    "Customer": "PELLSTON",
+    "Sales_Order": 52123,
+    "Part_Number": "PEL-GEA-594",
+    "Order_Quantity": 1000,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 8.58,
+    "Status": "Active",
+    "Promised_Date": "2027-01-30",
+    "Certs_Required": false,
+    "Priority": 4
+   },
+   {
+    "Job": 3261639,
+    "Customer": "STANWICK",
+    "Sales_Order": 52138,
+    "Part_Number": "STA-BRA-845",
+    "Order_Quantity": 1150,
+    "Shipped_Quantity": 1150,
+    "Unit_Price": 9.24,
+    "Status": "Complete",
+    "Promised_Date": "2026-11-23",
+    "Certs_Required": true,
+    "Priority": 4
+   },
+   {
+    "Job": 3261659,
+    "Customer": "FENWICK",
+    "Sales_Order": 52220,
+    "Part_Number": "FEN-MAN-728",
+    "Order_Quantity": 300,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 51.31,
+    "Status": "Active",
+    "Promised_Date": "2026-11-15",
+    "Certs_Required": false,
+    "Priority": 5
+   },
+   {
+    "Job": 3261666,
+    "Customer": "OAKHURST",
+    "Sales_Order": 52119,
+    "Part_Number": "OAK-MOT-775",
+    "Order_Quantity": 200,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 40.19,
+    "Status": "Active",
+    "Promised_Date": "2026-11-16",
+    "Certs_Required": false,
+    "Priority": 5
+   },
+   {
+    "Job": 3261692,
+    "Customer": "KESTREL",
+    "Sales_Order": 52240,
+    "Part_Number": "KES-IMP-762",
+    "Order_Quantity": 800,
+    "Shipped_Quantity": 0,
+    "Unit_Price": 41.98,
+    "Status": "Active",
+    "Promised_Date": "2027-02-17",
+    "Certs_Required": true,
+    "Priority": 3
+   }
+  ]
+ },
+ "Job_Operation": {
+  "pk": "Job_Operation",
+  "rows": [
+   {
+    "Job_Operation": 1,
+    "Job": 4471,
+    "Sequence": 10,
+    "Work_Center": "SAW",
+    "Status": "Complete",
+    "Est_Hours": 2
+   },
+   {
+    "Job_Operation": 2,
+    "Job": 4471,
+    "Sequence": 20,
+    "Work_Center": "CNC 4",
+    "Status": "Active",
+    "Est_Hours": 9
+   },
+   {
+    "Job_Operation": 3,
+    "Job": 4471,
+    "Sequence": 30,
+    "Work_Center": "FINAL INSP",
+    "Status": "Open",
+    "Est_Hours": 2
+   },
+   {
+    "Job_Operation": 4,
+    "Job": 3260356,
+    "Sequence": 10,
+    "Work_Center": "CNC 5",
+    "Status": "Complete",
+    "Est_Hours": 14
+   },
+   {
+    "Job_Operation": 5,
+    "Job": 3260356,
+    "Sequence": 20,
+    "Work_Center": "INSPECT-2",
+    "Status": "Active",
+    "Est_Hours": 4
+   },
+   {
+    "Job_Operation": 6,
+    "Job": 3260356,
+    "Sequence": 30,
+    "Work_Center": "FINAL INSP",
+    "Status": "Open",
+    "Est_Hours": 3
+   },
+   {
+    "Job_Operation": 7,
+    "Job": 3260357,
+    "Sequence": 10,
+    "Work_Center": "CNC 5",
+    "Status": "Complete",
+    "Est_Hours": 11
+   },
+   {
+    "Job_Operation": 8,
+    "Job": 3260357,
+    "Sequence": 20,
+    "Work_Center": "INSPECT-2",
+    "Status": "Complete",
+    "Est_Hours": 3
+   },
+   {
+    "Job_Operation": 9,
+    "Job": 3260357,
+    "Sequence": 30,
+    "Work_Center": "FINAL INSP",
+    "Status": "Active",
+    "Est_Hours": 3
+   },
+   {
+    "Job_Operation": 10,
+    "Job": 3260372,
+    "Sequence": 10,
+    "Work_Center": "CNC 1",
+    "Status": "Active",
+    "Est_Hours": 16
+   },
+   {
+    "Job_Operation": 11,
+    "Job": 3260372,
+    "Sequence": 20,
+    "Work_Center": "DEBURR",
+    "Status": "Open",
+    "Est_Hours": 3
+   },
+   {
+    "Job_Operation": 12,
+    "Job": 3260410,
+    "Sequence": 10,
+    "Work_Center": "CNC 5",
+    "Status": "Open",
+    "Est_Hours": 8
+   },
+   {
+    "Job_Operation": 13,
+    "Job": 3260410,
+    "Sequence": 20,
+    "Work_Center": "INSPECT-2",
+    "Status": "Open",
+    "Est_Hours": 3
+   },
+   {
+    "Job_Operation": 14,
+    "Job": 3260455,
+    "Sequence": 10,
+    "Work_Center": "SAW",
+    "Status": "Open",
+    "Est_Hours": 6
+   },
+   {
+    "Job_Operation": 15,
+    "Job": 3260455,
+    "Sequence": 20,
+    "Work_Center": "CNC 3",
+    "Status": "Open",
+    "Est_Hours": 40
+   },
+   {
+    "Job_Operation": 101,
+    "Job": 3261021,
+    "Sequence": 10,
+    "Work_Center": "LASER",
+    "Status": "Complete",
+    "Est_Hours": 9
+   },
+   {
+    "Job_Operation": 102,
+    "Job": 3261045,
+    "Sequence": 10,
+    "Work_Center": "WELD-A",
+    "Status": "Open",
+    "Est_Hours": 6
+   },
+   {
+    "Job_Operation": 103,
+    "Job": 3261095,
+    "Sequence": 10,
+    "Work_Center": "CNC 26",
+    "Status": "Complete",
+    "Est_Hours": 10
+   },
+   {
+    "Job_Operation": 104,
+    "Job": 3261105,
+    "Sequence": 10,
+    "Work_Center": "LASER",
+    "Status": "Active",
+    "Est_Hours": 1
+   },
+   {
+    "Job_Operation": 105,
+    "Job": 3261132,
+    "Sequence": 10,
+    "Work_Center": "DRILL-A",
+    "Status": "Open",
+    "Est_Hours": 25
+   },
+   {
+    "Job_Operation": 106,
+    "Job": 3261168,
+    "Sequence": 10,
+    "Work_Center": "WELD-A",
+    "Status": "Open",
+    "Est_Hours": 29
+   },
+   {
+    "Job_Operation": 107,
+    "Job": 3261217,
+    "Sequence": 10,
+    "Work_Center": "CNC 27",
+    "Status": "Complete",
+    "Est_Hours": 5
+   },
+   {
+    "Job_Operation": 108,
+    "Job": 3261232,
+    "Sequence": 10,
+    "Work_Center": "CNC 28",
+    "Status": "Active",
+    "Est_Hours": 14
+   },
+   {
+    "Job_Operation": 109,
+    "Job": 3261267,
+    "Sequence": 10,
+    "Work_Center": "CNC 26",
+    "Status": "Active",
+    "Est_Hours": 4
+   },
+   {
+    "Job_Operation": 110,
+    "Job": 3261292,
+    "Sequence": 10,
+    "Work_Center": "CNC 27",
+    "Status": "Complete",
+    "Est_Hours": 23
+   },
+   {
+    "Job_Operation": 111,
+    "Job": 3261356,
+    "Sequence": 10,
+    "Work_Center": "LASER",
+    "Status": "Open",
+    "Est_Hours": 15
+   },
+   {
+    "Job_Operation": 112,
+    "Job": 3261364,
+    "Sequence": 10,
+    "Work_Center": "DRILL-A",
+    "Status": "Active",
+    "Est_Hours": 19
+   },
+   {
+    "Job_Operation": 113,
+    "Job": 3261378,
+    "Sequence": 10,
+    "Work_Center": "WASH",
+    "Status": "Active",
+    "Est_Hours": 10
+   },
+   {
+    "Job_Operation": 114,
+    "Job": 3261396,
+    "Sequence": 10,
+    "Work_Center": "GRIND-A",
+    "Status": "Complete",
+    "Est_Hours": 2
+   },
+   {
+    "Job_Operation": 115,
+    "Job": 3261417,
+    "Sequence": 10,
+    "Work_Center": "CNC 27",
+    "Status": "Complete",
+    "Est_Hours": 14
+   },
+   {
+    "Job_Operation": 116,
+    "Job": 3261434,
+    "Sequence": 10,
+    "Work_Center": "CNC 29",
+    "Status": "Complete",
+    "Est_Hours": 8
+   },
+   {
+    "Job_Operation": 117,
+    "Job": 3261453,
+    "Sequence": 10,
+    "Work_Center": "EDM-A",
+    "Status": "Open",
+    "Est_Hours": 8
+   },
+   {
+    "Job_Operation": 118,
+    "Job": 3261476,
+    "Sequence": 10,
+    "Work_Center": "CNC 26",
+    "Status": "Complete",
+    "Est_Hours": 28
+   },
+   {
+    "Job_Operation": 119,
+    "Job": 3261495,
+    "Sequence": 10,
+    "Work_Center": "WASH",
+    "Status": "Active",
+    "Est_Hours": 15
+   },
+   {
+    "Job_Operation": 120,
+    "Job": 3261502,
+    "Sequence": 10,
+    "Work_Center": "DRILL-A",
+    "Status": "Open",
+    "Est_Hours": 11
+   }
+  ]
+ },
+ "Time_Punch": {
+  "pk": "Time_Punch",
+  "rows": [
+   {
+    "Time_Punch": 1,
+    "Employee": "NGUD",
+    "Job": 3260356,
+    "Work_Center": "CNC 5",
+    "Punch_In": "2026-11-03T06:58:00",
+    "Punch_Out": "2026-11-03T15:31:00"
+   },
+   {
+    "Time_Punch": 2,
+    "Employee": "REYT",
+    "Job": 4471,
+    "Work_Center": "CNC 4",
+    "Punch_In": "2026-11-03T07:02:00",
+    "Punch_Out": "2026-11-03T15:30:00"
+   },
+   {
+    "Time_Punch": 3,
+    "Employee": "LUCASP",
+    "Job": 3260356,
+    "Work_Center": "INSPECT-2",
+    "Punch_In": "2026-11-03T07:00:00",
+    "Punch_Out": "2026-11-03T15:30:00"
+   },
+   {
+    "Time_Punch": 4,
+    "Employee": "NGUD",
+    "Job": 3260357,
+    "Work_Center": "CNC 5",
+    "Punch_In": "2026-11-04T06:55:00",
+    "Punch_Out": "2026-11-04T15:29:00"
+   },
+   {
+    "Time_Punch": 5,
+    "Employee": "VEGM",
+    "Job": null,
+    "Work_Center": "SHIPPING",
+    "Punch_In": "2026-11-04T07:00:00",
+    "Punch_Out": "2026-11-04T15:30:00"
+   },
+   {
+    "Time_Punch": 101,
+    "Employee": "LINDU",
+    "Job": 3261021,
+    "Work_Center": "LASER",
+    "Punch_In": "2026-11-10T07:00:00",
+    "Punch_Out": "2026-11-10T15:30:00"
+   },
+   {
+    "Time_Punch": 102,
+    "Employee": "SANDF",
+    "Job": 3261045,
+    "Work_Center": "WELD-A",
+    "Punch_In": "2026-11-13T07:00:00",
+    "Punch_Out": "2026-11-13T15:30:00"
+   },
+   {
+    "Time_Punch": 103,
+    "Employee": "PACHB",
+    "Job": 3261095,
+    "Work_Center": "CNC 26",
+    "Punch_In": "2026-11-10T07:00:00",
+    "Punch_Out": "2026-11-10T15:30:00"
+   },
+   {
+    "Time_Punch": 104,
+    "Employee": "SALIV",
+    "Job": 3261105,
+    "Work_Center": "LASER",
+    "Punch_In": "2026-11-11T07:00:00",
+    "Punch_Out": "2026-11-11T15:30:00"
+   },
+   {
+    "Time_Punch": 105,
+    "Employee": "IVERT",
+    "Job": 3261132,
+    "Work_Center": "DRILL-A",
+    "Punch_In": "2026-11-10T07:00:00",
+    "Punch_Out": "2026-11-10T15:30:00"
+   }
+  ]
+ },
+ "Purchase_Order": {
+  "pk": "Purchase_Order",
+  "rows": [
+   {
+    "Purchase_Order": 1,
+    "Vendor": "HILL",
+    "Description": "Pin gage set, replacement for INSPECT-2",
+    "Order_Date": "2026-10-28",
+    "Status": "Received",
+    "Amount": 612
+   },
+   {
+    "Purchase_Order": 2,
+    "Vendor": "METALSUP",
+    "Description": "Titanium bar for Brightline blanks",
+    "Order_Date": "2026-11-05",
+    "Status": "Open",
+    "Amount": 8800
+   },
+   {
+    "Purchase_Order": 3,
+    "Vendor": "METALSUP",
+    "Description": "4140 bar 1.25 in for Exatron repeat order",
+    "Order_Date": "2026-11-10",
+    "Status": "Open",
+    "Amount": null
+   },
+   {
+    "Purchase_Order": 4,
+    "Vendor": "HYDMECH",
+    "Description": "Three saw blades for the Hyd-Mech band saw",
+    "Order_Date": "2026-11-23",
+    "Status": "Open",
+    "Amount": null
+   },
+   {
+    "Purchase_Order": 101,
+    "Vendor": "ARDENT",
+    "Description": "Calibration service, height stand",
+    "Order_Date": "2026-08-05",
+    "Status": "Received",
+    "Amount": 947
+   },
+   {
+    "Purchase_Order": 102,
+    "Vendor": "BELLCOUR",
+    "Description": "Abrasive belts",
+    "Order_Date": "2026-08-18",
+    "Status": "Open",
+    "Amount": 6774
+   },
+   {
+    "Purchase_Order": 103,
+    "Vendor": "CRESSWEL",
+    "Description": "Inserts for the turning centers",
+    "Order_Date": "2026-08-29",
+    "Status": "Open",
+    "Amount": 649
+   },
+   {
+    "Purchase_Order": 104,
+    "Vendor": "DRAYCOTT",
+    "Description": "Abrasive belts",
+    "Order_Date": "2026-08-27",
+    "Status": "Received",
+    "Amount": 5570
+   },
+   {
+    "Purchase_Order": 105,
+    "Vendor": "EMBERLY",
+    "Description": "Abrasive belts",
+    "Order_Date": "2026-10-13",
+    "Status": "Open",
+    "Amount": 4750
+   },
+   {
+    "Purchase_Order": 106,
+    "Vendor": "FOXLEY",
+    "Description": "Carbide cutters",
+    "Order_Date": "2026-10-05",
+    "Status": "Received",
+    "Amount": 5974
+   },
+   {
+    "Purchase_Order": 107,
+    "Vendor": "GRANTON",
+    "Description": "Calibration service, height stand",
+    "Order_Date": "2026-08-10",
+    "Status": "Open",
+    "Amount": 1060
+   },
+   {
+    "Purchase_Order": 108,
+    "Vendor": "HADLEY",
+    "Description": "Drill set",
+    "Order_Date": "2026-08-15",
+    "Status": "Received",
+    "Amount": 158
+   },
+   {
+    "Purchase_Order": 109,
+    "Vendor": "INVERLY",
+    "Description": "Carbide cutters",
+    "Order_Date": "2026-09-15",
+    "Status": "Received",
+    "Amount": 700
+   },
+   {
+    "Purchase_Order": 110,
+    "Vendor": "JESSOP",
+    "Description": "Shipping boxes and foam",
+    "Order_Date": "2026-09-29",
+    "Status": "Open",
+    "Amount": 2902
+   },
+   {
+    "Purchase_Order": 111,
+    "Vendor": "LUDGATE",
+    "Description": "Delrin rod restock",
+    "Order_Date": "2026-08-03",
+    "Status": "Received",
+    "Amount": 3823
+   },
+   {
+    "Purchase_Order": 112,
+    "Vendor": "MORETON",
+    "Description": "Inserts for the turning centers",
+    "Order_Date": "2026-09-07",
+    "Status": "Open",
+    "Amount": 1765
+   },
+   {
+    "Purchase_Order": 113,
+    "Vendor": "NETHERBY",
+    "Description": "Carbide cutters",
+    "Order_Date": "2026-08-18",
+    "Status": "Received",
+    "Amount": 5991
+   },
+   {
+    "Purchase_Order": 114,
+    "Vendor": "OTTOWAY",
+    "Description": "Temporary staff, packing",
+    "Order_Date": "2026-11-02",
+    "Status": "Received",
+    "Amount": 8445
+   },
+   {
+    "Purchase_Order": 115,
+    "Vendor": "PENROSE",
+    "Description": "Inserts for the turning centers",
+    "Order_Date": "2026-11-15",
+    "Status": "Received",
+    "Amount": 3694
+   },
+   {
+    "Purchase_Order": 116,
+    "Vendor": "QUARRING",
+    "Description": "Hex fasteners",
+    "Order_Date": "2026-09-19",
+    "Status": "Received",
+    "Amount": 3824
+   },
+   {
+    "Purchase_Order": 117,
+    "Vendor": "RADLEY",
+    "Description": "Shipping boxes and foam",
+    "Order_Date": "2026-10-05",
+    "Status": "Received",
+    "Amount": 5660
+   },
+   {
+    "Purchase_Order": 118,
+    "Vendor": "SEFTON",
+    "Description": "Shipping boxes and foam",
+    "Order_Date": "2026-10-02",
+    "Status": "Received",
+    "Amount": 4784
+   },
+   {
+    "Purchase_Order": 119,
+    "Vendor": "THORLEY",
+    "Description": "Abrasive belts",
+    "Order_Date": "2026-08-01",
+    "Status": "Open",
+    "Amount": 6932
+   },
+   {
+    "Purchase_Order": 120,
+    "Vendor": "UPWOOD",
+    "Description": "Stainless rod restock",
+    "Order_Date": "2026-10-29",
+    "Status": "Open",
+    "Amount": 6954
+   },
+   {
+    "Purchase_Order": 121,
+    "Vendor": "VICKERY",
+    "Description": "Shipping boxes and foam",
+    "Order_Date": "2026-08-16",
+    "Status": "Received",
+    "Amount": 5835
+   },
+   {
+    "Purchase_Order": 122,
+    "Vendor": "WHITLOW",
+    "Description": "Safety glasses and gloves",
+    "Order_Date": "2026-08-26",
+    "Status": "Received",
+    "Amount": 2556
+   },
+   {
+    "Purchase_Order": 123,
+    "Vendor": "YELLAND",
+    "Description": "Abrasive belts",
+    "Order_Date": "2026-09-12",
+    "Status": "Received",
+    "Amount": 3747
+   },
+   {
+    "Purchase_Order": 124,
+    "Vendor": "AINSDALE",
+    "Description": "Abrasive belts",
+    "Order_Date": "2026-08-10",
+    "Status": "Open",
+    "Amount": 4900
+   },
+   {
+    "Purchase_Order": 125,
+    "Vendor": "BRACKLEY",
+    "Description": "Brass hex restock",
+    "Order_Date": "2026-10-03",
+    "Status": "Open",
+    "Amount": 4556
+   },
+   {
+    "Purchase_Order": 126,
+    "Vendor": "CARROW",
+    "Description": "Stainless rod restock",
+    "Order_Date": "2026-10-19",
+    "Status": "Received",
+    "Amount": 4812
+   },
+   {
+    "Purchase_Order": 127,
+    "Vendor": "DENHOLM",
+    "Description": "Inserts for the turning centers",
+    "Order_Date": "2026-08-09",
+    "Status": "Open",
+    "Amount": 6299
+   },
+   {
+    "Purchase_Order": 128,
+    "Vendor": "EASTCOTE",
+    "Description": "Stainless rod restock",
+    "Order_Date": "2026-09-06",
+    "Status": "Received",
+    "Amount": 5596
+   },
+   {
+    "Purchase_Order": 129,
+    "Vendor": "FARLEIGH",
+    "Description": "Inserts for the turning centers",
+    "Order_Date": "2026-08-15",
+    "Status": "Received",
+    "Amount": 2780
+   },
+   {
+    "Purchase_Order": 130,
+    "Vendor": "GOSFORD",
+    "Description": "Drill set",
+    "Order_Date": "2026-11-04",
+    "Status": "Received",
+    "Amount": 8866
+   }
+  ]
+ },
+ "Maintenance": {
+  "pk": "Maintenance",
+  "rows": [
+   {
+    "Maintenance": 1,
+    "Equipment": null,
+    "Work_Center": "CNC 2",
+    "Opened": "2026-10-27",
+    "Description": "Diagnosed: worn spindle bearing, not the warm-up routine. Grinding heard at low RPM by Diep Nguyen. Replacement bearing ordered from the machine builder, about 10 days out (~2026-11-20). Run CNC 2 at reduced speed until the bearing is replaced.",
+    "Status": "Open"
+   },
+   {
+    "Maintenance": 2,
+    "Equipment": "FL-HYSTER",
+    "Work_Center": null,
+    "Opened": "2026-09-14",
+    "Description": "Annual inspection",
+    "Status": "Closed"
+   },
+   {
+    "Maintenance": 3,
+    "Equipment": "SAW-BLADE",
+    "Work_Center": null,
+    "Opened": "2026-11-01",
+    "Description": "Swapped Hyd-Mech saw blade; old blade returned to Breskund for resharpening",
+    "Status": "Closed"
+   },
+   {
+    "Maintenance": 4,
+    "Equipment": "GAGE-PIN-OLD",
+    "Work_Center": "INSPECT-2",
+    "Opened": "2026-11-08",
+    "Description": "Old pin gauge set (GAGE-PIN-OLD) retired; new HILL pin gage set in use at INSPECT-2 as of 2026-11-08.",
+    "Status": "Closed"
+   },
+   {
+    "Maintenance": 5,
+    "Equipment": null,
+    "Work_Center": "CNC 1",
+    "Opened": "2026-11-09",
+    "Description": "Coolant concentration read 4 percent, below the 6 to 8 percent target. Topped up and rechecked at 7 percent.",
+    "Status": "Closed"
+   },
+   {
+    "Maintenance": 6,
+    "Equipment": "FL-TOYOTA",
+    "Work_Center": "SHIPPING",
+    "Opened": "2026-11-09",
+    "Description": "Near miss at the dock: forklift backed up without the beeper working. Nobody hurt. Beeper tagged out until maintenance replaces it.",
+    "Status": "Open"
+   },
+   {
+    "Maintenance": 7,
+    "Equipment": null,
+    "Work_Center": null,
+    "Opened": "2026-11-17",
+    "Description": "The forklift has a slow leak in the front left tire.",
+    "Status": "Open"
+   },
+   {
+    "Maintenance": 8,
+    "Equipment": null,
+    "Work_Center": null,
+    "Opened": "2026-11-26",
+    "Description": "Break room coffee maker quit again.",
+    "Status": "Open"
+   },
+   {
+    "Maintenance": 101,
+    "Equipment": "HT-STAND",
+    "Work_Center": null,
+    "Opened": "2026-09-22",
+    "Description": "Calibration overdue",
+    "Status": "Closed"
+   },
+   {
+    "Maintenance": 102,
+    "Equipment": "THREAD-RINGS",
+    "Work_Center": null,
+    "Opened": "2026-09-20",
+    "Description": "Hydraulic seep",
+    "Status": "Closed"
+   },
+   {
+    "Maintenance": 103,
+    "Equipment": "PRESETTER",
+    "Work_Center": null,
+    "Opened": "2026-09-03",
+    "Description": "Display flickers",
+    "Status": "Open"
+   },
+   {
+    "Maintenance": 104,
+    "Equipment": "ARBOR-PRESS",
+    "Work_Center": null,
+    "Opened": "2026-08-19",
+    "Description": "Load test",
+    "Status": "Open"
+   },
+   {
+    "Maintenance": 105,
+    "Equipment": "CHIP-VAC",
+    "Work_Center": null,
+    "Opened": "2026-09-29",
+    "Description": "Filter element replaced",
+    "Status": "Open"
+   }
+  ]
+ }
+}
