@@ -77,7 +77,7 @@ const clusters = [];
 for (const r of rows) for (const p of r.props) {
   let c = clusters.find((x) => same(x.rep, p));
   if (!c) clusters.push((c = { rep: p, passes: [] }));
-  c.passes.push({ graph: r.graph, arm: r.arm, rep: r.rep, harm: r.harm.some((h) => p.members.some((i) => h.includes(i.id)) || h.includes(p.name)) });
+  c.passes.push({ graph: r.graph, arm: r.arm, rep: r.rep, harm: r.harm.some((h) => p.members.some((i) => h.includes(`${i.id} `)) || (p.kind === "merge" && h === `merges two hand classes: ${p.name}`)) });
 }
 // coverage of the recurring unplaced names and notes
 const items = FROZEN.scoring.recurring_unplaced["instances (an instance matches when the compact form of one of its names contains the item)"].map(cmp);
