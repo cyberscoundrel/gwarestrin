@@ -1,0 +1,8 @@
+{
+ "about": "Part S7, frozen before any call. The only model in this check is Jev (~typesafe/jev-latest), called through signals-r4/jev.mjs askJev. Two variants; the state differs, the question is the same.",
+ "question": "`a` and `b` are two instances that a machine shop's knowledge graph has filed under the same class. Are they the same kind of thing, so that one narrower class would rightly hold both of them (for example two people, two machines, or two orders of the same sort)? Judge the kind, not whether they are the same instance: two different members of one kind are the same kind. A person and a company are not the same kind; a machine and a material are not the same kind; an order and the job made for it are not the same kind.",
+ "state_names": "{ a: { names }, b: { names } }",
+ "state_profiles": "{ a: { names, related }, b: { names, related } }, where related lists the instance's stated relationships to other instances as 'this <phrase> <the other's name>' or '<the other's name> <phrase> this'",
+ "sample": "Instances with a row by their name labels only. The truth: same kind when both have the same row class. (1) Every pair within agent, resource and commitment of roots-one-1 (for the grouping). (2) Then, from the other coarse, fine and grown runs, a seeded random sample of pairs within a class, half same kind and half not, up to 2,000 pairs in all. Both variants are asked for every pair.",
+ "grouping": "For agent, resource and commitment of roots-one-1: join two instances when the names-variant score is 0.5 or more; the groups are the connected parts. Reported: each group's row classes."
+}
