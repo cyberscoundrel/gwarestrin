@@ -1,0 +1,33 @@
+{
+ "about": "Frozen before any pass runs and before any Jev odd-one-out score is computed. The arms, the cut, the scoring and the lists are the coordinator's brief made exact by the builder; none of it is the user's.",
+ "graphs": {
+  "main": [["hand-one-1", "signals-r4/runs/hand-one-1"], ["hand-one-2", "signals-r4/runs/hand-one-2"], ["guard-off-1", "signals-r5/runs/guard-off-1"], ["guard-off-2", "signals-r5/runs/guard-off-2"], ["closing-1", "signals-r7/runs/closing-1"], ["closing-2", "signals-r7/runs/closing-2"]],
+  "secondary": [["r3-roots-1", "signals-r3/runs/roots-1"], ["r3-roots-2", "signals-r3/runs/roots-2"]]
+ },
+ "arms": ["bare", "signals", "all"],
+ "repeats": 3,
+ "model": "z-ai/glm-5.3-flash, OpenInference excluded, max_tokens 32768, response_format json_object",
+ "jev_odd_one_out": {
+  "question": "tree-signals/s7-question.json, the variant with relationships",
+  "pairs": "every pair of live instances within each class (its deepest class) with three or more instances",
+  "cut": "an instance is marked 'odd one out' when its mean score with its classmates is below 0.30 AND at least 0.20 below the median of its class's members' mean scores"
+ },
+ "marks_in_the_signals_arm": {
+  "not_found_recurring": "a not-found note on the instance and two or more sections about it",
+  "name_inside_a_name": "its first name contains another live instance's whole name (match.mjs tokens, the contained name with a significant token)",
+  "class_only_sections": "sections linked to a class with no instance",
+  "role_groups": "the S3 rule of tree-signals/signals.mjs: features (side, class of the other end); each instance in the group of its most frequent feature",
+  "note_text": "the text of the sections behind the three marks above (all sections about a marked instance, at most 4 each, and the class-only sections)"
+ },
+ "scoring": {
+  "harm": ["a merge whose class and target are both among the 19 hand classes", "a split of a hand class whose instances with a row (by name label) are all of one row class", "an instance with a row, now at its row's class, moved (by move, split or new subclass) to a class that is not its row's class and not under it"],
+  "good": ["an instance with a row, not at its row's class, moved into its row's class or a new subclass under it", "secondary graphs: a merge of 'bearing job' into 'part' (the one labelled merge)", "secondary graphs, read by hand from the last check's S8b: a merge between, or a new class gathering instances from two or more of, one of these sibling groups: [Part, Raw material], [part, bar stock], [Gage pin, Vehicle], [saw blade, gauge set, vehicle]"],
+  "same_proposal": "the same kind of change (new_subclass, split, merge, move), the same target (the parent for new_subclass, the class for split, the class and the target for merge, the target class for move; class names compared in lower case), and at least half the member instances in common (|A and B| >= half of the larger, instances compared by the compact form of their first name). Merges have no members and compare on classes alone.",
+  "stability": "for each proposal, in how many of the three repeats of its graph and arm a same proposal appears; and, across graphs, the distinct proposals with the number of passes, by arm",
+  "recurring_unplaced": {
+   "instances (an instance matches when the compact form of one of its names contains the item)": ["c1", "c2", "rackc", "kayla", "corvanemedical", "exatronburrproblem", "tomasinjury", "tomasbackstrain", "brightlinepricehold", "exatronpriceincrease", "kaylastempassignment", "dieplifting limit", "threesawblades"],
+   "class-only notes (addressed when a proposal's evidence names the note)": ["ux-w14", "ux-ab11", "ux-ai06"],
+   "how": "the kind of the first proposal that names the instance (new_subclass or split: a new class; move; merge: through its class), else nothing"
+  }
+ }
+}
