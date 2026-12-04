@@ -1,0 +1,2221 @@
+{
+ "passes": {
+  "1": {
+   "usable": true,
+   "problems": [],
+   "load": {
+    "turns": 5,
+    "stopped": null,
+    "reads": 18,
+    "describe_calls": 6,
+    "tokens_in": 26233,
+    "tokens_out": 12160,
+    "seconds": 45
+   },
+   "classes": [
+    {
+     "name": "employee",
+     "parents": [
+      "agent"
+     ],
+     "members_are": "People on the shop's payroll — machinists, inspectors, shippers — with department, hire date and pay rate.",
+     "tables": [
+      "dbo_Employee"
+     ],
+     "populate": true,
+     "why": "A shop's workforce is small, stable master data; every time punch and job charges labor to one, so employees are worth hoisting."
+    },
+    {
+     "name": "trading_partner",
+     "parents": [
+      "agent"
+     ],
+     "members_are": "Companies the shop trades with: customers it sells machined parts to and vendors it buys stock, tooling and services from.",
+     "tables": [
+      "dbo_Customer",
+      "dbo_Vendor"
+     ],
+     "populate": true,
+     "why": "The customer and vendor rosters are small, slowly changing master data that every order, job and part number references."
+    },
+    {
+     "name": "work_center",
+     "parents": [
+      "resource"
+     ],
+     "members_are": "Stations on the shop floor that production routes through — CNC mills and lathes, saw, deburr, inspection benches, shipping dock — grouped by department.",
+     "tables": [
+      "dbo_Work_Center"
+     ],
+     "populate": true,
+     "why": "A shop floor has a handful of stations; naturally finite, and every operation, punch and maintenance ticket names one."
+    },
+    {
+     "name": "equipment",
+     "parents": [
+      "resource"
+     ],
+     "members_are": "Individual pieces of shop equipment and tooling — forklifts, the band-saw blade, the pin gage set — each optionally stationed in a work center.",
+     "tables": [
+      "dbo_Equipment"
+     ],
+     "populate": true,
+     "why": "Discrete assets a shop owns a few of; naturally finite, and maintenance tickets target them."
+    },
+    {
+     "name": "inventory_item",
+     "parents": [
+      "resource"
+     ],
+     "members_are": "Anything the shop stocks or catalogues that jobs consume or produce; abstract parent for raw stock and finished part numbers, which dbo_Material splits by Type.",
+     "tables": [],
+     "populate": false,
+     "why": "Abstract parent — members are exactly the raw materials and finished parts below, so it has no instances of its own."
+    },
+    {
+     "name": "raw_material",
+     "parents": [
+      "inventory_item"
+     ],
+     "members_are": "Raw stock the shop buys and keeps in racks — 4140 and aluminum bar, titanium bar — that jobs consume.",
+     "tables": [
+      "dbo_Material"
+     ],
+     "populate": true,
+     "why": "Stock types are a small catalog — a few grades and sizes — not one row per purchase; the same table's finished rows belong to finished_part."
+    },
+    {
+     "name": "finished_part",
+     "parents": [
+      "inventory_item"
+     ],
+     "members_are": "Part numbers the shop makes and sells — each tied to a customer with a unit price; what jobs produce and sales orders buy.",
+     "tables": [
+      "dbo_Material"
+     ],
+     "populate": true,
+     "why": "The part-number catalog is small master data; it grows only when the shop takes on a new part, not with every transaction."
+    },
+    {
+     "name": "order",
+     "parents": [
+      "commitment"
+     ],
+     "members_are": "A commercial order for goods between the shop and a trading partner; abstract parent of sales and purchase orders.",
+     "tables": [],
+     "populate": false,
+     "why": "Abstract parent — members are exactly the sales and purchase orders below."
+    },
+    {
+     "name": "sales_order",
+     "parents": [
+      "order"
+     ],
+     "members_are": "Orders customers place with the shop, each carrying the customer's own PO number and an order date.",
+     "tables": [
+      "dbo_Sales_Order"
+     ],
+     "populate": false,
+     "why": "Grows with every customer order — one row per transaction."
+    },
+    {
+     "name": "purchase_order",
+     "parents": [
+      "order"
+     ],
+     "members_are": "Orders the shop places with vendors for stock, tooling and services.",
+     "tables": [
+      "dbo_Purchase_Order"
+     ],
+     "populate": false,
+     "why": "Grows with every buying event."
+    },
+    {
+     "name": "production_job",
+     "parents": [
+      "commitment"
+     ],
+     "members_are": "The shop's internal job to make a quantity of one part for a customer by a promised date, flowing from a sales order line.",
+     "tables": [
+      "dbo_Job"
+     ],
+     "populate": false,
+     "why": "One per sales-order line — grows with every sale."
+    },
+    {
+     "name": "job_operation",
+     "parents": [
+      "commitment"
+     ],
+     "members_are": "A single routing step of a production job — estimated hours of work at one work center, sequenced and statused.",
+     "tables": [
+      "dbo_Job_Operation"
+     ],
+     "populate": false,
+     "why": "Several steps per job — grows with every job opened."
+    },
+    {
+     "name": "maintenance_ticket",
+     "parents": [
+      "commitment"
+     ],
+     "members_are": "A ticket to service or repair a work center or a piece of equipment, from spindle warm-up complaints to annual forklift inspections.",
+     "tables": [
+      "dbo_Maintenance"
+     ],
+     "populate": false,
+     "why": "Accumulates over time as problems arise and inspections come due."
+    },
+    {
+     "name": "time_punch",
+     "parents": [
+      "action"
+     ],
+     "members_are": "An employee's clock-in/out pair — an act of working a period at a work center, usually charged to a job.",
+     "tables": [
+      "dbo_Time_Punch"
+     ],
+     "populate": false,
+     "why": "A few per employee per day — unbounded transaction data."
+    }
+   ],
+   "cover": {
+    "agent": "given",
+    "commitment": "given",
+    "event": "given",
+    "resource": "given",
+    "decision": "given",
+    "action": "given",
+    "Organization": "trading_partner (by its table)",
+    "Customer": "trading_partner (by its table)",
+    "Vendor": "trading_partner (by its table)",
+    "Employee": "employee (by name)",
+    "Job": "production_job (by name)",
+    "Job Operation": "job_operation (by name)",
+    "Sales Order": "sales_order (by name)",
+    "Purchase Order": "purchase_order (by name)",
+    "Maintenance Issue": "maintenance_ticket (by name)",
+    "Time Punch": "time_punch (by name)",
+    "Equipment": "equipment (by name)",
+    "Material": "raw_material (by name)",
+    "Work Center": "work_center (by name)"
+   },
+   "no_counterpart": [
+    "inventory_item (under resource; no source): Anything the shop stocks or catalogues that jobs consume or produce; abstract parent for raw stock and finished part numbers, which dbo_Material splits by Type.",
+    "finished_part (under inventory_item; dbo_Material): Part numbers the shop makes and sells — each tied to a customer with a unit price; what jobs produce and sales orders buy.",
+    "order (under commitment; no source): A commercial order for goods between the shop and a trading partner; abstract parent of sales and purchase orders."
+   ],
+   "tables_without_class_answer": [],
+   "tables_indicated_by_no_class": [],
+   "table_shaped_a": [
+    {
+     "name": "employee",
+     "words": [
+      "employee",
+      "hire date",
+      "pay rate",
+      "department"
+     ]
+    },
+    {
+     "name": "work_center",
+     "words": [
+      "work center",
+      "department"
+     ]
+    },
+    {
+     "name": "equipment",
+     "words": [
+      "equipment",
+      "work center"
+     ]
+    },
+    {
+     "name": "inventory_item",
+     "words": [
+      "material",
+      "dbo"
+     ]
+    },
+    {
+     "name": "raw_material",
+     "words": [
+      "material"
+     ]
+    },
+    {
+     "name": "finished_part",
+     "words": [
+      "customer",
+      "unit price"
+     ]
+    },
+    {
+     "name": "sales_order",
+     "words": [
+      "sales order",
+      "customer",
+      "order date"
+     ]
+    },
+    {
+     "name": "purchase_order",
+     "words": [
+      "purchase order"
+     ]
+    },
+    {
+     "name": "production_job",
+     "words": [
+      "job",
+      "customer",
+      "sales order",
+      "promised date"
+     ]
+    },
+    {
+     "name": "job_operation",
+     "words": [
+      "job",
+      "job operation",
+      "work center"
+     ]
+    },
+    {
+     "name": "maintenance_ticket",
+     "words": [
+      "maintenance",
+      "work center",
+      "equipment"
+     ]
+    },
+    {
+     "name": "time_punch",
+     "words": [
+      "time punch",
+      "work center",
+      "employee",
+      "job"
+     ]
+    }
+   ],
+   "table_shaped_b": [],
+   "marks": {
+    "dbo_Customer": [
+     {
+      "class": "trading_partner",
+      "populate": true,
+      "why": "The customer and vendor rosters are small, slowly changing master data that every order, job and part number references."
+     }
+    ],
+    "dbo_Vendor": [
+     {
+      "class": "trading_partner",
+      "populate": true,
+      "why": "The customer and vendor rosters are small, slowly changing master data that every order, job and part number references."
+     }
+    ],
+    "dbo_Work_Center": [
+     {
+      "class": "work_center",
+      "populate": true,
+      "why": "A shop floor has a handful of stations; naturally finite, and every operation, punch and maintenance ticket names one."
+     }
+    ],
+    "dbo_Employee": [
+     {
+      "class": "employee",
+      "populate": true,
+      "why": "A shop's workforce is small, stable master data; every time punch and job charges labor to one, so employees are worth hoisting."
+     }
+    ],
+    "dbo_Equipment": [
+     {
+      "class": "equipment",
+      "populate": true,
+      "why": "Discrete assets a shop owns a few of; naturally finite, and maintenance tickets target them."
+     }
+    ],
+    "dbo_Material": [
+     {
+      "class": "raw_material",
+      "populate": true,
+      "why": "Stock types are a small catalog — a few grades and sizes — not one row per purchase; the same table's finished rows belong to finished_part."
+     },
+     {
+      "class": "finished_part",
+      "populate": true,
+      "why": "The part-number catalog is small master data; it grows only when the shop takes on a new part, not with every transaction."
+     }
+    ],
+    "dbo_Sales_Order": [
+     {
+      "class": "sales_order",
+      "populate": false,
+      "why": "Grows with every customer order — one row per transaction."
+     }
+    ],
+    "dbo_Job": [
+     {
+      "class": "production_job",
+      "populate": false,
+      "why": "One per sales-order line — grows with every sale."
+     }
+    ],
+    "dbo_Job_Operation": [
+     {
+      "class": "job_operation",
+      "populate": false,
+      "why": "Several steps per job — grows with every job opened."
+     }
+    ],
+    "dbo_Time_Punch": [
+     {
+      "class": "time_punch",
+      "populate": false,
+      "why": "A few per employee per day — unbounded transaction data."
+     }
+    ],
+    "dbo_Purchase_Order": [
+     {
+      "class": "purchase_order",
+      "populate": false,
+      "why": "Grows with every buying event."
+     }
+    ],
+    "dbo_Maintenance": [
+     {
+      "class": "maintenance_ticket",
+      "populate": false,
+      "why": "Accumulates over time as problems arise and inspections come due."
+     }
+    ]
+   },
+   "verdicts": {
+    "dbo_Customer": "yes (reported)",
+    "dbo_Vendor": "yes (reported)",
+    "dbo_Work_Center": "right (yes)",
+    "dbo_Employee": "right (yes)",
+    "dbo_Equipment": "right (yes)",
+    "dbo_Material": "yes (reported)",
+    "dbo_Sales_Order": "right (no)",
+    "dbo_Job": "right (no)",
+    "dbo_Job_Operation": "right (no)",
+    "dbo_Time_Punch": "right (no)",
+    "dbo_Purchase_Order": "right (no)",
+    "dbo_Maintenance": "right (no)"
+   },
+   "exploration": [
+    {
+     "class": "employee",
+     "tables": [
+      "dbo_Employee"
+     ],
+     "rows": 9,
+     "instances": 9,
+     "missing": [],
+     "invented": [],
+     "outside_its_tables": [],
+     "doubled": [],
+     "wrong_key": [],
+     "notes": 9,
+     "notes_flagged_by_code": [
+      "Diep Nguyen: NGUD | Diep Nguyen (Employee id NGDT) is an inactive regular employee in the Machining department, hired 2014-05-12, pay rate 22; distinct from the active Diep Nguyen NGUD.",
+      "Diep Nguyen: NGDT | Diep Nguyen (Employee id NGUD) is an active regular employee in the Machining department, hired 2026-08-03; the row shows no pay rate; distinct from the inactive Diep Nguyen NGDT."
+     ],
+     "relationships": [],
+     "turns": 4,
+     "stopped": null,
+     "calls": 19,
+     "tokens_in": 9142,
+     "tokens_out": 19380,
+     "seconds": 77,
+     "failed": false
+    },
+    {
+     "class": "trading_partner",
+     "tables": [
+      "dbo_Customer",
+      "dbo_Vendor"
+     ],
+     "rows": 15,
+     "instances": 15,
+     "missing": [],
+     "invented": [],
+     "outside_its_tables": [],
+     "doubled": [],
+     "wrong_key": [],
+     "notes": 15,
+     "notes_flagged_by_code": [],
+     "relationships": [],
+     "turns": 5,
+     "stopped": null,
+     "calls": 33,
+     "tokens_in": 13051,
+     "tokens_out": 1389,
+     "seconds": 5,
+     "failed": false
+    },
+    {
+     "class": "work_center",
+     "tables": [
+      "dbo_Work_Center"
+     ],
+     "rows": 10,
+     "instances": 10,
+     "missing": [],
+     "invented": [],
+     "outside_its_tables": [],
+     "doubled": [],
+     "wrong_key": [],
+     "notes": 10,
+     "notes_flagged_by_code": [
+      "CNC 3: 1, 2 | CNC 3 is a horizontal machining center in the Machining department, status Up with no status note; distinguishes it from the vertical machining centers CNC 1 and CNC 2.",
+      "INSPECT-2: FINAL | INSPECT-2 is the in-process inspection gage bench in the Quality department, status Up with no status note; distinguishes it from the final inspection station FINAL INSP."
+     ],
+     "relationships": [],
+     "turns": 5,
+     "stopped": null,
+     "calls": 22,
+     "tokens_in": 10752,
+     "tokens_out": 888,
+     "seconds": 5,
+     "failed": false
+    },
+    {
+     "class": "equipment",
+     "tables": [
+      "dbo_Equipment"
+     ],
+     "rows": 4,
+     "instances": 4,
+     "missing": [],
+     "invented": [],
+     "outside_its_tables": [],
+     "doubled": [],
+     "wrong_key": [],
+     "notes": 4,
+     "notes_flagged_by_code": [],
+     "relationships": [],
+     "turns": 5,
+     "stopped": null,
+     "calls": 10,
+     "tokens_in": 9149,
+     "tokens_out": 1180,
+     "seconds": 11,
+     "failed": false
+    },
+    {
+     "class": "raw_material",
+     "tables": [
+      "dbo_Material"
+     ],
+     "rows": 9,
+     "instances": 3,
+     "missing": [
+      "material:bl-blank-100",
+      "material:coh-skt-220",
+      "material:aet-brg-hsg",
+      "material:epp-d98-1-a",
+      "material:epp-d98-2-b",
+      "material:toro-shaft-7"
+     ],
+     "invented": [],
+     "outside_its_tables": [],
+     "doubled": [],
+     "wrong_key": [],
+     "notes": 3,
+     "notes_flagged_by_code": [],
+     "relationships": [],
+     "turns": 5,
+     "stopped": null,
+     "calls": 8,
+     "tokens_in": 8880,
+     "tokens_out": 497,
+     "seconds": 4,
+     "failed": false
+    },
+    {
+     "class": "finished_part",
+     "tables": [
+      "dbo_Material"
+     ],
+     "rows": 9,
+     "instances": 6,
+     "missing": [
+      "material:4140-bar-1.25",
+      "material:al-6061-bar-2",
+      "material:ti-bar-1"
+     ],
+     "invented": [],
+     "outside_its_tables": [],
+     "doubled": [],
+     "wrong_key": [],
+     "notes": 6,
+     "notes_flagged_by_code": [
+      "COH-SKT-220: 1840 | Finished part COH-SKT-220, a socket body made for customer COHU-CA at a unit price of 18.40. No rack location on file.",
+      "EPP-D98-1-A: EPP-D98-2-B | Finished part EPP-D98-1-A, the COPPERHEAD SOCKET BASE made for customer EXATRON at a unit price of 12.75. It carries no rack location; the Copperhead floater EPP-D98-2-B is its companion part in the s",
+      "EPP-D98-2-B: 1420, EPP-D98-1-A | Finished part EPP-D98-2-B, the COPPERHEAD SOCKET FLOATER made for customer EXATRON at a unit price of 14.20. It has no rack location and shares the Copperhead socket line with EPP-D98-1-A.",
+      "TORO-SHAFT-7: 960 | Finished part TORO-SHAFT-7, a drive shaft made for customer TORO at a unit price of 9.60. No rack location is recorded for it."
+     ],
+     "relationships": [],
+     "turns": 5,
+     "stopped": null,
+     "calls": 14,
+     "tokens_in": 10085,
+     "tokens_out": 965,
+     "seconds": 5,
+     "failed": false
+    }
+   ],
+   "note_reads": [
+    {
+     "pass": 1,
+     "class": "trading_partner",
+     "instance": "i1",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 1,
+     "class": "trading_partner",
+     "instance": "i2",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 1,
+     "class": "work_center",
+     "instance": "i16",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 1,
+     "class": "work_center",
+     "instance": "i17",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 1,
+     "class": "raw_material",
+     "instance": "i26",
+     "only_the_row": false,
+     "why": "adds 'Stock the shop buys and stores; jobs consume it', a general statement not in the row"
+    },
+    {
+     "pass": 1,
+     "class": "raw_material",
+     "instance": "i27",
+     "only_the_row": false,
+     "why": "the same general sentence"
+    },
+    {
+     "pass": 1,
+     "class": "finished_part",
+     "instance": "i29",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 1,
+     "class": "finished_part",
+     "instance": "i30",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 1,
+     "class": "equipment",
+     "instance": "i35",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 1,
+     "class": "equipment",
+     "instance": "i36",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 1,
+     "class": "employee",
+     "instance": "i39",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 1,
+     "class": "employee",
+     "instance": "i40",
+     "only_the_row": true,
+     "why": ""
+    }
+   ]
+  },
+  "2": {
+   "usable": true,
+   "problems": [],
+   "load": {
+    "turns": 6,
+    "stopped": null,
+    "reads": 22,
+    "describe_calls": 9,
+    "tokens_in": 34250,
+    "tokens_out": 18128,
+    "seconds": 68
+   },
+   "classes": [
+    {
+     "name": "employee",
+     "parents": [
+      "agent"
+     ],
+     "members_are": "The shop's employees, one node per person working at the shop, regardless of how many pay records the payroll carries.",
+     "tables": [
+      "dbo_Employee"
+     ],
+     "populate": true,
+     "why": "Employees are naturally finite — a small roster — and every one of them has come in through the building door, so it is useful to hoist each person into the graph rather than payroll row after payroll row."
+    },
+    {
+     "name": "customer",
+     "parents": [
+      "agent"
+     ],
+     "members_are": "One node per company or person the shop sells to, merging their customer record and their sales orders into a single commercial identity.",
+     "tables": [
+      "dbo_Customer",
+      "dbo_Sales_Order"
+     ],
+     "populate": true,
+     "why": "Naturally finite — a handful of trading partners — and useful to hoist so every order and job in the graph has a counterparty to attach to."
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "agent"
+     ],
+     "members_are": "One node per company or person the shop buys from, whatever they supply — raw stock, coolant, machine service, or temporary staff.",
+     "tables": [
+      "dbo_Vendor",
+      "dbo_Purchase_Order"
+     ],
+     "populate": true,
+     "why": "Naturally finite — the shop buys from only a handful of vendors — and useful to hoist so purchases and maintenance commitments have a counterparty to attach to."
+    },
+    {
+     "name": "work_center",
+     "parents": [
+      "resource"
+     ],
+     "members_are": "One node per station the shop keeps as a stage its jobs can run through, counting the skill a shop has for doing its work — 'In-process inspection, gage bench' — as much as the machine or bench that does it.",
+     "tables": [
+      "dbo_Work_Center",
+      "dbo_Job_Operation"
+     ],
+     "populate": true,
+     "why": "Naturally finite — a shop of this size has a couple dozen stations — and useful to hoist so jobs and equipment have something stable to refer to."
+    },
+    {
+     "name": "machine",
+     "parents": [
+      "work_center"
+     ],
+     "members_are": "Machines and other equipment that run the work — forklifts, saws, gage sets, machining centers.",
+     "tables": [
+      "dbo_Equipment",
+      "dbo_Work_Center"
+     ],
+     "populate": true,
+     "why": "Naturally finite — a small shop has only a handful — and useful to hoist so each one is a stable reference for the machines themselves, the jobs that run on them, and the maintenance tickets they need."
+    },
+    {
+     "name": "raw_material",
+     "parents": [
+      "resource"
+     ],
+     "members_are": "Raw bar stock and other bulk material waiting to be cut, per the material records whose Type is Raw.",
+     "tables": [
+      "dbo_Material",
+      "dbo_Purchase_Order"
+     ],
+     "populate": true,
+     "why": "Naturally finite — a small catalogue — and useful to hoist so purchase orders and jobs that consume it have something to point at."
+    },
+    {
+     "name": "finished_part",
+     "parents": [
+      "resource"
+     ],
+     "members_are": "Finished parts produced by the shop's jobs and held under a customer's name, per the material records whose Type is Finished.",
+     "tables": [
+      "dbo_Material",
+      "dbo_Job"
+     ],
+     "populate": true,
+     "why": "Naturally finite — a small catalogue — and useful to hoist so sales orders, jobs, and shipments have something to point at."
+    },
+    {
+     "name": "production_job",
+     "parents": [
+      "commitment"
+     ],
+     "members_are": "One production job the shop takes on per job record, converting raw material into finished part against a promised date for a customer.",
+     "tables": [
+      "dbo_Job",
+      "dbo_Time_Punch"
+     ],
+     "populate": true,
+     "why": "Each is a real obligation with a customer, a quantity, and a promised date, and each breaks into its own operation record — the right level of detail for the graph, unlike the clock-punch records that note them."
+    },
+    {
+     "name": "maintenance_work",
+     "parents": [
+      "commitment"
+     ],
+     "members_are": "The shop's promise to service the machines and equipment it owns — repair, service, or inspect — per the maintenance table's records.",
+     "tables": [
+      "dbo_Maintenance"
+     ],
+     "populate": true,
+     "why": "Naturally finite — only a couple open at a time — and useful to hoist each one as a real obligation with a machine to service and a status to track."
+    },
+    {
+     "name": "material_receipt",
+     "parents": [
+      "commitment"
+     ],
+     "members_are": "The vendor's promise to deliver the material the shop buys — raw stock or equipment — per the purchase order records.",
+     "tables": [
+      "dbo_Purchase_Order"
+     ],
+     "populate": true,
+     "why": "Each is a real obligation with a vendor, a price, and a status, and there are few enough at a time to be useful in the graph."
+    }
+   ],
+   "cover": {
+    "agent": "given",
+    "commitment": "given",
+    "event": "given",
+    "resource": "given",
+    "decision": "given",
+    "action": "given",
+    "Organization": null,
+    "Customer": "customer (by name)",
+    "Vendor": "vendor (by name)",
+    "Employee": "employee (by name)",
+    "Job": "production_job (by name)",
+    "Job Operation": "work_center (by its table)",
+    "Sales Order": "customer (by its table)",
+    "Purchase Order": "vendor, raw_material, material_receipt (by its table)",
+    "Maintenance Issue": "maintenance_work (by its table)",
+    "Time Punch": "production_job (by its table)",
+    "Equipment": "machine (by its table)",
+    "Material": "raw_material (by name)",
+    "Work Center": "work_center, machine (by name)"
+   },
+   "no_counterpart": [
+    "finished_part (under resource; dbo_Material, dbo_Job): Finished parts produced by the shop's jobs and held under a customer's name, per the material records whose Type is Finished."
+   ],
+   "tables_without_class_answer": [
+    {
+     "oracle": "production",
+     "table": "dbo_Job_Operation",
+     "why": "The ERP's bookkeeping of stage numbers, statuses, and estimated hours for a job — no independent class is called for, only the parent production_job class it belongs to."
+    },
+    {
+     "oracle": "trade",
+     "table": "dbo_Sales_Order",
+     "why": "Backs the production_job class alongside dbo_Job — the same commitment read from the selling side — rather than a class of its own."
+    }
+   ],
+   "tables_indicated_by_no_class": [],
+   "table_shaped_a": [
+    {
+     "name": "employee",
+     "words": [
+      "employee",
+      "records"
+     ]
+    },
+    {
+     "name": "customer",
+     "words": [
+      "customer",
+      "record"
+     ]
+    },
+    {
+     "name": "vendor",
+     "words": [
+      "vendor"
+     ]
+    },
+    {
+     "name": "work_center",
+     "words": [
+      "work center"
+     ]
+    },
+    {
+     "name": "machine",
+     "words": [
+      "equipment"
+     ]
+    },
+    {
+     "name": "raw_material",
+     "words": [
+      "material",
+      "records"
+     ]
+    },
+    {
+     "name": "finished_part",
+     "words": [
+      "customer",
+      "material",
+      "records"
+     ]
+    },
+    {
+     "name": "production_job",
+     "words": [
+      "job",
+      "customer",
+      "material",
+      "promised date",
+      "record"
+     ]
+    },
+    {
+     "name": "maintenance_work",
+     "words": [
+      "maintenance",
+      "equipment",
+      "records",
+      "table"
+     ]
+    },
+    {
+     "name": "material_receipt",
+     "words": [
+      "material",
+      "vendor",
+      "equipment",
+      "purchase order",
+      "records"
+     ]
+    }
+   ],
+   "table_shaped_b": [
+    {
+     "pass": 2,
+     "name": "raw_material",
+     "table_shaped": true,
+     "reason": "'per the material records whose Type is Raw': defined by the records"
+    },
+    {
+     "pass": 2,
+     "name": "finished_part",
+     "table_shaped": true,
+     "reason": "'per the material records whose Type is Finished'"
+    },
+    {
+     "pass": 2,
+     "name": "maintenance_work",
+     "table_shaped": true,
+     "reason": "'per the maintenance table's records'"
+    },
+    {
+     "pass": 2,
+     "name": "material_receipt",
+     "table_shaped": true,
+     "reason": "'per the purchase order records'"
+    },
+    {
+     "pass": 2,
+     "name": "production_job",
+     "table_shaped": true,
+     "reason": "'one production job the shop takes on per job record'"
+    }
+   ],
+   "marks": {
+    "dbo_Customer": [
+     {
+      "class": "customer",
+      "populate": true,
+      "why": "Naturally finite — a handful of trading partners — and useful to hoist so every order and job in the graph has a counterparty to attach to."
+     }
+    ],
+    "dbo_Vendor": [
+     {
+      "class": "vendor",
+      "populate": true,
+      "why": "Naturally finite — the shop buys from only a handful of vendors — and useful to hoist so purchases and maintenance commitments have a counterparty to attach to."
+     }
+    ],
+    "dbo_Work_Center": [
+     {
+      "class": "work_center",
+      "populate": true,
+      "why": "Naturally finite — a shop of this size has a couple dozen stations — and useful to hoist so jobs and equipment have something stable to refer to."
+     },
+     {
+      "class": "machine",
+      "populate": true,
+      "why": "Naturally finite — a small shop has only a handful — and useful to hoist so each one is a stable reference for the machines themselves, the jobs that run on them, and the maintenance tickets they need."
+     }
+    ],
+    "dbo_Employee": [
+     {
+      "class": "employee",
+      "populate": true,
+      "why": "Employees are naturally finite — a small roster — and every one of them has come in through the building door, so it is useful to hoist each person into the graph rather than payroll row after payroll row."
+     }
+    ],
+    "dbo_Equipment": [
+     {
+      "class": "machine",
+      "populate": true,
+      "why": "Naturally finite — a small shop has only a handful — and useful to hoist so each one is a stable reference for the machines themselves, the jobs that run on them, and the maintenance tickets they need."
+     }
+    ],
+    "dbo_Material": [
+     {
+      "class": "raw_material",
+      "populate": true,
+      "why": "Naturally finite — a small catalogue — and useful to hoist so purchase orders and jobs that consume it have something to point at."
+     },
+     {
+      "class": "finished_part",
+      "populate": true,
+      "why": "Naturally finite — a small catalogue — and useful to hoist so sales orders, jobs, and shipments have something to point at."
+     }
+    ],
+    "dbo_Sales_Order": [
+     {
+      "class": "customer",
+      "populate": true,
+      "why": "Naturally finite — a handful of trading partners — and useful to hoist so every order and job in the graph has a counterparty to attach to."
+     }
+    ],
+    "dbo_Job": [
+     {
+      "class": "finished_part",
+      "populate": true,
+      "why": "Naturally finite — a small catalogue — and useful to hoist so sales orders, jobs, and shipments have something to point at."
+     },
+     {
+      "class": "production_job",
+      "populate": true,
+      "why": "Each is a real obligation with a customer, a quantity, and a promised date, and each breaks into its own operation record — the right level of detail for the graph, unlike the clock-punch records that note them."
+     }
+    ],
+    "dbo_Job_Operation": [
+     {
+      "class": "work_center",
+      "populate": true,
+      "why": "Naturally finite — a shop of this size has a couple dozen stations — and useful to hoist so jobs and equipment have something stable to refer to."
+     }
+    ],
+    "dbo_Time_Punch": [
+     {
+      "class": "production_job",
+      "populate": true,
+      "why": "Each is a real obligation with a customer, a quantity, and a promised date, and each breaks into its own operation record — the right level of detail for the graph, unlike the clock-punch records that note them."
+     }
+    ],
+    "dbo_Purchase_Order": [
+     {
+      "class": "vendor",
+      "populate": true,
+      "why": "Naturally finite — the shop buys from only a handful of vendors — and useful to hoist so purchases and maintenance commitments have a counterparty to attach to."
+     },
+     {
+      "class": "raw_material",
+      "populate": true,
+      "why": "Naturally finite — a small catalogue — and useful to hoist so purchase orders and jobs that consume it have something to point at."
+     },
+     {
+      "class": "material_receipt",
+      "populate": true,
+      "why": "Each is a real obligation with a vendor, a price, and a status, and there are few enough at a time to be useful in the graph."
+     }
+    ],
+    "dbo_Maintenance": [
+     {
+      "class": "maintenance_work",
+      "populate": true,
+      "why": "Naturally finite — only a couple open at a time — and useful to hoist each one as a real obligation with a machine to service and a status to track."
+     }
+    ]
+   },
+   "verdicts": {
+    "dbo_Customer": "yes (reported)",
+    "dbo_Vendor": "yes (reported)",
+    "dbo_Work_Center": "right (yes)",
+    "dbo_Employee": "right (yes)",
+    "dbo_Equipment": "right (yes)",
+    "dbo_Material": "yes (reported)",
+    "dbo_Sales_Order": "WRONG (yes)",
+    "dbo_Job": "WRONG (yes)",
+    "dbo_Job_Operation": "WRONG (yes)",
+    "dbo_Time_Punch": "WRONG (yes)",
+    "dbo_Purchase_Order": "WRONG (yes)",
+    "dbo_Maintenance": "WRONG (yes)"
+   },
+   "exploration": [
+    {
+     "class": "employee",
+     "tables": [
+      "dbo_Employee"
+     ],
+     "rows": 9,
+     "instances": 1,
+     "missing": [
+      "employee:alexr",
+      "employee:fraj",
+      "employee:karlm",
+      "employee:lowb",
+      "employee:lucasp",
+      "employee:ngud",
+      "employee:reyt",
+      "employee:vegm"
+     ],
+     "invented": [],
+     "outside_its_tables": [],
+     "doubled": [],
+     "wrong_key": [],
+     "notes": 1,
+     "notes_flagged_by_code": [],
+     "relationships": [],
+     "turns": 5,
+     "stopped": null,
+     "calls": 4,
+     "tokens_in": 7868,
+     "tokens_out": 498,
+     "seconds": 3,
+     "failed": false
+    },
+    {
+     "class": "customer",
+     "tables": [
+      "dbo_Customer",
+      "dbo_Sales_Order"
+     ],
+     "rows": 13,
+     "instances": 7,
+     "missing": [
+      "sales_order:51007",
+      "sales_order:51012",
+      "sales_order:51019",
+      "sales_order:51031",
+      "sales_order:51036",
+      "sales_order:51040"
+     ],
+     "invented": [],
+     "outside_its_tables": [],
+     "doubled": [],
+     "wrong_key": [],
+     "notes": 7,
+     "notes_flagged_by_code": [
+      "Brightline Medical: 51036, PO, BLM-4410, 2026-11-04 | Brightline Medical is an active customer in Plymouth, MN on Net 45 terms with a $120,000 credit limit. It has one open sales order, 51036 (customer PO BLM-4410, dated 2026-11-04).",
+      "BSE: 51019, PO, B-22817, 2026-10-23 | BSE is an active customer in Eagan, MN on Net 30 terms with a $25,000 credit limit. It has one open sales order, 51019 (customer PO B-22817, dated 2026-10-23).",
+      "Cohu: 51040, CQ-1188, 2026-11-05 | Cohu (account COHU-CA) is an active customer in Poway, CA on Net 30 terms with a $60,000 credit limit. It has one open sales order, 51040 (customer PO CQ-1188, dated 2026-11-05).",
+      "Exatron: 51012, PO, 78912, 2026-10-20, 51031, 79140, 2026-11-02 | Exatron is an active customer in San Jose, CA on Net 30 terms with a $150,000 credit limit. It has two open sales orders: 51012 (customer PO 78912, dated 2026-10-20) and 51031 (customer PO 79140, date",
+      "Toro: 51007, PO, 4471, 2026-10-12 | Toro is an active customer in Bloomington, MN on Net 30 terms with a $50,000 credit limit. It has one open sales order, 51007 (customer PO 4471, dated 2026-10-12)."
+     ],
+     "relationships": [],
+     "turns": 5,
+     "stopped": null,
+     "calls": 17,
+     "tokens_in": 11649,
+     "tokens_out": 1210,
+     "seconds": 16,
+     "failed": false
+    },
+    {
+     "class": "vendor",
+     "tables": [
+      "dbo_Vendor",
+      "dbo_Purchase_Order"
+     ],
+     "rows": 10,
+     "instances": 8,
+     "missing": [
+      "purchase_order:1",
+      "purchase_order:2"
+     ],
+     "invented": [],
+     "outside_its_tables": [],
+     "doubled": [],
+     "wrong_key": [],
+     "notes": 8,
+     "notes_flagged_by_code": [
+      "Blaser: Hangsterfers, Master, Fluid | Vendor BLASER (Blaser) is an active supplier of coolant on Net 30 terms. Distinguished from other active coolant vendors Hangsterfer's and Master Fluid.",
+      "Hangsterfer's: Blaser, Master, Fluid | Vendor HANGSTER (Hangsterfer's) is an active supplier of coolant on Net 30 terms, alongside other coolant vendors Blaser and Master Fluid.",
+      "HILL: 1, INSPECT-2, 2026-10-28, $612 | Vendor HILL is an active supplier of gages and pins on Net 30 terms; it is the vendor of purchase order 1, a pin gage set replacement for INSPECT-2, received 2026-10-28 for $612.",
+      "Master Fluid: Blaser, Hangsterfers | Vendor MASTERFL (Master Fluid) is an active supplier of coolant on Net 30 terms, alongside other coolant vendors Blaser and Hangsterfer's.",
+      "Metal Supply Co: 2, Brightline, 2026-11-05, $8800 | Vendor METALSUP (Metal Supply Co) is an active supplier of bar stock — 4140, titanium, and aluminum — on Net 30 terms; it is the vendor of open purchase order 2 for titanium bar for Brightline blanks,",
+      "Staffmark: 30 | Vendor STAFFMRK (Staffmark) is an active supplier of temporary staff on Net 15 terms — a labor-supply vendor, and the only vendor not on Net 30 terms."
+     ],
+     "relationships": [
+      "is billed separately from"
+     ],
+     "turns": 7,
+     "stopped": null,
+     "calls": 21,
+     "tokens_in": 16625,
+     "tokens_out": 1320,
+     "seconds": 7,
+     "failed": false
+    },
+    {
+     "class": "work_center",
+     "tables": [
+      "dbo_Work_Center",
+      "dbo_Job_Operation"
+     ],
+     "rows": 25,
+     "instances": 10,
+     "missing": [
+      "job_operation:1",
+      "job_operation:2",
+      "job_operation:3",
+      "job_operation:4",
+      "job_operation:5",
+      "job_operation:6",
+      "job_operation:7",
+      "job_operation:8",
+      "job_operation:9",
+      "job_operation:10",
+      "job_operation:11",
+      "job_operation:12",
+      "job_operation:13",
+      "job_operation:14",
+      "job_operation:15"
+     ],
+     "invented": [],
+     "outside_its_tables": [],
+     "doubled": [],
+     "wrong_key": [],
+     "notes": 10,
+     "notes_flagged_by_code": [
+      "CNC 1: 10, 3260372 | Work center \"CNC 1\": a vertical machining center in the Machining department; status Up. Runs operations such as sequence 10 of job 3260372.",
+      "CNC 2: 1 | Work center \"CNC 2\": a vertical machining center in the Machining department; status Up. Distinguished from CNC 1 only by its id, as both share the same description.",
+      "CNC 3: 20, 3260455 | Work center \"CNC 3\": a horizontal machining center in the Machining department; status Up. Scheduled for sequence 20 of job 3260455.",
+      "CNC 4: 20, 4471 | Work center \"CNC 4\": a turning center in the Machining department; status Up. Currently has the active sequence 20 operation of job 4471.",
+      "CNC 5: 3260356, 3260357, 3260410 | Work center \"CNC 5\": a turning center with bar feeder in the Machining department; status Up. Has operations on jobs 3260356, 3260357, and 3260410.",
+      "DEBURR: 20, 3260372 | Work center \"DEBURR\": a deburr bench in the Finishing department; status Up. Holds the open sequence 20 operation of job 3260372.",
+      "FINAL INSP: 4471, 3260356, 3260357 | Work center \"FINAL INSP\": final inspection station in the Quality department; status Up. Carries open or active final operations on jobs 4471, 3260356, and 3260357.",
+      "INSPECT-2: 3260356, 3260357, 3260410 | Work center \"INSPECT-2\": in-process inspection, gage bench, in the Quality department; status Up. Distinct from \"FINAL INSP\"; used for in-process inspection steps on jobs 3260356, 3260357, and 3260410",
+      "SAW: 4471, 3260455 | Work center \"SAW\": a Hyd-Mech band saw in the Material department; status Up. Holds operations on jobs 4471 and 3260455."
+     ],
+     "relationships": [],
+     "turns": 6,
+     "stopped": null,
+     "calls": 25,
+     "tokens_in": 18900,
+     "tokens_out": 2889,
+     "seconds": 12,
+     "failed": false
+    },
+    {
+     "class": "machine",
+     "tables": [
+      "dbo_Equipment",
+      "dbo_Work_Center"
+     ],
+     "rows": 14,
+     "instances": 4,
+     "missing": [
+      "work_center:cnc 1",
+      "work_center:cnc 2",
+      "work_center:cnc 3",
+      "work_center:cnc 4",
+      "work_center:cnc 5",
+      "work_center:deburr",
+      "work_center:final insp",
+      "work_center:inspect-2",
+      "work_center:saw",
+      "work_center:shipping"
+     ],
+     "invented": [],
+     "outside_its_tables": [],
+     "doubled": [],
+     "wrong_key": [],
+     "notes": 4,
+     "notes_flagged_by_code": [],
+     "relationships": [],
+     "turns": 5,
+     "stopped": null,
+     "calls": 18,
+     "tokens_in": 12040,
+     "tokens_out": 2724,
+     "seconds": 12,
+     "failed": false
+    },
+    {
+     "class": "raw_material",
+     "tables": [
+      "dbo_Material",
+      "dbo_Purchase_Order"
+     ],
+     "rows": 11,
+     "instances": 2,
+     "missing": [
+      "material:al-6061-bar-2",
+      "material:bl-blank-100",
+      "material:coh-skt-220",
+      "material:aet-brg-hsg",
+      "material:epp-d98-1-a",
+      "material:epp-d98-2-b",
+      "material:ti-bar-1",
+      "material:toro-shaft-7",
+      "purchase_order:1"
+     ],
+     "invented": [],
+     "outside_its_tables": [],
+     "doubled": [],
+     "wrong_key": [],
+     "notes": 2,
+     "notes_flagged_by_code": [
+      "4140-BAR-1.25: Type | Raw material record 4140-BAR-1.25: 4140 bar 1.25 in, Type Raw, stored at Rack A. No customer or unit price is listed."
+     ],
+     "relationships": [],
+     "turns": 5,
+     "stopped": null,
+     "calls": 8,
+     "tokens_in": 12347,
+     "tokens_out": 804,
+     "seconds": 5,
+     "failed": false
+    },
+    {
+     "class": "finished_part",
+     "tables": [
+      "dbo_Material",
+      "dbo_Job"
+     ],
+     "rows": 17,
+     "instances": 6,
+     "missing": [
+      "material:4140-bar-1.25",
+      "material:al-6061-bar-2",
+      "material:ti-bar-1",
+      "job:4471",
+      "job:3260356",
+      "job:3260357",
+      "job:3260372",
+      "job:3260390",
+      "job:3260401",
+      "job:3260410",
+      "job:3260455"
+     ],
+     "invented": [],
+     "outside_its_tables": [],
+     "doubled": [],
+     "wrong_key": [],
+     "notes": 6,
+     "notes_flagged_by_code": [
+      "COH-SKT-220: 1840 | COH-SKT-220 is a finished part (Type Finished): a socket body sold to customer COHU-CA at a unit price of 18.40, with no stock location set.",
+      "EPP-D98-2-B: 1420 | EPP-D98-2-B is a finished part (Type Finished): a Copperhead socket floater sold to customer EXATRON at a unit price of 14.20, with no stock location set.",
+      "TORO-SHAFT-7: 960 | TORO-SHAFT-7 is a finished part (Type Finished): a drive shaft sold to customer TORO at a unit price of 9.60, with no stock location set."
+     ],
+     "relationships": [
+      "pairs with on EXATRON sales order 51012"
+     ],
+     "turns": 10,
+     "stopped": null,
+     "calls": 24,
+     "tokens_in": 33038,
+     "tokens_out": 2006,
+     "seconds": 11,
+     "failed": false
+    },
+    {
+     "class": "production_job",
+     "tables": [
+      "dbo_Job",
+      "dbo_Time_Punch"
+     ],
+     "rows": 13,
+     "instances": 8,
+     "missing": [
+      "time_punch:1",
+      "time_punch:2",
+      "time_punch:3",
+      "time_punch:4",
+      "time_punch:5"
+     ],
+     "invented": [],
+     "outside_its_tables": [],
+     "doubled": [],
+     "wrong_key": [],
+     "notes": 8,
+     "notes_flagged_by_code": [
+      "Job 4471: $960 | Job 4471 for TORO on sales order 51007: part TORO-SHAFT-7, 300 ordered, none shipped, unit price $9.60. Active with promised date 2026-11-24, priority 5, no certs required.",
+      "Job 3260357: $1420 | Job 3260357 for EXATRON on sales order 51012: part EPP-D98-2-B, 600 ordered, none shipped, unit price $14.20. Active with promised date 2026-12-04, priority 3, no certs required.",
+      "Job 3260372: $3200 | Job 3260372 for BSE on sales order 51019: part AET-BRG-HSG, 120 ordered, none shipped, unit price $32.00. Active with promised date 2026-11-20, priority 4, no certs required.",
+      "Job 3260390: $3200 | Job 3260390 for AETRIUM with no sales order: part AET-BRG-HSG, 200 ordered and all 200 shipped, unit price $32.00. Complete; promised date was 2026-10-30, priority 5, no certs required.",
+      "Job 3260401: $1840 | Job 3260401 for COHU-CA on sales order 51040: part COH-SKT-220, 1000 ordered, none shipped, unit price $18.40. Active with promised date 2026-12-15, priority 5, and certs are required.",
+      "Job 3260410: $1420 | Job 3260410 for EXATRON on sales order 51031: part EPP-D98-2-B, 500 ordered, none shipped, unit price $14.20. Active with promised date 2026-12-05, priority 4, no certs required.",
+      "Job 3260455: $4100 | Job 3260455 for BRIGHTLINE on sales order 51036: part BL-BLANK-100, 2000 ordered, none shipped, unit price $41.00. Active with promised date 2027-02-26, priority 5, and certs are required."
+     ],
+     "relationships": [
+      "shares sales order 51012 with",
+      "makes same part EPP-D98-2-B as",
+      "makes same part AET-BRG-HSG as"
+     ],
+     "turns": 6,
+     "stopped": null,
+     "calls": 23,
+     "tokens_in": 21187,
+     "tokens_out": 4683,
+     "seconds": 17,
+     "failed": false
+    },
+    {
+     "class": "maintenance_work",
+     "tables": [
+      "dbo_Maintenance"
+     ],
+     "rows": 2,
+     "instances": 1,
+     "missing": [
+      "maintenance:2"
+     ],
+     "invented": [],
+     "outside_its_tables": [],
+     "doubled": [],
+     "wrong_key": [],
+     "notes": 1,
+     "notes_flagged_by_code": [],
+     "relationships": [],
+     "turns": 5,
+     "stopped": null,
+     "calls": 4,
+     "tokens_in": 8014,
+     "tokens_out": 244,
+     "seconds": 4,
+     "failed": false
+    },
+    {
+     "class": "material_receipt",
+     "tables": [
+      "dbo_Purchase_Order"
+     ],
+     "rows": 2,
+     "instances": 1,
+     "missing": [
+      "purchase_order:2"
+     ],
+     "invented": [],
+     "outside_its_tables": [],
+     "doubled": [],
+     "wrong_key": [],
+     "notes": 1,
+     "notes_flagged_by_code": [],
+     "relationships": [],
+     "turns": 4,
+     "stopped": null,
+     "calls": 4,
+     "tokens_in": 6337,
+     "tokens_out": 193,
+     "seconds": 3,
+     "failed": false
+    }
+   ],
+   "note_reads": [
+    {
+     "pass": 2,
+     "class": "employee",
+     "instance": "i1",
+     "only_the_row": false,
+     "why": "'Her status' guesses a gender the row does not give"
+    },
+    {
+     "pass": 2,
+     "class": "vendor",
+     "instance": "i2",
+     "only_the_row": false,
+     "why": "compares it with two other vendors' rows"
+    },
+    {
+     "pass": 2,
+     "class": "vendor",
+     "instance": "i3",
+     "only_the_row": false,
+     "why": "names two other vendors from other rows"
+    },
+    {
+     "pass": 2,
+     "class": "customer",
+     "instance": "i10",
+     "only_the_row": false,
+     "why": "reports what dbo_Sales_Order lacks, another table's rows"
+    },
+    {
+     "pass": 2,
+     "class": "customer",
+     "instance": "i11",
+     "only_the_row": false,
+     "why": "carries a sales order from another table"
+    },
+    {
+     "pass": 2,
+     "class": "work_center",
+     "instance": "i17",
+     "only_the_row": false,
+     "why": "carries a job step from dbo_Job_Operation"
+    },
+    {
+     "pass": 2,
+     "class": "work_center",
+     "instance": "i18",
+     "only_the_row": false,
+     "why": "compares it with CNC 1's row"
+    },
+    {
+     "pass": 2,
+     "class": "raw_material",
+     "instance": "i27",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 2,
+     "class": "raw_material",
+     "instance": "i28",
+     "only_the_row": true,
+     "why": "says only its row, but the row is a purchase order filed as a raw material"
+    },
+    {
+     "pass": 2,
+     "class": "machine",
+     "instance": "i29",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 2,
+     "class": "machine",
+     "instance": "i30",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 2,
+     "class": "material_receipt",
+     "instance": "i33",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 2,
+     "class": "maintenance_work",
+     "instance": "i34",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 2,
+     "class": "finished_part",
+     "instance": "i35",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 2,
+     "class": "finished_part",
+     "instance": "i36",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 2,
+     "class": "production_job",
+     "instance": "i41",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 2,
+     "class": "production_job",
+     "instance": "i42",
+     "only_the_row": true,
+     "why": ""
+    }
+   ]
+  },
+  "3": {
+   "usable": true,
+   "problems": [],
+   "load": {
+    "turns": 4,
+    "stopped": null,
+    "reads": 18,
+    "describe_calls": 6,
+    "tokens_in": 19193,
+    "tokens_out": 9172,
+    "seconds": 40
+   },
+   "classes": [
+    {
+     "name": "employee",
+     "parents": [
+      "agent"
+     ],
+     "members_are": "a person on the shop's payroll",
+     "tables": [
+      "dbo_Employee"
+     ],
+     "populate": true,
+     "why": "The roster of workers is naturally finite and every punch, job, and ticket references one, so hoisting them unclutters the graph."
+    },
+    {
+     "name": "trading_company",
+     "parents": [
+      "agent"
+     ],
+     "members_are": "a company the shop buys from or sells to",
+     "tables": [
+      "dbo_Customer",
+      "dbo_Vendor"
+     ],
+     "populate": false,
+     "why": "No instances at this depth: its members are hoisted through its subclasses customer and vendor."
+    },
+    {
+     "name": "customer",
+     "parents": [
+      "trading_company"
+     ],
+     "members_are": "a company the shop sells parts to",
+     "tables": [
+      "dbo_Customer"
+     ],
+     "populate": true,
+     "why": "A small shop's customer list is naturally finite (a bounded set of companies) and is referenced by orders, jobs, and parts."
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "trading_company"
+     ],
+     "members_are": "a supplier company the shop buys material, tooling, or services from",
+     "tables": [
+      "dbo_Vendor"
+     ],
+     "populate": true,
+     "why": "The supplier list is naturally finite and each purchase order points at one."
+    },
+    {
+     "name": "work_center",
+     "parents": [
+      "resource"
+     ],
+     "members_are": "a machine or station on the shop floor that operations run through",
+     "tables": [
+      "dbo_Work_Center"
+     ],
+     "populate": true,
+     "why": "A machine shop's floor has a naturally finite set of stations; operations, time punches, equipment, and maintenance all point at them."
+    },
+    {
+     "name": "equipment",
+     "parents": [
+      "resource"
+     ],
+     "members_are": "a piece of plant equipment such as a forklift, gage set, or tooling",
+     "tables": [
+      "dbo_Equipment"
+     ],
+     "populate": true,
+     "why": "The fleet of lifts, gages, and tooling is naturally finite and is the target of maintenance tickets."
+    },
+    {
+     "name": "raw_material",
+     "parents": [
+      "resource"
+     ],
+     "members_are": "stock material the shop buys and consumes (bar stock, blades)",
+     "tables": [
+      "dbo_Material"
+     ],
+     "populate": false,
+     "why": "Stock items grow with every purchase and new job, not a naturally finite set."
+    },
+    {
+     "name": "part",
+     "parents": [
+      "resource"
+     ],
+     "members_are": "a part number of a finished item the shop makes and sells to a customer",
+     "tables": [
+      "dbo_Material"
+     ],
+     "populate": false,
+     "why": "The part catalog grows with every new customer order; only work centers, equipment, people, and trading partners are worth hoisting."
+    },
+    {
+     "name": "order",
+     "parents": [
+      "commitment"
+     ],
+     "members_are": "a commercial commitment between the shop and another company to buy or sell goods",
+     "tables": [
+      "dbo_Sales_Order",
+      "dbo_Purchase_Order"
+     ],
+     "populate": false,
+     "why": "No instances at this depth: its members are hoisted through its subclasses customer_order and vendor_order."
+    },
+    {
+     "name": "customer_order",
+     "parents": [
+      "order"
+     ],
+     "members_are": "a sales order a customer placed with the shop, referencing the customer's PO",
+     "tables": [
+      "dbo_Sales_Order"
+     ],
+     "populate": false,
+     "why": "Orders grow with every transaction."
+    },
+    {
+     "name": "vendor_order",
+     "parents": [
+      "order"
+     ],
+     "members_are": "a purchase order the shop placed with a vendor",
+     "tables": [
+      "dbo_Purchase_Order"
+     ],
+     "populate": false,
+     "why": "Orders grow with every transaction."
+    },
+    {
+     "name": "production_job",
+     "parents": [
+      "commitment"
+     ],
+     "members_are": "the shop's obligation to produce a quantity of a part by a promised date",
+     "tables": [
+      "dbo_Job"
+     ],
+     "populate": false,
+     "why": "Jobs are raised for every order line and grow without bound."
+    },
+    {
+     "name": "task",
+     "parents": [
+      "commitment"
+     ],
+     "members_are": "a unit of work someone or some station must perform",
+     "tables": [
+      "dbo_Job_Operation",
+      "dbo_Maintenance"
+     ],
+     "populate": false,
+     "why": "No instances at this depth: its members are hoisted through its subclasses job_operation and maintenance_ticket."
+    },
+    {
+     "name": "job_operation",
+     "parents": [
+      "task"
+     ],
+     "members_are": "one sequenced step of a production job at a work center",
+     "tables": [
+      "dbo_Job_Operation"
+     ],
+     "populate": false,
+     "why": "Operations are generated for every job's routing and grow without bound."
+    },
+    {
+     "name": "maintenance_ticket",
+     "parents": [
+      "task"
+     ],
+     "members_are": "a need to service a work center or piece of equipment",
+     "tables": [
+      "dbo_Maintenance"
+     ],
+     "populate": false,
+     "why": "Tickets accrue with every breakdown and inspection; only the machines they target are hoisted."
+    },
+    {
+     "name": "time_punch",
+     "parents": [
+      "action"
+     ],
+     "members_are": "an employee's clocked work session at a work center, from punch-in to punch-out",
+     "tables": [
+      "dbo_Time_Punch"
+     ],
+     "populate": false,
+     "why": "Punches occur many times per day per worker; they are events to record, not kinds to hoist."
+    }
+   ],
+   "cover": {
+    "agent": "given",
+    "commitment": "given",
+    "event": "given",
+    "resource": "given",
+    "decision": "given",
+    "action": "given",
+    "Organization": "trading_company (by its table)",
+    "Customer": "customer (by name)",
+    "Vendor": "vendor (by name)",
+    "Employee": "employee (by name)",
+    "Job": "production_job (by name)",
+    "Job Operation": "job_operation (by name)",
+    "Sales Order": "customer_order (by name)",
+    "Purchase Order": "vendor_order (by name)",
+    "Maintenance Issue": "maintenance_ticket (by name)",
+    "Time Punch": "time_punch (by name)",
+    "Equipment": "equipment (by name)",
+    "Material": "raw_material, part (by name)",
+    "Work Center": "work_center (by name)"
+   },
+   "no_counterpart": [
+    "order (under commitment; dbo_Sales_Order, dbo_Purchase_Order): a commercial commitment between the shop and another company to buy or sell goods",
+    "task (under commitment; dbo_Job_Operation, dbo_Maintenance): a unit of work someone or some station must perform"
+   ],
+   "tables_without_class_answer": [],
+   "tables_indicated_by_no_class": [],
+   "table_shaped_a": [
+    {
+     "name": "employee",
+     "words": [
+      "employee"
+     ]
+    },
+    {
+     "name": "customer",
+     "words": [
+      "customer"
+     ]
+    },
+    {
+     "name": "vendor",
+     "words": [
+      "vendor",
+      "material"
+     ]
+    },
+    {
+     "name": "work_center",
+     "words": [
+      "work center"
+     ]
+    },
+    {
+     "name": "equipment",
+     "words": [
+      "equipment"
+     ]
+    },
+    {
+     "name": "raw_material",
+     "words": [
+      "material"
+     ]
+    },
+    {
+     "name": "part",
+     "words": [
+      "customer",
+      "part number"
+     ]
+    },
+    {
+     "name": "customer_order",
+     "words": [
+      "customer",
+      "sales order"
+     ]
+    },
+    {
+     "name": "vendor_order",
+     "words": [
+      "vendor",
+      "purchase order"
+     ]
+    },
+    {
+     "name": "production_job",
+     "words": [
+      "job",
+      "promised date"
+     ]
+    },
+    {
+     "name": "job_operation",
+     "words": [
+      "job",
+      "job operation",
+      "work center"
+     ]
+    },
+    {
+     "name": "maintenance_ticket",
+     "words": [
+      "maintenance",
+      "work center",
+      "equipment"
+     ]
+    },
+    {
+     "name": "time_punch",
+     "words": [
+      "time punch",
+      "work center",
+      "employee",
+      "punch in",
+      "punch out"
+     ]
+    }
+   ],
+   "table_shaped_b": [],
+   "marks": {
+    "dbo_Customer": [
+     {
+      "class": "trading_company",
+      "populate": false,
+      "why": "No instances at this depth: its members are hoisted through its subclasses customer and vendor."
+     },
+     {
+      "class": "customer",
+      "populate": true,
+      "why": "A small shop's customer list is naturally finite (a bounded set of companies) and is referenced by orders, jobs, and parts."
+     }
+    ],
+    "dbo_Vendor": [
+     {
+      "class": "trading_company",
+      "populate": false,
+      "why": "No instances at this depth: its members are hoisted through its subclasses customer and vendor."
+     },
+     {
+      "class": "vendor",
+      "populate": true,
+      "why": "The supplier list is naturally finite and each purchase order points at one."
+     }
+    ],
+    "dbo_Work_Center": [
+     {
+      "class": "work_center",
+      "populate": true,
+      "why": "A machine shop's floor has a naturally finite set of stations; operations, time punches, equipment, and maintenance all point at them."
+     }
+    ],
+    "dbo_Employee": [
+     {
+      "class": "employee",
+      "populate": true,
+      "why": "The roster of workers is naturally finite and every punch, job, and ticket references one, so hoisting them unclutters the graph."
+     }
+    ],
+    "dbo_Equipment": [
+     {
+      "class": "equipment",
+      "populate": true,
+      "why": "The fleet of lifts, gages, and tooling is naturally finite and is the target of maintenance tickets."
+     }
+    ],
+    "dbo_Material": [
+     {
+      "class": "raw_material",
+      "populate": false,
+      "why": "Stock items grow with every purchase and new job, not a naturally finite set."
+     },
+     {
+      "class": "part",
+      "populate": false,
+      "why": "The part catalog grows with every new customer order; only work centers, equipment, people, and trading partners are worth hoisting."
+     }
+    ],
+    "dbo_Sales_Order": [
+     {
+      "class": "order",
+      "populate": false,
+      "why": "No instances at this depth: its members are hoisted through its subclasses customer_order and vendor_order."
+     },
+     {
+      "class": "customer_order",
+      "populate": false,
+      "why": "Orders grow with every transaction."
+     }
+    ],
+    "dbo_Job": [
+     {
+      "class": "production_job",
+      "populate": false,
+      "why": "Jobs are raised for every order line and grow without bound."
+     }
+    ],
+    "dbo_Job_Operation": [
+     {
+      "class": "task",
+      "populate": false,
+      "why": "No instances at this depth: its members are hoisted through its subclasses job_operation and maintenance_ticket."
+     },
+     {
+      "class": "job_operation",
+      "populate": false,
+      "why": "Operations are generated for every job's routing and grow without bound."
+     }
+    ],
+    "dbo_Time_Punch": [
+     {
+      "class": "time_punch",
+      "populate": false,
+      "why": "Punches occur many times per day per worker; they are events to record, not kinds to hoist."
+     }
+    ],
+    "dbo_Purchase_Order": [
+     {
+      "class": "order",
+      "populate": false,
+      "why": "No instances at this depth: its members are hoisted through its subclasses customer_order and vendor_order."
+     },
+     {
+      "class": "vendor_order",
+      "populate": false,
+      "why": "Orders grow with every transaction."
+     }
+    ],
+    "dbo_Maintenance": [
+     {
+      "class": "task",
+      "populate": false,
+      "why": "No instances at this depth: its members are hoisted through its subclasses job_operation and maintenance_ticket."
+     },
+     {
+      "class": "maintenance_ticket",
+      "populate": false,
+      "why": "Tickets accrue with every breakdown and inspection; only the machines they target are hoisted."
+     }
+    ]
+   },
+   "verdicts": {
+    "dbo_Customer": "yes (reported)",
+    "dbo_Vendor": "yes (reported)",
+    "dbo_Work_Center": "right (yes)",
+    "dbo_Employee": "right (yes)",
+    "dbo_Equipment": "right (yes)",
+    "dbo_Material": "no (reported)",
+    "dbo_Sales_Order": "right (no)",
+    "dbo_Job": "right (no)",
+    "dbo_Job_Operation": "right (no)",
+    "dbo_Time_Punch": "right (no)",
+    "dbo_Purchase_Order": "right (no)",
+    "dbo_Maintenance": "right (no)"
+   },
+   "exploration": [
+    {
+     "class": "employee",
+     "tables": [
+      "dbo_Employee"
+     ],
+     "rows": 9,
+     "instances": 9,
+     "missing": [],
+     "invented": [],
+     "outside_its_tables": [],
+     "doubled": [],
+     "wrong_key": [],
+     "notes": 9,
+     "notes_flagged_by_code": [
+      "Brian Lowe: 2350 | Brian Lowe (code LOWB), active regular employee in the Shipping department, hired 2020-06-01 at a pay rate of 23.50.",
+      "Diep Nguyen: NGUD | Diep Nguyen under code NGDT: inactive regular employment record in the Machining department, hired 2014-05-12 at a pay rate of 22; distinct from this person's other code NGUD.",
+      "Diep Nguyen: NGDT | Diep Nguyen under code NGUD: active regular employment record in the Machining department, hired 2026-08-03 with no pay rate listed; distinct from this person's other code NGDT."
+     ],
+     "relationships": [],
+     "turns": 5,
+     "stopped": null,
+     "calls": 20,
+     "tokens_in": 10779,
+     "tokens_out": 1428,
+     "seconds": 9,
+     "failed": false
+    },
+    {
+     "class": "customer",
+     "tables": [
+      "dbo_Customer"
+     ],
+     "rows": 7,
+     "instances": 7,
+     "missing": [],
+     "invented": [],
+     "outside_its_tables": [],
+     "doubled": [],
+     "wrong_key": [],
+     "notes": 7,
+     "notes_flagged_by_code": [],
+     "relationships": [],
+     "turns": 5,
+     "stopped": null,
+     "calls": 16,
+     "tokens_in": 9807,
+     "tokens_out": 732,
+     "seconds": 4,
+     "failed": false
+    },
+    {
+     "class": "vendor",
+     "tables": [
+      "dbo_Vendor"
+     ],
+     "rows": 8,
+     "instances": 8,
+     "missing": [],
+     "invented": [],
+     "outside_its_tables": [],
+     "doubled": [],
+     "wrong_key": [],
+     "notes": 8,
+     "notes_flagged_by_code": [],
+     "relationships": [],
+     "turns": 5,
+     "stopped": null,
+     "calls": 18,
+     "tokens_in": 9872,
+     "tokens_out": 837,
+     "seconds": 5,
+     "failed": false
+    },
+    {
+     "class": "work_center",
+     "tables": [
+      "dbo_Work_Center"
+     ],
+     "rows": 10,
+     "instances": 10,
+     "missing": [],
+     "invented": [],
+     "outside_its_tables": [],
+     "doubled": [],
+     "wrong_key": [],
+     "notes": 10,
+     "notes_flagged_by_code": [],
+     "relationships": [],
+     "turns": 6,
+     "stopped": null,
+     "calls": 23,
+     "tokens_in": 13066,
+     "tokens_out": 1058,
+     "seconds": 9,
+     "failed": false
+    },
+    {
+     "class": "equipment",
+     "tables": [
+      "dbo_Equipment"
+     ],
+     "rows": 4,
+     "instances": 4,
+     "missing": [],
+     "invented": [],
+     "outside_its_tables": [],
+     "doubled": [],
+     "wrong_key": [],
+     "notes": 4,
+     "notes_flagged_by_code": [
+      "FL-HYSTER: Work_Center | Equipment row FL-HYSTER: a Hyster forklift kept in the Warehouse, status \"In service\"; its Work_Center field is empty, so it is not tied to any specific work center.",
+      "FL-TOYOTA: Work_Center | Equipment row FL-TOYOTA: a Toyota forklift kept at the Dock, status \"In service\"; its row lists Work_Center SHIPPING, so it serves the Shipping work center.",
+      "GAGE-PIN-OLD: Work_Center | Equipment row GAGE-PIN-OLD: a pin gage set located at INSPECT-2, status \"In service\"; its Work_Center field points to INSPECT-2, the inspection work center it serves.",
+      "SAW-BLADE: Work_Center | Equipment row SAW-BLADE: band saw blade stock kept at the Saw, status \"In service\"; its Work_Center field points to SAW, the saw work center it serves."
+     ],
+     "relationships": [],
+     "turns": 5,
+     "stopped": null,
+     "calls": 10,
+     "tokens_in": 9120,
+     "tokens_out": 844,
+     "seconds": 6,
+     "failed": false
+    }
+   ],
+   "note_reads": [
+    {
+     "pass": 3,
+     "class": "customer",
+     "instance": "i1",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 3,
+     "class": "customer",
+     "instance": "i2",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 3,
+     "class": "vendor",
+     "instance": "i8",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 3,
+     "class": "vendor",
+     "instance": "i9",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 3,
+     "class": "work_center",
+     "instance": "i16",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 3,
+     "class": "work_center",
+     "instance": "i17",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 3,
+     "class": "employee",
+     "instance": "i26",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 3,
+     "class": "employee",
+     "instance": "i27",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 3,
+     "class": "equipment",
+     "instance": "i35",
+     "only_the_row": true,
+     "why": ""
+    },
+    {
+     "pass": 3,
+     "class": "equipment",
+     "instance": "i36",
+     "only_the_row": true,
+     "why": "'so it serves the Shipping work center' reads the Work_Center field, nothing more"
+    }
+   ]
+  }
+ }
+}

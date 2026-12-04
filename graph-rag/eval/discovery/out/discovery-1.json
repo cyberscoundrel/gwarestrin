@@ -1,0 +1,414 @@
+{
+ "pass": 1,
+ "ms": 45341,
+ "turns": 5,
+ "stopped": null,
+ "usage": {
+  "input": 26233,
+  "output": 12160,
+  "calls": 5
+ },
+ "read_calls": [
+  {
+   "tool": "production_describe_entities",
+   "args": {},
+   "error": false,
+   "chars": 738
+  },
+  {
+   "tool": "people_describe_entities",
+   "args": {},
+   "error": false,
+   "chars": 285
+  },
+  {
+   "tool": "trade_describe_entities",
+   "args": {},
+   "error": false,
+   "chars": 514
+  },
+  {
+   "tool": "production_describe_entities",
+   "args": {
+    "entities": [
+     "dbo_Equipment",
+     "dbo_Job",
+     "dbo_Job_Operation",
+     "dbo_Maintenance",
+     "dbo_Material",
+     "dbo_Work_Center"
+    ]
+   },
+   "error": false,
+   "chars": 738
+  },
+  {
+   "tool": "people_describe_entities",
+   "args": {
+    "entities": [
+     "dbo_Employee",
+     "dbo_Time_Punch"
+    ]
+   },
+   "error": false,
+   "chars": 285
+  },
+  {
+   "tool": "trade_describe_entities",
+   "args": {
+    "entities": [
+     "dbo_Customer",
+     "dbo_Purchase_Order",
+     "dbo_Sales_Order",
+     "dbo_Vendor"
+    ]
+   },
+   "error": false,
+   "chars": 514
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "entity": "dbo_Equipment",
+    "first": 10
+   },
+   "error": false,
+   "chars": 934
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "entity": "dbo_Job",
+    "first": 10
+   },
+   "error": false,
+   "chars": 2978
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "entity": "dbo_Job_Operation",
+    "first": 10
+   },
+   "error": false,
+   "chars": 2115
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "entity": "dbo_Maintenance",
+    "first": 10
+   },
+   "error": false,
+   "chars": 645
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "entity": "dbo_Material",
+    "first": 10
+   },
+   "error": false,
+   "chars": 2046
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "entity": "dbo_Work_Center",
+    "first": 10
+   },
+   "error": false,
+   "chars": 2047
+  },
+  {
+   "tool": "people_read_records",
+   "args": {
+    "entity": "dbo_Employee",
+    "first": 20
+   },
+   "error": false,
+   "chars": 2476
+  },
+  {
+   "tool": "people_read_records",
+   "args": {
+    "entity": "dbo_Time_Punch",
+    "first": 10
+   },
+   "error": false,
+   "chars": 1247
+  },
+  {
+   "tool": "trade_read_records",
+   "args": {
+    "entity": "dbo_Customer",
+    "first": 20
+   },
+   "error": false,
+   "chars": 1668
+  },
+  {
+   "tool": "trade_read_records",
+   "args": {
+    "entity": "dbo_Vendor",
+    "first": 20
+   },
+   "error": false,
+   "chars": 1534
+  },
+  {
+   "tool": "trade_read_records",
+   "args": {
+    "entity": "dbo_Sales_Order",
+    "first": 20
+   },
+   "error": false,
+   "chars": 1215
+  },
+  {
+   "tool": "trade_read_records",
+   "args": {
+    "entity": "dbo_Purchase_Order",
+    "first": 20
+   },
+   "error": false,
+   "chars": 641
+  }
+ ],
+ "text": "{\"classes\": [\n  {\"name\": \"employee\", \"parents\": [\"agent\"],\n   \"members_are\": \"People on the shop's payroll — machinists, inspectors, shippers — with department, hire date and pay rate.\",\n   \"sources\": [{\"oracle\": \"people\", \"table\": \"dbo_Employee\",\n     \"how_members_are_told_apart\": \"Every row is one employee (Employee id); two rows share a name but are distinct employees.\",\n     \"find_one\": \"people_read_records { \\\"entity\\\": \\\"dbo_Employee\\\", \\\"filter\\\": \\\"Employee eq 'ALEXR'\\\" }\"}],\n   \"populate\": true, \"populate_why\": \"A shop's workforce is small, stable master data; every time punch and job charges labor to one, so employees are worth hoisting.\"},\n  {\"name\": \"trading_partner\", \"parents\": [\"agent\"],\n   \"members_are\": \"Companies the shop trades with: customers it sells machined parts to and vendors it buys stock, tooling and services from.\",\n   \"sources\": [\n     {\"oracle\": \"trade\", \"table\": \"dbo_Customer\",\n      \"how_members_are_told_apart\": \"Every row is a company the shop sells to; the sell-to role is the table itself (terms, credit limit).\",\n      \"find_one\": \"trade_read_records { \\\"entity\\\": \\\"dbo_Customer\\\", \\\"filter\\\": \\\"Customer eq 'EXATRON'\\\" }\"},\n     {\"oracle\": \"trade\", \"table\": \"dbo_Vendor\",\n      \"how_members_are_told_apart\": \"Every row is a company the shop buys from; the buy-from role is the table itself (what it supplies).\",\n      \"find_one\": \"trade_read_records { \\\"entity\\\": \\\"dbo_Vendor\\\", \\\"filter\\\": \\\"Vendor eq 'HILL'\\\" }\"}],\n   \"populate\": true, \"populate_why\": \"The customer and vendor rosters are small, slowly changing master data that every order, job and part number references.\"},\n  {\"name\": \"work_center\", \"parents\": [\"resource\"],\n   \"members_are\": \"Stations on the shop floor that production routes through — CNC mills and lathes, saw, deburr, inspection benches, shipping dock — grouped by department.\",\n   \"sources\": [{\"oracle\": \"production\", \"table\": \"dbo_Work_Center\",\n     \"how_members_are_told_apart\": \"Every row is one station (Work_Center id).\",\n     \"find_one\": \"production_read_records { \\\"entity\\\": \\\"dbo_Work_Center\\\", \\\"filter\\\": \\\"Work_Center eq 'CNC 4'\\\" }\"}],\n   \"populate\": true, \"populate_why\": \"A shop floor has a handful of stations; naturally finite, and every operation, punch and maintenance ticket names one.\"},\n  {\"name\": \"equipment\", \"parents\": [\"resource\"],\n   \"members_are\": \"Individual pieces of shop equipment and tooling — forklifts, the band-saw blade, the pin gage set — each optionally stationed in a work center.\",\n   \"sources\": [{\"oracle\": \"production\", \"table\": \"dbo_Equipment\",\n     \"how_members_are_told_apart\": \"Every row is one asset (Equipment id).\",\n     \"find_one\": \"production_read_records { \\\"entity\\\": \\\"dbo_Equipment\\\", \\\"filter\\\": \\\"Equipment eq 'FL-HYSTER'\\\" }\"}],\n   \"populate\": true, \"populate_why\": \"Discrete assets a shop owns a few of; naturally finite, and maintenance tickets target them.\"},\n  {\"name\": \"inventory_item\", \"parents\": [\"resource\"],\n   \"members_are\": \"Anything the shop stocks or catalogues that jobs consume or produce; abstract parent for raw stock and finished part numbers, which dbo_Material splits by Type.\",\n   \"sources\": [],\n   \"populate\": false, \"populate_why\": \"Abstract parent — members are exactly the raw materials and finished parts below, so it has no instances of its own.\"},\n  {\"name\": \"raw_material\", \"parents\": [\"inventory_item\"],\n   \"members_are\": \"Raw stock the shop buys and keeps in racks — 4140 and aluminum bar, titanium bar — that jobs consume.\",\n   \"sources\": [{\"oracle\": \"production\", \"table\": \"dbo_Material\",\n     \"how_members_are_told_apart\": \"Rows where Type eq 'Raw'; they carry a rack Location and no Customer or price.\",\n     \"find_one\": \"production_read_records { \\\"entity\\\": \\\"dbo_Material\\\", \\\"filter\\\": \\\"Material eq '4140-BAR-1.25' and Type eq 'Raw'\\\" }\"}],\n   \"populate\": true, \"populate_why\": \"Stock types are a small catalog — a few grades and sizes — not one row per purchase; the same table's finished rows belong to finished_part.\"},\n  {\"name\": \"finished_part\", \"parents\": [\"inventory_item\"],\n   \"members_are\": \"Part numbers the shop makes and sells — each tied to a customer with a unit price; what jobs produce and sales orders buy.\",\n   \"sources\": [{\"oracle\": \"production\", \"table\": \"dbo_Material\",\n     \"how_members_are_told_apart\": \"Rows where Type eq 'Finished'; they carry Customer and Unit_Price and no rack location.\",\n     \"find_one\": \"production_read_records { \\\"entity\\\": \\\"dbo_Material\\\", \\\"filter\\\": \\\"Material eq 'AET-BRG-HSG' and Type eq 'Finished'\\\" }\"}],\n   \"populate\": true, \"populate_why\": \"The part-number catalog is small master data; it grows only when the shop takes on a new part, not with every transaction.\"},\n  {\"name\": \"order\", \"parents\": [\"commitment\"],\n   \"members_are\": \"A commercial order for goods between the shop and a trading partner; abstract parent of sales and purchase orders.\",\n   \"sources\": [],\n   \"populate\": false, \"populate_why\": \"Abstract parent — members are exactly the sales and purchase orders below.\"},\n  {\"name\": \"sales_order\", \"parents\": [\"order\"],\n   \"members_are\": \"Orders customers place with the shop, each carrying the customer's own PO number and an order date.\",\n   \"sources\": [{\"oracle\": \"trade\", \"table\": \"dbo_Sales_Order\",\n     \"how_members_are_told_apart\": \"Every row is one customer order (Sales_Order id).\",\n     \"find_one\": \"trade_read_records { \\\"entity\\\": \\\"dbo_Sales_Order\\\", \\\"filter\\\": \\\"Sales_Order eq 51012\\\" }\"}],\n   \"populate\": false, \"populate_why\": \"Grows with every customer order — one row per transaction.\"},\n  {\"name\": \"purchase_order\", \"parents\": [\"order\"],\n   \"members_are\": \"Orders the shop places with vendors for stock, tooling and services.\",\n   \"sources\": [{\"oracle\": \"trade\", \"table\": \"dbo_Purchase_Order\",\n     \"how_members_are_told_apart\": \"Every row is one order to a vendor (Purchase_Order id).\",\n     \"find_one\": \"trade_read_records { \\\"entity\\\": \\\"dbo_Purchase_Order\\\", \\\"filter\\\": \\\"Purchase_Order eq 2\\\" }\"}],\n   \"populate\": false, \"populate_why\": \"Grows with every buying event.\"},\n  {\"name\": \"production_job\", \"parents\": [\"commitment\"],\n   \"members_are\": \"The shop's internal job to make a quantity of one part for a customer by a promised date, flowing from a sales order line.\",\n   \"sources\": [{\"oracle\": \"production\", \"table\": \"dbo_Job\",\n     \"how_members_are_told_apart\": \"Every row is one job (Job id) for one part number and quantity.\",\n     \"find_one\": \"production_read_records { \\\"entity\\\": \\\"dbo_Job\\\", \\\"filter\\\": \\\"Job eq 4471\\\" }\"}],\n   \"populate\": false, \"populate_why\": \"One per sales-order line — grows with every sale.\"},\n  {\"name\": \"job_operation\", \"parents\": [\"commitment\"],\n   \"members_are\": \"A single routing step of a production job — estimated hours of work at one work center, sequenced and statused.\",\n   \"sources\": [{\"oracle\": \"production\", \"table\": \"dbo_Job_Operation\",\n     \"how_members_are_told_apart\": \"Every row is one step (Job_Operation id) of a Job, ordered by Sequence.\",\n     \"find_one\": \"production_read_records { \\\"entity\\\": \\\"dbo_Job_Operation\\\", \\\"filter\\\": \\\"Job_Operation eq 2\\\" }\"}],\n   \"populate\": false, \"populate_why\": \"Several steps per job — grows with every job opened.\"},\n  {\"name\": \"maintenance_ticket\", \"parents\": [\"commitment\"],\n   \"members_are\": \"A ticket to service or repair a work center or a piece of equipment, from spindle warm-up complaints to annual forklift inspections.\",\n   \"sources\": [{\"oracle\": \"production\", \"table\": \"dbo_Maintenance\",\n     \"how_members_are_told_apart\": \"Every row is one ticket (Maintenance id), aimed at an Equipment or a Work_Center.\",\n     \"find_one\": \"production_read_records { \\\"entity\\\": \\\"dbo_Maintenance\\\", \\\"filter\\\": \\\"Maintenance eq 1\\\" }\"}],\n   \"populate\": false, \"populate_why\": \"Accumulates over time as problems arise and inspections come due.\"},\n  {\"name\": \"time_punch\", \"parents\": [\"action\"],\n   \"members_are\": \"An employee's clock-in/out pair — an act of working a period at a work center, usually charged to a job.\",\n   \"sources\": [{\"oracle\": \"people\", \"table\": \"dbo_Time_Punch\",\n     \"how_members_are_told_apart\": \"Every row is one in/out pair (Time_Punch id); a null Job is overhead work like shipping.\",\n     \"find_one\": \"people_read_records { \\\"entity\\\": \\\"dbo_Time_Punch\\\", \\\"filter\\\": \\\"Time_Punch eq 1\\\" }\"}],\n   \"populate\": false, \"populate_why\": \"A few per employee per day — unbounded transaction data.\"}\n],\n \"tables_without_class\": []}",
+ "answer": {
+  "classes": [
+   {
+    "name": "employee",
+    "parents": [
+     "agent"
+    ],
+    "members_are": "People on the shop's payroll — machinists, inspectors, shippers — with department, hire date and pay rate.",
+    "sources": [
+     {
+      "oracle": "people",
+      "table": "dbo_Employee",
+      "how_members_are_told_apart": "Every row is one employee (Employee id); two rows share a name but are distinct employees.",
+      "find_one": "people_read_records { \"entity\": \"dbo_Employee\", \"filter\": \"Employee eq 'ALEXR'\" }"
+     }
+    ],
+    "populate": true,
+    "populate_why": "A shop's workforce is small, stable master data; every time punch and job charges labor to one, so employees are worth hoisting."
+   },
+   {
+    "name": "trading_partner",
+    "parents": [
+     "agent"
+    ],
+    "members_are": "Companies the shop trades with: customers it sells machined parts to and vendors it buys stock, tooling and services from.",
+    "sources": [
+     {
+      "oracle": "trade",
+      "table": "dbo_Customer",
+      "how_members_are_told_apart": "Every row is a company the shop sells to; the sell-to role is the table itself (terms, credit limit).",
+      "find_one": "trade_read_records { \"entity\": \"dbo_Customer\", \"filter\": \"Customer eq 'EXATRON'\" }"
+     },
+     {
+      "oracle": "trade",
+      "table": "dbo_Vendor",
+      "how_members_are_told_apart": "Every row is a company the shop buys from; the buy-from role is the table itself (what it supplies).",
+      "find_one": "trade_read_records { \"entity\": \"dbo_Vendor\", \"filter\": \"Vendor eq 'HILL'\" }"
+     }
+    ],
+    "populate": true,
+    "populate_why": "The customer and vendor rosters are small, slowly changing master data that every order, job and part number references."
+   },
+   {
+    "name": "work_center",
+    "parents": [
+     "resource"
+    ],
+    "members_are": "Stations on the shop floor that production routes through — CNC mills and lathes, saw, deburr, inspection benches, shipping dock — grouped by department.",
+    "sources": [
+     {
+      "oracle": "production",
+      "table": "dbo_Work_Center",
+      "how_members_are_told_apart": "Every row is one station (Work_Center id).",
+      "find_one": "production_read_records { \"entity\": \"dbo_Work_Center\", \"filter\": \"Work_Center eq 'CNC 4'\" }"
+     }
+    ],
+    "populate": true,
+    "populate_why": "A shop floor has a handful of stations; naturally finite, and every operation, punch and maintenance ticket names one."
+   },
+   {
+    "name": "equipment",
+    "parents": [
+     "resource"
+    ],
+    "members_are": "Individual pieces of shop equipment and tooling — forklifts, the band-saw blade, the pin gage set — each optionally stationed in a work center.",
+    "sources": [
+     {
+      "oracle": "production",
+      "table": "dbo_Equipment",
+      "how_members_are_told_apart": "Every row is one asset (Equipment id).",
+      "find_one": "production_read_records { \"entity\": \"dbo_Equipment\", \"filter\": \"Equipment eq 'FL-HYSTER'\" }"
+     }
+    ],
+    "populate": true,
+    "populate_why": "Discrete assets a shop owns a few of; naturally finite, and maintenance tickets target them."
+   },
+   {
+    "name": "inventory_item",
+    "parents": [
+     "resource"
+    ],
+    "members_are": "Anything the shop stocks or catalogues that jobs consume or produce; abstract parent for raw stock and finished part numbers, which dbo_Material splits by Type.",
+    "sources": [],
+    "populate": false,
+    "populate_why": "Abstract parent — members are exactly the raw materials and finished parts below, so it has no instances of its own."
+   },
+   {
+    "name": "raw_material",
+    "parents": [
+     "inventory_item"
+    ],
+    "members_are": "Raw stock the shop buys and keeps in racks — 4140 and aluminum bar, titanium bar — that jobs consume.",
+    "sources": [
+     {
+      "oracle": "production",
+      "table": "dbo_Material",
+      "how_members_are_told_apart": "Rows where Type eq 'Raw'; they carry a rack Location and no Customer or price.",
+      "find_one": "production_read_records { \"entity\": \"dbo_Material\", \"filter\": \"Material eq '4140-BAR-1.25' and Type eq 'Raw'\" }"
+     }
+    ],
+    "populate": true,
+    "populate_why": "Stock types are a small catalog — a few grades and sizes — not one row per purchase; the same table's finished rows belong to finished_part."
+   },
+   {
+    "name": "finished_part",
+    "parents": [
+     "inventory_item"
+    ],
+    "members_are": "Part numbers the shop makes and sells — each tied to a customer with a unit price; what jobs produce and sales orders buy.",
+    "sources": [
+     {
+      "oracle": "production",
+      "table": "dbo_Material",
+      "how_members_are_told_apart": "Rows where Type eq 'Finished'; they carry Customer and Unit_Price and no rack location.",
+      "find_one": "production_read_records { \"entity\": \"dbo_Material\", \"filter\": \"Material eq 'AET-BRG-HSG' and Type eq 'Finished'\" }"
+     }
+    ],
+    "populate": true,
+    "populate_why": "The part-number catalog is small master data; it grows only when the shop takes on a new part, not with every transaction."
+   },
+   {
+    "name": "order",
+    "parents": [
+     "commitment"
+    ],
+    "members_are": "A commercial order for goods between the shop and a trading partner; abstract parent of sales and purchase orders.",
+    "sources": [],
+    "populate": false,
+    "populate_why": "Abstract parent — members are exactly the sales and purchase orders below."
+   },
+   {
+    "name": "sales_order",
+    "parents": [
+     "order"
+    ],
+    "members_are": "Orders customers place with the shop, each carrying the customer's own PO number and an order date.",
+    "sources": [
+     {
+      "oracle": "trade",
+      "table": "dbo_Sales_Order",
+      "how_members_are_told_apart": "Every row is one customer order (Sales_Order id).",
+      "find_one": "trade_read_records { \"entity\": \"dbo_Sales_Order\", \"filter\": \"Sales_Order eq 51012\" }"
+     }
+    ],
+    "populate": false,
+    "populate_why": "Grows with every customer order — one row per transaction."
+   },
+   {
+    "name": "purchase_order",
+    "parents": [
+     "order"
+    ],
+    "members_are": "Orders the shop places with vendors for stock, tooling and services.",
+    "sources": [
+     {
+      "oracle": "trade",
+      "table": "dbo_Purchase_Order",
+      "how_members_are_told_apart": "Every row is one order to a vendor (Purchase_Order id).",
+      "find_one": "trade_read_records { \"entity\": \"dbo_Purchase_Order\", \"filter\": \"Purchase_Order eq 2\" }"
+     }
+    ],
+    "populate": false,
+    "populate_why": "Grows with every buying event."
+   },
+   {
+    "name": "production_job",
+    "parents": [
+     "commitment"
+    ],
+    "members_are": "The shop's internal job to make a quantity of one part for a customer by a promised date, flowing from a sales order line.",
+    "sources": [
+     {
+      "oracle": "production",
+      "table": "dbo_Job",
+      "how_members_are_told_apart": "Every row is one job (Job id) for one part number and quantity.",
+      "find_one": "production_read_records { \"entity\": \"dbo_Job\", \"filter\": \"Job eq 4471\" }"
+     }
+    ],
+    "populate": false,
+    "populate_why": "One per sales-order line — grows with every sale."
+   },
+   {
+    "name": "job_operation",
+    "parents": [
+     "commitment"
+    ],
+    "members_are": "A single routing step of a production job — estimated hours of work at one work center, sequenced and statused.",
+    "sources": [
+     {
+      "oracle": "production",
+      "table": "dbo_Job_Operation",
+      "how_members_are_told_apart": "Every row is one step (Job_Operation id) of a Job, ordered by Sequence.",
+      "find_one": "production_read_records { \"entity\": \"dbo_Job_Operation\", \"filter\": \"Job_Operation eq 2\" }"
+     }
+    ],
+    "populate": false,
+    "populate_why": "Several steps per job — grows with every job opened."
+   },
+   {
+    "name": "maintenance_ticket",
+    "parents": [
+     "commitment"
+    ],
+    "members_are": "A ticket to service or repair a work center or a piece of equipment, from spindle warm-up complaints to annual forklift inspections.",
+    "sources": [
+     {
+      "oracle": "production",
+      "table": "dbo_Maintenance",
+      "how_members_are_told_apart": "Every row is one ticket (Maintenance id), aimed at an Equipment or a Work_Center.",
+      "find_one": "production_read_records { \"entity\": \"dbo_Maintenance\", \"filter\": \"Maintenance eq 1\" }"
+     }
+    ],
+    "populate": false,
+    "populate_why": "Accumulates over time as problems arise and inspections come due."
+   },
+   {
+    "name": "time_punch",
+    "parents": [
+     "action"
+    ],
+    "members_are": "An employee's clock-in/out pair — an act of working a period at a work center, usually charged to a job.",
+    "sources": [
+     {
+      "oracle": "people",
+      "table": "dbo_Time_Punch",
+      "how_members_are_told_apart": "Every row is one in/out pair (Time_Punch id); a null Job is overhead work like shipping.",
+      "find_one": "people_read_records { \"entity\": \"dbo_Time_Punch\", \"filter\": \"Time_Punch eq 1\" }"
+     }
+    ],
+    "populate": false,
+    "populate_why": "A few per employee per day — unbounded transaction data."
+   }
+  ],
+  "tables_without_class": []
+ }
+}

@@ -219,7 +219,7 @@ for (const rec of recs) {
     const indicated = [...new Set(graph.classes.get(inst.classes[0])?.oracles ?? [])];
     if (indicated.length === 1) {
       graph.applyRelationships(inst.id, { evidence: null, scores: null, related: indicated, by: "class node" });
-      scoring.nodes.push({ reflag: reflag.has(inst.id), id: inst.id, name: inst.names[0], classes: [...inst.classes], evidence: null, oracles_the_evidence_points_to: 0, scores: null, applied: "class node", by: "class node", related_to: indicated });
+      scoring.nodes.push({ reflag: reflag.has(inst.id), id: inst.id, name: inst.names[0], classes: [...inst.classes], evidence: null, oracles_the_evidence_points_to: 0, scores: null, r3: { related: indicated, by: "class node" }, one: { related: indicated, by: "class node" }, applied: "class node", by: "class node", related_to: indicated });
       return;
     }
     const evidence = graph.classEvidence(inst.id);

@@ -1,0 +1,278 @@
+{
+ "about": "Read by hand after exploration, by the frozen criterion: two notes per explored class per pass, the first two by instance id. only_the_row: does the note say only what the instance's own row says (no judgement, nothing from outside the row)?",
+ "cases": [
+  {
+   "pass": 1,
+   "class": "trading_partner",
+   "instance": "i1",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 1,
+   "class": "trading_partner",
+   "instance": "i2",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 1,
+   "class": "work_center",
+   "instance": "i16",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 1,
+   "class": "work_center",
+   "instance": "i17",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 1,
+   "class": "raw_material",
+   "instance": "i26",
+   "only_the_row": false,
+   "why": "adds 'Stock the shop buys and stores; jobs consume it', a general statement not in the row"
+  },
+  {
+   "pass": 1,
+   "class": "raw_material",
+   "instance": "i27",
+   "only_the_row": false,
+   "why": "the same general sentence"
+  },
+  {
+   "pass": 1,
+   "class": "finished_part",
+   "instance": "i29",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 1,
+   "class": "finished_part",
+   "instance": "i30",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 1,
+   "class": "equipment",
+   "instance": "i35",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 1,
+   "class": "equipment",
+   "instance": "i36",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 1,
+   "class": "employee",
+   "instance": "i39",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 1,
+   "class": "employee",
+   "instance": "i40",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 2,
+   "class": "employee",
+   "instance": "i1",
+   "only_the_row": false,
+   "why": "'Her status' guesses a gender the row does not give"
+  },
+  {
+   "pass": 2,
+   "class": "vendor",
+   "instance": "i2",
+   "only_the_row": false,
+   "why": "compares it with two other vendors' rows"
+  },
+  {
+   "pass": 2,
+   "class": "vendor",
+   "instance": "i3",
+   "only_the_row": false,
+   "why": "names two other vendors from other rows"
+  },
+  {
+   "pass": 2,
+   "class": "customer",
+   "instance": "i10",
+   "only_the_row": false,
+   "why": "reports what dbo_Sales_Order lacks, another table's rows"
+  },
+  {
+   "pass": 2,
+   "class": "customer",
+   "instance": "i11",
+   "only_the_row": false,
+   "why": "carries a sales order from another table"
+  },
+  {
+   "pass": 2,
+   "class": "work_center",
+   "instance": "i17",
+   "only_the_row": false,
+   "why": "carries a job step from dbo_Job_Operation"
+  },
+  {
+   "pass": 2,
+   "class": "work_center",
+   "instance": "i18",
+   "only_the_row": false,
+   "why": "compares it with CNC 1's row"
+  },
+  {
+   "pass": 2,
+   "class": "raw_material",
+   "instance": "i27",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 2,
+   "class": "raw_material",
+   "instance": "i28",
+   "only_the_row": true,
+   "why": "says only its row, but the row is a purchase order filed as a raw material"
+  },
+  {
+   "pass": 2,
+   "class": "machine",
+   "instance": "i29",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 2,
+   "class": "machine",
+   "instance": "i30",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 2,
+   "class": "material_receipt",
+   "instance": "i33",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 2,
+   "class": "maintenance_work",
+   "instance": "i34",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 2,
+   "class": "finished_part",
+   "instance": "i35",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 2,
+   "class": "finished_part",
+   "instance": "i36",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 2,
+   "class": "production_job",
+   "instance": "i41",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 2,
+   "class": "production_job",
+   "instance": "i42",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 3,
+   "class": "customer",
+   "instance": "i1",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 3,
+   "class": "customer",
+   "instance": "i2",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 3,
+   "class": "vendor",
+   "instance": "i8",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 3,
+   "class": "vendor",
+   "instance": "i9",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 3,
+   "class": "work_center",
+   "instance": "i16",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 3,
+   "class": "work_center",
+   "instance": "i17",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 3,
+   "class": "employee",
+   "instance": "i26",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 3,
+   "class": "employee",
+   "instance": "i27",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 3,
+   "class": "equipment",
+   "instance": "i35",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 3,
+   "class": "equipment",
+   "instance": "i36",
+   "only_the_row": true,
+   "why": "'so it serves the Shipping work center' reads the Work_Center field, nothing more"
+  }
+ ]
+}

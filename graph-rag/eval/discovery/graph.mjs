@@ -124,7 +124,8 @@ export class Graph {
   }
   classNamed(name) {
     const want = fold(name).replace(/_/g, " ");
-    return [...this.classes.values()].find((c) => fold(c.name) === want) ?? null;
+    // discovery test: discovered class names may hold underscores ("production_job"); they are read as spaces on both sides
+    return [...this.classes.values()].find((c) => fold(c.name).replace(/_/g, " ") === want) ?? null;
   }
   oracleNamed(name) {
     return this.oracles.get(norm(name)) ?? null;

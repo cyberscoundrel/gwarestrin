@@ -225,8 +225,8 @@ function scoreRun(name, subset = null) {
       const lab = labels.get(fin.id);
       // the node's true oracle: the one that holds its row. A second node for a row still has that row.
       const row = lab.row ?? (resolved(fin).filter((x) => rowKeys.has(x))[0] ?? null);
-      sc[n.by === "class evidence" ? "by_class_evidence" : "by_the_decision_model"]++;
-      const line = `${r.note} ${JSON.stringify(n.name)} (${n.classes.join(", ")}): related ${n.related_to.join(", ") || "none"} ${n.scores ? `by score (${Object.entries(n.scores).map(([o, s]) => `${o} ${s}`).join(", ")})` : `by class evidence (${Object.entries(n.evidence).map(([o, s]) => `${o} ${s}`).join(", ")})`}`;
+      sc[n.by === "class evidence" ? "by_class_evidence" : n.by === "class node" ? "by_class_node" : "by_the_decision_model"] = (sc[n.by === "class evidence" ? "by_class_evidence" : n.by === "class node" ? "by_class_node" : "by_the_decision_model"] ?? 0) + 1;
+      const line = `${r.note} ${JSON.stringify(n.name)} (${n.classes.join(", ")}): related ${n.related_to.join(", ") || "none"} ${n.scores ? `by score (${Object.entries(n.scores).map(([o, s]) => `${o} ${s}`).join(", ")})` : `by ${n.by === "class node" ? "the class node" : "class evidence"} (${Object.entries(n.evidence ?? {}).map(([o, s]) => `${o} ${s}`).join(", ")})`}`;
       if (row) {
         const truth = oracleOfRow(row);
         sc.with_row++;
@@ -542,7 +542,7 @@ function scoreRun(name, subset = null) {
       const cat = n.related_to.includes(truth) ? "right" : n.related_to.length ? "wrong" : "none";
       flagging.with_a_row++;
       flagging[cat]++;
-      flagging[n.by === "class evidence" ? "by_class_evidence" : "by_score"][cat]++;
+      (flagging[n.by === "class evidence" ? "by_class_evidence" : n.by === "class node" ? "by_class_node" : "by_score"] ??= { right: 0, wrong: 0, none: 0 })[cat]++;
       const extra = n.related_to.filter((o) => o !== truth).length;
       flagging.wrong_oracle_relationships += extra;
       if (cat === "right" && extra) flagging.right_with_a_wrong_one_too++;
