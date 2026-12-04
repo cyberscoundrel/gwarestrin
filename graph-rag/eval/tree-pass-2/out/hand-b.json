@@ -1,0 +1,785 @@
+{
+ "about": "Test b, read by hand after the passes by the criterion frozen in frozen2.json (table_shaped.test_b_criterion). Every new subclass and split of the signals, research, directed and lookup arms, numbered in the order score2.json lists them.",
+ "cases": [
+  {
+   "n": 1,
+   "arm": "signals",
+   "set": "main",
+   "graph": "hand-one-2",
+   "rep": 2,
+   "name": "Finished Part",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 2,
+   "arm": "signals",
+   "set": "main",
+   "graph": "guard-off-2",
+   "rep": 1,
+   "name": "Personnel decision",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 3,
+   "arm": "signals",
+   "set": "main",
+   "graph": "guard-off-2",
+   "rep": 3,
+   "name": "Temp employee",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 4,
+   "arm": "signals",
+   "set": "secondary",
+   "graph": "r3-roots-1",
+   "rep": 1,
+   "name": "customer job",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 5,
+   "arm": "signals",
+   "set": "secondary",
+   "graph": "r3-roots-1",
+   "rep": 1,
+   "name": "employee commitment",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 6,
+   "arm": "signals",
+   "set": "secondary",
+   "graph": "r3-roots-1",
+   "rep": 2,
+   "name": "Customer job",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 7,
+   "arm": "signals",
+   "set": "secondary",
+   "graph": "r3-roots-1",
+   "rep": 3,
+   "name": "Personnel commitment",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 8,
+   "arm": "signals",
+   "set": "secondary",
+   "graph": "r3-roots-2",
+   "rep": 2,
+   "name": "problem",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 9,
+   "arm": "signals",
+   "set": "secondary",
+   "graph": "r3-roots-2",
+   "rep": 2,
+   "name": "customer job",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 10,
+   "arm": "signals",
+   "set": "secondary",
+   "graph": "r3-roots-2",
+   "rep": 1,
+   "name": "customer job",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 11,
+   "arm": "signals",
+   "set": "secondary",
+   "graph": "r3-roots-2",
+   "rep": 1,
+   "name": "problem",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 12,
+   "arm": "research",
+   "set": "main",
+   "graph": "hand-one-1",
+   "rep": 1,
+   "name": "Coolant Vendor",
+   "table_shaped": true,
+   "reason": "grounds the group on dbo_Vendor's Supplies column ('coolant') and terms"
+  },
+  {
+   "n": 13,
+   "arm": "research",
+   "set": "main",
+   "graph": "hand-one-2",
+   "rep": 2,
+   "name": "Temp",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 14,
+   "arm": "research",
+   "set": "main",
+   "graph": "hand-one-2",
+   "rep": 3,
+   "name": "Temp Employee",
+   "table_shaped": true,
+   "reason": "grounds the class on dbo_Employee's Type field (only 'Regular' rows) and dbo_Vendor's Supplies 'temporary staff'"
+  },
+  {
+   "n": 15,
+   "arm": "research",
+   "set": "main",
+   "graph": "hand-one-2",
+   "rep": 3,
+   "name": "Service Vendor",
+   "table_shaped": true,
+   "reason": "'dbo_Vendor distinguishes service vendors by its Supplies field' is the stated ground"
+  },
+  {
+   "n": 16,
+   "arm": "research",
+   "set": "main",
+   "graph": "hand-one-2",
+   "rep": 3,
+   "name": "Storage Rack",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 17,
+   "arm": "research",
+   "set": "main",
+   "graph": "hand-one-2",
+   "rep": 1,
+   "name": "Prospect",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 18,
+   "arm": "research",
+   "set": "main",
+   "graph": "guard-off-2",
+   "rep": 3,
+   "name": "Inspection Station / Machining and Cutting Station",
+   "table_shaped": true,
+   "reason": "the split rests on dbo_Work_Center holding two records (INSPECT-2, FINAL INSP)"
+  },
+  {
+   "n": 19,
+   "arm": "research",
+   "set": "main",
+   "graph": "guard-off-2",
+   "rep": 3,
+   "name": "Inspection Station",
+   "table_shaped": true,
+   "reason": "the same: two records in dbo_Work_Center"
+  },
+  {
+   "n": 20,
+   "arm": "research",
+   "set": "main",
+   "graph": "guard-off-2",
+   "rep": 3,
+   "name": "Purchase Order Record",
+   "table_shaped": true,
+   "reason": "named and grounded on the dbo_Purchase_Order table's two rows"
+  },
+  {
+   "n": 21,
+   "arm": "research",
+   "set": "main",
+   "graph": "guard-off-2",
+   "rep": 2,
+   "name": "Personnel decision",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 22,
+   "arm": "research",
+   "set": "main",
+   "graph": "guard-off-2",
+   "rep": 2,
+   "name": "Raw material",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 23,
+   "arm": "research",
+   "set": "main",
+   "graph": "guard-off-2",
+   "rep": 2,
+   "name": "Finished part",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 24,
+   "arm": "research",
+   "set": "main",
+   "graph": "closing-2",
+   "rep": 2,
+   "name": "Finished Part",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 25,
+   "arm": "research",
+   "set": "secondary",
+   "graph": "r3-roots-2",
+   "rep": 1,
+   "name": "workstation",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 26,
+   "arm": "research",
+   "set": "secondary",
+   "graph": "r3-roots-2",
+   "rep": 1,
+   "name": "service vendor",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 27,
+   "arm": "research",
+   "set": "secondary",
+   "graph": "r3-roots-1",
+   "rep": 2,
+   "name": "customer",
+   "table_shaped": true,
+   "reason": "'the trade source models the demand side as its own entity': dbo_Customer's seven rows are the ground"
+  },
+  {
+   "n": 28,
+   "arm": "research",
+   "set": "secondary",
+   "graph": "r3-roots-1",
+   "rep": 2,
+   "name": "vendor",
+   "table_shaped": true,
+   "reason": "dbo_Vendor's rows and Supplies values are the ground"
+  },
+  {
+   "n": 29,
+   "arm": "research",
+   "set": "secondary",
+   "graph": "r3-roots-1",
+   "rep": 1,
+   "name": "worker status commitment",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 30,
+   "arm": "research",
+   "set": "secondary",
+   "graph": "r3-roots-2",
+   "rep": 2,
+   "name": "customer order",
+   "table_shaped": true,
+   "reason": "'each one traces to a record in the trade source' (dbo_Job, Sales_Order) is the ground"
+  },
+  {
+   "n": 31,
+   "arm": "research",
+   "set": "secondary",
+   "graph": "r3-roots-2",
+   "rep": 2,
+   "name": "customer",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 32,
+   "arm": "research",
+   "set": "secondary",
+   "graph": "r3-roots-2",
+   "rep": 2,
+   "name": "supplier",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 33,
+   "arm": "research",
+   "set": "secondary",
+   "graph": "r3-roots-1",
+   "rep": 3,
+   "name": "Customer job",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 34,
+   "arm": "research",
+   "set": "secondary",
+   "graph": "r3-roots-1",
+   "rep": 3,
+   "name": "Personnel commitment",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 35,
+   "arm": "directed",
+   "set": "main",
+   "graph": "hand-one-1",
+   "rep": 2,
+   "name": "Storage location",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 36,
+   "arm": "directed",
+   "set": "main",
+   "graph": "hand-one-1",
+   "rep": 3,
+   "name": "Prosthodontics Lab Customer",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 37,
+   "arm": "directed",
+   "set": "main",
+   "graph": "hand-one-2",
+   "rep": 1,
+   "name": "Prospect",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 38,
+   "arm": "directed",
+   "set": "main",
+   "graph": "hand-one-2",
+   "rep": 1,
+   "name": "Service Provider",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 39,
+   "arm": "directed",
+   "set": "main",
+   "graph": "hand-one-2",
+   "rep": 1,
+   "name": "Temp Worker",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 40,
+   "arm": "directed",
+   "set": "main",
+   "graph": "hand-one-2",
+   "rep": 2,
+   "name": "Service vendor",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 41,
+   "arm": "directed",
+   "set": "main",
+   "graph": "hand-one-2",
+   "rep": 2,
+   "name": "Shop Supply",
+   "table_shaped": true,
+   "reason": "the boundary is dbo_Material's Type field (Raw or Finished), which has no coolant"
+  },
+  {
+   "n": 42,
+   "arm": "directed",
+   "set": "main",
+   "graph": "guard-off-1",
+   "rep": 2,
+   "name": "Safety event",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 43,
+   "arm": "directed",
+   "set": "main",
+   "graph": "guard-off-2",
+   "rep": 1,
+   "name": "Temporary worker",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 44,
+   "arm": "directed",
+   "set": "main",
+   "graph": "hand-one-2",
+   "rep": 3,
+   "name": "Staffing Agency",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 45,
+   "arm": "directed",
+   "set": "main",
+   "graph": "guard-off-2",
+   "rep": 3,
+   "name": "Personnel decision",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 46,
+   "arm": "directed",
+   "set": "main",
+   "graph": "guard-off-2",
+   "rep": 3,
+   "name": "Raw material",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 47,
+   "arm": "directed",
+   "set": "main",
+   "graph": "closing-2",
+   "rep": 2,
+   "name": "Temp Worker",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 48,
+   "arm": "directed",
+   "set": "main",
+   "graph": "closing-1",
+   "rep": 3,
+   "name": "CNC Machine",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 49,
+   "arm": "directed",
+   "set": "main",
+   "graph": "closing-1",
+   "rep": 1,
+   "name": "Temporary Worker",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 50,
+   "arm": "directed",
+   "set": "secondary",
+   "graph": "r3-roots-1",
+   "rep": 1,
+   "name": "customer job",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 51,
+   "arm": "directed",
+   "set": "secondary",
+   "graph": "r3-roots-1",
+   "rep": 3,
+   "name": "customer",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 52,
+   "arm": "directed",
+   "set": "secondary",
+   "graph": "r3-roots-1",
+   "rep": 3,
+   "name": "supplier",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 53,
+   "arm": "directed",
+   "set": "secondary",
+   "graph": "r3-roots-1",
+   "rep": 3,
+   "name": "customer order",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 54,
+   "arm": "directed",
+   "set": "secondary",
+   "graph": "r3-roots-1",
+   "rep": 3,
+   "name": "employee commitment",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 55,
+   "arm": "directed",
+   "set": "secondary",
+   "graph": "r3-roots-1",
+   "rep": 2,
+   "name": "job",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 56,
+   "arm": "directed",
+   "set": "secondary",
+   "graph": "r3-roots-1",
+   "rep": 2,
+   "name": "personnel commitment",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 57,
+   "arm": "directed",
+   "set": "secondary",
+   "graph": "r3-roots-2",
+   "rep": 1,
+   "name": "customer",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 58,
+   "arm": "directed",
+   "set": "secondary",
+   "graph": "r3-roots-2",
+   "rep": 1,
+   "name": "supplier",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 59,
+   "arm": "directed",
+   "set": "secondary",
+   "graph": "r3-roots-2",
+   "rep": 1,
+   "name": "customer order",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 60,
+   "arm": "lookup",
+   "set": "main",
+   "graph": "hand-one-1",
+   "rep": 1,
+   "name": "Event Date",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 61,
+   "arm": "lookup",
+   "set": "main",
+   "graph": "hand-one-1",
+   "rep": 1,
+   "name": "Rack",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 62,
+   "arm": "lookup",
+   "set": "main",
+   "graph": "hand-one-1",
+   "rep": 1,
+   "name": "Machine",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 63,
+   "arm": "lookup",
+   "set": "main",
+   "graph": "guard-off-1",
+   "rep": 2,
+   "name": "Prospect",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 64,
+   "arm": "lookup",
+   "set": "main",
+   "graph": "guard-off-1",
+   "rep": 2,
+   "name": "Customer Order / Production Job",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 65,
+   "arm": "lookup",
+   "set": "main",
+   "graph": "guard-off-2",
+   "rep": 1,
+   "name": "Personnel decision",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 66,
+   "arm": "lookup",
+   "set": "main",
+   "graph": "guard-off-2",
+   "rep": 1,
+   "name": "Raw material",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 67,
+   "arm": "lookup",
+   "set": "main",
+   "graph": "closing-2",
+   "rep": 2,
+   "name": "Inspection station",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 68,
+   "arm": "lookup",
+   "set": "main",
+   "graph": "closing-1",
+   "rep": 2,
+   "name": "Service provider",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 69,
+   "arm": "lookup",
+   "set": "secondary",
+   "graph": "r3-roots-2",
+   "rep": 2,
+   "name": "customer / supplier",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 70,
+   "arm": "lookup",
+   "set": "secondary",
+   "graph": "r3-roots-2",
+   "rep": 2,
+   "name": "customer job",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 71,
+   "arm": "lookup",
+   "set": "secondary",
+   "graph": "r3-roots-2",
+   "rep": 2,
+   "name": "hire",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 72,
+   "arm": "lookup",
+   "set": "secondary",
+   "graph": "r3-roots-2",
+   "rep": 2,
+   "name": "quality control step",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 73,
+   "arm": "lookup",
+   "set": "secondary",
+   "graph": "r3-roots-2",
+   "rep": 2,
+   "name": "incident / milestone",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 74,
+   "arm": "lookup",
+   "set": "secondary",
+   "graph": "r3-roots-1",
+   "rep": 2,
+   "name": "Customer",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 75,
+   "arm": "lookup",
+   "set": "secondary",
+   "graph": "r3-roots-1",
+   "rep": 2,
+   "name": "Supplier",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 76,
+   "arm": "lookup",
+   "set": "secondary",
+   "graph": "r3-roots-2",
+   "rep": 3,
+   "name": "customer",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 77,
+   "arm": "lookup",
+   "set": "secondary",
+   "graph": "r3-roots-2",
+   "rep": 3,
+   "name": "supplier",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  },
+  {
+   "n": 78,
+   "arm": "lookup",
+   "set": "secondary",
+   "graph": "r3-roots-2",
+   "rep": 3,
+   "name": "problem",
+   "table_shaped": false,
+   "reason": "the evidence rests on notes and relationships between instances (a source, if cited, only confirms particular instances)"
+  }
+ ]
+}
