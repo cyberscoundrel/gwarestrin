@@ -46,7 +46,8 @@ export const kindsHad = (name) => LINES_OF[name].filter((l) => !l.heading).map((
 export const lineIn = (lines, text) => {
   const c = compact(text);
   if (!c) return null;
-  const forms = (l) => [compact(l.label), compact(l.label.replace(/\(.*?\)/g, ""))];
+  // departure after the freeze: a heading line is also named by the word in its bracket ("agents"); bare pass 1 did so
+  const forms = (l) => [compact(l.label), compact(l.label.replace(/\(.*?\)/g, "")), ...(l.heading ? [compact((/\((.*?)\)/.exec(l.label) ?? [])[1])].filter(Boolean) : [])];
   return lines.find((l) => forms(l).includes(c)) ?? lines.find((l) => forms(l).some((f) => c.startsWith(f))) ?? (c.length >= 8 ? lines.find((l) => forms(l).some((f) => f.startsWith(c))) : null) ?? null;
 };
 export const OUTLINE_NAME = argOutline;

@@ -3,8 +3,10 @@
 // run of half/off, half/on, bare/off and bare/on (12 passes). tree-pass-2's "directed" arm (its prompt, systemFor
 // "directed": the signals view, the read tools, THE DIRECTION, split_instance) with the coordinator's two additions:
 //   - the pile-up mark: the view marks every instance that sits directly on a class with a subclass, or on a heading (one
-//     of the six given classes, or a class from a heading line of the outline: every line of the bare outline), and
-//     lists them grouped by class after the tree;
+//     of the six given classes, which the outline's headings name), and lists them grouped by class after the tree.
+//     Departure after the freeze, before any recovery pass: the frozen code also counted as a heading every class whose
+//     outline line is a heading line, which in the bare outline is every class (person, company, machine...), so it
+//     marked every instance; a heading class that has subclasses is marked by the first rule anyway;
 //   - the ground rule: every proposal must say what grounds it ("grounds": an outline line, a source finding, or notes);
 //     code refuses a proposal with no ground that passes its check (below) and counts it.
 // The view also gives the outline the run's tree was grown from (needed for an outline-line ground). The odd-one-out
@@ -49,7 +51,7 @@ export function loadRun(name) {
   // an exploration node is made before note one, as a seeded node was: no "name contains" mark for it
   const inner = L.nameInside;
   L.nameInside = (i) => (i.made_by === "exploration" ? null : inner(i));
-  const heading = (c) => GIVEN.includes(c) || lines.some((l) => l.heading && tree.classes.find((x) => x.name === c)?.line === l.id);
+  const heading = (c) => GIVEN.includes(c);
   const hasSub = (c) => L.G.classes.some((x) => x.parents.includes(c));
   const pile = {};
   for (const [c, m] of Object.entries(L.members)) if (m.length && (heading(c) || hasSub(c))) pile[c] = { why: [heading(c) ? "a heading" : null, hasSub(c) ? "has subclasses" : null].filter(Boolean).join(", "), ids: m.map((i) => i.id) };
