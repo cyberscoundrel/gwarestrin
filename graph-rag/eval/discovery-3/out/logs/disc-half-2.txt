@@ -1,0 +1,1 @@
+discovery half 2: 5 turns, 25 reads, 15 classes (5 to populate), 5 proposals, usable true; outline lines with no class: none; mark mismatches: none; problems: none

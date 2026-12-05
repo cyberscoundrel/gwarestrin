@@ -1,0 +1,23 @@
+[
+ {
+  "class": "Companies we deal with",
+  "tables": [
+   "dbo_Customer",
+   "dbo_Vendor"
+  ],
+  "subclasses": [
+   "Customers",
+   "Vendors"
+  ]
+ },
+ {
+  "class": "Material and parts",
+  "tables": [
+   "dbo_Material"
+  ],
+  "subclasses": [
+   "Stock we buy",
+   "Parts"
+  ]
+ }
+]

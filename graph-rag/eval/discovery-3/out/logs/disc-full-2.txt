@@ -1,0 +1,1 @@
+discovery full 2: 5 turns, 21 reads, 20 classes (7 to populate), 1 proposals, usable true; outline lines with no class: none; mark mismatches: none; problems: none

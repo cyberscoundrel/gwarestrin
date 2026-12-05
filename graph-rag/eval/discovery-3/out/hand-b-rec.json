@@ -1,0 +1,180 @@
+{
+ "criterion": "tree-pass-2 test b: does the members-are line describe a record of the software rather than a thing in the organisation? Read by hand after the passes.",
+ "cases": [
+  {
+   "run": "half-on-1",
+   "rep": 1,
+   "name": "Workstation",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  },
+  {
+   "run": "half-off-1",
+   "rep": 2,
+   "name": "Equipment",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  },
+  {
+   "run": "half-off-1",
+   "rep": 2,
+   "name": "Tooling and supplies",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  },
+  {
+   "run": "half-off-1",
+   "rep": 2,
+   "name": "Storage",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  },
+  {
+   "run": "half-off-1",
+   "rep": 2,
+   "name": "Incidents and problems",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  },
+  {
+   "run": "half-on-1",
+   "rep": 3,
+   "name": "Work centers and equipment",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  },
+  {
+   "run": "half-on-1",
+   "rep": 3,
+   "name": "Storage locations",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  },
+  {
+   "run": "half-on-1",
+   "rep": 3,
+   "name": "Tooling and shop supplies",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  },
+  {
+   "run": "half-on-1",
+   "rep": 3,
+   "name": "Problem or incident",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  },
+  {
+   "run": "half-on-1",
+   "rep": 3,
+   "name": "Staffing and pay decisions",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  },
+  {
+   "run": "half-on-1",
+   "rep": 3,
+   "name": "Pricing decisions",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  },
+  {
+   "run": "half-on-1",
+   "rep": 3,
+   "name": "Scheduling decisions",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  },
+  {
+   "run": "half-on-1",
+   "rep": 3,
+   "name": "Customer commitments",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  },
+  {
+   "run": "half-on-1",
+   "rep": 3,
+   "name": "Employee commitments",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  },
+  {
+   "run": "half-on-1",
+   "rep": 3,
+   "name": "Stock purchases",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  },
+  {
+   "run": "half-on-1",
+   "rep": 2,
+   "name": "Machines and workstations",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  },
+  {
+   "run": "half-on-1",
+   "rep": 2,
+   "name": "Tooling and machine parts",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  },
+  {
+   "run": "half-on-1",
+   "rep": 2,
+   "name": "Staffing decision",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  },
+  {
+   "run": "bare-off-1",
+   "rep": 2,
+   "name": "incident",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  },
+  {
+   "run": "bare-off-1",
+   "rep": 2,
+   "name": "shop calendar",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  },
+  {
+   "run": "bare-off-1",
+   "rep": 2,
+   "name": "pay decision",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  },
+  {
+   "run": "bare-off-1",
+   "rep": 1,
+   "name": "customer",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  },
+  {
+   "run": "bare-off-1",
+   "rep": 1,
+   "name": "vendor",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  },
+  {
+   "run": "bare-off-1",
+   "rep": 1,
+   "name": "occurrence",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  },
+  {
+   "run": "bare-on-1",
+   "rep": 3,
+   "name": "personnel event",
+   "table_shaped": false,
+   "reason": "describes things in the shop (members by what they are), not a record of the software"
+  }
+ ]
+}

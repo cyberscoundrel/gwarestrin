@@ -1,0 +1,6 @@
+explore half 1: 5 classes to populate; not populated for having a subclass: Company (Customer, Vendor); Material and parts (Stock, Part)
+explore 1 Vendor: 18 calls, 8 instances, then 8 after the check (0 missing before, 0 after)
+explore 1 Customer: 16 calls, 7 instances, then 7 after the check (0 missing before, 0 after)
+explore 1 Stock: 8 calls, 3 instances, then 3 after the check (0 missing before, 0 after)
+explore 1 Part: 13 calls, 6 instances, then 6 after the check (0 missing before, 0 after)
+explore 1 Our people: 20 calls, 9 instances, then 9 after the check (0 missing before, 0 after)

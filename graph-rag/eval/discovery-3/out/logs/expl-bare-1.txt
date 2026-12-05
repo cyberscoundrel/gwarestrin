@@ -1,0 +1,6 @@
+explore bare 1: 5 classes to populate; not populated for having a subclass: none
+explore 1 material: 8 calls, 3 instances, then 3 after the check (0 missing before, 0 after)
+explore 1 person: 19 calls, 9 instances, then 9 after the check (0 missing before, 0 after)
+explore 1 machine: 24 calls, 10 instances, then 10 after the check (0 missing before, 0 after)
+explore 1 company: 33 calls, 15 instances, then 15 after the check (0 missing before, 0 after)
+explore 1 part: 13 calls, 6 instances, then 6 after the check (0 missing before, 0 after)
