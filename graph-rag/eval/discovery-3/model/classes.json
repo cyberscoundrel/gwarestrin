@@ -1,0 +1,129 @@
+{
+  "classes": [
+    {
+      "name": "agent",
+      "parents": [],
+      "description": "A person, an organization or an AI agent."
+    },
+    {
+      "name": "commitment",
+      "parents": [],
+      "description": "An obligation one agent has to another to do or deliver something by some time: an order, a promise, a task, a need someone must meet."
+    },
+    {
+      "name": "event",
+      "parents": [],
+      "description": "Something that happened at a time."
+    },
+    {
+      "name": "resource",
+      "parents": [],
+      "description": "Anything of value the organization controls: a machine, a vehicle, a building, material, software."
+    },
+    {
+      "name": "decision",
+      "parents": [
+        "event"
+      ],
+      "description": "A decision someone made."
+    },
+    {
+      "name": "action",
+      "parents": [
+        "event"
+      ],
+      "description": "Something someone did."
+    },
+    {
+      "name": "Organization",
+      "parents": [
+        "agent"
+      ],
+      "description": "A company the shop deals with: a customer or a vendor."
+    },
+    {
+      "name": "Customer",
+      "parents": [
+        "Organization"
+      ],
+      "description": "A company that orders parts."
+    },
+    {
+      "name": "Vendor",
+      "parents": [
+        "Organization"
+      ],
+      "description": "A company the shop buys from."
+    },
+    {
+      "name": "Employee",
+      "parents": [
+        "agent"
+      ],
+      "description": "A person who works at the shop."
+    },
+    {
+      "name": "Job",
+      "parents": [
+        "commitment"
+      ],
+      "description": "A production job: a quantity of a part promised to a customer by a date."
+    },
+    {
+      "name": "Job Operation",
+      "parents": [
+        "Job"
+      ],
+      "description": "One step of a job at a work center."
+    },
+    {
+      "name": "Sales Order",
+      "parents": [
+        "commitment"
+      ],
+      "description": "A customer's order."
+    },
+    {
+      "name": "Purchase Order",
+      "parents": [
+        "commitment"
+      ],
+      "description": "An order the shop placed with a vendor."
+    },
+    {
+      "name": "Maintenance Issue",
+      "parents": [
+        "event"
+      ],
+      "description": "Maintenance work or a fault on a machine or work center."
+    },
+    {
+      "name": "Time Punch",
+      "parents": [
+        "event"
+      ],
+      "description": "An employee clocking in or out."
+    },
+    {
+      "name": "Equipment",
+      "parents": [
+        "resource"
+      ],
+      "description": "A piece of equipment: a forklift, a gage set."
+    },
+    {
+      "name": "Material",
+      "parents": [
+        "resource"
+      ],
+      "description": "A raw material or a finished part number."
+    },
+    {
+      "name": "Work Center",
+      "parents": [
+        "resource"
+      ],
+      "description": "A machine or station jobs run through."
+    }
+  ]
+}
