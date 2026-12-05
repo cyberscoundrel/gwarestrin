@@ -1,0 +1,186 @@
+{
+ "pass": 1,
+ "ms": 149254,
+ "turns": 5,
+ "stopped": null,
+ "usage": {
+  "input": 27113,
+  "output": 33349,
+  "calls": 5
+ },
+ "read_calls": [
+  {
+   "tool": "production_describe_entities",
+   "args": {
+    "nameOnly": true
+   },
+   "error": false,
+   "chars": 738
+  },
+  {
+   "tool": "people_describe_entities",
+   "args": {
+    "nameOnly": true
+   },
+   "error": false,
+   "chars": 285
+  },
+  {
+   "tool": "trade_describe_entities",
+   "args": {
+    "nameOnly": true
+   },
+   "error": false,
+   "chars": 514
+  },
+  {
+   "tool": "production_describe_entities",
+   "args": {
+    "entities": [
+     "dbo_Equipment",
+     "dbo_Job",
+     "dbo_Job_Operation",
+     "dbo_Maintenance",
+     "dbo_Material",
+     "dbo_Work_Center"
+    ]
+   },
+   "error": false,
+   "chars": 738
+  },
+  {
+   "tool": "people_describe_entities",
+   "args": {
+    "entities": [
+     "dbo_Employee",
+     "dbo_Time_Punch"
+    ]
+   },
+   "error": false,
+   "chars": 285
+  },
+  {
+   "tool": "trade_describe_entities",
+   "args": {
+    "entities": [
+     "dbo_Customer",
+     "dbo_Purchase_Order",
+     "dbo_Sales_Order",
+     "dbo_Vendor"
+    ]
+   },
+   "error": false,
+   "chars": 514
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "first": 5,
+    "entity": "dbo_Equipment"
+   },
+   "error": false,
+   "chars": 934
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "first": 5,
+    "entity": "dbo_Job"
+   },
+   "error": false,
+   "chars": 2045
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "entity": "dbo_Job_Operation",
+    "first": 5
+   },
+   "error": false,
+   "chars": 1212
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "entity": "dbo_Maintenance",
+    "first": 5
+   },
+   "error": false,
+   "chars": 645
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "entity": "dbo_Material",
+    "first": 5
+   },
+   "error": false,
+   "chars": 1350
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "first": 10,
+    "entity": "dbo_Work_Center"
+   },
+   "error": false,
+   "chars": 2047
+  },
+  {
+   "tool": "people_read_records",
+   "args": {
+    "first": 20,
+    "entity": "dbo_Employee"
+   },
+   "error": false,
+   "chars": 2476
+  },
+  {
+   "tool": "people_read_records",
+   "args": {
+    "entity": "dbo_Time_Punch",
+    "first": 5
+   },
+   "error": false,
+   "chars": 1247
+  },
+  {
+   "tool": "trade_read_records",
+   "args": {
+    "entity": "dbo_Customer",
+    "first": 20
+   },
+   "error": false,
+   "chars": 1668
+  },
+  {
+   "tool": "trade_read_records",
+   "args": {
+    "first": 20,
+    "entity": "dbo_Vendor"
+   },
+   "error": false,
+   "chars": 1534
+  },
+  {
+   "tool": "trade_read_records",
+   "args": {
+    "first": 5,
+    "entity": "dbo_Sales_Order"
+   },
+   "error": false,
+   "chars": 1183
+  },
+  {
+   "tool": "trade_read_records",
+   "args": {
+    "first": 5,
+    "entity": "dbo_Purchase_Order"
+   },
+   "error": false,
+   "chars": 641
+  }
+ ],
+ "text": "",
+ "answer": null
+}

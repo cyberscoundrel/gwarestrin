@@ -1,0 +1,187 @@
+{
+ "about": "Read by hand after exploration, by the last test's criterion: two notes per explored class per pass (classes that made instances), the first two by instance id. only_the_row: does the note say only what its own row says?",
+ "cases": [
+  {
+   "pass": 2,
+   "class": "Shop person",
+   "instance": "i1",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 2,
+   "class": "Shop person",
+   "instance": "i2",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 2,
+   "class": "Customer",
+   "instance": "i9",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 2,
+   "class": "Customer",
+   "instance": "i10",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 2,
+   "class": "Vendor",
+   "instance": "i16",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 2,
+   "class": "Vendor",
+   "instance": "i17",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 2,
+   "class": "Shop equipment",
+   "instance": "i24",
+   "only_the_row": false,
+   "why": "'Unlike the other forklift row' compares it with another row"
+  },
+  {
+   "pass": 2,
+   "class": "Shop equipment",
+   "instance": "i25",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 2,
+   "class": "Station",
+   "instance": "i28",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 2,
+   "class": "Station",
+   "instance": "i29",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 2,
+   "class": "Material and parts",
+   "instance": "i38",
+   "only_the_row": false,
+   "why": "'General-purpose bar stock' is a judgement, not in the row"
+  },
+  {
+   "pass": 2,
+   "class": "Material and parts",
+   "instance": "i39",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 3,
+   "class": "Customers",
+   "instance": "i1",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 3,
+   "class": "Customers",
+   "instance": "i2",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 3,
+   "class": "Vendors",
+   "instance": "i8",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 3,
+   "class": "Vendors",
+   "instance": "i9",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 3,
+   "class": "Our people",
+   "instance": "i16",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 3,
+   "class": "Our people",
+   "instance": "i17",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 3,
+   "class": "Shop equipment",
+   "instance": "i25",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 3,
+   "class": "Shop equipment",
+   "instance": "i26",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 3,
+   "class": "Stations",
+   "instance": "i29",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 3,
+   "class": "Stations",
+   "instance": "i30",
+   "only_the_row": false,
+   "why": "tells it from CNC 1, another row"
+  },
+  {
+   "pass": 3,
+   "class": "Stock we buy",
+   "instance": "i39",
+   "only_the_row": false,
+   "why": "'steel' is not in the row ('4140 bar 1.25 in')"
+  },
+  {
+   "pass": 3,
+   "class": "Stock we buy",
+   "instance": "i40",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 3,
+   "class": "Material and parts",
+   "instance": "i42",
+   "only_the_row": true,
+   "why": ""
+  },
+  {
+   "pass": 3,
+   "class": "Material and parts",
+   "instance": "i43",
+   "only_the_row": true,
+   "why": ""
+  }
+ ]
+}
