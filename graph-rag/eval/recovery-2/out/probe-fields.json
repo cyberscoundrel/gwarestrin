@@ -1,0 +1,98 @@
+{
+ "first": {
+  "status": 200,
+  "usage": {
+   "completion_tokens": 535,
+   "prompt_tokens": 232,
+   "total_tokens": 767,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 323,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cached_tokens": 0,
+    "video_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_creation_tokens": 0
+   },
+   "cost": 0.00018834,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.00018834,
+    "upstream_inference_prompt_cost": 0.00002784,
+    "upstream_inference_completions_cost": 0.0001605
+   }
+  },
+  "message": {
+   "content": "Before checking, here are ten-plus considerations about how TORO-SHAFT-7 and TORO-SHAFT-8 could differ despite their similar numbers: (1) the digit difference may indicate a revision level; (2) they could have different shaft lengths; (3) they could have different diameters; (4) spline or keyway counts might vary; (5) materials or steel grades could differ; (6) one may supersede the other as a design update; (7) heat treatment or coatings might vary; (8) stock availability could differ between the two; (9) they may fit different machine models or assemblies; (10) tolerances, threads, or lead times could differ; and (11) one could be discontinued while the other is active. Since these two lookups are independent of each other, I'll query both at once:",
+   "role": "assistant",
+   "tool_calls": [
+    {
+     "index": 0,
+     "function": {
+      "arguments": "{\"part\": \"TORO-SHAFT-7\"}",
+      "name": "lookup_part"
+     },
+     "id": "call_ccfe336cc887a3dbd26d80e1",
+     "type": "function"
+    },
+    {
+     "index": 1,
+     "function": {
+      "arguments": "{\"part\": \"TORO-SHAFT-8\"}",
+      "name": "lookup_part"
+     },
+     "id": "call_41e372240a3c5fc4be88beda",
+     "type": "function"
+    }
+   ],
+   "reasoning_content": "The user wants me to check two parts: TORO-SHAFT-7 and TORO-SHAFT-8. They want to know:\n1. Is TORO-SHAFT-7 in stock?\n2. Is TORO-SHAFT-7 the same as TORO-SHAFT-8?\n\nBefore calling the tool, I need to think at length and list at least ten considerations about what could differ between the parts. Let me brainstorm:\n\n1. Part numbers differ by one digit (7 vs 8), which could indicate a revision level, version increment, or design change.\n2. They could be different lengths of the shaft.\n3. They could have different diameters or spline counts.\n4. They could be different materials (e.g., different steel grades).\n5. One might be superseded by the other (7 replaced by 8), meaning they're functionally equivalent but different part numbers.\n6. They might have different heat treatments or coatings.\n7. Stock status could differ — one might be in stock while the other is not.\n8. They might be for different machine models or fit different assemblies.\n9. Tolerances could differ.\n10. Thread specifications or keyway dimensions could differ.\n11. The description returned by the lookup may reveal whether one supersedes the other.\n12. Lead times or supplier differences.\n13. Pricing differences.\n14. One could be discontinued/EOL.\n\nThese are independent lookups — no dependency between them — so I should make both calls in the same block.\n\nThen I need to answer in one sentence after getting results.",
+   "provider_specific_fields": {
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "text": "The user wants me to check two parts: TORO-SHAFT-7 and TORO-SHAFT-8. They want to know:\n1. Is TORO-SHAFT-7 in stock?\n2. Is TORO-SHAFT-7 the same as TORO-SHAFT-8?\n\nBefore calling the tool, I need to think at length and list at least ten considerations about what could differ between the parts. Let me brainstorm:\n\n1. Part numbers differ by one digit (7 vs 8), which could indicate a revision level, version increment, or design change.\n2. They could be different lengths of the shaft.\n3. They could have different diameters or spline counts.\n4. They could be different materials (e.g., different steel grades).\n5. One might be superseded by the other (7 replaced by 8), meaning they're functionally equivalent but different part numbers.\n6. They might have different heat treatments or coatings.\n7. Stock status could differ — one might be in stock while the other is not.\n8. They might be for different machine models or fit different assemblies.\n9. Tolerances could differ.\n10. Thread specifications or keyway dimensions could differ.\n11. The description returned by the lookup may reveal whether one supersedes the other.\n12. Lead times or supplier differences.\n13. Pricing differences.\n14. One could be discontinued/EOL.\n\nThese are independent lookups — no dependency between them — so I should make both calls in the same block.\n\nThen I need to answer in one sentence after getting results.",
+      "format": "unknown",
+      "index": 0
+     }
+    ],
+    "refusal": null,
+    "reasoning": "The user wants me to check two parts: TORO-SHAFT-7 and TORO-SHAFT-8. They want to know:\n1. Is TORO-SHAFT-7 in stock?\n2. Is TORO-SHAFT-7 the same as TORO-SHAFT-8?\n\nBefore calling the tool, I need to think at length and list at least ten considerations about what could differ between the parts. Let me brainstorm:\n\n1. Part numbers differ by one digit (7 vs 8), which could indicate a revision level, version increment, or design change.\n2. They could be different lengths of the shaft.\n3. They could have different diameters or spline counts.\n4. They could be different materials (e.g., different steel grades).\n5. One might be superseded by the other (7 replaced by 8), meaning they're functionally equivalent but different part numbers.\n6. They might have different heat treatments or coatings.\n7. Stock status could differ — one might be in stock while the other is not.\n8. They might be for different machine models or fit different assemblies.\n9. Tolerances could differ.\n10. Thread specifications or keyway dimensions could differ.\n11. The description returned by the lookup may reveal whether one supersedes the other.\n12. Lead times or supplier differences.\n13. Pricing differences.\n14. One could be discontinued/EOL.\n\nThese are independent lookups — no dependency between them — so I should make both calls in the same block.\n\nThen I need to answer in one sentence after getting results."
+   }
+  }
+ },
+ "variants": {
+  "stripped": {
+   "status": 200,
+   "prompt_tokens": 499,
+   "error": null
+  },
+  "reasoning_content": {
+   "status": 200,
+   "prompt_tokens": 822,
+   "error": null
+  },
+  "reasoning_details": {
+   "status": 200,
+   "prompt_tokens": 822,
+   "error": null
+  },
+  "reasoning": {
+   "status": 200,
+   "prompt_tokens": 822,
+   "error": null
+  },
+  "provider_specific_fields": {
+   "status": 200,
+   "prompt_tokens": 499,
+   "error": null
+  },
+  "all": {
+   "status": 200,
+   "prompt_tokens": 822,
+   "error": null
+  }
+ }
+}

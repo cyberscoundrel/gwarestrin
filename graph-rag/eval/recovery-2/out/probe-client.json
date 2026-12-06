@@ -1,0 +1,82 @@
+{
+ "turns": 3,
+ "stopped": null,
+ "requests": [
+  {
+   "turn": 1,
+   "seconds": 1.1,
+   "first_byte_s": 1,
+   "finish": "tool_calls",
+   "provider": null,
+   "input": 219,
+   "output": 59,
+   "reasoning": 29,
+   "cost": 0.000043055,
+   "reasoning_chars": 83,
+   "tool_calls": 1,
+   "markup_in_reasoning": null,
+   "other_delta_keys": []
+  },
+  {
+   "turn": 2,
+   "seconds": 0.4,
+   "first_byte_s": 0.3,
+   "finish": "tool_calls",
+   "provider": null,
+   "input": 306,
+   "output": 66,
+   "reasoning": 26,
+   "cost": 0.00006312,
+   "reasoning_chars": 62,
+   "tool_calls": 1,
+   "markup_in_reasoning": null,
+   "other_delta_keys": []
+  },
+  {
+   "turn": 3,
+   "seconds": 1,
+   "first_byte_s": 0.9,
+   "finish": "stop",
+   "provider": null,
+   "input": 400,
+   "output": 42,
+   "reasoning": 1,
+   "cost": 0.0000648,
+   "reasoning_chars": 0,
+   "tool_calls": 0,
+   "markup_in_reasoning": null,
+   "other_delta_keys": []
+  }
+ ],
+ "assistant_keys": [
+  [
+   "role",
+   "content",
+   "tool_calls",
+   "reasoning_content",
+   "reasoning",
+   "reasoning_details"
+  ],
+  [
+   "role",
+   "content",
+   "tool_calls",
+   "reasoning_content",
+   "reasoning",
+   "reasoning_details"
+  ],
+  [
+   "role",
+   "content"
+  ]
+ ],
+ "details_entries": [
+  1,
+  1,
+  0
+ ],
+ "last_request_again_prompt_tokens": {
+  "with_reasoning": 394,
+  "stripped": 340
+ }
+}

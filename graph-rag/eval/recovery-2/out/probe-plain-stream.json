@@ -1,0 +1,231 @@
+{
+ "case": "plain",
+ "stream": true,
+ "extra_body": {},
+ "requests": [
+  {
+   "n": 1,
+   "status": 200,
+   "ms": 614,
+   "chunks": 13,
+   "delta_keys": [
+    "reasoning_content",
+    "reasoning",
+    "reasoning_details",
+    "content",
+    "role",
+    "tool_calls"
+   ],
+   "usage": {
+    "completion_tokens": 39,
+    "prompt_tokens": 219,
+    "total_tokens": 258,
+    "completion_tokens_details": {
+     "audio_tokens": 0,
+     "reasoning_tokens": 5,
+     "image_tokens": 0
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cached_tokens": 0,
+     "video_tokens": 0,
+     "cache_write_tokens": 0,
+     "cache_creation_tokens": 0
+    },
+    "cost": 0.000036255
+   },
+   "finish": "tool_calls",
+   "message": {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-9af5bca17562d0de",
+      "type": "function",
+      "function": {
+       "name": "lookup_part",
+       "arguments": "{\"part\": \"TORO-SHAFT-7\"}"
+      }
+     },
+     {
+      "id": "chatcmpl-tool-a5023b4a824ed627",
+      "type": "function",
+      "function": {
+       "name": "lookup_part",
+       "arguments": "{\"part\": \"TORO-SHAFT-8\"}"
+      }
+     }
+    ],
+    "reasoning_content": "Two independent lookups.",
+    "reasoning": "Two independent lookups.",
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "text": "Two",
+      "format": "unknown",
+      "index": 0
+     },
+     {
+      "type": "reasoning.text",
+      "text": " independent look",
+      "format": "unknown",
+      "index": 0
+     },
+     {
+      "type": "reasoning.text",
+      "text": "ups.",
+      "format": "unknown",
+      "index": 0
+     }
+    ]
+   },
+   "raw_head": "data: {\"id\":\"gen-1796530321-HDQKxtSHGxxnt1QUSrEy\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"Two\",\"reasoning\":\"Two\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"Two\",\"format\":\"unknown\",\"index\":0}],\"content\":\"\",\"role\":\"assistant\"}}]}\n\ndata: {\"id\":\"gen-1796530321-HDQKxtSHGxxnt1QUSrEy\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" independent look\",\"reasoning\":\" independent look\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" independent look\",\"format\":\"unknown\",\"index\":0}],\"content\":\"\"}}]}\n\ndata: {\"id\":\"gen-1796530321-HDQKxtSHGxxnt1QUSrEy\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"ups.\",\"reasoning\":\"ups.\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"ups.\",\"format\":\"unknown\",\"index\":0}],\"content\":\"\"}}]}\n\ndata: {\"id\":\"gen-1796530321-HDQKxtSHGxxnt1QUSrEy\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"id\":\"chatcmpl-tool-9af5bca17562d0de\",\"function\":{\"arguments\":\"\",\"name\":\"lookup_part\"},\"type\":\"function\",\"index\":0}]}}]}\n\ndata: {\"id\":\"gen-1796530321-HDQKxtSHGxxnt1QUSrEy\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"function\":{\"arguments\":\"{\\\"part\\\": \\\"\"},\"type\":\"function\",\"index\":0}]}}]}\n\ndata: {\"id\":\"gen-1796530321-HDQKxtSHGxxnt1QUSrEy\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"function\":{\"arguments\":\"TORO-SHAFT\"},\"type\":\"function\",\"index\":0}]}}]}\n\ndata: {\"id\":\"gen-1796530321-HDQKxtSHGxxnt1QUSrEy\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"function\":{\"arguments\":\"-7\\\"}\"},\"type\":\"function\",\"index\":0}]}}]}\n\ndata: {\"id\":\"gen-1796530321-HDQKxtSHGxxnt1QUSrEy\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"id\":\"chatcmpl-tool-a5023b4a824ed627\",\"function\":{\"arguments\":\"\",\"name\":\"lookup_part\"},\"type\":\"function\",\"index\":1}]}}]}\n\ndata: {\"id\":\"gen-1796530321-HDQKxtSHGxxnt1QUSrEy\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"function\":{\"arguments\":\"{\\\"part\\\": \\\"TORO-SHA\"},\"type\":\"function\",\"index\":1}]}}]}\n\ndata: {\"id\":\"gen-1796530321-HDQKxtSHGxxnt1QUSrEy\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"function\":{\"arguments\":\"FT-8\\\"}\"},\"type\":\"function\",\"index\":1}]}}]}\n\ndata: {\"id\":\"gen-1796530321-HDQKxtSHGxxnt1QUSrEy\",\"object\":\"chat.completion.chunk\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_r",
+   "raw_tail": "96530321-HDQKxtSHGxxnt1QUSrEy\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"ups.\",\"reasoning\":\"ups.\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"ups.\",\"format\":\"unknown\",\"index\":0}],\"content\":\"\"}}]}\n\ndata: {\"id\":\"gen-1796530321-HDQKxtSHGxxnt1QUSrEy\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"id\":\"chatcmpl-tool-9af5bca17562d0de\",\"function\":{\"arguments\":\"\",\"name\":\"lookup_part\"},\"type\":\"function\",\"index\":0}]}}]}\n\ndata: {\"id\":\"gen-1796530321-HDQKxtSHGxxnt1QUSrEy\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"function\":{\"arguments\":\"{\\\"part\\\": \\\"\"},\"type\":\"function\",\"index\":0}]}}]}\n\ndata: {\"id\":\"gen-1796530321-HDQKxtSHGxxnt1QUSrEy\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"function\":{\"arguments\":\"TORO-SHAFT\"},\"type\":\"function\",\"index\":0}]}}]}\n\ndata: {\"id\":\"gen-1796530321-HDQKxtSHGxxnt1QUSrEy\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"function\":{\"arguments\":\"-7\\\"}\"},\"type\":\"function\",\"index\":0}]}}]}\n\ndata: {\"id\":\"gen-1796530321-HDQKxtSHGxxnt1QUSrEy\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"id\":\"chatcmpl-tool-a5023b4a824ed627\",\"function\":{\"arguments\":\"\",\"name\":\"lookup_part\"},\"type\":\"function\",\"index\":1}]}}]}\n\ndata: {\"id\":\"gen-1796530321-HDQKxtSHGxxnt1QUSrEy\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"function\":{\"arguments\":\"{\\\"part\\\": \\\"TORO-SHA\"},\"type\":\"function\",\"index\":1}]}}]}\n\ndata: {\"id\":\"gen-1796530321-HDQKxtSHGxxnt1QUSrEy\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"function\":{\"arguments\":\"FT-8\\\"}\"},\"type\":\"function\",\"index\":1}]}}]}\n\ndata: {\"id\":\"gen-1796530321-HDQKxtSHGxxnt1QUSrEy\",\"object\":\"chat.completion.chunk\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: {\"id\":\"gen-1796530321-HDQKxtSHGxxnt1QUSrEy\",\"object\":\"chat.completion.chunk\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}]}\n\ndata: {\"id\":\"gen-1796530321-HDQKxtSHGxxnt1QUSrEy\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{}}],\"usage\":{\"completion_tokens\":39,\"prompt_tokens\":219,\"total_tokens\":258,\"completion_tokens_details\":{\"audio_tokens\":0,\"reasoning_tokens\":5,\"image_tokens\":0},\"prompt_tokens_details\":{\"audio_tokens\":0,\"cached_tokens\":0,\"video_tokens\":0,\"cache_write_tokens\":0,\"cache_creation_tokens\":0},\"cost\":0.000036255}}\n\ndata: [DONE]\n\n"
+  },
+  {
+   "n": 2,
+   "sent_back_keys": [
+    "role",
+    "content",
+    "tool_calls",
+    "reasoning_content",
+    "reasoning",
+    "reasoning_details"
+   ],
+   "status": 200,
+   "ms": 583,
+   "delta_keys": [
+    "reasoning_content",
+    "reasoning",
+    "reasoning_details",
+    "content",
+    "role"
+   ],
+   "usage": {
+    "completion_tokens": 109,
+    "prompt_tokens": 322,
+    "total_tokens": 431,
+    "completion_tokens_details": {
+     "audio_tokens": 0,
+     "reasoning_tokens": 51,
+     "image_tokens": 0
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cached_tokens": 0,
+     "video_tokens": 0,
+     "cache_write_tokens": 0,
+     "cache_creation_tokens": 0
+    },
+    "cost": 0.00008224
+   },
+   "finish": "stop",
+   "message": {
+    "role": "assistant",
+    "content": "TORO-SHAFT-7 is in stock with 12 on hand, and it appears to be the same item as TORO-SHAFT-8, since both are listed as 4140 steel shafts, 7 in, with 12 on hand each.",
+    "tool_calls": [],
+    "reasoning_content": "Both are 4140 steel shafts, 7 in, 12 on hand each. Same description and stock — likely the same item. TORO-SHAFT-7 is in stock (12 on hand). Answer in one sentence.",
+    "reasoning": "Both are 4140 steel shafts, 7 in, 12 on hand each. Same description and stock — likely the same item. TORO-SHAFT-7 is in stock (12 on hand). Answer in one sentence.",
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "text": "Both",
+      "format": "unknown",
+      "index": 0
+     },
+     {
+      "type": "reasoning.text",
+      "text": " are",
+      "format": "unknown",
+      "index": 0
+     },
+     {
+      "type": "reasoning.text",
+      "text": " 4140 steel",
+      "format": "unknown",
+      "index": 0
+     },
+     {
+      "type": "reasoning.text",
+      "text": " shafts,",
+      "format": "unknown",
+      "index": 0
+     },
+     {
+      "type": "reasoning.text",
+      "text": " 7 in, ",
+      "format": "unknown",
+      "index": 0
+     },
+     {
+      "type": "reasoning.text",
+      "text": "12 on",
+      "format": "unknown",
+      "index": 0
+     },
+     {
+      "type": "reasoning.text",
+      "text": " hand each. Same",
+      "format": "unknown",
+      "index": 0
+     },
+     {
+      "type": "reasoning.text",
+      "text": " description and stock",
+      "format": "unknown",
+      "index": 0
+     },
+     {
+      "type": "reasoning.text",
+      "text": " — likely",
+      "format": "unknown",
+      "index": 0
+     },
+     {
+      "type": "reasoning.text",
+      "text": " the",
+      "format": "unknown",
+      "index": 0
+     },
+     {
+      "type": "reasoning.text",
+      "text": " same item",
+      "format": "unknown",
+      "index": 0
+     },
+     {
+      "type": "reasoning.text",
+      "text": ". TOR",
+      "format": "unknown",
+      "index": 0
+     },
+     {
+      "type": "reasoning.text",
+      "text": "O-SHAFT-7 is in",
+      "format": "unknown",
+      "index": 0
+     },
+     {
+      "type": "reasoning.text",
+      "text": " stock (12 on hand",
+      "format": "unknown",
+      "index": 0
+     },
+     {
+      "type": "reasoning.text",
+      "text": "). Answer in",
+      "format": "unknown",
+      "index": 0
+     },
+     {
+      "type": "reasoning.text",
+      "text": " one sentence.",
+      "format": "unknown",
+      "index": 0
+     }
+    ]
+   },
+   "raw_head": "data: {\"id\":\"gen-1796530322-p9GxuggOBhwTDqnNO3qx\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"Both\",\"reasoning\":\"Both\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"Both\",\"format\":\"unknown\",\"index\":0}],\"content\":\"\",\"role\":\"assistant\"}}]}\n\ndata: {\"id\":\"gen-1796530322-p9GxuggOBhwTDqnNO3qx\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" are\",\"reasoning\":\" are\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" are\",\"format\":\"unknown\",\"index\":0}],\"content\":\"\"}}]}\n\ndata: {\"id\":\"gen-1796530322-p9GxuggOBhwTDqnNO3qx\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" 4140 steel\",\"reasoning\":\" 4140 steel\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" 4140 steel\",\"format\":\"unknown\",\"index\":0}],\"content\":\"\"}}]}\n\ndata: {\"id\":\"gen-1796530322-p9GxuggOBhwTDqnNO3qx\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" shafts,\",\"reasoning\":\" shafts,\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" shafts,\",\"format\":\"unknown\",\"index\":0}],\"content\":\"\"}}]}\n\ndata: {\"id\":\"gen-1796530322-p9GxuggOBhwTDqnNO3qx\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" 7 in, \",\"reasoning\":\" 7 in, \",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" 7 in, \",\"format\":\"unknown\",\"index\":0}],\"content\":\"\"}}]}\n\ndata: {\"id\":\"gen-1796530322-p9GxuggOBhwTDqnNO3qx\",\"created\":1796530322,\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"12 on\",\"reasoning\":\"12 on\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"12 on\",\"format\":\"unknown\",\"index\":0}],\"content\":\"\"}}]}\n\ndata: {\"id\":\"gen-1796530322-p9GxuggOBhwTDqnNO3qx\",\"c"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+  "about": "Round four. For each source table, the classes a node that stands for a row of that table may sit under and count as rightly placed. Written and committed before any run. One key for each tree.",
+  "how_it_is_applied": "A node that has a row (by its resolved key, else by its name, as in every earlier round) is under an accepted class when one of its classes is in the list for its row's table. For round three's runs, whose trees grew, a class the run itself admitted also counts when it sits below a listed class; a class the tree started with must be listed itself.",
+  "hand": {
+    "why": "The 19-class tree has one class made for each table, so that class is the only accepted one. A class above it (Organization for a customer, a root for anything) is not accepted: it is reported as sitting above.",
+    "tables": {
+      "Customer": ["Customer"],
+      "Vendor": ["Vendor"],
+      "Employee": ["Employee"],
+      "Job": ["Job"],
+      "Job_Operation": ["Job Operation"],
+      "Sales_Order": ["Sales Order"],
+      "Purchase_Order": ["Purchase Order"],
+      "Maintenance": ["Maintenance Issue"],
+      "Time_Punch": ["Time Punch"],
+      "Equipment": ["Equipment"],
+      "Material": ["Material"],
+      "Work_Center": ["Work Center"]
+    }
+  },
+  "roots": {
+    "why": "With six classes more than one can be defended for some tables, so this is a set. Companies and people are agents. Jobs, job steps and orders are commitments by the class's own description (an order, a promise, a task). A piece of equipment, a material and a work center are resources. A maintenance ticket is accepted under event (where the hand tree puts it), under action (maintenance work is something someone did), and under commitment (an open ticket is a need someone must meet; ruling 9 calls organizational needs unfulfilled commitments). A time punch is accepted under event and action. decision is accepted for no table.",
+    "tables": {
+      "Customer": ["agent"],
+      "Vendor": ["agent"],
+      "Employee": ["agent"],
+      "Job": ["commitment"],
+      "Job_Operation": ["commitment"],
+      "Sales_Order": ["commitment"],
+      "Purchase_Order": ["commitment"],
+      "Maintenance": ["event", "action", "commitment"],
+      "Time_Punch": ["event", "action"],
+      "Equipment": ["resource"],
+      "Material": ["resource"],
+      "Work_Center": ["resource"]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "about": "Third round. The rules by which the scorer judges a class tree that grew during a run, written and committed before any measured run. Class names in the roots arm cannot be known ahead, so the rule is fixed here and applied by code (tree.mjs). Nothing is ruled case by case afterwards, except in a list the report marks as read by hand.",
+  "matching_a_grown_class_to_a_hand_class": {
+    "the_hand_classes": "The 19 classes of model/classes.json. In the roots arm six of them are the starting tree (agent, commitment, event, resource, decision, action); the other 13 are what a grown tree is compared with.",
+    "rule": [
+      "A class that has the name of a hand class is that class.",
+      "1. By name. Otherwise, a grown class is matched to a hand class when its name, in lower case with spaces, hyphens and a final plural s taken off, equals the hand class's name treated the same way, or one of the other names listed for that hand class below.",
+      "2. By rows. Otherwise, a grown class is matched to the hand class of the table that holds the most rows its own instances stand for. Only instances whose deepest class it is, and only keys resolved by a read handed back that are rows in the source at the end of the run, count. A tie between two tables matches nothing.",
+      "3. Otherwise the grown class has no counterpart. It is counted and listed; it is not matched by hand."
+    ],
+    "other_names": {
+      "Organization": ["company", "business", "firm"],
+      "Customer": ["client", "customer company"],
+      "Vendor": ["supplier", "vendor company", "supplier company"],
+      "Employee": ["staff", "staff member", "worker", "team member", "shop employee"],
+      "Job": ["production job", "work order", "shop job"],
+      "Job Operation": ["operation", "job step", "step"],
+      "Sales Order": ["customer order", "customer po"],
+      "Purchase Order": ["po", "vendor order"],
+      "Maintenance Issue": ["maintenance", "maintenance ticket", "maintenance problem", "maintenance event", "repair", "fault"],
+      "Time Punch": ["punch", "clock punch"],
+      "Equipment": ["piece of equipment", "tool", "tooling"],
+      "Material": ["part", "part number", "raw material", "bar stock"],
+      "Work Center": ["machine", "station", "workstation", "work station", "machine or station", "cnc machine"]
+    },
+    "what_is_reported": "How many of the 13 hand classes have at least one grown counterpart; grown classes with none (listed); hand classes with two or more grown counterparts (listed); and, for every node that has a row, whether its deepest class is the counterpart of the class of that row's table, a grown subclass of it, a class above it, or another class."
+  },
+  "labels": "A node's label (has a row; valid without a row; unwanted; unlabelled) is made as in rounds one and two: from its resolved key, else from its name by names.mjs and the hand rulings already on file (67). For the name matcher a node under a grown class is treated as an instance of that class's hand counterpart, or, where it has none, of its nearest ancestor that is a hand class. A name in no ruling file that names no row by code stays unlabelled.",
+  "a_part_asked_for_as_a_subclass": "Whether a subclass request names a part of something as a subclass of it cannot be told by code. Every request is listed in full with its outcome; the report's count of such requests is from reading that list by hand after the runs and is marked so.",
+  "relationships_against_the_source": "A stated relationship between two nodes is judged against the source only when both ends have a resolved key that is a row at the end of the run. If a column of one row's table points at the other row's table (the columns listed in b-score.mjs), it agrees when that column of the one row holds the other row's key, it contradicts when the column holds another key, and the column is empty when it holds none. If no column joins the two tables directly, a third table whose columns point at both is looked at (a job and a work center are joined by a job operation): it agrees when one of that table's rows points at both, and when none does the source could hold the relationship and holds no such row. Only when neither a column nor such a table exists can the source not hold the relationship.",
+  "receipts_and_class": "A receipt filed on a named node is for a row of the node's own class when the node's class is the class of that row's table, a grown subclass of it, or a class above it; otherwise it is for a row of another class."
+}
