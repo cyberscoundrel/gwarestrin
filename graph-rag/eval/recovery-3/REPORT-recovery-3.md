@@ -58,7 +58,7 @@ The bare tree already had a company class, so "companies" recovered here means c
 Harm:
 - split_instance of "Replacement bearing" (half A pass 2, half B pass 1) and of "inspect" (half A pass 3). Neither node is fused by the key.
 - bare A and B: 0.
-- The fused "Inspection" node was split well in 4 of 5 bare A passes and 4 of 5 bare B passes.
+- The fused "Inspection" node was split well in 2 of 5 bare A passes and 4 of 5 bare B passes.
 
 Other proposals:
 - in half, i48 "PO 4471" moved to Job (A 4 of 5, B 2 of 5);
