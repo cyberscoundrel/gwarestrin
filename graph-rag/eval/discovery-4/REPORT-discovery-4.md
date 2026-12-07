@@ -289,3 +289,197 @@ Counts are by hand, merging the same thing under other names. All the clues thes
   - the hand rule for "beyond" and the hand readings;
   - the by-hand pass counts;
   - the Darkbloom exclusion and the 86400 s timeouts carried over.
+
+---
+
+# Part 3, discovery-4c: arms D1 and D2, kinds no table holds
+
+**Takeaway.** Telling the structuring agent that a kind no table holds is where the graph is needed most (D1) did bring those kinds in as classes, but not in every pass, and it did not stop the table mirrors.
+
+1. **No-table kinds as classes** (counts are passes):
+
+   | kind | arm C (of 5) | D1 (of 5) | D2 (of 4 usable) |
+   |---|--:|--:|--:|
+   | temporary worker | 1 | 2 | 2 |
+   | storage place | 0 | 1 | 1 |
+   | department | 1 | 3 | 0 |
+   | customer's own PO | 2 | 3 | 2 |
+
+   In D1 these are classes in 9 of 25 kind-and-pass slots, against 4 in arm C.
+2. **Every class with no source rests on a verified clue that names its kind in the data.** None is invented.
+3. **Table mirrors** (classes beyond the outline whose only ground is one table of their own) barely move:
+   - arm C: 8, 15, 8, 10, 6;
+   - D1: 7, 7, 8, 9, 10;
+   - D2: 11, 12, 10, 11.
+   - D2's extra sentence ("do not make a class only because a table exists") did not reduce them. It loses no yardstick kind: 10 of 12 in every usable D2 tree.
+4. **Record-named classes stay** (maintenance ticket, time or clock punch, customer purchase order): 9 in arm C, 8 in D1, 9 in D2's four trees.
+5. **The mixed "order" class** (sales orders + purchase orders) is gone in two D1 trees (D1-2, D1-3) and still present in the rest.
+6. **One D2 pass (D2-4) produced no tree.** Its third request ran to 131,072 output tokens, 131,057 of them reasoning, and stopped with finish "length". That is the output ceiling of the provider that served it (OpenRouter lists 131072 for several providers). The client sends no max_tokens, so this is the route's own cap.
+7. **Spend:** $0.23.
+
+## What this is and is not
+
+**The wordings are the coordinator's.** The D1 sentence leans on the user's ruling 3, "A row earns a node when the graph must say something the source cannot hold", which the coordinator applied to classes. The user's words do not say this about classes. The user said "Yes, rerun" to this rerun.
+
+**Setup:**
+- Arm C's prompt with step 4 extended, the same five surveys S-1..S-5 and their checked clues unchanged, and the same client, lane and exclusions.
+- Freeze: commit b013f65.
+- Arm C is "before".
+
+**Step 4 in D1:**
+> arm C's step 4 with, after "list the clue ids it rests on.": "A kind that the data names but no table holds is where the graph is needed most, because no source can say it. Such a class has no data source, and that is not a defect: its members will come from what people write."
+
+**D2** adds:
+> "A table of its own is not what makes something a kind: do not make a class only because a table exists, and do not withhold one only because no table does."
+
+**Step 2, relaxed (mine), because it tied a missing source to the outline only:**
+- Before: "A kind the outline says no system holds gets no source."
+- Now: "A kind the outline says no system holds, or a kind no table holds, gets no source."
+- The JSON template needed no change: an empty "sources" list was already accepted.
+
+**How a class with no source is represented:**
+- It has an empty sources list and keeps the populate mark of its outline line.
+- Exploration (phases.mjs) starts a subagent only for a class marked to populate *and* with at least one source. So such a class gets no exploration subagent and stays empty until notes are filed.
+- Example: D1's temporary worker and department under the agents line are marked to populate, but nothing would explore them.
+
+## 1. The kinds no table holds, per pass
+
+| tree | temporary worker | storage place | department | customer's own PO | coolant / supply |
+|---|---|---|---|---|---|
+| C-1 | absent | proposal | proposal | class | absent |
+| C-2 | class | absent | proposal | absent | class (coolant supplier, a Vendor subset) |
+| C-3 | proposal | proposal | absent | class | absent |
+| C-4 | proposal | absent | class | proposal | proposal |
+| C-5 | proposal | proposal | proposal | proposal | absent |
+| D1-1 | absent | absent | proposal | class (c17) | class "supply" (c15) |
+| D1-2 | class (c15) | absent | proposal | absent | absent |
+| D1-3 | proposal | proposal | class (c5, c15) | class (c12) | absent |
+| D1-4 | proposal | proposal | class (c1, c21, c22) | absent | absent |
+| D1-5 | class (c27) | class (c28) | class (c2, c24) | class (c26) | absent |
+| D2-1 | proposal | absent | proposal | class (c17) | absent |
+| D2-2 | class (c15) | absent | proposal | absent | class (coolant supplier, c5) |
+| D2-3 | absent | absent | proposal | absent | absent |
+| D2-4 | (no tree) | | | | |
+| D2-5 | class (c7, c27) | class (c28) | proposal | class (c26) | absent |
+
+The clues behind these classes, by type:
+- temporary worker: named_not_held (Staffmark supplies "temporary staff"; every employee is Type "Regular");
+- storage place: named_not_held (Equipment and Material Location: Warehouse, Dock, Rack A, Rack C);
+- department: category and crosses_systems (Department on work centres and on employees);
+- customer's own PO: named_not_held (Sales_Order.Customer_PO typed text);
+- supply: vocabulary (Vendor.Supplies).
+
+All of these clues are verified.
+
+## 2. Classes with no source: named in the data, or invented?
+
+All named in the data. I checked each by hand against its cited clue:
+
+| class | where the data names it | trees |
+|---|---|---|
+| customer purchase order | Sales_Order.Customer_PO values "4471", "78912", "B-22817" … | D1-1, D1-3, D1-5, D2-1, D2-5 |
+| temporary worker | Vendor STAFFMRK Supplies "temporary staff" | D1-2, D1-5, D2-2, D2-5 |
+| department | Work_Center.Department and Employee.Department values | D1-3, D1-4, D1-5 |
+| storage place | Equipment.Location "Warehouse", "Dock"; Material.Location "Rack A", "Rack C" | D1-5, D2-5 |
+| supply | Vendor.Supplies "coolant", "gages and pins", "saw parts and blades" … | D1-1 |
+
+Containers with no own source also appear (person, company, order, problem). They are parents whose members sit in subclasses, not kinds without data.
+
+One class rests only on an unverifiable clue: D2-3's "clock punch" (c3). It also has a table.
+
+## 3. Table mirrors and record-named classes
+
+**Table mirrors** (beyond the outline, exactly one table of their own; the lists are in runs/DISC4.md):
+
+| arm | per tree | mean |
+|---|---|--:|
+| C | 8, 15, 8, 10, 6 | 9.4 |
+| D1 | 7, 7, 8, 9, 10 | 8.2 |
+| D2 | 11, 12, 10, 11 (four usable trees) | 11.0 |
+
+- Every tree mirrors customer, vendor, sales order, purchase order and job step (or operation); most also mirror employee, station or work centre, and maintenance ticket.
+- For customer and vendor, the full outline itself names them.
+- **D2 does not reduce mirrors.** Its trees add raw stock and finished part, machining and turning centre, forklift, and coolant supplier.
+
+**Record-named classes**, by my reading:
+
+| arm | maintenance ticket | time or clock punch | customer purchase order | total |
+|---|--:|--:|--:|--:|
+| C (5 trees) | 4 | 3 | 2 | 9 |
+| D1 (5 trees) | 3 | 2 | 3 | 8 |
+| D2 (4 trees) | 4 | 3 | 2 | 9 |
+
+**Kinds with a class of their own** (the coordinator's 12-kind yardstick):
+- arm C: 10 in every tree;
+- D1: 9, 10, 10, 10, 11;
+- D2: 10 in each usable tree.
+
+D2 loses no kind.
+
+## 4. Size and agreement
+
+| arm | classes per tree |
+|---|---|
+| C | 16, 29, 23, 19, 21 |
+| D1 | 19, 18, 17, 19, 24 |
+| D2 | 18, 22, 19, –, 27 |
+
+Classes in at least four of five passes, by hand (merging the same thing under other names):
+- **D1 (5 trees), each in 5:**
+  - person or employee, company, customer, vendor, station or work centre or machine, equipment, material, part, job, job step or operation, sales order, purchase order, work done or clock punch or work session, maintenance ticket or maintenance or problem, decision;
+  - order is in 4.
+  - Customer's own PO and department are in 3.
+- **D2 (4 usable):**
+  - in all four: employee, company, customer, vendor, station or machine or work station, equipment, material, job, job step or operation, order, sales or customer order, purchase order, clock punch or work session, maintenance ticket, decision;
+  - temporary worker, raw stock and finished part are in 2 or 3.
+- **C:** the same table-backed core, in 5 of 5.
+
+## 5. Mixed classes, populate marks, unmapped tables
+
+**Mixed:**
+- "order" (sales + purchase orders): C in all 5; D1 in 3 (absent in D1-2, D1-3); D2 in all 4 usable.
+- "work" (jobs + job steps): D1-4, D2-5.
+- D1-5's "work" also holds maintenance.
+- D2-5 puts tables on the four framework roots.
+
+**Stated populate mismatches** (the tree takes the outline line's mark):
+- D1-1 decision, stated true;
+- D1-3 department, stated false;
+- D1-5 problem and decision, stated true.
+
+**The old failure** (a transaction table marked to populate): none.
+
+**Unmapped tables:** none in any usable tree.
+
+## 6. The agents' reasoning on a no-table kind (from out/D*-n/discovery-conv.json)
+
+- D1-3: "departments are named in data but no table holds them! Hmm! That's the exact pattern of c12 (customer PO) → class with no source."
+- D2-5: "So a "storage place" class under resource, with no source, resting on c28."
+
+Not every pass followed through. D2-1 kept temporary staff and department as proposals: "Could be a proposal? "temporary staff — workers supplied by Staffmark; named in vendor Supplies but no records"".
+
+## 7. Load, spend
+
+- Structuring: 3 to 7 turns, 15 to 24 reads per pass.
+- D2-4 spent its third request on 131,072 output tokens and ended "length" with no answer.
+- Spend: account usage went from 125.689 to 125.916, so $0.23 (stop line $2).
+
+## Departures (part 3)
+
+1. Step 2's source sentence was relaxed (shown above). This is mine, as the brief allowed.
+2. D2-4 produced no tree (the route's 131,072-token ceiling) and was not rerun. D2 is scored on four trees.
+3. The hand readings and by-hand counts are mine. The rules for table mirrors and no-source classes are in score4.mjs's header.
+
+## Whose is what (part 3)
+
+- **The user's:** "Yes, rerun", and ruling 3's words as quoted.
+- **The coordinator's:**
+  - both step 4 additions, and applying ruling 3 to classes;
+  - the arm design;
+  - the 12-kind yardstick.
+- **Mine:**
+  - the step 2 relaxation;
+  - how a class with no source is represented;
+  - the hand checks and readings;
+  - the by-hand counts;
+  - the Darkbloom exclusion and the 86,400 s timeouts carried over.
