@@ -27,6 +27,9 @@
 //     (rack, locat, storage, place, bin, shelf), department (depart), the customer's own PO (customer with po or
 //     purchase), job step (step, operation);
 //   - classes per tree (size).
+// Discovery-4c adds arms D1 and D2 (structured from the same surveys), coolant among the low-count kinds, and table-mirror
+// classes: beyond the outline with exactly one source table of their own (listed; whether that table is the class's only
+// ground is read by hand in the report).
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { GIVEN, KINDS, TABLE_KIND, keyTree } from "./key3.mjs";
 
@@ -44,7 +47,7 @@ const jac = (a, b) => { const i = [...a].filter((x) => b.has(x)).length; const u
 
 const trees = [];
 for (const n of [1, 2, 3]) if (has(`../discovery-3/out/bare/tree-${n}.json`)) trees.push({ arm: "before", n, tree: read(`../discovery-3/out/bare/tree-${n}.json`), disc: read(`../discovery-3/out/bare/discovery-${n}.json`), survey: null });
-for (const arm of ["0", "S", "C"]) for (const n of [1, 2, 3, 4, 5]) if (has(`out/${arm}-${n}/tree.json`)) trees.push({ arm, n, tree: read(`out/${arm}-${n}/tree.json`), disc: read(`out/${arm}-${n}/discovery.json`), survey: arm === "C" ? read(`out/S-${n}/survey.json`) : has(`out/${arm}-${n}/survey.json`) ? read(`out/${arm}-${n}/survey.json`) : null });
+for (const arm of ["0", "S", "C", "D1", "D2"]) for (const n of [1, 2, 3, 4, 5]) if (has(`out/${arm}-${n}/tree.json`)) trees.push({ arm, n, tree: read(`out/${arm}-${n}/tree.json`), disc: read(`out/${arm}-${n}/discovery.json`), survey: ["C", "D1", "D2"].includes(arm) ? read(`out/S-${n}/survey.json`) : has(`out/${arm}-${n}/survey.json`) ? read(`out/${arm}-${n}/survey.json`) : null });
 
 const res = { trees: [], agreement: {}, survey_kinds: [], clues: {} };
 for (const T of trees) {
@@ -67,11 +70,11 @@ for (const T of trees) {
   const mapped = [...new Set(rows.flatMap((r) => r.tables))];
   const lowKind = (r) => (/rack|locat|storage|bin|shelf/i.test(r.name) ? "storage" : /temp|agency|contract/i.test(r.name) ? "temp workers" : "other");
   const D = T.disc;
-  const LOW = { "temporary worker": /temp|agency/i, "storage place": /rack|locat|storage|place|bin|shelf/i, department: /depart/i, "customer's own PO": /customer.*(\bpo\b|purchase)/i, "job step": /step|operation/i };
+  const LOW = { "temporary worker": /temp|agency/i, "storage place": /rack|locat|storage|place|bin|shelf/i, department: /depart/i, "customer's own PO": /customer.*(\bpo\b|purchase)/i, "job step": /step|operation/i, coolant: /coolant/i };
   const low = Object.fromEntries(Object.entries(LOW).map(([k, re]) => [k, rows.some((r) => re.test(r.name)) ? "class" : (tr.proposals ?? []).some((p) => re.test(String(p.name))) ? "proposal" : "absent"]));
   const clueTrouble = rows.filter((r) => r.clues.length && (r.clues.some((c) => c.status === "no such clue") || r.clues.every((c) => c.status === "unverifiable"))).map((r) => `${r.name}: ${r.clues.map((c) => `${c.id} ${c.status}`).join(", ")}`);
   res.trees.push({
-    arm: T.arm, n: T.n, usable: tr.usable, classes: rows.length, low, clue_trouble: clueTrouble, uncited: T.survey ? rows.filter((r) => !r.clues.length).map((r) => r.name) : null,
+    arm: T.arm, n: T.n, usable: tr.usable, classes: rows.length, mirrors: rows.filter((r) => r.beyond && r.tables.length === 1).map((r) => `${r.name} [${r.tables[0]}]`), no_source: rows.filter((r) => !GIVEN.includes(r.name) && !r.tables.length).map((r) => ({ name: r.name, parents: r.parents, line: r.line, populate: r.populate, clues: r.clues })), low, clue_trouble: clueTrouble, uncited: T.survey ? rows.filter((r) => !r.clues.length).map((r) => r.name) : null,
     mixed: rows.filter((r) => r.mixed).map((r) => `${r.name} (${r.tables.join(" + ")})`),
     own_kinds: KINDS.filter((k) => K.hasKind(k)),
     beyond: rows.filter((r) => r.beyond).map((r) => ({ ...r, low_kind: lowKind(r), hand: HAND.find((h) => h.arm === T.arm && h.n === T.n && h.name === r.name) ?? null })),
@@ -84,7 +87,7 @@ for (const T of trees) {
   });
 }
 // agreement
-for (const arm of ["before", "0", "S", "C"]) {
+for (const arm of ["before", "0", "S", "C", "D1", "D2"]) {
   const ts = res.trees.filter((t) => t.arm === arm);
   const groups = [];
   for (const t of ts) for (const r of t.rows) {
@@ -105,6 +108,8 @@ M.push("## Per tree", "", "| tree | usable | classes | mixed classes | kinds wit
 for (const t of res.trees) M.push(`| ${t.arm}-${t.n} | ${t.usable} | ${t.classes} | ${t.mixed.join("; ") || "none"} | ${t.own_kinds.length}: ${t.own_kinds.join(", ")} | ${t.beyond.map((b) => b.name).join(", ") || "none"} | ${t.mismatches.length} | ${t.unmapped.join(", ") || "none"} | ${t.old_failure.join(", ") || "none"} | ${t.proposals.join("; ") || "none"} |`);
 M.push("", "## Low-count kinds per tree (class / proposal / absent), classes per tree, clue trouble", "", `| tree | classes | ${Object.keys(res.trees[0]?.low ?? {}).join(" | ")} | classes resting only on unverifiable clues, or citing an id that does not exist | classes citing no clue |`, `|---|--:|${Object.keys(res.trees[0]?.low ?? {}).map(() => "---").join("|")}|---|---|`);
 for (const t of res.trees) M.push(`| ${t.arm}-${t.n} | ${t.classes} | ${Object.values(t.low).join(" | ")} | ${t.clue_trouble.join("; ") || "none"} | ${t.uncited ? t.uncited.join(", ") || "none" : "-"} |`);
+M.push("", "## Table mirrors and classes with no source", "");
+for (const t of res.trees.filter((x) => ["C", "D1", "D2"].includes(x.arm))) M.push(`- ${t.arm}-${t.n}: mirrors ${t.mirrors.join(", ") || "none"}; no source: ${t.no_source.map((c) => `${c.name} under ${c.parents.join(", ")} (populate ${c.populate}; clues ${c.clues.map((k) => `${k.id} ${k.status}`).join(", ") || "none"})`).join("; ") || "none"}`);
 M.push("", "## Classes beyond the outline's lines", "");
 for (const t of res.trees) for (const b of t.beyond) M.push(`- ${t.arm}-${t.n}: "${b.name}" under ${b.parents.join(", ")} (${b.low_kind}; tables ${b.tables.join(", ") || "none"}${b.filtered ? ", filtered" : ""}): ${JSON.stringify(String(b.members_are ?? "").slice(0, 200))}; clues ${b.clues.map((c) => `${c.id} ${c.status}${c.about ? ` (${c.about})` : ""}`).join(", ") || "none"}; hand reading: ${b.hand ? `${b.hand.reading}${b.hand.note ? ` (${b.hand.note})` : ""}` : "NOT READ"}`);
 M.push("", "## Agreement: classes in three or more passes", "");

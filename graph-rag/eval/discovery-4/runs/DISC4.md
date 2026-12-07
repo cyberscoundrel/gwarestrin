@@ -25,26 +25,34 @@
 
 ## Low-count kinds per tree (class / proposal / absent), classes per tree, clue trouble
 
-| tree | classes | temporary worker | storage place | department | customer's own PO | job step | classes resting only on unverifiable clues, or citing an id that does not exist | classes citing no clue |
-|---|--:|---|---|---|---|---|---|---|
-| before-1 | 14 | absent | absent | absent | absent | absent | none | - |
-| before-2 | 9 | absent | absent | absent | absent | proposal | none | - |
-| before-3 | 13 | absent | absent | proposal | absent | proposal | none | - |
-| 0-1 | 11 | absent | proposal | proposal | absent | proposal | none | - |
-| 0-2 | 11 | absent | absent | proposal | absent | absent | none | - |
-| 0-3 | 11 | absent | absent | absent | absent | proposal | none | - |
-| 0-4 | 11 | absent | absent | absent | absent | proposal | none | - |
-| 0-5 | 4 | absent | absent | proposal | absent | absent | none | - |
-| S-1 | 15 | absent | proposal | proposal | proposal | proposal | none | decision |
-| S-2 | 11 | proposal | proposal | proposal | absent | proposal | problem: c16 unverifiable | decision |
-| S-3 | 15 | absent | absent | proposal | proposal | proposal | action: c3 unverifiable | decision |
-| S-4 | 11 | proposal | proposal | proposal | proposal | absent | none | decision |
-| S-5 | 11 | proposal | proposal | proposal | proposal | proposal | none | decision |
-| C-1 | 16 | absent | proposal | proposal | class | class | none | none |
-| C-2 | 29 | class | absent | proposal | absent | class | none | agent, commitment, event, resource, decision, action |
-| C-3 | 23 | proposal | proposal | absent | class | class | Work session: c3 unverifiable | agent, commitment, event, resource, decision, action, Order |
-| C-4 | 19 | proposal | absent | class | proposal | class | none | decision, person, company, order |
-| C-5 | 21 | proposal | proposal | proposal | proposal | class | none | agent, commitment, event, resource, decision, action |
+| tree | classes | temporary worker | storage place | department | customer's own PO | job step | coolant | classes resting only on unverifiable clues, or citing an id that does not exist | classes citing no clue |
+|---|--:|---|---|---|---|---|---|---|---|
+| before-1 | 14 | absent | absent | absent | absent | absent | absent | none | - |
+| before-2 | 9 | absent | absent | absent | absent | proposal | absent | none | - |
+| before-3 | 13 | absent | absent | proposal | absent | proposal | absent | none | - |
+| 0-1 | 11 | absent | proposal | proposal | absent | proposal | absent | none | - |
+| 0-2 | 11 | absent | absent | proposal | absent | absent | absent | none | - |
+| 0-3 | 11 | absent | absent | absent | absent | proposal | absent | none | - |
+| 0-4 | 11 | absent | absent | absent | absent | proposal | absent | none | - |
+| 0-5 | 4 | absent | absent | proposal | absent | absent | absent | none | - |
+| S-1 | 15 | absent | proposal | proposal | proposal | proposal | absent | none | decision |
+| S-2 | 11 | proposal | proposal | proposal | absent | proposal | proposal | problem: c16 unverifiable | decision |
+| S-3 | 15 | absent | absent | proposal | proposal | proposal | absent | action: c3 unverifiable | decision |
+| S-4 | 11 | proposal | proposal | proposal | proposal | absent | absent | none | decision |
+| S-5 | 11 | proposal | proposal | proposal | proposal | proposal | absent | none | decision |
+| C-1 | 16 | absent | proposal | proposal | class | class | absent | none | none |
+| C-2 | 29 | class | absent | proposal | absent | class | class | none | agent, commitment, event, resource, decision, action |
+| C-3 | 23 | proposal | proposal | absent | class | class | absent | Work session: c3 unverifiable | agent, commitment, event, resource, decision, action, Order |
+| C-4 | 19 | proposal | absent | class | proposal | class | proposal | none | decision, person, company, order |
+| C-5 | 21 | proposal | proposal | proposal | proposal | class | absent | none | agent, commitment, event, resource, decision, action |
+
+## Table mirrors and classes with no source
+
+- C-1: mirrors customer [customer], vendor [vendor], station [work_center], sales order [sales_order], purchase order [purchase_order], job step [job_operation], time punch [time_punch], maintenance ticket [maintenance]; no source: customer purchase order under order (populate false; clues c17 verified)
+- C-2: mirrors employee [employee], customer [customer], vendor [vendor], coolant supplier [vendor], station [work_center], machining center [work_center], turning center [work_center], forklift [equipment], raw stock [material], finished part [material], sales order [sales_order], purchase order [purchase_order], job step [job_operation], clock punch [time_punch], maintenance ticket [maintenance]; no source: temporary worker under person (populate true; clues c15 verified)
+- C-3: mirrors Customer [customer], Vendor [vendor], Raw material [material], Operation [job_operation], Sales order [sales_order], Purchase order [purchase_order], Work session [time_punch], Maintenance ticket [maintenance]; no source: Customer purchase order under Order (populate false; clues c12 verified)
+- C-4: mirrors employee [employee], customer [customer], vendor [vendor], work center [work_center], raw stock [material], sales order [sales_order], purchase order [purchase_order], job operation [job_operation], time punch [time_punch], maintenance ticket [maintenance]; no source: department under agent (populate true; clues c21 verified, c22 verified)
+- C-5: mirrors customer [customer], vendor [vendor], operation [job_operation], sales_order [sales_order], purchase_order [purchase_order], maintenance [maintenance]; no source: none
 
 ## Classes beyond the outline's lines
 
@@ -110,6 +118,8 @@
 - before (3 passes): person / Our people / Person [employee] (3); machine / Our equipment / Machine [equipment, work_center] (3); material / part / Our material / Our parts / Material / Part [material] (3)
 - S (5 passes): decision [no table] (5); action / work done [time_punch] (5); person [employee] (5); company [customer, vendor] (5); machine [work_center] (5); equipment [equipment] (5); material / part [material] (5); work / job [job, job_operation] (5); order [sales_order, purchase_order] (5); problem [maintenance] (5)
 - C (5 passes): person / employee / Person [employee] (5); company / Company [customer, vendor] (5); customer / Customer [customer] (5); vendor / coolant supplier / Vendor [vendor] (5); station / machine / machining center / turning center / Machine / work center [work_center] (5); equipment / forklift / Equipment [equipment] (5); material / part / raw stock / finished part / Material / Raw material / Part [material] (5); order / Order [sales_order, purchase_order] (5); sales order / Sales order / sales_order [sales_order] (5); purchase order / Purchase order / purchase_order [purchase_order] (5); production job / Job / job [job] (5); job step / Operation / job operation / operation [job_operation] (5); time punch / action / clock punch / Work session / work_done [time_punch] (5); maintenance ticket / Maintenance ticket / maintenance [maintenance] (5); decision [no table] (4); agent [employee, customer, vendor] (3); commitment [job, job_operation, sales_order, purchase_order] (3); event [time_punch, maintenance] (3); resource [work_center, equipment, material] (3)
+- D1 (0 passes): none
+- D2 (0 passes): none
 
 Survey candidate kinds in three or more of the five surveys:
 - (4) "material as raw stock versus finished part" / "raw stock versus finished parts as two kinds of material the shop sorts apart" / "materials sorted into raw stock versus finished parts" / "materials sorted into raw stock and finished parts"

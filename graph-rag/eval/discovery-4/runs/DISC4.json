@@ -5,12 +5,15 @@
    "n": 1,
    "usable": true,
    "classes": 14,
+   "mirrors": [],
+   "no_source": [],
    "low": {
     "temporary worker": "absent",
     "storage place": "absent",
     "department": "absent",
     "customer's own PO": "absent",
-    "job step": "absent"
+    "job step": "absent",
+    "coolant": "absent"
    },
    "clue_trouble": [],
    "uncited": null,
@@ -363,12 +366,34 @@
    "n": 2,
    "usable": true,
    "classes": 9,
+   "mirrors": [],
+   "no_source": [
+    {
+     "name": "Companies",
+     "parents": [
+      "agent"
+     ],
+     "line": "agents",
+     "populate": true,
+     "clues": []
+    },
+    {
+     "name": "Events",
+     "parents": [
+      "event"
+     ],
+     "line": "events",
+     "populate": false,
+     "clues": []
+    }
+   ],
    "low": {
     "temporary worker": "absent",
     "storage place": "absent",
     "department": "absent",
     "customer's own PO": "absent",
-    "job step": "proposal"
+    "job step": "proposal",
+    "coolant": "absent"
    },
    "clue_trouble": [],
    "uncited": null,
@@ -622,12 +647,15 @@
    "n": 3,
    "usable": true,
    "classes": 13,
+   "mirrors": [],
+   "no_source": [],
    "low": {
     "temporary worker": "absent",
     "storage place": "absent",
     "department": "proposal",
     "customer's own PO": "absent",
-    "job step": "proposal"
+    "job step": "proposal",
+    "coolant": "absent"
    },
    "clue_trouble": [],
    "uncited": null,
@@ -972,12 +1000,15 @@
    "n": 1,
    "usable": true,
    "classes": 11,
+   "mirrors": [],
+   "no_source": [],
    "low": {
     "temporary worker": "absent",
     "storage place": "proposal",
     "department": "proposal",
     "customer's own PO": "absent",
-    "job step": "proposal"
+    "job step": "proposal",
+    "coolant": "absent"
    },
    "clue_trouble": [],
    "uncited": null,
@@ -1287,12 +1318,15 @@
    "n": 2,
    "usable": true,
    "classes": 11,
+   "mirrors": [],
+   "no_source": [],
    "low": {
     "temporary worker": "absent",
     "storage place": "absent",
     "department": "proposal",
     "customer's own PO": "absent",
-    "job step": "absent"
+    "job step": "absent",
+    "coolant": "absent"
    },
    "clue_trouble": [],
    "uncited": null,
@@ -1604,12 +1638,15 @@
    "n": 3,
    "usable": true,
    "classes": 11,
+   "mirrors": [],
+   "no_source": [],
    "low": {
     "temporary worker": "absent",
     "storage place": "absent",
     "department": "absent",
     "customer's own PO": "absent",
-    "job step": "proposal"
+    "job step": "proposal",
+    "coolant": "absent"
    },
    "clue_trouble": [],
    "uncited": null,
@@ -1918,12 +1955,25 @@
    "n": 4,
    "usable": true,
    "classes": 11,
+   "mirrors": [],
+   "no_source": [
+    {
+     "name": "decisions",
+     "parents": [
+      "decision"
+     ],
+     "line": "events",
+     "populate": false,
+     "clues": []
+    }
+   ],
    "low": {
     "temporary worker": "absent",
     "storage place": "absent",
     "department": "absent",
     "customer's own PO": "absent",
-    "job step": "proposal"
+    "job step": "proposal",
+    "coolant": "absent"
    },
    "clue_trouble": [],
    "uncited": null,
@@ -2232,12 +2282,15 @@
    "n": 5,
    "usable": true,
    "classes": 4,
+   "mirrors": [],
+   "no_source": [],
    "low": {
     "temporary worker": "absent",
     "storage place": "absent",
     "department": "proposal",
     "customer's own PO": "absent",
-    "job step": "absent"
+    "job step": "absent",
+    "coolant": "absent"
    },
    "clue_trouble": [],
    "uncited": null,
@@ -2397,12 +2450,20 @@
    "n": 1,
    "usable": true,
    "classes": 15,
+   "mirrors": [
+    "customer [customer]",
+    "vendor [vendor]",
+    "sales order [sales_order]",
+    "purchase order [purchase_order]"
+   ],
+   "no_source": [],
    "low": {
     "temporary worker": "absent",
     "storage place": "proposal",
     "department": "proposal",
     "customer's own PO": "proposal",
-    "job step": "proposal"
+    "job step": "proposal",
+    "coolant": "absent"
    },
    "clue_trouble": [],
    "uncited": [
@@ -3157,12 +3218,15 @@
    "n": 2,
    "usable": true,
    "classes": 11,
+   "mirrors": [],
+   "no_source": [],
    "low": {
     "temporary worker": "proposal",
     "storage place": "proposal",
     "department": "proposal",
     "customer's own PO": "absent",
-    "job step": "proposal"
+    "job step": "proposal",
+    "coolant": "proposal"
    },
    "clue_trouble": [
     "problem: c16 unverifiable"
@@ -3632,12 +3696,15 @@
    "n": 3,
    "usable": true,
    "classes": 15,
+   "mirrors": [],
+   "no_source": [],
    "low": {
     "temporary worker": "absent",
     "storage place": "absent",
     "department": "proposal",
     "customer's own PO": "proposal",
-    "job step": "proposal"
+    "job step": "proposal",
+    "coolant": "absent"
    },
    "clue_trouble": [
     "action: c3 unverifiable"
@@ -4326,12 +4393,15 @@
    "n": 4,
    "usable": true,
    "classes": 11,
+   "mirrors": [],
+   "no_source": [],
    "low": {
     "temporary worker": "proposal",
     "storage place": "proposal",
     "department": "proposal",
     "customer's own PO": "proposal",
-    "job step": "absent"
+    "job step": "absent",
+    "coolant": "absent"
    },
    "clue_trouble": [],
    "uncited": [
@@ -4851,12 +4921,15 @@
    "n": 5,
    "usable": true,
    "classes": 11,
+   "mirrors": [],
+   "no_source": [],
    "low": {
     "temporary worker": "proposal",
     "storage place": "proposal",
     "department": "proposal",
     "customer's own PO": "proposal",
-    "job step": "proposal"
+    "job step": "proposal",
+    "coolant": "absent"
    },
    "clue_trouble": [],
    "uncited": [
@@ -5349,12 +5422,40 @@
    "n": 1,
    "usable": true,
    "classes": 16,
+   "mirrors": [
+    "customer [customer]",
+    "vendor [vendor]",
+    "station [work_center]",
+    "sales order [sales_order]",
+    "purchase order [purchase_order]",
+    "job step [job_operation]",
+    "time punch [time_punch]",
+    "maintenance ticket [maintenance]"
+   ],
+   "no_source": [
+    {
+     "name": "customer purchase order",
+     "parents": [
+      "order"
+     ],
+     "line": "commitments",
+     "populate": false,
+     "clues": [
+      {
+       "id": "c17",
+       "status": "verified",
+       "about": "the customers' own purchase orders"
+      }
+     ]
+    }
+   ],
    "low": {
     "temporary worker": "absent",
     "storage place": "proposal",
     "department": "proposal",
     "customer's own PO": "class",
-    "job step": "class"
+    "job step": "class",
+    "coolant": "absent"
    },
    "clue_trouble": [],
    "uncited": [],
@@ -6440,12 +6541,47 @@
    "n": 2,
    "usable": true,
    "classes": 29,
+   "mirrors": [
+    "employee [employee]",
+    "customer [customer]",
+    "vendor [vendor]",
+    "coolant supplier [vendor]",
+    "station [work_center]",
+    "machining center [work_center]",
+    "turning center [work_center]",
+    "forklift [equipment]",
+    "raw stock [material]",
+    "finished part [material]",
+    "sales order [sales_order]",
+    "purchase order [purchase_order]",
+    "job step [job_operation]",
+    "clock punch [time_punch]",
+    "maintenance ticket [maintenance]"
+   ],
+   "no_source": [
+    {
+     "name": "temporary worker",
+     "parents": [
+      "person"
+     ],
+     "line": "agents",
+     "populate": true,
+     "clues": [
+      {
+       "id": "c15",
+       "status": "verified",
+       "about": "temporary workers, bought from a vendor but never held as employees"
+      }
+     ]
+    }
+   ],
    "low": {
     "temporary worker": "class",
     "storage place": "absent",
     "department": "proposal",
     "customer's own PO": "absent",
-    "job step": "class"
+    "job step": "class",
+    "coolant": "class"
    },
    "clue_trouble": [],
    "uncited": [
@@ -8115,12 +8251,40 @@
    "n": 3,
    "usable": true,
    "classes": 23,
+   "mirrors": [
+    "Customer [customer]",
+    "Vendor [vendor]",
+    "Raw material [material]",
+    "Operation [job_operation]",
+    "Sales order [sales_order]",
+    "Purchase order [purchase_order]",
+    "Work session [time_punch]",
+    "Maintenance ticket [maintenance]"
+   ],
+   "no_source": [
+    {
+     "name": "Customer purchase order",
+     "parents": [
+      "Order"
+     ],
+     "line": "commitments",
+     "populate": false,
+     "clues": [
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "the customer's own purchase-order number"
+      }
+     ]
+    }
+   ],
    "low": {
     "temporary worker": "proposal",
     "storage place": "proposal",
     "department": "absent",
     "customer's own PO": "class",
-    "job step": "class"
+    "job step": "class",
+    "coolant": "absent"
    },
    "clue_trouble": [
     "Work session: c3 unverifiable"
@@ -9334,12 +9498,47 @@
    "n": 4,
    "usable": true,
    "classes": 19,
+   "mirrors": [
+    "employee [employee]",
+    "customer [customer]",
+    "vendor [vendor]",
+    "work center [work_center]",
+    "raw stock [material]",
+    "sales order [sales_order]",
+    "purchase order [purchase_order]",
+    "job operation [job_operation]",
+    "time punch [time_punch]",
+    "maintenance ticket [maintenance]"
+   ],
+   "no_source": [
+    {
+     "name": "department",
+     "parents": [
+      "agent"
+     ],
+     "line": "agents",
+     "populate": true,
+     "clues": [
+      {
+       "id": "c21",
+       "status": "verified",
+       "about": "departments: the same words sort machines in production and people in the people source"
+      },
+      {
+       "id": "c22",
+       "status": "verified",
+       "about": "departments — used to sort both machines and people, with no record of their own"
+      }
+     ]
+    }
+   ],
    "low": {
     "temporary worker": "proposal",
     "storage place": "absent",
     "department": "class",
     "customer's own PO": "proposal",
-    "job step": "class"
+    "job step": "class",
+    "coolant": "proposal"
    },
    "clue_trouble": [],
    "uncited": [
@@ -10569,12 +10768,22 @@
    "n": 5,
    "usable": true,
    "classes": 21,
+   "mirrors": [
+    "customer [customer]",
+    "vendor [vendor]",
+    "operation [job_operation]",
+    "sales_order [sales_order]",
+    "purchase_order [purchase_order]",
+    "maintenance [maintenance]"
+   ],
+   "no_source": [],
    "low": {
     "temporary worker": "proposal",
     "storage place": "proposal",
     "department": "proposal",
     "customer's own PO": "proposal",
-    "job step": "class"
+    "job step": "class",
+    "coolant": "absent"
    },
    "clue_trouble": [],
    "uncited": [
@@ -12077,7 +12286,9 @@
      "material"
     ]
    }
-  ]
+  ],
+  "D1": [],
+  "D2": []
  },
  "survey_kinds": [
   {
