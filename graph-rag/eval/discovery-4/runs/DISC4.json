@@ -2422,7 +2422,180 @@
     "purchases",
     "work_done"
    ],
-   "beyond": [],
+   "beyond": [
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "tables": [
+      "customer"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "the companies the shop sells to — seven customers on the books, including Montana Instruments, kept though no order currently points at it",
+     "clues": [
+      {
+       "id": "c8",
+       "status": "verified",
+       "about": "customers as companies the shop sells to"
+      },
+      {
+       "id": "c19",
+       "status": "verified",
+       "about": "customers kept on the books without activity"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "S",
+      "n": 1,
+      "name": "customer",
+      "beyond": true,
+      "reading": "thing",
+      "note": "a kind of company by its relation to the shop"
+     }
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "tables": [
+      "vendor"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "the companies the shop buys from — eight vendors, from coolant and bar-stock suppliers to the temp-staff agency",
+     "clues": [
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "vendors as companies the shop buys from"
+      },
+      {
+       "id": "c15",
+       "status": "verified",
+       "about": "kinds of supplies named for each vendor"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "S",
+      "n": 1,
+      "name": "vendor",
+      "beyond": true,
+      "reading": "thing",
+      "note": "a kind of company by its relation to the shop"
+     }
+    },
+    {
+     "name": "sales order",
+     "parents": [
+      "order"
+     ],
+     "tables": [
+      "sales_order"
+     ],
+     "table_kinds": [
+      "customer_orders"
+     ],
+     "kinds": [
+      "customer_orders"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "the orders customers place with the shop — six open orders, each answering a customer purchase order kept only as text and carried into the shop by the jobs that fill it",
+     "clues": [
+      {
+       "id": "c9",
+       "status": "verified",
+       "about": "sales orders as customer commitments behind production jobs"
+      },
+      {
+       "id": "c17",
+       "status": "verified",
+       "about": "the customers' own purchase orders"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "S",
+      "n": 1,
+      "name": "sales order",
+      "beyond": true,
+      "reading": "thing",
+      "note": "the order a customer placed with the shop; the name is also the ERP's record type"
+     }
+    },
+    {
+     "name": "purchase order",
+     "parents": [
+      "order"
+     ],
+     "tables": [
+      "purchase_order"
+     ],
+     "table_kinds": [
+      "purchases"
+     ],
+     "kinds": [
+      "purchases"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "the orders the shop places with its vendors — one received (a replacement pin gage set) and one open (titanium bar for Brightline blanks)",
+     "clues": [
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "vendors as companies the shop buys from"
+      },
+      {
+       "id": "c21",
+       "status": "verified",
+       "about": "purchase orders as Open versus Received"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "S",
+      "n": 1,
+      "name": "purchase order",
+      "beyond": true,
+      "reading": "thing",
+      "note": "the shop's order to a vendor; the name is also the ERP's record type"
+     }
+    }
+   ],
    "mismatches": [],
    "unmapped": [
     "job_operation"
@@ -2559,7 +2732,7 @@
       "companies"
      ],
      "mixed": false,
-     "beyond": false,
+     "beyond": true,
      "filtered": false,
      "populate": true,
      "stated": true,
@@ -2593,7 +2766,7 @@
       "companies"
      ],
      "mixed": false,
-     "beyond": false,
+     "beyond": true,
      "filtered": false,
      "populate": true,
      "stated": true,
@@ -2854,7 +3027,7 @@
       "customer_orders"
      ],
      "mixed": false,
-     "beyond": false,
+     "beyond": true,
      "filtered": false,
      "populate": false,
      "stated": false,
@@ -2888,7 +3061,7 @@
       "purchases"
      ],
      "mixed": false,
-     "beyond": false,
+     "beyond": true,
      "filtered": false,
      "populate": false,
      "stated": false,
@@ -5170,6 +5343,6274 @@
     },
     "json": true
    }
+  },
+  {
+   "arm": "C",
+   "n": 1,
+   "usable": true,
+   "classes": 16,
+   "low": {
+    "temporary worker": "absent",
+    "storage place": "proposal",
+    "department": "proposal",
+    "customer's own PO": "class",
+    "job step": "class"
+   },
+   "clue_trouble": [],
+   "uncited": [],
+   "mixed": [
+    "order (sales_order + purchase_order)"
+   ],
+   "own_kinds": [
+    "people",
+    "companies",
+    "stations",
+    "equipment",
+    "material",
+    "jobs",
+    "customer_orders",
+    "purchases",
+    "maintenance",
+    "work_done"
+   ],
+   "beyond": [
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "tables": [
+      "customer"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The companies the shop sells to; jobs, finished parts and sales orders all point at them, and one is kept on the books with no activity at all.",
+     "clues": [
+      {
+       "id": "c7",
+       "status": "verified",
+       "about": "trading partners sorted by payment terms"
+      },
+      {
+       "id": "c8",
+       "status": "verified",
+       "about": "customers as companies the shop sells to"
+      },
+      {
+       "id": "c19",
+       "status": "verified",
+       "about": "customers kept on the books without activity"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 1,
+      "name": "customer",
+      "beyond": true,
+      "reading": "thing",
+      "note": "a kind of company by its relation to the shop"
+     }
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "tables": [
+      "vendor"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The companies the shop buys from — bar stock, coolant, saw parts, gages, compressor service, temporary staff — and to which its purchase orders point.",
+     "clues": [
+      {
+       "id": "c7",
+       "status": "verified",
+       "about": "trading partners sorted by payment terms"
+      },
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "vendors as companies the shop buys from"
+      },
+      {
+       "id": "c15",
+       "status": "verified",
+       "about": "kinds of supplies named for each vendor"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 1,
+      "name": "vendor",
+      "beyond": true,
+      "reading": "thing",
+      "note": "a kind of company by its relation to the shop"
+     }
+    },
+    {
+     "name": "station",
+     "parents": [
+      "resource"
+     ],
+     "tables": [
+      "work_center"
+     ],
+     "table_kinds": [
+      "stations"
+     ],
+     "kinds": [
+      "stations"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "The stations everything in the shop runs through — its machines (the CNC machine tools exist only as these stations), benches and the shipping dock — grouped by the shop's departments.",
+     "clues": [
+      {
+       "id": "c2",
+       "status": "verified",
+       "about": "work centers grouped by department"
+      },
+      {
+       "id": "c3",
+       "status": "verified",
+       "about": "the shop's departments named on both the personnel and production sides"
+      },
+      {
+       "id": "c11",
+       "status": "verified",
+       "about": "work centers as the stations everything runs through"
+      },
+      {
+       "id": "c14",
+       "status": "verified",
+       "about": "kinds of machines named in work-center descriptions"
+      },
+      {
+       "id": "c18",
+       "status": "verified",
+       "about": "the shop's CNC machine tools as pieces of equipment"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 1,
+      "name": "station",
+      "beyond": true,
+      "reading": "thing",
+      "note": ""
+     }
+    },
+    {
+     "name": "sales order",
+     "parents": [
+      "order"
+     ],
+     "tables": [
+      "sales_order"
+     ],
+     "table_kinds": [
+      "customer_orders"
+     ],
+     "kinds": [
+      "customer_orders"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "Orders customers have placed with the shop — the customer commitments its production jobs are cut from.",
+     "clues": [
+      {
+       "id": "c8",
+       "status": "verified",
+       "about": "customers as companies the shop sells to"
+      },
+      {
+       "id": "c9",
+       "status": "verified",
+       "about": "sales orders as customer commitments behind production jobs"
+      },
+      {
+       "id": "c17",
+       "status": "verified",
+       "about": "the customers' own purchase orders"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 1,
+      "name": "sales order",
+      "beyond": true,
+      "reading": "thing",
+      "note": "the order a customer placed with the shop; the name is also the ERP's record type"
+     }
+    },
+    {
+     "name": "purchase order",
+     "parents": [
+      "order"
+     ],
+     "tables": [
+      "purchase_order"
+     ],
+     "table_kinds": [
+      "purchases"
+     ],
+     "kinds": [
+      "purchases"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "Orders the shop places with its vendors, worked from open to received.",
+     "clues": [
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "vendors as companies the shop buys from"
+      },
+      {
+       "id": "c20",
+       "status": "verified",
+       "about": "equipment still referred to after being replaced"
+      },
+      {
+       "id": "c21",
+       "status": "verified",
+       "about": "purchase orders as Open versus Received"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 1,
+      "name": "purchase order",
+      "beyond": true,
+      "reading": "thing",
+      "note": "the shop's order to a vendor; the name is also the ERP's record type"
+     }
+    },
+    {
+     "name": "customer purchase order",
+     "parents": [
+      "order"
+     ],
+     "tables": [],
+     "table_kinds": [],
+     "kinds": [
+      "jobs",
+      "customer_orders",
+      "purchases",
+      "maintenance"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "The purchase orders customers themselves raise; the shop knows each only by the number quoted on a sales order — no system holds them as records.",
+     "clues": [
+      {
+       "id": "c17",
+       "status": "verified",
+       "about": "the customers' own purchase orders"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 1,
+      "name": "customer purchase order",
+      "beyond": true,
+      "reading": "record",
+      "note": "a number the shop types on its sales orders; no record of its own; a document reference rather than something the shop has or does"
+     }
+    },
+    {
+     "name": "job step",
+     "parents": [
+      "commitment"
+     ],
+     "tables": [
+      "job_operation"
+     ],
+     "table_kinds": [
+      "work_done"
+     ],
+     "kinds": [
+      "work_done"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "The sequenced tasks of a production job, each owed at one of the shop's stations, tracked from open through active to complete.",
+     "clues": [
+      {
+       "id": "c4",
+       "status": "verified",
+       "about": "production jobs as Active versus Complete"
+      },
+      {
+       "id": "c11",
+       "status": "verified",
+       "about": "work centers as the stations everything runs through"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 1,
+      "name": "job step",
+      "beyond": true,
+      "reading": "thing",
+      "note": "a step of work the shop runs"
+     }
+    },
+    {
+     "name": "time punch",
+     "parents": [
+      "action"
+     ],
+     "tables": [
+      "time_punch"
+     ],
+     "table_kinds": [
+      "work_done"
+     ],
+     "kinds": [
+      "work_done"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "A work session someone did — the stretch an employee clocked at a station, usually against a production job, sometimes with no job at all.",
+     "clues": [
+      {
+       "id": "c10",
+       "status": "verified",
+       "about": "time punches recorded against production jobs and work centers"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 1,
+      "name": "time punch",
+      "beyond": true,
+      "reading": "record",
+      "note": "a clock record of time worked; the thing is the work session"
+     }
+    },
+    {
+     "name": "maintenance ticket",
+     "parents": [
+      "event"
+     ],
+     "tables": [
+      "maintenance"
+     ],
+     "table_kinds": [
+      "maintenance"
+     ],
+     "kinds": [
+      "maintenance"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "A problem or service need raised against a station or a piece of equipment, opened on a date and worked to closed.",
+     "clues": [
+      {
+       "id": "c5",
+       "status": "verified",
+       "about": "maintenance tickets as Open versus Closed"
+      },
+      {
+       "id": "c11",
+       "status": "verified",
+       "about": "work centers as the stations everything runs through"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 1,
+      "name": "maintenance ticket",
+      "beyond": true,
+      "reading": "record",
+      "note": "named as the ticket that records maintenance work, not the work itself"
+     }
+    }
+   ],
+   "mismatches": [],
+   "unmapped": [],
+   "old_failure": [],
+   "proposals": [
+    "department",
+    "storage location"
+   ],
+   "rows": [
+    {
+     "name": "person",
+     "parents": [
+      "agent"
+     ],
+     "tables": [
+      "employee"
+     ],
+     "table_kinds": [
+      "people"
+     ],
+     "kinds": [
+      "people"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The people the shop works with — the people on its payroll, held active or inactive on the personnel side (two records can belong to one person, so the class is the person, not the record).",
+     "clues": [
+      {
+       "id": "c3",
+       "status": "verified",
+       "about": "the shop's departments named on both the personnel and production sides"
+      },
+      {
+       "id": "c6",
+       "status": "verified",
+       "about": "employees as Active versus Inactive"
+      }
+     ]
+    },
+    {
+     "name": "company",
+     "parents": [
+      "agent"
+     ],
+     "tables": [
+      "customer",
+      "vendor"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The companies the shop works with — those it sells to and those it buys from; the same payment-terms vocabulary sorts both kinds.",
+     "clues": [
+      {
+       "id": "c7",
+       "status": "verified",
+       "about": "trading partners sorted by payment terms"
+      }
+     ]
+    },
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "tables": [
+      "customer"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The companies the shop sells to; jobs, finished parts and sales orders all point at them, and one is kept on the books with no activity at all.",
+     "clues": [
+      {
+       "id": "c7",
+       "status": "verified",
+       "about": "trading partners sorted by payment terms"
+      },
+      {
+       "id": "c8",
+       "status": "verified",
+       "about": "customers as companies the shop sells to"
+      },
+      {
+       "id": "c19",
+       "status": "verified",
+       "about": "customers kept on the books without activity"
+      }
+     ]
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "tables": [
+      "vendor"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The companies the shop buys from — bar stock, coolant, saw parts, gages, compressor service, temporary staff — and to which its purchase orders point.",
+     "clues": [
+      {
+       "id": "c7",
+       "status": "verified",
+       "about": "trading partners sorted by payment terms"
+      },
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "vendors as companies the shop buys from"
+      },
+      {
+       "id": "c15",
+       "status": "verified",
+       "about": "kinds of supplies named for each vendor"
+      }
+     ]
+    },
+    {
+     "name": "station",
+     "parents": [
+      "resource"
+     ],
+     "tables": [
+      "work_center"
+     ],
+     "table_kinds": [
+      "stations"
+     ],
+     "kinds": [
+      "stations"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "The stations everything in the shop runs through — its machines (the CNC machine tools exist only as these stations), benches and the shipping dock — grouped by the shop's departments.",
+     "clues": [
+      {
+       "id": "c2",
+       "status": "verified",
+       "about": "work centers grouped by department"
+      },
+      {
+       "id": "c3",
+       "status": "verified",
+       "about": "the shop's departments named on both the personnel and production sides"
+      },
+      {
+       "id": "c11",
+       "status": "verified",
+       "about": "work centers as the stations everything runs through"
+      },
+      {
+       "id": "c14",
+       "status": "verified",
+       "about": "kinds of machines named in work-center descriptions"
+      },
+      {
+       "id": "c18",
+       "status": "verified",
+       "about": "the shop's CNC machine tools as pieces of equipment"
+      }
+     ]
+    },
+    {
+     "name": "equipment",
+     "parents": [
+      "resource"
+     ],
+     "tables": [
+      "equipment"
+     ],
+     "table_kinds": [
+      "equipment"
+     ],
+     "kinds": [
+      "equipment"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "Pieces of equipment the shop controls — forklifts, the pin gage set, saw blade stock — each sited at a station or area, with superseded pieces still held.",
+     "clues": [
+      {
+       "id": "c11",
+       "status": "verified",
+       "about": "work centers as the stations everything runs through"
+      },
+      {
+       "id": "c16",
+       "status": "verified",
+       "about": "kinds of things named in free-text descriptions"
+      },
+      {
+       "id": "c18",
+       "status": "verified",
+       "about": "the shop's CNC machine tools as pieces of equipment"
+      },
+      {
+       "id": "c20",
+       "status": "verified",
+       "about": "equipment still referred to after being replaced"
+      }
+     ]
+    },
+    {
+     "name": "material",
+     "parents": [
+      "resource"
+     ],
+     "tables": [
+      "material"
+     ],
+     "table_kinds": [
+      "material"
+     ],
+     "kinds": [
+      "material"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": true,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "The raw stock the shop stores — bar stock kept on racks, with no customer and no sell price.",
+     "clues": [
+      {
+       "id": "c1",
+       "status": "verified",
+       "about": "material as raw stock versus finished part"
+      },
+      {
+       "id": "c16",
+       "status": "verified",
+       "about": "kinds of things named in free-text descriptions"
+      }
+     ]
+    },
+    {
+     "name": "part",
+     "parents": [
+      "resource"
+     ],
+     "tables": [
+      "material"
+     ],
+     "table_kinds": [
+      "material"
+     ],
+     "kinds": [
+      "material"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": true,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "The finished parts the shop makes and sells — the part numbers its production jobs run to, each carried with its customer and unit price.",
+     "clues": [
+      {
+       "id": "c1",
+       "status": "verified",
+       "about": "material as raw stock versus finished part"
+      },
+      {
+       "id": "c8",
+       "status": "verified",
+       "about": "customers as companies the shop sells to"
+      },
+      {
+       "id": "c13",
+       "status": "verified",
+       "about": "part numbers as material records"
+      }
+     ]
+    },
+    {
+     "name": "order",
+     "parents": [
+      "commitment"
+     ],
+     "tables": [
+      "sales_order",
+      "purchase_order"
+     ],
+     "table_kinds": [
+      "customer_orders",
+      "purchases"
+     ],
+     "kinds": [
+      "customer_orders",
+      "purchases"
+     ],
+     "mixed": true,
+     "beyond": false,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "The orders between the shop and the companies it deals with, in both directions — what customers order and what the shop orders.",
+     "clues": [
+      {
+       "id": "c9",
+       "status": "verified",
+       "about": "sales orders as customer commitments behind production jobs"
+      },
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "vendors as companies the shop buys from"
+      },
+      {
+       "id": "c17",
+       "status": "verified",
+       "about": "the customers' own purchase orders"
+      },
+      {
+       "id": "c21",
+       "status": "verified",
+       "about": "purchase orders as Open versus Received"
+      }
+     ]
+    },
+    {
+     "name": "sales order",
+     "parents": [
+      "order"
+     ],
+     "tables": [
+      "sales_order"
+     ],
+     "table_kinds": [
+      "customer_orders"
+     ],
+     "kinds": [
+      "customer_orders"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "Orders customers have placed with the shop — the customer commitments its production jobs are cut from.",
+     "clues": [
+      {
+       "id": "c8",
+       "status": "verified",
+       "about": "customers as companies the shop sells to"
+      },
+      {
+       "id": "c9",
+       "status": "verified",
+       "about": "sales orders as customer commitments behind production jobs"
+      },
+      {
+       "id": "c17",
+       "status": "verified",
+       "about": "the customers' own purchase orders"
+      }
+     ]
+    },
+    {
+     "name": "purchase order",
+     "parents": [
+      "order"
+     ],
+     "tables": [
+      "purchase_order"
+     ],
+     "table_kinds": [
+      "purchases"
+     ],
+     "kinds": [
+      "purchases"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "Orders the shop places with its vendors, worked from open to received.",
+     "clues": [
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "vendors as companies the shop buys from"
+      },
+      {
+       "id": "c20",
+       "status": "verified",
+       "about": "equipment still referred to after being replaced"
+      },
+      {
+       "id": "c21",
+       "status": "verified",
+       "about": "purchase orders as Open versus Received"
+      }
+     ]
+    },
+    {
+     "name": "customer purchase order",
+     "parents": [
+      "order"
+     ],
+     "tables": [],
+     "table_kinds": [],
+     "kinds": [
+      "jobs",
+      "customer_orders",
+      "purchases",
+      "maintenance"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "The purchase orders customers themselves raise; the shop knows each only by the number quoted on a sales order — no system holds them as records.",
+     "clues": [
+      {
+       "id": "c17",
+       "status": "verified",
+       "about": "the customers' own purchase orders"
+      }
+     ]
+    },
+    {
+     "name": "production job",
+     "parents": [
+      "commitment"
+     ],
+     "tables": [
+      "job"
+     ],
+     "table_kinds": [
+      "jobs"
+     ],
+     "kinds": [
+      "jobs"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "The work the shop owes a customer — a quantity of one of its parts, with a promised date, worked from active to complete.",
+     "clues": [
+      {
+       "id": "c4",
+       "status": "verified",
+       "about": "production jobs as Active versus Complete"
+      },
+      {
+       "id": "c8",
+       "status": "verified",
+       "about": "customers as companies the shop sells to"
+      },
+      {
+       "id": "c9",
+       "status": "verified",
+       "about": "sales orders as customer commitments behind production jobs"
+      },
+      {
+       "id": "c13",
+       "status": "verified",
+       "about": "part numbers as material records"
+      }
+     ]
+    },
+    {
+     "name": "job step",
+     "parents": [
+      "commitment"
+     ],
+     "tables": [
+      "job_operation"
+     ],
+     "table_kinds": [
+      "work_done"
+     ],
+     "kinds": [
+      "work_done"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "The sequenced tasks of a production job, each owed at one of the shop's stations, tracked from open through active to complete.",
+     "clues": [
+      {
+       "id": "c4",
+       "status": "verified",
+       "about": "production jobs as Active versus Complete"
+      },
+      {
+       "id": "c11",
+       "status": "verified",
+       "about": "work centers as the stations everything runs through"
+      }
+     ]
+    },
+    {
+     "name": "time punch",
+     "parents": [
+      "action"
+     ],
+     "tables": [
+      "time_punch"
+     ],
+     "table_kinds": [
+      "work_done"
+     ],
+     "kinds": [
+      "work_done"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "A work session someone did — the stretch an employee clocked at a station, usually against a production job, sometimes with no job at all.",
+     "clues": [
+      {
+       "id": "c10",
+       "status": "verified",
+       "about": "time punches recorded against production jobs and work centers"
+      }
+     ]
+    },
+    {
+     "name": "maintenance ticket",
+     "parents": [
+      "event"
+     ],
+     "tables": [
+      "maintenance"
+     ],
+     "table_kinds": [
+      "maintenance"
+     ],
+     "kinds": [
+      "maintenance"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "A problem or service need raised against a station or a piece of equipment, opened on a date and worked to closed.",
+     "clues": [
+      {
+       "id": "c5",
+       "status": "verified",
+       "about": "maintenance tickets as Open versus Closed"
+      },
+      {
+       "id": "c11",
+       "status": "verified",
+       "about": "work centers as the stations everything runs through"
+      }
+     ]
+    }
+   ],
+   "load": {
+    "requests": 3,
+    "input": 25840,
+    "output": 37365,
+    "reasoning": 34473,
+    "cost": 0.01329654,
+    "finishes": [
+     "tool_calls",
+     "tool_calls",
+     "stop"
+    ],
+    "largest_output": 36847
+   },
+   "seconds": 221,
+   "turns": 3,
+   "reads": 15,
+   "survey": {
+    "clues": 21,
+    "seconds": 130,
+    "turns": 4,
+    "reads": 18,
+    "load": {
+     "requests": 4,
+     "input": 19319,
+     "output": 18124,
+     "reasoning": 12121,
+     "cost": 0.010885680000000002,
+     "finishes": [
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "stop"
+     ],
+     "largest_output": 17482
+    },
+    "json": true
+   }
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "usable": true,
+   "classes": 29,
+   "low": {
+    "temporary worker": "class",
+    "storage place": "absent",
+    "department": "proposal",
+    "customer's own PO": "absent",
+    "job step": "class"
+   },
+   "clue_trouble": [],
+   "uncited": [
+    "agent",
+    "commitment",
+    "event",
+    "resource",
+    "decision",
+    "action"
+   ],
+   "mixed": [
+    "agent (employee + customer + vendor)",
+    "commitment (job + job_operation + sales_order + purchase_order)",
+    "event (time_punch + maintenance)",
+    "resource (work_center + equipment + material)",
+    "order (sales_order + purchase_order)"
+   ],
+   "own_kinds": [
+    "people",
+    "companies",
+    "stations",
+    "equipment",
+    "material",
+    "jobs",
+    "customer_orders",
+    "purchases",
+    "maintenance",
+    "work_done"
+   ],
+   "beyond": [
+    {
+     "name": "employee",
+     "parents": [
+      "person"
+     ],
+     "tables": [
+      "employee"
+     ],
+     "table_kinds": [
+      "people"
+     ],
+     "kinds": [
+      "people"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "a person on the shop's payroll — the employees the time clock names, each with a department, hire date and pay rate",
+     "clues": [
+      {
+       "id": "c7",
+       "status": "verified",
+       "about": "employees as the people the time clock names"
+      },
+      {
+       "id": "c15",
+       "status": "verified",
+       "about": "temporary workers, bought from a vendor but never held as employees"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 2,
+      "name": "employee",
+      "beyond": true,
+      "reading": "thing",
+      "note": ""
+     }
+    },
+    {
+     "name": "temporary worker",
+     "parents": [
+      "person"
+     ],
+     "tables": [],
+     "table_kinds": [],
+     "kinds": [
+      "people",
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "temporary staff the shop buys from a staffing vendor; named on the vendor record but held as a worker by no system",
+     "clues": [
+      {
+       "id": "c15",
+       "status": "verified",
+       "about": "temporary workers, bought from a vendor but never held as employees"
+      }
+     ],
+     "low_kind": "temp workers",
+     "hand": {
+      "arm": "C",
+      "n": 2,
+      "name": "temporary worker",
+      "beyond": true,
+      "reading": "thing",
+      "note": ""
+     }
+    },
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "tables": [
+      "customer"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "a company the shop sells to; named in trade and carried on shop-floor jobs, finished parts and sales orders",
+     "clues": [
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "the companies the shop sells to, named in both trade and production data"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 2,
+      "name": "customer",
+      "beyond": true,
+      "reading": "thing",
+      "note": "a kind of company by its relation to the shop"
+     }
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "tables": [
+      "vendor"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "a company the shop buys supplies, services and stock from — the party a purchase order is placed with",
+     "clues": [
+      {
+       "id": "c5",
+       "status": "verified",
+       "about": "coolant suppliers as a distinct kind of vendor"
+      },
+      {
+       "id": "c8",
+       "status": "verified",
+       "about": "vendors as the parties purchase orders are placed with"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 2,
+      "name": "vendor",
+      "beyond": true,
+      "reading": "thing",
+      "note": "a kind of company by its relation to the shop"
+     }
+    },
+    {
+     "name": "coolant supplier",
+     "parents": [
+      "vendor"
+     ],
+     "tables": [
+      "vendor"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": true,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "a vendor whose supply is coolant — Blaser, Hangsterfer's, Master Fluid",
+     "clues": [
+      {
+       "id": "c5",
+       "status": "verified",
+       "about": "coolant suppliers as a distinct kind of vendor"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 2,
+      "name": "coolant supplier",
+      "beyond": true,
+      "reading": "thing",
+      "note": ""
+     }
+    },
+    {
+     "name": "station",
+     "parents": [
+      "resource"
+     ],
+     "tables": [
+      "work_center"
+     ],
+     "table_kinds": [
+      "stations"
+     ],
+     "kinds": [
+      "stations"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "a machine, bench or dock the shop's work runs through — the shop's stations, each sorted into a department; clock punches are taken at them",
+     "clues": [
+      {
+       "id": "c2",
+       "status": "verified",
+       "about": "shop stations sorted into departments"
+      },
+      {
+       "id": "c11",
+       "status": "unverifiable",
+       "about": "work centers appearing in the time-clock system"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 2,
+      "name": "station",
+      "beyond": true,
+      "reading": "thing",
+      "note": ""
+     }
+    },
+    {
+     "name": "machining center",
+     "parents": [
+      "machine"
+     ],
+     "tables": [
+      "work_center"
+     ],
+     "table_kinds": [
+      "stations"
+     ],
+     "kinds": [
+      "stations"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": true,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "a vertical or horizontal machining center in the machining department (CNC 1, CNC 2, CNC 3)",
+     "clues": [
+      {
+       "id": "c6",
+       "status": "verified",
+       "about": "machining centers vs turning centers as named machine kinds"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 2,
+      "name": "machining center",
+      "beyond": true,
+      "reading": "thing",
+      "note": ""
+     }
+    },
+    {
+     "name": "turning center",
+     "parents": [
+      "machine"
+     ],
+     "tables": [
+      "work_center"
+     ],
+     "table_kinds": [
+      "stations"
+     ],
+     "kinds": [
+      "stations"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": true,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "a turning center, with or without a bar feeder (CNC 4, CNC 5)",
+     "clues": [
+      {
+       "id": "c6",
+       "status": "verified",
+       "about": "machining centers vs turning centers as named machine kinds"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 2,
+      "name": "turning center",
+      "beyond": true,
+      "reading": "thing",
+      "note": ""
+     }
+    },
+    {
+     "name": "forklift",
+     "parents": [
+      "equipment"
+     ],
+     "tables": [
+      "equipment"
+     ],
+     "table_kinds": [
+      "equipment"
+     ],
+     "kinds": [
+      "equipment"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": true,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "a forklift the shop keeps as named equipment (FL-HYSTER, FL-TOYOTA)",
+     "clues": [
+      {
+       "id": "c4",
+       "status": "verified",
+       "about": "forklifts kept as named pieces of shop equipment"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 2,
+      "name": "forklift",
+      "beyond": true,
+      "reading": "thing",
+      "note": ""
+     }
+    },
+    {
+     "name": "raw stock",
+     "parents": [
+      "material"
+     ],
+     "tables": [
+      "material"
+     ],
+     "table_kinds": [
+      "material"
+     ],
+     "kinds": [
+      "material"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": true,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "raw bar stock — 4140, aluminum and titanium — held at rack locations",
+     "clues": [
+      {
+       "id": "c1",
+       "status": "verified",
+       "about": "materials sorted into raw stock vs finished goods"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 2,
+      "name": "raw stock",
+      "beyond": true,
+      "reading": "thing",
+      "note": ""
+     }
+    },
+    {
+     "name": "finished part",
+     "parents": [
+      "material"
+     ],
+     "tables": [
+      "material"
+     ],
+     "table_kinds": [
+      "material"
+     ],
+     "kinds": [
+      "material"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": true,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "a finished part made for a customer, carried with its customer and unit price",
+     "clues": [
+      {
+       "id": "c1",
+       "status": "verified",
+       "about": "materials sorted into raw stock vs finished goods"
+      },
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "the companies the shop sells to, named in both trade and production data"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 2,
+      "name": "finished part",
+      "beyond": true,
+      "reading": "thing",
+      "note": ""
+     }
+    },
+    {
+     "name": "sales order",
+     "parents": [
+      "order"
+     ],
+     "tables": [
+      "sales_order"
+     ],
+     "table_kinds": [
+      "customer_orders"
+     ],
+     "kinds": [
+      "customer_orders"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "an order a customer places with the shop, carrying the customer's own PO reference; production jobs link to these",
+     "clues": [
+      {
+       "id": "c13",
+       "status": "verified",
+       "about": "customer orders referenced on the shop floor"
+      },
+      {
+       "id": "c17",
+       "status": "verified",
+       "about": "the customer's own order references recorded with each sale"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 2,
+      "name": "sales order",
+      "beyond": true,
+      "reading": "thing",
+      "note": "the order a customer placed with the shop; the name is also the ERP's record type"
+     }
+    },
+    {
+     "name": "purchase order",
+     "parents": [
+      "order"
+     ],
+     "tables": [
+      "purchase_order"
+     ],
+     "table_kinds": [
+      "purchases"
+     ],
+     "kinds": [
+      "purchases"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "an order the shop places with a vendor — pin gages for inspection, titanium bar for Brightline blanks",
+     "clues": [
+      {
+       "id": "c8",
+       "status": "verified",
+       "about": "vendors as the parties purchase orders are placed with"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 2,
+      "name": "purchase order",
+      "beyond": true,
+      "reading": "thing",
+      "note": "the shop's order to a vendor; the name is also the ERP's record type"
+     }
+    },
+    {
+     "name": "job step",
+     "parents": [
+      "commitment"
+     ],
+     "tables": [
+      "job_operation"
+     ],
+     "table_kinds": [
+      "work_done"
+     ],
+     "kinds": [
+      "work_done"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "a step of a production job — a task run through a work center, with its own progress status and estimated hours",
+     "clues": [
+      {
+       "id": "c3",
+       "status": "verified",
+       "about": "jobs and their steps sorted by progress status"
+      },
+      {
+       "id": "c10",
+       "status": "unverifiable",
+       "about": "production jobs appearing in the time-clock system"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 2,
+      "name": "job step",
+      "beyond": true,
+      "reading": "thing",
+      "note": "a step of work the shop runs"
+     }
+    },
+    {
+     "name": "clock punch",
+     "parents": [
+      "action"
+     ],
+     "tables": [
+      "time_punch"
+     ],
+     "table_kinds": [
+      "work_done"
+     ],
+     "kinds": [
+      "work_done"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "a clock punch — the work an employee did at a work center, often on a production job, between punching in and out",
+     "clues": [
+      {
+       "id": "c7",
+       "status": "verified",
+       "about": "employees as the people the time clock names"
+      },
+      {
+       "id": "c9",
+       "status": "verified",
+       "about": "jobs kept on the books for months, unlike clock punches"
+      },
+      {
+       "id": "c10",
+       "status": "unverifiable",
+       "about": "production jobs appearing in the time-clock system"
+      },
+      {
+       "id": "c11",
+       "status": "unverifiable",
+       "about": "work centers appearing in the time-clock system"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 2,
+      "name": "clock punch",
+      "beyond": true,
+      "reading": "record",
+      "note": "as time punch"
+     }
+    },
+    {
+     "name": "maintenance ticket",
+     "parents": [
+      "event"
+     ],
+     "tables": [
+      "maintenance"
+     ],
+     "table_kinds": [
+      "maintenance"
+     ],
+     "kinds": [
+      "maintenance"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "a maintenance ticket — a problem with, or inspection of, a machine or piece of equipment, opened and later closed",
+     "clues": [
+      {
+       "id": "c4",
+       "status": "verified",
+       "about": "forklifts kept as named pieces of shop equipment"
+      },
+      {
+       "id": "c9",
+       "status": "verified",
+       "about": "jobs kept on the books for months, unlike clock punches"
+      },
+      {
+       "id": "c16",
+       "status": "unverifiable",
+       "about": "machines on the floor held only as work centers, not as equipment"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 2,
+      "name": "maintenance ticket",
+      "beyond": true,
+      "reading": "record",
+      "note": "named as the ticket that records maintenance work, not the work itself"
+     }
+    }
+   ],
+   "mismatches": [],
+   "unmapped": [],
+   "old_failure": [],
+   "proposals": [
+    "department"
+   ],
+   "rows": [
+    {
+     "name": "agent",
+     "parents": [],
+     "tables": [
+      "employee",
+      "customer",
+      "vendor"
+     ],
+     "table_kinds": [
+      "people",
+      "companies"
+     ],
+     "kinds": [
+      "people",
+      "companies"
+     ],
+     "mixed": true,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "any person or company the shop deals with — held as its employees, its customers and its vendors",
+     "clues": []
+    },
+    {
+     "name": "commitment",
+     "parents": [],
+     "tables": [
+      "job",
+      "job_operation",
+      "sales_order",
+      "purchase_order"
+     ],
+     "table_kinds": [
+      "jobs",
+      "work_done",
+      "customer_orders",
+      "purchases"
+     ],
+     "kinds": [
+      "jobs",
+      "work_done",
+      "customer_orders",
+      "purchases"
+     ],
+     "mixed": true,
+     "beyond": false,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "an obligation one party owes another — the work and orders the shop owes or is owed",
+     "clues": []
+    },
+    {
+     "name": "event",
+     "parents": [],
+     "tables": [
+      "time_punch",
+      "maintenance"
+     ],
+     "table_kinds": [
+      "work_done",
+      "maintenance"
+     ],
+     "kinds": [
+      "work_done",
+      "maintenance"
+     ],
+     "mixed": true,
+     "beyond": false,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "something that happened at a time — work done, problems and decisions",
+     "clues": []
+    },
+    {
+     "name": "resource",
+     "parents": [],
+     "tables": [
+      "work_center",
+      "equipment",
+      "material"
+     ],
+     "table_kinds": [
+      "stations",
+      "equipment",
+      "material"
+     ],
+     "kinds": [
+      "stations",
+      "equipment",
+      "material"
+     ],
+     "mixed": true,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "anything of value the shop controls — its machines, equipment, material and parts",
+     "clues": []
+    },
+    {
+     "name": "decision",
+     "parents": [
+      "event"
+     ],
+     "tables": [],
+     "table_kinds": [],
+     "kinds": [
+      "work_done",
+      "problems",
+      "decisions"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "a decision someone made — the outline names decisions, but no shop system holds them",
+     "clues": []
+    },
+    {
+     "name": "action",
+     "parents": [
+      "event"
+     ],
+     "tables": [
+      "time_punch"
+     ],
+     "table_kinds": [
+      "work_done"
+     ],
+     "kinds": [
+      "work_done"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "something someone did — the shop's held actions are its clock punches",
+     "clues": []
+    },
+    {
+     "name": "person",
+     "parents": [
+      "agent"
+     ],
+     "tables": [
+      "employee"
+     ],
+     "table_kinds": [
+      "people"
+     ],
+     "kinds": [
+      "people"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "the people the shop works with — held in the personnel system as its employees; temporary staff it buys are people too, but no system holds them",
+     "clues": [
+      {
+       "id": "c7",
+       "status": "verified",
+       "about": "employees as the people the time clock names"
+      },
+      {
+       "id": "c15",
+       "status": "verified",
+       "about": "temporary workers, bought from a vendor but never held as employees"
+      }
+     ]
+    },
+    {
+     "name": "employee",
+     "parents": [
+      "person"
+     ],
+     "tables": [
+      "employee"
+     ],
+     "table_kinds": [
+      "people"
+     ],
+     "kinds": [
+      "people"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "a person on the shop's payroll — the employees the time clock names, each with a department, hire date and pay rate",
+     "clues": [
+      {
+       "id": "c7",
+       "status": "verified",
+       "about": "employees as the people the time clock names"
+      },
+      {
+       "id": "c15",
+       "status": "verified",
+       "about": "temporary workers, bought from a vendor but never held as employees"
+      }
+     ]
+    },
+    {
+     "name": "temporary worker",
+     "parents": [
+      "person"
+     ],
+     "tables": [],
+     "table_kinds": [],
+     "kinds": [
+      "people",
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "temporary staff the shop buys from a staffing vendor; named on the vendor record but held as a worker by no system",
+     "clues": [
+      {
+       "id": "c15",
+       "status": "verified",
+       "about": "temporary workers, bought from a vendor but never held as employees"
+      }
+     ]
+    },
+    {
+     "name": "company",
+     "parents": [
+      "agent"
+     ],
+     "tables": [
+      "customer",
+      "vendor"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "a company the shop works with, held in trade as a customer it sells to or a vendor it buys from",
+     "clues": [
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "the companies the shop sells to, named in both trade and production data"
+      },
+      {
+       "id": "c8",
+       "status": "verified",
+       "about": "vendors as the parties purchase orders are placed with"
+      }
+     ]
+    },
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "tables": [
+      "customer"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "a company the shop sells to; named in trade and carried on shop-floor jobs, finished parts and sales orders",
+     "clues": [
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "the companies the shop sells to, named in both trade and production data"
+      }
+     ]
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "tables": [
+      "vendor"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "a company the shop buys supplies, services and stock from — the party a purchase order is placed with",
+     "clues": [
+      {
+       "id": "c5",
+       "status": "verified",
+       "about": "coolant suppliers as a distinct kind of vendor"
+      },
+      {
+       "id": "c8",
+       "status": "verified",
+       "about": "vendors as the parties purchase orders are placed with"
+      }
+     ]
+    },
+    {
+     "name": "coolant supplier",
+     "parents": [
+      "vendor"
+     ],
+     "tables": [
+      "vendor"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": true,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "a vendor whose supply is coolant — Blaser, Hangsterfer's, Master Fluid",
+     "clues": [
+      {
+       "id": "c5",
+       "status": "verified",
+       "about": "coolant suppliers as a distinct kind of vendor"
+      }
+     ]
+    },
+    {
+     "name": "station",
+     "parents": [
+      "resource"
+     ],
+     "tables": [
+      "work_center"
+     ],
+     "table_kinds": [
+      "stations"
+     ],
+     "kinds": [
+      "stations"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "a machine, bench or dock the shop's work runs through — the shop's stations, each sorted into a department; clock punches are taken at them",
+     "clues": [
+      {
+       "id": "c2",
+       "status": "verified",
+       "about": "shop stations sorted into departments"
+      },
+      {
+       "id": "c11",
+       "status": "unverifiable",
+       "about": "work centers appearing in the time-clock system"
+      }
+     ]
+    },
+    {
+     "name": "machine",
+     "parents": [
+      "station"
+     ],
+     "tables": [
+      "work_center"
+     ],
+     "table_kinds": [
+      "stations"
+     ],
+     "kinds": [
+      "stations"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": true,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "a machine among the stations — machining centers, turning centers and the band saw — held as work centers, not as equipment",
+     "clues": [
+      {
+       "id": "c6",
+       "status": "verified",
+       "about": "machining centers vs turning centers as named machine kinds"
+      },
+      {
+       "id": "c16",
+       "status": "unverifiable",
+       "about": "machines on the floor held only as work centers, not as equipment"
+      }
+     ]
+    },
+    {
+     "name": "machining center",
+     "parents": [
+      "machine"
+     ],
+     "tables": [
+      "work_center"
+     ],
+     "table_kinds": [
+      "stations"
+     ],
+     "kinds": [
+      "stations"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": true,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "a vertical or horizontal machining center in the machining department (CNC 1, CNC 2, CNC 3)",
+     "clues": [
+      {
+       "id": "c6",
+       "status": "verified",
+       "about": "machining centers vs turning centers as named machine kinds"
+      }
+     ]
+    },
+    {
+     "name": "turning center",
+     "parents": [
+      "machine"
+     ],
+     "tables": [
+      "work_center"
+     ],
+     "table_kinds": [
+      "stations"
+     ],
+     "kinds": [
+      "stations"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": true,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "a turning center, with or without a bar feeder (CNC 4, CNC 5)",
+     "clues": [
+      {
+       "id": "c6",
+       "status": "verified",
+       "about": "machining centers vs turning centers as named machine kinds"
+      }
+     ]
+    },
+    {
+     "name": "equipment",
+     "parents": [
+      "resource"
+     ],
+     "tables": [
+      "equipment"
+     ],
+     "table_kinds": [
+      "equipment"
+     ],
+     "kinds": [
+      "equipment"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "a piece of shop equipment held apart from the work centers — the forklifts, the pin gage set, the saw-blade stock",
+     "clues": [
+      {
+       "id": "c4",
+       "status": "verified",
+       "about": "forklifts kept as named pieces of shop equipment"
+      },
+      {
+       "id": "c16",
+       "status": "unverifiable",
+       "about": "machines on the floor held only as work centers, not as equipment"
+      }
+     ]
+    },
+    {
+     "name": "forklift",
+     "parents": [
+      "equipment"
+     ],
+     "tables": [
+      "equipment"
+     ],
+     "table_kinds": [
+      "equipment"
+     ],
+     "kinds": [
+      "equipment"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": true,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "a forklift the shop keeps as named equipment (FL-HYSTER, FL-TOYOTA)",
+     "clues": [
+      {
+       "id": "c4",
+       "status": "verified",
+       "about": "forklifts kept as named pieces of shop equipment"
+      }
+     ]
+    },
+    {
+     "name": "material",
+     "parents": [
+      "resource"
+     ],
+     "tables": [
+      "material"
+     ],
+     "table_kinds": [
+      "material"
+     ],
+     "kinds": [
+      "material"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "material and parts in the shop, held as raw stock and as finished parts made for customers",
+     "clues": [
+      {
+       "id": "c1",
+       "status": "verified",
+       "about": "materials sorted into raw stock vs finished goods"
+      },
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "the companies the shop sells to, named in both trade and production data"
+      }
+     ]
+    },
+    {
+     "name": "raw stock",
+     "parents": [
+      "material"
+     ],
+     "tables": [
+      "material"
+     ],
+     "table_kinds": [
+      "material"
+     ],
+     "kinds": [
+      "material"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": true,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "raw bar stock — 4140, aluminum and titanium — held at rack locations",
+     "clues": [
+      {
+       "id": "c1",
+       "status": "verified",
+       "about": "materials sorted into raw stock vs finished goods"
+      }
+     ]
+    },
+    {
+     "name": "finished part",
+     "parents": [
+      "material"
+     ],
+     "tables": [
+      "material"
+     ],
+     "table_kinds": [
+      "material"
+     ],
+     "kinds": [
+      "material"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": true,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "a finished part made for a customer, carried with its customer and unit price",
+     "clues": [
+      {
+       "id": "c1",
+       "status": "verified",
+       "about": "materials sorted into raw stock vs finished goods"
+      },
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "the companies the shop sells to, named in both trade and production data"
+      }
+     ]
+    },
+    {
+     "name": "order",
+     "parents": [
+      "commitment"
+     ],
+     "tables": [
+      "sales_order",
+      "purchase_order"
+     ],
+     "table_kinds": [
+      "customer_orders",
+      "purchases"
+     ],
+     "kinds": [
+      "customer_orders",
+      "purchases"
+     ],
+     "mixed": true,
+     "beyond": false,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "an order between the shop and another company — one the shop is owed (a customer's sales order) or one it owes (a purchase order with a vendor)",
+     "clues": [
+      {
+       "id": "c8",
+       "status": "verified",
+       "about": "vendors as the parties purchase orders are placed with"
+      },
+      {
+       "id": "c13",
+       "status": "verified",
+       "about": "customer orders referenced on the shop floor"
+      }
+     ]
+    },
+    {
+     "name": "sales order",
+     "parents": [
+      "order"
+     ],
+     "tables": [
+      "sales_order"
+     ],
+     "table_kinds": [
+      "customer_orders"
+     ],
+     "kinds": [
+      "customer_orders"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "an order a customer places with the shop, carrying the customer's own PO reference; production jobs link to these",
+     "clues": [
+      {
+       "id": "c13",
+       "status": "verified",
+       "about": "customer orders referenced on the shop floor"
+      },
+      {
+       "id": "c17",
+       "status": "verified",
+       "about": "the customer's own order references recorded with each sale"
+      }
+     ]
+    },
+    {
+     "name": "purchase order",
+     "parents": [
+      "order"
+     ],
+     "tables": [
+      "purchase_order"
+     ],
+     "table_kinds": [
+      "purchases"
+     ],
+     "kinds": [
+      "purchases"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "an order the shop places with a vendor — pin gages for inspection, titanium bar for Brightline blanks",
+     "clues": [
+      {
+       "id": "c8",
+       "status": "verified",
+       "about": "vendors as the parties purchase orders are placed with"
+      }
+     ]
+    },
+    {
+     "name": "production job",
+     "parents": [
+      "commitment"
+     ],
+     "tables": [
+      "job"
+     ],
+     "table_kinds": [
+      "jobs"
+     ],
+     "kinds": [
+      "jobs"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "the work the shop owes a customer — a job with a promised date, quantity and progress, tied to a customer and a sales order",
+     "clues": [
+      {
+       "id": "c3",
+       "status": "verified",
+       "about": "jobs and their steps sorted by progress status"
+      },
+      {
+       "id": "c9",
+       "status": "verified",
+       "about": "jobs kept on the books for months, unlike clock punches"
+      },
+      {
+       "id": "c10",
+       "status": "unverifiable",
+       "about": "production jobs appearing in the time-clock system"
+      },
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "the companies the shop sells to, named in both trade and production data"
+      },
+      {
+       "id": "c13",
+       "status": "verified",
+       "about": "customer orders referenced on the shop floor"
+      }
+     ]
+    },
+    {
+     "name": "job step",
+     "parents": [
+      "commitment"
+     ],
+     "tables": [
+      "job_operation"
+     ],
+     "table_kinds": [
+      "work_done"
+     ],
+     "kinds": [
+      "work_done"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "a step of a production job — a task run through a work center, with its own progress status and estimated hours",
+     "clues": [
+      {
+       "id": "c3",
+       "status": "verified",
+       "about": "jobs and their steps sorted by progress status"
+      },
+      {
+       "id": "c10",
+       "status": "unverifiable",
+       "about": "production jobs appearing in the time-clock system"
+      }
+     ]
+    },
+    {
+     "name": "clock punch",
+     "parents": [
+      "action"
+     ],
+     "tables": [
+      "time_punch"
+     ],
+     "table_kinds": [
+      "work_done"
+     ],
+     "kinds": [
+      "work_done"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "a clock punch — the work an employee did at a work center, often on a production job, between punching in and out",
+     "clues": [
+      {
+       "id": "c7",
+       "status": "verified",
+       "about": "employees as the people the time clock names"
+      },
+      {
+       "id": "c9",
+       "status": "verified",
+       "about": "jobs kept on the books for months, unlike clock punches"
+      },
+      {
+       "id": "c10",
+       "status": "unverifiable",
+       "about": "production jobs appearing in the time-clock system"
+      },
+      {
+       "id": "c11",
+       "status": "unverifiable",
+       "about": "work centers appearing in the time-clock system"
+      }
+     ]
+    },
+    {
+     "name": "maintenance ticket",
+     "parents": [
+      "event"
+     ],
+     "tables": [
+      "maintenance"
+     ],
+     "table_kinds": [
+      "maintenance"
+     ],
+     "kinds": [
+      "maintenance"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "a maintenance ticket — a problem with, or inspection of, a machine or piece of equipment, opened and later closed",
+     "clues": [
+      {
+       "id": "c4",
+       "status": "verified",
+       "about": "forklifts kept as named pieces of shop equipment"
+      },
+      {
+       "id": "c9",
+       "status": "verified",
+       "about": "jobs kept on the books for months, unlike clock punches"
+      },
+      {
+       "id": "c16",
+       "status": "unverifiable",
+       "about": "machines on the floor held only as work centers, not as equipment"
+      }
+     ]
+    }
+   ],
+   "load": {
+    "requests": 6,
+    "input": 108905,
+    "output": 60250,
+    "reasoning": 55419,
+    "cost": 0.029756180000000004,
+    "finishes": [
+     "tool_calls",
+     "tool_calls",
+     "tool_calls",
+     "tool_calls",
+     "tool_calls",
+     "stop"
+    ],
+    "largest_output": 54801
+   },
+   "seconds": 337,
+   "turns": 6,
+   "reads": 23,
+   "survey": {
+    "clues": 17,
+    "seconds": 71,
+    "turns": 5,
+    "reads": 18,
+    "load": {
+     "requests": 5,
+     "input": 26277,
+     "output": 21017,
+     "reasoning": 15952,
+     "cost": 0.004954954,
+     "finishes": [
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "stop"
+     ],
+     "largest_output": 20482
+    },
+    "json": true
+   }
+  },
+  {
+   "arm": "C",
+   "n": 3,
+   "usable": true,
+   "classes": 23,
+   "low": {
+    "temporary worker": "proposal",
+    "storage place": "proposal",
+    "department": "absent",
+    "customer's own PO": "class",
+    "job step": "class"
+   },
+   "clue_trouble": [
+    "Work session: c3 unverifiable"
+   ],
+   "uncited": [
+    "agent",
+    "commitment",
+    "event",
+    "resource",
+    "decision",
+    "action",
+    "Order"
+   ],
+   "mixed": [
+    "agent (employee + customer + vendor)",
+    "commitment (job + job_operation + sales_order + purchase_order)",
+    "event (time_punch + maintenance)",
+    "resource (work_center + equipment + material)",
+    "Order (sales_order + purchase_order)"
+   ],
+   "own_kinds": [
+    "people",
+    "companies",
+    "stations",
+    "equipment",
+    "material",
+    "jobs",
+    "customer_orders",
+    "purchases",
+    "maintenance",
+    "work_done"
+   ],
+   "beyond": [
+    {
+     "name": "Customer",
+     "parents": [
+      "Company"
+     ],
+     "tables": [
+      "customer"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The companies the shop sells to — one identity per company, held in trade and referenced alike by production's jobs and finished-part materials.",
+     "clues": [
+      {
+       "id": "c1",
+       "status": "verified",
+       "about": "the customer (a company the shop sells to) as one identity held in both the trade and production systems"
+      },
+      {
+       "id": "c13",
+       "status": "verified",
+       "about": "raw material named in typed text for the customer and part it feeds"
+      },
+      {
+       "id": "c16",
+       "status": "verified",
+       "about": "the customer and vendor as agent records that stay live and keep being referred to"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 3,
+      "name": "Customer",
+      "beyond": true,
+      "reading": "thing",
+      "note": "a kind of company by its relation to the shop"
+     }
+    },
+    {
+     "name": "Vendor",
+     "parents": [
+      "Company"
+     ],
+     "tables": [
+      "vendor"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The companies the shop buys from, each typed with what it supplies — coolant, gages, saw parts, compressor service, bar stock, temporary staff.",
+     "clues": [
+      {
+       "id": "c11",
+       "status": "verified",
+       "about": "the vendor as an agent, with typed text naming what each supplies"
+      },
+      {
+       "id": "c16",
+       "status": "verified",
+       "about": "the customer and vendor as agent records that stay live and keep being referred to"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 3,
+      "name": "Vendor",
+      "beyond": true,
+      "reading": "thing",
+      "note": "a kind of company by its relation to the shop"
+     }
+    },
+    {
+     "name": "Raw material",
+     "parents": [
+      "Material"
+     ],
+     "tables": [
+      "material"
+     ],
+     "table_kinds": [
+      "material"
+     ],
+     "kinds": [
+      "material"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": true,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "The raw stock — 4140 and aluminum bar, titanium bar — kept on racks with no customer or unit price, the feedstock parts are made from.",
+     "clues": [
+      {
+       "id": "c4",
+       "status": "verified",
+       "about": "raw stock versus finished parts as two kinds of material the shop sorts apart"
+      },
+      {
+       "id": "c13",
+       "status": "verified",
+       "about": "raw material named in typed text for the customer and part it feeds"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 3,
+      "name": "Raw material",
+      "beyond": true,
+      "reading": "thing",
+      "note": ""
+     }
+    },
+    {
+     "name": "Operation",
+     "parents": [
+      "commitment"
+     ],
+     "tables": [
+      "job_operation"
+     ],
+     "table_kinds": [
+      "work_done"
+     ],
+     "kinds": [
+      "work_done"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "The sequenced steps of a job at a work center, each with its own state and estimated hours — the routing the job is worked through.",
+     "clues": [
+      {
+       "id": "c17",
+       "status": "verified",
+       "about": "the production job as a thing made of sequenced operations at work centers"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 3,
+      "name": "Operation",
+      "beyond": true,
+      "reading": "thing",
+      "note": "a step of work the shop runs"
+     }
+    },
+    {
+     "name": "Sales order",
+     "parents": [
+      "Order"
+     ],
+     "tables": [
+      "sales_order"
+     ],
+     "table_kinds": [
+      "customer_orders"
+     ],
+     "kinds": [
+      "customer_orders"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "The orders customers place with the shop, which the shop owes work and delivery against and which its jobs fulfill.",
+     "clues": [
+      {
+       "id": "c2",
+       "status": "verified",
+       "about": "the sales order (the customer's order) as one thing referenced from trade into production"
+      },
+      {
+       "id": "c10",
+       "status": "verified",
+       "about": "life-cycle status words the shop sorts members of each kind by"
+      },
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "the customer's own purchase-order number"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 3,
+      "name": "Sales order",
+      "beyond": true,
+      "reading": "thing",
+      "note": "the order a customer placed with the shop; the name is also the ERP's record type"
+     }
+    },
+    {
+     "name": "Purchase order",
+     "parents": [
+      "Order"
+     ],
+     "tables": [
+      "purchase_order"
+     ],
+     "table_kinds": [
+      "purchases"
+     ],
+     "kinds": [
+      "purchases"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "The orders the shop places with vendors for material and gear it is owed — gages, titanium bar.",
+     "clues": [
+      {
+       "id": "c10",
+       "status": "verified",
+       "about": "life-cycle status words the shop sorts members of each kind by"
+      },
+      {
+       "id": "c11",
+       "status": "verified",
+       "about": "the vendor as an agent, with typed text naming what each supplies"
+      },
+      {
+       "id": "c13",
+       "status": "verified",
+       "about": "raw material named in typed text for the customer and part it feeds"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 3,
+      "name": "Purchase order",
+      "beyond": true,
+      "reading": "thing",
+      "note": "the shop's order to a vendor; the name is also the ERP's record type"
+     }
+    },
+    {
+     "name": "Customer purchase order",
+     "parents": [
+      "Order"
+     ],
+     "tables": [],
+     "table_kinds": [],
+     "kinds": [
+      "jobs",
+      "customer_orders",
+      "purchases",
+      "maintenance"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "The customer's own purchase order behind a sales order — named as typed text on every sales order and held by no system.",
+     "clues": [
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "the customer's own purchase-order number"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 3,
+      "name": "Customer purchase order",
+      "beyond": true,
+      "reading": "record",
+      "note": "a number the shop types on its sales orders; no record of its own; a document reference rather than something the shop has or does"
+     }
+    },
+    {
+     "name": "Work session",
+     "parents": [
+      "action"
+     ],
+     "tables": [
+      "time_punch"
+     ],
+     "table_kinds": [
+      "work_done"
+     ],
+     "kinds": [
+      "work_done"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "A stretch of work an employee punches at a work center, against a job when there is one, from punch-in to punch-out.",
+     "clues": [
+      {
+       "id": "c3",
+       "status": "unverifiable",
+       "about": "the production job and the work center as things the time-clock side also refers to"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 3,
+      "name": "Work session",
+      "beyond": true,
+      "reading": "thing",
+      "note": "time an employee worked on a job at a station"
+     }
+    },
+    {
+     "name": "Maintenance ticket",
+     "parents": [
+      "event"
+     ],
+     "tables": [
+      "maintenance"
+     ],
+     "table_kinds": [
+      "maintenance"
+     ],
+     "kinds": [
+      "maintenance"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "A maintenance item the shop logs against whichever asset it concerns, machine or equipment — a problem like a slow spindle warm-up or a scheduled service — from opened to closed.",
+     "clues": [
+      {
+       "id": "c9",
+       "status": "verified",
+       "about": "the equipment item as something the shop writes maintenance against"
+      },
+      {
+       "id": "c10",
+       "status": "verified",
+       "about": "life-cycle status words the shop sorts members of each kind by"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 3,
+      "name": "Maintenance ticket",
+      "beyond": true,
+      "reading": "record",
+      "note": "named as the ticket that records maintenance work, not the work itself"
+     }
+    }
+   ],
+   "mismatches": [],
+   "unmapped": [],
+   "old_failure": [],
+   "proposals": [
+    "Part family",
+    "Temporary worker",
+    "Storage location"
+   ],
+   "rows": [
+    {
+     "name": "agent",
+     "parents": [],
+     "tables": [
+      "employee",
+      "customer",
+      "vendor"
+     ],
+     "table_kinds": [
+      "people",
+      "companies"
+     ],
+     "kinds": [
+      "people",
+      "companies"
+     ],
+     "mixed": true,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "A person, company or AI agent the shop deals with — here its employees and its customer and vendor companies.",
+     "clues": []
+    },
+    {
+     "name": "commitment",
+     "parents": [],
+     "tables": [
+      "job",
+      "job_operation",
+      "sales_order",
+      "purchase_order"
+     ],
+     "table_kinds": [
+      "jobs",
+      "work_done",
+      "customer_orders",
+      "purchases"
+     ],
+     "kinds": [
+      "jobs",
+      "work_done",
+      "customer_orders",
+      "purchases"
+     ],
+     "mixed": true,
+     "beyond": false,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "An obligation one agent owes another to do or deliver something by a time — the shop's jobs and its orders.",
+     "clues": []
+    },
+    {
+     "name": "event",
+     "parents": [],
+     "tables": [
+      "time_punch",
+      "maintenance"
+     ],
+     "table_kinds": [
+      "work_done",
+      "maintenance"
+     ],
+     "kinds": [
+      "work_done",
+      "maintenance"
+     ],
+     "mixed": true,
+     "beyond": false,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "Something that happened at a time — the work done, the maintenance problems logged, the decisions made.",
+     "clues": []
+    },
+    {
+     "name": "resource",
+     "parents": [],
+     "tables": [
+      "work_center",
+      "equipment",
+      "material"
+     ],
+     "table_kinds": [
+      "stations",
+      "equipment",
+      "material"
+     ],
+     "kinds": [
+      "stations",
+      "equipment",
+      "material"
+     ],
+     "mixed": true,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "Anything of value the shop controls — its machines and stations, its support equipment, its material and parts.",
+     "clues": []
+    },
+    {
+     "name": "decision",
+     "parents": [
+      "event"
+     ],
+     "tables": [],
+     "table_kinds": [],
+     "kinds": [
+      "work_done",
+      "problems",
+      "decisions"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "A decision someone made — none is held in any source yet.",
+     "clues": []
+    },
+    {
+     "name": "action",
+     "parents": [
+      "event"
+     ],
+     "tables": [
+      "time_punch"
+     ],
+     "table_kinds": [
+      "work_done"
+     ],
+     "kinds": [
+      "work_done"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "Something someone did — here, the work employees do in punched sessions.",
+     "clues": []
+    },
+    {
+     "name": "Person",
+     "parents": [
+      "agent"
+     ],
+     "tables": [
+      "employee"
+     ],
+     "table_kinds": [
+      "people"
+     ],
+     "kinds": [
+      "people"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The people who work at the shop — its employees, kept as records across years whether active or inactive.",
+     "clues": [
+      {
+       "id": "c10",
+       "status": "verified",
+       "about": "life-cycle status words the shop sorts members of each kind by"
+      },
+      {
+       "id": "c14",
+       "status": "verified",
+       "about": "the employee as a record kept across years, even after the person stops working"
+      },
+      {
+       "id": "c15",
+       "status": "verified",
+       "about": "departments as a sorter on employees, parallel to the sorter on work centers"
+      }
+     ]
+    },
+    {
+     "name": "Company",
+     "parents": [
+      "agent"
+     ],
+     "tables": [
+      "customer",
+      "vendor"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The companies the shop works with — those it sells to and those it buys from, all kept as live active records with commercial standing.",
+     "clues": [
+      {
+       "id": "c16",
+       "status": "verified",
+       "about": "the customer and vendor as agent records that stay live and keep being referred to"
+      }
+     ]
+    },
+    {
+     "name": "Customer",
+     "parents": [
+      "Company"
+     ],
+     "tables": [
+      "customer"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The companies the shop sells to — one identity per company, held in trade and referenced alike by production's jobs and finished-part materials.",
+     "clues": [
+      {
+       "id": "c1",
+       "status": "verified",
+       "about": "the customer (a company the shop sells to) as one identity held in both the trade and production systems"
+      },
+      {
+       "id": "c13",
+       "status": "verified",
+       "about": "raw material named in typed text for the customer and part it feeds"
+      },
+      {
+       "id": "c16",
+       "status": "verified",
+       "about": "the customer and vendor as agent records that stay live and keep being referred to"
+      }
+     ]
+    },
+    {
+     "name": "Vendor",
+     "parents": [
+      "Company"
+     ],
+     "tables": [
+      "vendor"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The companies the shop buys from, each typed with what it supplies — coolant, gages, saw parts, compressor service, bar stock, temporary staff.",
+     "clues": [
+      {
+       "id": "c11",
+       "status": "verified",
+       "about": "the vendor as an agent, with typed text naming what each supplies"
+      },
+      {
+       "id": "c16",
+       "status": "verified",
+       "about": "the customer and vendor as agent records that stay live and keep being referred to"
+      }
+     ]
+    },
+    {
+     "name": "Machine",
+     "parents": [
+      "resource"
+     ],
+     "tables": [
+      "work_center"
+     ],
+     "table_kinds": [
+      "stations"
+     ],
+     "kinds": [
+      "stations"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "The machines and stations the work runs through — the five CNC machines, the band saw, the deburr and inspection benches and the shipping dock — each held in production as a work center, routed by operations and punches.",
+     "clues": [
+      {
+       "id": "c5",
+       "status": "verified",
+       "about": "departments as the sorting the shop puts on its work centers"
+      },
+      {
+       "id": "c6",
+       "status": "verified",
+       "about": "the work center as the station that production is routed through and that other records point at"
+      },
+      {
+       "id": "c8",
+       "status": "verified",
+       "about": "the machines the work runs on: held as work centers but with no record of their own as equipment"
+      },
+      {
+       "id": "c10",
+       "status": "verified",
+       "about": "life-cycle status words the shop sorts members of each kind by"
+      }
+     ]
+    },
+    {
+     "name": "Equipment",
+     "parents": [
+      "resource"
+     ],
+     "tables": [
+      "equipment"
+     ],
+     "table_kinds": [
+      "equipment"
+     ],
+     "kinds": [
+      "equipment"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "The support gear with records of its own — two forklifts, a pin gage set, band saw blade stock — that the shop writes maintenance against.",
+     "clues": [
+      {
+       "id": "c8",
+       "status": "verified",
+       "about": "the machines the work runs on: held as work centers but with no record of their own as equipment"
+      },
+      {
+       "id": "c9",
+       "status": "verified",
+       "about": "the equipment item as something the shop writes maintenance against"
+      },
+      {
+       "id": "c10",
+       "status": "verified",
+       "about": "life-cycle status words the shop sorts members of each kind by"
+      }
+     ]
+    },
+    {
+     "name": "Material",
+     "parents": [
+      "resource"
+     ],
+     "tables": [
+      "material"
+     ],
+     "table_kinds": [
+      "material"
+     ],
+     "kinds": [
+      "material"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "The material the shop holds, which the shop itself sorts into raw stock and finished parts.",
+     "clues": [
+      {
+       "id": "c4",
+       "status": "verified",
+       "about": "raw stock versus finished parts as two kinds of material the shop sorts apart"
+      }
+     ]
+    },
+    {
+     "name": "Raw material",
+     "parents": [
+      "Material"
+     ],
+     "tables": [
+      "material"
+     ],
+     "table_kinds": [
+      "material"
+     ],
+     "kinds": [
+      "material"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": true,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "The raw stock — 4140 and aluminum bar, titanium bar — kept on racks with no customer or unit price, the feedstock parts are made from.",
+     "clues": [
+      {
+       "id": "c4",
+       "status": "verified",
+       "about": "raw stock versus finished parts as two kinds of material the shop sorts apart"
+      },
+      {
+       "id": "c13",
+       "status": "verified",
+       "about": "raw material named in typed text for the customer and part it feeds"
+      }
+     ]
+    },
+    {
+     "name": "Part",
+     "parents": [
+      "Material"
+     ],
+     "tables": [
+      "material"
+     ],
+     "table_kinds": [
+      "material"
+     ],
+     "kinds": [
+      "material"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": true,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "The parts the shop makes for customers — one part number per part, the finished side of material, one identity shared by the job that makes the part and the material record that prices it.",
+     "clues": [
+      {
+       "id": "c4",
+       "status": "verified",
+       "about": "raw stock versus finished parts as two kinds of material the shop sorts apart"
+      },
+      {
+       "id": "c7",
+       "status": "verified",
+       "about": "the part number as a resource of its own, carried by both jobs and materials and named in typed descriptions"
+      },
+      {
+       "id": "c13",
+       "status": "verified",
+       "about": "raw material named in typed text for the customer and part it feeds"
+      }
+     ]
+    },
+    {
+     "name": "Job",
+     "parents": [
+      "commitment"
+     ],
+     "tables": [
+      "job"
+     ],
+     "table_kinds": [
+      "jobs"
+     ],
+     "kinds": [
+      "jobs"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "The production jobs — the work the shop owes on customers' orders, each for a part and quantity, promised by a date and run as routed steps.",
+     "clues": [
+      {
+       "id": "c2",
+       "status": "verified",
+       "about": "the sales order (the customer's order) as one thing referenced from trade into production"
+      },
+      {
+       "id": "c10",
+       "status": "verified",
+       "about": "life-cycle status words the shop sorts members of each kind by"
+      },
+      {
+       "id": "c17",
+       "status": "verified",
+       "about": "the production job as a thing made of sequenced operations at work centers"
+      }
+     ]
+    },
+    {
+     "name": "Operation",
+     "parents": [
+      "commitment"
+     ],
+     "tables": [
+      "job_operation"
+     ],
+     "table_kinds": [
+      "work_done"
+     ],
+     "kinds": [
+      "work_done"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "The sequenced steps of a job at a work center, each with its own state and estimated hours — the routing the job is worked through.",
+     "clues": [
+      {
+       "id": "c17",
+       "status": "verified",
+       "about": "the production job as a thing made of sequenced operations at work centers"
+      }
+     ]
+    },
+    {
+     "name": "Order",
+     "parents": [
+      "commitment"
+     ],
+     "tables": [
+      "sales_order",
+      "purchase_order"
+     ],
+     "table_kinds": [
+      "customer_orders",
+      "purchases"
+     ],
+     "kinds": [
+      "customer_orders",
+      "purchases"
+     ],
+     "mixed": true,
+     "beyond": false,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "The orders in play between the shop and the companies it deals with — the orders it owes against and the orders it is owed against.",
+     "clues": []
+    },
+    {
+     "name": "Sales order",
+     "parents": [
+      "Order"
+     ],
+     "tables": [
+      "sales_order"
+     ],
+     "table_kinds": [
+      "customer_orders"
+     ],
+     "kinds": [
+      "customer_orders"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "The orders customers place with the shop, which the shop owes work and delivery against and which its jobs fulfill.",
+     "clues": [
+      {
+       "id": "c2",
+       "status": "verified",
+       "about": "the sales order (the customer's order) as one thing referenced from trade into production"
+      },
+      {
+       "id": "c10",
+       "status": "verified",
+       "about": "life-cycle status words the shop sorts members of each kind by"
+      },
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "the customer's own purchase-order number"
+      }
+     ]
+    },
+    {
+     "name": "Purchase order",
+     "parents": [
+      "Order"
+     ],
+     "tables": [
+      "purchase_order"
+     ],
+     "table_kinds": [
+      "purchases"
+     ],
+     "kinds": [
+      "purchases"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "The orders the shop places with vendors for material and gear it is owed — gages, titanium bar.",
+     "clues": [
+      {
+       "id": "c10",
+       "status": "verified",
+       "about": "life-cycle status words the shop sorts members of each kind by"
+      },
+      {
+       "id": "c11",
+       "status": "verified",
+       "about": "the vendor as an agent, with typed text naming what each supplies"
+      },
+      {
+       "id": "c13",
+       "status": "verified",
+       "about": "raw material named in typed text for the customer and part it feeds"
+      }
+     ]
+    },
+    {
+     "name": "Customer purchase order",
+     "parents": [
+      "Order"
+     ],
+     "tables": [],
+     "table_kinds": [],
+     "kinds": [
+      "jobs",
+      "customer_orders",
+      "purchases",
+      "maintenance"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "The customer's own purchase order behind a sales order — named as typed text on every sales order and held by no system.",
+     "clues": [
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "the customer's own purchase-order number"
+      }
+     ]
+    },
+    {
+     "name": "Work session",
+     "parents": [
+      "action"
+     ],
+     "tables": [
+      "time_punch"
+     ],
+     "table_kinds": [
+      "work_done"
+     ],
+     "kinds": [
+      "work_done"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "A stretch of work an employee punches at a work center, against a job when there is one, from punch-in to punch-out.",
+     "clues": [
+      {
+       "id": "c3",
+       "status": "unverifiable",
+       "about": "the production job and the work center as things the time-clock side also refers to"
+      }
+     ]
+    },
+    {
+     "name": "Maintenance ticket",
+     "parents": [
+      "event"
+     ],
+     "tables": [
+      "maintenance"
+     ],
+     "table_kinds": [
+      "maintenance"
+     ],
+     "kinds": [
+      "maintenance"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "A maintenance item the shop logs against whichever asset it concerns, machine or equipment — a problem like a slow spindle warm-up or a scheduled service — from opened to closed.",
+     "clues": [
+      {
+       "id": "c9",
+       "status": "verified",
+       "about": "the equipment item as something the shop writes maintenance against"
+      },
+      {
+       "id": "c10",
+       "status": "verified",
+       "about": "life-cycle status words the shop sorts members of each kind by"
+      }
+     ]
+    }
+   ],
+   "load": {
+    "requests": 3,
+    "input": 26080,
+    "output": 45566,
+    "reasoning": 41658,
+    "cost": 0.01658603,
+    "finishes": [
+     "tool_calls",
+     "tool_calls",
+     "stop"
+    ],
+    "largest_output": 45088
+   },
+   "seconds": 360,
+   "turns": 3,
+   "reads": 15,
+   "survey": {
+    "clues": 17,
+    "seconds": 216,
+    "turns": 4,
+    "reads": 18,
+    "load": {
+     "requests": 4,
+     "input": 19587,
+     "output": 27965,
+     "reasoning": 20827,
+     "cost": 0.01004874,
+     "finishes": [
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "stop"
+     ],
+     "largest_output": 27236
+    },
+    "json": true
+   }
+  },
+  {
+   "arm": "C",
+   "n": 4,
+   "usable": true,
+   "classes": 19,
+   "low": {
+    "temporary worker": "proposal",
+    "storage place": "absent",
+    "department": "class",
+    "customer's own PO": "proposal",
+    "job step": "class"
+   },
+   "clue_trouble": [],
+   "uncited": [
+    "decision",
+    "person",
+    "company",
+    "order"
+   ],
+   "mixed": [
+    "order (sales_order + purchase_order)"
+   ],
+   "own_kinds": [
+    "people",
+    "companies",
+    "stations",
+    "equipment",
+    "material",
+    "jobs",
+    "customer_orders",
+    "purchases",
+    "maintenance",
+    "work_done"
+   ],
+   "beyond": [
+    {
+     "name": "employee",
+     "parents": [
+      "person"
+     ],
+     "tables": [
+      "employee"
+     ],
+     "table_kinds": [
+      "people"
+     ],
+     "kinds": [
+      "people"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The people on the shop's payroll — nine records, Active or kept Inactive (departed Diep Nguyen NGDT kept beside his 2026 rehire NGUD), each with department, hire date and pay rate.",
+     "clues": [
+      {
+       "id": "c20",
+       "status": "verified",
+       "about": "employees sorted by Active/Inactive status, including a kept record for a departed worker"
+      },
+      {
+       "id": "c23",
+       "status": "verified",
+       "about": "employees as the people the time clock points at"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 4,
+      "name": "employee",
+      "beyond": true,
+      "reading": "thing",
+      "note": ""
+     }
+    },
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "tables": [
+      "customer"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The seven standing accounts the shop sells to — Aetrium, Brightline Medical, BSE, Cohu, Exatron, Montana Instruments, Toro — kept with trade terms (Net 30, Net 45) and credit limits; the same keys name jobs, materials and sales orders across sources.",
+     "clues": [
+      {
+       "id": "c9",
+       "status": "verified",
+       "about": "customers: one set of companies known in both the trade and production sources"
+      },
+      {
+       "id": "c10",
+       "status": "verified",
+       "about": "customers as long-standing accounts, not one-off orders"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 4,
+      "name": "customer",
+      "beyond": true,
+      "reading": "thing",
+      "note": "a kind of company by its relation to the shop"
+     }
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "tables": [
+      "vendor"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The eight active suppliers the shop buys from — coolant (three of them), gages and pins, saw parts and blades, compressor service, bar stock, even temporary staff — each with payment terms; the shop's purchase orders point at them.",
+     "clues": [
+      {
+       "id": "c11",
+       "status": "verified",
+       "about": "vendors kept by an active status with payment terms"
+      },
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "kinds of goods the shop buys, named in the vendor Supplies column"
+      },
+      {
+       "id": "c13",
+       "status": "verified",
+       "about": "vendors as parties the shop owes purchase orders to"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 4,
+      "name": "vendor",
+      "beyond": true,
+      "reading": "thing",
+      "note": "a kind of company by its relation to the shop"
+     }
+    },
+    {
+     "name": "department",
+     "parents": [
+      "agent"
+     ],
+     "tables": [],
+     "table_kinds": [],
+     "kinds": [
+      "people",
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": false,
+     "line": "agents",
+     "members_are": "The shop's own units — Machining, Finishing, Quality, Material, Shipping, Assembly, Sales — bodies of the organization that sort both its work centers and its employees; the same words run through two oracles, yet no table holds a department record, so there is nothing to load.",
+     "clues": [
+      {
+       "id": "c21",
+       "status": "verified",
+       "about": "departments: the same words sort machines in production and people in the people source"
+      },
+      {
+       "id": "c22",
+       "status": "verified",
+       "about": "departments — used to sort both machines and people, with no record of their own"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 4,
+      "name": "department",
+      "beyond": true,
+      "reading": "thing",
+      "note": ""
+     }
+    },
+    {
+     "name": "work center",
+     "parents": [
+      "resource"
+     ],
+     "tables": [
+      "work_center"
+     ],
+     "table_kinds": [
+      "stations"
+     ],
+     "kinds": [
+      "stations"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "The ten stations jobs route through — CNC machining and turning centers, the Hyd-Mech band saw, deburr and inspection benches, the shipping dock — sorted into departments (Machining, Finishing, Quality, Material, Shipping); equipment, job operations, a maintenance ticket and time punches all point at them.",
+     "clues": [
+      {
+       "id": "c1",
+       "status": "verified",
+       "about": "work centers (the stations jobs run through) sorted into departments"
+      },
+      {
+       "id": "c2",
+       "status": "verified",
+       "about": "work centers as a kind of thing in their own right"
+      },
+      {
+       "id": "c3",
+       "status": "verified",
+       "about": "kinds of stations, named in staff-typed descriptions"
+      },
+      {
+       "id": "c5",
+       "status": "verified",
+       "about": "equipment as a thing maintenance is addressed to"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 4,
+      "name": "work center",
+      "beyond": true,
+      "reading": "thing",
+      "note": "the ERP table's name for stations"
+     }
+    },
+    {
+     "name": "raw stock",
+     "parents": [
+      "material"
+     ],
+     "tables": [
+      "material"
+     ],
+     "table_kinds": [
+      "material"
+     ],
+     "kinds": [
+      "material"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": true,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "The raw bars in the racks — 4140, 6061 aluminum, titanium — with no customer or price; the bar stock vendors deliver and purchase orders name (the titanium bar for Brightline blanks).",
+     "clues": [
+      {
+       "id": "c7",
+       "status": "verified",
+       "about": "materials sorted into raw stock versus finished parts"
+      },
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "kinds of goods the shop buys, named in the vendor Supplies column"
+      },
+      {
+       "id": "c26",
+       "status": "verified",
+       "about": "what the shop buys, named in staff-typed purchase order text"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 4,
+      "name": "raw stock",
+      "beyond": true,
+      "reading": "thing",
+      "note": ""
+     }
+    },
+    {
+     "name": "sales order",
+     "parents": [
+      "order"
+     ],
+     "tables": [
+      "sales_order"
+     ],
+     "table_kinds": [
+      "customer_orders"
+     ],
+     "kinds": [
+      "customer_orders"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "The six customer orders the shop is filling — all held Open from order date until the work ships, each citing the customer's own PO number; jobs point into them, though one job (3260390) ran with no order record at all.",
+     "clues": [
+      {
+       "id": "c15",
+       "status": "verified",
+       "about": "the customers' own purchase orders — cited by number, never recorded"
+      },
+      {
+       "id": "c17",
+       "status": "unverifiable",
+       "about": "sales orders: the promise document lives in trade while the work lives in production"
+      },
+      {
+       "id": "c24",
+       "status": "verified",
+       "about": "sales orders kept open until shipped"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 4,
+      "name": "sales order",
+      "beyond": true,
+      "reading": "thing",
+      "note": "the order a customer placed with the shop; the name is also the ERP's record type"
+     }
+    },
+    {
+     "name": "purchase order",
+     "parents": [
+      "order"
+     ],
+     "tables": [
+      "purchase_order"
+     ],
+     "table_kinds": [
+      "purchases"
+     ],
+     "kinds": [
+      "purchases"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "The orders the shop places with its vendors — the received pin-gage set from HILL and the open titanium bar from Metal Supply — tracked from order date to Received.",
+     "clues": [
+      {
+       "id": "c13",
+       "status": "verified",
+       "about": "vendors as parties the shop owes purchase orders to"
+      },
+      {
+       "id": "c25",
+       "status": "verified",
+       "about": "purchase orders sorted by Received/Open"
+      },
+      {
+       "id": "c26",
+       "status": "verified",
+       "about": "what the shop buys, named in staff-typed purchase order text"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 4,
+      "name": "purchase order",
+      "beyond": true,
+      "reading": "thing",
+      "note": "the shop's order to a vendor; the name is also the ERP's record type"
+     }
+    },
+    {
+     "name": "job operation",
+     "parents": [
+      "commitment"
+     ],
+     "tables": [
+      "job_operation"
+     ],
+     "table_kinds": [
+      "work_done"
+     ],
+     "kinds": [
+      "work_done"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "The numbered steps of each job — sequence 10, 20, 30 routed through named work centers with estimated hours — stepping through the same Complete/Active/Open vocabulary as the jobs themselves (job 4471: sawed, now turning, inspection still open).",
+     "clues": [
+      {
+       "id": "c16",
+       "status": "verified",
+       "about": "production jobs as the central thing both the shop floor and the time clock point at"
+      },
+      {
+       "id": "c28",
+       "status": "verified",
+       "about": "job operations — the numbered steps of a job, sharing the job status vocabulary"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 4,
+      "name": "job operation",
+      "beyond": true,
+      "reading": "thing",
+      "note": "a step of work; the ERP table's name"
+     }
+    },
+    {
+     "name": "time punch",
+     "parents": [
+      "action"
+     ],
+     "tables": [
+      "time_punch"
+     ],
+     "table_kinds": [
+      "work_done"
+     ],
+     "kinds": [
+      "work_done"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "The work done the clock records — who stood at which work center on which job, from punch-in to punch-out — including jobless dock work (VEGM punched to SHIPPING with no job).",
+     "clues": [
+      {
+       "id": "c16",
+       "status": "verified",
+       "about": "production jobs as the central thing both the shop floor and the time clock point at"
+      },
+      {
+       "id": "c23",
+       "status": "verified",
+       "about": "employees as the people the time clock points at"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 4,
+      "name": "time punch",
+      "beyond": true,
+      "reading": "record",
+      "note": "a clock record of time worked; the thing is the work session"
+     }
+    },
+    {
+     "name": "maintenance ticket",
+     "parents": [
+      "event"
+     ],
+     "tables": [
+      "maintenance"
+     ],
+     "table_kinds": [
+      "maintenance"
+     ],
+     "kinds": [
+      "maintenance"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "The problems and upkeep the shop logs against a machine — the open slow-spindle-warm-up trouble on CNC 2 and the closed annual inspection of the Hyster forklift — addressed to the machine either as an equipment record or as a work center.",
+     "clues": [
+      {
+       "id": "c5",
+       "status": "verified",
+       "about": "equipment as a thing maintenance is addressed to"
+      },
+      {
+       "id": "c27",
+       "status": "verified",
+       "about": "maintenance tickets sorted Open/Closed, with staff-typed trouble notes"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 4,
+      "name": "maintenance ticket",
+      "beyond": true,
+      "reading": "record",
+      "note": "named as the ticket that records maintenance work, not the work itself"
+     }
+    }
+   ],
+   "mismatches": [
+    "department (Who we deal with (agents)): stated false, the outline says true"
+   ],
+   "unmapped": [],
+   "old_failure": [],
+   "proposals": [
+    "coolant",
+    "saw parts and blades",
+    "compressor service",
+    "temporary worker",
+    "customer purchase order"
+   ],
+   "rows": [
+    {
+     "name": "decision",
+     "parents": [
+      "event"
+     ],
+     "tables": [],
+     "table_kinds": [],
+     "kinds": [
+      "work_done",
+      "problems",
+      "decisions"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "Choices someone made — the outline's decisions; no system holds any, so there is nothing to map.",
+     "clues": []
+    },
+    {
+     "name": "person",
+     "parents": [
+      "agent"
+     ],
+     "tables": [
+      "employee"
+     ],
+     "table_kinds": [
+      "people"
+     ],
+     "kinds": [
+      "people"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The people the shop works with — its own employees and any worker it takes on; every person any system holds is an employee record.",
+     "clues": []
+    },
+    {
+     "name": "employee",
+     "parents": [
+      "person"
+     ],
+     "tables": [
+      "employee"
+     ],
+     "table_kinds": [
+      "people"
+     ],
+     "kinds": [
+      "people"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The people on the shop's payroll — nine records, Active or kept Inactive (departed Diep Nguyen NGDT kept beside his 2026 rehire NGUD), each with department, hire date and pay rate.",
+     "clues": [
+      {
+       "id": "c20",
+       "status": "verified",
+       "about": "employees sorted by Active/Inactive status, including a kept record for a departed worker"
+      },
+      {
+       "id": "c23",
+       "status": "verified",
+       "about": "employees as the people the time clock points at"
+      }
+     ]
+    },
+    {
+     "name": "company",
+     "parents": [
+      "agent"
+     ],
+     "tables": [
+      "customer",
+      "vendor"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The companies the shop works with — the seven it sells to and the eight it buys from; no company in any source is both.",
+     "clues": []
+    },
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "tables": [
+      "customer"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The seven standing accounts the shop sells to — Aetrium, Brightline Medical, BSE, Cohu, Exatron, Montana Instruments, Toro — kept with trade terms (Net 30, Net 45) and credit limits; the same keys name jobs, materials and sales orders across sources.",
+     "clues": [
+      {
+       "id": "c9",
+       "status": "verified",
+       "about": "customers: one set of companies known in both the trade and production sources"
+      },
+      {
+       "id": "c10",
+       "status": "verified",
+       "about": "customers as long-standing accounts, not one-off orders"
+      }
+     ]
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "tables": [
+      "vendor"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The eight active suppliers the shop buys from — coolant (three of them), gages and pins, saw parts and blades, compressor service, bar stock, even temporary staff — each with payment terms; the shop's purchase orders point at them.",
+     "clues": [
+      {
+       "id": "c11",
+       "status": "verified",
+       "about": "vendors kept by an active status with payment terms"
+      },
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "kinds of goods the shop buys, named in the vendor Supplies column"
+      },
+      {
+       "id": "c13",
+       "status": "verified",
+       "about": "vendors as parties the shop owes purchase orders to"
+      }
+     ]
+    },
+    {
+     "name": "department",
+     "parents": [
+      "agent"
+     ],
+     "tables": [],
+     "table_kinds": [],
+     "kinds": [
+      "people",
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": false,
+     "line": "agents",
+     "members_are": "The shop's own units — Machining, Finishing, Quality, Material, Shipping, Assembly, Sales — bodies of the organization that sort both its work centers and its employees; the same words run through two oracles, yet no table holds a department record, so there is nothing to load.",
+     "clues": [
+      {
+       "id": "c21",
+       "status": "verified",
+       "about": "departments: the same words sort machines in production and people in the people source"
+      },
+      {
+       "id": "c22",
+       "status": "verified",
+       "about": "departments — used to sort both machines and people, with no record of their own"
+      }
+     ]
+    },
+    {
+     "name": "equipment",
+     "parents": [
+      "resource"
+     ],
+     "tables": [
+      "equipment"
+     ],
+     "table_kinds": [
+      "equipment"
+     ],
+     "kinds": [
+      "equipment"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "The gear the shop tracks as an asset — two forklifts, the pin gage set at INSPECT-2, the band saw blade stock — all 'In service' and addressed by maintenance tickets; the outline's machines appear here as the forklifts and, among the work centers, as the machine stations.",
+     "clues": [
+      {
+       "id": "c4",
+       "status": "verified",
+       "about": "pieces of equipment kept by an in-service status"
+      },
+      {
+       "id": "c5",
+       "status": "verified",
+       "about": "equipment as a thing maintenance is addressed to"
+      },
+      {
+       "id": "c6",
+       "status": "verified",
+       "about": "the shop's own boundary of what counts as equipment — gages and blade stock are held as equipment"
+      }
+     ]
+    },
+    {
+     "name": "work center",
+     "parents": [
+      "resource"
+     ],
+     "tables": [
+      "work_center"
+     ],
+     "table_kinds": [
+      "stations"
+     ],
+     "kinds": [
+      "stations"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "The ten stations jobs route through — CNC machining and turning centers, the Hyd-Mech band saw, deburr and inspection benches, the shipping dock — sorted into departments (Machining, Finishing, Quality, Material, Shipping); equipment, job operations, a maintenance ticket and time punches all point at them.",
+     "clues": [
+      {
+       "id": "c1",
+       "status": "verified",
+       "about": "work centers (the stations jobs run through) sorted into departments"
+      },
+      {
+       "id": "c2",
+       "status": "verified",
+       "about": "work centers as a kind of thing in their own right"
+      },
+      {
+       "id": "c3",
+       "status": "verified",
+       "about": "kinds of stations, named in staff-typed descriptions"
+      },
+      {
+       "id": "c5",
+       "status": "verified",
+       "about": "equipment as a thing maintenance is addressed to"
+      }
+     ]
+    },
+    {
+     "name": "material",
+     "parents": [
+      "resource"
+     ],
+     "tables": [
+      "material"
+     ],
+     "table_kinds": [
+      "material"
+     ],
+     "kinds": [
+      "material"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "Everything the shop tracks by material number — the raw stock in its racks and the finished parts it sells — which the shop itself sorts into raw versus finished.",
+     "clues": [
+      {
+       "id": "c7",
+       "status": "verified",
+       "about": "materials sorted into raw stock versus finished parts"
+      }
+     ]
+    },
+    {
+     "name": "raw stock",
+     "parents": [
+      "material"
+     ],
+     "tables": [
+      "material"
+     ],
+     "table_kinds": [
+      "material"
+     ],
+     "kinds": [
+      "material"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": true,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "The raw bars in the racks — 4140, 6061 aluminum, titanium — with no customer or price; the bar stock vendors deliver and purchase orders name (the titanium bar for Brightline blanks).",
+     "clues": [
+      {
+       "id": "c7",
+       "status": "verified",
+       "about": "materials sorted into raw stock versus finished parts"
+      },
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "kinds of goods the shop buys, named in the vendor Supplies column"
+      },
+      {
+       "id": "c26",
+       "status": "verified",
+       "about": "what the shop buys, named in staff-typed purchase order text"
+      }
+     ]
+    },
+    {
+     "name": "part",
+     "parents": [
+      "material"
+     ],
+     "tables": [
+      "material"
+     ],
+     "table_kinds": [
+      "material"
+     ],
+     "kinds": [
+      "material"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": true,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "The finished part numbers the shop builds for customers, each tied to a customer and a unit price — bearing housings, socket bodies, titanium blanks, drive shafts — part numbers that outlive the jobs that make them (AET-BRG-HSG ran in the closed job 3260390 and again in active 3260372).",
+     "clues": [
+      {
+       "id": "c7",
+       "status": "verified",
+       "about": "materials sorted into raw stock versus finished parts"
+      },
+      {
+       "id": "c8",
+       "status": "verified",
+       "about": "part numbers as their own kind the jobs are built around"
+      },
+      {
+       "id": "c19",
+       "status": "verified",
+       "about": "part numbers outliving the jobs that make them"
+      }
+     ]
+    },
+    {
+     "name": "order",
+     "parents": [
+      "commitment"
+     ],
+     "tables": [
+      "sales_order",
+      "purchase_order"
+     ],
+     "table_kinds": [
+      "customer_orders",
+      "purchases"
+     ],
+     "kinds": [
+      "customer_orders",
+      "purchases"
+     ],
+     "mixed": true,
+     "beyond": false,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "The orders behind the shop's promises — the orders it is owed from customers and the orders it owes to vendors.",
+     "clues": []
+    },
+    {
+     "name": "sales order",
+     "parents": [
+      "order"
+     ],
+     "tables": [
+      "sales_order"
+     ],
+     "table_kinds": [
+      "customer_orders"
+     ],
+     "kinds": [
+      "customer_orders"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "The six customer orders the shop is filling — all held Open from order date until the work ships, each citing the customer's own PO number; jobs point into them, though one job (3260390) ran with no order record at all.",
+     "clues": [
+      {
+       "id": "c15",
+       "status": "verified",
+       "about": "the customers' own purchase orders — cited by number, never recorded"
+      },
+      {
+       "id": "c17",
+       "status": "unverifiable",
+       "about": "sales orders: the promise document lives in trade while the work lives in production"
+      },
+      {
+       "id": "c24",
+       "status": "verified",
+       "about": "sales orders kept open until shipped"
+      }
+     ]
+    },
+    {
+     "name": "purchase order",
+     "parents": [
+      "order"
+     ],
+     "tables": [
+      "purchase_order"
+     ],
+     "table_kinds": [
+      "purchases"
+     ],
+     "kinds": [
+      "purchases"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "The orders the shop places with its vendors — the received pin-gage set from HILL and the open titanium bar from Metal Supply — tracked from order date to Received.",
+     "clues": [
+      {
+       "id": "c13",
+       "status": "verified",
+       "about": "vendors as parties the shop owes purchase orders to"
+      },
+      {
+       "id": "c25",
+       "status": "verified",
+       "about": "purchase orders sorted by Received/Open"
+      },
+      {
+       "id": "c26",
+       "status": "verified",
+       "about": "what the shop buys, named in staff-typed purchase order text"
+      }
+     ]
+    },
+    {
+     "name": "job",
+     "parents": [
+      "commitment"
+     ],
+     "tables": [
+      "job"
+     ],
+     "table_kinds": [
+      "jobs"
+     ],
+     "kinds": [
+      "jobs"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "The production work the shop owes its customers — eight jobs promising a quantity of a part by a promised date, seven Active and one Complete but kept (3260390); job operations and time punches hang off them, and one job ran with no sales order behind it.",
+     "clues": [
+      {
+       "id": "c16",
+       "status": "verified",
+       "about": "production jobs as the central thing both the shop floor and the time clock point at"
+      },
+      {
+       "id": "c17",
+       "status": "unverifiable",
+       "about": "sales orders: the promise document lives in trade while the work lives in production"
+      },
+      {
+       "id": "c18",
+       "status": "verified",
+       "about": "jobs sorted by Active/Complete status"
+      }
+     ]
+    },
+    {
+     "name": "job operation",
+     "parents": [
+      "commitment"
+     ],
+     "tables": [
+      "job_operation"
+     ],
+     "table_kinds": [
+      "work_done"
+     ],
+     "kinds": [
+      "work_done"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "The numbered steps of each job — sequence 10, 20, 30 routed through named work centers with estimated hours — stepping through the same Complete/Active/Open vocabulary as the jobs themselves (job 4471: sawed, now turning, inspection still open).",
+     "clues": [
+      {
+       "id": "c16",
+       "status": "verified",
+       "about": "production jobs as the central thing both the shop floor and the time clock point at"
+      },
+      {
+       "id": "c28",
+       "status": "verified",
+       "about": "job operations — the numbered steps of a job, sharing the job status vocabulary"
+      }
+     ]
+    },
+    {
+     "name": "time punch",
+     "parents": [
+      "action"
+     ],
+     "tables": [
+      "time_punch"
+     ],
+     "table_kinds": [
+      "work_done"
+     ],
+     "kinds": [
+      "work_done"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "The work done the clock records — who stood at which work center on which job, from punch-in to punch-out — including jobless dock work (VEGM punched to SHIPPING with no job).",
+     "clues": [
+      {
+       "id": "c16",
+       "status": "verified",
+       "about": "production jobs as the central thing both the shop floor and the time clock point at"
+      },
+      {
+       "id": "c23",
+       "status": "verified",
+       "about": "employees as the people the time clock points at"
+      }
+     ]
+    },
+    {
+     "name": "maintenance ticket",
+     "parents": [
+      "event"
+     ],
+     "tables": [
+      "maintenance"
+     ],
+     "table_kinds": [
+      "maintenance"
+     ],
+     "kinds": [
+      "maintenance"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "The problems and upkeep the shop logs against a machine — the open slow-spindle-warm-up trouble on CNC 2 and the closed annual inspection of the Hyster forklift — addressed to the machine either as an equipment record or as a work center.",
+     "clues": [
+      {
+       "id": "c5",
+       "status": "verified",
+       "about": "equipment as a thing maintenance is addressed to"
+      },
+      {
+       "id": "c27",
+       "status": "verified",
+       "about": "maintenance tickets sorted Open/Closed, with staff-typed trouble notes"
+      }
+     ]
+    }
+   ],
+   "load": {
+    "requests": 8,
+    "input": 79560,
+    "output": 61972,
+    "reasoning": 58049,
+    "cost": 0.023421120000000004,
+    "finishes": [
+     "tool_calls",
+     "tool_calls",
+     "tool_calls",
+     "tool_calls",
+     "tool_calls",
+     "tool_calls",
+     "tool_calls",
+     "stop"
+    ],
+    "largest_output": 61327
+   },
+   "seconds": 501,
+   "turns": 8,
+   "reads": 21,
+   "survey": {
+    "clues": 28,
+    "seconds": 69,
+    "turns": 5,
+    "reads": 18,
+    "load": {
+     "requests": 5,
+     "input": 26074,
+     "output": 20189,
+     "reasoning": 12802,
+     "cost": 0.005011108,
+     "finishes": [
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "stop"
+     ],
+     "largest_output": 19071
+    },
+    "json": true
+   }
+  },
+  {
+   "arm": "C",
+   "n": 5,
+   "usable": true,
+   "classes": 21,
+   "low": {
+    "temporary worker": "proposal",
+    "storage place": "proposal",
+    "department": "proposal",
+    "customer's own PO": "proposal",
+    "job step": "class"
+   },
+   "clue_trouble": [],
+   "uncited": [
+    "agent",
+    "commitment",
+    "event",
+    "resource",
+    "decision",
+    "action"
+   ],
+   "mixed": [
+    "order (sales_order + purchase_order)"
+   ],
+   "own_kinds": [
+    "people",
+    "companies",
+    "stations",
+    "equipment",
+    "material",
+    "jobs",
+    "customer_orders",
+    "purchases",
+    "maintenance",
+    "work_done"
+   ],
+   "beyond": [
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "tables": [
+      "customer"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The companies the shop sells to - a standing roster of seven kept on file, referenced from sales orders, jobs and finished parts alike.",
+     "clues": [
+      {
+       "id": "c8",
+       "status": "verified",
+       "about": "payment terms sorting both customers and vendors"
+      },
+      {
+       "id": "c11",
+       "status": "verified",
+       "about": "customers referenced from both the trade and production sides"
+      },
+      {
+       "id": "c15",
+       "status": "unverifiable",
+       "about": "a customer kept on file with nothing pointing at it"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 5,
+      "name": "customer",
+      "beyond": true,
+      "reading": "thing",
+      "note": "a kind of company by its relation to the shop"
+     }
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "tables": [
+      "vendor"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The companies the shop buys from - eight kept active on file with what each supplies; only two of them have purchase orders pointing at them.",
+     "clues": [
+      {
+       "id": "c8",
+       "status": "verified",
+       "about": "payment terms sorting both customers and vendors"
+      },
+      {
+       "id": "c14",
+       "status": "verified",
+       "about": "vendors as a standing buying list"
+      },
+      {
+       "id": "c17",
+       "status": "verified",
+       "about": "vendor supplies naming what the shop buys"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 5,
+      "name": "vendor",
+      "beyond": true,
+      "reading": "thing",
+      "note": "a kind of company by its relation to the shop"
+     }
+    },
+    {
+     "name": "operation",
+     "parents": [
+      "commitment"
+     ],
+     "tables": [
+      "job_operation"
+     ],
+     "table_kinds": [
+      "work_done"
+     ],
+     "kinds": [
+      "work_done"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "A step of work within a job at one work center - the sequenced tasks, each with its own open/active/complete status, that the shop must do to finish the job.",
+     "clues": [
+      {
+       "id": "c3",
+       "status": "verified",
+       "about": "job and operation lifecycle statuses"
+      },
+      {
+       "id": "c9",
+       "status": "verified",
+       "about": "production jobs as the hub of shop-floor work"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 5,
+      "name": "operation",
+      "beyond": true,
+      "reading": "thing",
+      "note": "a step of work the shop runs"
+     }
+    },
+    {
+     "name": "sales_order",
+     "parents": [
+      "order"
+     ],
+     "tables": [
+      "sales_order"
+     ],
+     "table_kinds": [
+      "customer_orders"
+     ],
+     "kinds": [
+      "customer_orders"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "An order a customer placed that the shop must fill - six open orders, each the commitment behind one or more production jobs.",
+     "clues": [
+      {
+       "id": "c6",
+       "status": "verified",
+       "about": "order statuses on the buying and selling side"
+      },
+      {
+       "id": "c10",
+       "status": "verified",
+       "about": "sales orders as the commitment behind jobs"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 5,
+      "name": "sales_order",
+      "beyond": true,
+      "reading": "thing",
+      "note": "as sales order; named with the table's underscore"
+     }
+    },
+    {
+     "name": "purchase_order",
+     "parents": [
+      "order"
+     ],
+     "tables": [
+      "purchase_order"
+     ],
+     "table_kinds": [
+      "purchases"
+     ],
+     "kinds": [
+      "purchases"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "An order the shop placed with a vendor - one received (a pin gage set) and one open (titanium bar), described in words that name the production things they are for.",
+     "clues": [
+      {
+       "id": "c6",
+       "status": "verified",
+       "about": "order statuses on the buying and selling side"
+      },
+      {
+       "id": "c14",
+       "status": "verified",
+       "about": "vendors as a standing buying list"
+      },
+      {
+       "id": "c25",
+       "status": "verified",
+       "about": "trade-side text naming production records"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 5,
+      "name": "purchase_order",
+      "beyond": true,
+      "reading": "thing",
+      "note": "as purchase order; named with the table's underscore"
+     }
+    },
+    {
+     "name": "maintenance",
+     "parents": [
+      "event"
+     ],
+     "tables": [
+      "maintenance"
+     ],
+     "table_kinds": [
+      "maintenance"
+     ],
+     "kinds": [
+      "maintenance"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "Problems reported and upkeep on the shop's gear, filed as tickets open or closed - one ticket form serving both an equipment item and a work center.",
+     "clues": [
+      {
+       "id": "c5",
+       "status": "verified",
+       "about": "maintenance tickets sorted Open/Closed"
+      },
+      {
+       "id": "c13",
+       "status": "unverifiable",
+       "about": "maintenance filed against either an equipment item or a work center"
+      },
+      {
+       "id": "c20",
+       "status": "verified",
+       "about": "maintenance descriptions naming kinds of upkeep"
+      }
+     ],
+     "low_kind": "other",
+     "hand": {
+      "arm": "C",
+      "n": 5,
+      "name": "maintenance",
+      "beyond": true,
+      "reading": "thing",
+      "note": "maintenance work"
+     }
+    }
+   ],
+   "mismatches": [],
+   "unmapped": [],
+   "old_failure": [],
+   "proposals": [
+    "customer_purchase_order",
+    "temporary_worker",
+    "storage_location",
+    "department"
+   ],
+   "rows": [
+    {
+     "name": "agent",
+     "parents": [],
+     "tables": [],
+     "table_kinds": [],
+     "kinds": [
+      "people",
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "Every person, company or AI agent the shop deals with; here, its people and its customer and vendor companies.",
+     "clues": []
+    },
+    {
+     "name": "commitment",
+     "parents": [],
+     "tables": [],
+     "table_kinds": [],
+     "kinds": [
+      "jobs",
+      "customer_orders",
+      "purchases",
+      "maintenance"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "Obligations between agents to do or deliver something by a time - the shop's jobs and its buy-side and sell-side orders.",
+     "clues": []
+    },
+    {
+     "name": "event",
+     "parents": [],
+     "tables": [],
+     "table_kinds": [],
+     "kinds": [
+      "work_done",
+      "problems",
+      "decisions"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "Things that happened at a time - work done, problems and decisions.",
+     "clues": []
+    },
+    {
+     "name": "resource",
+     "parents": [],
+     "tables": [],
+     "table_kinds": [],
+     "kinds": [
+      "stations",
+      "equipment",
+      "material"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "Things of value the shop controls: its machines and stations, its equipment, and its stock and parts.",
+     "clues": []
+    },
+    {
+     "name": "decision",
+     "parents": [
+      "event"
+     ],
+     "tables": [],
+     "table_kinds": [],
+     "kinds": [
+      "work_done",
+      "problems",
+      "decisions"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "Decisions someone made; no system in the shop holds any yet.",
+     "clues": []
+    },
+    {
+     "name": "action",
+     "parents": [
+      "event"
+     ],
+     "tables": [],
+     "table_kinds": [],
+     "kinds": [
+      "work_done",
+      "problems",
+      "decisions"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "Something someone did - here, spans of work on jobs, recorded as clock punches.",
+     "clues": []
+    },
+    {
+     "name": "person",
+     "parents": [
+      "agent"
+     ],
+     "tables": [
+      "employee"
+     ],
+     "table_kinds": [
+      "people"
+     ],
+     "kinds": [
+      "people"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The people who work at the shop - nine employee records, active and inactive, all regular (temporary staff from the staff vendor have no records).",
+     "clues": [
+      {
+       "id": "c7",
+       "status": "verified",
+       "about": "employees sorted by status and employment type"
+      },
+      {
+       "id": "c23",
+       "status": "verified",
+       "about": "employee records kept across many years, including an inactive one"
+      }
+     ]
+    },
+    {
+     "name": "company",
+     "parents": [
+      "agent"
+     ],
+     "tables": [
+      "customer",
+      "vendor"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The companies the shop deals with, kept with payment terms as one shared idea on both the sell side and the buy side.",
+     "clues": [
+      {
+       "id": "c8",
+       "status": "verified",
+       "about": "payment terms sorting both customers and vendors"
+      }
+     ]
+    },
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "tables": [
+      "customer"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The companies the shop sells to - a standing roster of seven kept on file, referenced from sales orders, jobs and finished parts alike.",
+     "clues": [
+      {
+       "id": "c8",
+       "status": "verified",
+       "about": "payment terms sorting both customers and vendors"
+      },
+      {
+       "id": "c11",
+       "status": "verified",
+       "about": "customers referenced from both the trade and production sides"
+      },
+      {
+       "id": "c15",
+       "status": "unverifiable",
+       "about": "a customer kept on file with nothing pointing at it"
+      }
+     ]
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "tables": [
+      "vendor"
+     ],
+     "table_kinds": [
+      "companies"
+     ],
+     "kinds": [
+      "companies"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "agents",
+     "members_are": "The companies the shop buys from - eight kept active on file with what each supplies; only two of them have purchase orders pointing at them.",
+     "clues": [
+      {
+       "id": "c8",
+       "status": "verified",
+       "about": "payment terms sorting both customers and vendors"
+      },
+      {
+       "id": "c14",
+       "status": "verified",
+       "about": "vendors as a standing buying list"
+      },
+      {
+       "id": "c17",
+       "status": "verified",
+       "about": "vendor supplies naming what the shop buys"
+      }
+     ]
+    },
+    {
+     "name": "machine",
+     "parents": [
+      "resource"
+     ],
+     "tables": [
+      "work_center"
+     ],
+     "table_kinds": [
+      "stations"
+     ],
+     "kinds": [
+      "stations"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "The shop's fixed machines and stations that jobs and clock punches run through - five CNCs, the band saw, the deburr and inspection benches and the shipping dock - sorted into departments and kept with up/down status.",
+     "clues": [
+      {
+       "id": "c2",
+       "status": "verified",
+       "about": "work centers sorted into departments"
+      },
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "work centers referenced from four tables across two oracles"
+      },
+      {
+       "id": "c13",
+       "status": "unverifiable",
+       "about": "maintenance filed against either an equipment item or a work center"
+      },
+      {
+       "id": "c19",
+       "status": "verified",
+       "about": "work center descriptions naming machine and station kinds"
+      }
+     ]
+    },
+    {
+     "name": "equipment",
+     "parents": [
+      "resource"
+     ],
+     "tables": [
+      "equipment"
+     ],
+     "table_kinds": [
+      "equipment"
+     ],
+     "kinds": [
+      "equipment"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "Pieces of equipment the shop keeps on file and services - forklifts, the old pin gage set and saw-blade stock - the other kind of thing maintenance is filed against.",
+     "clues": [
+      {
+       "id": "c13",
+       "status": "unverifiable",
+       "about": "maintenance filed against either an equipment item or a work center"
+      },
+      {
+       "id": "c18",
+       "status": "verified",
+       "about": "equipment descriptions naming forklifts, gages and blade stock as one kind"
+      },
+      {
+       "id": "c21",
+       "status": "verified",
+       "about": "the old pin gage set still referred to after its replacement was bought"
+      }
+     ]
+    },
+    {
+     "name": "material",
+     "parents": [
+      "resource"
+     ],
+     "tables": [
+      "material"
+     ],
+     "table_kinds": [
+      "material"
+     ],
+     "kinds": [
+      "material"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": true,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "Raw stock the shop keeps on racks for jobs - 4140, 6061 aluminum and titanium bar, bought from the bar-stock vendor and named on purchase orders.",
+     "clues": [
+      {
+       "id": "c1",
+       "status": "verified",
+       "about": "materials sorted into raw stock and finished parts"
+      },
+      {
+       "id": "c25",
+       "status": "verified",
+       "about": "trade-side text naming production records"
+      }
+     ]
+    },
+    {
+     "name": "part",
+     "parents": [
+      "resource"
+     ],
+     "tables": [
+      "material"
+     ],
+     "table_kinds": [
+      "material"
+     ],
+     "kinds": [
+      "material"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": true,
+     "populate": true,
+     "stated": true,
+     "line": "resources",
+     "members_are": "Finished parts the shop makes and sells - part numbers carrying a customer and a unit price, named in the shop's own words and kept on file after their jobs complete.",
+     "clues": [
+      {
+       "id": "c1",
+       "status": "verified",
+       "about": "materials sorted into raw stock and finished parts"
+      },
+      {
+       "id": "c16",
+       "status": "verified",
+       "about": "typed part descriptions naming kinds of parts"
+      },
+      {
+       "id": "c22",
+       "status": "verified",
+       "about": "finished-part records kept after their jobs complete"
+      }
+     ]
+    },
+    {
+     "name": "job",
+     "parents": [
+      "commitment"
+     ],
+     "tables": [
+      "job"
+     ],
+     "table_kinds": [
+      "jobs"
+     ],
+     "kinds": [
+      "jobs"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "Work the shop owes a customer - a production job to make and deliver a part by a promised date, carried by priority, cert requirement and a sales order behind it.",
+     "clues": [
+      {
+       "id": "c3",
+       "status": "verified",
+       "about": "job and operation lifecycle statuses"
+      },
+      {
+       "id": "c4",
+       "status": "verified",
+       "about": "jobs sorted by priority and certification requirement"
+      },
+      {
+       "id": "c9",
+       "status": "verified",
+       "about": "production jobs as the hub of shop-floor work"
+      },
+      {
+       "id": "c10",
+       "status": "verified",
+       "about": "sales orders as the commitment behind jobs"
+      },
+      {
+       "id": "c22",
+       "status": "verified",
+       "about": "finished-part records kept after their jobs complete"
+      }
+     ]
+    },
+    {
+     "name": "operation",
+     "parents": [
+      "commitment"
+     ],
+     "tables": [
+      "job_operation"
+     ],
+     "table_kinds": [
+      "work_done"
+     ],
+     "kinds": [
+      "work_done"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "A step of work within a job at one work center - the sequenced tasks, each with its own open/active/complete status, that the shop must do to finish the job.",
+     "clues": [
+      {
+       "id": "c3",
+       "status": "verified",
+       "about": "job and operation lifecycle statuses"
+      },
+      {
+       "id": "c9",
+       "status": "verified",
+       "about": "production jobs as the hub of shop-floor work"
+      }
+     ]
+    },
+    {
+     "name": "order",
+     "parents": [
+      "commitment"
+     ],
+     "tables": [
+      "sales_order",
+      "purchase_order"
+     ],
+     "table_kinds": [
+      "customer_orders",
+      "purchases"
+     ],
+     "kinds": [
+      "customer_orders",
+      "purchases"
+     ],
+     "mixed": true,
+     "beyond": false,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "Orders between the shop and the companies it trades with, on both the selling and the buying side, each with an order date and a status.",
+     "clues": [
+      {
+       "id": "c6",
+       "status": "verified",
+       "about": "order statuses on the buying and selling side"
+      }
+     ]
+    },
+    {
+     "name": "sales_order",
+     "parents": [
+      "order"
+     ],
+     "tables": [
+      "sales_order"
+     ],
+     "table_kinds": [
+      "customer_orders"
+     ],
+     "kinds": [
+      "customer_orders"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "An order a customer placed that the shop must fill - six open orders, each the commitment behind one or more production jobs.",
+     "clues": [
+      {
+       "id": "c6",
+       "status": "verified",
+       "about": "order statuses on the buying and selling side"
+      },
+      {
+       "id": "c10",
+       "status": "verified",
+       "about": "sales orders as the commitment behind jobs"
+      }
+     ]
+    },
+    {
+     "name": "purchase_order",
+     "parents": [
+      "order"
+     ],
+     "tables": [
+      "purchase_order"
+     ],
+     "table_kinds": [
+      "purchases"
+     ],
+     "kinds": [
+      "purchases"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "commitments",
+     "members_are": "An order the shop placed with a vendor - one received (a pin gage set) and one open (titanium bar), described in words that name the production things they are for.",
+     "clues": [
+      {
+       "id": "c6",
+       "status": "verified",
+       "about": "order statuses on the buying and selling side"
+      },
+      {
+       "id": "c14",
+       "status": "verified",
+       "about": "vendors as a standing buying list"
+      },
+      {
+       "id": "c25",
+       "status": "verified",
+       "about": "trade-side text naming production records"
+      }
+     ]
+    },
+    {
+     "name": "work_done",
+     "parents": [
+      "action"
+     ],
+     "tables": [
+      "time_punch"
+     ],
+     "table_kinds": [
+      "work_done"
+     ],
+     "kinds": [
+      "work_done"
+     ],
+     "mixed": false,
+     "beyond": false,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "A span of work an employee did on a job at a work center, recorded as a clock punch with times in and out (one punch, shipping, had no job).",
+     "clues": [
+      {
+       "id": "c9",
+       "status": "verified",
+       "about": "production jobs as the hub of shop-floor work"
+      },
+      {
+       "id": "c12",
+       "status": "verified",
+       "about": "work centers referenced from four tables across two oracles"
+      }
+     ]
+    },
+    {
+     "name": "maintenance",
+     "parents": [
+      "event"
+     ],
+     "tables": [
+      "maintenance"
+     ],
+     "table_kinds": [
+      "maintenance"
+     ],
+     "kinds": [
+      "maintenance"
+     ],
+     "mixed": false,
+     "beyond": true,
+     "filtered": false,
+     "populate": false,
+     "stated": false,
+     "line": "events",
+     "members_are": "Problems reported and upkeep on the shop's gear, filed as tickets open or closed - one ticket form serving both an equipment item and a work center.",
+     "clues": [
+      {
+       "id": "c5",
+       "status": "verified",
+       "about": "maintenance tickets sorted Open/Closed"
+      },
+      {
+       "id": "c13",
+       "status": "unverifiable",
+       "about": "maintenance filed against either an equipment item or a work center"
+      },
+      {
+       "id": "c20",
+       "status": "verified",
+       "about": "maintenance descriptions naming kinds of upkeep"
+      }
+     ]
+    }
+   ],
+   "load": {
+    "requests": 8,
+    "input": 79630,
+    "output": 41216,
+    "reasoning": 37666,
+    "cost": 0.017830659999999998,
+    "finishes": [
+     "tool_calls",
+     "tool_calls",
+     "tool_calls",
+     "tool_calls",
+     "tool_calls",
+     "tool_calls",
+     "tool_calls",
+     "stop"
+    ],
+    "largest_output": 40557
+   },
+   "seconds": 261,
+   "turns": 8,
+   "reads": 21,
+   "survey": {
+    "clues": 28,
+    "seconds": 85,
+    "turns": 5,
+    "reads": 18,
+    "load": {
+     "requests": 5,
+     "input": 26377,
+     "output": 22959,
+     "reasoning": 16863,
+     "cost": 0.0057002599999999995,
+     "finishes": [
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "stop"
+     ],
+     "largest_output": 22389
+    },
+    "json": true
+   }
   }
  ],
  "agreement": {
@@ -5421,7 +11862,222 @@
     ]
    }
   ],
-  "C": []
+  "C": [
+   {
+    "passes": 5,
+    "names": [
+     "person",
+     "employee",
+     "Person"
+    ],
+    "tables": [
+     "employee"
+    ]
+   },
+   {
+    "passes": 5,
+    "names": [
+     "company",
+     "Company"
+    ],
+    "tables": [
+     "customer",
+     "vendor"
+    ]
+   },
+   {
+    "passes": 5,
+    "names": [
+     "customer",
+     "Customer"
+    ],
+    "tables": [
+     "customer"
+    ]
+   },
+   {
+    "passes": 5,
+    "names": [
+     "vendor",
+     "coolant supplier",
+     "Vendor"
+    ],
+    "tables": [
+     "vendor"
+    ]
+   },
+   {
+    "passes": 5,
+    "names": [
+     "station",
+     "machine",
+     "machining center",
+     "turning center",
+     "Machine",
+     "work center"
+    ],
+    "tables": [
+     "work_center"
+    ]
+   },
+   {
+    "passes": 5,
+    "names": [
+     "equipment",
+     "forklift",
+     "Equipment"
+    ],
+    "tables": [
+     "equipment"
+    ]
+   },
+   {
+    "passes": 5,
+    "names": [
+     "material",
+     "part",
+     "raw stock",
+     "finished part",
+     "Material",
+     "Raw material",
+     "Part"
+    ],
+    "tables": [
+     "material"
+    ]
+   },
+   {
+    "passes": 5,
+    "names": [
+     "order",
+     "Order"
+    ],
+    "tables": [
+     "sales_order",
+     "purchase_order"
+    ]
+   },
+   {
+    "passes": 5,
+    "names": [
+     "sales order",
+     "Sales order",
+     "sales_order"
+    ],
+    "tables": [
+     "sales_order"
+    ]
+   },
+   {
+    "passes": 5,
+    "names": [
+     "purchase order",
+     "Purchase order",
+     "purchase_order"
+    ],
+    "tables": [
+     "purchase_order"
+    ]
+   },
+   {
+    "passes": 5,
+    "names": [
+     "production job",
+     "Job",
+     "job"
+    ],
+    "tables": [
+     "job"
+    ]
+   },
+   {
+    "passes": 5,
+    "names": [
+     "job step",
+     "Operation",
+     "job operation",
+     "operation"
+    ],
+    "tables": [
+     "job_operation"
+    ]
+   },
+   {
+    "passes": 5,
+    "names": [
+     "time punch",
+     "action",
+     "clock punch",
+     "Work session",
+     "work_done"
+    ],
+    "tables": [
+     "time_punch"
+    ]
+   },
+   {
+    "passes": 5,
+    "names": [
+     "maintenance ticket",
+     "Maintenance ticket",
+     "maintenance"
+    ],
+    "tables": [
+     "maintenance"
+    ]
+   },
+   {
+    "passes": 4,
+    "names": [
+     "decision"
+    ],
+    "tables": []
+   },
+   {
+    "passes": 3,
+    "names": [
+     "agent"
+    ],
+    "tables": [
+     "employee",
+     "customer",
+     "vendor"
+    ]
+   },
+   {
+    "passes": 3,
+    "names": [
+     "commitment"
+    ],
+    "tables": [
+     "job",
+     "job_operation",
+     "sales_order",
+     "purchase_order"
+    ]
+   },
+   {
+    "passes": 3,
+    "names": [
+     "event"
+    ],
+    "tables": [
+     "time_punch",
+     "maintenance"
+    ]
+   },
+   {
+    "passes": 3,
+    "names": [
+     "resource"
+    ],
+    "tables": [
+     "work_center",
+     "equipment",
+     "material"
+    ]
+   }
+  ]
  },
  "survey_kinds": [
   {

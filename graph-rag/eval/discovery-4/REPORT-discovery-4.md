@@ -144,3 +144,148 @@ The check (survey.mjs):
   - the grouping rules;
   - the hand readings;
   - the Darkbloom exclusion and the 86400 s timeouts carried over from recovery-2.
+
+---
+
+# Part 2, discovery-4b: arm C, structuring opened to clue-backed kinds
+
+**Takeaway.** Once the structuring steps allow clue-backed kinds, the surveys do change the trees. But most of what enters is the data's own record types, and only a little of it is low-count kinds.
+
+- **Classes beyond the bare outline:** 6 to 15 per tree in arm C, against 0 to 4 in arm S. They agree well across the five passes:
+  - in 5 of 5: customer, vendor, sales order, purchase order, job step, and maintenance ticket (or maintenance);
+  - in 4 of 5: time punch or work session.
+- **Kinds with a class of their own** (the coordinator's twelve-kind yardstick): 10 of 12 in every arm C tree, against 6 to 9 in arm S. Only problems and decisions stay without one.
+- **The low-count kinds mostly stay proposals:**
+  - temporary worker became a class once (C-2);
+  - the customer's own purchase order twice (C-1, C-3);
+  - department once (C-4);
+  - storage place never (it is a proposal in 3 passes).
+- **Clutter grows:** 16 to 29 classes per tree, against 11 to 15 in arm S. C-2 adds machining center, turning center, forklift and coolant supplier.
+- **Some new classes are named as records.** By my hand reading: "maintenance ticket" (4 passes), "time punch" or "clock punch" (3), and "customer purchase order" (2). Arm C's own step 4 forbids "a kind of record".
+- **"order" (sales orders + purchase orders) is still a mixed class in every tree.** It now has sales order and purchase order under it.
+- Spend: $0.10.
+
+## What changed (the coordinator's wording for step 4; step 1 opened by me as little as needed)
+
+Everything else is arm S's prompt, client and lane. The arm C passes reuse the five surveys S-1 to S-5 and their checked clues unchanged. Freeze: commit 84bdb74.
+
+**Step 1:**
+- Before: "Make a subclass under an outline kind only where the outline itself names the narrower kinds (for example customers and vendors under companies)."
+- Arm C: "Make a subclass under an outline kind where the outline itself names the narrower kinds (for example customers and vendors under companies), or where step 4 allows it."
+
+**Step 4:**
+- Before: "4. Anything you find in the data sources that the outline lacks is NOT a class: return it as a proposal, with its reason and what you found."
+- Arm C: "4. Something you find in the data sources that the outline lacks becomes a class when checked clues show the organization treats it as a kind of thing: place it under the outline line or framework class it belongs to, and list the clue ids it rests on. A low count does not matter. What rests on no checked clue stays a proposal. A class is for a kind of thing the organization has or does, never for a kind of record."
+
+**Populate:** in code, a class with no matched outline line takes the line, and so the populate mark, of its nearest ancestor that has one. In fact no class needed it: every arm C class named an outline line.
+
+## 1. Classes beyond the outline
+
+"Beyond" is read by hand (out/hand-d4.json): a class the bare outline does not name. The bare outline names people, companies, machines, equipment, material, parts, the work and orders owed (a job counts as the work owed), work done, problems and decisions, under the four framework roots.
+
+Counts are by hand, merging the same thing under other names. All the clues these classes cite exist, and all but one are verified (see 2).
+
+| class (names across passes) | parent | clue types it rests on | passes of 5 | my reading |
+|---|---|---|--:|---|
+| customer | company | referenced_by, category, crosses_systems | 5 | thing (a role) |
+| vendor (C-2 adds coolant supplier under it) | company | referenced_by, category, vocabulary | 5 | thing |
+| sales order / sales_order | order | referenced_by, category, named_not_held | 5 | thing (the customer's order); the name is also the ERP's record type |
+| purchase order / purchase_order | order | referenced_by, category | 5 | thing (the shop's order to a vendor); the name is the record type |
+| job step / operation / job operation | commitment | referenced_by, category | 5 | thing (a step the shop runs) |
+| maintenance ticket (C-1..C-4) / maintenance (C-5) | event | category, referenced_by | 5 | **record** for "ticket"; thing for "maintenance" |
+| time punch / clock punch (C-1, C-2, C-4) / work session (C-3) | action | referenced_by, crosses_systems | 4 | **record** for "punch"; thing for "work session" |
+| station / work center | resource | category, vocabulary | 3 (C-1, C-2, C-4) | thing |
+| raw stock / raw material / finished part | material | category | 3 (C-2, C-3, C-4) | thing |
+| employee | person | category | 2 | thing |
+| customer purchase order | order | named_not_held | 2 (C-1, C-3) | **record** (a number typed on the shop's sales orders; no record of its own) |
+| temporary worker | person | named_not_held (S-2 c15) | 1 | thing |
+| department | agent | category, crosses_systems | 1 | thing |
+| machining center, turning center | machine | vocabulary | 1 | thing |
+| forklift | equipment | category | 1 | thing |
+| coolant supplier | vendor | vocabulary | 1 | thing |
+
+**My grouping rule** (same name, or the same set of tables) reports 14 groups in 5 of 5 passes in arm C. It merges a class with its subclasses when they share a table, so the by-hand counts above are the ones to read.
+
+**A correction to part 1:** part 1 said no tree had a class beyond the outline. That used the code rule. With this hand rule, S-1 has four (customer, vendor, sales order, purchase order); the other S trees have none.
+
+## 2. Classes resting only on unverifiable clues, or citing an id that does not exist
+
+- No class cites an id that is not in its survey.
+- One class rests only on an unverifiable clue: C-3's "Work session", on c3.
+- Some classes cite no clue at all:
+  - the framework roots in C-2, C-3 and C-5;
+  - in C-4: person, company and order;
+  - in C-3: Order.
+- In arm S, only "decision" was left uncited.
+
+## 3. The low-count kinds per pass
+
+| tree | temporary worker | storage place | department | customer's own PO | job step |
+|---|---|---|---|---|---|
+| S-1 | absent | proposal | proposal | proposal | proposal |
+| S-2 | proposal | proposal | proposal | absent | proposal |
+| S-3 | absent | absent | proposal | proposal | proposal |
+| S-4 | proposal | proposal | proposal | proposal | absent |
+| S-5 | proposal | proposal | proposal | proposal | proposal |
+| C-1 | absent | proposal | proposal | **class** | **class** |
+| C-2 | **class** | absent | proposal | absent | **class** |
+| C-3 | proposal | proposal | absent | **class** | **class** |
+| C-4 | proposal | absent | **class** | proposal | **class** |
+| C-5 | proposal | proposal | proposal | proposal | **class** |
+
+- Where a low-count kind stayed a proposal, the answers put it outside the outline's kinds or the clues as thin. In C-4 the proposals for temporary worker and customer PO stand beside its new department class.
+- Job step became a class in every arm C pass. It is one of the full outline's kinds, not a low-count one.
+
+## 4. Mixed classes, kinds with a class of their own
+
+**Mixed classes:**
+- "order" (sales + purchase orders) in all five C trees, now with sales order and purchase order under it.
+- C-2 and C-3 also put tables on the four framework roots (agent with employees + customers + vendors, and so on).
+
+**Kinds with a class of their own** (of 12):
+- arm C: 10 in all five passes;
+- arm S: 9, 7, 7, 6, 7.
+
+## 5. Size
+
+| | pass 1 | pass 2 | pass 3 | pass 4 | pass 5 |
+|---|--:|--:|--:|--:|--:|
+| arm S | 15 | 11 | 15 | 11 | 11 |
+| arm C | 16 | 29 | 23 | 19 | 21 |
+
+(Classes per tree, given roots counted when they carry a line or tables.)
+
+## 6. Populate marks and unmapped tables
+
+- **Unmapped tables:** none in any C tree. Arm S left job steps unmapped in 4 of 5.
+- **Stated mismatches:** one in C-4. "department" under agent was stated false; the agents line says "in the graph from the start", so the tree takes true. The class has no source table, so nothing would populate it.
+- **The old failure** (a transaction table marked to populate): none.
+- **Populated classes** are only on the agents and resources lines in every C tree, plus the framework roots agent and resource in C-2, C-3 and C-5.
+
+## 7. Load, spend
+
+- **Arm C structuring:** 3 to 8 turns, 15 to 23 reads, 37k to 62k output tokens, 221 to 501 s.
+- The surveys were not run again.
+- **Spend:** account usage went from 125.588 to 125.689, so $0.10 (stop line $2).
+
+## Departures (part 2)
+
+1. disc4.mjs's run is now guarded so disc4c.mjs can import its prompt builder. The arms 0 and S code is unchanged; it was already run.
+2. Step 1 was opened by one clause: "or where step 4 allows it".
+3. The ancestor-line rule for populate is in code, not in the prompt. No class used it.
+4. Beyond and the hand readings are read by hand (out/hand-d4.json). That corrects part 1's code-rule count for S-1.
+
+## Whose is what (part 2)
+
+- **The user's:** the quotes in part 1.
+- **The coordinator's:**
+  - step 4's wording, its last clause included;
+  - the rule that a class beyond the outline takes its line's populate direction;
+  - the arm design;
+  - the twelve-kind yardstick.
+- **Mine:**
+  - the step 1 clause;
+  - the code for the populate rule;
+  - the hand rule for "beyond" and the hand readings;
+  - the by-hand pass counts;
+  - the Darkbloom exclusion and the 86400 s timeouts carried over.
