@@ -1,0 +1,13 @@
+[
+ {
+  "class": "company",
+  "tables": [
+   "dbo_Customer",
+   "dbo_Vendor"
+  ],
+  "subclasses": [
+   "customer",
+   "vendor"
+  ]
+ }
+]

@@ -1,0 +1,34 @@
+merge-D1-5 turn 1: 50.9 s, out 5499, tool_calls
+merge-D1-5 turn 2: 1.1 s, out 89, tool_calls
+merge-D1-5 turn 3: 2.7 s, out 239, tool_calls
+merge-D1-3 turn 1: 54.9 s, out 7138, tool_calls
+merge-D1-3 turn 2: 2.4 s, out 217, tool_calls
+merge-D1-3 turn 3: 1.2 s, out 33, tool_calls
+merge-D1-2 turn 1: 69.4 s, out 8042, tool_calls
+merge-D1-1 turn 1: 74.4 s, out 8972, tool_calls
+merge-D1-5 turn 4: 20 s, out 4253, stop
+merge-D1-5: DONE 4 turns, 11 reads, 26 classes, usable true
+merge-D1-1 turn 2: 1.6 s, out 52, tool_calls
+merge-D1-4 turn 1: 78.5 s, out 8965, tool_calls
+merge-D1-4 turn 2: 1.3 s, out 73, tool_calls
+merge-D1-3 turn 4: 24.6 s, out 5212, stop
+merge-D1-3: DONE 4 turns, 7 reads, 26 classes, usable true
+merge-D1-2 turn 2: 19.8 s, out 4256, stop
+merge-D1-2: DONE 2 turns, 3 reads, 26 classes, usable true
+merge-D1-1 turn 3: 23.1 s, out 4589, stop
+merge-D1-1: DONE 3 turns, 4 reads, 27 classes, usable true
+merge-D1-4 turn 3: 32.1 s, out 6763, stop
+merge-D1-4: DONE 3 turns, 4 reads, 28 classes, usable true
+merge-C-2 turn 1: 307.3 s, out 31271, tool_calls
+merge-C-2 turn 2: 2.8 s, out 110, tool_calls
+merge-C-1 turn 1: 313.2 s, out 32657, tool_calls
+merge-C-2 turn 3: 3.2 s, out 225, tool_calls
+merge-C-1 turn 2: 4.9 s, out 470, tool_calls
+merge-C-1 turn 3: 17.4 s, out 4370, stop
+merge-C-1: DONE 3 turns, 17 reads, 23 classes, usable true
+merge-C-2 turn 4: 26.6 s, out 5647, stop
+merge-C-2: DONE 4 turns, 11 reads, 25 classes, usable true
+merge-C-3 turn 1: 349.1 s, out 34248, tool_calls
+merge-C-3 turn 2: 3.3 s, out 124, tool_calls
+merge-C-3 turn 3: 24.4 s, out 5178, stop
+merge-C-3: DONE 3 turns, 4 reads, 24 classes, usable true
