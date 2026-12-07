@@ -39,7 +39,9 @@ const arg = (k) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? pr
 if (process.argv.includes("--plan")) { const a = arg("plan"); console.log(a === "S" ? structuringSystem("S", cluesBlock([{ id: "c1", type: "category", about: "x", fact: "y", where: { oracle: "trade", table: "dbo_Vendor" }, check: { status: "verified" } }])) : structuringSystem("0")); process.exit(0); }
 
 if (process.env.ORACLE_MODEL !== "glm-5.3-flash") throw new Error("this test runs on glm-5.3-flash only");
-process.argv.push("--outline", "bare");
+// fixed after the first launch (crash before any tree was written): prompts.mjs reads --outline when first imported,
+// so the outline must be on the command line; pushing it here came too late
+if (!process.argv.includes("--outline") || process.argv[process.argv.indexOf("--outline") + 1] !== "bare") throw new Error("run with --outline bare");
 const { treeOf } = await import("./phases.mjs");
 const client = streamClient({ baseUrl: process.env.ORACLE_LITELLM_URL, apiKey: process.env.ORACLE_LITELLM_KEY, model: process.env.ORACLE_MODEL });
 async function readTools(calls) {
