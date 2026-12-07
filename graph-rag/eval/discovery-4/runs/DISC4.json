@@ -5,6 +5,15 @@
    "n": 1,
    "usable": true,
    "classes": 14,
+   "low": {
+    "temporary worker": "absent",
+    "storage place": "absent",
+    "department": "absent",
+    "customer's own PO": "absent",
+    "job step": "absent"
+   },
+   "clue_trouble": [],
+   "uncited": null,
    "mixed": [
     "machine (equipment + work_center)",
     "customer order (sales_order + job)"
@@ -354,6 +363,15 @@
    "n": 2,
    "usable": true,
    "classes": 9,
+   "low": {
+    "temporary worker": "absent",
+    "storage place": "absent",
+    "department": "absent",
+    "customer's own PO": "absent",
+    "job step": "proposal"
+   },
+   "clue_trouble": [],
+   "uncited": null,
    "mixed": [
     "Our equipment (equipment + work_center)",
     "Commitments (sales_order + purchase_order + job)"
@@ -604,6 +622,15 @@
    "n": 3,
    "usable": true,
    "classes": 13,
+   "low": {
+    "temporary worker": "absent",
+    "storage place": "absent",
+    "department": "proposal",
+    "customer's own PO": "absent",
+    "job step": "proposal"
+   },
+   "clue_trouble": [],
+   "uncited": null,
    "mixed": [
     "Order (sales_order + purchase_order)"
    ],
@@ -945,6 +972,15 @@
    "n": 1,
    "usable": true,
    "classes": 11,
+   "low": {
+    "temporary worker": "absent",
+    "storage place": "proposal",
+    "department": "proposal",
+    "customer's own PO": "absent",
+    "job step": "proposal"
+   },
+   "clue_trouble": [],
+   "uncited": null,
    "mixed": [
     "order (sales_order + purchase_order)"
    ],
@@ -1251,6 +1287,15 @@
    "n": 2,
    "usable": true,
    "classes": 11,
+   "low": {
+    "temporary worker": "absent",
+    "storage place": "absent",
+    "department": "proposal",
+    "customer's own PO": "absent",
+    "job step": "absent"
+   },
+   "clue_trouble": [],
+   "uncited": null,
    "mixed": [
     "Order (sales_order + purchase_order)"
    ],
@@ -1559,6 +1604,15 @@
    "n": 3,
    "usable": true,
    "classes": 11,
+   "low": {
+    "temporary worker": "absent",
+    "storage place": "absent",
+    "department": "absent",
+    "customer's own PO": "absent",
+    "job step": "proposal"
+   },
+   "clue_trouble": [],
+   "uncited": null,
    "mixed": [
     "order (sales_order + purchase_order)"
    ],
@@ -1864,6 +1918,15 @@
    "n": 4,
    "usable": true,
    "classes": 11,
+   "low": {
+    "temporary worker": "absent",
+    "storage place": "absent",
+    "department": "absent",
+    "customer's own PO": "absent",
+    "job step": "proposal"
+   },
+   "clue_trouble": [],
+   "uncited": null,
    "mixed": [
     "orders (sales_order + purchase_order)"
    ],
@@ -2169,6 +2232,15 @@
    "n": 5,
    "usable": true,
    "classes": 4,
+   "low": {
+    "temporary worker": "absent",
+    "storage place": "absent",
+    "department": "proposal",
+    "customer's own PO": "absent",
+    "job step": "absent"
+   },
+   "clue_trouble": [],
+   "uncited": null,
    "mixed": [
     "Who we deal with (employee + customer + vendor)",
     "What we work with (work_center + equipment + material)",
@@ -2325,6 +2397,17 @@
    "n": 1,
    "usable": true,
    "classes": 15,
+   "low": {
+    "temporary worker": "absent",
+    "storage place": "proposal",
+    "department": "proposal",
+    "customer's own PO": "proposal",
+    "job step": "proposal"
+   },
+   "clue_trouble": [],
+   "uncited": [
+    "decision"
+   ],
    "mixed": [
     "order (sales_order + purchase_order)"
    ],
@@ -2901,6 +2984,19 @@
    "n": 2,
    "usable": true,
    "classes": 11,
+   "low": {
+    "temporary worker": "proposal",
+    "storage place": "proposal",
+    "department": "proposal",
+    "customer's own PO": "absent",
+    "job step": "proposal"
+   },
+   "clue_trouble": [
+    "problem: c16 unverifiable"
+   ],
+   "uncited": [
+    "decision"
+   ],
    "mixed": [
     "order (sales_order + purchase_order)"
    ],
@@ -3363,6 +3459,19 @@
    "n": 3,
    "usable": true,
    "classes": 15,
+   "low": {
+    "temporary worker": "absent",
+    "storage place": "absent",
+    "department": "proposal",
+    "customer's own PO": "proposal",
+    "job step": "proposal"
+   },
+   "clue_trouble": [
+    "action: c3 unverifiable"
+   ],
+   "uncited": [
+    "decision"
+   ],
    "mixed": [
     "agent (employee + customer + vendor)",
     "commitment (job + sales_order + purchase_order)",
@@ -4044,6 +4153,17 @@
    "n": 4,
    "usable": true,
    "classes": 11,
+   "low": {
+    "temporary worker": "proposal",
+    "storage place": "proposal",
+    "department": "proposal",
+    "customer's own PO": "proposal",
+    "job step": "absent"
+   },
+   "clue_trouble": [],
+   "uncited": [
+    "decision"
+   ],
    "mixed": [
     "work (job + job_operation)",
     "order (sales_order + purchase_order)"
@@ -4558,6 +4678,17 @@
    "n": 5,
    "usable": true,
    "classes": 11,
+   "low": {
+    "temporary worker": "proposal",
+    "storage place": "proposal",
+    "department": "proposal",
+    "customer's own PO": "proposal",
+    "job step": "proposal"
+   },
+   "clue_trouble": [],
+   "uncited": [
+    "decision"
+   ],
    "mixed": [
     "order (sales_order + purchase_order)"
    ],
@@ -5289,7 +5420,8 @@
      "maintenance"
     ]
    }
-  ]
+  ],
+  "C": []
  },
  "survey_kinds": [
   {

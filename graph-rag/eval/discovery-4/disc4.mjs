@@ -36,8 +36,11 @@ export function structuringSystem(arm, clues = null) {
 }
 const parseJson = (t) => { const s = String(t ?? "").replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, ""); const a = s.indexOf("{"); const b = s.lastIndexOf("}"); if (a < 0 || b <= a) return null; try { return JSON.parse(s.slice(a, b + 1)); } catch { return null; } };
 const arg = (k) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : null; };
-if (process.argv.includes("--plan")) { const a = arg("plan"); console.log(a === "S" ? structuringSystem("S", cluesBlock([{ id: "c1", type: "category", about: "x", fact: "y", where: { oracle: "trade", table: "dbo_Vendor" }, check: { status: "verified" } }])) : structuringSystem("0")); process.exit(0); }
+const isMain = Boolean(process.argv[1]?.endsWith("/disc4.mjs"));
+if (isMain && process.argv.includes("--plan")) { const a = arg("plan"); console.log(a === "S" ? structuringSystem("S", cluesBlock([{ id: "c1", type: "category", about: "x", fact: "y", where: { oracle: "trade", table: "dbo_Vendor" }, check: { status: "verified" } }])) : structuringSystem("0")); process.exit(0); }
 
+// discovery-4b: the run below only when this file is the one started (disc4c.mjs imports structuringSystem)
+if (isMain) {
 if (process.env.ORACLE_MODEL !== "glm-5.3-flash") throw new Error("this test runs on glm-5.3-flash only");
 // fixed after the first launch (crash before any tree was written): prompts.mjs reads --outline when first imported,
 // so the outline must be on the command line; pushing it here came too late
@@ -90,3 +93,4 @@ await Promise.all(Array.from({ length: Number(arg("concurrency") ?? 5) }, async 
     console.log(`${tag}: DONE ${r.turns} turns, ${calls.length} reads, ${tree.classes.length} classes, usable ${tree.usable}${r.stopped ? `; STOPPED ${r.stopped}` : ""}`);
   }
 }));
+}

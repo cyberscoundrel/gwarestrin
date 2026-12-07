@@ -18,6 +18,24 @@
 | S-4 | true | 11 | work (job + job_operation); order (sales_order + purchase_order) | 6: people, companies, stations, equipment, material, work_done | none | 0 | none | none | customer; vendor; department; supplies; temporary worker; customer purchase order; storage location |
 | S-5 | true | 11 | order (sales_order + purchase_order) | 7: people, companies, stations, equipment, material, jobs, work_done | none | 0 | job_operation | none | job operation; customer purchase order; temporary worker; storage place; department |
 
+## Low-count kinds per tree (class / proposal / absent), classes per tree, clue trouble
+
+| tree | classes | temporary worker | storage place | department | customer's own PO | job step | classes resting only on unverifiable clues, or citing an id that does not exist | classes citing no clue |
+|---|--:|---|---|---|---|---|---|---|
+| before-1 | 14 | absent | absent | absent | absent | absent | none | - |
+| before-2 | 9 | absent | absent | absent | absent | proposal | none | - |
+| before-3 | 13 | absent | absent | proposal | absent | proposal | none | - |
+| 0-1 | 11 | absent | proposal | proposal | absent | proposal | none | - |
+| 0-2 | 11 | absent | absent | proposal | absent | absent | none | - |
+| 0-3 | 11 | absent | absent | absent | absent | proposal | none | - |
+| 0-4 | 11 | absent | absent | absent | absent | proposal | none | - |
+| 0-5 | 4 | absent | absent | proposal | absent | absent | none | - |
+| S-1 | 15 | absent | proposal | proposal | proposal | proposal | none | decision |
+| S-2 | 11 | proposal | proposal | proposal | absent | proposal | problem: c16 unverifiable | decision |
+| S-3 | 15 | absent | absent | proposal | proposal | proposal | action: c3 unverifiable | decision |
+| S-4 | 11 | proposal | proposal | proposal | proposal | absent | none | decision |
+| S-5 | 11 | proposal | proposal | proposal | proposal | proposal | none | decision |
+
 ## Classes beyond the outline's lines
 
 
@@ -26,6 +44,7 @@
 - 0 (5 passes): decision / decisions [no table] (4); person / Person / people [employee] (4); company / Company / companies [customer, vendor] (4); machine / Machine / machines [work_center] (4); equipment / Equipment [equipment] (4); material / part / Material / Part / parts [material] (4); work owed / Work / work [job] (4); order / Order / orders [sales_order, purchase_order] (4); work done / Work done / action [time_punch, job_operation] (4); problem / Problem / problems [maintenance] (4)
 - before (3 passes): person / Our people / Person [employee] (3); machine / Our equipment / Machine [equipment, work_center] (3); material / part / Our material / Our parts / Material / Part [material] (3)
 - S (5 passes): decision [no table] (5); action / work done [time_punch] (5); person [employee] (5); company [customer, vendor] (5); machine [work_center] (5); equipment [equipment] (5); material / part [material] (5); work / job [job, job_operation] (5); order [sales_order, purchase_order] (5); problem [maintenance] (5)
+- C (0 passes): none
 
 Survey candidate kinds in three or more of the five surveys:
 - (4) "material as raw stock versus finished part" / "raw stock versus finished parts as two kinds of material the shop sorts apart" / "materials sorted into raw stock versus finished parts" / "materials sorted into raw stock and finished parts"

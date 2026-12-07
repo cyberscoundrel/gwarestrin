@@ -18,6 +18,15 @@
 //   the five surveys by word overlap (Jaccard 0.5 or more on words of three letters or more, a trailing s off); groups in
 //   three or more surveys.
 // 7 clues per type and check status; contradicted ones are the invented ones (a table, column, value or key not there).
+// Discovery-4b adds arm C (clue-backed classes, structured from the surveys S-1..S-5) and:
+//   - beyond the outline: the code rule above, unless out/hand-d4.json has an entry for the class with "beyond" (true or
+//     false), which then decides (read by hand from the class's name, tables and members-are line);
+//   - every class's cited clue ids: whether each exists in its survey and its check status; classes resting only on
+//     unverifiable clues, or citing an id that does not exist;
+//   - the low-count kinds per tree, class / proposal / absent, by name: temporary worker (temp, agency), storage place
+//     (rack, locat, storage, place, bin, shelf), department (depart), the customer's own PO (customer with po or
+//     purchase), job step (step, operation);
+//   - classes per tree (size).
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { GIVEN, KINDS, TABLE_KIND, keyTree } from "./key3.mjs";
 
@@ -35,7 +44,7 @@ const jac = (a, b) => { const i = [...a].filter((x) => b.has(x)).length; const u
 
 const trees = [];
 for (const n of [1, 2, 3]) if (has(`../discovery-3/out/bare/tree-${n}.json`)) trees.push({ arm: "before", n, tree: read(`../discovery-3/out/bare/tree-${n}.json`), disc: read(`../discovery-3/out/bare/discovery-${n}.json`), survey: null });
-for (const arm of ["0", "S"]) for (const n of [1, 2, 3, 4, 5]) if (has(`out/${arm}-${n}/tree.json`)) trees.push({ arm, n, tree: read(`out/${arm}-${n}/tree.json`), disc: read(`out/${arm}-${n}/discovery.json`), survey: has(`out/${arm}-${n}/survey.json`) ? read(`out/${arm}-${n}/survey.json`) : null });
+for (const arm of ["0", "S", "C"]) for (const n of [1, 2, 3, 4, 5]) if (has(`out/${arm}-${n}/tree.json`)) trees.push({ arm, n, tree: read(`out/${arm}-${n}/tree.json`), disc: read(`out/${arm}-${n}/discovery.json`), survey: arm === "C" ? read(`out/S-${n}/survey.json`) : has(`out/${arm}-${n}/survey.json`) ? read(`out/${arm}-${n}/survey.json`) : null });
 
 const res = { trees: [], agreement: {}, survey_kinds: [], clues: {} };
 for (const T of trees) {
@@ -50,15 +59,19 @@ for (const T of trees) {
     const kinds = K.kinds.get(c.name) ?? [];
     const mixed = tk.length > 1;
     const narrower = kinds.length === 1 && [...anc(c.name)].some((a) => K.isFor(a, kinds[0]));
-    const beyond = !GIVEN.includes(c.name) && !mixed && (kinds.length === 0 || (narrower && !NAMED.test(c.name)));
+    const handB = HAND.find((h) => h.arm === T.arm && h.n === T.n && h.name === c.name && typeof h.beyond === "boolean");
+    const beyond = handB ? handB.beyond : !GIVEN.includes(c.name) && !mixed && (kinds.length === 0 || (narrower && !NAMED.test(c.name)));
     const filtered = (c.sources ?? []).some((s) => s.list_all?.arguments?.filter);
     return { name: c.name, parents: c.parents, tables: own(c), table_kinds: tk, kinds, mixed, beyond, filtered, populate: c.populate, stated: c.populate_stated, line: c.line, members_are: c.description, clues: (c.clues ?? []).map((id) => ({ id, status: clueOf(id)?.check?.status ?? (T.survey ? "no such clue" : null), about: clueOf(id)?.about ?? null })) };
   });
   const mapped = [...new Set(rows.flatMap((r) => r.tables))];
   const lowKind = (r) => (/rack|locat|storage|bin|shelf/i.test(r.name) ? "storage" : /temp|agency|contract/i.test(r.name) ? "temp workers" : "other");
   const D = T.disc;
+  const LOW = { "temporary worker": /temp|agency/i, "storage place": /rack|locat|storage|place|bin|shelf/i, department: /depart/i, "customer's own PO": /customer.*(\bpo\b|purchase)/i, "job step": /step|operation/i };
+  const low = Object.fromEntries(Object.entries(LOW).map(([k, re]) => [k, rows.some((r) => re.test(r.name)) ? "class" : (tr.proposals ?? []).some((p) => re.test(String(p.name))) ? "proposal" : "absent"]));
+  const clueTrouble = rows.filter((r) => r.clues.length && (r.clues.some((c) => c.status === "no such clue") || r.clues.every((c) => c.status === "unverifiable"))).map((r) => `${r.name}: ${r.clues.map((c) => `${c.id} ${c.status}`).join(", ")}`);
   res.trees.push({
-    arm: T.arm, n: T.n, usable: tr.usable, classes: rows.length,
+    arm: T.arm, n: T.n, usable: tr.usable, classes: rows.length, low, clue_trouble: clueTrouble, uncited: T.survey ? rows.filter((r) => !r.clues.length).map((r) => r.name) : null,
     mixed: rows.filter((r) => r.mixed).map((r) => `${r.name} (${r.tables.join(" + ")})`),
     own_kinds: KINDS.filter((k) => K.hasKind(k)),
     beyond: rows.filter((r) => r.beyond).map((r) => ({ ...r, low_kind: lowKind(r), hand: HAND.find((h) => h.arm === T.arm && h.n === T.n && h.name === r.name) ?? null })),
@@ -71,7 +84,7 @@ for (const T of trees) {
   });
 }
 // agreement
-for (const arm of ["before", "0", "S"]) {
+for (const arm of ["before", "0", "S", "C"]) {
   const ts = res.trees.filter((t) => t.arm === arm);
   const groups = [];
   for (const t of ts) for (const r of t.rows) {
@@ -81,7 +94,7 @@ for (const arm of ["before", "0", "S"]) {
   res.agreement[arm] = groups.map((g) => ({ passes: new Set(g.items.map((x) => x.t.n)).size, names: [...new Set(g.items.map((x) => x.r.name))], tables: [...new Set(g.items.flatMap((x) => x.r.tables))] })).filter((g) => g.passes >= 3).sort((a, b) => b.passes - a.passes);
 }
 // survey candidate kinds and clues
-const surveys = trees.filter((t) => t.survey);
+const surveys = trees.filter((t) => t.survey && t.arm === "S");
 const kg = [];
 for (const t of surveys) for (const c of t.survey.clues) { const w = words(c.about); const g = kg.find((x) => x.items.some((y) => jac(y.w, w) >= 0.5)); if (g) g.items.push({ n: t.n, about: c.about, w }); else kg.push({ items: [{ n: t.n, about: c.about, w }] }); }
 res.survey_kinds = kg.map((g) => ({ surveys: new Set(g.items.map((x) => x.n)).size, abouts: [...new Set(g.items.map((x) => x.about))].slice(0, 6) })).filter((g) => g.surveys >= 3).sort((a, b) => b.surveys - a.surveys);
@@ -90,6 +103,8 @@ for (const t of surveys) for (const c of t.survey.clues) { const k = String(c.ty
 const M = ["# Discovery-4: a clue survey before structuring, bare outline", ""];
 M.push("## Per tree", "", "| tree | usable | classes | mixed classes | kinds with a class of their own (of 12) | beyond the outline's lines | stated populate mismatches | tables not mapped | old failure (transaction table stated to populate) | proposals |", "|---|---|--:|---|---|---|--:|---|---|---|");
 for (const t of res.trees) M.push(`| ${t.arm}-${t.n} | ${t.usable} | ${t.classes} | ${t.mixed.join("; ") || "none"} | ${t.own_kinds.length}: ${t.own_kinds.join(", ")} | ${t.beyond.map((b) => b.name).join(", ") || "none"} | ${t.mismatches.length} | ${t.unmapped.join(", ") || "none"} | ${t.old_failure.join(", ") || "none"} | ${t.proposals.join("; ") || "none"} |`);
+M.push("", "## Low-count kinds per tree (class / proposal / absent), classes per tree, clue trouble", "", `| tree | classes | ${Object.keys(res.trees[0]?.low ?? {}).join(" | ")} | classes resting only on unverifiable clues, or citing an id that does not exist | classes citing no clue |`, `|---|--:|${Object.keys(res.trees[0]?.low ?? {}).map(() => "---").join("|")}|---|---|`);
+for (const t of res.trees) M.push(`| ${t.arm}-${t.n} | ${t.classes} | ${Object.values(t.low).join(" | ")} | ${t.clue_trouble.join("; ") || "none"} | ${t.uncited ? t.uncited.join(", ") || "none" : "-"} |`);
 M.push("", "## Classes beyond the outline's lines", "");
 for (const t of res.trees) for (const b of t.beyond) M.push(`- ${t.arm}-${t.n}: "${b.name}" under ${b.parents.join(", ")} (${b.low_kind}; tables ${b.tables.join(", ") || "none"}${b.filtered ? ", filtered" : ""}): ${JSON.stringify(String(b.members_are ?? "").slice(0, 200))}; clues ${b.clues.map((c) => `${c.id} ${c.status}${c.about ? ` (${c.about})` : ""}`).join(", ") || "none"}; hand reading: ${b.hand ? `${b.hand.reading}${b.hand.note ? ` (${b.hand.note})` : ""}` : "NOT READ"}`);
 M.push("", "## Agreement: classes in three or more passes", "");
