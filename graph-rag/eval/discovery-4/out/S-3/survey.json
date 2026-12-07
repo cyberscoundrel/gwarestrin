@@ -1,0 +1,1628 @@
+{
+ "ms": 215589,
+ "turns": 4,
+ "stopped": null,
+ "load": {
+  "requests": 4,
+  "input": 19587,
+  "output": 27965,
+  "reasoning": 20827,
+  "cost": 0.01004874,
+  "finishes": [
+   "tool_calls",
+   "tool_calls",
+   "tool_calls",
+   "stop"
+  ],
+  "largest_output": 27236
+ },
+ "requests": [
+  {
+   "turn": 1,
+   "seconds": 1.4,
+   "first_byte_s": 0.4,
+   "finish": "tool_calls",
+   "provider": null,
+   "input": 2506,
+   "output": 183,
+   "reasoning": 149,
+   "cost": 0.00026346,
+   "reasoning_chars": 724,
+   "tool_calls": 3,
+   "markup_in_reasoning": null,
+   "other_delta_keys": []
+  },
+  {
+   "turn": 2,
+   "seconds": 2.6,
+   "first_byte_s": 0.4,
+   "finish": "tool_calls",
+   "provider": null,
+   "input": 3107,
+   "output": 189,
+   "reasoning": 69,
+   "cost": 0.00024522,
+   "reasoning_chars": 403,
+   "tool_calls": 3,
+   "markup_in_reasoning": null,
+   "other_delta_keys": []
+  },
+  {
+   "turn": 3,
+   "seconds": 1.7,
+   "first_byte_s": 0.4,
+   "finish": "tool_calls",
+   "provider": null,
+   "input": 3714,
+   "output": 357,
+   "reasoning": 88,
+   "cost": 0.00034542,
+   "reasoning_chars": 437,
+   "tool_calls": 12,
+   "markup_in_reasoning": null,
+   "other_delta_keys": []
+  },
+  {
+   "turn": 4,
+   "seconds": 209.8,
+   "first_byte_s": 0.5,
+   "finish": "stop",
+   "provider": null,
+   "input": 10260,
+   "output": 27236,
+   "reasoning": 20521,
+   "cost": 0.00919464,
+   "reasoning_chars": 70217,
+   "tool_calls": 0,
+   "markup_in_reasoning": null,
+   "other_delta_keys": []
+  }
+ ],
+ "read_calls": [
+  {
+   "tool": "production_describe_entities",
+   "args": {},
+   "error": false,
+   "chars": 738
+  },
+  {
+   "tool": "people_describe_entities",
+   "args": {},
+   "error": false,
+   "chars": 285
+  },
+  {
+   "tool": "trade_describe_entities",
+   "args": {},
+   "error": false,
+   "chars": 514
+  },
+  {
+   "tool": "production_describe_entities",
+   "args": {
+    "entities": [
+     "dbo_Equipment",
+     "dbo_Job",
+     "dbo_Job_Operation",
+     "dbo_Maintenance",
+     "dbo_Material",
+     "dbo_Work_Center"
+    ]
+   },
+   "error": false,
+   "chars": 738
+  },
+  {
+   "tool": "people_describe_entities",
+   "args": {
+    "entities": [
+     "dbo_Employee",
+     "dbo_Time_Punch"
+    ]
+   },
+   "error": false,
+   "chars": 285
+  },
+  {
+   "tool": "trade_describe_entities",
+   "args": {
+    "entities": [
+     "dbo_Customer",
+     "dbo_Purchase_Order",
+     "dbo_Sales_Order",
+     "dbo_Vendor"
+    ]
+   },
+   "error": false,
+   "chars": 514
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "entity": "dbo_Equipment",
+    "first": 1000
+   },
+   "error": false,
+   "chars": 934
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "entity": "dbo_Work_Center",
+    "first": 1000
+   },
+   "error": false,
+   "chars": 2047
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "entity": "dbo_Material",
+    "first": 1000
+   },
+   "error": false,
+   "chars": 2046
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "entity": "dbo_Job",
+    "first": 1000
+   },
+   "error": false,
+   "chars": 2978
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "entity": "dbo_Job_Operation",
+    "first": 1000
+   },
+   "error": false,
+   "chars": 2849
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "entity": "dbo_Maintenance",
+    "first": 1000
+   },
+   "error": false,
+   "chars": 645
+  },
+  {
+   "tool": "people_read_records",
+   "args": {
+    "entity": "dbo_Employee",
+    "first": 1000
+   },
+   "error": false,
+   "chars": 2476
+  },
+  {
+   "tool": "people_read_records",
+   "args": {
+    "entity": "dbo_Time_Punch",
+    "first": 1000
+   },
+   "error": false,
+   "chars": 1247
+  },
+  {
+   "tool": "trade_read_records",
+   "args": {
+    "entity": "dbo_Customer",
+    "first": 1000
+   },
+   "error": false,
+   "chars": 1668
+  },
+  {
+   "tool": "trade_read_records",
+   "args": {
+    "entity": "dbo_Vendor",
+    "first": 1000
+   },
+   "error": false,
+   "chars": 1534
+  },
+  {
+   "tool": "trade_read_records",
+   "args": {
+    "entity": "dbo_Sales_Order",
+    "first": 1000
+   },
+   "error": false,
+   "chars": 1215
+  },
+  {
+   "tool": "trade_read_records",
+   "args": {
+    "entity": "dbo_Purchase_Order",
+    "first": 1000
+   },
+   "error": false,
+   "chars": 641
+  }
+ ],
+ "text": "{\"clues\": [\n  {\"id\": \"c1\", \"type\": \"crosses_systems\", \"about\": \"the customer (a company the shop sells to) as one identity held in both the trade and production systems\",\n   \"fact\": \"dbo_Sales_Order.Customer names a dbo_Customer key on all six orders, and production rows point at the same keys: dbo_Job.Customer on all eight jobs and dbo_Material.Customer on the six finished-part materials. The same keys (EXATRON, TORO, AETRIUM, BRIGHTLINE, COHU-CA, BSE) hold in both oracles. MONTANA has a customer record but no order, job, or material in the data.\",\n   \"where\": {\"oracle\": \"trade\", \"table\": \"dbo_Customer\", \"column\": \"Customer\",\n     \"values\": [\"AETRIUM\",\"BRIGHTLINE\",\"BSE\",\"COHU-CA\",\"EXATRON\",\"MONTANA\",\"TORO\"],\n     \"keys\": [\"AETRIUM\",\"BRIGHTLINE\",\"BSE\",\"COHU-CA\",\"EXATRON\",\"MONTANA\",\"TORO\"],\n     \"referenced_by\": [{\"table\": \"dbo_Sales_Order\", \"column\": \"Customer\"}, {\"table\": \"dbo_Job\", \"column\": \"Customer\"}, {\"table\": \"dbo_Material\", \"column\": \"Customer\"}],\n     \"also\": [\n       {\"oracle\": \"production\", \"table\": \"dbo_Job\", \"column\": \"Customer\", \"values\": [\"TORO\",\"EXATRON\",\"EXATRON\",\"BSE\",\"AETRIUM\",\"COHU-CA\",\"EXATRON\",\"BRIGHTLINE\"], \"keys\": [\"4471\",\"3260356\",\"3260357\",\"3260372\",\"3260390\",\"3260401\",\"3260410\",\"3260455\"]},\n       {\"oracle\": \"production\", \"table\": \"dbo_Material\", \"column\": \"Customer\", \"values\": [\"AETRIUM\",\"BRIGHTLINE\",\"COHU-CA\",\"EXATRON\",\"EXATRON\",\"TORO\"], \"keys\": [\"AET-BRG-HSG\",\"BL-BLANK-100\",\"COH-SKT-220\",\"EPP-D98-1-A\",\"EPP-D98-2-B\",\"TORO-SHAFT-7\"]}]},\n   \"read\": {\"tool\": \"trade_read_records\", \"arguments\": {\"entity\": \"dbo_Customer\", \"first\": 1000}}},\n\n  {\"id\": \"c2\", \"type\": \"crosses_systems\", \"about\": \"the sales order (the customer's order) as one thing referenced from trade into production\",\n   \"fact\": \"Seven of the eight production jobs carry a Sales_Order value that is a key of trade dbo_Sales_Order (51007, 51012, 51019, 51031, 51036, 51040); job 3260390 for AETRIUM has Sales_Order null while still naming the customer. All six sales orders are still Status Open and each is pointed at by at least one job.\",\n   \"where\": {\"oracle\": \"trade\", \"table\": \"dbo_Sales_Order\", \"column\": \"Sales_Order\",\n     \"values\": [\"51007\",\"51012\",\"51019\",\"51031\",\"51036\",\"51040\"],\n     \"keys\": [\"51007\",\"51012\",\"51019\",\"51031\",\"51036\",\"51040\"],\n     \"referenced_by\": [{\"table\": \"dbo_Job\", \"column\": \"Sales_Order\"}],\n     \"also\": [{\"oracle\": \"production\", \"table\": \"dbo_Job\", \"column\": \"Sales_Order\", \"values\": [\"51007\",\"51012\",\"51012\",\"51019\",\"51040\",\"51031\",\"51036\"], \"keys\": [\"4471\",\"3260356\",\"3260357\",\"3260372\",\"3260401\",\"3260410\",\"3260455\"]}]},\n   \"read\": {\"tool\": \"trade_read_records\", \"arguments\": {\"entity\": \"dbo_Sales_Order\", \"first\": 1000}}},\n\n  {\"id\": \"c3\", \"type\": \"crosses_systems\", \"about\": \"the production job and the work center as things the time-clock side also refers to\",\n   \"fact\": \"Clock punches in the people source carry production keys: punches 1-4 name jobs 3260356, 4471, 3260356, 3260357 (keys of production dbo_Job) and all five punches name work centers CNC 5, CNC 4, INSPECT-2, CNC 5, SHIPPING (keys of production dbo_Work_Center). Punch 5 (VEGM) has Job null at the SHIPPING dock.\",\n   \"where\": {\"oracle\": \"people\", \"table\": \"dbo_Time_Punch\", \"column\": \"Job\",\n     \"values\": [\"3260356\",\"4471\",\"3260356\",\"3260357\",null],\n     \"keys\": [\"1\",\"2\",\"3\",\"4\",\"5\"],\n     \"referenced_by\": [{\"table\": \"dbo_Job\", \"column\": \"Job\"}, {\"table\": \"dbo_Work_Center\", \"column\": \"Work_Center\"}],\n     \"also\": [{\"oracle\": \"people\", \"table\": \"dbo_Time_Punch\", \"column\": \"Work_Center\", \"values\": [\"CNC 5\",\"CNC 4\",\"INSPECT-2\",\"CNC 5\",\"SHIPPING\"], \"keys\": [\"1\",\"2\",\"3\",\"4\",\"5\"]}]},\n   \"read\": {\"tool\": \"people_read_records\", \"arguments\": {\"entity\": \"dbo_Time_Punch\", \"first\": 1000}}},\n\n  {\"id\": \"c4\", \"type\": \"category\", \"about\": \"raw stock versus finished parts as two kinds of material the shop sorts apart\",\n   \"fact\": \"dbo_Material.Type takes exactly two values, Raw and Finished, and the split co-varies with the rest of the row: the three Raw rows (4140-BAR-1.25, AL-6061-BAR-2, TI-BAR-1) have a Location (Rack A, Rack C, Rack C) and null Customer and Unit_Price, while all six Finished rows have a Customer and Unit_Price and null Location.\",\n   \"where\": {\"oracle\": \"production\", \"table\": \"dbo_Material\", \"column\": \"Type\",\n     \"values\": [\"Raw\",\"Finished\"],\n     \"keys\": [\"4140-BAR-1.25\",\"AET-BRG-HSG\",\"AL-6061-BAR-2\",\"BL-BLANK-100\",\"COH-SKT-220\",\"EPP-D98-1-A\",\"EPP-D98-2-B\",\"TI-BAR-1\",\"TORO-SHAFT-7\"],\n     \"also\": [\n       {\"oracle\": \"production\", \"table\": \"dbo_Material\", \"column\": \"Location\", \"values\": [\"Rack A\",\"Rack C\",\"Rack C\"], \"keys\": [\"4140-BAR-1.25\",\"AL-6061-BAR-2\",\"TI-BAR-1\"]},\n       {\"oracle\": \"production\", \"table\": \"dbo_Material\", \"column\": \"Customer\", \"values\": [\"AETRIUM\",\"BRIGHTLINE\",\"COHU-CA\",\"EXATRON\",\"EXATRON\",\"TORO\"], \"keys\": [\"AET-BRG-HSG\",\"BL-BLANK-100\",\"COH-SKT-220\",\"EPP-D98-1-A\",\"EPP-D98-2-B\",\"TORO-SHAFT-7\"]}]},\n   \"read\": {\"tool\": \"production_read_records\", \"arguments\": {\"entity\": \"dbo_Material\", \"first\": 1000}}},\n\n  {\"id\": \"c5\", \"type\": \"category\", \"about\": \"departments as the sorting the shop puts on its work centers\",\n   \"fact\": \"All ten work centers carry a Department from five values: Machining (CNC 1, CNC 2, CNC 3, CNC 4, CNC 5), Finishing (DEBURR), Quality (FINAL INSP, INSPECT-2), Material (SAW), Shipping (SHIPPING).\",\n   \"where\": {\"oracle\": \"production\", \"table\": \"dbo_Work_Center\", \"column\": \"Department\",\n     \"values\": [\"Machining\",\"Finishing\",\"Quality\",\"Material\",\"Shipping\"],\n     \"keys\": [\"CNC 1\",\"CNC 2\",\"CNC 3\",\"CNC 4\",\"CNC 5\",\"DEBURR\",\"FINAL INSP\",\"INSPECT-2\",\"SAW\",\"SHIPPING\"]},\n   \"read\": {\"tool\": \"production_read_records\", \"arguments\": {\"entity\": \"dbo_Work_Center\", \"first\": 1000}}},\n\n  {\"id\": \"c6\", \"type\": \"referenced_by\", \"about\": \"the work center as the station that production is routed through and that other records point at\",\n   \"fact\": \"Every one of the 15 job operations names a work center (SAW, CNC 4, FINAL INSP, CNC 5, INSPECT-2, CNC 1, DEBURR, CNC 3); equipment rows, a maintenance ticket, and people-side time punches also point at work-center keys. No other kind in the data is pointed at from four directions.\",\n   \"where\": {\"oracle\": \"production\", \"table\": \"dbo_Work_Center\", \"column\": \"Work_Center\",\n     \"values\": [\"CNC 1\",\"CNC 2\",\"CNC 3\",\"CNC 4\",\"CNC 5\",\"DEBURR\",\"FINAL INSP\",\"INSPECT-2\",\"SAW\",\"SHIPPING\"],\n     \"keys\": [\"CNC 1\",\"CNC 2\",\"CNC 3\",\"CNC 4\",\"CNC 5\",\"DEBURR\",\"FINAL INSP\",\"INSPECT-2\",\"SAW\",\"SHIPPING\"],\n     \"referenced_by\": [{\"table\": \"dbo_Job_Operation\", \"column\": \"Work_Center\"}, {\"table\": \"dbo_Equipment\", \"column\": \"Work_Center\"}, {\"table\": \"dbo_Maintenance\", \"column\": \"Work_Center\"}, {\"table\": \"dbo_Time_Punch\", \"column\": \"Work_Center\"}],\n     \"also\": [\n       {\"oracle\": \"production\", \"table\": \"dbo_Job_Operation\", \"column\": \"Work_Center\", \"values\": [\"SAW\",\"CNC 4\",\"FINAL INSP\",\"CNC 5\",\"INSPECT-2\",\"FINAL INSP\",\"CNC 5\",\"INSPECT-2\",\"FINAL INSP\",\"CNC 1\",\"DEBURR\",\"CNC 5\",\"INSPECT-2\",\"SAW\",\"CNC 3\"], \"keys\": [\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"11\",\"12\",\"13\",\"14\",\"15\"]},\n       {\"oracle\": \"production\", \"table\": \"dbo_Equipment\", \"column\": \"Work_Center\", \"values\": [null,\"SHIPPING\",\"INSPECT-2\",\"SAW\"], \"keys\": [\"FL-HYSTER\",\"FL-TOYOTA\",\"GAGE-PIN-OLD\",\"SAW-BLADE\"]},\n       {\"oracle\": \"people\", \"table\": \"dbo_Time_Punch\", \"column\": \"Work_Center\", \"values\": [\"CNC 5\",\"CNC 4\",\"INSPECT-2\",\"CNC 5\",\"SHIPPING\"], \"keys\": [\"1\",\"2\",\"3\",\"4\",\"5\"]}]},\n   \"read\": {\"tool\": \"production_read_records\", \"arguments\": {\"entity\": \"dbo_Work_Center\", \"first\": 1000}}},\n\n  {\"id\": \"c7\", \"type\": \"vocabulary\", \"about\": \"the part number as a resource of its own, carried by both jobs and materials and named in typed descriptions\",\n   \"fact\": \"dbo_Job.Part_Number and dbo_Material.Material share the same keys (TORO-SHAFT-7, EPP-D98-1-A, EPP-D98-2-B, AET-BRG-HSG, COH-SKT-220, BL-BLANK-100), so the part number is one identity used by both the job that makes the part and the material record that prices it. People typed kind names in Material.Description: 'COPPERHEAD SOCKET BASE' and 'COPPERHEAD SOCKET FLOATER' (two Exatron parts in one Copperhead family), 'Socket body', 'Bearing housing', 'Titanium blank', 'Drive shaft'.\",\n   \"where\": {\"oracle\": \"production\", \"table\": \"dbo_Material\", \"column\": \"Description\",\n     \"values\": [\"COPPERHEAD SOCKET BASE\",\"COPPERHEAD SOCKET FLOATER\",\"Socket body\",\"Bearing housing\",\"Titanium blank\",\"Drive shaft\"],\n     \"keys\": [\"EPP-D98-1-A\",\"EPP-D98-2-B\",\"COH-SKT-220\",\"AET-BRG-HSG\",\"BL-BLANK-100\",\"TORO-SHAFT-7\"],\n     \"referenced_by\": [{\"table\": \"dbo_Job\", \"column\": \"Part_Number\"}],\n     \"also\": [{\"oracle\": \"production\", \"table\": \"dbo_Job\", \"column\": \"Part_Number\", \"values\": [\"TORO-SHAFT-7\",\"EPP-D98-1-A\",\"EPP-D98-2-B\",\"AET-BRG-HSG\",\"AET-BRG-HSG\",\"COH-SKT-220\",\"EPP-D98-2-B\",\"BL-BLANK-100\"], \"keys\": [\"4471\",\"3260356\",\"3260357\",\"3260372\",\"3260390\",\"3260401\",\"3260410\",\"3260455\"]}]},\n   \"read\": {\"tool\": \"production_read_records\", \"arguments\": {\"entity\": \"dbo_Material\", \"first\": 1000}}},\n\n  {\"id\": \"c8\", \"type\": \"named_not_held\", \"about\": \"the machines the work runs on: held as work centers but with no record of their own as equipment\",\n   \"fact\": \"dbo_Equipment holds only support gear - a Hyster forklift, a Toyota forklift, a pin gage set, band saw blade stock. The machines production actually runs through (CNC 1-5, the SAW band saw, the DEBURR bench, the inspection benches) have no dbo_Equipment record; they exist only as dbo_Work_Center rows that operations and time punches route through.\",\n   \"where\": {\"oracle\": \"production\", \"table\": \"dbo_Equipment\", \"column\": \"Equipment\",\n     \"values\": [\"FL-HYSTER\",\"FL-TOYOTA\",\"GAGE-PIN-OLD\",\"SAW-BLADE\"],\n     \"keys\": [\"FL-HYSTER\",\"FL-TOYOTA\",\"GAGE-PIN-OLD\",\"SAW-BLADE\"],\n     \"also\": [{\"oracle\": \"production\", \"table\": \"dbo_Work_Center\", \"column\": \"Work_Center\", \"values\": [\"CNC 1\",\"CNC 2\",\"CNC 3\",\"CNC 4\",\"CNC 5\",\"DEBURR\",\"FINAL INSP\",\"INSPECT-2\",\"SAW\"], \"keys\": [\"CNC 1\",\"CNC 2\",\"CNC 3\",\"CNC 4\",\"CNC 5\",\"DEBURR\",\"FINAL INSP\",\"INSPECT-2\",\"SAW\"]}]},\n   \"read\": {\"tool\": \"production_read_records\", \"arguments\": {\"entity\": \"dbo_Equipment\", \"first\": 1000}}},\n\n  {\"id\": \"c9\", \"type\": \"referenced_by\", \"about\": \"the equipment item as something the shop writes maintenance against\",\n   \"fact\": \"Maintenance ticket 2 points at equipment key FL-HYSTER ('Annual inspection', opened 2026-09-14, now Closed) while that forklift row is still Status 'In service'. Ticket 1 has Equipment null and instead points at work center CNC 2 ('Warm-up routine runs long; operator reports slow spindle warm-up'), so a ticket targets whichever kind of asset it concerns, and the equipment item keeps being referred to after its ticket closed.\",\n   \"where\": {\"oracle\": \"production\", \"table\": \"dbo_Equipment\", \"column\": \"Equipment\",\n     \"values\": [\"FL-HYSTER\",\"FL-TOYOTA\",\"GAGE-PIN-OLD\",\"SAW-BLADE\"],\n     \"keys\": [\"FL-HYSTER\",\"FL-TOYOTA\",\"GAGE-PIN-OLD\",\"SAW-BLADE\"],\n     \"referenced_by\": [{\"table\": \"dbo_Maintenance\", \"column\": \"Equipment\"}],\n     \"also\": [\n       {\"oracle\": \"production\", \"table\": \"dbo_Maintenance\", \"column\": \"Equipment\", \"values\": [\"FL-HYSTER\",null], \"keys\": [\"1\",\"2\"]},\n       {\"oracle\": \"production\", \"table\": \"dbo_Maintenance\", \"column\": \"Work_Center\", \"values\": [\"CNC 2\",null], \"keys\": [\"1\",\"2\"]}]},\n   \"read\": {\"tool\": \"production_read_records\", \"arguments\": {\"entity\": \"dbo_Equipment\", \"first\": 1000}}},\n\n  {\"id\": \"c10\", \"type\": \"category\", \"about\": \"life-cycle status words the shop sorts members of each kind by\",\n   \"fact\": \"Each kind carries a small status vocabulary: jobs 'Active'/'Complete' (dbo_Job.Status), sales orders 'Open', purchase orders 'Received'/'Open', maintenance tickets 'Open'/'Closed', work centers 'Up', equipment 'In service', employees 'Active'/'Inactive'.\",\n   \"where\": {\"oracle\": \"production\", \"table\": \"dbo_Job\", \"column\": \"Status\",\n     \"values\": [\"Active\",\"Complete\"],\n     \"keys\": [\"4471\",\"3260356\",\"3260357\",\"3260372\",\"3260390\",\"3260401\",\"3260410\",\"3260455\"],\n     \"also\": [\n       {\"oracle\": \"trade\", \"table\": \"dbo_Sales_Order\", \"column\": \"Status\", \"values\": [\"Open\"], \"keys\": [\"51007\",\"51012\",\"51019\",\"51031\",\"51036\",\"51040\"]},\n       {\"oracle\": \"trade\", \"table\": \"dbo_Purchase_Order\", \"column\": \"Status\", \"values\": [\"Received\",\"Open\"], \"keys\": [\"1\",\"2\"]},\n       {\"oracle\": \"production\", \"table\": \"dbo_Maintenance\", \"column\": \"Status\", \"values\": [\"Open\",\"Closed\"], \"keys\": [\"1\",\"2\"]},\n       {\"oracle\": \"production\", \"table\": \"dbo_Work_Center\", \"column\": \"Status\", \"values\": [\"Up\"], \"keys\": [\"CNC 1\",\"CNC 2\",\"CNC 3\",\"CNC 4\",\"CNC 5\",\"DEBURR\",\"FINAL INSP\",\"INSPECT-2\",\"SAW\",\"SHIPPING\"]},\n       {\"oracle\": \"production\", \"table\": \"dbo_Equipment\", \"column\": \"Status\", \"values\": [\"In service\"], \"keys\": [\"FL-HYSTER\",\"FL-TOYOTA\",\"GAGE-PIN-OLD\",\"SAW-BLADE\"]},\n       {\"oracle\": \"people\", \"table\": \"dbo_Employee\", \"column\": \"Status\", \"values\": [\"Active\",\"Inactive\"], \"keys\": [\"ALEXR\",\"FRAJ\",\"KARLM\",\"LOWB\",\"LUCASP\",\"NGDT\",\"NGUD\",\"REYT\",\"VEGM\"]}]},\n   \"read\": {\"tool\": \"production_read_records\", \"arguments\": {\"entity\": \"dbo_Job\", \"first\": 1000}}},\n\n  {\"id\": \"c11\", \"type\": \"vocabulary\", \"about\": \"the vendor as an agent, with typed text naming what each supplies\",\n   \"fact\": \"dbo_Vendor.Supplies is typed text naming the supply kinds: 'coolant' (Blaser, Hangsterfer's, Master Fluid), 'gages and pins' (HILL), 'saw parts and blades' (Hyd-Mech), 'compressor service' (John Henry Foster), 'bar stock: 4140, titanium, aluminum' (Metal Supply Co), and 'temporary staff' (Staffmark - a labor supplier among the tool vendors). Purchase orders point at vendor keys HILL ('Pin gage set, replacement for INSPECT-2') and METALSUP ('Titanium bar for Brightline blanks').\",\n   \"where\": {\"oracle\": \"trade\", \"table\": \"dbo_Vendor\", \"column\": \"Supplies\",\n     \"values\": [\"coolant\",\"gages and pins\",\"saw parts and blades\",\"compressor service\",\"bar stock: 4140, titanium, aluminum\",\"temporary staff\"],\n     \"keys\": [\"BLASER\",\"HANGSTER\",\"MASTERFL\",\"HILL\",\"HYDMECH\",\"JOHNH\",\"METALSUP\",\"STAFFMRK\"],\n     \"referenced_by\": [{\"table\": \"dbo_Purchase_Order\", \"column\": \"Vendor\"}],\n     \"also\": [{\"oracle\": \"trade\", \"table\": \"dbo_Purchase_Order\", \"column\": \"Vendor\", \"values\": [\"HILL\",\"METALSUP\"], \"keys\": [\"1\",\"2\"]}]},\n   \"read\": {\"tool\": \"trade_read_records\", \"arguments\": {\"entity\": \"dbo_Vendor\", \"first\": 1000}}},\n\n  {\"id\": \"c12\", \"type\": \"named_not_held\", \"about\": \"the customer's own purchase-order number\",\n   \"fact\": \"Every sales order carries the customer's PO as typed text in Customer_PO: '4471' (Toro), '78912' and '79140' (Exatron), 'B-22817' (BSE), 'BLM-4410' (Brightline), 'CQ-1188' (Cohu). No table in any source holds a record for a customer PO; the shop names it on the sales order but does not hold it.\",\n   \"where\": {\"oracle\": \"trade\", \"table\": \"dbo_Sales_Order\", \"column\": \"Customer_PO\",\n     \"values\": [\"4471\",\"78912\",\"B-22817\",\"79140\",\"BLM-4410\",\"CQ-1188\"],\n     \"keys\": [\"51007\",\"51012\",\"51019\",\"51031\",\"51036\",\"51040\"]},\n   \"read\": {\"tool\": \"trade_read_records\", \"arguments\": {\"entity\": \"dbo_Sales_Order\", \"first\": 1000}}},\n\n  {\"id\": \"c13\", \"type\": \"vocabulary\", \"about\": \"raw material named in typed text for the customer and part it feeds\",\n   \"fact\": \"Raw bar TI-BAR-1 is typed 'Titanium bar 1 in (Brightline)'; the finished blank it feeds, BL-BLANK-100 ('Titanium blank'), carries Customer BRIGHTLINE; and trade purchase order 2 is typed 'Titanium bar for Brightline blanks' against vendor METALSUP. One customer-linked supply chain is spelled out in typed text across trade and production.\",\n   \"where\": {\"oracle\": \"production\", \"table\": \"dbo_Material\", \"column\": \"Description\",\n     \"values\": [\"Titanium bar 1 in (Brightline)\",\"Titanium blank\"],\n     \"keys\": [\"TI-BAR-1\",\"BL-BLANK-100\"],\n     \"also\": [\n       {\"oracle\": \"production\", \"table\": \"dbo_Material\", \"column\": \"Customer\", \"values\": [\"BRIGHTLINE\"], \"keys\": [\"BL-BLANK-100\"]},\n       {\"oracle\": \"trade\", \"table\": \"dbo_Purchase_Order\", \"column\": \"Description\", \"values\": [\"Titanium bar for Brightline blanks\"], \"keys\": [\"2\"]}]},\n   \"read\": {\"tool\": \"production_read_records\", \"arguments\": {\"entity\": \"dbo_Material\", \"first\": 1000}}},\n\n  {\"id\": \"c14\", \"type\": \"lasting\", \"about\": \"the employee as a record kept across years, even after the person stops working\",\n   \"fact\": \"Employee hire dates run from 2012-01-09 (KARLM) to 2026-08-24 (REYT), and rows are kept after they stop working: NGDT (Diep Nguyen, hired 2014-05-12) sits Status 'Inactive' beside new NGUD (Diep Nguyen, hired 2026-08-03), who is on time punches 1 and 4 dated 2026-11-03 and 2026-11-04. The shop keeps the old record and keeps referring to people through current punches.\",\n   \"where\": {\"oracle\": \"people\", \"table\": \"dbo_Employee\", \"column\": \"Hire_Date\",\n     \"values\": [\"2019-04-15\",\"2016-09-06\",\"2012-01-09\",\"2020-06-01\",\"2021-03-22\",\"2014-05-12\",\"2026-08-03\",\"2026-08-24\",\"2017-11-13\"],\n     \"keys\": [\"ALEXR\",\"FRAJ\",\"KARLM\",\"LOWB\",\"LUCASP\",\"NGDT\",\"NGUD\",\"REYT\",\"VEGM\"],\n     \"also\": [{\"oracle\": \"people\", \"table\": \"dbo_Employee\", \"column\": \"Status\", \"values\": [\"Active\",\"Inactive\"], \"keys\": [\"ALEXR\",\"FRAJ\",\"KARLM\",\"LOWB\",\"LUCASP\",\"NGDT\",\"NGUD\",\"REYT\",\"VEGM\"]}]},\n   \"read\": {\"tool\": \"people_read_records\", \"arguments\": {\"entity\": \"dbo_Employee\", \"first\": 1000}}},\n\n  {\"id\": \"c15\", \"type\": \"category\", \"about\": \"departments as a sorter on employees, parallel to the sorter on work centers\",\n   \"fact\": \"dbo_Employee.Department sorts the nine employees into Quality (ALEXR, LUCASP), Assembly (FRAJ), Sales (KARLM), Shipping (LOWB, VEGM), Machining (NGDT, NGUD, REYT). The word 'Department' also sorts work centers (Machining, Finishing, Quality, Material, Shipping), but the value sets differ: Assembly and Sales exist only on people, Finishing and Material only on production.\",\n   \"where\": {\"oracle\": \"people\", \"table\": \"dbo_Employee\", \"column\": \"Department\",\n     \"values\": [\"Quality\",\"Assembly\",\"Sales\",\"Shipping\",\"Machining\"],\n     \"keys\": [\"ALEXR\",\"FRAJ\",\"KARLM\",\"LOWB\",\"LUCASP\",\"NGDT\",\"NGUD\",\"REYT\",\"VEGM\"]},\n   \"read\": {\"tool\": \"people_read_records\", \"arguments\": {\"entity\": \"dbo_Employee\", \"first\": 1000}}},\n\n  {\"id\": \"c16\", \"type\": \"lasting\", \"about\": \"the customer and vendor as agent records that stay live and keep being referred to\",\n   \"fact\": \"All seven customers and all eight vendors carry Status 'Active'. Customers are referenced across a month of activity - sales orders dated 2026-10-12 to 2026-11-05, jobs promised from 2026-10-30 to 2027-02-26 - and each customer row carries commercial standing (Terms 'Net 30'/'Net 45', Credit_Limit 25000-150000).\",\n   \"where\": {\"oracle\": \"trade\", \"table\": \"dbo_Customer\", \"column\": \"Status\",\n     \"values\": [\"Active\"],\n     \"keys\": [\"AETRIUM\",\"BRIGHTLINE\",\"BSE\",\"COHU-CA\",\"EXATRON\",\"MONTANA\",\"TORO\"],\n     \"also\": [\n       {\"oracle\": \"trade\", \"table\": \"dbo_Vendor\", \"column\": \"Status\", \"values\": [\"Active\"], \"keys\": [\"BLASER\",\"HANGSTER\",\"HILL\",\"HYDMECH\",\"JOHNH\",\"MASTERFL\",\"METALSUP\",\"STAFFMRK\"]},\n       {\"oracle\": \"trade\", \"table\": \"dbo_Customer\", \"column\": \"Terms\", \"values\": [\"Net 30\",\"Net 30\",\"Net 30\",\"Net 45\",\"Net 30\",\"Net 30\",\"Net 30\"], \"keys\": [\"AETRIUM\",\"BRIGHTLINE\",\"BSE\",\"COHU-CA\",\"EXATRON\",\"MONTANA\",\"TORO\"]}]},\n   \"read\": {\"tool\": \"trade_read_records\", \"arguments\": {\"entity\": \"dbo_Customer\", \"first\": 1000}}},\n\n  {\"id\": \"c17\", \"type\": \"referenced_by\", \"about\": \"the production job as a thing made of sequenced operations at work centers\",\n   \"fact\": \"dbo_Job_Operation rows point at dbo_Job keys via Job (15 operations across 6 jobs; jobs 3260390 and 3260401 have no operations in the data). Each operation carries a Sequence (10, 20, 30), a Work_Center, a Status of its own (Open/Active/Complete), and Est_Hours, and time punches also point at jobs - the shop treats the job as a routing of steps worked and punched.\",\n   \"where\": {\"oracle\": \"production\", \"table\": \"dbo_Job\", \"column\": \"Job\",\n     \"values\": [\"4471\",\"3260356\",\"3260357\",\"3260372\",\"3260410\",\"3260455\"],\n     \"keys\": [\"4471\",\"3260356\",\"3260357\",\"3260372\",\"3260390\",\"3260401\",\"3260410\",\"3260455\"],\n     \"referenced_by\": [{\"table\": \"dbo_Job_Operation\", \"column\": \"Job\"}, {\"table\": \"dbo_Time_Punch\", \"column\": \"Job\"}],\n     \"also\": [{\"oracle\": \"production\", \"table\": \"dbo_Job_Operation\", \"column\": \"Job\", \"values\": [\"4471\",\"4471\",\"4471\",\"3260356\",\"3260356\",\"3260356\",\"3260357\",\"3260357\",\"3260357\",\"3260372\",\"3260372\",\"3260410\",\"3260410\",\"3260455\",\"3260455\"], \"keys\": [\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"11\",\"12\",\"13\",\"14\",\"15\"]}]},\n   \"read\": {\"tool\": \"production_read_records\", \"arguments\": {\"entity\": \"dbo_Job\", \"first\": 1000}}}\n]}",
+ "json": true,
+ "clues": [
+  {
+   "id": "c1",
+   "type": "crosses_systems",
+   "about": "the customer (a company the shop sells to) as one identity held in both the trade and production systems",
+   "fact": "dbo_Sales_Order.Customer names a dbo_Customer key on all six orders, and production rows point at the same keys: dbo_Job.Customer on all eight jobs and dbo_Material.Customer on the six finished-part materials. The same keys (EXATRON, TORO, AETRIUM, BRIGHTLINE, COHU-CA, BSE) hold in both oracles. MONTANA has a customer record but no order, job, or material in the data.",
+   "where": {
+    "oracle": "trade",
+    "table": "dbo_Customer",
+    "column": "Customer",
+    "values": [
+     "AETRIUM",
+     "BRIGHTLINE",
+     "BSE",
+     "COHU-CA",
+     "EXATRON",
+     "MONTANA",
+     "TORO"
+    ],
+    "keys": [
+     "AETRIUM",
+     "BRIGHTLINE",
+     "BSE",
+     "COHU-CA",
+     "EXATRON",
+     "MONTANA",
+     "TORO"
+    ],
+    "referenced_by": [
+     {
+      "table": "dbo_Sales_Order",
+      "column": "Customer"
+     },
+     {
+      "table": "dbo_Job",
+      "column": "Customer"
+     },
+     {
+      "table": "dbo_Material",
+      "column": "Customer"
+     }
+    ],
+    "also": [
+     {
+      "oracle": "production",
+      "table": "dbo_Job",
+      "column": "Customer",
+      "values": [
+       "TORO",
+       "EXATRON",
+       "EXATRON",
+       "BSE",
+       "AETRIUM",
+       "COHU-CA",
+       "EXATRON",
+       "BRIGHTLINE"
+      ],
+      "keys": [
+       "4471",
+       "3260356",
+       "3260357",
+       "3260372",
+       "3260390",
+       "3260401",
+       "3260410",
+       "3260455"
+      ]
+     },
+     {
+      "oracle": "production",
+      "table": "dbo_Material",
+      "column": "Customer",
+      "values": [
+       "AETRIUM",
+       "BRIGHTLINE",
+       "COHU-CA",
+       "EXATRON",
+       "EXATRON",
+       "TORO"
+      ],
+      "keys": [
+       "AET-BRG-HSG",
+       "BL-BLANK-100",
+       "COH-SKT-220",
+       "EPP-D98-1-A",
+       "EPP-D98-2-B",
+       "TORO-SHAFT-7"
+      ]
+     }
+    ]
+   },
+   "read": {
+    "tool": "trade_read_records",
+    "arguments": {
+     "entity": "dbo_Customer",
+     "first": 1000
+    }
+   },
+   "check": {
+    "status": "verified",
+    "notes": [
+     "values 7 of 7 found",
+     "keys 7 of 7 found",
+     "dbo_Sales_Order.Customer points at 5 of 7 cited keys",
+     "dbo_Job.Customer points at 6 of 7 cited keys",
+     "dbo_Material.Customer points at 5 of 7 cited keys",
+     "values 8 of 8 found",
+     "keys 8 of 8 found",
+     "values 6 of 6 found",
+     "keys 6 of 6 found"
+    ]
+   }
+  },
+  {
+   "id": "c2",
+   "type": "crosses_systems",
+   "about": "the sales order (the customer's order) as one thing referenced from trade into production",
+   "fact": "Seven of the eight production jobs carry a Sales_Order value that is a key of trade dbo_Sales_Order (51007, 51012, 51019, 51031, 51036, 51040); job 3260390 for AETRIUM has Sales_Order null while still naming the customer. All six sales orders are still Status Open and each is pointed at by at least one job.",
+   "where": {
+    "oracle": "trade",
+    "table": "dbo_Sales_Order",
+    "column": "Sales_Order",
+    "values": [
+     "51007",
+     "51012",
+     "51019",
+     "51031",
+     "51036",
+     "51040"
+    ],
+    "keys": [
+     "51007",
+     "51012",
+     "51019",
+     "51031",
+     "51036",
+     "51040"
+    ],
+    "referenced_by": [
+     {
+      "table": "dbo_Job",
+      "column": "Sales_Order"
+     }
+    ],
+    "also": [
+     {
+      "oracle": "production",
+      "table": "dbo_Job",
+      "column": "Sales_Order",
+      "values": [
+       "51007",
+       "51012",
+       "51012",
+       "51019",
+       "51040",
+       "51031",
+       "51036"
+      ],
+      "keys": [
+       "4471",
+       "3260356",
+       "3260357",
+       "3260372",
+       "3260401",
+       "3260410",
+       "3260455"
+      ]
+     }
+    ]
+   },
+   "read": {
+    "tool": "trade_read_records",
+    "arguments": {
+     "entity": "dbo_Sales_Order",
+     "first": 1000
+    }
+   },
+   "check": {
+    "status": "verified",
+    "notes": [
+     "values 6 of 6 found",
+     "keys 6 of 6 found",
+     "dbo_Job.Sales_Order points at 6 of 6 cited keys",
+     "values 7 of 7 found",
+     "keys 7 of 7 found"
+    ]
+   }
+  },
+  {
+   "id": "c3",
+   "type": "crosses_systems",
+   "about": "the production job and the work center as things the time-clock side also refers to",
+   "fact": "Clock punches in the people source carry production keys: punches 1-4 name jobs 3260356, 4471, 3260356, 3260357 (keys of production dbo_Job) and all five punches name work centers CNC 5, CNC 4, INSPECT-2, CNC 5, SHIPPING (keys of production dbo_Work_Center). Punch 5 (VEGM) has Job null at the SHIPPING dock.",
+   "where": {
+    "oracle": "people",
+    "table": "dbo_Time_Punch",
+    "column": "Job",
+    "values": [
+     "3260356",
+     "4471",
+     "3260356",
+     "3260357",
+     null
+    ],
+    "keys": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "referenced_by": [
+     {
+      "table": "dbo_Job",
+      "column": "Job"
+     },
+     {
+      "table": "dbo_Work_Center",
+      "column": "Work_Center"
+     }
+    ],
+    "also": [
+     {
+      "oracle": "people",
+      "table": "dbo_Time_Punch",
+      "column": "Work_Center",
+      "values": [
+       "CNC 5",
+       "CNC 4",
+       "INSPECT-2",
+       "CNC 5",
+       "SHIPPING"
+      ],
+      "keys": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ]
+     }
+    ]
+   },
+   "read": {
+    "tool": "people_read_records",
+    "arguments": {
+     "entity": "dbo_Time_Punch",
+     "first": 1000
+    }
+   },
+   "check": {
+    "status": "unverifiable",
+    "notes": [
+     "values 4 of 4 found",
+     "keys 5 of 5 found",
+     "dbo_Job.Job points at 0 of 5 cited keys",
+     "dbo_Work_Center.Work_Center points at 0 of 5 cited keys",
+     "values 5 of 5 found",
+     "keys 5 of 5 found"
+    ]
+   }
+  },
+  {
+   "id": "c4",
+   "type": "category",
+   "about": "raw stock versus finished parts as two kinds of material the shop sorts apart",
+   "fact": "dbo_Material.Type takes exactly two values, Raw and Finished, and the split co-varies with the rest of the row: the three Raw rows (4140-BAR-1.25, AL-6061-BAR-2, TI-BAR-1) have a Location (Rack A, Rack C, Rack C) and null Customer and Unit_Price, while all six Finished rows have a Customer and Unit_Price and null Location.",
+   "where": {
+    "oracle": "production",
+    "table": "dbo_Material",
+    "column": "Type",
+    "values": [
+     "Raw",
+     "Finished"
+    ],
+    "keys": [
+     "4140-BAR-1.25",
+     "AET-BRG-HSG",
+     "AL-6061-BAR-2",
+     "BL-BLANK-100",
+     "COH-SKT-220",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "TI-BAR-1",
+     "TORO-SHAFT-7"
+    ],
+    "also": [
+     {
+      "oracle": "production",
+      "table": "dbo_Material",
+      "column": "Location",
+      "values": [
+       "Rack A",
+       "Rack C",
+       "Rack C"
+      ],
+      "keys": [
+       "4140-BAR-1.25",
+       "AL-6061-BAR-2",
+       "TI-BAR-1"
+      ]
+     },
+     {
+      "oracle": "production",
+      "table": "dbo_Material",
+      "column": "Customer",
+      "values": [
+       "AETRIUM",
+       "BRIGHTLINE",
+       "COHU-CA",
+       "EXATRON",
+       "EXATRON",
+       "TORO"
+      ],
+      "keys": [
+       "AET-BRG-HSG",
+       "BL-BLANK-100",
+       "COH-SKT-220",
+       "EPP-D98-1-A",
+       "EPP-D98-2-B",
+       "TORO-SHAFT-7"
+      ]
+     }
+    ]
+   },
+   "read": {
+    "tool": "production_read_records",
+    "arguments": {
+     "entity": "dbo_Material",
+     "first": 1000
+    }
+   },
+   "check": {
+    "status": "verified",
+    "notes": [
+     "values 2 of 2 found",
+     "keys 9 of 9 found",
+     "values 3 of 3 found",
+     "keys 3 of 3 found",
+     "values 6 of 6 found",
+     "keys 6 of 6 found"
+    ]
+   }
+  },
+  {
+   "id": "c5",
+   "type": "category",
+   "about": "departments as the sorting the shop puts on its work centers",
+   "fact": "All ten work centers carry a Department from five values: Machining (CNC 1, CNC 2, CNC 3, CNC 4, CNC 5), Finishing (DEBURR), Quality (FINAL INSP, INSPECT-2), Material (SAW), Shipping (SHIPPING).",
+   "where": {
+    "oracle": "production",
+    "table": "dbo_Work_Center",
+    "column": "Department",
+    "values": [
+     "Machining",
+     "Finishing",
+     "Quality",
+     "Material",
+     "Shipping"
+    ],
+    "keys": [
+     "CNC 1",
+     "CNC 2",
+     "CNC 3",
+     "CNC 4",
+     "CNC 5",
+     "DEBURR",
+     "FINAL INSP",
+     "INSPECT-2",
+     "SAW",
+     "SHIPPING"
+    ]
+   },
+   "read": {
+    "tool": "production_read_records",
+    "arguments": {
+     "entity": "dbo_Work_Center",
+     "first": 1000
+    }
+   },
+   "check": {
+    "status": "verified",
+    "notes": [
+     "values 5 of 5 found",
+     "keys 10 of 10 found"
+    ]
+   }
+  },
+  {
+   "id": "c6",
+   "type": "referenced_by",
+   "about": "the work center as the station that production is routed through and that other records point at",
+   "fact": "Every one of the 15 job operations names a work center (SAW, CNC 4, FINAL INSP, CNC 5, INSPECT-2, CNC 1, DEBURR, CNC 3); equipment rows, a maintenance ticket, and people-side time punches also point at work-center keys. No other kind in the data is pointed at from four directions.",
+   "where": {
+    "oracle": "production",
+    "table": "dbo_Work_Center",
+    "column": "Work_Center",
+    "values": [
+     "CNC 1",
+     "CNC 2",
+     "CNC 3",
+     "CNC 4",
+     "CNC 5",
+     "DEBURR",
+     "FINAL INSP",
+     "INSPECT-2",
+     "SAW",
+     "SHIPPING"
+    ],
+    "keys": [
+     "CNC 1",
+     "CNC 2",
+     "CNC 3",
+     "CNC 4",
+     "CNC 5",
+     "DEBURR",
+     "FINAL INSP",
+     "INSPECT-2",
+     "SAW",
+     "SHIPPING"
+    ],
+    "referenced_by": [
+     {
+      "table": "dbo_Job_Operation",
+      "column": "Work_Center"
+     },
+     {
+      "table": "dbo_Equipment",
+      "column": "Work_Center"
+     },
+     {
+      "table": "dbo_Maintenance",
+      "column": "Work_Center"
+     },
+     {
+      "table": "dbo_Time_Punch",
+      "column": "Work_Center"
+     }
+    ],
+    "also": [
+     {
+      "oracle": "production",
+      "table": "dbo_Job_Operation",
+      "column": "Work_Center",
+      "values": [
+       "SAW",
+       "CNC 4",
+       "FINAL INSP",
+       "CNC 5",
+       "INSPECT-2",
+       "FINAL INSP",
+       "CNC 5",
+       "INSPECT-2",
+       "FINAL INSP",
+       "CNC 1",
+       "DEBURR",
+       "CNC 5",
+       "INSPECT-2",
+       "SAW",
+       "CNC 3"
+      ],
+      "keys": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "11",
+       "12",
+       "13",
+       "14",
+       "15"
+      ]
+     },
+     {
+      "oracle": "production",
+      "table": "dbo_Equipment",
+      "column": "Work_Center",
+      "values": [
+       null,
+       "SHIPPING",
+       "INSPECT-2",
+       "SAW"
+      ],
+      "keys": [
+       "FL-HYSTER",
+       "FL-TOYOTA",
+       "GAGE-PIN-OLD",
+       "SAW-BLADE"
+      ]
+     },
+     {
+      "oracle": "people",
+      "table": "dbo_Time_Punch",
+      "column": "Work_Center",
+      "values": [
+       "CNC 5",
+       "CNC 4",
+       "INSPECT-2",
+       "CNC 5",
+       "SHIPPING"
+      ],
+      "keys": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ]
+     }
+    ]
+   },
+   "read": {
+    "tool": "production_read_records",
+    "arguments": {
+     "entity": "dbo_Work_Center",
+     "first": 1000
+    }
+   },
+   "check": {
+    "status": "verified",
+    "notes": [
+     "values 10 of 10 found",
+     "keys 10 of 10 found",
+     "dbo_Job_Operation.Work_Center points at 8 of 10 cited keys",
+     "dbo_Equipment.Work_Center points at 3 of 10 cited keys",
+     "dbo_Maintenance.Work_Center points at 1 of 10 cited keys",
+     "dbo_Time_Punch.Work_Center points at 4 of 10 cited keys",
+     "values 15 of 15 found",
+     "keys 15 of 15 found",
+     "values 3 of 3 found",
+     "keys 4 of 4 found",
+     "values 5 of 5 found",
+     "keys 5 of 5 found"
+    ]
+   }
+  },
+  {
+   "id": "c7",
+   "type": "vocabulary",
+   "about": "the part number as a resource of its own, carried by both jobs and materials and named in typed descriptions",
+   "fact": "dbo_Job.Part_Number and dbo_Material.Material share the same keys (TORO-SHAFT-7, EPP-D98-1-A, EPP-D98-2-B, AET-BRG-HSG, COH-SKT-220, BL-BLANK-100), so the part number is one identity used by both the job that makes the part and the material record that prices it. People typed kind names in Material.Description: 'COPPERHEAD SOCKET BASE' and 'COPPERHEAD SOCKET FLOATER' (two Exatron parts in one Copperhead family), 'Socket body', 'Bearing housing', 'Titanium blank', 'Drive shaft'.",
+   "where": {
+    "oracle": "production",
+    "table": "dbo_Material",
+    "column": "Description",
+    "values": [
+     "COPPERHEAD SOCKET BASE",
+     "COPPERHEAD SOCKET FLOATER",
+     "Socket body",
+     "Bearing housing",
+     "Titanium blank",
+     "Drive shaft"
+    ],
+    "keys": [
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "COH-SKT-220",
+     "AET-BRG-HSG",
+     "BL-BLANK-100",
+     "TORO-SHAFT-7"
+    ],
+    "referenced_by": [
+     {
+      "table": "dbo_Job",
+      "column": "Part_Number"
+     }
+    ],
+    "also": [
+     {
+      "oracle": "production",
+      "table": "dbo_Job",
+      "column": "Part_Number",
+      "values": [
+       "TORO-SHAFT-7",
+       "EPP-D98-1-A",
+       "EPP-D98-2-B",
+       "AET-BRG-HSG",
+       "AET-BRG-HSG",
+       "COH-SKT-220",
+       "EPP-D98-2-B",
+       "BL-BLANK-100"
+      ],
+      "keys": [
+       "4471",
+       "3260356",
+       "3260357",
+       "3260372",
+       "3260390",
+       "3260401",
+       "3260410",
+       "3260455"
+      ]
+     }
+    ]
+   },
+   "read": {
+    "tool": "production_read_records",
+    "arguments": {
+     "entity": "dbo_Material",
+     "first": 1000
+    }
+   },
+   "check": {
+    "status": "verified",
+    "notes": [
+     "values 6 of 6 found",
+     "keys 6 of 6 found",
+     "dbo_Job.Part_Number points at 6 of 6 cited keys",
+     "values 8 of 8 found",
+     "keys 8 of 8 found"
+    ]
+   }
+  },
+  {
+   "id": "c8",
+   "type": "named_not_held",
+   "about": "the machines the work runs on: held as work centers but with no record of their own as equipment",
+   "fact": "dbo_Equipment holds only support gear - a Hyster forklift, a Toyota forklift, a pin gage set, band saw blade stock. The machines production actually runs through (CNC 1-5, the SAW band saw, the DEBURR bench, the inspection benches) have no dbo_Equipment record; they exist only as dbo_Work_Center rows that operations and time punches route through.",
+   "where": {
+    "oracle": "production",
+    "table": "dbo_Equipment",
+    "column": "Equipment",
+    "values": [
+     "FL-HYSTER",
+     "FL-TOYOTA",
+     "GAGE-PIN-OLD",
+     "SAW-BLADE"
+    ],
+    "keys": [
+     "FL-HYSTER",
+     "FL-TOYOTA",
+     "GAGE-PIN-OLD",
+     "SAW-BLADE"
+    ],
+    "also": [
+     {
+      "oracle": "production",
+      "table": "dbo_Work_Center",
+      "column": "Work_Center",
+      "values": [
+       "CNC 1",
+       "CNC 2",
+       "CNC 3",
+       "CNC 4",
+       "CNC 5",
+       "DEBURR",
+       "FINAL INSP",
+       "INSPECT-2",
+       "SAW"
+      ],
+      "keys": [
+       "CNC 1",
+       "CNC 2",
+       "CNC 3",
+       "CNC 4",
+       "CNC 5",
+       "DEBURR",
+       "FINAL INSP",
+       "INSPECT-2",
+       "SAW"
+      ]
+     }
+    ]
+   },
+   "read": {
+    "tool": "production_read_records",
+    "arguments": {
+     "entity": "dbo_Equipment",
+     "first": 1000
+    }
+   },
+   "check": {
+    "status": "verified",
+    "notes": [
+     "values 4 of 4 found",
+     "keys 4 of 4 found",
+     "values 9 of 9 found",
+     "keys 9 of 9 found"
+    ]
+   }
+  },
+  {
+   "id": "c9",
+   "type": "referenced_by",
+   "about": "the equipment item as something the shop writes maintenance against",
+   "fact": "Maintenance ticket 2 points at equipment key FL-HYSTER ('Annual inspection', opened 2026-09-14, now Closed) while that forklift row is still Status 'In service'. Ticket 1 has Equipment null and instead points at work center CNC 2 ('Warm-up routine runs long; operator reports slow spindle warm-up'), so a ticket targets whichever kind of asset it concerns, and the equipment item keeps being referred to after its ticket closed.",
+   "where": {
+    "oracle": "production",
+    "table": "dbo_Equipment",
+    "column": "Equipment",
+    "values": [
+     "FL-HYSTER",
+     "FL-TOYOTA",
+     "GAGE-PIN-OLD",
+     "SAW-BLADE"
+    ],
+    "keys": [
+     "FL-HYSTER",
+     "FL-TOYOTA",
+     "GAGE-PIN-OLD",
+     "SAW-BLADE"
+    ],
+    "referenced_by": [
+     {
+      "table": "dbo_Maintenance",
+      "column": "Equipment"
+     }
+    ],
+    "also": [
+     {
+      "oracle": "production",
+      "table": "dbo_Maintenance",
+      "column": "Equipment",
+      "values": [
+       "FL-HYSTER",
+       null
+      ],
+      "keys": [
+       "1",
+       "2"
+      ]
+     },
+     {
+      "oracle": "production",
+      "table": "dbo_Maintenance",
+      "column": "Work_Center",
+      "values": [
+       "CNC 2",
+       null
+      ],
+      "keys": [
+       "1",
+       "2"
+      ]
+     }
+    ]
+   },
+   "read": {
+    "tool": "production_read_records",
+    "arguments": {
+     "entity": "dbo_Equipment",
+     "first": 1000
+    }
+   },
+   "check": {
+    "status": "verified",
+    "notes": [
+     "values 4 of 4 found",
+     "keys 4 of 4 found",
+     "dbo_Maintenance.Equipment points at 1 of 4 cited keys",
+     "values 1 of 1 found",
+     "keys 2 of 2 found",
+     "values 1 of 1 found",
+     "keys 2 of 2 found"
+    ]
+   }
+  },
+  {
+   "id": "c10",
+   "type": "category",
+   "about": "life-cycle status words the shop sorts members of each kind by",
+   "fact": "Each kind carries a small status vocabulary: jobs 'Active'/'Complete' (dbo_Job.Status), sales orders 'Open', purchase orders 'Received'/'Open', maintenance tickets 'Open'/'Closed', work centers 'Up', equipment 'In service', employees 'Active'/'Inactive'.",
+   "where": {
+    "oracle": "production",
+    "table": "dbo_Job",
+    "column": "Status",
+    "values": [
+     "Active",
+     "Complete"
+    ],
+    "keys": [
+     "4471",
+     "3260356",
+     "3260357",
+     "3260372",
+     "3260390",
+     "3260401",
+     "3260410",
+     "3260455"
+    ],
+    "also": [
+     {
+      "oracle": "trade",
+      "table": "dbo_Sales_Order",
+      "column": "Status",
+      "values": [
+       "Open"
+      ],
+      "keys": [
+       "51007",
+       "51012",
+       "51019",
+       "51031",
+       "51036",
+       "51040"
+      ]
+     },
+     {
+      "oracle": "trade",
+      "table": "dbo_Purchase_Order",
+      "column": "Status",
+      "values": [
+       "Received",
+       "Open"
+      ],
+      "keys": [
+       "1",
+       "2"
+      ]
+     },
+     {
+      "oracle": "production",
+      "table": "dbo_Maintenance",
+      "column": "Status",
+      "values": [
+       "Open",
+       "Closed"
+      ],
+      "keys": [
+       "1",
+       "2"
+      ]
+     },
+     {
+      "oracle": "production",
+      "table": "dbo_Work_Center",
+      "column": "Status",
+      "values": [
+       "Up"
+      ],
+      "keys": [
+       "CNC 1",
+       "CNC 2",
+       "CNC 3",
+       "CNC 4",
+       "CNC 5",
+       "DEBURR",
+       "FINAL INSP",
+       "INSPECT-2",
+       "SAW",
+       "SHIPPING"
+      ]
+     },
+     {
+      "oracle": "production",
+      "table": "dbo_Equipment",
+      "column": "Status",
+      "values": [
+       "In service"
+      ],
+      "keys": [
+       "FL-HYSTER",
+       "FL-TOYOTA",
+       "GAGE-PIN-OLD",
+       "SAW-BLADE"
+      ]
+     },
+     {
+      "oracle": "people",
+      "table": "dbo_Employee",
+      "column": "Status",
+      "values": [
+       "Active",
+       "Inactive"
+      ],
+      "keys": [
+       "ALEXR",
+       "FRAJ",
+       "KARLM",
+       "LOWB",
+       "LUCASP",
+       "NGDT",
+       "NGUD",
+       "REYT",
+       "VEGM"
+      ]
+     }
+    ]
+   },
+   "read": {
+    "tool": "production_read_records",
+    "arguments": {
+     "entity": "dbo_Job",
+     "first": 1000
+    }
+   },
+   "check": {
+    "status": "verified",
+    "notes": [
+     "values 2 of 2 found",
+     "keys 8 of 8 found",
+     "values 1 of 1 found",
+     "keys 6 of 6 found",
+     "values 2 of 2 found",
+     "keys 2 of 2 found",
+     "values 2 of 2 found",
+     "keys 2 of 2 found",
+     "values 1 of 1 found",
+     "keys 10 of 10 found",
+     "values 1 of 1 found",
+     "keys 4 of 4 found",
+     "values 2 of 2 found",
+     "keys 9 of 9 found"
+    ]
+   }
+  },
+  {
+   "id": "c11",
+   "type": "vocabulary",
+   "about": "the vendor as an agent, with typed text naming what each supplies",
+   "fact": "dbo_Vendor.Supplies is typed text naming the supply kinds: 'coolant' (Blaser, Hangsterfer's, Master Fluid), 'gages and pins' (HILL), 'saw parts and blades' (Hyd-Mech), 'compressor service' (John Henry Foster), 'bar stock: 4140, titanium, aluminum' (Metal Supply Co), and 'temporary staff' (Staffmark - a labor supplier among the tool vendors). Purchase orders point at vendor keys HILL ('Pin gage set, replacement for INSPECT-2') and METALSUP ('Titanium bar for Brightline blanks').",
+   "where": {
+    "oracle": "trade",
+    "table": "dbo_Vendor",
+    "column": "Supplies",
+    "values": [
+     "coolant",
+     "gages and pins",
+     "saw parts and blades",
+     "compressor service",
+     "bar stock: 4140, titanium, aluminum",
+     "temporary staff"
+    ],
+    "keys": [
+     "BLASER",
+     "HANGSTER",
+     "MASTERFL",
+     "HILL",
+     "HYDMECH",
+     "JOHNH",
+     "METALSUP",
+     "STAFFMRK"
+    ],
+    "referenced_by": [
+     {
+      "table": "dbo_Purchase_Order",
+      "column": "Vendor"
+     }
+    ],
+    "also": [
+     {
+      "oracle": "trade",
+      "table": "dbo_Purchase_Order",
+      "column": "Vendor",
+      "values": [
+       "HILL",
+       "METALSUP"
+      ],
+      "keys": [
+       "1",
+       "2"
+      ]
+     }
+    ]
+   },
+   "read": {
+    "tool": "trade_read_records",
+    "arguments": {
+     "entity": "dbo_Vendor",
+     "first": 1000
+    }
+   },
+   "check": {
+    "status": "verified",
+    "notes": [
+     "values 6 of 6 found",
+     "keys 8 of 8 found",
+     "dbo_Purchase_Order.Vendor points at 2 of 8 cited keys",
+     "values 2 of 2 found",
+     "keys 2 of 2 found"
+    ]
+   }
+  },
+  {
+   "id": "c12",
+   "type": "named_not_held",
+   "about": "the customer's own purchase-order number",
+   "fact": "Every sales order carries the customer's PO as typed text in Customer_PO: '4471' (Toro), '78912' and '79140' (Exatron), 'B-22817' (BSE), 'BLM-4410' (Brightline), 'CQ-1188' (Cohu). No table in any source holds a record for a customer PO; the shop names it on the sales order but does not hold it.",
+   "where": {
+    "oracle": "trade",
+    "table": "dbo_Sales_Order",
+    "column": "Customer_PO",
+    "values": [
+     "4471",
+     "78912",
+     "B-22817",
+     "79140",
+     "BLM-4410",
+     "CQ-1188"
+    ],
+    "keys": [
+     "51007",
+     "51012",
+     "51019",
+     "51031",
+     "51036",
+     "51040"
+    ]
+   },
+   "read": {
+    "tool": "trade_read_records",
+    "arguments": {
+     "entity": "dbo_Sales_Order",
+     "first": 1000
+    }
+   },
+   "check": {
+    "status": "verified",
+    "notes": [
+     "values 6 of 6 found",
+     "keys 6 of 6 found"
+    ]
+   }
+  },
+  {
+   "id": "c13",
+   "type": "vocabulary",
+   "about": "raw material named in typed text for the customer and part it feeds",
+   "fact": "Raw bar TI-BAR-1 is typed 'Titanium bar 1 in (Brightline)'; the finished blank it feeds, BL-BLANK-100 ('Titanium blank'), carries Customer BRIGHTLINE; and trade purchase order 2 is typed 'Titanium bar for Brightline blanks' against vendor METALSUP. One customer-linked supply chain is spelled out in typed text across trade and production.",
+   "where": {
+    "oracle": "production",
+    "table": "dbo_Material",
+    "column": "Description",
+    "values": [
+     "Titanium bar 1 in (Brightline)",
+     "Titanium blank"
+    ],
+    "keys": [
+     "TI-BAR-1",
+     "BL-BLANK-100"
+    ],
+    "also": [
+     {
+      "oracle": "production",
+      "table": "dbo_Material",
+      "column": "Customer",
+      "values": [
+       "BRIGHTLINE"
+      ],
+      "keys": [
+       "BL-BLANK-100"
+      ]
+     },
+     {
+      "oracle": "trade",
+      "table": "dbo_Purchase_Order",
+      "column": "Description",
+      "values": [
+       "Titanium bar for Brightline blanks"
+      ],
+      "keys": [
+       "2"
+      ]
+     }
+    ]
+   },
+   "read": {
+    "tool": "production_read_records",
+    "arguments": {
+     "entity": "dbo_Material",
+     "first": 1000
+    }
+   },
+   "check": {
+    "status": "verified",
+    "notes": [
+     "values 2 of 2 found",
+     "keys 2 of 2 found",
+     "values 1 of 1 found",
+     "keys 1 of 1 found",
+     "values 1 of 1 found",
+     "keys 1 of 1 found"
+    ]
+   }
+  },
+  {
+   "id": "c14",
+   "type": "lasting",
+   "about": "the employee as a record kept across years, even after the person stops working",
+   "fact": "Employee hire dates run from 2012-01-09 (KARLM) to 2026-08-24 (REYT), and rows are kept after they stop working: NGDT (Diep Nguyen, hired 2014-05-12) sits Status 'Inactive' beside new NGUD (Diep Nguyen, hired 2026-08-03), who is on time punches 1 and 4 dated 2026-11-03 and 2026-11-04. The shop keeps the old record and keeps referring to people through current punches.",
+   "where": {
+    "oracle": "people",
+    "table": "dbo_Employee",
+    "column": "Hire_Date",
+    "values": [
+     "2019-04-15",
+     "2016-09-06",
+     "2012-01-09",
+     "2020-06-01",
+     "2021-03-22",
+     "2014-05-12",
+     "2026-08-03",
+     "2026-08-24",
+     "2017-11-13"
+    ],
+    "keys": [
+     "ALEXR",
+     "FRAJ",
+     "KARLM",
+     "LOWB",
+     "LUCASP",
+     "NGDT",
+     "NGUD",
+     "REYT",
+     "VEGM"
+    ],
+    "also": [
+     {
+      "oracle": "people",
+      "table": "dbo_Employee",
+      "column": "Status",
+      "values": [
+       "Active",
+       "Inactive"
+      ],
+      "keys": [
+       "ALEXR",
+       "FRAJ",
+       "KARLM",
+       "LOWB",
+       "LUCASP",
+       "NGDT",
+       "NGUD",
+       "REYT",
+       "VEGM"
+      ]
+     }
+    ]
+   },
+   "read": {
+    "tool": "people_read_records",
+    "arguments": {
+     "entity": "dbo_Employee",
+     "first": 1000
+    }
+   },
+   "check": {
+    "status": "verified",
+    "notes": [
+     "values 9 of 9 found",
+     "keys 9 of 9 found",
+     "values 2 of 2 found",
+     "keys 9 of 9 found"
+    ]
+   }
+  },
+  {
+   "id": "c15",
+   "type": "category",
+   "about": "departments as a sorter on employees, parallel to the sorter on work centers",
+   "fact": "dbo_Employee.Department sorts the nine employees into Quality (ALEXR, LUCASP), Assembly (FRAJ), Sales (KARLM), Shipping (LOWB, VEGM), Machining (NGDT, NGUD, REYT). The word 'Department' also sorts work centers (Machining, Finishing, Quality, Material, Shipping), but the value sets differ: Assembly and Sales exist only on people, Finishing and Material only on production.",
+   "where": {
+    "oracle": "people",
+    "table": "dbo_Employee",
+    "column": "Department",
+    "values": [
+     "Quality",
+     "Assembly",
+     "Sales",
+     "Shipping",
+     "Machining"
+    ],
+    "keys": [
+     "ALEXR",
+     "FRAJ",
+     "KARLM",
+     "LOWB",
+     "LUCASP",
+     "NGDT",
+     "NGUD",
+     "REYT",
+     "VEGM"
+    ]
+   },
+   "read": {
+    "tool": "people_read_records",
+    "arguments": {
+     "entity": "dbo_Employee",
+     "first": 1000
+    }
+   },
+   "check": {
+    "status": "verified",
+    "notes": [
+     "values 5 of 5 found",
+     "keys 9 of 9 found"
+    ]
+   }
+  },
+  {
+   "id": "c16",
+   "type": "lasting",
+   "about": "the customer and vendor as agent records that stay live and keep being referred to",
+   "fact": "All seven customers and all eight vendors carry Status 'Active'. Customers are referenced across a month of activity - sales orders dated 2026-10-12 to 2026-11-05, jobs promised from 2026-10-30 to 2027-02-26 - and each customer row carries commercial standing (Terms 'Net 30'/'Net 45', Credit_Limit 25000-150000).",
+   "where": {
+    "oracle": "trade",
+    "table": "dbo_Customer",
+    "column": "Status",
+    "values": [
+     "Active"
+    ],
+    "keys": [
+     "AETRIUM",
+     "BRIGHTLINE",
+     "BSE",
+     "COHU-CA",
+     "EXATRON",
+     "MONTANA",
+     "TORO"
+    ],
+    "also": [
+     {
+      "oracle": "trade",
+      "table": "dbo_Vendor",
+      "column": "Status",
+      "values": [
+       "Active"
+      ],
+      "keys": [
+       "BLASER",
+       "HANGSTER",
+       "HILL",
+       "HYDMECH",
+       "JOHNH",
+       "MASTERFL",
+       "METALSUP",
+       "STAFFMRK"
+      ]
+     },
+     {
+      "oracle": "trade",
+      "table": "dbo_Customer",
+      "column": "Terms",
+      "values": [
+       "Net 30",
+       "Net 30",
+       "Net 30",
+       "Net 45",
+       "Net 30",
+       "Net 30",
+       "Net 30"
+      ],
+      "keys": [
+       "AETRIUM",
+       "BRIGHTLINE",
+       "BSE",
+       "COHU-CA",
+       "EXATRON",
+       "MONTANA",
+       "TORO"
+      ]
+     }
+    ]
+   },
+   "read": {
+    "tool": "trade_read_records",
+    "arguments": {
+     "entity": "dbo_Customer",
+     "first": 1000
+    }
+   },
+   "check": {
+    "status": "verified",
+    "notes": [
+     "values 1 of 1 found",
+     "keys 7 of 7 found",
+     "values 1 of 1 found",
+     "keys 8 of 8 found",
+     "values 7 of 7 found",
+     "keys 7 of 7 found"
+    ]
+   }
+  },
+  {
+   "id": "c17",
+   "type": "referenced_by",
+   "about": "the production job as a thing made of sequenced operations at work centers",
+   "fact": "dbo_Job_Operation rows point at dbo_Job keys via Job (15 operations across 6 jobs; jobs 3260390 and 3260401 have no operations in the data). Each operation carries a Sequence (10, 20, 30), a Work_Center, a Status of its own (Open/Active/Complete), and Est_Hours, and time punches also point at jobs - the shop treats the job as a routing of steps worked and punched.",
+   "where": {
+    "oracle": "production",
+    "table": "dbo_Job",
+    "column": "Job",
+    "values": [
+     "4471",
+     "3260356",
+     "3260357",
+     "3260372",
+     "3260410",
+     "3260455"
+    ],
+    "keys": [
+     "4471",
+     "3260356",
+     "3260357",
+     "3260372",
+     "3260390",
+     "3260401",
+     "3260410",
+     "3260455"
+    ],
+    "referenced_by": [
+     {
+      "table": "dbo_Job_Operation",
+      "column": "Job"
+     },
+     {
+      "table": "dbo_Time_Punch",
+      "column": "Job"
+     }
+    ],
+    "also": [
+     {
+      "oracle": "production",
+      "table": "dbo_Job_Operation",
+      "column": "Job",
+      "values": [
+       "4471",
+       "4471",
+       "4471",
+       "3260356",
+       "3260356",
+       "3260356",
+       "3260357",
+       "3260357",
+       "3260357",
+       "3260372",
+       "3260372",
+       "3260410",
+       "3260410",
+       "3260455",
+       "3260455"
+      ],
+      "keys": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "11",
+       "12",
+       "13",
+       "14",
+       "15"
+      ]
+     }
+    ]
+   },
+   "read": {
+    "tool": "production_read_records",
+    "arguments": {
+     "entity": "dbo_Job",
+     "first": 1000
+    }
+   },
+   "check": {
+    "status": "verified",
+    "notes": [
+     "values 6 of 6 found",
+     "keys 8 of 8 found",
+     "dbo_Job_Operation.Job points at 6 of 8 cited keys",
+     "dbo_Time_Punch.Job points at 3 of 8 cited keys",
+     "values 15 of 15 found",
+     "keys 15 of 15 found"
+    ]
+   }
+  }
+ ]
+}
