@@ -6,7 +6,7 @@
 - **So the survey changed what is proposed, not what is structured.** The survey arm proposes more and more specific kinds (temporary worker in 3 passes, storage place or rack in 3, customer purchase order in 4) than the control arm, which proposes temporary workers in none and a location once.
 - **Both arms now agree far more than discovery-3 did:** about 10 classes in 4 or 5 of 5 passes, against 3 classes in 3 of 3 before. Both arms also give each kind a class of its own more often: 7 of 12 in most passes, against 3–7 before. This is the same for both arms, so it comes from the new client and the new sentence, not from the survey. The two can't be told apart here.
 - **One mixed class stays in nearly every tree of both arms:** "order", holding the customers' sales orders and the shop's purchase orders. The bare outline's line "the work and orders we owe or are owed" invites it.
-- Spend this round: $0.24.
+- Spend this round: $0.26.
 
 ## What this is and is not
 
@@ -117,7 +117,7 @@ The check (survey.mjs):
   - arm 0: 4–7 turns, 19–36 reads, 19–37k output tokens, 105–322 s;
   - arm S: 3–7 turns, 5–23 reads, 23–53k output tokens, 106–509 s.
 - No pass ended without an answer.
-- **Spend:** account usage went from 125.324 to 125.568 (before teardown), so $0.24 including the aborted first launch (stop line $3).
+- **Spend:** account usage went from 125.324 to 125.588, so $0.26 including the aborted first launch (stop line $3).
 
 ## Departures
 
