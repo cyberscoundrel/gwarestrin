@@ -315,7 +315,7 @@ Counts are by hand, merging the same thing under other names. All the clues thes
 4. **Record-named classes stay** (maintenance ticket, time or clock punch, customer purchase order): 9 in arm C, 8 in D1, 9 in D2's four trees.
 5. **The mixed "order" class** (sales orders + purchase orders) is gone in two D1 trees (D1-2, D1-3) and still present in the rest.
 6. **One D2 pass (D2-4) produced no tree.** Its third request ran to 131,072 output tokens, 131,057 of them reasoning, and stopped with finish "length". That is the output ceiling of the provider that served it (OpenRouter lists 131072 for several providers). The client sends no max_tokens, so this is the route's own cap.
-7. **Spend:** $0.23.
+7. **Spend:** $0.27.
 
 ## What this is and is not
 
@@ -462,7 +462,7 @@ Not every pass followed through. D2-1 kept temporary staff and department as pro
 
 - Structuring: 3 to 7 turns, 15 to 24 reads per pass.
 - D2-4 spent its third request on 131,072 output tokens and ended "length" with no answer.
-- Spend: account usage went from 125.689 to 125.916, so $0.23 (stop line $2).
+- Spend: account usage went from 125.689 to 125.957 (read after teardown), so $0.27 (stop line $2).
 
 ## Departures (part 3)
 
