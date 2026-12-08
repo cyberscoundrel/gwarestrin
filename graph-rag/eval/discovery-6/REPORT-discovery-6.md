@@ -29,18 +29,13 @@ Reading the table:
 | doubled rows | 2 / 1 | 0 / 0 |
 | Diep right, of 6 | 6 / 6 | 6 / 5 |
 
-**Final prompt:** graph-rag/eval/discovery-6/out/prompt-final.md (the coordinator's text: prompt-one.md).
-- I cut the format section's "proposals" line: proposals only made sense with the old step 4.
-- I left in the format's example "for example Our people", and it misled every run. The agents wrote their own outline_line labels ("Our people", "Work we owe"), so the code matched no outline line and every populate mark came out false.
-- For downstream I used each class's *stated* populate mark (agents and resources true, exactly what the outline says). That is a departure. Without it nothing would be explored.
+**Final prompt:** graph-rag/eval/discovery-6/out/prompt-final.md, which is prompt-one.md plus discovery-4's format section.
+- I cut the format's "proposals" line.
+- The format's example "for example Our people" misled every run: the agents wrote their own outline_line labels, so the code matched no line and every populate mark came out false.
+- Downstream used each class's stated populate mark (agents and resources true, as the outline says). That is a departure.
 
-**What the conversations show:**
-- one-1 explored widely and systematically: it described all three sources twice and read every one of the 12 tables at least once, most twice.
-- It then reasoned carefully about the outline: "Problem vs Maintenance naming — the system entity is Maintenance; class named Problem per the shop's framing".
-- It never looked for kinds the data names but holds no table for. Nothing in the prompt asked it to.
+**Conversations:** one-1 explored widely. It described all three sources twice and read all 12 tables, most of them twice, then reasoned about naming against the outline ("class named Problem per the shop's framing"). It never looked for kinds that no table holds; nothing in the prompt asked it to.
 
-**Spend:** $0.83 (126.968 → 127.798). The five tree runs cost about $0.02, and the rest went to exploration and the two ingestion runs. About $7.20 is left.
+**Spend:** $0.83 (tree runs about $0.02); $7.20 left. 68 notes were run, as in merged-1/2, not the 62 the brief named.
 
-**Commits** on claude/oracle-signals: a24ef06 (freeze), plus the results commit. Nothing pushed.
-
-The ingestion runs used 68 notes, as merged-1/2 did, not the 62 the brief named. The scoring is the code and hand rules of discovery-5; Jev only flags and descends.
+**Commits** on claude/oracle-signals: a24ef06 (freeze), b1a65e1 (results). Nothing pushed.
