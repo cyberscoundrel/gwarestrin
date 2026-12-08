@@ -1,0 +1,516 @@
+{
+ "classes": [
+  {
+   "name": "agent",
+   "parents": [],
+   "description": "A person, an organization or an AI agent.",
+   "given": true,
+   "outline_line": null,
+   "line": null,
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_stated": null
+  },
+  {
+   "name": "commitment",
+   "parents": [],
+   "description": "An obligation one agent has to another to do or deliver something by some time: an order, a promise, a task, a need someone must meet.",
+   "given": true,
+   "outline_line": null,
+   "line": null,
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_stated": null
+  },
+  {
+   "name": "event",
+   "parents": [],
+   "description": "Something that happened at a time.",
+   "given": true,
+   "outline_line": null,
+   "line": null,
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_stated": null
+  },
+  {
+   "name": "resource",
+   "parents": [],
+   "description": "Anything of value the organization controls: a machine, a vehicle, a building, material, software.",
+   "given": true,
+   "outline_line": null,
+   "line": null,
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_stated": null
+  },
+  {
+   "name": "decision",
+   "parents": [
+    "event"
+   ],
+   "description": "Choices the shop makes — promise dates, priorities, routings, tooling — recorded in notes, not in any system.",
+   "given": true,
+   "outline_line": "Decisions",
+   "line": null,
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_stated": false
+  },
+  {
+   "name": "action",
+   "parents": [
+    "event"
+   ],
+   "description": "Things that happened as work in the shop, as the systems logged them; members stay in the systems that hold them.",
+   "given": true,
+   "outline_line": "What was done",
+   "line": null,
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_stated": false
+  },
+  {
+   "name": "Person",
+   "parents": [
+    "agent"
+   ],
+   "description": "The people who work here — every employee on file, active or not, one node each.",
+   "given": false,
+   "outline_line": "Our people",
+   "line": null,
+   "sources": [
+    {
+     "oracle": "people",
+     "table": "dbo_Employee",
+     "list_all": {
+      "tool": "people_read_records",
+      "arguments": {
+       "entity": "dbo_Employee",
+       "first": 1000
+      }
+     }
+    }
+   ],
+   "oracles": [
+    "people"
+   ],
+   "populate": true,
+   "populate_stated": true,
+   "populate_from": "stated (no outline line matched)"
+  },
+  {
+   "name": "Company",
+   "parents": [
+    "agent"
+   ],
+   "description": "Any business the shop does business with; the union of our customers and vendors.",
+   "given": false,
+   "outline_line": "Companies we deal with",
+   "line": null,
+   "sources": [],
+   "oracles": [],
+   "populate": true,
+   "populate_stated": true,
+   "populate_from": "stated (no outline line matched)"
+  },
+  {
+   "name": "Customer",
+   "parents": [
+    "Company"
+   ],
+   "description": "Companies we make parts for — the customers on file.",
+   "given": false,
+   "outline_line": "Our customers",
+   "line": null,
+   "sources": [
+    {
+     "oracle": "trade",
+     "table": "dbo_Customer",
+     "list_all": {
+      "tool": "trade_read_records",
+      "arguments": {
+       "entity": "dbo_Customer",
+       "first": 1000
+      }
+     }
+    }
+   ],
+   "oracles": [
+    "trade"
+   ],
+   "populate": true,
+   "populate_stated": true,
+   "populate_from": "stated (no outline line matched)"
+  },
+  {
+   "name": "Vendor",
+   "parents": [
+    "Company"
+   ],
+   "description": "Companies we buy from — bar stock, gages and tooling, coolant, saw parts, compressor service, temp staff.",
+   "given": false,
+   "outline_line": "Our vendors",
+   "line": null,
+   "sources": [
+    {
+     "oracle": "trade",
+     "table": "dbo_Vendor",
+     "list_all": {
+      "tool": "trade_read_records",
+      "arguments": {
+       "entity": "dbo_Vendor",
+       "first": 1000
+      }
+     }
+    }
+   ],
+   "oracles": [
+    "trade"
+   ],
+   "populate": true,
+   "populate_stated": true,
+   "populate_from": "stated (no outline line matched)"
+  },
+  {
+   "name": "Work center",
+   "parents": [
+    "resource"
+   ],
+   "description": "The places work gets done — CNC mills and turning centers, the band saw, deburr and gage benches, final inspection, the shipping dock.",
+   "given": false,
+   "outline_line": "Our machines and stations",
+   "line": null,
+   "sources": [
+    {
+     "oracle": "production",
+     "table": "dbo_Work_Center",
+     "list_all": {
+      "tool": "production_read_records",
+      "arguments": {
+       "entity": "dbo_Work_Center",
+       "first": 1000
+      }
+     }
+    }
+   ],
+   "oracles": [
+    "production"
+   ],
+   "populate": true,
+   "populate_stated": true,
+   "populate_from": "stated (no outline line matched)"
+  },
+  {
+   "name": "Equipment",
+   "parents": [
+    "resource"
+   ],
+   "description": "Shop equipment that is not a work center — forklifts, gage sets, saw blades — with its location and service status.",
+   "given": false,
+   "outline_line": "Our equipment",
+   "line": null,
+   "sources": [
+    {
+     "oracle": "production",
+     "table": "dbo_Equipment",
+     "list_all": {
+      "tool": "production_read_records",
+      "arguments": {
+       "entity": "dbo_Equipment",
+       "first": 1000
+      }
+     }
+    }
+   ],
+   "oracles": [
+    "production"
+   ],
+   "populate": true,
+   "populate_stated": true,
+   "populate_from": "stated (no outline line matched)"
+  },
+  {
+   "name": "Material",
+   "parents": [
+    "resource"
+   ],
+   "description": "Everything tracked in stock — raw stock on the racks and finished customer parts; members sort into raw stock or finished parts by Type.",
+   "given": false,
+   "outline_line": "Our material and parts",
+   "line": null,
+   "sources": [],
+   "oracles": [],
+   "populate": true,
+   "populate_stated": true,
+   "populate_from": "stated (no outline line matched)"
+  },
+  {
+   "name": "Raw stock",
+   "parents": [
+    "Material"
+   ],
+   "description": "dbo_Material rows with Type Raw — bar stock and blanks held on the racks.",
+   "given": false,
+   "outline_line": "Our raw stock",
+   "line": null,
+   "sources": [
+    {
+     "oracle": "production",
+     "table": "dbo_Material",
+     "list_all": {
+      "tool": "production_read_records",
+      "arguments": {
+       "entity": "dbo_Material",
+       "first": 1000
+      }
+     }
+    }
+   ],
+   "oracles": [
+    "production"
+   ],
+   "populate": true,
+   "populate_stated": true,
+   "populate_from": "stated (no outline line matched)"
+  },
+  {
+   "name": "Finished part",
+   "parents": [
+    "Material"
+   ],
+   "description": "dbo_Material rows with Type Finished — completed parts held for customers, each tied to its customer.",
+   "given": false,
+   "outline_line": "Our finished parts",
+   "line": null,
+   "sources": [
+    {
+     "oracle": "production",
+     "table": "dbo_Material",
+     "list_all": {
+      "tool": "production_read_records",
+      "arguments": {
+       "entity": "dbo_Material",
+       "first": 1000
+      }
+     }
+    }
+   ],
+   "oracles": [
+    "production"
+   ],
+   "populate": true,
+   "populate_stated": true,
+   "populate_from": "stated (no outline line matched)"
+  },
+  {
+   "name": "Job",
+   "parents": [
+    "commitment"
+   ],
+   "description": "Shop work orders — the promise to make a part number in a quantity by a promised date; stays in production.",
+   "given": false,
+   "outline_line": "Work we owe",
+   "line": null,
+   "sources": [
+    {
+     "oracle": "production",
+     "table": "dbo_Job",
+     "list_all": {
+      "tool": "production_read_records",
+      "arguments": {
+       "entity": "dbo_Job",
+       "first": 1000
+      }
+     }
+    }
+   ],
+   "oracles": [
+    "production"
+   ],
+   "populate": false,
+   "populate_stated": false,
+   "populate_from": "stated (no outline line matched)"
+  },
+  {
+   "name": "Sales order",
+   "parents": [
+    "commitment"
+   ],
+   "description": "Customer orders we accepted — the authority behind our jobs; stays in trade.",
+   "given": false,
+   "outline_line": "Orders we took in",
+   "line": null,
+   "sources": [
+    {
+     "oracle": "trade",
+     "table": "dbo_Sales_Order",
+     "list_all": {
+      "tool": "trade_read_records",
+      "arguments": {
+       "entity": "dbo_Sales_Order",
+       "first": 1000
+      }
+     }
+    }
+   ],
+   "oracles": [
+    "trade"
+   ],
+   "populate": false,
+   "populate_stated": false,
+   "populate_from": "stated (no outline line matched)"
+  },
+  {
+   "name": "Purchase order",
+   "parents": [
+    "commitment"
+   ],
+   "description": "Orders we placed with vendors for stock, gages and services; stays in trade.",
+   "given": false,
+   "outline_line": "Orders we placed",
+   "line": null,
+   "sources": [
+    {
+     "oracle": "trade",
+     "table": "dbo_Purchase_Order",
+     "list_all": {
+      "tool": "trade_read_records",
+      "arguments": {
+       "entity": "dbo_Purchase_Order",
+       "first": 1000
+      }
+     }
+    }
+   ],
+   "oracles": [
+    "trade"
+   ],
+   "populate": false,
+   "populate_stated": false,
+   "populate_from": "stated (no outline line matched)"
+  },
+  {
+   "name": "Job operation",
+   "parents": [
+    "action"
+   ],
+   "description": "The steps of a job at a work center in sequence — complete, active or still open; stays in production.",
+   "given": false,
+   "outline_line": "Steps on jobs",
+   "line": null,
+   "sources": [
+    {
+     "oracle": "production",
+     "table": "dbo_Job_Operation",
+     "list_all": {
+      "tool": "production_read_records",
+      "arguments": {
+       "entity": "dbo_Job_Operation",
+       "first": 1000
+      }
+     }
+    }
+   ],
+   "oracles": [
+    "production"
+   ],
+   "populate": false,
+   "populate_stated": false,
+   "populate_from": "stated (no outline line matched)"
+  },
+  {
+   "name": "Time punch",
+   "parents": [
+    "action"
+   ],
+   "description": "Labor an employee clocked against a job and work center, punch in and out; stays in people.",
+   "given": false,
+   "outline_line": "Clocked labor",
+   "line": null,
+   "sources": [
+    {
+     "oracle": "people",
+     "table": "dbo_Time_Punch",
+     "list_all": {
+      "tool": "people_read_records",
+      "arguments": {
+       "entity": "dbo_Time_Punch",
+       "first": 1000
+      }
+     }
+    }
+   ],
+   "oracles": [
+    "people"
+   ],
+   "populate": false,
+   "populate_stated": false,
+   "populate_from": "stated (no outline line matched)"
+  },
+  {
+   "name": "Problem",
+   "parents": [
+    "event"
+   ],
+   "description": "Maintenance and problem reports on a machine, station or piece of equipment — open ones are live problems, closed ones handled; stays in production.",
+   "given": false,
+   "outline_line": "Problems and upkeep",
+   "line": null,
+   "sources": [
+    {
+     "oracle": "production",
+     "table": "dbo_Maintenance",
+     "list_all": {
+      "tool": "production_read_records",
+      "arguments": {
+       "entity": "dbo_Maintenance",
+       "first": 1000
+      }
+     }
+    }
+   ],
+   "oracles": [
+    "production"
+   ],
+   "populate": false,
+   "populate_stated": false,
+   "populate_from": "stated (no outline line matched)"
+  }
+ ],
+ "proposals": [],
+ "problems": [
+  "Person: outline line \"Our people\" matches no outline line",
+  "Company: outline line \"Companies we deal with\" matches no outline line",
+  "Customer: outline line \"Our customers\" matches no outline line",
+  "Vendor: outline line \"Our vendors\" matches no outline line",
+  "Work center: outline line \"Our machines and stations\" matches no outline line",
+  "Equipment: outline line \"Our equipment\" matches no outline line",
+  "Material: outline line \"Our material and parts\" matches no outline line",
+  "Raw stock: outline line \"Our raw stock\" matches no outline line",
+  "Finished part: outline line \"Our finished parts\" matches no outline line",
+  "Job: outline line \"Work we owe\" matches no outline line",
+  "Sales order: outline line \"Orders we took in\" matches no outline line",
+  "Purchase order: outline line \"Orders we placed\" matches no outline line",
+  "Action: outline line \"What was done\" matches no outline line",
+  "Job operation: outline line \"Steps on jobs\" matches no outline line",
+  "Time punch: outline line \"Clocked labor\" matches no outline line",
+  "Problem: outline line \"Problems and upkeep\" matches no outline line",
+  "Decision: outline line \"Decisions\" matches no outline line"
+ ],
+ "mismatches": [],
+ "lines_without_class": [
+  "Who we deal with (agents)",
+  "What we work with (resources)",
+  "What has been promised (commitments)",
+  "What happened (events)"
+ ],
+ "usable": true,
+ "note": "discovery-6 downstream: one-1 with each class taking the populate mark the agent stated, because no class named an outline line the code could match"
+}

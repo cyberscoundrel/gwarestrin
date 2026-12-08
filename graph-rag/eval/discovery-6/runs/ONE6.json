@@ -1,0 +1,667 @@
+{
+ "rows": [
+  {
+   "mixed_machine": [],
+   "ungrounded": [
+    "Company",
+    "Material"
+   ],
+   "tree": "one-1",
+   "usable": true,
+   "classes": 15,
+   "low": {
+    "temporary worker": "absent",
+    "storage place": "absent",
+    "department": "absent",
+    "customer's own PO": "absent",
+    "supply / coolant": "absent"
+   },
+   "own_kinds": [
+    "people",
+    "companies",
+    "stations",
+    "equipment",
+    "material",
+    "jobs",
+    "customer_orders",
+    "purchases",
+    "work_done"
+   ],
+   "mixed": [],
+   "mixed_order": [],
+   "record_named": [
+    "Time punch"
+   ],
+   "mirrors": [
+    "Customer [customer]",
+    "Vendor [vendor]",
+    "Work center [work_center]",
+    "Raw stock [material]",
+    "Finished part [material]",
+    "Sales order [sales_order]",
+    "Purchase order [purchase_order]",
+    "Job operation [job_operation]",
+    "Time punch [time_punch]"
+   ],
+   "clutter": [
+    "Raw stock",
+    "Finished part"
+   ],
+   "siblings_sharing_a_table": [
+    "Raw stock and Finished part on material"
+   ],
+   "tx_populate": [],
+   "names": [
+    "Person",
+    "Company",
+    "Customer",
+    "Vendor",
+    "Work center",
+    "Equipment",
+    "Material",
+    "Raw stock",
+    "Finished part",
+    "Job",
+    "Sales order",
+    "Purchase order",
+    "Job operation",
+    "Time punch",
+    "Problem"
+   ],
+   "set": "one",
+   "retried": false,
+   "load": {
+    "requests": 5,
+    "input": 31776,
+    "output": 18435,
+    "reasoning": 16091,
+    "cost": 0.0050529115,
+    "finishes": [
+     "tool_calls",
+     "tool_calls",
+     "tool_calls",
+     "tool_calls",
+     "stop"
+    ],
+    "largest_output": 14906,
+    "seconds": 131,
+    "turns": 5,
+    "reads": 30,
+    "stopped": null,
+    "finish": "stop"
+   }
+  },
+  {
+   "mixed_machine": [],
+   "ungrounded": [
+    "problem"
+   ],
+   "tree": "one-2",
+   "usable": true,
+   "classes": 19,
+   "low": {
+    "temporary worker": "absent",
+    "storage place": "absent",
+    "department": "absent",
+    "customer's own PO": "absent",
+    "supply / coolant": "absent"
+   },
+   "own_kinds": [
+    "people",
+    "companies",
+    "stations",
+    "equipment",
+    "material",
+    "jobs",
+    "customer_orders",
+    "purchases",
+    "maintenance",
+    "work_done",
+    "problems"
+   ],
+   "mixed": [],
+   "mixed_order": [],
+   "record_named": [
+    "time_punch"
+   ],
+   "mirrors": [
+    "employee [employee]",
+    "customer [customer]",
+    "vendor [vendor]",
+    "work_center [work_center]",
+    "raw_stock [material]",
+    "finished_part [material]",
+    "sales_order [sales_order]",
+    "purchase_order [purchase_order]",
+    "job_operation [job_operation]",
+    "time_punch [time_punch]",
+    "maintenance [maintenance]"
+   ],
+   "clutter": [],
+   "siblings_sharing_a_table": [
+    "raw_stock and finished_part on material (both filtered)"
+   ],
+   "tx_populate": [],
+   "names": [
+    "agent",
+    "commitment",
+    "event",
+    "resource",
+    "employee",
+    "customer",
+    "vendor",
+    "work_center",
+    "equipment",
+    "material",
+    "raw_stock",
+    "finished_part",
+    "sales_order",
+    "purchase_order",
+    "job",
+    "job_operation",
+    "time_punch",
+    "maintenance",
+    "problem"
+   ],
+   "set": "one",
+   "retried": false,
+   "load": {
+    "requests": 6,
+    "input": 32385,
+    "output": 14338,
+    "reasoning": 11996,
+    "cost": 0.004174886,
+    "finishes": [
+     "tool_calls",
+     "tool_calls",
+     "tool_calls",
+     "tool_calls",
+     "tool_calls",
+     "stop"
+    ],
+    "largest_output": 13398,
+    "seconds": 175,
+    "turns": 6,
+    "reads": 22,
+    "stopped": null,
+    "finish": "stop"
+   }
+  },
+  {
+   "mixed_machine": [],
+   "ungrounded": [
+    "company",
+    "person",
+    "order",
+    "problem",
+    "material"
+   ],
+   "tree": "one-3",
+   "usable": true,
+   "classes": 22,
+   "low": {
+    "temporary worker": "absent",
+    "storage place": "absent",
+    "department": "absent",
+    "customer's own PO": "absent",
+    "supply / coolant": "absent"
+   },
+   "own_kinds": [
+    "people",
+    "companies",
+    "stations",
+    "equipment",
+    "material",
+    "jobs",
+    "customer_orders",
+    "purchases",
+    "maintenance",
+    "work_done",
+    "problems"
+   ],
+   "mixed": [],
+   "mixed_order": [],
+   "record_named": [
+    "time_punch"
+   ],
+   "mirrors": [
+    "customer [customer]",
+    "vendor [vendor]",
+    "employee [employee]",
+    "sales_order [sales_order]",
+    "purchase_order [purchase_order]",
+    "job_operation [job_operation]",
+    "time_punch [time_punch]",
+    "maintenance [maintenance]",
+    "work_center [work_center]",
+    "raw_material [material]"
+   ],
+   "clutter": [],
+   "siblings_sharing_a_table": [
+    "raw_material and part on material (both filtered)"
+   ],
+   "tx_populate": [],
+   "names": [
+    "agent",
+    "commitment",
+    "event",
+    "resource",
+    "company",
+    "customer",
+    "vendor",
+    "person",
+    "employee",
+    "order",
+    "sales_order",
+    "purchase_order",
+    "job",
+    "job_operation",
+    "time_punch",
+    "problem",
+    "maintenance",
+    "work_center",
+    "equipment",
+    "material",
+    "raw_material",
+    "part"
+   ],
+   "set": "one",
+   "retried": false,
+   "load": {
+    "requests": 4,
+    "input": 17562,
+    "output": 10124,
+    "reasoning": 7919,
+    "cost": 0.002598308,
+    "finishes": [
+     "tool_calls",
+     "tool_calls",
+     "tool_calls",
+     "stop"
+    ],
+    "largest_output": 9583,
+    "seconds": 60,
+    "turns": 4,
+    "reads": 18,
+    "stopped": null,
+    "finish": "stop"
+   }
+  },
+  {
+   "mixed_machine": [],
+   "ungrounded": [
+    "Material"
+   ],
+   "tree": "one-4",
+   "usable": true,
+   "classes": 19,
+   "low": {
+    "temporary worker": "absent",
+    "storage place": "absent",
+    "department": "absent",
+    "customer's own PO": "absent",
+    "supply / coolant": "absent"
+   },
+   "own_kinds": [
+    "people",
+    "companies",
+    "stations",
+    "equipment",
+    "material",
+    "jobs",
+    "customer_orders",
+    "purchases",
+    "maintenance",
+    "work_done"
+   ],
+   "mixed": [],
+   "mixed_order": [],
+   "record_named": [],
+   "mirrors": [
+    "Customer [customer]",
+    "Vendor [vendor]",
+    "Employee [employee]",
+    "Work center [work_center]",
+    "Raw stock [material]",
+    "Finished part [material]",
+    "Sales order [sales_order]",
+    "Purchase order [purchase_order]",
+    "Job operation [job_operation]",
+    "Work session [time_punch]",
+    "Maintenance work [maintenance]"
+   ],
+   "clutter": [
+    "Raw stock",
+    "Finished part"
+   ],
+   "siblings_sharing_a_table": [
+    "Raw stock and Finished part on material (both filtered)"
+   ],
+   "tx_populate": [],
+   "names": [
+    "agent",
+    "commitment",
+    "event",
+    "resource",
+    "Customer",
+    "Vendor",
+    "Employee",
+    "Work center",
+    "Equipment",
+    "Material",
+    "Raw stock",
+    "Finished part",
+    "Sales order",
+    "Purchase order",
+    "Job",
+    "Job operation",
+    "Work session",
+    "Maintenance work",
+    "Problem"
+   ],
+   "set": "one",
+   "retried": false,
+   "load": {
+    "requests": 5,
+    "input": 39094,
+    "output": 11475,
+    "reasoning": 8750,
+    "cost": 0.003963974,
+    "finishes": [
+     "tool_calls",
+     "tool_calls",
+     "tool_calls",
+     "tool_calls",
+     "stop"
+    ],
+    "largest_output": 8127,
+    "seconds": 129,
+    "turns": 5,
+    "reads": 30,
+    "stopped": null,
+    "finish": "stop"
+   }
+  },
+  {
+   "mixed_machine": [],
+   "ungrounded": [
+    "organization",
+    "material",
+    "problem"
+   ],
+   "tree": "one-5",
+   "usable": true,
+   "classes": 20,
+   "low": {
+    "temporary worker": "absent",
+    "storage place": "absent",
+    "department": "absent",
+    "customer's own PO": "absent",
+    "supply / coolant": "absent"
+   },
+   "own_kinds": [
+    "people",
+    "companies",
+    "stations",
+    "equipment",
+    "material",
+    "jobs",
+    "customer_orders",
+    "purchases",
+    "maintenance",
+    "work_done",
+    "problems"
+   ],
+   "mixed": [],
+   "mixed_order": [],
+   "record_named": [
+    "time_punch"
+   ],
+   "mirrors": [
+    "customer [customer]",
+    "vendor [vendor]",
+    "work_center [work_center]",
+    "raw_material [material]",
+    "sales_order [sales_order]",
+    "operation [job_operation]",
+    "purchase_order [purchase_order]",
+    "time_punch [time_punch]",
+    "maintenance [maintenance]"
+   ],
+   "clutter": [],
+   "siblings_sharing_a_table": [
+    "raw_material and part on material (both filtered)"
+   ],
+   "tx_populate": [],
+   "names": [
+    "agent",
+    "commitment",
+    "event",
+    "resource",
+    "person",
+    "organization",
+    "customer",
+    "vendor",
+    "work_center",
+    "equipment",
+    "material",
+    "raw_material",
+    "part",
+    "sales_order",
+    "job",
+    "operation",
+    "purchase_order",
+    "time_punch",
+    "problem",
+    "maintenance"
+   ],
+   "set": "one",
+   "retried": false,
+   "load": {
+    "requests": 5,
+    "input": 26884,
+    "output": 16772,
+    "reasoning": 14403,
+    "cost": 0.004252013,
+    "finishes": [
+     "tool_calls",
+     "tool_calls",
+     "tool_calls",
+     "tool_calls",
+     "stop"
+    ],
+    "largest_output": 16237,
+    "seconds": 221,
+    "turns": 5,
+    "reads": 15,
+    "stopped": null,
+    "finish": "stop"
+   }
+  }
+ ],
+ "inputs": [
+  {
+   "mixed_machine": [],
+   "ungrounded": [],
+   "tree": "merge-D1-1",
+   "usable": true,
+   "classes": 22,
+   "low": {
+    "temporary worker": "class (no source): temporary worker",
+    "storage place": "class (no source): storage place",
+    "department": "class (no source): department",
+    "customer's own PO": "class (no source): customer purchase order",
+    "supply / coolant": "proposal"
+   },
+   "own_kinds": [
+    "people",
+    "companies",
+    "stations",
+    "equipment",
+    "material",
+    "jobs",
+    "customer_orders",
+    "purchases",
+    "work_done"
+   ],
+   "mixed": [
+    "order (sales_order + purchase_order)"
+   ],
+   "mixed_order": [
+    "order"
+   ],
+   "record_named": [
+    "customer purchase order"
+   ],
+   "mirrors": [
+    "employee [employee]",
+    "customer [customer]",
+    "vendor [vendor]",
+    "work center [work_center]",
+    "sales order [sales_order]",
+    "purchase order [purchase_order]",
+    "certified job [job]",
+    "job step [job_operation]"
+   ],
+   "clutter": [
+    "certified job"
+   ],
+   "siblings_sharing_a_table": [
+    "material and part on material (both filtered)"
+   ],
+   "tx_populate": [],
+   "names": [
+    "decision",
+    "person",
+    "employee",
+    "temporary worker",
+    "company",
+    "customer",
+    "vendor",
+    "department",
+    "work center",
+    "equipment",
+    "material",
+    "part",
+    "storage place",
+    "order",
+    "sales order",
+    "purchase order",
+    "customer purchase order",
+    "production job",
+    "certified job",
+    "job step",
+    "work done",
+    "problem"
+   ],
+   "no_pass": [],
+   "no_valid_clue": [],
+   "bad_ids": [],
+   "neither": [],
+   "unverified_only": [],
+   "set": "discovery-5"
+  },
+  {
+   "mixed_machine": [],
+   "ungrounded": [],
+   "tree": "baseline (b)",
+   "usable": true,
+   "classes": 23,
+   "low": {
+    "temporary worker": "class (no source): Temporary worker",
+    "storage place": "class (no source): storage place",
+    "department": "class (no source): department",
+    "customer's own PO": "class (no source): customer purchase order",
+    "supply / coolant": "class (no source): supply"
+   },
+   "own_kinds": [
+    "people",
+    "companies",
+    "stations",
+    "equipment",
+    "material",
+    "jobs",
+    "customer_orders",
+    "purchases",
+    "maintenance",
+    "work_done",
+    "problems"
+   ],
+   "mixed": [
+    "order (sales_order + purchase_order)"
+   ],
+   "mixed_order": [
+    "order"
+   ],
+   "record_named": [
+    "customer purchase order",
+    "maintenance ticket"
+   ],
+   "mirrors": [
+    "employee [employee]",
+    "customer [customer]",
+    "vendor [vendor]",
+    "work center [work_center]",
+    "job step [job_operation]",
+    "sales order [sales_order]",
+    "purchase order [purchase_order]",
+    "work session [time_punch]",
+    "maintenance ticket [maintenance]"
+   ],
+   "clutter": [],
+   "siblings_sharing_a_table": [
+    "material and part on material (both filtered)"
+   ],
+   "tx_populate": [],
+   "names": [
+    "decision",
+    "person",
+    "employee",
+    "company",
+    "customer",
+    "vendor",
+    "department",
+    "work center",
+    "equipment",
+    "material",
+    "part",
+    "production job",
+    "job step",
+    "order",
+    "sales order",
+    "purchase order",
+    "customer purchase order",
+    "work session",
+    "maintenance ticket",
+    "Temporary worker",
+    "supply",
+    "storage place",
+    "problem"
+   ],
+   "set": "discovery-5"
+  }
+ ],
+ "agreement": {
+  "one": {
+   "repeats": 5,
+   "in_4_or_5": [
+    "Customer (5)",
+    "Vendor (5)",
+    "Work center (5)",
+    "Equipment (5)",
+    "Material (5)",
+    "Job (5)",
+    "Sales order (5)",
+    "Purchase order (5)",
+    "Job operation (4)",
+    "Time punch (4)",
+    "Problem (5)",
+    "agent (4)",
+    "commitment (4)",
+    "event (4)",
+    "resource (4)"
+   ],
+   "in_some": 28
+  }
+ }
+}
