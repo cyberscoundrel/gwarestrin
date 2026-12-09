@@ -1,0 +1,42 @@
+[
+ {
+  "before": "A node is an instance of its deepest class only, never also of a class above it.",
+  "after": "A node can be an instance of several classes, but never of a class together with a class above it."
+ },
+ {
+  "before": "You may add the note's spelling to it with graph_update_instance.",
+  "after": "You may add the note's spelling to it with graph_update_instance. If the note shows it is also a member of another candidate class, add that class with graph_add_class."
+ },
+ {
+  "before": "When you have looked and the member is not there, make the node with graph_new_instance; do not link the section to a class instead.",
+  "after": "When you have looked and the member is not there, make the node with graph_new_instance."
+ },
+ {
+  "before": "Make it with graph_new_instance: its name exactly as the note writes it, and that class, the deepest that fits (more than one only when it truly belongs to classes on different branches).",
+  "after": "Make it with graph_new_instance: its name exactly as the note writes it, and every candidate class it is a member of (two subclasses of one parent too; never a class together with a class above it)."
+ },
+ {
+  "before": "3. If the note is about a class as a whole and no single member of it, link the section to the class.",
+  "after": "3. In addition, link the section to every candidate class the note says something about as a kind, with graph_link and the class name. When the note states a relationship or dependency to a kind and not to one member, state it with graph_relate with the class name at that end; use \"this note\" as the other end when the note itself, not one of its members, stands in that relationship."
+ },
+ {
+  "before": "\"Make a new node, an instance of the deepest candidate class that fits, and link the section to it.\"",
+  "after": "\"Make a new node, an instance of every candidate class it is a member of, and link the section to it.\""
+ },
+ {
+  "before": "\"The deepest class from CANDIDATE CLASSES that fits. More than one only for classes on different branches; never a class together with a class above it.\"",
+  "after": "\"Every class from CANDIDATE CLASSES it is a member of (two subclasses of one parent are fine); never a class together with a class above it.\""
+ },
+ {
+  "before": "\"State how two instances are related, as this note states it.\",",
+  "after": "\"State how two things are related, as this note states it: two instances, an instance and a class, or this note and a class.\","
+ },
+ {
+  "before": "      a: { type: \"string\", description: \"The id of one instance.\" },\n      b: { type: \"string\", description: \"The id of the other instance.\" },",
+  "after": "      a: { type: \"string\", description: 'An instance id, a class name from CANDIDATE CLASSES, or \"this note\".' },\n      b: { type: \"string\", description: 'An instance id, a class name from CANDIDATE CLASSES, or \"this note\".' },"
+ },
+ {
+  "before": "(none)",
+  "after": "tool graph_add_class (instance, class)"
+ }
+]

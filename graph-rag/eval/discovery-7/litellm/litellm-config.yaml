@@ -1,0 +1,73 @@
+# LiteLLM gateway — one OpenAI-compatible entry point (chat + embeddings)
+# for local backends and hosted providers.
+#
+# Deploy: copy to ~/gwarestrin/litellm-config/litellm-config.yaml on the
+# deploy host (600 perms; dir is gitignored — same pattern as dab-config).
+# Secrets come from the compose environment:
+#   LITELLM_MASTER_KEY  — deploy convention: same value as LOCAL_INFERENCE_API_KEY,
+#                         so existing clients pass LiteLLM's key check unchanged,
+#                         and upstream llama.cpp accepts it too
+#   OPENROUTER_API_KEY  — used by openrouter/* models
+# Docs: docs/RUNBOOK.md "LiteLLM gateway"
+
+model_list:
+  # local llama.cpp (inference box). The full-gguf-path alias matches the
+  # modelId agents already carry in providers.json — zero client churn.
+  - model_name: /media/cyber/models0/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/snapshots/4ca720788d1e01f1bff70c033e0d0028fd02e502/Qwen3.8-27B-UD-Q8_K_XL.gguf
+    litellm_params:
+      model: openai/Qwen3.8-27B-UD-Q8_K_XL.gguf   # llama.cpp serves one model; field passes through
+      api_base: http://100.96.0.9:8080/v1
+      api_key: os.environ/LITELLM_MASTER_KEY
+
+  # hosted embeddings via OpenRouter. CONVENTION: embedding models MUST be
+  # aliased `embed-*` — gwarestrin's autoDiscover filters `embed-*` out of
+  # chat model pickers (LiteLLM's /models carries no modality metadata).
+  # semantic grading for graph-rag (who may see a new knowledge-graph entry).
+  # The entry's text is sent to this model: point it at a local model for
+  # real organizational data; a free hosted model is fine for test data.
+  - model_name: grader
+    litellm_params:
+      model: openrouter/nvidia/nemotron-3-super-120b-a12b:free
+      api_key: os.environ/OPENROUTER_API_KEY
+  - model_name: embed-minilm
+    litellm_params:
+      model: openrouter/sentence-transformers/all-minilm-l6-v2
+      api_key: os.environ/OPENROUTER_API_KEY
+
+  # agents for the real-model evaluation (graph-rag/eval/run.sh names these aliases in a setup).
+  # DeepSeek V4 Flash: its exact OpenRouter id, checked against openrouter.ai/api/v1/models on 2026-11-10
+  # (OpenRouter also lists deepseek-v4-flash-0731, ~deepseek/deepseek-v4-flash-latest and deepseek-v4.1-flash).
+  - model_name: deepseek-v4-flash
+    litellm_params:
+      model: openrouter/deepseek/deepseek-v4-flash
+      api_key: os.environ/OPENROUTER_API_KEY
+  # Nemotron 3.5 Lightning, the paid endpoint (not :free), by its exact OpenRouter id (listed 2026-11-11, four
+  # providers). Setup B of the evaluation.
+  - model_name: nemotron-3.5-lightning
+    litellm_params:
+      model: openrouter/nvidia/nemotron-3.5-lightning
+      api_key: os.environ/OPENROUTER_API_KEY
+  # GLM 5.3 Flash by its exact OpenRouter id (listed 2026-11-11; not the FlashX, FlashX Legal or :batch variants).
+  # Setup C of the evaluation. OpenInference is excluded from the routing (OpenRouter's provider ignore list): in C-2
+  # it served 61 record_verdict calls and 54 came back with the model's own tool-call markup (</arg_key>) inside an
+  # argument name; every other provider together served 37 and 3 leaked. It was also C-1's slow provider. Every
+  # other provider OpenRouter lists for this model stays allowed (41 endpoints on 2026-11-12; I-56 names them).
+  # recovery-2 (this test's own lane only): no request timeout that would cut a long request (litellm's default
+  # request_timeout is 6000 s), and Darkbloom also ignored: OpenRouter lists it for this model with a 32768-token
+  # context and a 29491-token output ceiling, a cap by another name. Every other endpoint lists 131072 or more.
+  - model_name: glm-5.3-flash
+    litellm_params:
+      model: openrouter/z-ai/glm-5.3-flash
+      api_key: os.environ/OPENROUTER_API_KEY
+      timeout: 86400
+      stream_timeout: 86400
+      extra_body:
+        provider:
+          ignore: ["OpenInference", "Darkbloom"]
+
+litellm_settings:
+  request_timeout: 86400   # recovery-2: no request timeout short of a day
+  drop_params: true   # tolerate client params a backend doesn't support
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
