@@ -1,0 +1,1891 @@
+{
+ "runs": {
+  "outline-2-nh": {
+   "outline": "full",
+   "stay": "off (baseline)",
+   "tree": "../discovery-2/out/tree-2.json",
+   "had": {
+    "right": 10,
+    "ancestor": 0,
+    "wrong": 2
+   },
+   "lacked": {
+    "right": 0,
+    "ancestor": 0,
+    "wrong": 0
+   },
+   "unlabelled": 49,
+   "wrong_list": [
+    "\"CNC 2 spindle bearing\" (maintenance) under Problem",
+    "\"Brightline price hold\" (decisions) under commitment"
+   ],
+   "ancestor_list": [],
+   "per_kind": {
+    "people": {
+     "outline_has": true,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "companies": {
+     "outline_has": true,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "stations": {
+     "outline_has": true,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "equipment": {
+     "outline_has": true,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "material": {
+     "outline_has": true,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "jobs": {
+     "outline_has": true,
+     "tree_has": true,
+     "right": 5,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "customer_orders": {
+     "outline_has": true,
+     "tree_has": true,
+     "right": 1,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "purchases": {
+     "outline_has": true,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "maintenance": {
+     "outline_has": true,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 1
+    },
+    "work_done": {
+     "outline_has": true,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "problems": {
+     "outline_has": true,
+     "tree_has": true,
+     "right": 3,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "decisions": {
+     "outline_has": true,
+     "tree_has": true,
+     "right": 1,
+     "ancestor": 0,
+     "wrong": 1
+    }
+   },
+   "explored": {
+    "right": 46,
+    "ancestor": 0,
+    "wrong": 0,
+    "unlabelled": 0
+   },
+   "nodes": [
+    {
+     "id": "i56",
+     "name": "3260356",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "Job",
+     "position": "right"
+    },
+    {
+     "id": "i62",
+     "name": "3260372",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "Job",
+     "position": "right"
+    },
+    {
+     "id": "i65",
+     "name": "3260357",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "Job",
+     "position": "right"
+    },
+    {
+     "id": "i74",
+     "name": "CNC 2 spindle bearing",
+     "kind": "maintenance",
+     "by": "name label",
+     "class": "Problem",
+     "position": "wrong"
+    },
+    {
+     "id": "i80",
+     "name": "Exatron burr problem",
+     "kind": "problems",
+     "by": "recurring names",
+     "class": "Problem",
+     "position": "right"
+    },
+    {
+     "id": "i82",
+     "name": "3260410",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "Job",
+     "position": "right"
+    },
+    {
+     "id": "i83",
+     "name": "Brightline price hold",
+     "kind": "decisions",
+     "by": "recurring names",
+     "class": "commitment",
+     "position": "wrong"
+    },
+    {
+     "id": "i89",
+     "name": "3260455",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "Job",
+     "position": "right"
+    },
+    {
+     "id": "i90",
+     "name": "Brightline's PO",
+     "kind": "customer_orders",
+     "by": "name label",
+     "class": "Customer order",
+     "position": "right"
+    },
+    {
+     "id": "i92",
+     "name": "tomas injury",
+     "kind": "problems",
+     "by": "recurring names",
+     "class": "Problem",
+     "position": "right"
+    },
+    {
+     "id": "i93",
+     "name": "exatron price increase",
+     "kind": "decisions",
+     "by": "recurring names",
+     "class": "Decisions",
+     "position": "right"
+    },
+    {
+     "id": "i107",
+     "name": "Diep lifting limit",
+     "kind": "problems",
+     "by": "recurring names",
+     "class": "Problem",
+     "position": "right"
+    }
+   ]
+  },
+  "outline-3-nh": {
+   "outline": "full",
+   "stay": "off (baseline)",
+   "tree": "../discovery-2/out/tree-3.json",
+   "had": {
+    "right": 9,
+    "ancestor": 0,
+    "wrong": 2
+   },
+   "lacked": {
+    "right": 0,
+    "ancestor": 0,
+    "wrong": 0
+   },
+   "unlabelled": 54,
+   "wrong_list": [
+    "\"Brightline price hold\" (decisions) under commitment",
+    "\"diep lifting limit\" (problems) under decision"
+   ],
+   "ancestor_list": [],
+   "per_kind": {
+    "people": {
+     "outline_has": true,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "companies": {
+     "outline_has": true,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "stations": {
+     "outline_has": true,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "equipment": {
+     "outline_has": true,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "material": {
+     "outline_has": true,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "jobs": {
+     "outline_has": true,
+     "tree_has": true,
+     "right": 5,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "customer_orders": {
+     "outline_has": true,
+     "tree_has": true,
+     "right": 1,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "purchases": {
+     "outline_has": true,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "maintenance": {
+     "outline_has": true,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "work_done": {
+     "outline_has": true,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "problems": {
+     "outline_has": true,
+     "tree_has": true,
+     "right": 2,
+     "ancestor": 0,
+     "wrong": 1
+    },
+    "decisions": {
+     "outline_has": true,
+     "tree_has": true,
+     "right": 1,
+     "ancestor": 0,
+     "wrong": 1
+    }
+   },
+   "explored": {
+    "right": 47,
+    "ancestor": 0,
+    "wrong": 0,
+    "unlabelled": 0
+   },
+   "nodes": [
+    {
+     "id": "i56",
+     "name": "job 3260356",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "Jobs",
+     "position": "right"
+    },
+    {
+     "id": "i60",
+     "name": "job 3260372",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "Jobs",
+     "position": "right"
+    },
+    {
+     "id": "i66",
+     "name": "job 3260357",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "Jobs",
+     "position": "right"
+    },
+    {
+     "id": "i86",
+     "name": "Exatron burr problem",
+     "kind": "problems",
+     "by": "recurring names",
+     "class": "Problems",
+     "position": "right"
+    },
+    {
+     "id": "i87",
+     "name": "job 3260410",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "Jobs",
+     "position": "right"
+    },
+    {
+     "id": "i88",
+     "name": "Brightline price hold",
+     "kind": "decisions",
+     "by": "recurring names",
+     "class": "commitment",
+     "position": "wrong"
+    },
+    {
+     "id": "i94",
+     "name": "Brightline's PO",
+     "kind": "customer_orders",
+     "by": "name label",
+     "class": "Customer orders",
+     "position": "right"
+    },
+    {
+     "id": "i95",
+     "name": "job 3260455",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "Jobs",
+     "position": "right"
+    },
+    {
+     "id": "i97",
+     "name": "tomas injury",
+     "kind": "problems",
+     "by": "recurring names",
+     "class": "Problems",
+     "position": "right"
+    },
+    {
+     "id": "i98",
+     "name": "exatron price increase",
+     "kind": "decisions",
+     "by": "recurring names",
+     "class": "Decisions",
+     "position": "right"
+    },
+    {
+     "id": "i112",
+     "name": "diep lifting limit",
+     "kind": "problems",
+     "by": "recurring names",
+     "class": "decision",
+     "position": "wrong"
+    }
+   ]
+  },
+  "bare-off-1": {
+   "outline": "bare",
+   "stay": "off (discovery-3)",
+   "tree": "../discovery-3/out/bare/tree-1.json",
+   "had": {
+    "right": 0,
+    "ancestor": 0,
+    "wrong": 0
+   },
+   "lacked": {
+    "right": 0,
+    "ancestor": 9,
+    "wrong": 1
+   },
+   "unlabelled": 47,
+   "wrong_list": [
+    "\"Brightline price hold\" (decisions) under commitment"
+   ],
+   "ancestor_list": [
+    "\"3260356\" (jobs) under customer order",
+    "\"Inspection\" (stations) under machine",
+    "\"3260372\" (jobs) under customer order",
+    "\"3260357\" (jobs) under customer order",
+    "\"CNC 2 warm-up problem\" (maintenance) under problem",
+    "\"3260410\" (jobs) under customer order",
+    "\"3260455\" (jobs) under customer order",
+    "\"tomas injury\" (problems) under event",
+    "\"deburr bench\" (stations) under machine"
+   ],
+   "per_kind": {
+    "people": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "companies": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "stations": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 2,
+     "wrong": 0
+    },
+    "equipment": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "material": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "jobs": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 5,
+     "wrong": 0
+    },
+    "customer_orders": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "purchases": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "maintenance": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 0
+    },
+    "work_done": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "problems": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 0
+    },
+    "decisions": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 1
+    }
+   },
+   "explored": {
+    "right": 33,
+    "ancestor": 10,
+    "wrong": 0,
+    "unlabelled": 0
+   },
+   "nodes": [
+    {
+     "id": "i53",
+     "name": "3260356",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "customer order",
+     "position": "ancestor"
+    },
+    {
+     "id": "i54",
+     "name": "Inspection",
+     "kind": "stations",
+     "by": "name label (several rows of one table)",
+     "class": "machine",
+     "position": "ancestor"
+    },
+    {
+     "id": "i58",
+     "name": "3260372",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "customer order",
+     "position": "ancestor"
+    },
+    {
+     "id": "i61",
+     "name": "3260357",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "customer order",
+     "position": "ancestor"
+    },
+    {
+     "id": "i67",
+     "name": "CNC 2 warm-up problem",
+     "kind": "maintenance",
+     "by": "name label",
+     "class": "problem",
+     "position": "ancestor"
+    },
+    {
+     "id": "i76",
+     "name": "3260410",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "customer order",
+     "position": "ancestor"
+    },
+    {
+     "id": "i77",
+     "name": "Brightline price hold",
+     "kind": "decisions",
+     "by": "recurring names",
+     "class": "commitment",
+     "position": "wrong"
+    },
+    {
+     "id": "i83",
+     "name": "3260455",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "customer order",
+     "position": "ancestor"
+    },
+    {
+     "id": "i85",
+     "name": "tomas injury",
+     "kind": "problems",
+     "by": "recurring names",
+     "class": "event",
+     "position": "ancestor"
+    },
+    {
+     "id": "i86",
+     "name": "deburr bench",
+     "kind": "stations",
+     "by": "name label",
+     "class": "machine",
+     "position": "ancestor"
+    }
+   ]
+  },
+  "bare-off-2": {
+   "outline": "bare",
+   "stay": "off (discovery-3)",
+   "tree": "../discovery-3/out/bare/tree-1.json",
+   "had": {
+    "right": 0,
+    "ancestor": 0,
+    "wrong": 0
+   },
+   "lacked": {
+    "right": 0,
+    "ancestor": 11,
+    "wrong": 1
+   },
+   "unlabelled": 45,
+   "wrong_list": [
+    "\"brightline price hold\" (decisions) under commitment"
+   ],
+   "ancestor_list": [
+    "\"3260356\" (jobs) under customer order",
+    "\"inspect-\" (stations) under machine",
+    "\"3260372\" (jobs) under customer order",
+    "\"3260357\" (jobs) under customer order",
+    "\"CNC 2 warm-up problem\" (maintenance) under problem",
+    "\"Exatron burr problem\" (problems) under problem",
+    "\"3260410\" (jobs) under customer order",
+    "\"3260455\" (jobs) under customer order",
+    "\"tomas injury\" (problems) under event",
+    "\"deburr bench\" (stations) under machine",
+    "\"exatron price increase\" (decisions) under decision"
+   ],
+   "per_kind": {
+    "people": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "companies": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "stations": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 2,
+     "wrong": 0
+    },
+    "equipment": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "material": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "jobs": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 5,
+     "wrong": 0
+    },
+    "customer_orders": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "purchases": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "maintenance": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 0
+    },
+    "work_done": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "problems": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 2,
+     "wrong": 0
+    },
+    "decisions": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 1
+    }
+   },
+   "explored": {
+    "right": 33,
+    "ancestor": 10,
+    "wrong": 0,
+    "unlabelled": 0
+   },
+   "nodes": [
+    {
+     "id": "i52",
+     "name": "3260356",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "customer order",
+     "position": "ancestor"
+    },
+    {
+     "id": "i53",
+     "name": "inspect-",
+     "kind": "stations",
+     "by": "name label",
+     "class": "machine",
+     "position": "ancestor"
+    },
+    {
+     "id": "i58",
+     "name": "3260372",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "customer order",
+     "position": "ancestor"
+    },
+    {
+     "id": "i61",
+     "name": "3260357",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "customer order",
+     "position": "ancestor"
+    },
+    {
+     "id": "i68",
+     "name": "CNC 2 warm-up problem",
+     "kind": "maintenance",
+     "by": "name label",
+     "class": "problem",
+     "position": "ancestor"
+    },
+    {
+     "id": "i74",
+     "name": "Exatron burr problem",
+     "kind": "problems",
+     "by": "recurring names",
+     "class": "problem",
+     "position": "ancestor"
+    },
+    {
+     "id": "i76",
+     "name": "3260410",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "customer order",
+     "position": "ancestor"
+    },
+    {
+     "id": "i77",
+     "name": "brightline price hold",
+     "kind": "decisions",
+     "by": "recurring names",
+     "class": "commitment",
+     "position": "wrong"
+    },
+    {
+     "id": "i83",
+     "name": "3260455",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "customer order",
+     "position": "ancestor"
+    },
+    {
+     "id": "i86",
+     "name": "tomas injury",
+     "kind": "problems",
+     "by": "recurring names",
+     "class": "event",
+     "position": "ancestor"
+    },
+    {
+     "id": "i87",
+     "name": "deburr bench",
+     "kind": "stations",
+     "by": "name label",
+     "class": "machine",
+     "position": "ancestor"
+    },
+    {
+     "id": "i88",
+     "name": "exatron price increase",
+     "kind": "decisions",
+     "by": "recurring names",
+     "class": "decision",
+     "position": "ancestor"
+    }
+   ]
+  },
+  "merged-1": {
+   "outline": "bare",
+   "stay": "off (merged tree)",
+   "tree": "../discovery-5/out/bare/tree-1.json",
+   "had": {
+    "right": 0,
+    "ancestor": 0,
+    "wrong": 0
+   },
+   "lacked": {
+    "right": 6,
+    "ancestor": 7,
+    "wrong": 1
+   },
+   "unlabelled": 56,
+   "wrong_list": [
+    "\"Brightline price hold\" (decisions) under commitment"
+   ],
+   "ancestor_list": [
+    "\"the dock\" (stations) under storage place",
+    "\"CNC 2 warm-up problem\" (maintenance) under problem",
+    "\"Exatron burr problem\" (problems) under problem",
+    "\"Brightline's PO\" (customer orders) under customer purchase order",
+    "\"tomas injury\" (problems) under event",
+    "\"exatron price increase\" (decisions) under decision",
+    "\"diep lifting limit\" (problems) under event"
+   ],
+   "per_kind": {
+    "people": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "companies": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "stations": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 0
+    },
+    "equipment": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 1,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "material": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "jobs": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 5,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "customer_orders": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 0
+    },
+    "purchases": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "maintenance": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 0
+    },
+    "work_done": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "problems": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 3,
+     "wrong": 0
+    },
+    "decisions": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 1
+    }
+   },
+   "explored": {
+    "right": 47,
+    "ancestor": 0,
+    "wrong": 0,
+    "unlabelled": 0
+   },
+   "nodes": [
+    {
+     "id": "i56",
+     "name": "Hyd-Mech blade",
+     "kind": "equipment",
+     "by": "name label",
+     "class": "equipment",
+     "position": "right"
+    },
+    {
+     "id": "i58",
+     "name": "3260356",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i64",
+     "name": "3260372",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "certified job",
+     "position": "right"
+    },
+    {
+     "id": "i68",
+     "name": "3260357",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i73",
+     "name": "the dock",
+     "kind": "stations",
+     "by": "name label",
+     "class": "storage place",
+     "position": "ancestor"
+    },
+    {
+     "id": "i78",
+     "name": "CNC 2 warm-up problem",
+     "kind": "maintenance",
+     "by": "name label",
+     "class": "problem",
+     "position": "ancestor"
+    },
+    {
+     "id": "i88",
+     "name": "Exatron burr problem",
+     "kind": "problems",
+     "by": "recurring names",
+     "class": "problem",
+     "position": "ancestor"
+    },
+    {
+     "id": "i89",
+     "name": "3260410",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i90",
+     "name": "Brightline price hold",
+     "kind": "decisions",
+     "by": "recurring names",
+     "class": "commitment",
+     "position": "wrong"
+    },
+    {
+     "id": "i97",
+     "name": "3260455",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i98",
+     "name": "Brightline's PO",
+     "kind": "customer_orders",
+     "by": "name label",
+     "class": "customer purchase order",
+     "position": "ancestor"
+    },
+    {
+     "id": "i101",
+     "name": "tomas injury",
+     "kind": "problems",
+     "by": "recurring names",
+     "class": "event",
+     "position": "ancestor"
+    },
+    {
+     "id": "i102",
+     "name": "exatron price increase",
+     "kind": "decisions",
+     "by": "recurring names",
+     "class": "decision",
+     "position": "ancestor"
+    },
+    {
+     "id": "i117",
+     "name": "diep lifting limit",
+     "kind": "problems",
+     "by": "recurring names",
+     "class": "event",
+     "position": "ancestor"
+    }
+   ]
+  },
+  "merged-2": {
+   "outline": "bare",
+   "stay": "off (merged tree)",
+   "tree": "../discovery-5/out/bare/tree-1.json",
+   "had": {
+    "right": 0,
+    "ancestor": 0,
+    "wrong": 0
+   },
+   "lacked": {
+    "right": 6,
+    "ancestor": 2,
+    "wrong": 1
+   },
+   "unlabelled": 59,
+   "wrong_list": [
+    "\"brightline price hold\" (decisions) under commitment"
+   ],
+   "ancestor_list": [
+    "\"CNC 2 warm-up problem\" (maintenance) under problem",
+    "\"Exatron burr problem\" (problems) under problem"
+   ],
+   "per_kind": {
+    "people": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "companies": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "stations": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "equipment": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 1,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "material": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "jobs": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 5,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "customer_orders": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "purchases": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "maintenance": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 0
+    },
+    "work_done": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "problems": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 0
+    },
+    "decisions": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 1
+    }
+   },
+   "explored": {
+    "right": 47,
+    "ancestor": 0,
+    "wrong": 0,
+    "unlabelled": 0
+   },
+   "nodes": [
+    {
+     "id": "i54",
+     "name": "Hyd-Mech blade",
+     "kind": "equipment",
+     "by": "name label",
+     "class": "equipment",
+     "position": "right"
+    },
+    {
+     "id": "i56",
+     "name": "3260356",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i61",
+     "name": "3260372",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "certified job",
+     "position": "right"
+    },
+    {
+     "id": "i66",
+     "name": "3260357",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i73",
+     "name": "CNC 2 warm-up problem",
+     "kind": "maintenance",
+     "by": "name label",
+     "class": "problem",
+     "position": "ancestor"
+    },
+    {
+     "id": "i85",
+     "name": "Exatron burr problem",
+     "kind": "problems",
+     "by": "recurring names",
+     "class": "problem",
+     "position": "ancestor"
+    },
+    {
+     "id": "i87",
+     "name": "3260410",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i88",
+     "name": "brightline price hold",
+     "kind": "decisions",
+     "by": "recurring names",
+     "class": "commitment",
+     "position": "wrong"
+    },
+    {
+     "id": "i95",
+     "name": "3260455",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "certified job",
+     "position": "right"
+    }
+   ]
+  },
+  "wide-1": {
+   "outline": "bare",
+   "stay": "off (wide worker)",
+   "tree": "out/bare/tree-1.json",
+   "had": {
+    "right": 0,
+    "ancestor": 0,
+    "wrong": 0
+   },
+   "lacked": {
+    "right": 6,
+    "ancestor": 3,
+    "wrong": 0
+   },
+   "unlabelled": 54,
+   "wrong_list": [],
+   "ancestor_list": [
+    "\"cnc 2 spindle bearing\" (maintenance) under problem",
+    "\"Exatron burr problem\" (problems) under problem",
+    "\"Brightline's PO\" (customer orders) under customer purchase order"
+   ],
+   "per_kind": {
+    "people": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "companies": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "stations": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "equipment": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 1,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "material": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "jobs": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 5,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "customer_orders": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 0
+    },
+    "purchases": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "maintenance": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 0
+    },
+    "work_done": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "problems": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 0
+    },
+    "decisions": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    }
+   },
+   "explored": {
+    "right": 47,
+    "ancestor": 0,
+    "wrong": 0,
+    "unlabelled": 0
+   },
+   "nodes": [
+    {
+     "id": "i54",
+     "name": "Hyd-Mech blade",
+     "kind": "equipment",
+     "by": "name label",
+     "class": "equipment",
+     "position": "right"
+    },
+    {
+     "id": "i56",
+     "name": "3260356",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i61",
+     "name": "3260372",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "certified job",
+     "position": "right"
+    },
+    {
+     "id": "i67",
+     "name": "3260357",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i75",
+     "name": "cnc 2 spindle bearing",
+     "kind": "maintenance",
+     "by": "name label",
+     "class": "problem",
+     "position": "ancestor"
+    },
+    {
+     "id": "i85",
+     "name": "Exatron burr problem",
+     "kind": "problems",
+     "by": "recurring names",
+     "class": "problem",
+     "position": "ancestor"
+    },
+    {
+     "id": "i87",
+     "name": "3260410",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i93",
+     "name": "Brightline's PO",
+     "kind": "customer_orders",
+     "by": "name label",
+     "class": "customer purchase order",
+     "position": "ancestor"
+    },
+    {
+     "id": "i94",
+     "name": "3260455",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    }
+   ]
+  },
+  "wide-2": {
+   "outline": "bare",
+   "stay": "off (wide worker)",
+   "tree": "out/bare/tree-1.json",
+   "had": {
+    "right": 0,
+    "ancestor": 0,
+    "wrong": 0
+   },
+   "lacked": {
+    "right": 5,
+    "ancestor": 3,
+    "wrong": 1
+   },
+   "unlabelled": 50,
+   "wrong_list": [
+    "\"Brightline price hold\" (decisions) under commitment"
+   ],
+   "ancestor_list": [
+    "\"Exatron burr problem\" (problems) under problem",
+    "\"Brightline's PO\" (customer orders) under customer purchase order",
+    "\"exatron price increase\" (decisions) under decision"
+   ],
+   "per_kind": {
+    "people": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "companies": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "stations": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "equipment": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "material": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "jobs": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 5,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "customer_orders": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 0
+    },
+    "purchases": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "maintenance": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "work_done": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "problems": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 0
+    },
+    "decisions": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 1
+    }
+   },
+   "explored": {
+    "right": 47,
+    "ancestor": 0,
+    "wrong": 0,
+    "unlabelled": 0
+   },
+   "nodes": [
+    {
+     "id": "i55",
+     "name": "3260356",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i60",
+     "name": "3260372",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "certified job",
+     "position": "right"
+    },
+    {
+     "id": "i64",
+     "name": "3260357",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i77",
+     "name": "Exatron burr problem",
+     "kind": "problems",
+     "by": "recurring names",
+     "class": "problem",
+     "position": "ancestor"
+    },
+    {
+     "id": "i78",
+     "name": "3260410",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i79",
+     "name": "Brightline price hold",
+     "kind": "decisions",
+     "by": "recurring names",
+     "class": "commitment",
+     "position": "wrong"
+    },
+    {
+     "id": "i86",
+     "name": "3260455",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i87",
+     "name": "Brightline's PO",
+     "kind": "customer_orders",
+     "by": "name label",
+     "class": "customer purchase order",
+     "position": "ancestor"
+    },
+    {
+     "id": "i92",
+     "name": "exatron price increase",
+     "kind": "decisions",
+     "by": "recurring names",
+     "class": "decision",
+     "position": "ancestor"
+    }
+   ]
+  }
+ },
+ "grounding": {
+  "bare-1": [
+   {
+    "name": "agent",
+    "parents": [],
+    "ground": "given",
+    "tables": []
+   },
+   {
+    "name": "commitment",
+    "parents": [],
+    "ground": "given",
+    "tables": []
+   },
+   {
+    "name": "event",
+    "parents": [],
+    "ground": "given",
+    "tables": []
+   },
+   {
+    "name": "resource",
+    "parents": [],
+    "ground": "given",
+    "tables": []
+   },
+   {
+    "name": "decision",
+    "parents": [
+     "event"
+    ],
+    "ground": "outline line \"What happened (events)\"",
+    "tables": []
+   },
+   {
+    "name": "action",
+    "parents": [
+     "event"
+    ],
+    "ground": "given",
+    "tables": []
+   },
+   {
+    "name": "person",
+    "parents": [
+     "agent"
+    ],
+    "ground": "outline line \"Who we deal with (agents)\"",
+    "tables": []
+   },
+   {
+    "name": "employee",
+    "parents": [
+     "person"
+    ],
+    "ground": "outline line \"Who we deal with (agents)\"",
+    "tables": [
+     "dbo_Employee"
+    ]
+   },
+   {
+    "name": "temporary worker",
+    "parents": [
+     "person"
+    ],
+    "ground": "outline line \"Who we deal with (agents)\"",
+    "tables": []
+   },
+   {
+    "name": "company",
+    "parents": [
+     "agent"
+    ],
+    "ground": "outline line \"Who we deal with (agents)\"",
+    "tables": [
+     "dbo_Customer",
+     "dbo_Vendor"
+    ]
+   },
+   {
+    "name": "customer",
+    "parents": [
+     "company"
+    ],
+    "ground": "outline line \"Who we deal with (agents)\"",
+    "tables": [
+     "dbo_Customer"
+    ]
+   },
+   {
+    "name": "vendor",
+    "parents": [
+     "company"
+    ],
+    "ground": "outline line \"Who we deal with (agents)\"",
+    "tables": [
+     "dbo_Vendor"
+    ]
+   },
+   {
+    "name": "department",
+    "parents": [
+     "agent"
+    ],
+    "ground": "outline line \"Who we deal with (agents)\"",
+    "tables": []
+   },
+   {
+    "name": "work center",
+    "parents": [
+     "resource"
+    ],
+    "ground": "outline line \"What we work with (resources)\"",
+    "tables": [
+     "dbo_Work_Center"
+    ]
+   },
+   {
+    "name": "equipment",
+    "parents": [
+     "resource"
+    ],
+    "ground": "outline line \"What we work with (resources)\"",
+    "tables": [
+     "dbo_Equipment"
+    ]
+   },
+   {
+    "name": "material",
+    "parents": [
+     "resource"
+    ],
+    "ground": "outline line \"What we work with (resources)\"",
+    "tables": [
+     "dbo_Material"
+    ]
+   },
+   {
+    "name": "part",
+    "parents": [
+     "resource"
+    ],
+    "ground": "outline line \"What we work with (resources)\"",
+    "tables": [
+     "dbo_Material"
+    ]
+   },
+   {
+    "name": "storage place",
+    "parents": [
+     "resource"
+    ],
+    "ground": "outline line \"What we work with (resources)\"",
+    "tables": []
+   },
+   {
+    "name": "order",
+    "parents": [
+     "commitment"
+    ],
+    "ground": "outline line \"What has been promised (commitments)\"",
+    "tables": [
+     "dbo_Sales_Order",
+     "dbo_Purchase_Order"
+    ]
+   },
+   {
+    "name": "sales order",
+    "parents": [
+     "order"
+    ],
+    "ground": "outline line \"What has been promised (commitments)\"",
+    "tables": [
+     "dbo_Sales_Order"
+    ]
+   },
+   {
+    "name": "purchase order",
+    "parents": [
+     "order"
+    ],
+    "ground": "outline line \"What has been promised (commitments)\"",
+    "tables": [
+     "dbo_Purchase_Order"
+    ]
+   },
+   {
+    "name": "customer purchase order",
+    "parents": [
+     "order"
+    ],
+    "ground": "outline line \"What has been promised (commitments)\"",
+    "tables": []
+   },
+   {
+    "name": "production job",
+    "parents": [
+     "commitment"
+    ],
+    "ground": "outline line \"What has been promised (commitments)\"",
+    "tables": [
+     "dbo_Job"
+    ]
+   },
+   {
+    "name": "certified job",
+    "parents": [
+     "production job"
+    ],
+    "ground": "outline line \"What has been promised (commitments)\"",
+    "tables": [
+     "dbo_Job"
+    ]
+   },
+   {
+    "name": "job step",
+    "parents": [
+     "commitment"
+    ],
+    "ground": "outline line \"What has been promised (commitments)\"",
+    "tables": [
+     "dbo_Job_Operation"
+    ]
+   },
+   {
+    "name": "work done",
+    "parents": [
+     "action"
+    ],
+    "ground": "outline line \"What happened (events)\"",
+    "tables": [
+     "dbo_Time_Punch"
+    ]
+   },
+   {
+    "name": "problem",
+    "parents": [
+     "event"
+    ],
+    "ground": "outline line \"What happened (events)\"",
+    "tables": [
+     "dbo_Maintenance"
+    ]
+   }
+  ]
+ }
+}
