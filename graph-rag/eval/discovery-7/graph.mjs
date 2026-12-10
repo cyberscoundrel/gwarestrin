@@ -225,9 +225,10 @@ export class Graph {
       if (!found.includes(cls.name)) found.push(cls.name);
     }
     if (!nm || nm.length > 80) return refuse('give "name": the name as the note writes it, at most 80 characters');
-    // the deepest-class rule
+    // the deepest-class rule; discovery-7 fix 1: a class given together with a class below it is dropped, no error
     const clash = found.filter((c) => found.some((o) => o !== c && this.ancestors(o).includes(c)));
-    if (clash.length) {
+    if (clash.length && this.moveDown) { for (const c of clash) found.splice(found.indexOf(c), 1); (this.movedDownOnNew ??= []).push({ note: ctx.section.note, name: nm, dropped: clash, kept: [...found] }); }
+    else if (clash.length) {
       this.counts.deepest_class_rejected++;
       this.rejected.push({ note: ctx.section.note, name: nm, classes: found, ancestors: clash });
       return refuse(`never a class together with a class above it: ${clash.join(", ")} ${clash.length > 1 ? "are" : "is"} above another class you gave. Leave out the class above.`, { rule: "above it" });
@@ -251,15 +252,21 @@ export class Graph {
     if (!ctx.classes.has(cls.name)) return refuse(`the class ${cls.name} is not among this note's candidate classes`);
     if (inst.classes.includes(cls.name)) return refuse(`${inst.id} is already an instance of ${cls.name}`);
     const clash = inst.classes.filter((c) => this.ancestors(cls.name).includes(c) || this.ancestors(c).includes(cls.name));
-    if (clash.length) return refuse(`never a class together with a class above it: ${cls.name} and ${clash.join(", ")} are on one line`, { rule: "above it" });
+    let above = [];
+    if (clash.length && this.moveDown) {
+      // discovery-7 fix 1: a class below one it has moves it down; a class above one it has is already implied
+      const below = inst.classes.filter((c) => this.ancestors(c).includes(cls.name));
+      if (below.length) { this.addedMemberships.push({ instance: inst.id, class: cls.name, section: ctx.section.id, note: ctx.section.note, existing: !ctx.made.includes(inst.id), made_by: inst.made_by, outcome: "already implied", by: below }); return { ok: true, instance: inst.id, classes: inst.classes, note: `already implied: ${below.join(", ")} is below ${cls.name}` }; }
+      above = inst.classes.filter((c) => this.ancestors(cls.name).includes(c));
+    } else if (clash.length) return refuse(`never a class together with a class above it: ${cls.name} and ${clash.join(", ")} are on one line`, { rule: "above it" });
     const before = [...inst.classes];
-    inst.classes = [...inst.classes, cls.name];
+    inst.classes = [...inst.classes.filter((c) => !above.includes(c)), cls.name];
     inst.class_history.push({ from: before, to: [...inst.classes], section: ctx.section.id, why: "added by the worker" });
-    const m = { instance: inst.id, class: cls.name, section: ctx.section.id, note: ctx.section.note, existing: !ctx.made.includes(inst.id), made_by: inst.made_by };
+    const m = { instance: inst.id, class: cls.name, section: ctx.section.id, note: ctx.section.note, existing: !ctx.made.includes(inst.id), made_by: inst.made_by, outcome: above.length ? "moved down" : "added", from: above };
     this.addedMemberships.push(m);
     (ctx.addedClasses ??= []).push(m);
     this.#about(ctx.section, { instance: inst.id });
-    return { ok: true, instance: inst.id, classes: inst.classes };
+    return { ok: true, instance: inst.id, classes: inst.classes, ...(above.length ? { moved_down_from: above } : {}) };
   }
   /**
    * A relationship between two instances, as the note states it. `dependency`: "none", "a depends on b" or
@@ -873,6 +880,6 @@ export class Graph {
     return bad;
   }
   snapshot() {
-    return { same_name: this.sameName, ambiguities: this.ambiguities, key_refusals: this.keyRefusals, rank: this.rank, scoring: this.scoring, add_ons: this.addOns, oracles: [...this.oracles.keys()], start_classes: this.startClasses, classes: [...this.classes.values()], class_requests: this.classRequests, instances: this.instances, sections: this.sections, relations: this.relations, class_relations: this.classRelations, added_memberships: this.addedMemberships, receipts_unattached: this.unattached, reads_posted: [...this.reads.values()], reads_refused_for_a_second_key: this.refusedReads, merges: this.merges, counts: this.counts, deepest_class_rejected: this.rejected };
+    return { same_name: this.sameName, ambiguities: this.ambiguities, key_refusals: this.keyRefusals, rank: this.rank, scoring: this.scoring, add_ons: this.addOns, oracles: [...this.oracles.keys()], start_classes: this.startClasses, classes: [...this.classes.values()], class_requests: this.classRequests, instances: this.instances, sections: this.sections, relations: this.relations, class_relations: this.classRelations, added_memberships: this.addedMemberships, moved_down_on_new: this.movedDownOnNew ?? [], receipts_unattached: this.unattached, reads_posted: [...this.reads.values()], reads_refused_for_a_second_key: this.refusedReads, merges: this.merges, counts: this.counts, deepest_class_rejected: this.rejected };
   }
 }

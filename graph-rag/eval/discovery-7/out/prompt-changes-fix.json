@@ -1,0 +1,22 @@
+[
+ {
+  "before": "A node can be an instance of several classes, but never of a class together with a class above it.",
+  "after": "A node can be an instance of several classes; a class below one it has moves it down."
+ },
+ {
+  "before": "every candidate class it is a member of (two subclasses of one parent too; never a class together with a class above it).",
+  "after": "every candidate class it is a member of (two subclasses of one parent too)."
+ },
+ {
+  "before": "use \"this note\" as the other end when the note itself, not one of its members, stands in that relationship.",
+  "after": "use \"this note\" as the other end when the note itself, not one of its members, stands in that relationship. Do not link the section to a class only to say what type of note this is (a decision, an action, a problem, an event)."
+ },
+ {
+  "before": "\"Every class from CANDIDATE CLASSES it is a member of (two subclasses of one parent are fine); never a class together with a class above it.\"",
+  "after": "\"Every class from CANDIDATE CLASSES it is a member of (two subclasses of one parent are fine).\""
+ },
+ {
+  "before": "\"Add a class to an instance already in the graph (new or not) that the note shows is also a member of it. Never a class together with a class above it.\"",
+  "after": "\"Add a class to an instance already in the graph (new or not) that the note shows is also a member of it. A class below one it has moves it down.\""
+ }
+]

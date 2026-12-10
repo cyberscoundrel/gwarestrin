@@ -753,7 +753,7 @@ const have = (n) => existsSync(new URL(`${dirOf(n)}/${n}/results.json`, HERE));
 // four's six runs and, beside them, round three's four
 const only = typeof args().runs === "string" ? args().runs.split(",") : null;
 const OUT = only ? "check-summary" : "DISC7-summary";
-const B = (only ?? ["merged-1", "merged-2", "wide-1", "wide-2"]).filter(have);
+const B = (only ?? ["merged-1", "merged-2", "wide-1", "wide-2", "fix-1", "fix-2"]).filter(have);
 const cols = B.map((n) => ({ label: ROUND_SIX.includes(n) ? `${n} (round six)` : ROUND_THREE.includes(n) ? `${n} (round three)` : ROUND_FOUR.includes(n) ? `${n} (round four)` : ROUND_FIVE.includes(n) ? `${n} (round five, unseeded)` : n, s: scoreRun(n), first22: only ? null : scoreRun(n, FIRST22) }));
 const R4 = [];
 R4.push(`| | ${cols.map((c) => c.label).join(" | ")} |`, `|---|${cols.map(() => "--:").join("|")}|`);

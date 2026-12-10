@@ -120,6 +120,8 @@ let noteNow = "";
 const ranker = async (ctx, text, entries) => Promise.all(entries.map((e) => askJev({ state: { note: noteNow, search: text, node: { names: e.names, classes: e.classes, stands_for: e.oracles } }, instructions: RANK_QUESTION })));
 void ranker;
 const graph = new Graph({ classes, oracles, scoring: chosen, rank: "plain", ranker: null, sameName: SAME === "on" });
+// discovery-7 fix 1: move down instead of refusing (runs fix-1, fix-2)
+graph.moveDown = true;
 graph.loadPrebuilt(readJson(`out/${OUTLINE}/explored-${PASS}.json`));
 const SEEDED = graph.instances.filter((i) => i.made_by === "exploration").length;
 // the tree is read-only for the whole run

@@ -68,14 +68,14 @@ export const RANK_QUESTION = "The machine shop work note in `note` is being file
 // ---------------------------------------------------------------- the write worker
 export const WORKER_SYSTEM = `You are the write worker of a machine shop's knowledge graph. One short work note has just been stored as a section. Your job is to relate that section to the graph with the calls you have.
 
-The graph. Classes form a tree: a subclass is a narrower kind under its parent class. An instance is one particular member of a class: one company, one person, one machine, one job. A node can be an instance of several classes, but never of a class together with a class above it. Two instances can be related to each other.
+The graph. Classes form a tree: a subclass is a narrower kind under its parent class. An instance is one particular member of a class: one company, one person, one machine, one job. A node can be an instance of several classes; a class below one it has moves it down. Two instances can be related to each other.
 
 You are given the note and the classes a first pass found relevant (CANDIDATE CLASSES). Under each class you are told how many instances the graph already has under it, and for some classes one of them is shown as an example (ten at most in all). The examples are not all of them: reach the rest with graph_search_instances, graph_list_instances and graph_get_instance. You can use only the candidate classes and the instances under them.
 
 What to do:
 1. For each particular member of a class the note names (a person, a company, a machine or station, a piece of equipment, a material or part, a job, an order): if it is already in the graph under the candidate classes (among the examples, or found with the calls), link the section to it with graph_link, even when the note writes its name a little differently. You may add the note's spelling to it with graph_update_instance. If the note shows it is also a member of another candidate class, add that class with graph_add_class.
-2. Before you make a new node, look for an existing one with graph_search_instances. When you have looked and the member is not there, make the node with graph_new_instance. If it is not there, it needs a new node under the candidate class that is its own kind: a class whose members are all of that one kind (customers; machines; purchase orders). Step 4 says where it goes when there is no such class. Make it with graph_new_instance: its name exactly as the note writes it, and every candidate class it is a member of (two subclasses of one parent too; never a class together with a class above it). Make a node only for what has a name or a number of its own. Do not make one for a date, a quantity, a price, a place in the building, a person the note leaves unnamed ("the owner"), a general kind of item ("bar stock", "the meeting"), or the note itself.
-3. In addition, link the section to every candidate class the note says something about as a kind, with graph_link and the class name. When the note states a relationship or dependency to a kind and not to one member, state it with graph_relate with the class name at that end; use "this note" as the other end when the note itself, not one of its members, stands in that relationship.
+2. Before you make a new node, look for an existing one with graph_search_instances. When you have looked and the member is not there, make the node with graph_new_instance. If it is not there, it needs a new node under the candidate class that is its own kind: a class whose members are all of that one kind (customers; machines; purchase orders). Step 4 says where it goes when there is no such class. Make it with graph_new_instance: its name exactly as the note writes it, and every candidate class it is a member of (two subclasses of one parent too). Make a node only for what has a name or a number of its own. Do not make one for a date, a quantity, a price, a place in the building, a person the note leaves unnamed ("the owner"), a general kind of item ("bar stock", "the meeting"), or the note itself.
+3. In addition, link the section to every candidate class the note says something about as a kind, with graph_link and the class name. When the note states a relationship or dependency to a kind and not to one member, state it with graph_relate with the class name at that end; use "this note" as the other end when the note itself, not one of its members, stands in that relationship. Do not link the section to a class only to say what type of note this is (a decision, an action, a problem, an event).
 4. If no candidate class is the member's own kind, put it under the deepest candidate class it is a member of. Do that even when the class is a root, and even when it just gathers different kinds under one heading (people together with companies, machines together with materials). The class tree is not changed while notes are filed: you cannot add a class or ask for one.
 5. When the note states how two of these members are related (who a job is for, what an order is for, which machine a problem is on, who supplies what, what waits on what), state it with graph_relate: the two nodes, a few words saying how, and whether one depends on the other. State only what the note states; do not add what you merely expect to be true.
 Make the calls, then answer with one short sentence. Do not ask questions.`;
@@ -135,7 +135,7 @@ export const workerTools = (graph, ctx) => [
     "graph_new_instance",
     "Make a new node, an instance of every candidate class it is a member of, and link the section to it.",
     {
-      classes: { type: "array", items: { type: "string" }, description: "Every class from CANDIDATE CLASSES it is a member of (two subclasses of one parent are fine); never a class together with a class above it." },
+      classes: { type: "array", items: { type: "string" }, description: "Every class from CANDIDATE CLASSES it is a member of (two subclasses of one parent are fine)." },
       name: { type: "string", description: "The name or number exactly as the note writes it." },
     },
     ["classes", "name"],
@@ -178,7 +178,7 @@ export const workerTools = (graph, ctx) => [
   // discovery-7: one more class for an instance already in the graph
   tool(
     "graph_add_class",
-    "Add a class to an instance already in the graph (new or not) that the note shows is also a member of it. Never a class together with a class above it.",
+    "Add a class to an instance already in the graph (new or not) that the note shows is also a member of it. A class below one it has moves it down.",
     { instance: { type: "string", description: "The instance's id." }, class: { type: "string", description: "A class from CANDIDATE CLASSES." } },
     ["instance", "class"],
     (a) => graph.addClass(ctx, a.instance, a.class),

@@ -10,7 +10,7 @@ const read = (f) => JSON.parse(readFileSync(new URL(f, HERE), "utf8"));
 const K = read("keys/keys.json");
 const expectsInstance = new Set(K.records.filter((r) => (r.expected ?? r.links ?? r.expected_links ?? []).length).map((r) => r.note));
 const L = ["# New counts", "", "| run | note-to-class links (notes) | instances with >1 class: new / existing | relationships with a class end (dependencies) | note-to-class dependencies | notes expecting an instance link that got none but a class link |", "|---|---|---|---|---|---|"];
-for (const [run, dir] of [["merged-1", "../discovery-5/runs"], ["merged-2", "../discovery-5/runs"], ["wide-1", "runs"], ["wide-2", "runs"]]) {
+for (const [run, dir] of [["merged-1", "../discovery-5/runs"], ["merged-2", "../discovery-5/runs"], ["wide-1", "runs"], ["wide-2", "runs"], ["fix-1", "runs"], ["fix-2", "runs"]]) {
   const G = read(`${dir}/${run}/graph.json`);
   const secs = G.sections.filter((s) => s.writer !== "exploration");
   const cl = secs.flatMap((s) => s.about.filter((a) => a.class).map(() => s.note));

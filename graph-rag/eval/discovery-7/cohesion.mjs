@@ -23,7 +23,8 @@ const read = (f) => JSON.parse(readFileSync(new URL(f, HERE), "utf8"));
 export const RUNS = [["outline-2-nh", "../discovery-2/runs", "../discovery-2/out/tree-2.json", "full", "off (baseline)"], ["outline-3-nh", "../discovery-2/runs", "../discovery-2/out/tree-3.json", "full", "off (baseline)"],
   ["bare-off-1", "../discovery-3/runs", "../discovery-3/out/bare/tree-1.json", "bare", "off (discovery-3)"], ["bare-off-2", "../discovery-3/runs", "../discovery-3/out/bare/tree-1.json", "bare", "off (discovery-3)"],
   ["merged-1", "../discovery-5/runs", "../discovery-5/out/bare/tree-1.json", "bare", "off (merged tree)"], ["merged-2", "../discovery-5/runs", "../discovery-5/out/bare/tree-1.json", "bare", "off (merged tree)"],
-  ["wide-1", "runs", "out/bare/tree-1.json", "bare", "off (wide worker)"], ["wide-2", "runs", "out/bare/tree-1.json", "bare", "off (wide worker)"]];
+  ["wide-1", "runs", "out/bare/tree-1.json", "bare", "off (wide worker)"], ["wide-2", "runs", "out/bare/tree-1.json", "bare", "off (wide worker)"],
+  ["fix-1", "runs", "out/bare/tree-1.json", "bare", "off (wide, two fixes)"], ["fix-2", "runs", "out/bare/tree-1.json", "bare", "off (wide, two fixes)"]];
 
 export function cohesionOf(G, tree, outline) {
   const K = keyTree(tree, outline);
