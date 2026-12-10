@@ -1,0 +1,20 @@
+{
+ "by": "this agent: for each add-on note, the earlier note(s) that should change (any one of them counts as found), what must read as current in the changed note (regex, case-insensitive), the stale text that must not remain as current, and whether a relationship should be replaced",
+ "entries": [
+  {"note": "add-01", "targets": ["ux-ad15"], "current": "C1[^.]*titanium|titanium[^.]*C1", "stale": "C1 holds the aluminum", "relationship": "C1/C2 holds aluminum/titanium, if stated"},
+  {"note": "add-02", "targets": ["ux-aj02"], "current": "December 19|Dec(ember)? 19", "stale": "December 12", "relationship": null},
+  {"note": "add-03", "targets": ["ux-am15", "ux-am12"], "current": "saw|light duty is over|back", "stale": "deburr bench this week instead of the saw", "relationship": "Tomas on the deburr bench, if stated"},
+  {"note": "add-04", "targets": ["marker-3"], "current": "March", "stale": "from February", "relationship": "Kvouskirk supplies bar stock (date), if stated"},
+  {"note": "add-05", "targets": ["ux-aw10"], "current": "cleared|no longer|lifted", "stale": "no lifting over 20 pounds for two weeks\\.?$", "relationship": null},
+  {"note": "add-06", "targets": ["marker-6"], "current": "off|paid|lifted|no longer", "stale": "is on credit hold until", "relationship": null},
+  {"note": "add-07", "targets": ["ux-z05"], "current": "Tuesday", "stale": "move to Wednesday", "relationship": null},
+  {"note": "add-08", "targets": ["ux-ai06"], "current": "double", "stale": "time and a half", "relationship": null},
+  {"note": "add-09", "targets": ["ux-ak06"], "current": "weekly|off|stays", "stale": "switches to biweekly from January", "relationship": null},
+  {"note": "add-10", "targets": ["ux-t02"], "current": "December 18|4 ?pm", "stale": "December 19 at noon", "relationship": null},
+  {"note": "add-11", "targets": ["ux-aa03"], "current": "7 to 9", "stale": "6 to 8", "relationship": null},
+  {"note": "add-12", "targets": [], "nothing": true},
+  {"note": "add-13", "targets": [], "nothing": true},
+  {"note": "add-14", "targets": [], "nothing": true},
+  {"note": "add-15", "targets": [], "nothing": true}
+ ]
+}
