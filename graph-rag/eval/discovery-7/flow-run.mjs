@@ -74,6 +74,8 @@ import { TABLES, keyColumn } from "../../../test-sql/data.mjs";
 import { RANK_QUESTION, WORKER_SYSTEM_FULL, workerPromptR4, workerToolsFull } from "./agents.mjs";
 import { WORKER_SYSTEM_STAY } from "./agents.mjs";
 import { relate } from "./d-jev.mjs";
+import { streamClient } from "./stream-client.mjs";
+import { workerStreamClient } from "./worker-client.mjs";
 import { CALLER_TURNS, WORKER_SYSTEM, WORKER_TURNS, callerGraphTools, callerPrompt, callerSystem, callerSystemNoGraph, workerPrompt, workerTools } from "./agents.mjs";
 import { classText, descend, jevScorer, treeOf } from "./descent.mjs";
 import { question } from "./d-jev.mjs";
@@ -130,6 +132,12 @@ const base = openaiClient({ baseUrl: E.litellm, apiKey: E.key, model: E.model, m
 // round five: the input tokens of every request, so the largest single request of a note can be counted
 let requests = [];
 const client = { ...base, complete: async (x) => { const r = await base.complete(x); requests.push(r.usage?.input ?? 0); return r; } };
+// discovery-7 part 3, --nocap on: the note worker runs on recovery-2's stream client (worker-client.mjs adapter): no
+// max_tokens, no whole-request timeout, reasoning sent back, the 15-minute idle abort only; and no worker turn cap.
+// The caller keeps the old client.
+const NOCAP = String(a.nocap ?? "off") === "on";
+const workerClient = NOCAP ? (() => { const sc = streamClient({ baseUrl: E.litellm, apiKey: E.key, model: E.model }); const w = workerStreamClient(sc); return { ...w, complete: async (x) => { const r = await w.complete(x); requests.push(r.usage?.input ?? 0); return r; } }; })() : client;
+const WORKER_CAP = NOCAP ? Infinity : WORKER_TURNS;
 const jev = jevScorer({});
 const dab = mcpSession(E.dab);
 // --adhoc "text" [--adhoc2 "text"]: made-up notes that are not test records, to check the plumbing only
@@ -186,7 +194,7 @@ async function agent({ who, note, system, prompt, tools, maxTurns }) {
   }));
   const t0 = Date.now();
   requests = [];
-  const r = await runAgent({ client, system, prompt, tools: wrapped, maxTurns, log: (e) => log({ note, who, ...e }) });
+  const r = await runAgent({ client: who === "worker" ? workerClient : client, system, prompt, tools: wrapped, maxTurns, log: (e) => log({ note, who, ...e }) });
   const offered = new Set(tools.map((t) => t.name));
   const asked = r.messages.filter((m) => m.role === "assistant").flatMap((m) => m.toolCalls ?? []);
   const malformed = asked.filter((c) => !offered.has(c.name) || c.args?._unparsed !== undefined).map((c) => ({ name: c.name, args: c.args }));
@@ -199,7 +207,7 @@ let nRef = 0;
 let state = await dump();
 writeFileSync(new URL("before.json", OUT), JSON.stringify(state, null, 1));
 const results = [];
-const write = (finished, extra = {}) => writeFileSync(new URL("results.json", OUT), JSON.stringify({ name: NAME, arm: ARM, evidence_rule: EVIDENCE, set: SET, round: "discovery-3", outline: OUTLINE, stay: STAY, pass: Number(PASS), handback: HANDBACK, rank: RANK, seed: SEED, same_name: SAME, seeded: SEEDED, worker_turns: WORKER_TURNS, descent: DESCENT, oracle_scoring: chosen, model: E.model, started: new Date(started).toISOString(), wall_ms: Date.now() - started, finished, ...extra, records: results }, null, 1));
+const write = (finished, extra = {}) => writeFileSync(new URL("results.json", OUT), JSON.stringify({ name: NAME, arm: ARM, evidence_rule: EVIDENCE, set: SET, round: "discovery-3", outline: OUTLINE, stay: STAY, pass: Number(PASS), handback: HANDBACK, rank: RANK, seed: SEED, same_name: SAME, seeded: SEEDED, worker_turns: NOCAP ? "none" : WORKER_TURNS, worker_client: NOCAP ? "stream, no max_tokens" : "old, max_tokens 16384", descent: DESCENT, oracle_scoring: chosen, model: E.model, started: new Date(started).toISOString(), wall_ms: Date.now() - started, finished, ...extra, records: results }, null, 1));
 for (const rec of recs) {
   const t0 = Date.now();
   const note = noteText(rec);
@@ -220,7 +228,7 @@ for (const rec of recs) {
   const rejectedBefore = graph.counts.deepest_class_rejected;
   const worker = RANK === "full"
     ? await agent({ who: "worker", note: rec.note, system: WORKER_SYSTEM_FULL, prompt: workerPromptR4(note, graph, cands), tools: workerToolsFull(graph, ctx), maxTurns: WORKER_TURNS })
-    : await agent({ who: "worker", note: rec.note, system: WORKER_SYS, prompt: workerPrompt(note, graph, cands, ctx), tools: workerTools(graph, ctx), maxTurns: WORKER_TURNS });
+    : await agent({ who: "worker", note: rec.note, system: WORKER_SYS, prompt: workerPrompt(note, graph, cands, ctx), tools: workerTools(graph, ctx), maxTurns: WORKER_CAP });
   const stated = graph.relations.filter((r) => ctx.related.includes(r.id));
   const sidewaysUsed = cands.sideways.filter((id) => ctx.matched.includes(id) || stated.some((r) => r.a === id || r.b === id));
   // 4. oracle flagging, only now, for the nodes still new. The evidence is what the graph holds at this moment.
