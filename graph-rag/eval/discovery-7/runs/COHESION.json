@@ -2055,6 +2055,430 @@
      "position": "ancestor"
     }
    ]
+  },
+  "nocap-1": {
+   "outline": "bare",
+   "stay": "off (fixes, no caps)",
+   "tree": "out/bare/tree-1.json",
+   "had": {
+    "right": 0,
+    "ancestor": 0,
+    "wrong": 0
+   },
+   "lacked": {
+    "right": 5,
+    "ancestor": 6,
+    "wrong": 1
+   },
+   "unlabelled": 46,
+   "wrong_list": [
+    "\"brightline price hold\" (decisions) under commitment"
+   ],
+   "ancestor_list": [
+    "\"Dock\" (stations) under storage place",
+    "\"CNC 2 warm-up problem\" (maintenance) under problem",
+    "\"Exatron burr problem\" (problems) under problem",
+    "\"Brightline's PO\" (customer orders) under customer purchase order",
+    "\"Tomas strained his back lifting a bundle\" (problems) under event",
+    "\"exatron price increase\" (decisions) under decision"
+   ],
+   "per_kind": {
+    "people": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "companies": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "stations": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 0
+    },
+    "equipment": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "material": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "jobs": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 5,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "customer_orders": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 0
+    },
+    "purchases": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "maintenance": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 0
+    },
+    "work_done": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "problems": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 2,
+     "wrong": 0
+    },
+    "decisions": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 1
+    }
+   },
+   "explored": {
+    "right": 47,
+    "ancestor": 0,
+    "wrong": 0,
+    "unlabelled": 0
+   },
+   "nodes": [
+    {
+     "id": "i57",
+     "name": "3260356",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i61",
+     "name": "3260372",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "certified job",
+     "position": "right"
+    },
+    {
+     "id": "i63",
+     "name": "3260357",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i68",
+     "name": "Dock",
+     "kind": "stations",
+     "by": "name label",
+     "class": "storage place",
+     "position": "ancestor"
+    },
+    {
+     "id": "i70",
+     "name": "CNC 2 warm-up problem",
+     "kind": "maintenance",
+     "by": "name label",
+     "class": "problem",
+     "position": "ancestor"
+    },
+    {
+     "id": "i83",
+     "name": "Exatron burr problem",
+     "kind": "problems",
+     "by": "recurring names",
+     "class": "problem",
+     "position": "ancestor"
+    },
+    {
+     "id": "i85",
+     "name": "3260410",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i86",
+     "name": "brightline price hold",
+     "kind": "decisions",
+     "by": "recurring names",
+     "class": "commitment",
+     "position": "wrong"
+    },
+    {
+     "id": "i92",
+     "name": "Brightline's PO",
+     "kind": "customer_orders",
+     "by": "name label",
+     "class": "customer purchase order",
+     "position": "ancestor"
+    },
+    {
+     "id": "i93",
+     "name": "job 3260455",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "certified job",
+     "position": "right"
+    },
+    {
+     "id": "i95",
+     "name": "Tomas strained his back lifting a bundle",
+     "kind": "problems",
+     "by": "recurring names",
+     "class": "event",
+     "position": "ancestor"
+    },
+    {
+     "id": "i96",
+     "name": "exatron price increase",
+     "kind": "decisions",
+     "by": "recurring names",
+     "class": "decision",
+     "position": "ancestor"
+    }
+   ]
+  },
+  "nocap-2": {
+   "outline": "bare",
+   "stay": "off (fixes, no caps)",
+   "tree": "out/bare/tree-1.json",
+   "had": {
+    "right": 0,
+    "ancestor": 0,
+    "wrong": 0
+   },
+   "lacked": {
+    "right": 6,
+    "ancestor": 4,
+    "wrong": 1
+   },
+   "unlabelled": 48,
+   "wrong_list": [
+    "\"brightline price hold\" (decisions) under commitment"
+   ],
+   "ancestor_list": [
+    "\"CNC 2 warm-up problem\" (maintenance) under problem",
+    "\"Exatron burr problem\" (problems) under problem",
+    "\"Brightline's PO\" (customer orders) under customer purchase order",
+    "\"exatron price increase\" (decisions) under decision"
+   ],
+   "per_kind": {
+    "people": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "companies": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "stations": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "equipment": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 1,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "material": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "jobs": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 5,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "customer_orders": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 0
+    },
+    "purchases": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "maintenance": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 0
+    },
+    "work_done": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "problems": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 0
+    },
+    "decisions": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 1
+    }
+   },
+   "explored": {
+    "right": 47,
+    "ancestor": 0,
+    "wrong": 0,
+    "unlabelled": 0
+   },
+   "nodes": [
+    {
+     "id": "i53",
+     "name": "the Hyd-Mech blade",
+     "kind": "equipment",
+     "by": "name label",
+     "class": "equipment",
+     "position": "right"
+    },
+    {
+     "id": "i56",
+     "name": "job 3260356",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i60",
+     "name": "job 3260372",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "certified job",
+     "position": "right"
+    },
+    {
+     "id": "i63",
+     "name": "3260357",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i70",
+     "name": "CNC 2 warm-up problem",
+     "kind": "maintenance",
+     "by": "name label",
+     "class": "problem",
+     "position": "ancestor"
+    },
+    {
+     "id": "i77",
+     "name": "Exatron burr problem",
+     "kind": "problems",
+     "by": "recurring names",
+     "class": "problem",
+     "position": "ancestor"
+    },
+    {
+     "id": "i79",
+     "name": "job 3260410",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i80",
+     "name": "brightline price hold",
+     "kind": "decisions",
+     "by": "recurring names",
+     "class": "commitment",
+     "position": "wrong"
+    },
+    {
+     "id": "i89",
+     "name": "Brightline's PO",
+     "kind": "customer_orders",
+     "by": "name label",
+     "class": "customer purchase order",
+     "position": "ancestor"
+    },
+    {
+     "id": "i90",
+     "name": "job 3260455",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "certified job",
+     "position": "right"
+    },
+    {
+     "id": "i93",
+     "name": "exatron price increase",
+     "kind": "decisions",
+     "by": "recurring names",
+     "class": "decision",
+     "position": "ancestor"
+    }
+   ]
   }
  },
  "grounding": {

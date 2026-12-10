@@ -113,3 +113,60 @@ Classes given together with a class above them on new instances were kept lower,
 **Spend:** $0.86 for this part (128.882 → 129.741); $5.26 left.
 
 **Commits:** 88ee6d1 (fixes frozen), plus the results commit.
+
+---
+
+# Part 3: runs nocap-1 and nocap-2 (fixes 1 and 2, the note worker with no limits)
+
+**Takeaway.** With its limits removed, the note worker made the most correct instance links of any arm: 76 and 76 of 82 (merged 73/72, fix 71/72).
+- No reply was cut, none was blank, every note got a worker call, and there were no idle aborts.
+- It was cheaper per note than fix-1/2: a lower median of output tokens, and turns never above 6.
+- Class links fell to 14 and 11. By my reading 12 and 9 of them name a kind, none only labels the note, and 2 and 2 put a class where the note names one member.
+
+**The change** (frozen in a0edd24): `flow-run.mjs --nocap on` runs the note worker on recovery-2's stream client, with no worker turn cap. The thin adapter (worker-client.mjs) works like this:
+- runAgent drops reasoning when it keeps an assistant message, so the adapter keeps the route's reasoning fields by the turn's first tool-call id and sends them back unchanged;
+- it makes the same argument repairs as the old client;
+- the caller keeps the old client.
+
+| old columns | merged-1/2 | wide-1/2 | fix-1/2 | nocap-1/2 |
+|---|---|---|---|---|
+| links by key or name, of 82 | 73 / 72 | 66 / 69 | 71 / 72 | 76 / 76 |
+| oracle flags right / wrong | 7/0, 7/0 | 7/0, 5/0 | 6/0, 7/0 | 6/0, 7/0 |
+| lacked kinds placed right | 6 / 6 | 6 / 5 | 5 / 6 | 5 / 6 |
+| wrong-row links | 2 / 2 | 2 / 2 | 2 / 2 | 2 / 2 |
+| doubled rows | 2 / 1 | 1 / 0 | 1 / 3 | 1 / 1 |
+| Diep right, of 6 | 6 / 6 | 6 / 4 | 6 / 6 | 6 / 6 |
+
+| per note | fix-1 | fix-2 | nocap-1 | nocap-2 |
+|---|---|---|---|---|
+| output tokens, median / max | 6,538 / 33,897 | 6,849 / 32,412 | 5,425 / 21,833 | 4,425 / 20,746 |
+| turns, median / max | 4 / 9 | 4 / 12 | 4 / 6 | 4 / 6 |
+| seconds, median / max | 32 / 166 | 40 / 232 | 35 / 108 | 26 / 134 |
+| replies cut / blank | 3 / 4 | 3 / 3 | 0 / 0 | 0 / 0 |
+| notes with no worker call | 2 | 4 | 0 | 0 |
+| idle aborts | 0 | 0 | 0 | 0 |
+
+| new counts | fix-1/2 | nocap-1/2 |
+|---|---|---|
+| note-to-class links (notes) | 21 (18) / 30 (24) | 14 (10) / 11 (7) |
+| my sort: names a kind / only labels the note / a class where the note names one member / other wrong | 10/3/8/0, 8/9/13/0 | 12/0/2/0, 9/0/2/0 |
+| relationships with a class at an end (dependencies) | 20 (4) / 16 (1) | 12 (1) / 8 (1) |
+| my reading of them: right / debatable / wrong | – | 10/2/0, 7/1/0 |
+| instances with two classes | Kayla / Kayla | Kayla / Kayla (temporary worker + employee; right) |
+
+**Class relationships:**
+- Right, for example: "C1 is for titanium →material", "[this note] suspects scheduling is off for →job step", "Corvane Medical may place a first →order".
+- Debatable: nocap-1's two ux-t03 statements about the fixtures, and nocap-2's bonus pool "depends on" →employee.
+- Dependencies: nocap-1 "→material depends on Kvouskirk Metals" (marker-3); nocap-2 "year-end bonus pool depends on →employee" (marker-2).
+- The member-for-class links were Kvouskirk and Glioxiomb (nocap-1), and Kvouskirk and the pin gauge set (nocap-2).
+
+**Add-class calls**, both runs:
+- Kayla → temporary worker (moved down from person), then → employee (added). Right.
+
+**New instances moved down on creation:**
+- Kvouskirk → vendor, Andre → temporary worker, job 3260372 → certified job: right.
+- nocap-1's job 3260455 → certified job is wrong: ux-al04 says nothing about certs.
+
+**Spend:** $0.83 (129.742 → 130.574; nocap-1 alone $0.46). The account now shows $24.43 left (total credits were raised to 155 during the run).
+
+**Commits:** a0edd24 (frozen), plus the results commit.
