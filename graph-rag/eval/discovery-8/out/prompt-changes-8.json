@@ -1,0 +1,18 @@
+[
+ {
+  "before": "3. In addition, link the section to every candidate class the note says something about as a kind, with graph_link and the class name.",
+  "after": "3. In addition, link the section to every candidate class the note says something about as a kind, with graph_link and the class name. A link to a class is for a later agent that looks for what has been written about a kind of thing, not about one member; most notes need none. If the note talks about a kind that has no class among the candidates, link the nearest candidate class and give the note's own words for the kind in \"words\"."
+ },
+ {
+  "before": "Make the calls, then answer with one short sentence. Do not ask questions.`;\n\nconst relText",
+  "after": "6. Earlier notes: when this note bears on a note filed before it (it follows up, corrects or answers it, or is the same matter), find it with graph_search_notes, read it with graph_read_note if you need to, and link the two with graph_link_note, saying how in a few words. Sharing a mentioned thing is not enough by itself. Many notes relate to no earlier note.\nMake the calls, then answer with one short sentence. Do not ask questions.`;\n\nconst relText"
+ },
+ {
+  "before": "  tool(\"graph_link\", \"Link this note's section to an instance already in the graph, or to a class.\", { node: { type: \"string\", description: \"An instance id (for example i12) from the examples or from what the calls returned, or a class name from CANDIDATE CLASSES.\" } }, [\"node\"], (a) => graph.link(ctx, a.node)),",
+  "after": "  tool(\"graph_link\", \"Link this note's section to an instance already in the graph, or to a class.\", { node: { type: \"string\", description: \"An instance id (for example i12) from the examples or from what the calls returned, or a class name from CANDIDATE CLASSES.\" }, words: { type: \"string\", description: \"Optional, only with a class: the note's own words for the kind, when no candidate class names that kind.\" } }, [\"node\"], (a) => graph.link(ctx, a.node, a.words ?? null)),"
+ },
+ {
+  "before": "(none)",
+  "after": "tools graph_search_notes, graph_read_note, graph_link_note; graph_get_instance also returns recent_notes (code)"
+ }
+]
