@@ -1,0 +1,578 @@
+{
+ "items": [
+  {
+   "type": "class link",
+   "note": "marker-2",
+   "statement": "The note is about the class \"decision\" as a kind.",
+   "class": "decision",
+   "p": 0.03,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "marker-3",
+   "statement": "The note is about the class \"material\" as a kind.",
+   "class": "material",
+   "p": 0.2,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "marker-6",
+   "statement": "The note is about the class \"customer\" as a kind.",
+   "class": "customer",
+   "p": 0.04,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-note 14",
+   "statement": "The note is about the class \"person\" as a kind.",
+   "class": "person",
+   "p": 0.02,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-t06",
+   "statement": "The note is about the class \"certified job\" as a kind.",
+   "class": "certified job",
+   "p": 0.06,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-t07",
+   "statement": "The note is about the class \"part\" as a kind.",
+   "class": "part",
+   "p": 0.07,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-t22",
+   "statement": "The note is about the class \"customer\" as a kind.",
+   "class": "customer",
+   "p": 0.21,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-t22",
+   "statement": "The note is about the class \"part\" as a kind.",
+   "class": "part",
+   "p": 0.17,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-t22",
+   "statement": "The note is about the class \"job step\" as a kind.",
+   "class": "job step",
+   "p": 0.37,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-w05",
+   "statement": "The note is about the class \"production job\" as a kind.",
+   "class": "production job",
+   "p": 0.06,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-w11",
+   "statement": "The note is about the class \"customer purchase order\" as a kind.",
+   "class": "customer purchase order",
+   "p": 0.33,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-z05",
+   "statement": "The note is about the class \"event\" as a kind.",
+   "class": "event",
+   "p": 0.03,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-aa03",
+   "statement": "The note is about the class \"problem\" as a kind.",
+   "class": "problem",
+   "p": 0.16,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-aa05",
+   "statement": "The note is about the class \"equipment\" as a kind.",
+   "class": "equipment",
+   "p": 0.27,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-aa05",
+   "statement": "The note is about the class \"storage place\" as a kind.",
+   "class": "storage place",
+   "p": 0.04,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-aa05",
+   "statement": "The note is about the class \"department\" as a kind.",
+   "class": "department",
+   "p": 0.02,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-ac13",
+   "statement": "The note is about the class \"storage place\" as a kind.",
+   "class": "storage place",
+   "p": 0.17,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-af04",
+   "statement": "The note is about the class \"problem\" as a kind.",
+   "class": "problem",
+   "p": 0.06,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-ag03",
+   "statement": "The note is about the class \"sales order\" as a kind.",
+   "class": "sales order",
+   "p": 0.37,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-ag03",
+   "statement": "The note is about the class \"production job\" as a kind.",
+   "class": "production job",
+   "p": 0.45,
+   "verdict": "debatable"
+  },
+  {
+   "type": "class link",
+   "note": "ux-aj09",
+   "statement": "The note is about the class \"problem\" as a kind.",
+   "class": "problem",
+   "p": 0.13,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-aj10",
+   "statement": "The note is about the class \"event\" as a kind.",
+   "class": "event",
+   "p": 0.07,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-ak03",
+   "statement": "The note is about the class \"event\" as a kind.",
+   "class": "event",
+   "p": 0.04,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-an15",
+   "statement": "The note is about the class \"person\" as a kind.",
+   "class": "person",
+   "p": 0.03,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-aq07",
+   "statement": "The note is about the class \"purchase order\" as a kind.",
+   "class": "purchase order",
+   "p": 0.13,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-aq10",
+   "statement": "The note is about the class \"employee\" as a kind.",
+   "class": "employee",
+   "p": 0.12,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-as08",
+   "statement": "The note is about the class \"resource\" as a kind.",
+   "class": "resource",
+   "p": 0.05,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-at03",
+   "statement": "The note is about the class \"equipment\" as a kind.",
+   "class": "equipment",
+   "p": 0.09,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-at03",
+   "statement": "The note is about the class \"problem\" as a kind.",
+   "class": "problem",
+   "p": 0.03,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class link",
+   "note": "ux-au04",
+   "statement": "The note is about the class \"commitment\" as a kind.",
+   "class": "commitment",
+   "p": 0.05,
+   "verdict": "wrong"
+  },
+  {
+   "type": "added membership",
+   "note": "ux-ao04",
+   "statement": "\"Kayla\" is a member of the class \"temporary worker\".",
+   "class": "temporary worker",
+   "existing": true,
+   "p": 0.9,
+   "verdict": "right"
+  },
+  {
+   "type": "added membership",
+   "note": "ux-ar02",
+   "statement": "\"Corvane Medical\" is a member of the class \"customer\".",
+   "class": "customer",
+   "existing": true,
+   "p": 0.75,
+   "verdict": "right"
+  },
+  {
+   "type": "added membership",
+   "note": "ux-au04",
+   "statement": "\"Kayla\" is a member of the class \"employee\".",
+   "class": "employee",
+   "existing": true,
+   "p": 0.84,
+   "verdict": "right"
+  },
+  {
+   "type": "new with several classes",
+   "note": "ux-an15",
+   "statement": "\"Kayla\" is a member of each of the classes \"temporary worker\" and \"employee\".",
+   "class": "temporary worker + employee",
+   "p": 0.02,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class dependency",
+   "note": "marker-3",
+   "statement": "the class \"material\" bar stock is supplied by \"Kvouskirk Metals\"; the class \"material\" depends on \"Kvouskirk Metals\".",
+   "class": "material",
+   "note_end": false,
+   "p": 0.68,
+   "verdict": "right"
+  },
+  {
+   "type": "class relationship",
+   "note": "marker-6",
+   "statement": "\"Glioxiomb Instruments\" is on credit hold as a the class \"customer\".",
+   "class": "customer",
+   "note_end": false,
+   "p": 0.54,
+   "verdict": "debatable"
+  },
+  {
+   "type": "class relationship",
+   "note": "ux-m03",
+   "statement": "\"Karl Moberg\" thinks the shop loses money on every bearing the class \"production job\".",
+   "class": "production job",
+   "note_end": false,
+   "p": 0.26,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class relationship",
+   "note": "ux-t07",
+   "statement": "\"Cohu\" buys the class \"part\".",
+   "class": "part",
+   "note_end": false,
+   "p": 0.06,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class relationship",
+   "note": "ux-t22",
+   "statement": "this note suspects a scheduling problem on the class \"job step\".",
+   "class": "job step",
+   "note_end": true,
+   "p": 0.81,
+   "verdict": "right"
+  },
+  {
+   "type": "class relationship",
+   "note": "ux-t22",
+   "statement": "this note records complaints from the class \"customer\".",
+   "class": "customer",
+   "note_end": true,
+   "p": 0.91,
+   "verdict": "right"
+  },
+  {
+   "type": "class relationship",
+   "note": "ux-t22",
+   "statement": "this note reports late deliveries of the class \"part\".",
+   "class": "part",
+   "note_end": true,
+   "p": 0.82,
+   "verdict": "right"
+  },
+  {
+   "type": "class relationship",
+   "note": "ux-w05",
+   "statement": "this note is about the backlog of the class \"production job\".",
+   "class": "production job",
+   "note_end": true,
+   "p": 0.09,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class relationship",
+   "note": "ux-aj09",
+   "statement": "this note is a problem on the class \"equipment\".",
+   "class": "equipment",
+   "note_end": true,
+   "p": 0.31,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class relationship",
+   "note": "ux-an15",
+   "statement": "\"Kayla's forklift certification\" is training on the forklifts of the class \"person\".",
+   "class": "person",
+   "note_end": false,
+   "p": 0.09,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class relationship",
+   "note": "ux-an15",
+   "statement": "\"Kayla's forklift certification\" is training on the class \"equipment\".",
+   "class": "equipment",
+   "note_end": false,
+   "p": 0.1,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class relationship",
+   "note": "ux-aq10",
+   "statement": "this note is a plan to lay off two the class \"employee\".",
+   "class": "employee",
+   "note_end": true,
+   "p": 0.6,
+   "verdict": "right"
+  },
+  {
+   "type": "class relationship",
+   "note": "ux-aq10",
+   "statement": "\"Exatron\" a volume drop at would trigger the layoff of two the class \"employee\".",
+   "class": "employee",
+   "note_end": false,
+   "p": 0.82,
+   "verdict": "right"
+  },
+  {
+   "type": "class relationship",
+   "note": "ux-au04",
+   "statement": "this note is an accepted-offer record for the class \"decision\".",
+   "class": "decision",
+   "note_end": true,
+   "p": 0.37,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class relationship",
+   "note": "ux-av06",
+   "statement": "\"owner retiring\" is a plan by the class \"agent\".",
+   "class": "agent",
+   "note_end": false,
+   "p": 0.1,
+   "verdict": "wrong"
+  },
+  {
+   "type": "class relationship",
+   "note": "ux-av06",
+   "statement": "\"owner retiring\" is a plan to sell the class \"resource\".",
+   "class": "resource",
+   "note_end": false,
+   "p": 0.37,
+   "verdict": "wrong"
+  }
+ ],
+ "key_hits": [
+  {
+   "note": "ux-t22",
+   "kind": "class link",
+   "class": "customer",
+   "why": "\"Several customers complained\": customers as a kind",
+   "hit": true
+  },
+  {
+   "note": "ux-t22",
+   "kind": "class link",
+   "class": "job step",
+   "why": "\"how we schedule the inspection step may be off across the board\"",
+   "hit": true
+  },
+  {
+   "note": "ux-m03",
+   "kind": "class link",
+   "class": "production job",
+   "why": "\"we lose money on every bearing job\"",
+   "hit": false
+  },
+  {
+   "note": "ux-m03",
+   "kind": "class relationship",
+   "ends": [
+    "Aetrium",
+    "production job"
+   ],
+   "why": "Aetrium's bearing jobs as a kind lose money",
+   "hit": true
+  },
+  {
+   "note": "ux-ab06",
+   "kind": "class link",
+   "class": "employee",
+   "why": "\"two second-shift CNC operator openings\": positions, no member yet",
+   "hit": false
+  },
+  {
+   "note": "ux-ab06",
+   "kind": "class relationship",
+   "ends": [
+    "Diep",
+    "employee"
+   ],
+   "dependency": false,
+   "why": "\"Diep will train whoever starts first\": Diep to a kind, not one member",
+   "hit": false
+  },
+  {
+   "note": "ux-ai06",
+   "kind": "class link",
+   "class": "work done",
+   "why": "overtime hours paid at time and a half, the time worked as a kind",
+   "hit": false
+  },
+  {
+   "note": "ux-ak06",
+   "kind": "class link",
+   "class": "employee",
+   "why": "payroll for all staff switches to biweekly",
+   "hit": false
+  },
+  {
+   "note": "ux-ao04",
+   "kind": "two memberships",
+   "member": "Kayla",
+   "classes": [
+    "temporary worker"
+   ],
+   "why": "Kayla's temp assignment: a temporary worker",
+   "hit": true
+  },
+  {
+   "note": "ux-au04",
+   "kind": "two memberships",
+   "member": "Kayla",
+   "classes": [
+    "temporary worker",
+    "employee"
+   ],
+   "why": "she accepted the permanent job: an employee from December 1, a temp until then",
+   "hit": true
+  },
+  {
+   "note": "ux-am06",
+   "kind": "two memberships",
+   "member": "Andre",
+   "classes": [
+    "temporary worker"
+   ],
+   "why": "Andre from Staffmark is a temporary worker; I find no second class for him in this tree (he is not an employee)",
+   "hit": false
+  },
+  {
+   "note": "ux-t06",
+   "kind": "placing",
+   "member": "job 3260372",
+   "classes": [
+    "certified job"
+   ],
+   "why": "\"needs certs with the shipment\": certified job, which sits under production job, so one class, not two",
+   "hit": false
+  },
+  {
+   "note": "ux-ac13",
+   "kind": "class relationship",
+   "ends": [
+    "C1",
+    "material"
+   ],
+   "why": "\"C1 for titanium and C2 for aluminum\": racks hold kinds of material",
+   "hit": false
+  },
+  {
+   "note": "ux-aq12",
+   "kind": "class relationship",
+   "ends": [
+    "Corvane Medical",
+    "sales order"
+   ],
+   "why": "\"a possible order\": an order not yet placed",
+   "hit": false
+  },
+  {
+   "note": "ux-ar02",
+   "kind": "class relationship",
+   "ends": [
+    "Corvane Medical",
+    "sales order"
+   ],
+   "dependency": true,
+   "why": "\"wants 20 sample parts before they place an order\": the order depends on the samples",
+   "hit": false
+  },
+  {
+   "note": "ux-ab05",
+   "kind": "class relationship",
+   "ends": [
+    "this note",
+    "purchase order"
+   ],
+   "dependency": true,
+   "why": "\"Buy the 4140 bar before the December 1 price increase\": a purchase to be made, timed on the price",
+   "hit": false
+  },
+  {
+   "note": "ux-w14",
+   "kind": "class link",
+   "class": "sales order",
+   "why": "\"quotes stall everywhere lately\": quotes as a kind (the nearest class is sales order)",
+   "hit": false
+  }
+ ]
+}

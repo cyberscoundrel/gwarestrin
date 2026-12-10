@@ -10,6 +10,8 @@
 | merged-2 | bare | off (merged tree) | bare/tree-1.json | 0 / 0 / 0 | 6 / 2 / 1 | 59 | 47 / 0 / 0 |
 | wide-1 | bare | off (wide worker) | bare/tree-1.json | 0 / 0 / 0 | 6 / 3 / 0 | 54 | 47 / 0 / 0 |
 | wide-2 | bare | off (wide worker) | bare/tree-1.json | 0 / 0 / 0 | 5 / 3 / 1 | 50 | 47 / 0 / 0 |
+| fix-1 | bare | off (wide, two fixes) | bare/tree-1.json | 0 / 0 / 0 | 5 / 4 / 1 | 40 | 47 / 0 / 0 |
+| fix-2 | bare | off (wide, two fixes) | bare/tree-1.json | 0 / 0 / 0 | 6 / 5 / 1 | 48 | 47 / 0 / 0 |
 
 ## Per kind (right / ancestor / wrong; * the tree has no class for the kind; ° the outline lacks the kind)
 
@@ -23,6 +25,8 @@
 | merged-2 | 0 / 0 / 0° | 0 / 0 / 0° | 0 / 0 / 0° | 1 / 0 / 0° | 0 / 0 / 0° | 5 / 0 / 0° | 0 / 0 / 0° | 0 / 0 / 0° | 0 / 1 / 0*° | 0 / 0 / 0° | 0 / 1 / 0*° | 0 / 0 / 1*° |
 | wide-1 | 0 / 0 / 0° | 0 / 0 / 0° | 0 / 0 / 0° | 1 / 0 / 0° | 0 / 0 / 0° | 5 / 0 / 0° | 0 / 1 / 0° | 0 / 0 / 0° | 0 / 1 / 0*° | 0 / 0 / 0° | 0 / 1 / 0*° | 0 / 0 / 0*° |
 | wide-2 | 0 / 0 / 0° | 0 / 0 / 0° | 0 / 0 / 0° | 0 / 0 / 0° | 0 / 0 / 0° | 5 / 0 / 0° | 0 / 1 / 0° | 0 / 0 / 0° | 0 / 0 / 0*° | 0 / 0 / 0° | 0 / 1 / 0*° | 0 / 1 / 1*° |
+| fix-1 | 0 / 0 / 0° | 0 / 0 / 0° | 0 / 0 / 0° | 1 / 0 / 0° | 0 / 0 / 0° | 4 / 0 / 0° | 0 / 0 / 0° | 0 / 0 / 0° | 0 / 1 / 0*° | 0 / 0 / 0° | 0 / 2 / 0*° | 0 / 1 / 1*° |
+| fix-2 | 0 / 0 / 0° | 0 / 0 / 0° | 0 / 1 / 0° | 1 / 0 / 0° | 1 / 0 / 0° | 4 / 0 / 0° | 0 / 0 / 0° | 0 / 0 / 0° | 0 / 1 / 0*° | 0 / 0 / 0° | 0 / 2 / 0*° | 0 / 1 / 1*° |
 
 ## Wrong-branch nodes
 
@@ -34,6 +38,8 @@
 - merged-2: "brightline price hold" (decisions) under commitment
 - wide-1: none
 - wide-2: "Brightline price hold" (decisions) under commitment
+- fix-1: "Brightline price hold" (decisions) under commitment
+- fix-2: "brightline price hold" (decisions) under commitment
 
 ## Ancestor nodes
 
@@ -45,6 +51,8 @@
 - merged-2: "CNC 2 warm-up problem" (maintenance) under problem; "Exatron burr problem" (problems) under problem
 - wide-1: "cnc 2 spindle bearing" (maintenance) under problem; "Exatron burr problem" (problems) under problem; "Brightline's PO" (customer orders) under customer purchase order
 - wide-2: "Exatron burr problem" (problems) under problem; "Brightline's PO" (customer orders) under customer purchase order; "exatron price increase" (decisions) under decision
+- fix-1: "CNC 2 warm-up problem" (maintenance) under problem; "Exatron burr problem" (problems) under problem; "tomas back strain" (problems) under event; "exatron price increase" (decisions) under decision
+- fix-2: "dock" (stations) under storage place; "CNC 2 warm-up problem" (maintenance) under problem; "Exatron burr problem" (problems) under problem; "tomas injury" (problems) under event; "exatron price increase" (decisions) under decision
 
 ## Grounding: every class of every tree
 

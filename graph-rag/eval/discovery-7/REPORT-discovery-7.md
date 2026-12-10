@@ -45,3 +45,71 @@ Jev's verdicts on the new statements:
 **Spend:** $1.08 (127.804 → 128.881); $6.12 left.
 
 **Commits:** 5203994 (freeze), plus the results commit.
+
+---
+
+# Part 2: runs fix-1 and fix-2 (move down instead of refusing; no class links that only label the note)
+
+**Takeaway.**
+- Both fixes did what they were for:
+  - every add-class call now succeeds and is right: Kayla becomes temporary worker, then also employee;
+  - note-label class links fell from 15 and 11 to 3 and 9.
+- Instance linking recovered to 71 and 72 of 82 (wide: 66 and 69; merged: 73 and 72), and Diep is back to 6 of 6.
+- The turn cap stayed at 12.
+
+**Step 0: why wide lost links.**
+- Not the turn cap: no note reached it in merged-1/2 or wide-1/2.
+- The cause is the old client's 16,384-token output cap. In 6 notes of wide-1 and 5 of wide-2 (none in merged), the worker's first reply ran out with finish "length", blank, so the worker made no call and the note got no link at all.
+- Those notes hold every expected link that merged made and wide missed:
+  - wide-1: ux-m01 (3), ux-aa05, ux-ab05 (3), ux-ai04 (2);
+  - wide-2: ux-y02, ux-ab02 (3), ux-ab06 (2).
+- The two lost Diep links are in ux-ab02 and ux-ab06.
+- The remaining miss is wide-1's ux-aq07: the worker searched and listed, but never linked SAW.
+- In fix-1/2 the same cut happened in 3 notes each. The cap was not mine to change; it is the main remaining cause of lost links.
+
+| turns per note | merged-1 | merged-2 | wide-1 | wide-2 | fix-1 | fix-2 |
+|---|--:|--:|--:|--:|--:|--:|
+| median / max / at the cap of 12 | 4/9/0 | 4/7/0 | 4/9/0 | 4/8/0 | 4/9/0 | 4/12/1 |
+| first reply cut at 16,384 tokens | 0 | 0 | 6 | 5 | 3 | 3 |
+
+| old columns | merged-1/2 | wide-1/2 | fix-1/2 |
+|---|---|---|---|
+| links by key or name, of 82 | 73 / 72 | 66 / 69 | 71 / 72 |
+| oracle flags right / wrong | 7/0, 7/0 | 7/0, 5/0 | 6/0, 7/0 |
+| lacked kinds placed right | 6 / 6 | 6 / 5 | 5 / 6 |
+| wrong-row links | 2 / 2 | 2 / 2 | 2 / 2 |
+| doubled rows | 2 / 1 | 1 / 0 | 1 / 3 |
+| Diep right, of 6 | 6 / 6 | 6 / 4 | 6 / 6 |
+
+| new counts | merged-1/2 | wide-1/2 | fix-1/2 |
+|---|---|---|---|
+| note-to-class links (notes) | 3 (2) / 0 | 31 (23) / 34 (24) | 21 (18) / 30 (24) |
+| of them, my reading: names a kind / only labels the note / wrong | – | 8/15/8, 11/11/12 | 10/3/8, 8/9/13 |
+| instances with more than one class | 0 / 0 | 0 / 1 (wrong: "kayla accepted" as decision + action) | 1 / 1 (Kayla, temporary worker + employee: right) |
+| relationships with a class at an end (dependencies) | 0 / 0 | 10 (1) / 13 (1) | 20 (4) / 16 (1) |
+| an expected instance link missing, with a class link in that note | 0 / 0 | 2 / 1 | 0 / 0 |
+
+**Every add-class call:**
+
+| run | calls | outcome |
+|---|---|---|
+| wide-1 | 2: Corvane → customer, Kayla → employee | both refused |
+| wide-2 | 2: Kayla → temporary worker, Kayla → employee | both refused |
+| fix-1 | 2: Kayla → temporary worker (moved down from person), Kayla → employee (added) | both right |
+| fix-2 | 3: the same two for Kayla, plus Corvane Medical → customer (moved down from company) | Kayla's right; Corvane debatable, since it wants samples before its first order |
+
+Classes given together with a class above them on new instances were kept lower, with no error. Examples:
+- job 3260372 → certified job (dropped production job);
+- Andre → temporary worker (dropped person);
+- Glioxiomb → customer;
+- Darrin S. → employee.
+
+**Changed lines (before → after; out/prompt-changes-fix.json):**
+- "A node can be an instance of several classes, but never of a class together with a class above it." → "A node can be an instance of several classes; a class below one it has moves it down."
+- "(two subclasses of one parent too; never a class together with a class above it)" → "(two subclasses of one parent too)". The same cut was made in the graph_new_instance tool text.
+- graph_add_class tool: "Never a class together with a class above it." → "A class below one it has moves it down."
+- Step 3 gained: "Do not link the section to a class only to say what type of note this is (a decision, an action, a problem, an event)."
+
+**Spend:** $0.86 for this part (128.882 → 129.741); $5.26 left.
+
+**Commits:** 88ee6d1 (fixes frozen), plus the results commit.

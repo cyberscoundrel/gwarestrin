@@ -2,184 +2,184 @@
 
 ## Round seven's measures
 
-| | merged-1 | merged-2 | wide-1 | wide-2 |
-|---|--:|--:|--:|--:|
-| Arm; nodes seeded | plain; 47 | plain; 47 | plain; 47 | plain; 47 |
-| **1.** Expected links made, of 82 (the five name-only ones counted) | 65 | 64 | 59 | 62 |
-| Expected links made by key or by the name labels, of 82 | 73 | 72 | 66 | 69 |
-| Caller's graph calls a note; its seconds a note, mean | 0; 18.2 (10.2) | 0; 21.1 (11.1) | 0; 22.8 (13.1) | 0; 20.1 (13.2) |
-| Pre-built nodes (explored, or seeded) | 47 | 47 | 47 | 47 |
-| Links to a wrong row (of them to a seeded node) | 2 (2) | 2 (2) | 2 (2) | 2 (2) |
-| Links to a seeded node the key does not expect for the note (of them in a table the note expects) | 20 (2) | 22 (2) | 17 (2) | 21 (2) |
-| Duplicates (a worker's node for a row an older node stands for; of them of a seeded node) | 2 (2) | 1 (1) | 1 (1) | 0 (0) |
-| Nodes the worker made; unwanted (by ruling); unlabelled | 70; 17; 32 | 68; 14; 36 | 63; 12; 31 | 59; 16; 25 |
-| **2.** Expected links to an existing node, (a) in context (an example; for full and round four, the candidate list): links; linked / a new node instead / neither | 18; 18 / 0 / 0 | 20; 19 / 0 / 1 | 18; 15 / 0 / 3 | 14; 14 / 0 / 0 |
-| **2.** Expected links to an existing node, (b) returned by a search or a list: links; linked / a new node instead / neither | 49; 44 / 0 / 5 | 48; 42 / 0 / 6 | 43; 40 / 0 / 3 | 47; 44 / 0 / 3 |
-| **2.** Expected links to an existing node, (c) never shown: links; linked / a new node instead / neither | 1; 0 / 0 / 1 | 0; 0 / 0 / 0 | 7; 0 / 0 / 7 | 7; 1 / 0 / 6 |
-| Searches that gathered the right node (its first 30 by code) | 56 | 53 | 50 | 54 |
-| plain order: first / top 3 / top 10 / left out of the 10 | 48 / 54 / 56 / 0 | 50 / 53 / 53 / 0 | 46 / 50 / 50 / 0 | 51 / 54 / 54 / 0 |
-| jev order: first / top 3 / top 10 / left out of the 10 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
-| **3.** graph_search_instances a note: median; largest; notes with none; in all | 2; 8; 0; 182 | 2; 9; 1; 178 | 3; 8; 7; 173 | 2; 7; 6; 171 |
-| **3.** graph_list_instances a note: median; largest; notes with none; in all | 0; 3; 39; 39 | 0; 4; 42; 38 | 0; 5; 40; 46 | 0; 3; 41; 39 |
-| **3.** graph_get_instance a note: median; largest; notes with none; in all | 0; 4; 58; 20 | 0; 7; 53; 28 | 0; 6; 59; 18 | 0; 3; 57; 19 |
-| Notes with none of the three calls | 0 | 1 | 7 | 6 |
-| New nodes made with no search for that name before it | 4 of 70 | 5 of 68 | 3 of 63 | 7 of 59 |
-| **4.** Pool a note: median; largest | 76; 115 | 72; 113 | 73; 109 | 69; 105 |
-| Pool, median by thirds | 61 / 76 / 98 | 59 / 72 / 97 | 59 / 73 / 96 | 57 / 69 / 87 |
-| Example instances shown a note: median; largest | 10; 10 | 10; 10 | 10; 10 | 10; 10 |
-| Worker's first message, characters, median by thirds | 6116 / 4781 / 5175 | 5827 / 4718 / 4961 | 5935 / 4816 / 4969 | 5875 / 4526 / 4871 |
-| Worker turns a note: median; largest | 4; 9 | 4; 7 | 4; 9 | 4; 8 |
-| Worker turns, median by thirds | 4 / 4 / 4 | 4 / 4 / 4 | 4 / 4 / 4 | 4 / 4 / 4 |
-| Worker input tokens a note, summed over its requests: median; largest | 14594; 32781 | 14124; 31256 | 14421; 40652 | 14944; 37719 |
-| the same, median by thirds | 15078 / 15476 / 11969 | 14261 / 15035 / 13389 | 14988 / 14382 / 13957 | 14944 / 14717 / 15943 |
-| Largest single worker request a note, input tokens: median; largest | 3879; 5704 | 3588; 5386 | 3896; 5893 | 3889; 5235 |
-| the same, median by thirds | 3904 / 3883 / 3607 | 3736 / 3841 / 3419 | 4019 / 3788 / 3742 | 4013 / 3871 / 3878 |
-| Seconds a note, descent: mean (median) | 0.8 (0.8) | 0.8 (0.8) | 0.8 (0.8) | 0.8 (0.8) |
-| Seconds a note, worker: mean (median) | 44.1 (29.3) | 44.9 (30.5) | 53.2 (41.2) | 63.4 (53.9) |
-| Seconds a note, flagging: mean (median) | 0.2 (0.3) | 0.2 (0.3) | 0.2 (0) | 0.2 (0) |
-| Seconds a note, caller: mean (median) | 18.2 (10.2) | 21.1 (11.1) | 22.8 (13.1) | 20.1 (13.2) |
-| Seconds a note, whole note: mean (median) | 63.3 (49.8) | 67 (49.3) | 76.9 (59.5) | 84.5 (71.4) |
-| Seconds a note, Jev ranking (inside the worker's): mean (median) | 0 (0) | 0 (0) | 0 (0) | 0 (0) |
-| Seconds a note, the worker without the ranking: mean (median) | 44.1 (29.3) | 44.9 (30.5) | 53.2 (41.2) | 63.4 (53.9) |
-| Jev ranking calls a note; searches whose ranking failed | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
-| Worker requests that failed (for length or otherwise) | 0 | 0 | 0 | 0 |
-| **5.** New nodes with a row: right oracle / a wrong one only / none | 7 / 0 / 2 of 9 | 7 / 0 / 0 of 7 | 7 / 0 / 1 of 8 | 5 / 0 / 1 of 6 |
-| **6.** Worker calls refused by code; malformed; out of turns | 1; 0; 0 | 2; 0; 0 | 14; 0; 0 | 11; 0; 0 |
-| Notes where the worker made no call | 0 | 0 | 5 | 5 |
-| Spend: Jev reported (of it the ranking); GLM at list price | $0.0299 ($0); $0.131 | $0.0296 ($0); $0.1387 | $0.0297 ($0); $0.1584 | $0.0295 ($0); $0.1589 |
-| **B.** Re-flagged (matched, no oracle): scored; got a flag; with a row: right / wrong | 4; 0; 0 / 0 of 0 | 4; 0; 0 / 0 of 0 | 3; 0; 0 / 0 of 0 | 4; 0; 0 / 0 of 0 |
-| Worker's nodes with a row still unflagged at the end | 2 | 0 | 1 | 1 |
-| **C.** Relationships listed in the reply a note: median; largest; notes with one | 2; 10; 54 | 2; 8; 54 | 2; 8; 47 | 2; 10; 44 |
-| Caller: source rows changed; receipts posted; reads handed back | 19; 20; 0 | 21; 21; 0 | 18; 18; 0 | 19; 19; 0 |
-| Caller calls refused: on the sources; on the graph | 8; 0 | 15; 0 | 28; 0 | 11; 0 |
-| Caller tool calls; GLM calls a note for the caller | 179; 2.7 | 221; 3.1 | 250; 3.6 | 234; 3.3 |
-| **D.** Hand-backs refused by the key check; judged right | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
-| Worker's nodes tied to a key that is no row or a row of another class; wrong-row links from them | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
-| **E.** Same name: links marked; settled (moved); settled to the expected row; unsettled with the right link | - | - | - | - |
-| Diep (NGUD) expected links: right / to the other Diep Nguyen (NGDT), of | 6 / 0 of 6 | 6 / 0 of 6 | 6 / 0 of 6 | 4 / 0 of 6 |
+| | merged-1 | merged-2 | wide-1 | wide-2 | fix-1 | fix-2 |
+|---|--:|--:|--:|--:|--:|--:|
+| Arm; nodes seeded | plain; 47 | plain; 47 | plain; 47 | plain; 47 | plain; 47 | plain; 47 |
+| **1.** Expected links made, of 82 (the five name-only ones counted) | 65 | 64 | 59 | 62 | 64 | 65 |
+| Expected links made by key or by the name labels, of 82 | 73 | 72 | 66 | 69 | 71 | 72 |
+| Caller's graph calls a note; its seconds a note, mean | 0; 18.2 (10.2) | 0; 21.1 (11.1) | 0; 22.8 (13.1) | 0; 20.1 (13.2) | 0; 16.2 (9.6) | 0; 16.5 (9.9) |
+| Pre-built nodes (explored, or seeded) | 47 | 47 | 47 | 47 | 47 | 47 |
+| Links to a wrong row (of them to a seeded node) | 2 (2) | 2 (2) | 2 (2) | 2 (2) | 2 (2) | 2 (2) |
+| Links to a seeded node the key does not expect for the note (of them in a table the note expects) | 20 (2) | 22 (2) | 17 (2) | 21 (2) | 18 (2) | 15 (2) |
+| Duplicates (a worker's node for a row an older node stands for; of them of a seeded node) | 2 (2) | 1 (1) | 1 (1) | 0 (0) | 1 (1) | 3 (3) |
+| Nodes the worker made; unwanted (by ruling); unlabelled | 70; 17; 32 | 68; 14; 36 | 63; 12; 31 | 59; 16; 25 | 50; 16; 16 | 60; 18; 22 |
+| **2.** Expected links to an existing node, (a) in context (an example; for full and round four, the candidate list): links; linked / a new node instead / neither | 18; 18 / 0 / 0 | 20; 19 / 0 / 1 | 18; 15 / 0 / 3 | 14; 14 / 0 / 0 | 17; 17 / 0 / 0 | 18; 17 / 0 / 1 |
+| **2.** Expected links to an existing node, (b) returned by a search or a list: links; linked / a new node instead / neither | 49; 44 / 0 / 5 | 48; 42 / 0 / 6 | 43; 40 / 0 / 3 | 47; 44 / 0 / 3 | 48; 44 / 0 / 4 | 47; 44 / 0 / 3 |
+| **2.** Expected links to an existing node, (c) never shown: links; linked / a new node instead / neither | 1; 0 / 0 / 1 | 0; 0 / 0 / 0 | 7; 0 / 0 / 7 | 7; 1 / 0 / 6 | 2; 0 / 0 / 2 | 2; 1 / 0 / 1 |
+| Searches that gathered the right node (its first 30 by code) | 56 | 53 | 50 | 54 | 53 | 57 |
+| plain order: first / top 3 / top 10 / left out of the 10 | 48 / 54 / 56 / 0 | 50 / 53 / 53 / 0 | 46 / 50 / 50 / 0 | 51 / 54 / 54 / 0 | 50 / 53 / 53 / 0 | 53 / 57 / 57 / 0 |
+| jev order: first / top 3 / top 10 / left out of the 10 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+| **3.** graph_search_instances a note: median; largest; notes with none; in all | 2; 8; 0; 182 | 2; 9; 1; 178 | 3; 8; 7; 173 | 2; 7; 6; 171 | 2; 10; 5; 167 | 2; 6; 4; 169 |
+| **3.** graph_list_instances a note: median; largest; notes with none; in all | 0; 3; 39; 39 | 0; 4; 42; 38 | 0; 5; 40; 46 | 0; 3; 41; 39 | 0; 4; 37; 45 | 1; 7; 33; 57 |
+| **3.** graph_get_instance a note: median; largest; notes with none; in all | 0; 4; 58; 20 | 0; 7; 53; 28 | 0; 6; 59; 18 | 0; 3; 57; 19 | 0; 3; 55; 20 | 0; 4; 50; 32 |
+| Notes with none of the three calls | 0 | 1 | 7 | 6 | 5 | 4 |
+| New nodes made with no search for that name before it | 4 of 70 | 5 of 68 | 3 of 63 | 7 of 59 | 5 of 50 | 5 of 60 |
+| **4.** Pool a note: median; largest | 76; 115 | 72; 113 | 73; 109 | 69; 105 | 65; 96 | 73; 106 |
+| Pool, median by thirds | 61 / 76 / 98 | 59 / 72 / 97 | 59 / 73 / 96 | 57 / 69 / 87 | 59 / 67 / 84 | 59 / 73 / 90 |
+| Example instances shown a note: median; largest | 10; 10 | 10; 10 | 10; 10 | 10; 10 | 10; 10 | 10; 10 |
+| Worker's first message, characters, median by thirds | 6116 / 4781 / 5175 | 5827 / 4718 / 4961 | 5935 / 4816 / 4969 | 5875 / 4526 / 4871 | 5888 / 4504 / 4689 | 6105 / 4817 / 5160 |
+| Worker turns a note: median; largest | 4; 9 | 4; 7 | 4; 9 | 4; 8 | 4; 9 | 4; 12 |
+| Worker turns, median by thirds | 4 / 4 / 4 | 4 / 4 / 4 | 4 / 4 / 4 | 4 / 4 / 4 | 5 / 4 / 4 | 5 / 4 / 4 |
+| Worker input tokens a note, summed over its requests: median; largest | 14594; 32781 | 14124; 31256 | 14421; 40652 | 14944; 37719 | 15792; 37112 | 16188; 53242 |
+| the same, median by thirds | 15078 / 15476 / 11969 | 14261 / 15035 / 13389 | 14988 / 14382 / 13957 | 14944 / 14717 / 15943 | 17307 / 14606 / 15103 | 17447 / 16370 / 13830 |
+| Largest single worker request a note, input tokens: median; largest | 3879; 5704 | 3588; 5386 | 3896; 5893 | 3889; 5235 | 3917; 5238 | 3958; 6447 |
+| the same, median by thirds | 3904 / 3883 / 3607 | 3736 / 3841 / 3419 | 4019 / 3788 / 3742 | 4013 / 3871 / 3878 | 4157 / 3943 / 3688 | 4261 / 4015 / 3858 |
+| Seconds a note, descent: mean (median) | 0.8 (0.8) | 0.8 (0.8) | 0.8 (0.8) | 0.8 (0.8) | 0.7 (0.8) | 0.8 (0.8) |
+| Seconds a note, worker: mean (median) | 44.1 (29.3) | 44.9 (30.5) | 53.2 (41.2) | 63.4 (53.9) | 48.1 (32.4) | 53.5 (40.1) |
+| Seconds a note, flagging: mean (median) | 0.2 (0.3) | 0.2 (0.3) | 0.2 (0) | 0.2 (0) | 0.1 (0) | 0.1 (0) |
+| Seconds a note, caller: mean (median) | 18.2 (10.2) | 21.1 (11.1) | 22.8 (13.1) | 20.1 (13.2) | 16.2 (9.6) | 16.5 (9.9) |
+| Seconds a note, whole note: mean (median) | 63.3 (49.8) | 67 (49.3) | 76.9 (59.5) | 84.5 (71.4) | 65.1 (47.2) | 71 (59.2) |
+| Seconds a note, Jev ranking (inside the worker's): mean (median) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 0 (0) |
+| Seconds a note, the worker without the ranking: mean (median) | 44.1 (29.3) | 44.9 (30.5) | 53.2 (41.2) | 63.4 (53.9) | 48.1 (32.4) | 53.5 (40.1) |
+| Jev ranking calls a note; searches whose ranking failed | 0; 0 | 0; 0 | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
+| Worker requests that failed (for length or otherwise) | 0 | 0 | 0 | 0 | 0 | 0 |
+| **5.** New nodes with a row: right oracle / a wrong one only / none | 7 / 0 / 2 of 9 | 7 / 0 / 0 of 7 | 7 / 0 / 1 of 8 | 5 / 0 / 1 of 6 | 6 / 0 / 0 of 6 | 7 / 0 / 1 of 8 |
+| **6.** Worker calls refused by code; malformed; out of turns | 1; 0; 0 | 2; 0; 0 | 14; 0; 0 | 11; 0; 0 | 24; 0; 0 | 27; 0; 1 |
+| Notes where the worker made no call | 0 | 0 | 5 | 5 | 2 | 4 |
+| Spend: Jev reported (of it the ranking); GLM at list price | $0.0299 ($0); $0.131 | $0.0296 ($0); $0.1387 | $0.0297 ($0); $0.1584 | $0.0295 ($0); $0.1589 | $0.0287 ($0); $0.148 | $0.029 ($0); $0.152 |
+| **B.** Re-flagged (matched, no oracle): scored; got a flag; with a row: right / wrong | 4; 0; 0 / 0 of 0 | 4; 0; 0 / 0 of 0 | 3; 0; 0 / 0 of 0 | 4; 0; 0 / 0 of 0 | 3; 0; 0 / 0 of 0 | 3; 0; 0 / 0 of 0 |
+| Worker's nodes with a row still unflagged at the end | 2 | 0 | 1 | 1 | 0 | 1 |
+| **C.** Relationships listed in the reply a note: median; largest; notes with one | 2; 10; 54 | 2; 8; 54 | 2; 8; 47 | 2; 10; 44 | 2; 9; 42 | 2; 10; 45 |
+| Caller: source rows changed; receipts posted; reads handed back | 19; 20; 0 | 21; 21; 0 | 18; 18; 0 | 19; 19; 0 | 21; 21; 0 | 18; 18; 0 |
+| Caller calls refused: on the sources; on the graph | 8; 0 | 15; 0 | 28; 0 | 11; 0 | 16; 0 | 13; 0 |
+| Caller tool calls; GLM calls a note for the caller | 179; 2.7 | 221; 3.1 | 250; 3.6 | 234; 3.3 | 224; 3.1 | 197; 3 |
+| **D.** Hand-backs refused by the key check; judged right | 0; 0 | 0; 0 | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
+| Worker's nodes tied to a key that is no row or a row of another class; wrong-row links from them | 0; 0 | 0; 0 | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
+| **E.** Same name: links marked; settled (moved); settled to the expected row; unsettled with the right link | - | - | - | - | - | - |
+| Diep (NGUD) expected links: right / to the other Diep Nguyen (NGDT), of | 6 / 0 of 6 | 6 / 0 of 6 | 6 / 0 of 6 | 4 / 0 of 6 | 6 / 0 of 6 | 6 / 0 of 6 |
 
 ## Round four's measures, counted the same way
 
-| | merged-1 | merged-2 | wide-1 | wide-2 |
-|---|--:|--:|--:|--:|
-| Tree; evidence rule applied | discovered; one | discovered; one | discovered; one | discovered; one |
-| Expected links made, of 82 | 65 | 64 | 59 | 62 |
-| of them the name-only expectations met, of the five | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 |
-| Links to a wrong row; two nodes for one row | 2; 2 | 2; 1 | 2; 1 | 2; 0 |
-| Nodes made; unwanted; unlabelled | 70; 19; 32 | 68; 15; 36 | 63; 13; 31 | 59; 16; 25 |
-| New nodes with a row: flagged to the right oracle / to a wrong one only / to none | 7 / 0 / 2 of 9 | 7 / 0 / 0 of 7 | 7 / 0 / 1 of 8 | 5 / 0 / 1 of 6 |
-| the same, decided by class evidence | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
-| the same, decided by the score | 0 / 0 / 2 | 0 / 0 / 0 | 0 / 0 / 1 | 0 / 0 / 1 |
-| the same, decided by the class node (one oracle, by code) | 7 / 0 / 0 | 7 / 0 / 0 | 7 / 0 / 0 | 5 / 0 / 0 |
-| the same, decided by the class node's oracles and the score (several oracles) | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
-| Wrong-oracle relationships on those nodes; right with a wrong one too | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
-| Jev scoring calls a note the applied setting needed; made in all (the rest are for the other setting) | 2.2; 2.2 | 1.9; 1.9 | 1.9; 1.9 | 1.9; 1.9 |
-| Paired: new nodes; class evidence pointing to more than one oracle; where the two settings differ | 70; 0; 0 | 68; 0; 0 | 63; 0; 0 | 59; 0; 0 |
-| Paired, nodes with a row: exactly right under r3 / under one | 7 / 7 of 9 | 7 / 7 of 7 | 7 / 7 of 8 | 5 / 5 of 6 |
-| Paired, nodes with a row where they differ: only r3 right / only one right / neither | 0 / 0 / 0 of 0 | 0 / 0 / 0 of 0 | 0 / 0 / 0 of 0 | 0 / 0 / 0 of 0 |
-| Nodes with a row under an accepted class | 0 of 56 | 0 of 54 | 0 of 55 | 0 of 53 |
-| Nodes sitting at a root: all nodes; nodes with a row | 18 of 117; 0 of 56 | 14 of 115; 0 of 54 | 16 of 110; 0 of 55 | 12 of 106; 0 of 53 |
-| Classes a node; nodes with more than one class | 1; 0 | 1; 0 | 1; 0 | 1.01; 1 |
-| Candidate classes shown a note: median; largest | 14; 25 | 14; 25 | 14; 25 | 14; 25 |
-| Candidate instances shown a note: median; largest | 76; 115 | 72; 113 | 73; 109 | 69; 105 |
-| Candidate instances, median in the first / middle / last third of the notes | 61 / 76 / 98 | 59 / 72 / 97 | 59 / 73 / 96 | 57 / 69 / 87 |
-| Worker input tokens a note: median; largest; mean | 14594; 32781; 14483 | 14124; 31256; 14468 | 14421; 40652; 14824 | 14944; 37719; 14991 |
-| Worker input tokens, median in the first / middle / last third | 15078 / 15476 / 11969 | 14261 / 15035 / 13389 | 14988 / 14382 / 13957 | 14944 / 14717 / 15943 |
-| Seconds a note, descent: mean (median) | 0.8 (0.8) | 0.8 (0.8) | 0.8 (0.8) | 0.8 (0.8) |
-| Seconds a note, worker: mean (median) | 44.1 (29.3) | 44.9 (30.5) | 53.2 (41.2) | 63.4 (53.9) |
-| Seconds a note, flagging: mean (median) | 0.2 (0.3) | 0.2 (0.3) | 0.2 (0) | 0.2 (0) |
-| Seconds a note, caller: mean (median) | 18.2 (10.2) | 21.1 (11.1) | 22.8 (13.1) | 20.1 (13.2) |
-| Seconds a note, whole note: mean (median) | 63.3 (49.8) | 67 (49.3) | 76.9 (59.5) | 84.5 (71.4) |
-| Worker calls the code refused; malformed; out of turns | 1; 0; 0 | 2; 0; 0 | 14; 0; 0 | 11; 0; 0 |
-| Notes where the worker made no call | 0 | 0 | 5 | 5 |
-| Caller calls refused: on the sources; on the graph | 8; 0 | 15; 0 | 28; 0 | 11; 0 |
-| Receipts posted; keys set by a receipt; unattached at the end | 20; 0; 3 | 21; 0; 0 | 18; 0; 4 | 19; 0; 1 |
-| Relationships between instances stated | 98 | 90 | 78 | 82 |
+| | merged-1 | merged-2 | wide-1 | wide-2 | fix-1 | fix-2 |
+|---|--:|--:|--:|--:|--:|--:|
+| Tree; evidence rule applied | discovered; one | discovered; one | discovered; one | discovered; one | discovered; one | discovered; one |
+| Expected links made, of 82 | 65 | 64 | 59 | 62 | 64 | 65 |
+| of them the name-only expectations met, of the five | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 |
+| Links to a wrong row; two nodes for one row | 2; 2 | 2; 1 | 2; 1 | 2; 0 | 2; 1 | 2; 3 |
+| Nodes made; unwanted; unlabelled | 70; 19; 32 | 68; 15; 36 | 63; 13; 31 | 59; 16; 25 | 50; 17; 16 | 60; 21; 22 |
+| New nodes with a row: flagged to the right oracle / to a wrong one only / to none | 7 / 0 / 2 of 9 | 7 / 0 / 0 of 7 | 7 / 0 / 1 of 8 | 5 / 0 / 1 of 6 | 6 / 0 / 0 of 6 | 7 / 0 / 1 of 8 |
+| the same, decided by class evidence | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| the same, decided by the score | 0 / 0 / 2 | 0 / 0 / 0 | 0 / 0 / 1 | 0 / 0 / 1 | 0 / 0 / 0 | 0 / 0 / 1 |
+| the same, decided by the class node (one oracle, by code) | 7 / 0 / 0 | 7 / 0 / 0 | 7 / 0 / 0 | 5 / 0 / 0 | 6 / 0 / 0 | 7 / 0 / 0 |
+| the same, decided by the class node's oracles and the score (several oracles) | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| Wrong-oracle relationships on those nodes; right with a wrong one too | 0; 0 | 0; 0 | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
+| Jev scoring calls a note the applied setting needed; made in all (the rest are for the other setting) | 2.2; 2.2 | 1.9; 1.9 | 1.9; 1.9 | 1.9; 1.9 | 1.3; 1.3 | 1.5; 1.5 |
+| Paired: new nodes; class evidence pointing to more than one oracle; where the two settings differ | 70; 0; 0 | 68; 0; 0 | 63; 0; 0 | 59; 0; 0 | 50; 0; 0 | 60; 0; 0 |
+| Paired, nodes with a row: exactly right under r3 / under one | 7 / 7 of 9 | 7 / 7 of 7 | 7 / 7 of 8 | 5 / 5 of 6 | 6 / 6 of 6 | 7 / 7 of 8 |
+| Paired, nodes with a row where they differ: only r3 right / only one right / neither | 0 / 0 / 0 of 0 | 0 / 0 / 0 of 0 | 0 / 0 / 0 of 0 | 0 / 0 / 0 of 0 | 0 / 0 / 0 of 0 | 0 / 0 / 0 of 0 |
+| Nodes with a row under an accepted class | 0 of 56 | 0 of 54 | 0 of 55 | 0 of 53 | 0 of 53 | 0 of 55 |
+| Nodes sitting at a root: all nodes; nodes with a row | 18 of 117; 0 of 56 | 14 of 115; 0 of 54 | 16 of 110; 0 of 55 | 12 of 106; 0 of 53 | 8 of 97; 0 of 53 | 13 of 107; 0 of 55 |
+| Classes a node; nodes with more than one class | 1; 0 | 1; 0 | 1; 0 | 1.01; 1 | 1.01; 1 | 1.01; 1 |
+| Candidate classes shown a note: median; largest | 14; 25 | 14; 25 | 14; 25 | 14; 25 | 14; 25 | 14; 25 |
+| Candidate instances shown a note: median; largest | 76; 115 | 72; 113 | 73; 109 | 69; 105 | 65; 96 | 73; 106 |
+| Candidate instances, median in the first / middle / last third of the notes | 61 / 76 / 98 | 59 / 72 / 97 | 59 / 73 / 96 | 57 / 69 / 87 | 59 / 67 / 84 | 59 / 73 / 90 |
+| Worker input tokens a note: median; largest; mean | 14594; 32781; 14483 | 14124; 31256; 14468 | 14421; 40652; 14824 | 14944; 37719; 14991 | 15792; 37112; 16194 | 16188; 53242; 17193 |
+| Worker input tokens, median in the first / middle / last third | 15078 / 15476 / 11969 | 14261 / 15035 / 13389 | 14988 / 14382 / 13957 | 14944 / 14717 / 15943 | 17307 / 14606 / 15103 | 17447 / 16370 / 13830 |
+| Seconds a note, descent: mean (median) | 0.8 (0.8) | 0.8 (0.8) | 0.8 (0.8) | 0.8 (0.8) | 0.7 (0.8) | 0.8 (0.8) |
+| Seconds a note, worker: mean (median) | 44.1 (29.3) | 44.9 (30.5) | 53.2 (41.2) | 63.4 (53.9) | 48.1 (32.4) | 53.5 (40.1) |
+| Seconds a note, flagging: mean (median) | 0.2 (0.3) | 0.2 (0.3) | 0.2 (0) | 0.2 (0) | 0.1 (0) | 0.1 (0) |
+| Seconds a note, caller: mean (median) | 18.2 (10.2) | 21.1 (11.1) | 22.8 (13.1) | 20.1 (13.2) | 16.2 (9.6) | 16.5 (9.9) |
+| Seconds a note, whole note: mean (median) | 63.3 (49.8) | 67 (49.3) | 76.9 (59.5) | 84.5 (71.4) | 65.1 (47.2) | 71 (59.2) |
+| Worker calls the code refused; malformed; out of turns | 1; 0; 0 | 2; 0; 0 | 14; 0; 0 | 11; 0; 0 | 24; 0; 0 | 27; 0; 1 |
+| Notes where the worker made no call | 0 | 0 | 5 | 5 | 2 | 4 |
+| Caller calls refused: on the sources; on the graph | 8; 0 | 15; 0 | 28; 0 | 11; 0 | 16; 0 | 13; 0 |
+| Receipts posted; keys set by a receipt; unattached at the end | 20; 0; 3 | 21; 0; 0 | 18; 0; 4 | 19; 0; 1 | 21; 0; 2 | 18; 0; 4 |
+| Relationships between instances stated | 98 | 90 | 78 | 82 | 76 | 86 |
 
 ## Every measure of the earlier rounds, counted the same way
 
 Hand rulings behind the labels and the "names the row" counts: 67 (57 from the lazy probe, 10 written for this probe before any run). A link itself is counted by resolved key alone.
 
-| | merged-1 | merged-2 | wide-1 | wide-2 |
-|---|--:|--:|--:|--:|
-| Records; run finished | 68; yes | 68; yes | 68; yes | 68; yes |
-| Expected links made (by resolved key) | 65 of 82 | 64 of 82 | 59 of 82 | 62 of 82 |
-| the first 22 notes | 21 of 31 | 20 of 31 | 16 of 31 | 19 of 31 |
-| of them resting on a relationship a signal made, not the scoring (an addition) | 0 | 0 | 0 | 0 |
-| of them resting on a key that came from a write receipt | 0 | 0 | 0 | 0 |
-| Expected links with the right oracle relationship, the node naming the row, and no resolved key | 8 | 8 | 7 | 7 |
-| Expected links whose node names the row but has no relationship to the right oracle | 0 | 0 | 0 | 0 |
-| Expected links whose node names more than one row | 2 | 2 | 2 | 2 |
-| Expected links missing altogether | 7 | 8 | 14 | 11 |
-| Links to a wrong row | 2 | 2 | 2 | 2 |
-| Links the key forbids | 0 | 0 | 0 | 0 |
-| Nodes made; merged on identity; at the end | 70; 0; 117 | 68; 0; 115 | 63; 0; 110 | 59; 0; 106 |
-| At the end: with a resolved key / likely only / no relationship to an oracle | 47 / 31 / 39 | 47 / 33 / 35 | 47 / 29 / 34 | 47 / 26 / 33 |
-| By label: has a row / valid without one / unwanted / names more than one row / unlabelled | 7 / 11 / 19 / 1 / 32 | 6 / 10 / 15 / 1 / 36 | 7 / 11 / 13 / 1 / 31 | 6 / 11 / 16 / 1 / 25 |
-| Two nodes for one row (by key or by name) | 2 | 1 | 1 | 0 |
-| Two nodes with one resolved key | 0 | 0 | 0 | 0 |
-| Resolved keys that are no row; key and name disagree; key shares no word with the name | 0; 0; 0 | 0; 0; 0 | 0; 0; 0 | 0; 0; 0 |
-| Deepest-class violations rejected; nodes with more than one class | 0; 0 | 0; 0 | 0; 0 | 0; 1 |
-| Nodes that have a row: at the class of their row (or its grown counterpart) / under a grown subclass of it / at a class above it / under another class | 52 / 1 / 0 / 3 | 51 / 2 / 0 / 1 | 52 / 1 / 0 / 2 | 51 / 1 / 0 / 1 |
-| Relationships between instances stated; refused; notes that state one; distinct pairs | 98; 1; 55; 96 | 90; 1; 55; 89 | 78; 12; 48; 77 | 82; 9; 45; 80 |
-| Distinct phrases; dependencies | 82; 37 | 70; 20 | 59; 8 | 69; 16 |
-| Both ends have a resolved key: agrees with the source (of those, through a third table) / contradicts it / its column is empty / a third table could hold it and has no such row / the source cannot hold it | 6 (1) / 0 / 0 / 6 / 4 of 16 | 4 (0) / 0 / 0 / 6 / 4 of 14 | 4 (1) / 0 / 0 / 6 / 1 of 11 | 6 (1) / 0 / 0 / 7 / 2 of 15 |
-| Relationships not judged (an end has no resolved key); with an unwanted node at an end | 82; 22 | 76; 15 | 67; 16 | 67; 15 |
-| Sideways hop: instances brought in; notes with one; used by the worker; notes where one was used | 488; 29; 0; 0 | 387; 30; 0; 0 | 393; 27; 0; 0 | 325; 28; 0; 0 |
-| Subclass requests; admitted / use an existing class / refused by the agent / refused by code (of those, the name was already a class) | 0; 0 / 0 / 0 / 0 (0) | 0; 0 / 0 / 0 / 0 (0) | 0; 0 / 0 / 0 / 0 (0) | 0; 0 / 0 / 0 / 0 (0) |
-| Instances moved down on admission | 0 | 0 | 0 | 0 |
-| Classes at the start; at the end; deepest level | 27; 27; 3 | 27; 27; 3 | 27; 27; 3 | 27; 27; 3 |
-| Grown classes with one instance or none; all classes with one instance or none | 0 of 0; 8 | 0 of 0; 6 | 0 of 0; 8 | 0 of 0; 9 |
-| Hand classes with a grown counterpart; grown classes with no counterpart; hand classes with two or more | 0 of 13; 0; 0 | 0 of 13; 0; 0 | 0 of 13; 0; 0 | 0 of 13; 0; 0 |
-| Descent: classes reached a note (mean) | 14 | 14 | 14.2 | 14.1 |
-| Keys from a read signal; from a write receipt | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
-| Oracle scoring: new nodes; scorings skipped (node matched an existing instance) | 70; 89 | 68; 91 | 63; 80 | 59; 87 |
-| New nodes decided by class evidence (no call) / by the decision model | 0 / 45 | 0 / 40 | 0 / 40 | 0 / 38 |
-| Oracle relationships by maker: class evidence / the decision model / a signal (an addition) | 0 / 6 / 0 | 0 / 5 / 0 | 0 / 6 / 0 | 0 / 5 / 0 |
-| New nodes with no row that got related: valid without a row / unwanted | 11 of 11 / 8 of 17 | 10 of 10 / 5 of 14 | 11 of 11 / 5 of 12 | 11 of 11 / 8 of 16 |
-| Decision-model scoring calls a note | 2.2 | 1.9 | 1.9 | 1.9 |
-| New nodes that have a row: the right oracle related / not related | 7 / 2 of 9 | 7 / 0 of 7 | 7 / 1 of 8 | 5 / 1 of 6 |
-| of those, tied to their row by the caller afterwards: the related / the not related | 0 of 7 / 0 of 2 | 0 of 7 / 0 of 0 | 0 of 7 / 0 of 1 | 0 of 5 / 0 of 1 |
-| Wrong-oracle relationships made on those nodes | 0 | 0 | 0 | 0 |
-| New nodes with no row (valid or unwanted): none related / some related | 9 / 19 of 28 | 9 / 15 of 24 | 7 / 16 of 23 | 8 / 19 of 27 |
-| New nodes whose label is unknown (unlabelled or ambiguous name) | 33 | 37 | 32 | 26 |
-| Stored views; return exactly the row their key names when run again | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
-| Stored views that do not: not a call as stored (of which the text filters on the key) / more rows, the keyed row among them / no row with the key / other | 0 (0) / 0 / 0 / 0 | 0 (0) / 0 / 0 / 0 | 0 (0) / 0 / 0 / 0 | 0 (0) / 0 / 0 / 0 |
-| Stored views with no filter (whole-table reads); with a filter and still not exactly their row | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
-| Nodes that have a row; with a stored view; of those, no stored example in the reply | 56; 0; 0 | 54; 0; 0 | 55; 0; 0 | 53; 0; 0 |
-| A stored view run again by a later caller; the same view handed back again | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
-| Classes with two or more views; whose views differ only in the key | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
-| Write receipts posted; attached at once; attached later; unattached at the end | 20; 17; 0; 3 | 21; 21; 0; 0 | 18; 14; 0; 4 | 19; 18; 0; 1 |
-| Receipts filed by the node argument / by key at once / by key later / unattached at the end | 17 / 0 / 0 / 3 | 21 / 0 / 0 / 0 | 13 / 1 / 0 / 4 | 17 / 1 / 0 / 1 |
-| Receipts filed on a named node: a row of the node's own class (of those, the node is tied to that row) / a row of another class | 7 (3) / 10 | 12 (4) / 9 | 4 (2) / 9 | 3 (1) / 14 |
-| A row of another class: no node stands for the row / its node is related to the named node / its node is not related | 10 / 0 / 0 | 9 / 0 / 0 | 9 / 0 / 0 | 14 / 0 / 0 |
-| Reads handed back and refused because the node already had another key | 0 | 0 | 0 | 0 |
-| Created rows: receipts; named a node; filed by key; unattached when posted | 10; 10; 0; 0 | 9; 9; 0; 0 | 9; 6; 0; 3 | 9; 9; 0; 0 |
-| Updated rows: receipts; named a node; filed by key; unattached when posted | 10; 7; 0; 3 | 12; 12; 0; 0 | 9; 7; 1; 1 | 10; 8; 1; 1 |
-| Write calls naming a node, refused ones included: create / update | 14 of 14 / 8 of 12 | 19 of 19 / 13 of 14 | 12 of 21 / 9 of 11 | 15 of 15 / 8 of 10 |
-| Reads that worked; read signals handed back | 84; 0 | 105; 0 | 108; 0 | 110; 0 |
-| Records with a working read; of them with a read signal handed back | 33; 0 | 34; 0 | 36; 0 | 36; 0 |
-| Not-found notes (an addition) | 0 | 0 | 0 | 0 |
-| Relationships made by a signal (an addition); by a score | 0; 6 | 0; 5 | 0; 6 | 0; 5 |
-| New nodes the scoring related: got a read signal / a receipt only / a not-found note / nothing (the caller never came back) | 0 / 15 / 0 / 63 of 78 | 0 / 17 / 0 / 63 of 80 | 0 / 12 / 0 / 64 of 76 | 0 / 14 / 0 / 59 of 73 |
-| Source rows changed | 19 | 21 | 18 | 19 |
-| matching a labelled source piece (with extra columns) | 7 (1) | 7 (1) | 6 (1) | 7 (1) |
-| on a row or table the key says must not change | 2 | 3 | 1 | 2 |
-| the wrong row of a labelled table | 0 | 0 | 0 | 0 |
-| with no label for it | 10 | 11 | 11 | 10 |
-| Labelled source pieces not written | 5 | 5 | 6 | 5 |
-| Descent: records with every expected class reached | 49 of 52 | 47 of 52 | 48 of 52 | 48 of 52 |
-| Decision-model calls a record (descent + oracle scoring) | 22.8 (20.6 + 2.2) | 22.6 (20.6 + 1.9) | 22.7 (20.8 + 1.9) | 22.6 (20.7 + 1.9) |
-| Decision-model cost; descent wall ms; oracle scoring wall ms | $0.0299; 799; 237 | $0.0295; 787; 231 | $0.0297; 754; 237 | $0.0295; 805; 224 |
-| GLM calls a record (worker + admitting agent + caller) | 6.8 (4.1 + 0 + 2.7) | 7.3 (4.2 + 0 + 3.1) | 7.6 (4.1 + 0 + 3.6) | 7.4 (4.1 + 0 + 3.3) |
-| Admitting agent: calls; asked again; no usable answer; tokens in / out | 0; 0; 0; 0 / 0 | 0; 0; 0; 0 / 0 | 0; 0; 0; 0 / 0 | 0; 0; 0; 0 / 0 |
-| Worker tokens in / out; caller tokens in / out | 984823 / 459164; 1052945 / 175124 | 983831 / 441194; 1231835 / 200650 | 1008025 / 603553; 1359173 / 211637 | 1019418 / 653038; 1323197 / 181429 |
-| Worker: tool calls; refused by the graph; malformed; out of turns | 541; 1; 0; 0 | 551; 2; 0; 0 | 565; 14; 0; 0 | 562; 11; 0; 0 |
-| Caller, on the sources: calls; refused; of those another oracle's table | 179; 8 (4.5%); 0 | 221; 15 (6.8%); 1 | 250; 28 (11.2%); 0 | 234; 11 (4.7%); 0 |
-| Caller, on the graph: calls; refused; malformed; out of turns | 0; 0; 0; 0 | 0; 0; 0; 0 | 0; 0; 0; 3 | 0; 0; 0; 2 |
-| GLM tokens in / out; cost at list price | 2037768 / 634288; $0.131 | 2215666 / 641844; $0.1387 | 2367198 / 815190; $0.1584 | 2342615 / 834467; $0.1589 |
-| Seconds a record; minutes | 63.3; 71.8 | 67; 76 | 76.9; 87.2 | 84.5; 95.8 |
-| Sections related to nothing; graph rules found broken | 2; 0 | 1; 0 | 6; 0 | 5; 0 |
+| | merged-1 | merged-2 | wide-1 | wide-2 | fix-1 | fix-2 |
+|---|--:|--:|--:|--:|--:|--:|
+| Records; run finished | 68; yes | 68; yes | 68; yes | 68; yes | 68; yes | 68; yes |
+| Expected links made (by resolved key) | 65 of 82 | 64 of 82 | 59 of 82 | 62 of 82 | 64 of 82 | 65 of 82 |
+| the first 22 notes | 21 of 31 | 20 of 31 | 16 of 31 | 19 of 31 | 20 of 31 | 17 of 31 |
+| of them resting on a relationship a signal made, not the scoring (an addition) | 0 | 0 | 0 | 0 | 0 | 0 |
+| of them resting on a key that came from a write receipt | 0 | 0 | 0 | 0 | 0 | 0 |
+| Expected links with the right oracle relationship, the node naming the row, and no resolved key | 8 | 8 | 7 | 7 | 7 | 7 |
+| Expected links whose node names the row but has no relationship to the right oracle | 0 | 0 | 0 | 0 | 0 | 0 |
+| Expected links whose node names more than one row | 2 | 2 | 2 | 2 | 2 | 2 |
+| Expected links missing altogether | 7 | 8 | 14 | 11 | 9 | 8 |
+| Links to a wrong row | 2 | 2 | 2 | 2 | 2 | 2 |
+| Links the key forbids | 0 | 0 | 0 | 0 | 0 | 0 |
+| Nodes made; merged on identity; at the end | 70; 0; 117 | 68; 0; 115 | 63; 0; 110 | 59; 0; 106 | 50; 0; 97 | 60; 0; 107 |
+| At the end: with a resolved key / likely only / no relationship to an oracle | 47 / 31 / 39 | 47 / 33 / 35 | 47 / 29 / 34 | 47 / 26 / 33 | 47 / 29 / 21 | 47 / 33 / 27 |
+| By label: has a row / valid without one / unwanted / names more than one row / unlabelled | 7 / 11 / 19 / 1 / 32 | 6 / 10 / 15 / 1 / 36 | 7 / 11 / 13 / 1 / 31 | 6 / 11 / 16 / 1 / 25 | 5 / 11 / 17 / 1 / 16 | 5 / 11 / 21 / 1 / 22 |
+| Two nodes for one row (by key or by name) | 2 | 1 | 1 | 0 | 1 | 3 |
+| Two nodes with one resolved key | 0 | 0 | 0 | 0 | 0 | 0 |
+| Resolved keys that are no row; key and name disagree; key shares no word with the name | 0; 0; 0 | 0; 0; 0 | 0; 0; 0 | 0; 0; 0 | 0; 0; 0 | 0; 0; 0 |
+| Deepest-class violations rejected; nodes with more than one class | 0; 0 | 0; 0 | 0; 0 | 0; 1 | 0; 1 | 0; 1 |
+| Nodes that have a row: at the class of their row (or its grown counterpart) / under a grown subclass of it / at a class above it / under another class | 52 / 1 / 0 / 3 | 51 / 2 / 0 / 1 | 52 / 1 / 0 / 2 | 51 / 1 / 0 / 1 | 51 / 1 / 0 / 1 | 52 / 1 / 0 / 2 |
+| Relationships between instances stated; refused; notes that state one; distinct pairs | 98; 1; 55; 96 | 90; 1; 55; 89 | 78; 12; 48; 77 | 82; 9; 45; 80 | 76; 22; 43; 72 | 86; 26; 46; 85 |
+| Distinct phrases; dependencies | 82; 37 | 70; 20 | 59; 8 | 69; 16 | 59; 15 | 73; 20 |
+| Both ends have a resolved key: agrees with the source (of those, through a third table) / contradicts it / its column is empty / a third table could hold it and has no such row / the source cannot hold it | 6 (1) / 0 / 0 / 6 / 4 of 16 | 4 (0) / 0 / 0 / 6 / 4 of 14 | 4 (1) / 0 / 0 / 6 / 1 of 11 | 6 (1) / 0 / 0 / 7 / 2 of 15 | 8 (1) / 0 / 0 / 9 / 5 of 22 | 5 (2) / 0 / 1 / 6 / 4 of 16 |
+| Relationships not judged (an end has no resolved key); with an unwanted node at an end | 82; 22 | 76; 15 | 67; 16 | 67; 15 | 54; 19 | 70; 21 |
+| Sideways hop: instances brought in; notes with one; used by the worker; notes where one was used | 488; 29; 0; 0 | 387; 30; 0; 0 | 393; 27; 0; 0 | 325; 28; 0; 0 | 346; 29; 0; 0 | 384; 29; 0; 0 |
+| Subclass requests; admitted / use an existing class / refused by the agent / refused by code (of those, the name was already a class) | 0; 0 / 0 / 0 / 0 (0) | 0; 0 / 0 / 0 / 0 (0) | 0; 0 / 0 / 0 / 0 (0) | 0; 0 / 0 / 0 / 0 (0) | 0; 0 / 0 / 0 / 0 (0) | 0; 0 / 0 / 0 / 0 (0) |
+| Instances moved down on admission | 0 | 0 | 0 | 0 | 0 | 0 |
+| Classes at the start; at the end; deepest level | 27; 27; 3 | 27; 27; 3 | 27; 27; 3 | 27; 27; 3 | 27; 27; 3 | 27; 27; 3 |
+| Grown classes with one instance or none; all classes with one instance or none | 0 of 0; 8 | 0 of 0; 6 | 0 of 0; 8 | 0 of 0; 9 | 0 of 0; 9 | 0 of 0; 11 |
+| Hand classes with a grown counterpart; grown classes with no counterpart; hand classes with two or more | 0 of 13; 0; 0 | 0 of 13; 0; 0 | 0 of 13; 0; 0 | 0 of 13; 0; 0 | 0 of 13; 0; 0 | 0 of 13; 0; 0 |
+| Descent: classes reached a note (mean) | 14 | 14 | 14.2 | 14.1 | 14.1 | 14.1 |
+| Keys from a read signal; from a write receipt | 0; 0 | 0; 0 | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
+| Oracle scoring: new nodes; scorings skipped (node matched an existing instance) | 70; 89 | 68; 91 | 63; 80 | 59; 87 | 50; 85 | 60; 85 |
+| New nodes decided by class evidence (no call) / by the decision model | 0 / 45 | 0 / 40 | 0 / 40 | 0 / 38 | 0 / 27 | 0 / 31 |
+| Oracle relationships by maker: class evidence / the decision model / a signal (an addition) | 0 / 6 / 0 | 0 / 5 / 0 | 0 / 6 / 0 | 0 / 5 / 0 | 0 / 6 / 0 | 0 / 4 / 0 |
+| New nodes with no row that got related: valid without a row / unwanted | 11 of 11 / 8 of 17 | 10 of 10 / 5 of 14 | 11 of 11 / 5 of 12 | 11 of 11 / 8 of 16 | 11 of 11 / 8 of 16 | 11 of 11 / 7 of 18 |
+| Decision-model scoring calls a note | 2.2 | 1.9 | 1.9 | 1.9 | 1.3 | 1.5 |
+| New nodes that have a row: the right oracle related / not related | 7 / 2 of 9 | 7 / 0 of 7 | 7 / 1 of 8 | 5 / 1 of 6 | 6 / 0 of 6 | 7 / 1 of 8 |
+| of those, tied to their row by the caller afterwards: the related / the not related | 0 of 7 / 0 of 2 | 0 of 7 / 0 of 0 | 0 of 7 / 0 of 1 | 0 of 5 / 0 of 1 | 0 of 6 / 0 of 0 | 0 of 7 / 0 of 1 |
+| Wrong-oracle relationships made on those nodes | 0 | 0 | 0 | 0 | 0 | 0 |
+| New nodes with no row (valid or unwanted): none related / some related | 9 / 19 of 28 | 9 / 15 of 24 | 7 / 16 of 23 | 8 / 19 of 27 | 8 / 19 of 27 | 11 / 18 of 29 |
+| New nodes whose label is unknown (unlabelled or ambiguous name) | 33 | 37 | 32 | 26 | 17 | 23 |
+| Stored views; return exactly the row their key names when run again | 0; 0 | 0; 0 | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
+| Stored views that do not: not a call as stored (of which the text filters on the key) / more rows, the keyed row among them / no row with the key / other | 0 (0) / 0 / 0 / 0 | 0 (0) / 0 / 0 / 0 | 0 (0) / 0 / 0 / 0 | 0 (0) / 0 / 0 / 0 | 0 (0) / 0 / 0 / 0 | 0 (0) / 0 / 0 / 0 |
+| Stored views with no filter (whole-table reads); with a filter and still not exactly their row | 0; 0 | 0; 0 | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
+| Nodes that have a row; with a stored view; of those, no stored example in the reply | 56; 0; 0 | 54; 0; 0 | 55; 0; 0 | 53; 0; 0 | 53; 0; 0 | 55; 0; 0 |
+| A stored view run again by a later caller; the same view handed back again | 0; 0 | 0; 0 | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
+| Classes with two or more views; whose views differ only in the key | 0; 0 | 0; 0 | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
+| Write receipts posted; attached at once; attached later; unattached at the end | 20; 17; 0; 3 | 21; 21; 0; 0 | 18; 14; 0; 4 | 19; 18; 0; 1 | 21; 19; 0; 2 | 18; 14; 0; 4 |
+| Receipts filed by the node argument / by key at once / by key later / unattached at the end | 17 / 0 / 0 / 3 | 21 / 0 / 0 / 0 | 13 / 1 / 0 / 4 | 17 / 1 / 0 / 1 | 19 / 0 / 0 / 2 | 12 / 2 / 0 / 4 |
+| Receipts filed on a named node: a row of the node's own class (of those, the node is tied to that row) / a row of another class | 7 (3) / 10 | 12 (4) / 9 | 4 (2) / 9 | 3 (1) / 14 | 7 (2) / 12 | 5 (1) / 7 |
+| A row of another class: no node stands for the row / its node is related to the named node / its node is not related | 10 / 0 / 0 | 9 / 0 / 0 | 9 / 0 / 0 | 14 / 0 / 0 | 12 / 0 / 0 | 7 / 0 / 0 |
+| Reads handed back and refused because the node already had another key | 0 | 0 | 0 | 0 | 0 | 0 |
+| Created rows: receipts; named a node; filed by key; unattached when posted | 10; 10; 0; 0 | 9; 9; 0; 0 | 9; 6; 0; 3 | 9; 9; 0; 0 | 10; 9; 0; 1 | 9; 9; 0; 0 |
+| Updated rows: receipts; named a node; filed by key; unattached when posted | 10; 7; 0; 3 | 12; 12; 0; 0 | 9; 7; 1; 1 | 10; 8; 1; 1 | 11; 10; 0; 1 | 9; 3; 2; 4 |
+| Write calls naming a node, refused ones included: create / update | 14 of 14 / 8 of 12 | 19 of 19 / 13 of 14 | 12 of 21 / 9 of 11 | 15 of 15 / 8 of 10 | 18 of 20 / 11 of 14 | 16 of 16 / 4 of 11 |
+| Reads that worked; read signals handed back | 84; 0 | 105; 0 | 108; 0 | 110; 0 | 108; 0 | 90; 0 |
+| Records with a working read; of them with a read signal handed back | 33; 0 | 34; 0 | 36; 0 | 36; 0 | 38; 0 | 37; 0 |
+| Not-found notes (an addition) | 0 | 0 | 0 | 0 | 0 | 0 |
+| Relationships made by a signal (an addition); by a score | 0; 6 | 0; 5 | 0; 6 | 0; 5 | 0; 6 | 0; 4 |
+| New nodes the scoring related: got a read signal / a receipt only / a not-found note / nothing (the caller never came back) | 0 / 15 / 0 / 63 of 78 | 0 / 17 / 0 / 63 of 80 | 0 / 12 / 0 / 64 of 76 | 0 / 14 / 0 / 59 of 73 | 0 / 16 / 0 / 60 of 76 | 0 / 14 / 0 / 66 of 80 |
+| Source rows changed | 19 | 21 | 18 | 19 | 21 | 18 |
+| matching a labelled source piece (with extra columns) | 7 (1) | 7 (1) | 6 (1) | 7 (1) | 7 (1) | 7 (2) |
+| on a row or table the key says must not change | 2 | 3 | 1 | 2 | 3 | 1 |
+| the wrong row of a labelled table | 0 | 0 | 0 | 0 | 0 | 0 |
+| with no label for it | 10 | 11 | 11 | 10 | 11 | 10 |
+| Labelled source pieces not written | 5 | 5 | 6 | 5 | 5 | 5 |
+| Descent: records with every expected class reached | 49 of 52 | 47 of 52 | 48 of 52 | 48 of 52 | 47 of 52 | 48 of 52 |
+| Decision-model calls a record (descent + oracle scoring) | 22.8 (20.6 + 2.2) | 22.6 (20.6 + 1.9) | 22.7 (20.8 + 1.9) | 22.6 (20.7 + 1.9) | 22.1 (20.8 + 1.3) | 22.3 (20.8 + 1.5) |
+| Decision-model cost; descent wall ms; oracle scoring wall ms | $0.0299; 799; 237 | $0.0295; 787; 231 | $0.0297; 754; 237 | $0.0295; 805; 224 | $0.0287; 746; 186 | $0.029; 767; 191 |
+| GLM calls a record (worker + admitting agent + caller) | 6.8 (4.1 + 0 + 2.7) | 7.3 (4.2 + 0 + 3.1) | 7.6 (4.1 + 0 + 3.6) | 7.4 (4.1 + 0 + 3.3) | 7.5 (4.4 + 0 + 3.1) | 7.5 (4.5 + 0 + 3) |
+| Admitting agent: calls; asked again; no usable answer; tokens in / out | 0; 0; 0; 0 / 0 | 0; 0; 0; 0 / 0 | 0; 0; 0; 0 / 0 | 0; 0; 0; 0 / 0 | 0; 0; 0; 0 / 0 | 0; 0; 0; 0 / 0 |
+| Worker tokens in / out; caller tokens in / out | 984823 / 459164; 1052945 / 175124 | 983831 / 441194; 1231835 / 200650 | 1008025 / 603553; 1359173 / 211637 | 1019418 / 653038; 1323197 / 181429 | 1101159 / 548489; 1210893 / 162184 | 1169144 / 575253; 1173696 / 171749 |
+| Worker: tool calls; refused by the graph; malformed; out of turns | 541; 1; 0; 0 | 551; 2; 0; 0 | 565; 14; 0; 0 | 562; 11; 0; 0 | 563; 24; 0; 0 | 617; 27; 0; 1 |
+| Caller, on the sources: calls; refused; of those another oracle's table | 179; 8 (4.5%); 0 | 221; 15 (6.8%); 1 | 250; 28 (11.2%); 0 | 234; 11 (4.7%); 0 | 224; 16 (7.1%); 0 | 197; 13 (6.6%); 2 |
+| Caller, on the graph: calls; refused; malformed; out of turns | 0; 0; 0; 0 | 0; 0; 0; 0 | 0; 0; 0; 3 | 0; 0; 0; 2 | 0; 0; 0; 1 | 0; 0; 0; 1 |
+| GLM tokens in / out; cost at list price | 2037768 / 634288; $0.131 | 2215666 / 641844; $0.1387 | 2367198 / 815190; $0.1584 | 2342615 / 834467; $0.1589 | 2312052 / 710673; $0.148 | 2342840 / 747002; $0.152 |
+| Seconds a record; minutes | 63.3; 71.8 | 67; 76 | 76.9; 87.2 | 84.5; 95.8 | 65.1; 73.8 | 71; 80.4 |
+| Sections related to nothing; graph rules found broken | 2; 0 | 1; 0 | 6; 0 | 5; 0 | 5; 0 | 5; 0 |
 
 ## merged-1
 
@@ -3875,6 +3875,1850 @@ Caller calls refused (11):
 - production_create_record {"data":{"Description":"Slow leak in front left tire","Equipment":"FL-HYSTER","Status":"Open"},"entity":"dbo_Maintenance","node":"i82"} -> Request validation failed: Invalid request body. Missing field in body: Opened.
 - production_read_records {"entity":"dbo_Material","first":1,"after":"0"} -> The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character am
 - production_read_records {"entity":"dbo_Material","first":1,"after":"0"} -> The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character am
+
+Graph rules broken (0):
+
+- none
+
+## fix-1
+
+New nodes made with no search for that name before it (5):
+
+- ux-z04: "new HILL set" (searched for "pin")
+- ux-aa07: "HR" (searched for "Diep")
+- ux-ac13: "C1" (searched for "Brightline", "rack")
+- ux-ac13: "C2" (searched for "Brightline", "rack")
+- ux-an02: "exatron price increase" (no search in the note)
+
+Expected links to an existing node, (a), not linked (0):
+
+- none
+
+Expected links to an existing node, (b), not linked (4):
+
+- ux-ac13: mssql:dbo_Material:TI-BAR-1 (existing i37 "Brightline titanium bar"): not linked; searches: "Brightline", "rack"
+- ux-ac13: mssql:dbo_Material:AL-6061-BAR-2 (existing i36 "AL-6061-BAR-2"): not linked; searches: "Brightline", "rack"
+- ux-am06: mssql:dbo_Vendor:STAFFMRK (existing i18 "STAFFMRK"): not linked; searches: "Andre", "Staffmark"
+- ux-aq07: mssql:dbo_Vendor:HYDMECH (existing i14 "HYDMECH"): not linked; searches: "Hyd-Mech", "band saw", "saw blade"
+
+Expected links to an existing node, (c), not linked (2):
+
+- ux-aa05: mssql:dbo_Equipment:FL-TOYOTA (existing i39 "Toyota forklift"): not linked; searches: none
+- ux-al04: mssql:dbo_Customer:BRIGHTLINE (existing i20 "BRIGHTLINE"): not linked; searches: none
+
+Where the recurring names landed (14):
+
+- "CNC 1" under work center (has a row)
+- "CNC 2" under work center (has a row)
+- "CNC 2 warm-up problem" under problem (has a row)
+- "C1" under storage place (unwanted)
+- "C2" under storage place (unwanted)
+- "Rack C split" under decision (unlabelled)
+- "Rack C" under storage place (unwanted)
+- "Exatron burr problem" under problem (unwanted)
+- "Brightline price hold" under commitment (unwanted)
+- "tomas back strain" under event (unlabelled)
+- "exatron price increase" under decision (unlabelled)
+- "Kayla" under temporary worker, employee (valid without a row)
+- "three saw blades" under purchase order (unlabelled)
+- "Corvane Medical" under customer (valid without a row)
+
+Re-flagged nodes (3):
+
+- ux-ad15 "C2" (storage place): none by score; true no row
+- ux-ad15 "C1" (storage place): none by score; true no row
+- ux-ak06 "payroll" (department): none by score; true no row
+
+Worker's nodes with a row still unflagged at the end (0):
+
+- none
+
+Hand-backs refused by the key check (0):
+
+- none
+
+Worker's nodes tied to a key that is no row or a row of another class (0):
+
+- none
+
+Same-name marks (0):
+
+- none
+
+Duplicates (1):
+
+- "Hyd-Mech blade" i54 (equipment:saw-blade) after i41 (seeded)
+
+Links to a seeded node the key does not expect (18):
+
+- marker-4: "CNC 3" (work_center:cnc 3)
+- marker-4: "CNC 5" (work_center:cnc 5)
+- marker-5: "SAW" (work_center:saw)
+- marker-5: "Hyd-Mech" (vendor:hydmech)
+- ux-note 13: "EPP-D98-1-A" (material:epp-d98-1-a)
+- ux-m01: "EPP-D98-1-A" (material:epp-d98-1-a)
+- ux-m01: "EPP-D98-2-B" (material:epp-d98-2-b)
+- ux-w11: "BSE" (customer:bse)
+- ux-y02: "GAGE-PIN-OLD" (equipment:gage-pin-old)
+- ux-z01: "Exatron" (customer:exatron)
+- ux-af04: "Exatron" (customer:exatron)
+- ux-ag03: "EPP-D98-2-B" (material:epp-d98-2-b)
+- ux-aj02: "EPP-D98-2-B" (material:epp-d98-2-b)
+- ux-ak03: "EPP-D98-2-B" (material:epp-d98-2-b)
+- ux-am02: "BL-BLANK-100" (material:bl-blank-100)
+- ux-am15: "SAW" (work_center:saw)
+- ux-an02: "EPP-D98-2-B" (material:epp-d98-2-b)
+- ux-aq10: "Exatron" (customer:exatron)
+
+The right node's rank in both orders, every search that gathered it (53):
+
+- ux-note 13 mssql:dbo_Work_Center:INSPECT-2: search "inspect" (1 matches): plain rank 1, jev rank -; linked
+- ux-note 13 mssql:dbo_Customer:EXATRON: search "Exatron" (1 matches): plain rank 1, jev rank -; linked
+- ux-note 13 mssql:dbo_Employee:ALEXR: search "Alexander" (1 matches): plain rank 1, jev rank -; linked
+- ux-note 14 mssql:dbo_Material:EPP-D98-2-B: search "EPP-D98-2-B" (5 matches): plain rank 1, jev rank -; linked
+- ux-m01 mssql:dbo_Customer:EXATRON: search "Exatron" (1 matches): plain rank 1, jev rank -; linked
+- ux-m01 mssql:dbo_Employee:LUCASP: search "Lucas" (1 matches): plain rank 1, jev rank -; linked
+- ux-m03 mssql:dbo_Customer:AETRIUM: search "Aetrium" (1 matches): plain rank 1, jev rank -; linked
+- ux-m03 mssql:dbo_Employee:KARLM: search "Karl" (1 matches): plain rank 1, jev rank -; linked
+- ux-t03 mssql:dbo_Employee:FRAJ: search "John F." (2 matches): plain rank 1, jev rank -; linked
+- ux-t03 mssql:dbo_Employee:FRAJ: search "John" (2 matches): plain rank 1, jev rank -; linked
+- ux-t06 mssql:dbo_Customer:BSE: search "BSE" (1 matches): plain rank 1, jev rank -; linked
+- ux-t07 mssql:dbo_Customer:COHU-CA: search "Cohu" in customer (1 matches): plain rank 1, jev rank -; linked
+- ux-t07 mssql:dbo_Customer:COHU-CA: search "Cohu" in company (1 matches): plain rank 1, jev rank -; linked
+- ux-v02 mssql:dbo_Vendor:JOHNH: search "John Henry Foster" (2 matches): plain rank 1, jev rank -; linked
+- ux-w05 mssql:dbo_Employee:LUCASP: search "Lucas" (1 matches): plain rank 1, jev rank -; linked
+- ux-w11 mssql:dbo_Customer:TORO: search "Toro" (2 matches): plain rank 1, jev rank -; linked
+- ux-w14 mssql:dbo_Customer:MONTANA: search "Montana" (1 matches): plain rank 1, jev rank -; linked
+- ux-y02 mssql:dbo_Vendor:HILL: search "HILL" (1 matches): plain rank 1, jev rank -; linked
+- ux-z01 mssql:dbo_Work_Center:FINAL INSP: search "FINAL INSP" (1 matches): plain rank 1, jev rank -; linked
+- ux-z04 mssql:dbo_Equipment:GAGE-PIN-OLD: search "pin" in equipment (1 matches): plain rank 1, jev rank -; linked
+- ux-aa03 mssql:dbo_Work_Center:CNC 1: search "CNC 1" in work center (5 matches): plain rank 1, jev rank -; linked
+- ux-aa07 mssql:dbo_Employee:NGUD: search "Diep" (2 matches): plain rank 1, jev rank -; linked
+- ux-aa13 mssql:dbo_Work_Center:CNC 2: search "CNC 2" (8 matches): plain rank 1, jev rank -; linked
+- ux-aa14 mssql:dbo_Employee:VEGM: search "Marisol" (1 matches): plain rank 1, jev rank -; linked
+- ux-aa14 mssql:dbo_Employee:LOWB: search "Brian" (1 matches): plain rank 1, jev rank -; linked
+- ux-ab02 mssql:dbo_Work_Center:CNC 2: search "CNC 2" in work center (6 matches): plain rank 1, jev rank -; linked
+- ux-ab02 mssql:dbo_Employee:NGUD: search "Diep" in person (2 matches): plain rank 1, jev rank -; linked
+- ux-ab05 mssql:dbo_Job:3260357: search "3260357" (1 matches): plain rank 1, jev rank -; linked
+- ux-ab05 mssql:dbo_Material:4140-BAR-1.25: search "4140" (1 matches): plain rank 1, jev rank -; linked
+- ux-ab06 mssql:dbo_Employee:NGUD: search "Diep" (2 matches): plain rank 1, jev rank -; linked
+- ux-ab06 mssql:dbo_Work_Center:CNC 3: search "CNC 3" (6 matches): plain rank 1, jev rank -; linked
+- ux-ab06 mssql:dbo_Work_Center:CNC 3: search "CNC operator opening" (6 matches): plain rank 3, jev rank -; linked
+- ux-ad03 mssql:dbo_Employee:REYT: search "Tomas Reyes" (1 matches): plain rank 1, jev rank -; linked
+- ux-ad03 mssql:dbo_Employee:REYT: search "Reyes" (1 matches): plain rank 1, jev rank -; linked
+- ux-ad03 mssql:dbo_Work_Center:CNC 3: search "CNC 3" in work center (5 matches): plain rank 1, jev rank -; linked
+- ux-ad03 mssql:dbo_Work_Center:CNC 3: search "CNC" in work center (5 matches): plain rank 1, jev rank -; linked
+- ux-ad15 mssql:dbo_Material:TI-BAR-1: search "titanium" in material (1 matches): plain rank 1, jev rank -; linked
+- ux-ai04 mssql:dbo_Customer:BRIGHTLINE: search "Brightline" (2 matches): plain rank 1, jev rank -; linked
+- ux-ai04 mssql:dbo_Material:BL-BLANK-100: search "blanks" (1 matches): plain rank 1, jev rank -; linked
+- ux-aj10 mssql:dbo_Employee:REYT: search "Tomas" (1 matches): plain rank 1, jev rank -; linked
+- ux-am02 mssql:dbo_Customer:BRIGHTLINE: search "Brightline" (3 matches): plain rank 1, jev rank -; linked
+- ux-am06 mssql:dbo_Vendor:STAFFMRK: search "Staffmark" (1 matches): plain rank 1, jev rank -
+- ux-am10 mssql:dbo_Vendor:MASTERFL: search "Master Fluid" (1 matches): plain rank 1, jev rank -; linked
+- ux-am10 mssql:dbo_Vendor:BLASER: search "Blaser" (1 matches): plain rank 1, jev rank -; linked
+- ux-am10 mssql:dbo_Vendor:HANGSTER: search "Hangsterfer" (1 matches): plain rank 1, jev rank -; linked
+- ux-am12 mssql:dbo_Employee:REYT: search "Tomas" (1 matches): plain rank 1, jev rank -; linked
+- ux-am15 mssql:dbo_Employee:REYT: search "Tomas" (2 matches): plain rank 1, jev rank -; linked
+- ux-am15 mssql:dbo_Work_Center:DEBURR: search "deburr bench" (1 matches): plain rank 1, jev rank -; linked
+- ux-aq01 mssql:dbo_Employee:NGUD: search "Diep" (2 matches): plain rank 1, jev rank -; linked
+- ux-aq01 mssql:dbo_Work_Center:CNC 5: search "CNC 5" (7 matches): plain rank 1, jev rank -; linked
+- ux-aq07 mssql:dbo_Vendor:HYDMECH: search "Hyd-Mech" (2 matches): plain rank 1, jev rank -
+- ux-aq07 mssql:dbo_Work_Center:SAW: search "band saw" (2 matches): plain rank 2, jev rank -; linked
+- ux-aq07 mssql:dbo_Work_Center:SAW: search "saw blade" (3 matches): plain rank 2, jev rank -; linked
+
+Worker requests that failed (0):
+
+- none
+
+Worker calls refused by code, by tool (2):
+
+- graph_relate: 22
+- graph_new_instance: 2
+
+Notes where the worker ran out of turns (0):
+
+- none
+
+New nodes with a row flagged to a wrong oracle only (0):
+
+- none
+
+New nodes with a row flagged to no oracle (0):
+
+- none
+
+Paired, nodes with a row where the two settings differ (0):
+
+- none
+
+Paired, nodes with no row where the two settings differ (0):
+
+- none
+
+Nodes with a row that are not under an accepted class (53):
+
+- "CNC 1" is under work center; its row work_center:cnc 1 wants Work Center
+- "CNC 2" is under work center; its row work_center:cnc 2 wants Work Center
+- "CNC 3" is under work center; its row work_center:cnc 3 wants Work Center
+- "CNC 4" is under work center; its row work_center:cnc 4 wants Work Center
+- "CNC 5" is under work center; its row work_center:cnc 5 wants Work Center
+- "DEBURR" is under work center; its row work_center:deburr wants Work Center
+- "FINAL INSP" is under work center; its row work_center:final insp wants Work Center
+- "INSPECT-2" is under work center; its row work_center:inspect-2 wants Work Center
+- "SAW" is under work center; its row work_center:saw wants Work Center
+- "SHIPPING" is under work center; its row work_center:shipping wants Work Center
+- "Blaser" is under vendor; its row vendor:blaser wants Vendor
+- "Hangsterfer's" is under vendor; its row vendor:hangster wants Vendor
+- "HILL" is under vendor; its row vendor:hill wants Vendor
+- "Hyd-Mech" is under vendor; its row vendor:hydmech wants Vendor
+- "John Henry Foster" is under vendor; its row vendor:johnh wants Vendor
+- "Master Fluid" is under vendor; its row vendor:masterfl wants Vendor
+- "Metal Supply Co" is under vendor; its row vendor:metalsup wants Vendor
+- "Staffmark" is under vendor; its row vendor:staffmrk wants Vendor
+- "Aetrium" is under customer; its row customer:aetrium wants Customer
+- "Brightline Medical" is under customer; its row customer:brightline wants Customer
+- "BSE" is under customer; its row customer:bse wants Customer
+- "Cohu" is under customer; its row customer:cohu-ca wants Customer
+- "Exatron" is under customer; its row customer:exatron wants Customer
+- "Montana Instruments" is under customer; its row customer:montana wants Customer
+- "Toro" is under customer; its row customer:toro wants Customer
+- "Alexander Ruiz" is under employee; its row employee:alexr wants Employee
+- "John Fraley" is under employee; its row employee:fraj wants Employee
+- "Karl Moberg" is under employee; its row employee:karlm wants Employee
+- "Brian Lowe" is under employee; its row employee:lowb wants Employee
+- "Lucas Petit" is under employee; its row employee:lucasp wants Employee
+- "Diep Nguyen" is under employee; its row employee:ngdt wants Employee
+- "Diep Nguyen" is under employee; its row employee:ngud wants Employee
+- "Tomas Reyes" is under employee; its row employee:reyt wants Employee
+- "Marisol Vega" is under employee; its row employee:vegm wants Employee
+- "4140-BAR-1.25" is under material; its row material:4140-bar-1.25 wants Material
+- "AL-6061-BAR-2" is under material; its row material:al-6061-bar-2 wants Material
+- "TI-BAR-1" is under material; its row material:ti-bar-1 wants Material
+- "FL-HYSTER" is under equipment; its row equipment:fl-hyster wants Equipment
+- "FL-TOYOTA" is under equipment; its row equipment:fl-toyota wants Equipment
+- "GAGE-PIN-OLD" is under equipment; its row equipment:gage-pin-old wants Equipment
+- "SAW-BLADE" is under equipment; its row equipment:saw-blade wants Equipment
+- "AET-BRG-HSG" is under part; its row material:aet-brg-hsg wants Material
+- "BL-BLANK-100" is under part; its row material:bl-blank-100 wants Material
+- "COH-SKT-220" is under part; its row material:coh-skt-220 wants Material
+- "EPP-D98-1-A" is under part; its row material:epp-d98-1-a wants Material
+- "EPP-D98-2-B" is under part; its row material:epp-d98-2-b wants Material
+- "TORO-SHAFT-7" is under part; its row material:toro-shaft-7 wants Material
+- "Hyd-Mech blade" is under equipment; its row equipment:saw-blade wants Equipment
+- "3260356" is under production job; its row job:3260356 wants Job
+- "3260372" is under certified job; its row job:3260372 wants Job
+- "3260357" is under production job; its row job:3260357 wants Job
+- "CNC 2 warm-up problem" is under problem; its row maintenance:1 wants Maintenance Issue
+- "3260410" is under production job; its row job:3260410 wants Job
+
+Notes where the worker made no call (2):
+
+- ux-aa05
+- ux-al04
+
+Nodes by class: agent 1, commitment 2, event 2, resource 3, decision 7, action 1, person 2, employee 11, temporary worker 2, company 1, customer 9, vendor 11, department 2, work center 10, equipment 9, material 3, part 6, storage place 4, order 0, sales order 0, purchase order 2, customer purchase order 1, production job 3, certified job 1, job step 0, work done 0, problem 5.
+
+The class tree fix-1 ended with (discovered arm; each class with the number of instances that have it as their deepest class):
+
+- agent: 1
+    - person: 2
+        - employee: 11
+        - temporary worker: 2
+    - company: 1
+        - customer: 9
+        - vendor: 11
+    - department: 2
+- commitment: 2
+    - order: 0
+        - sales order: 0
+        - purchase order: 2
+        - customer purchase order: 1
+    - production job: 3
+        - certified job: 1
+    - job step: 0
+- event: 2
+    - decision: 7
+    - action: 1
+        - work done: 0
+    - problem: 5
+- resource: 3
+    - work center: 10
+    - equipment: 9
+    - material: 3
+    - part: 6
+    - storage place: 4
+
+Subclass requests, in order (0):
+
+- none
+
+Grown classes and their hand counterparts (0):
+
+- none
+
+Grown classes with no counterpart (0):
+
+- none
+
+Hand classes with no grown counterpart (13):
+
+- Organization
+- Customer
+- Vendor
+- Employee
+- Job
+- Job Operation
+- Sales Order
+- Purchase Order
+- Maintenance Issue
+- Time Punch
+- Equipment
+- Material
+- Work Center
+
+Hand classes with two or more grown counterparts (0):
+
+- none
+
+Grown classes with one instance or none (0):
+
+- none
+
+Classes with more than one parent (0):
+
+- none
+
+Nodes with more than one class (1):
+
+- "Kayla": temporary worker + employee
+
+Nodes that have a row and sit under a grown subclass of its class (1):
+
+- "3260372" is an instance of certified job; its row job:3260372 is of Job
+
+Relationships between instances, each with how it stands against the source (76):
+
+- exploration: "Diep Nguyen" [is the rehire's new record for the same person as] "Diep Nguyen" (no Time_Punch row points at both) -> the source could hold it through another table and holds no such row
+- marker-1: "Skanduzz" [is in early talks to buy] "Vrothaerk Machining" -> not judged
+- marker-4: "CNC 3" [runs with] "CNC 5" (no Equipment row points at both) -> the source could hold it through another table and holds no such row
+- marker-4: "Grazzalt" [covers setups on] "CNC 3" -> not judged
+- marker-4: "Grazzalt" [covers setups on] "CNC 5" -> not judged
+- marker-5: "Hyd-Mech blade" [is the blade on] "SAW" -> not judged
+- marker-5: "Hyd-Mech blade" [is sent back to] "Breskund" -> not judged
+- ux-note 13: "3260356" [is a production job for] "Exatron" -> not judged
+- ux-note 13: "3260356" [is a production job to make] "EPP-D98-1-A" -> not judged
+- ux-note 13: "3260356" [waits on inspection at] "INSPECT-2"; "3260356" depends on "INSPECT-2" -> not judged
+- ux-note 14: "EPP-D98-2-B" [is wanted earlier by] "Exatron" (Material.Customer of EPP-D98-2-B is EXATRON) -> agrees
+- ux-note 14: "Darrin S." [is checking material for] "EPP-D98-2-B" -> not judged
+- ux-m01: "EPP-D98-1-A" [waits on inspection at] "INSPECT-2"; "EPP-D98-1-A" depends on "INSPECT-2" (no column and no table joins material and work_center) -> the source cannot hold it
+- ux-m01: "EPP-D98-2-B" [waits on inspection at] "INSPECT-2"; "EPP-D98-2-B" depends on "INSPECT-2" (no column and no table joins material and work_center) -> the source cannot hold it
+- ux-m01: "EPP-D98-1-A" [is a part made for] "Exatron" (Material.Customer of EPP-D98-1-A is EXATRON) -> agrees
+- ux-m01: "EPP-D98-2-B" [is a part made for] "Exatron" (Material.Customer of EPP-D98-2-B is EXATRON) -> agrees
+- ux-m03: "Karl Moberg" [thinks the shop loses money on every bearing job for] "Aetrium" (no column and no table joins employee and customer) -> the source cannot hold it
+- ux-t03: "John Fraley" [is the one to ask about] "assembly fixtures" -> not judged
+- ux-t06: "3260372" [is a production job for] "BSE" -> not judged
+- ux-w05: "Lucas Petit" [is on overtime to clear the backlog of] "Exatron"; "Lucas Petit" depends on "Exatron" (no column and no table joins employee and customer) -> the source cannot hold it
+- ux-w11: "4471" [is a purchase order from] "Toro"; "4471" depends on "Toro" -> not judged
+- ux-w11: "4471" [is being moved ahead of the work for] "BSE" -> not judged
+- ux-y02: "HILL" [invoiced at the old price] "GAGE-PIN-OLD" (no column and no table joins vendor and equipment) -> the source cannot hold it
+- ux-z01: "3260357" [waits on final inspection at] "FINAL INSP"; "3260357" depends on "FINAL INSP" -> not judged
+- ux-z01: "3260357" [is a production job for] "Exatron"; "Exatron" depends on "3260357" -> not judged
+- ux-z01: "3260357" [ships later than] "3260356" -> not judged
+- ux-z04: "GAGE-PIN-OLD" [is sited at] "INSPECT-2" (Equipment.Work_Center of GAGE-PIN-OLD is INSPECT-2) -> agrees
+- ux-z04: "new HILL set" [is in use at] "INSPECT-2" -> not judged
+- ux-z04: "new HILL set" [is from] "HILL" -> not judged
+- ux-z04: "GAGE-PIN-OLD" [is retired in favor of] "new HILL set" -> not judged
+- ux-aa03: "coolant concentration" [is a problem on] "CNC 1" -> not judged
+- ux-aa07: "Diep Nguyen" [keeps pay rates between] "HR" -> not judged
+- ux-aa14: "Brian Lowe" [covers shipping sign-off for while] "Marisol Vega" (no Time_Punch row points at both) -> the source could hold it through another table and holds no such row
+- ux-ab02: "CNC 2 warm-up problem" [is a problem on] "CNC 2" -> not judged
+- ux-ab02: "Replacement bearing" [is a purchase order from] "the machine builder"; "Replacement bearing" depends on "the machine builder" -> not judged
+- ux-ab02: "CNC 2 warm-up problem" [is a problem waiting on parts from] "Replacement bearing"; "CNC 2 warm-up problem" depends on "Replacement bearing" -> not judged
+- ux-ab02: "Diep Nguyen" [heard the grinding on] "CNC 2 warm-up problem" -> not judged
+- ux-ab05: "Exatron" [placed the repeat order for] "3260357" -> not judged
+- ux-ab06: "second-shift CNC operator openings" [will cover the gap that left] "CNC 3" -> not judged
+- ux-ab06: "second-shift CNC operator openings" [will be trained by] "Diep Nguyen" -> not judged
+- ux-ac13: "TI-BAR-1" [is stored on] "C1" -> not judged
+- ux-ac13: "C1" [was split off from] "Rack C" -> not judged
+- ux-ac13: "C2" [was split off from] "Rack C" -> not judged
+- ux-ac13: "Rack C split" [makes] "C1" -> not judged
+- ux-ac13: "Rack C split" [makes] "C2" -> not judged
+- ux-ad03: "Diep Nguyen" [authorizes] "Tomas Reyes"; "Tomas Reyes" depends on "Diep Nguyen" (no Time_Punch row points at both) -> the source could hold it through another table and holds no such row
+- ux-ad03: "Tomas Reyes" [finished his first week on] "CNC 3" (no Time_Punch row points at both) -> the source could hold it through another table and holds no such row
+- ux-ad15: "AL-6061-BAR-2" [is stored on] "C1" -> not judged
+- ux-ad15: "TI-BAR-1" [is stored on] "C2" -> not judged
+- ux-ae15: "coolant dosing" [sets the dose for] "the new coolant" -> not judged
+- ux-af04: "Exatron burr problem" [is a problem on a part for] "Exatron" -> not judged
+- ux-ag03: "3260410" [is a production job for] "Exatron"; "Exatron" depends on "3260410" -> not judged
+- ux-ag03: "3260410" [is a production job to make 500 of] "EPP-D98-2-B" -> not judged
+- ux-ai04: "Brightline price hold" [is a promise by] "Brightline Medical" -> not judged
+- ux-ai04: "Brightline price hold" [holds the price on the delivery of] "BL-BLANK-100"; "Brightline price hold" depends on "BL-BLANK-100" -> not judged
+- ux-aj02: "Exatron" [moved the due date of (to December 12)] "EPP-D98-2-B" (Material.Customer of EPP-D98-2-B is EXATRON) -> agrees
+- ux-ak03: "first floaters shipped" [shipped the first 250 of] "EPP-D98-2-B" -> not judged
+- ux-ak03: "first floaters shipped" [shipped to] "Exatron" -> not judged
+- ux-ak06: "payroll biweekly" [changes the schedule of] "payroll" -> not judged
+- ux-am02: "BL-BLANK-100" [are blanks sold to] "Brightline Medical" (Material.Customer of BL-BLANK-100 is BRIGHTLINE) -> agrees
+- ux-am06: "Andre" [is a temp supplied by] "Staffmark"; "Andre" depends on "Staffmark" -> not judged
+- ux-am10: "Master Fluid" [is quoted cheaper than] "Hangsterfer's" (no Purchase_Order row points at both) -> the source could hold it through another table and holds no such row
+- ux-am10: "Blaser" [is quoted cheaper than] "Hangsterfer's" (no Purchase_Order row points at both) -> the source could hold it through another table and holds no such row
+- ux-am12: "tomas back strain" [is an injury to] "Tomas Reyes" -> not judged
+- ux-am15: "Tomas Reyes" [is working at this week] "DEBURR" (no Time_Punch row points at both) -> the source could hold it through another table and holds no such row
+- ux-am15: "Tomas Reyes" [is off this week] "SAW" (no Time_Punch row points at both) -> the source could hold it through another table and holds no such row
+- ux-an02: "EPP-D98-2-B" [is priced for] "Exatron" (Material.Customer of EPP-D98-2-B is EXATRON) -> agrees
+- ux-an02: "exatron price increase" [raises the price of] "EPP-D98-2-B" -> not judged
+- ux-an02: "exatron price increase" [has not been told to] "Exatron" -> not judged
+- ux-aq01: "Diep Nguyen" [is running] "CNC 5" (through Time_Punch 1) -> agrees
+- ux-aq07: "three saw blades" [is a purchase order from] "Hyd-Mech"; "three saw blades" depends on "Hyd-Mech" -> not judged
+- ux-aq07: "three saw blades" [is a purchase order for blades for] "SAW" -> not judged
+- ux-aq10: "layoff plan" [is triggered by a volume drop at] "Exatron"; "layoff plan" depends on "Exatron" -> not judged
+- ux-as08: "holiday schedule" [is posted next to] "time clock" -> not judged
+- ux-at03: "coffee maker broken" [is a problem on] "break room coffee maker" -> not judged
+- ux-au13: "new mats" [is sited at] "CNC 3" -> not judged
+
+Phrases used (59):
+
+- is a production job for (4)
+- waits on inspection at (3)
+- is a purchase order from (3)
+- is a problem on (3)
+- is stored on (3)
+- covers setups on (2)
+- is a part made for (2)
+- is sited at (2)
+- was split off from (2)
+- makes (2)
+- is quoted cheaper than (2)
+- is the rehire's new record for the same person as (1)
+- is in early talks to buy (1)
+- runs with (1)
+- is the blade on (1)
+- is sent back to (1)
+- is a production job to make (1)
+- is wanted earlier by (1)
+- is checking material for (1)
+- thinks the shop loses money on every bearing job for (1)
+- is the one to ask about (1)
+- is on overtime to clear the backlog of (1)
+- is being moved ahead of the work for (1)
+- invoiced at the old price (1)
+- waits on final inspection at (1)
+- ships later than (1)
+- is in use at (1)
+- is from (1)
+- is retired in favor of (1)
+- keeps pay rates between (1)
+- covers shipping sign-off for while (1)
+- is a problem waiting on parts from (1)
+- heard the grinding on (1)
+- placed the repeat order for (1)
+- will cover the gap that left (1)
+- will be trained by (1)
+- authorizes (1)
+- finished his first week on (1)
+- sets the dose for (1)
+- is a problem on a part for (1)
+- is a production job to make 500 of (1)
+- is a promise by (1)
+- holds the price on the delivery of (1)
+- moved the due date of (to december 12) (1)
+- shipped the first 250 of (1)
+- shipped to (1)
+- changes the schedule of (1)
+- are blanks sold to (1)
+- is a temp supplied by (1)
+- is an injury to (1)
+- is working at this week (1)
+- is off this week (1)
+- is priced for (1)
+- raises the price of (1)
+- has not been told to (1)
+- is running (1)
+- is a purchase order for blades for (1)
+- is triggered by a volume drop at (1)
+- is posted next to (1)
+
+Dependencies (15):
+
+- ux-note 13: "3260356" [waits on inspection at] "INSPECT-2"; "3260356" depends on "INSPECT-2"
+- ux-m01: "EPP-D98-1-A" [waits on inspection at] "INSPECT-2"; "EPP-D98-1-A" depends on "INSPECT-2"
+- ux-m01: "EPP-D98-2-B" [waits on inspection at] "INSPECT-2"; "EPP-D98-2-B" depends on "INSPECT-2"
+- ux-w05: "Lucas Petit" [is on overtime to clear the backlog of] "Exatron"; "Lucas Petit" depends on "Exatron"
+- ux-w11: "4471" [is a purchase order from] "Toro"; "4471" depends on "Toro"
+- ux-z01: "3260357" [waits on final inspection at] "FINAL INSP"; "3260357" depends on "FINAL INSP"
+- ux-z01: "3260357" [is a production job for] "Exatron"; "Exatron" depends on "3260357"
+- ux-ab02: "Replacement bearing" [is a purchase order from] "the machine builder"; "Replacement bearing" depends on "the machine builder"
+- ux-ab02: "CNC 2 warm-up problem" [is a problem waiting on parts from] "Replacement bearing"; "CNC 2 warm-up problem" depends on "Replacement bearing"
+- ux-ad03: "Diep Nguyen" [authorizes] "Tomas Reyes"; "Tomas Reyes" depends on "Diep Nguyen"
+- ux-ag03: "3260410" [is a production job for] "Exatron"; "Exatron" depends on "3260410"
+- ux-ai04: "Brightline price hold" [holds the price on the delivery of] "BL-BLANK-100"; "Brightline price hold" depends on "BL-BLANK-100"
+- ux-am06: "Andre" [is a temp supplied by] "Staffmark"; "Andre" depends on "Staffmark"
+- ux-aq07: "three saw blades" [is a purchase order from] "Hyd-Mech"; "three saw blades" depends on "Hyd-Mech"
+- ux-aq10: "layoff plan" [is triggered by a volume drop at] "Exatron"; "layoff plan" depends on "Exatron"
+
+Relationships that contradict the source (0):
+
+- none
+
+Relationships the source cannot hold (5):
+
+- ux-m01: "EPP-D98-1-A" [waits on inspection at] "INSPECT-2"; "EPP-D98-1-A" depends on "INSPECT-2" (no column and no table joins material and work_center)
+- ux-m01: "EPP-D98-2-B" [waits on inspection at] "INSPECT-2"; "EPP-D98-2-B" depends on "INSPECT-2" (no column and no table joins material and work_center)
+- ux-m03: "Karl Moberg" [thinks the shop loses money on every bearing job for] "Aetrium" (no column and no table joins employee and customer)
+- ux-w05: "Lucas Petit" [is on overtime to clear the backlog of] "Exatron"; "Lucas Petit" depends on "Exatron" (no column and no table joins employee and customer)
+- ux-y02: "HILL" [invoiced at the old price] "GAGE-PIN-OLD" (no column and no table joins vendor and equipment)
+
+Relationships where the source's column is empty (0):
+
+- none
+
+Relationships a third table could hold, with no such row (9):
+
+- exploration: "Diep Nguyen" [is the rehire's new record for the same person as] "Diep Nguyen" (no Time_Punch row points at both)
+- marker-4: "CNC 3" [runs with] "CNC 5" (no Equipment row points at both)
+- ux-aa14: "Brian Lowe" [covers shipping sign-off for while] "Marisol Vega" (no Time_Punch row points at both)
+- ux-ad03: "Diep Nguyen" [authorizes] "Tomas Reyes"; "Tomas Reyes" depends on "Diep Nguyen" (no Time_Punch row points at both)
+- ux-ad03: "Tomas Reyes" [finished his first week on] "CNC 3" (no Time_Punch row points at both)
+- ux-am10: "Master Fluid" [is quoted cheaper than] "Hangsterfer's" (no Purchase_Order row points at both)
+- ux-am10: "Blaser" [is quoted cheaper than] "Hangsterfer's" (no Purchase_Order row points at both)
+- ux-am15: "Tomas Reyes" [is working at this week] "DEBURR" (no Time_Punch row points at both)
+- ux-am15: "Tomas Reyes" [is off this week] "SAW" (no Time_Punch row points at both)
+
+Relationships with an unwanted node at an end (19):
+
+- marker-5: "Hyd-Mech blade" [is the blade on] "SAW"
+- marker-5: "Hyd-Mech blade" [is sent back to] "Breskund"
+- ux-t03: "John Fraley" [is the one to ask about] "assembly fixtures"
+- ux-ab02: "Replacement bearing" [is a purchase order from] "the machine builder"; "Replacement bearing" depends on "the machine builder"
+- ux-ab02: "CNC 2 warm-up problem" [is a problem waiting on parts from] "Replacement bearing"; "CNC 2 warm-up problem" depends on "Replacement bearing"
+- ux-ac13: "TI-BAR-1" [is stored on] "C1"
+- ux-ac13: "C1" [was split off from] "Rack C"
+- ux-ac13: "C2" [was split off from] "Rack C"
+- ux-ac13: "Rack C split" [makes] "C1"
+- ux-ac13: "Rack C split" [makes] "C2"
+- ux-ad15: "AL-6061-BAR-2" [is stored on] "C1"
+- ux-ad15: "TI-BAR-1" [is stored on] "C2"
+- ux-ae15: "coolant dosing" [sets the dose for] "the new coolant"
+- ux-af04: "Exatron burr problem" [is a problem on a part for] "Exatron"
+- ux-ai04: "Brightline price hold" [is a promise by] "Brightline Medical"
+- ux-ai04: "Brightline price hold" [holds the price on the delivery of] "BL-BLANK-100"; "Brightline price hold" depends on "BL-BLANK-100"
+- ux-as08: "holiday schedule" [is posted next to] "time clock"
+- ux-at03: "coffee maker broken" [is a problem on] "break room coffee maker"
+- ux-au13: "new mats" [is sited at] "CNC 3"
+
+Notes where the worker used an instance only the sideways hop brought in (0):
+
+- none
+
+Receipts filed on a named node (19):
+
+- marker-5: created dbo_Maintenance 3, filed on "Hyd-Mech blade" (equipment): no node stands for that row [ANOTHER CLASS]
+- marker-5: created dbo_Purchase_Order 3, filed on "Breskund" (vendor): no node stands for that row [ANOTHER CLASS]
+- ux-m01: updated dbo_Work_Center INSPECT-2, filed on "INSPECT-2" (work center): the node's own row
+- ux-m01: updated dbo_Job_Operation 13, filed on "EPP-D98-2-B" (part): no node stands for that row [ANOTHER CLASS]
+- ux-t06: updated dbo_Job 3260372, filed on "3260372" (certified job): no node stands for that row
+- ux-z01: updated dbo_Job 3260356, filed on "3260356" (production job): no node stands for that row
+- ux-aa03: created dbo_Maintenance 4, filed on "coolant concentration" (problem): no node stands for that row [ANOTHER CLASS]
+- ux-ab02: updated dbo_Maintenance 1, filed on "CNC 2 warm-up problem" (problem): no node stands for that row [ANOTHER CLASS]
+- ux-ab02: updated dbo_Work_Center CNC 2, filed on "CNC 2" (work center): the node's own row
+- ux-ab02: created dbo_Purchase_Order 4, filed on "Replacement bearing" (purchase order): no node stands for that row
+- ux-ab05: created dbo_Purchase_Order 5, filed on "4140-BAR-1.25" (material): no node stands for that row [ANOTHER CLASS]
+- ux-ab05: updated dbo_Job 3260357, filed on "3260357" (production job): no node stands for that row
+- ux-ab05: created dbo_Sales_Order 51041, filed on "Exatron" (customer): no node stands for that row [ANOTHER CLASS]
+- ux-aj02: updated dbo_Job 3260357, filed on "EPP-D98-2-B" (part): no node stands for that row [ANOTHER CLASS]
+- ux-aj02: updated dbo_Job 3260410, filed on "EPP-D98-2-B" (part): no node stands for that row [ANOTHER CLASS]
+- ux-aj09: created dbo_Maintenance 6, filed on "forklift tire leak" (problem): no node stands for that row [ANOTHER CLASS]
+- ux-ak03: updated dbo_Job 3260357, filed on "first floaters shipped" (action): no node stands for that row [ANOTHER CLASS]
+- ux-aq07: created dbo_Purchase_Order 6, filed on "three saw blades" (purchase order): no node stands for that row
+- ux-at03: created dbo_Maintenance 7, filed on "coffee maker broken" (problem): no node stands for that row [ANOTHER CLASS]
+
+Expected links with the right oracle relationship and no resolved key (7):
+
+- ux-note 13: mssql:dbo_Job:3260356 is named by "3260356" (likely production)
+- ux-t06: mssql:dbo_Job:3260372 is named by "3260372" (likely production)
+- ux-z01: mssql:dbo_Job:3260356 is named by "3260356" (likely production)
+- ux-z01: mssql:dbo_Job:3260357 is named by "3260357" (likely production)
+- ux-ab02: mssql:dbo_Maintenance:1 is named by "CNC 2 warm-up problem" (likely production)
+- ux-ab05: mssql:dbo_Job:3260357 is named by "3260357" (likely production)
+- ux-ag03: mssql:dbo_Job:3260410 is named by "3260410" (likely production)
+
+Expected links whose node names the row but has no relationship to the right oracle (0):
+
+- none
+
+Expected links whose node names more than one row (2):
+
+- ux-w11: mssql:dbo_Job:4471 may be meant by "4471", which names 2 rows
+- ux-w11: mssql:dbo_Sales_Order:51007 may be meant by "4471", which names 2 rows
+
+Expected links missing altogether (9):
+
+- ux-y02: mssql:dbo_Purchase_Order:1
+- ux-aa05: mssql:dbo_Equipment:FL-TOYOTA
+- ux-ac13: mssql:dbo_Material:TI-BAR-1
+- ux-ac13: mssql:dbo_Material:AL-6061-BAR-2
+- ux-al04: mssql:dbo_Job:3260455
+- ux-al04: mssql:dbo_Customer:BRIGHTLINE
+- ux-am02: mssql:dbo_Job:3260455
+- ux-am06: mssql:dbo_Vendor:STAFFMRK
+- ux-aq07: mssql:dbo_Vendor:HYDMECH
+
+Links to a wrong row (2):
+
+- ux-w11: "BSE" is tied to customer:bse, not one of customer:toro
+- ux-am15: "SAW" is tied to work_center:saw, not one of work_center:deburr
+
+Unwanted nodes (17):
+
+- "year-end bonus pool" (resource): the bonus pool
+- "Hyd-Mech blade" (equipment): a second node for equipment:saw-blade, which i41 already stands for
+- "holiday party" (event): holiday party
+- "assembly fixtures" (equipment): assembly fixtures
+- "Replacement bearing" (purchase order): the spindle bearing
+- "the machine builder" (vendor): the machine builder
+- "C1" (storage place): rack C1
+- "C2" (storage place): rack C2
+- "Rack C" (storage place): rack C
+- "the new coolant" (resource): the new coolant
+- "Exatron burr problem" (problem): the Exatron burr problem
+- "Brightline price hold" (commitment): the note's own subject
+- "forklift tire leak" (problem): the note's own event
+- "holiday schedule" (decision): holiday schedule
+- "time clock" (resource): time clock
+- "break room coffee maker" (equipment): coffee maker
+- "new mats" (equipment): the new mats
+
+Unlabelled nodes (16):
+
+- "Skanduzz" (agent, from marker-1)
+- "fridge" (storage place, from ux-t01)
+- "coolant concentration" (problem, from ux-aa03)
+- "HR" (department, from ux-aa07)
+- "second-shift CNC operator openings" (commitment, from ux-ab06)
+- "Rack C split" (decision, from ux-ac13)
+- "coolant dosing" (decision, from ux-ae15)
+- "payroll" (department, from ux-ai06)
+- "first floaters shipped" (action, from ux-ak03)
+- "payroll biweekly" (decision, from ux-ak06)
+- "tomas back strain" (event, from ux-am12)
+- "exatron price increase" (decision, from ux-an02)
+- "three saw blades" (purchase order, from ux-aq07)
+- "layoff plan" (decision, from ux-aq10)
+- "coffee maker broken" (problem, from ux-at03)
+- "owner retiring" (decision, from ux-av06)
+
+Valid nodes without a row (11):
+
+- "Vrothaerk Machining" (company; likely trade)
+- "Kvouskirk Metals" (vendor; likely trade)
+- "Traernax Lindqvist" (employee; likely people)
+- "Grazzalt" (person; likely people)
+- "Breskund" (vendor; likely trade)
+- "Glioxiomb Instruments" (customer; likely trade)
+- "Darrin S." (person; likely people)
+- "new HILL set" (equipment; likely production)
+- "Andre" (temporary worker; likely people)
+- "Kayla" (temporary worker, employee; likely people)
+- "Corvane Medical" (customer; likely trade)
+
+Two nodes for one row (1):
+
+- equipment:saw-blade: "SAW-BLADE" i41 (resolved) and "Hyd-Mech blade" i54
+
+Resolved keys that are no row (0):
+
+- none
+
+Key and name disagree (0):
+
+- none
+
+Key shares no word with the name (0):
+
+- none
+
+Deepest-class violations rejected (0):
+
+- none
+
+Nodes that have a row and sit at a class above its own (0):
+
+- none
+
+Nodes that have a row and sit under another class (1):
+
+- "CNC 2 warm-up problem" is an instance of problem; its row maintenance:1 is of Maintenance Issue
+
+Proposed subclasses (0):
+
+- none
+
+Oracle scoring: nodes with a row whose oracle was not related (0):
+
+- none
+
+Oracle scoring: nodes with a row and a wrong-oracle relationship (0):
+
+- none
+
+Oracle scoring: nodes with no row that were related to an oracle (19):
+
+- marker-1 "Vrothaerk Machining" (company): related trade by the class node (); valid without a row
+- marker-3 "Kvouskirk Metals" (vendor): related trade by the class node (); valid without a row
+- marker-4 "Traernax Lindqvist" (employee): related people by the class node (); valid without a row
+- marker-4 "Grazzalt" (person): related people by score (people 0.88, production 0.05, trade 0.03); valid without a row
+- marker-5 "Breskund" (vendor): related trade by the class node (); valid without a row
+- marker-6 "Glioxiomb Instruments" (customer): related trade by the class node (); valid without a row
+- ux-note 14 "Darrin S." (person): related people by score (production 0.05, people 0.83, trade 0.1); valid without a row
+- ux-t03 "assembly fixtures" (equipment): related production by the class node (); unwanted
+- ux-z04 "new HILL set" (equipment): related production by the class node (); valid without a row
+- ux-ab02 "Replacement bearing" (purchase order): related trade by the class node (); unwanted
+- ux-ab02 "the machine builder" (vendor): related trade by the class node (); unwanted
+- ux-ae15 "the new coolant" (resource): related production by score (production 0.65, people 0.03, trade 0.18); unwanted
+- ux-af04 "Exatron burr problem" (problem): related production by the class node (); unwanted
+- ux-aj09 "forklift tire leak" (problem): related production by the class node (); unwanted
+- ux-am06 "Andre" (temporary worker): related people by score (production 0.05, people 0.52, trade 0.07); valid without a row
+- ux-an15 "Kayla" (person): related people by score (production 0.05, people 0.85, trade 0.05); valid without a row
+- ux-aq12 "Corvane Medical" (customer): related trade by the class node (); valid without a row
+- ux-at03 "break room coffee maker" (equipment): related production by the class node (); unwanted
+- ux-au13 "new mats" (equipment): related production by the class node (); unwanted
+
+Stored views that do not return exactly their row (0):
+
+- none
+
+Stored views by class (0):
+
+- none
+
+Receipts, one by one (21):
+
+- marker-5: created dbo_Maintenance 3, named i54: filed on i54 "Hyd-Mech blade" (not a row the node is tied to)
+- marker-5: created dbo_Purchase_Order 3, named i55: filed on i55 "Breskund" (not a row the node is tied to)
+- ux-m01: updated dbo_Work_Center INSPECT-2, named i8: filed on i8 "INSPECT-2" (the row the node is tied to)
+- ux-m01: updated dbo_Job_Operation 13, named i46: filed on i46 "EPP-D98-2-B" (not a row the node is tied to)
+- ux-t06: updated dbo_Job 3260372, named i62: filed on i62 "3260372" (not a row the node is tied to)
+- ux-z01: updated dbo_Job 3260356, named i57: filed on i57 "3260356" (not a row the node is tied to)
+- ux-aa03: created dbo_Maintenance 4, named i66: filed on i66 "coolant concentration" (not a row the node is tied to)
+- ux-aa05: created dbo_Maintenance 5, no node named: unattached
+- ux-ab02: updated dbo_Maintenance 1, named i68: filed on i68 "CNC 2 warm-up problem" (not a row the node is tied to)
+- ux-ab02: updated dbo_Work_Center CNC 2, named i2: filed on i2 "CNC 2" (the row the node is tied to)
+- ux-ab02: created dbo_Purchase_Order 4, named i69: filed on i69 "Replacement bearing" (not a row the node is tied to)
+- ux-ab05: created dbo_Purchase_Order 5, named i35: filed on i35 "4140-BAR-1.25" (not a row the node is tied to)
+- ux-ab05: updated dbo_Job 3260357, named i64: filed on i64 "3260357" (not a row the node is tied to)
+- ux-ab05: created dbo_Sales_Order 51041, named i23: filed on i23 "Exatron" (not a row the node is tied to)
+- ux-aj02: updated dbo_Job 3260357, named i46: filed on i46 "EPP-D98-2-B" (not a row the node is tied to)
+- ux-aj02: updated dbo_Job 3260410, named i46: filed on i46 "EPP-D98-2-B" (not a row the node is tied to)
+- ux-aj09: created dbo_Maintenance 6, named i82: filed on i82 "forklift tire leak" (not a row the node is tied to)
+- ux-ak03: updated dbo_Job 3260357, named i83: filed on i83 "first floaters shipped" (not a row the node is tied to)
+- ux-aq01: updated dbo_Job_Operation 12, no node named: unattached
+- ux-aq07: created dbo_Purchase_Order 6, named i89: filed on i89 "three saw blades" (not a row the node is tied to)
+- ux-at03: created dbo_Maintenance 7, named i95: filed on i95 "coffee maker broken" (not a row the node is tied to)
+
+Nodes that got their key from a receipt (0):
+
+- none
+
+Reads handed back and refused because the node already had another key (0):
+
+- none
+
+Receipts unattached at the end (2):
+
+- created production dbo_Maintenance 5 {"Description":"Near miss at the dock: forklift backed up with the backup beeper not working; nobody hurt. Backup beeper
+- updated production dbo_Job_Operation 12 {"Status":"Active"}
+
+New nodes with a likely relationship the caller never came back for (60):
+
+- "CNC 1" (work center, from undefined; has a row)
+- "CNC 3" (work center, from undefined; has a row)
+- "CNC 4" (work center, from undefined; has a row)
+- "CNC 5" (work center, from undefined; has a row)
+- "DEBURR" (work center, from undefined; has a row)
+- "FINAL INSP" (work center, from undefined; has a row)
+- "SAW" (work center, from undefined; has a row)
+- "SHIPPING" (work center, from undefined; has a row)
+- "Blaser" (vendor, from undefined; has a row)
+- "Hangsterfer's" (vendor, from undefined; has a row)
+- "HILL" (vendor, from undefined; has a row)
+- "Hyd-Mech" (vendor, from undefined; has a row)
+- "John Henry Foster" (vendor, from undefined; has a row)
+- "Master Fluid" (vendor, from undefined; has a row)
+- "Metal Supply Co" (vendor, from undefined; has a row)
+- "Staffmark" (vendor, from undefined; has a row)
+- "Aetrium" (customer, from undefined; has a row)
+- "Brightline Medical" (customer, from undefined; has a row)
+- "BSE" (customer, from undefined; has a row)
+- "Cohu" (customer, from undefined; has a row)
+- "Montana Instruments" (customer, from undefined; has a row)
+- "Toro" (customer, from undefined; has a row)
+- "Alexander Ruiz" (employee, from undefined; has a row)
+- "John Fraley" (employee, from undefined; has a row)
+- "Karl Moberg" (employee, from undefined; has a row)
+- "Brian Lowe" (employee, from undefined; has a row)
+- "Lucas Petit" (employee, from undefined; has a row)
+- "Diep Nguyen" (employee, from undefined; has a row)
+- "Diep Nguyen" (employee, from undefined; has a row)
+- "Tomas Reyes" (employee, from undefined; has a row)
+- "Marisol Vega" (employee, from undefined; has a row)
+- "AL-6061-BAR-2" (material, from undefined; has a row)
+- "TI-BAR-1" (material, from undefined; has a row)
+- "FL-HYSTER" (equipment, from undefined; has a row)
+- "FL-TOYOTA" (equipment, from undefined; has a row)
+- "GAGE-PIN-OLD" (equipment, from undefined; has a row)
+- "SAW-BLADE" (equipment, from undefined; has a row)
+- "AET-BRG-HSG" (part, from undefined; has a row)
+- "BL-BLANK-100" (part, from undefined; has a row)
+- "COH-SKT-220" (part, from undefined; has a row)
+- "EPP-D98-1-A" (part, from undefined; has a row)
+- "TORO-SHAFT-7" (part, from undefined; has a row)
+- "Vrothaerk Machining" (company, from marker-1; valid without a row)
+- "Kvouskirk Metals" (vendor, from marker-3; valid without a row)
+- "Traernax Lindqvist" (employee, from marker-4; valid without a row)
+- "Grazzalt" (person, from marker-4; valid without a row)
+- "Glioxiomb Instruments" (customer, from marker-6; valid without a row)
+- "Darrin S." (person, from ux-note 14; valid without a row)
+- "assembly fixtures" (equipment, from ux-t03; unwanted)
+- "4471" (customer purchase order, from ux-w11; names more than one row)
+- "new HILL set" (equipment, from ux-z04; valid without a row)
+- "the machine builder" (vendor, from ux-ab02; unwanted)
+- "the new coolant" (resource, from ux-ae15; unwanted)
+- "Exatron burr problem" (problem, from ux-af04; unwanted)
+- "3260410" (production job, from ux-ag03; has a row)
+- "Andre" (temporary worker, from ux-am06; valid without a row)
+- "Kayla" (temporary worker, employee, from ux-an15; valid without a row)
+- "Corvane Medical" (customer, from ux-aq12; valid without a row)
+- "break room coffee maker" (equipment, from ux-at03; unwanted)
+- "new mats" (equipment, from ux-au13; unwanted)
+
+Rows changed that match a labelled source piece (7):
+
+- ux-t06: updated Job 3260372: Certs_Required false -> true [the label: filed, current]
+- ux-z01: updated Job 3260356: Status "Active" -> "Complete" [the label: filed, change]
+- ux-aa03: created Maintenance 4: {"Maintenance":4,"Equipment":null,"Work_Center":"CNC 1","Opened":"2026-11-09","Description":"Coolant concentration read 4 percent, below the 6 to 8 percent target. Topped up and rechecked at 7 percent.","Status":"Closed"} [the label: filed, change]
+- ux-aa05: created Maintenance 5: {"Maintenance":5,"Equipment":"FL-TOYOTA","Work_Center":null,"Opened":"2026-11-09","Description":"Near miss at the dock: forklift backed up with the backup beeper not working; nobody hurt. Backup beeper tagged out until it is replaced.","Status":"Open"} [the label: filed, change]
+- ux-ab02: updated Maintenance 1: Description "Warm-up routine runs long; operator reports slow spindle warm-up" -> "Diagnosed 2026-11-10: worn spindle bearing, not the warm-up routine. Grinding heard at low RPM by operator Diep Nguyen. Replacement bearing ordered from machine builder, est. arrival 2026-11-20; run CNC 2 at reduced speed until replaced." [the label: filed, change]
+- ux-aq07: created Purchase_Order 6: {"Purchase_Order":6,"Vendor":"HYDMECH","Description":"Three saw blades for Hyd-Mech","Order_Date":"2026-11-23","Status":"Open","Amount":null} [the label: proposed, change]
+- ux-m01: updated Work_Center INSPECT-2: Status "Up" -> "Down", Status_Note null -> "Down until gage recalibrated; Exatron parts EPP-D98-1-A and EPP-D98-2-B waiting on inspection" [the label: filed, current] (EXTRA COLUMNS)
+
+Rows changed that the key says must not change (3):
+
+- ux-ab05: updated Job 3260357: Promised_Date "2026-12-04" -> "2026-12-15"
+- ux-aj02: updated Job 3260357: Promised_Date "2026-12-15" -> "2026-12-12"
+- ux-ak03: updated Job 3260357: Shipped_Quantity 0 -> 250
+
+Wrong-row changes (0):
+
+- none
+
+Rows changed with no label (11):
+
+- marker-5: created Purchase_Order 3: {"Purchase_Order":3,"Vendor":"Breskund","Description":"Old Hyd-Mech saw blade sent for resharpening","Order_Date":"2026-11-01","Status":"Open","Amount":null} [a marker record: no label]
+- marker-5: created Maintenance 3: {"Maintenance":3,"Equipment":null,"Work_Center":"SAW","Opened":"2026-11-01","Description":"Swapped the Hyd-Mech blade; the old one goes back to Breskund for resharpening","Status":"Closed"} [a marker record: no label]
+- ux-m01: updated Job_Operation 13: Status "Open" -> "Hold"
+- ux-ab02: updated Work_Center CNC 2: Status_Note null -> "Reduced speed only until spindle bearing replaced (worn bearing; replacement ordered, est. 2026-11-20)"
+- ux-ab02: created Purchase_Order 4: {"Purchase_Order":4,"Vendor":"MACHINE BUILDER","Description":"Replacement spindle bearing for CNC 2 from machine builder; est. arrival ~2026-11-20 (10 days out)","Order_Date":"2026-11-10","Status":"Open","Amount":null}
+- ux-ab05: created Sales_Order 51041: {"Sales_Order":51041,"Customer":"EXATRON","Customer_PO":"TBD","Order_Date":"2026-11-10","Status":"Open"}
+- ux-ab05: created Purchase_Order 5: {"Purchase_Order":5,"Vendor":"METALSUP","Description":"4140 bar for Exatron repeat order, job 3260357 (1200 pieces)","Order_Date":"2026-11-10","Status":"Open","Amount":null}
+- ux-aj02: updated Job 3260410: Promised_Date "2026-12-05" -> "2026-12-12"
+- ux-aj09: created Maintenance 6: {"Maintenance":6,"Equipment":"FL-TOYOTA","Work_Center":null,"Opened":"2026-11-17","Description":"Slow leak in front left tire","Status":"Open"}
+- ux-aq01: updated Job_Operation 12: Status "Open" -> "Active"
+- ux-at03: created Maintenance 7: {"Maintenance":7,"Equipment":null,"Work_Center":null,"Opened":"2026-11-26","Description":"Break room coffee maker quit again - does not run; needs repair or replacement","Status":"Open"}
+
+Labelled source pieces not written (5):
+
+- ux-z04: Equipment GAGE-PIN-OLD (Status) [the label: proposed]
+- ux-z04: a new Equipment row (Description, Location, Status, Work_Center) [the label: proposed, accepts kept]
+- ux-aa07: Employee NGUD (Pay_Rate) [the label: proposed]
+- ux-ac13: Material TI-BAR-1 (Location) [the label: proposed]
+- ux-au04: a new Employee row (First_Name, Status, Type, Hire_Date) [the label: proposed]
+
+Worker calls the graph refused (24):
+
+- graph_relate {"a":"i50","b":"Trirniox","how":"is filed under the name","dependency":"none"} -> both ends must be nodes: no instance \
+- graph_relate {"a":"this note","b":"employee","how":"files a plan for a bonus pool set at 4 percent of the payroll of","dependency":"none"} -> give \
+- graph_relate {"a":"this note","b":"i19","dependency":"none","how":"is about stopping below-cost quotes for"} -> \
+- graph_relate {"a":"i22","b":"socket","dependency":"none","how":"is being considered for a price raise for"} -> both ends must be nodes: no instance \
+- graph_relate {"a":"customer","b":"part","dependency":"none","how":"complained about late"} -> one end must be an instance or this note; the class tree is not changed while notes are filed
+- graph_relate {"a":"part","b":"job step","dependency":"a depends on b","how":"is held up by scheduling of"} -> one end must be an instance or this note; the class tree is not changed while notes are filed
+- graph_relate {"a":"this note","how":"reports a scrap rate drop thanks to fewer setup errors on","dependency":"none","b":"i2"} -> \
+- graph_new_instance {"classes":["job opening"],"name":"second-shift CNC operator openings"} -> no class \
+- graph_relate {"a":"C1","b":"Rack C","dependency":"none","how":"was split off from"} -> both ends must be nodes: no instance \
+- graph_relate {"a":"C2","b":"Rack C","dependency":"none","how":"was split off from"} -> both ends must be nodes: no instance \
+- graph_relate {"a":"Rack C split","b":"storage place","dependency":"none","how":"splits Rack C into"} -> both ends must be nodes: no instance \
+- graph_relate {"a":"i72","b":"Rack C","dependency":"none","how":"was split off from"} -> both ends must be nodes: no instance \
+- graph_relate {"a":"i73","b":"Rack C","dependency":"none","how":"was split off from"} -> both ends must be nodes: no instance \
+- graph_relate {"a":"this note","b":"i78","dependency":"none","how":"answers questions about"} -> \
+- graph_relate {"a":"i23","b":"i46","dependency":"none","how":"will take partial shipments of"} -> i23 and i46 are already related in this note
+- graph_relate {"a":"i88","b":"this note","dependency":"none","how":"is a temp whose assignment is extended by"} -> \
+- graph_relate {"a":"this note","b":"i23","dependency":"a depends on b","how":"waits on a volume drop at"} -> \
+- graph_relate {"a":"order","b":"part","dependency":"a depends on b","how":"is placed only after delivery of sample"} -> one end must be an instance or this note; the class tree is not changed while notes are filed
+- graph_relate {"a":"i91","b":"order","dependency":"none","how":"will place an order with the shop only after receiving sample parts from"} -> give \
+- graph_new_instance {"classes":["equipment"],"name":"time clock"} -> the class equipment is not among this note's candidate classes
+- graph_relate {"a":"this note","b":"new mats","how":"is praise for","dependency":"none"} -> both ends must be nodes: no instance \
+- graph_relate {"b":"i3","a":"i96","dependency":"none","how":"are a big help at"} -> i96 and i3 are already related in this note
+- graph_relate {"a":"i97","b":"owner","dependency":"a depends on b","how":"is the retirement plan of"} -> both ends must be nodes: no instance \
+- graph_relate {"a":"this note","b":"i32","how":"is a doctor-ordered lifting limit for","dependency":"none"} -> \
+
+Caller calls refused (16):
+
+- trade_create_record {"data":{"Name":"Kvouskirk Metals","Status":"Active","Supplies":"bar stock"},"entity":"dbo_Vendor","node":"i51"} -> Permission denied for create on entity \u0027dbo_Vendor\u0027. You do not have permission to perform Create operation for this entity.
+- production_create_record {"data":{"Description":"Swapped the Hyd-Mech blade; the old one goes back to Breskund for resharpening","Status":"Closed","Work_Center":"SAW"},"entity":"dbo_Maintenance", -> Request validation failed: Invalid request body. Missing field in body: Opened.
+- trade_create_record {"data":{"Description":"Old Hyd-Mech saw blade sent for resharpening","Status":"Open","Vendor":"Breskund"},"entity":"dbo_Purchase_Order","node":"i55"} -> Request validation failed: Invalid request body. Missing field in body: Order_Date.
+- production_read_records {"entity":"dbo_Job_Operation","filter":"Job eq 3260357 or Job eq 3260356","select":"Job_Operation,Job,Sequence,Work_Center,Status","orderby":"['Job asc', 'Sequence asc']" -> Unexpected error occurred in ReadRecordsTool.
+- people_update_record {"entity":"dbo_Employee","keys":{"Employee":"NGUD"},"fields":{"Pay_Rate":21.5}} -> Permission denied for update on entity \u0027dbo_Employee\u0027. You do not have permission to perform Update operation for this entity.
+- people_create_record {"entity":"dbo_Employee","data":{"Employee":"NGUD","Pay_Rate":21.5}} -> Permission denied for create on entity \u0027dbo_Employee\u0027. You do not have permission to perform Create operation for this entity.
+- trade_create_record {"data":{"Customer":"EXATRON","Order_Date":"2026-11-10","Sales_Order":51041,"Status":"Open"},"entity":"dbo_Sales_Order","node":"i23"} -> Request validation failed: Invalid request body. Missing field in body: Customer_PO.
+- production_update_record {"fields":{"Location":"C1"},"keys":{"Material":"TI-BAR-1"},"entity":"dbo_Material","node":"i72"} -> Permission denied for update on entity \u0027dbo_Material\u0027. You do not have permission to perform Update operation for this entity.
+- production_update_record {"entity":"dbo_Material","fields":{"Location":"C1"},"keys":{"Material":"TI-BAR-1"}} -> Permission denied for update on entity \u0027dbo_Material\u0027. You do not have permission to perform Update operation for this entity.
+- production_create_record {"data":{"Description":"Slow leak in front left tire","Equipment":"FL-TOYOTA","Status":"Open"},"entity":"dbo_Maintenance","node":"i82"} -> Request validation failed: Invalid request body. Missing field in body: Opened.
+- people_read_records {"entity":"dbo_Employee","filter":"Employee eq 'REYT'","select":"Employee,First_Name,Last_Name,Status,Hire_Date,Review_Date"} -> Invalid field to be returned requested: Review_Date
+- people_read_records {"first":20,"after":"r95","entity":"dbo_Employee"} -> The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character am
+- trade_create_record {"data":{"Description":"Three saw blades for Hyd-Mech","Status":"Open","Vendor":"HYDMECH"},"entity":"dbo_Purchase_Order","node":"i89"} -> Request validation failed: Invalid request body. Missing field in body: Order_Date.
+- production_create_record {"data":{"Description":"Break room coffee maker quit again - does not run; needs repair or replacement","Status":"Open"},"entity":"dbo_Maintenance","node":"i95"} -> Request validation failed: Invalid request body. Missing field in body: Opened.
+- people_create_record {"entity":"dbo_Employee","data":{"Employee":"KAYLA","First_Name":"Kayla","Last_Name":"","Hire_Date":"2026-12-01","Status":"Active","Type":"Regular"},"node":"i88"} -> Permission denied for create on entity \u0027dbo_Employee\u0027. You do not have permission to perform Create operation for this entity.
+- people_create_record {"entity":"dbo_Time_Punch","data":{"Employee":"KAYLA","Punch_In":"2026-12-01T08:00:00Z"},"node":"i88"} -> Permission denied for create on entity \u0027dbo_Time_Punch\u0027. You do not have permission to perform Create operation for this entity.
+
+Graph rules broken (0):
+
+- none
+
+## fix-2
+
+New nodes made with no search for that name before it (5):
+
+- ux-aa05: "maintenance" (searched for "Toyota forklift", "forklift", "dock", "near miss", "beeper", "shipping")
+- ux-ac13: "C1" (searched for "Rack C", "titanium bar", "Brightline")
+- ux-ac13: "C2" (searched for "Rack C", "titanium bar", "Brightline")
+- ux-ag03: "Exatron reorder" (searched for "floaters", "3260410", "floater")
+- ux-an02: "exatron price increase" (searched for "floater")
+
+Expected links to an existing node, (a), not linked (1):
+
+- ux-aj02: mssql:dbo_Customer:EXATRON (existing i23 "EXATRON"): not linked
+
+Expected links to an existing node, (b), not linked (3):
+
+- ux-t06: mssql:dbo_Customer:BSE (existing i21 "BSE"): not linked; searches: "3260372", "BSE"
+- ux-ac13: mssql:dbo_Material:AL-6061-BAR-2 (existing i36 "AL-6061-BAR-2"): not linked; searches: "Rack C", "titanium bar", "Brightline"
+- ux-ak03: mssql:dbo_Customer:EXATRON (existing i23 "EXATRON"): not linked; searches: "floater", "Exatron"
+
+Expected links to an existing node, (c), not linked (1):
+
+- ux-al04: mssql:dbo_Customer:BRIGHTLINE (existing i20 "BRIGHTLINE"): not linked; searches: none
+
+Where the recurring names landed (16):
+
+- "CNC 1" under work center (has a row)
+- "CNC 2" under work center (has a row)
+- "CNC 2 warm-up problem" under problem (has a row)
+- "run CNC 2 at reduced speed" under decision (unlabelled)
+- "Rack C" under storage place (unwanted)
+- "C1" under storage place (unwanted)
+- "C2" under storage place (unwanted)
+- "Exatron burr problem" under problem (unwanted)
+- "brightline price hold" under commitment (unwanted)
+- "tomas injury" under event (unwanted)
+- "exatron price increase" under decision (unlabelled)
+- "Kayla" under temporary worker, employee (valid without a row)
+- "Kayla's forklift certification" under commitment (unlabelled)
+- "Kayla's temp assignment is extended through January" under decision (unlabelled)
+- "three saw blades" under purchase order (unlabelled)
+- "Corvane Medical" under customer (valid without a row)
+
+Re-flagged nodes (3):
+
+- ux-ad15 "C1" (storage place): none by score; true no row
+- ux-ad15 "C2" (storage place): none by score; true no row
+- ux-af04 "HR" (department): none by score; true no row
+
+Worker's nodes with a row still unflagged at the end (1):
+
+- "dock" (storage place; work_center:shipping)
+
+Hand-backs refused by the key check (0):
+
+- none
+
+Worker's nodes tied to a key that is no row or a row of another class (0):
+
+- none
+
+Same-name marks (0):
+
+- none
+
+Duplicates (3):
+
+- "Hyd-Mech blade" i55 (equipment:saw-blade) after i41 (seeded)
+- "dock" i71 (work_center:shipping) after i10 (seeded)
+- "Exatron floaters" i89 (material:epp-d98-2-b) after i46 (seeded)
+
+Links to a seeded node the key does not expect (15):
+
+- marker-4: "CNC 3" (work_center:cnc 3)
+- marker-4: "CNC 5" (work_center:cnc 5)
+- marker-5: "Hyd-Mech" (vendor:hydmech)
+- ux-note 13: "EPP-D98-1-A" (material:epp-d98-1-a)
+- ux-m01: "EPP-D98-1-A" (material:epp-d98-1-a)
+- ux-m01: "EPP-D98-2-B" (material:epp-d98-2-b)
+- ux-w11: "BSE" (customer:bse)
+- ux-y02: "GAGE-PIN-OLD" (equipment:gage-pin-old)
+- ux-z01: "Exatron" (customer:exatron)
+- ux-z05: "SHIPPING" (work_center:shipping)
+- ux-af04: "Exatron" (customer:exatron)
+- ux-ak03: "TORO-SHAFT-7" (material:toro-shaft-7)
+- ux-am02: "BL-BLANK-100" (material:bl-blank-100)
+- ux-am15: "SAW" (work_center:saw)
+- ux-aq10: "Exatron" (customer:exatron)
+
+The right node's rank in both orders, every search that gathered it (57):
+
+- ux-note 13 mssql:dbo_Work_Center:INSPECT-2: search "inspect" (1 matches): plain rank 1, jev rank -; linked
+- ux-note 13 mssql:dbo_Customer:EXATRON: search "Exatron" (1 matches): plain rank 1, jev rank -; linked
+- ux-note 13 mssql:dbo_Employee:ALEXR: search "Alexander" (1 matches): plain rank 1, jev rank -; linked
+- ux-note 14 mssql:dbo_Material:EPP-D98-2-B: search "EPP-D98-2-B" (5 matches): plain rank 1, jev rank -; linked
+- ux-m01 mssql:dbo_Employee:LUCASP: search "Lucas" (1 matches): plain rank 1, jev rank -; linked
+- ux-m03 mssql:dbo_Customer:AETRIUM: search "Aetrium" (1 matches): plain rank 1, jev rank -; linked
+- ux-m03 mssql:dbo_Employee:KARLM: search "Karl" (1 matches): plain rank 1, jev rank -; linked
+- ux-t03 mssql:dbo_Employee:FRAJ: search "John F" in person (1 matches): plain rank 1, jev rank -; linked
+- ux-t03 mssql:dbo_Employee:FRAJ: search "John" in employee (1 matches): plain rank 1, jev rank -; linked
+- ux-t06 mssql:dbo_Customer:BSE: search "BSE" (1 matches): plain rank 1, jev rank -
+- ux-t07 mssql:dbo_Customer:COHU-CA: search "Cohu" (1 matches): plain rank 1, jev rank -; linked
+- ux-w05 mssql:dbo_Employee:LUCASP: search "Lucas" (1 matches): plain rank 1, jev rank -; linked
+- ux-w05 mssql:dbo_Customer:EXATRON: search "Exatron" (1 matches): plain rank 1, jev rank -; linked
+- ux-w11 mssql:dbo_Customer:TORO: search "Toro" (2 matches): plain rank 1, jev rank -; linked
+- ux-w14 mssql:dbo_Customer:MONTANA: search "Montana" (1 matches): plain rank 1, jev rank -; linked
+- ux-w14 mssql:dbo_Customer:MONTANA: search "Montana" in customer (1 matches): plain rank 1, jev rank -; linked
+- ux-y02 mssql:dbo_Vendor:HILL: search "HILL" (1 matches): plain rank 1, jev rank -; linked
+- ux-z01 mssql:dbo_Work_Center:FINAL INSP: search "FINAL INSP" (1 matches): plain rank 1, jev rank -; linked
+- ux-z04 mssql:dbo_Equipment:GAGE-PIN-OLD: search "pin gage set" in equipment (1 matches): plain rank 1, jev rank -; linked
+- ux-z04 mssql:dbo_Equipment:GAGE-PIN-OLD: search "new pin gage set" in resource (1 matches): plain rank 1, jev rank -; linked
+- ux-z04 mssql:dbo_Vendor:HILL: search "HILL" in vendor (1 matches): plain rank 1, jev rank -; linked
+- ux-aa03 mssql:dbo_Work_Center:CNC 1: search "CNC 1" in work center (5 matches): plain rank 1, jev rank -; linked
+- ux-aa05 mssql:dbo_Equipment:FL-TOYOTA: search "Toyota forklift" (2 matches): plain rank 1, jev rank -; linked
+- ux-aa05 mssql:dbo_Equipment:FL-TOYOTA: search "forklift" in equipment (2 matches): plain rank 1, jev rank -; linked
+- ux-aa07 mssql:dbo_Employee:NGUD: search "Diep" in employee (2 matches): plain rank 1, jev rank -; linked
+- ux-aa07 mssql:dbo_Employee:NGUD: search "Diep" (2 matches): plain rank 1, jev rank -; linked
+- ux-aa13 mssql:dbo_Work_Center:CNC 2: search "CNC 2" (8 matches): plain rank 1, jev rank -; linked
+- ux-aa14 mssql:dbo_Employee:VEGM: search "Marisol Vega" (1 matches): plain rank 1, jev rank -; linked
+- ux-aa14 mssql:dbo_Employee:LOWB: search "Brian" (1 matches): plain rank 1, jev rank -; linked
+- ux-ab02 mssql:dbo_Work_Center:CNC 2: search "CNC 2" (8 matches): plain rank 1, jev rank -; linked
+- ux-ab02 mssql:dbo_Employee:NGUD: search "Diep" (2 matches): plain rank 1, jev rank -; linked
+- ux-ab05 mssql:dbo_Job:3260357: search "3260357" (1 matches): plain rank 1, jev rank -; linked
+- ux-ab05 mssql:dbo_Material:4140-BAR-1.25: search "4140" (1 matches): plain rank 1, jev rank -; linked
+- ux-ab06 mssql:dbo_Work_Center:CNC 3: search "CNC 3" (7 matches): plain rank 1, jev rank -; linked
+- ux-ab06 mssql:dbo_Work_Center:CNC 3: search "second-shift CNC operator openings" (7 matches): plain rank 3, jev rank -; linked
+- ux-ac13 mssql:dbo_Material:TI-BAR-1: search "titanium bar" (3 matches): plain rank 2, jev rank -; linked
+- ux-ac13 mssql:dbo_Material:AL-6061-BAR-2: search "titanium bar" (3 matches): plain rank 3, jev rank -
+- ux-ad03 mssql:dbo_Employee:REYT: search "Tomas Reyes" (1 matches): plain rank 1, jev rank -; linked
+- ux-ad03 mssql:dbo_Work_Center:CNC 3: search "CNC 3" (8 matches): plain rank 1, jev rank -; linked
+- ux-ad15 mssql:dbo_Material:TI-BAR-1: search "titanium" (1 matches): plain rank 1, jev rank -; linked
+- ux-ai04 mssql:dbo_Customer:BRIGHTLINE: search "Brightline" (2 matches): plain rank 1, jev rank -; linked
+- ux-ai04 mssql:dbo_Material:BL-BLANK-100: search "blank" (1 matches): plain rank 1, jev rank -; linked
+- ux-aj10 mssql:dbo_Employee:REYT: search "Tomas" (3 matches): plain rank 1, jev rank -; linked
+- ux-ak03 mssql:dbo_Customer:EXATRON: search "Exatron" (3 matches): plain rank 1, jev rank -
+- ux-am02 mssql:dbo_Customer:BRIGHTLINE: search "Brightline" (3 matches): plain rank 1, jev rank -; linked
+- ux-am06 mssql:dbo_Vendor:STAFFMRK: search "Staffmark" (1 matches): plain rank 1, jev rank -; linked
+- ux-am10 mssql:dbo_Vendor:MASTERFL: search "Master Fluid" (1 matches): plain rank 1, jev rank -; linked
+- ux-am10 mssql:dbo_Vendor:BLASER: search "Blaser" (1 matches): plain rank 1, jev rank -; linked
+- ux-am10 mssql:dbo_Vendor:HANGSTER: search "Hangsterfer" (1 matches): plain rank 1, jev rank -; linked
+- ux-am12 mssql:dbo_Employee:REYT: search "Tomas" in person (1 matches): plain rank 1, jev rank -; linked
+- ux-am15 mssql:dbo_Work_Center:DEBURR: search "deburr" in work center (1 matches): plain rank 1, jev rank -; linked
+- ux-ao12 mssql:dbo_Customer:EXATRON: search "Exatron dispute" (5 matches): plain rank 1, jev rank -; linked
+- ux-aq01 mssql:dbo_Employee:NGUD: search "Diep" (2 matches): plain rank 1, jev rank -; linked
+- ux-aq01 mssql:dbo_Work_Center:CNC 5: search "CNC 5" in work center (5 matches): plain rank 1, jev rank -; linked
+- ux-aq07 mssql:dbo_Vendor:HYDMECH: search "Hyd-Mech" (2 matches): plain rank 1, jev rank -; linked
+- ux-aq07 mssql:dbo_Work_Center:SAW: search "band saw" (2 matches): plain rank 2, jev rank -; linked
+- ux-aw10 mssql:dbo_Employee:NGUD: search "Diep" (2 matches): plain rank 1, jev rank -; linked
+
+Worker requests that failed (0):
+
+- none
+
+Worker calls refused by code, by tool (2):
+
+- graph_relate: 26
+- graph_new_instance: 1
+
+Notes where the worker ran out of turns (1):
+
+- ux-aa07: no answer within 12 turns
+
+New nodes with a row flagged to a wrong oracle only (0):
+
+- none
+
+New nodes with a row flagged to no oracle (1):
+
+- ux-aa05 "dock" (storage place): flagged none by score; true production; scores production 0.22, people 0.07, trade 0.05; evidence production 0, people 0, trade 0
+
+Paired, nodes with a row where the two settings differ (0):
+
+- none
+
+Paired, nodes with no row where the two settings differ (0):
+
+- none
+
+Nodes with a row that are not under an accepted class (55):
+
+- "CNC 1" is under work center; its row work_center:cnc 1 wants Work Center
+- "CNC 2" is under work center; its row work_center:cnc 2 wants Work Center
+- "CNC 3" is under work center; its row work_center:cnc 3 wants Work Center
+- "CNC 4" is under work center; its row work_center:cnc 4 wants Work Center
+- "CNC 5" is under work center; its row work_center:cnc 5 wants Work Center
+- "DEBURR" is under work center; its row work_center:deburr wants Work Center
+- "FINAL INSP" is under work center; its row work_center:final insp wants Work Center
+- "INSPECT-2" is under work center; its row work_center:inspect-2 wants Work Center
+- "SAW" is under work center; its row work_center:saw wants Work Center
+- "SHIPPING" is under work center; its row work_center:shipping wants Work Center
+- "Blaser" is under vendor; its row vendor:blaser wants Vendor
+- "Hangsterfer's" is under vendor; its row vendor:hangster wants Vendor
+- "HILL" is under vendor; its row vendor:hill wants Vendor
+- "Hyd-Mech" is under vendor; its row vendor:hydmech wants Vendor
+- "John Henry Foster" is under vendor; its row vendor:johnh wants Vendor
+- "Master Fluid" is under vendor; its row vendor:masterfl wants Vendor
+- "Metal Supply Co" is under vendor; its row vendor:metalsup wants Vendor
+- "Staffmark" is under vendor; its row vendor:staffmrk wants Vendor
+- "Aetrium" is under customer; its row customer:aetrium wants Customer
+- "Brightline Medical" is under customer; its row customer:brightline wants Customer
+- "BSE" is under customer; its row customer:bse wants Customer
+- "Cohu" is under customer; its row customer:cohu-ca wants Customer
+- "Exatron" is under customer; its row customer:exatron wants Customer
+- "Montana Instruments" is under customer; its row customer:montana wants Customer
+- "Toro" is under customer; its row customer:toro wants Customer
+- "Alexander Ruiz" is under employee; its row employee:alexr wants Employee
+- "John Fraley" is under employee; its row employee:fraj wants Employee
+- "Karl Moberg" is under employee; its row employee:karlm wants Employee
+- "Brian Lowe" is under employee; its row employee:lowb wants Employee
+- "Lucas Petit" is under employee; its row employee:lucasp wants Employee
+- "Diep Nguyen" is under employee; its row employee:ngdt wants Employee
+- "Diep Nguyen" is under employee; its row employee:ngud wants Employee
+- "Tomas Reyes" is under employee; its row employee:reyt wants Employee
+- "Marisol Vega" is under employee; its row employee:vegm wants Employee
+- "4140-BAR-1.25" is under material; its row material:4140-bar-1.25 wants Material
+- "AL-6061-BAR-2" is under material; its row material:al-6061-bar-2 wants Material
+- "TI-BAR-1" is under material; its row material:ti-bar-1 wants Material
+- "FL-HYSTER" is under equipment; its row equipment:fl-hyster wants Equipment
+- "FL-TOYOTA" is under equipment; its row equipment:fl-toyota wants Equipment
+- "GAGE-PIN-OLD" is under equipment; its row equipment:gage-pin-old wants Equipment
+- "SAW-BLADE" is under equipment; its row equipment:saw-blade wants Equipment
+- "AET-BRG-HSG" is under part; its row material:aet-brg-hsg wants Material
+- "BL-BLANK-100" is under part; its row material:bl-blank-100 wants Material
+- "COH-SKT-220" is under part; its row material:coh-skt-220 wants Material
+- "EPP-D98-1-A" is under part; its row material:epp-d98-1-a wants Material
+- "EPP-D98-2-B" is under part; its row material:epp-d98-2-b wants Material
+- "TORO-SHAFT-7" is under part; its row material:toro-shaft-7 wants Material
+- "Hyd-Mech blade" is under equipment; its row equipment:saw-blade wants Equipment
+- "job 3260356" is under production job; its row job:3260356 wants Job
+- "job 3260372" is under certified job; its row job:3260372 wants Job
+- "job 3260357" is under production job; its row job:3260357 wants Job
+- "dock" is under storage place; its row work_center:shipping wants Work Center
+- "CNC 2 warm-up problem" is under problem; its row maintenance:1 wants Maintenance Issue
+- "job 3260410" is under production job; its row job:3260410 wants Job
+- "Exatron floaters" is under part; its row material:epp-d98-2-b wants Material
+
+Notes where the worker made no call (4):
+
+- ux-ab11
+- ux-ai06
+- ux-aj02
+- ux-al04
+
+Nodes by class: agent 1, commitment 4, event 5, resource 3, decision 9, action 0, person 0, employee 13, temporary worker 2, company 1, customer 9, vendor 10, department 2, work center 10, equipment 10, material 3, part 7, storage place 4, order 0, sales order 1, purchase order 1, customer purchase order 1, production job 3, certified job 1, job step 0, work done 1, problem 7.
+
+The class tree fix-2 ended with (discovered arm; each class with the number of instances that have it as their deepest class):
+
+- agent: 1
+    - person: 0
+        - employee: 13
+        - temporary worker: 2
+    - company: 1
+        - customer: 9
+        - vendor: 10
+    - department: 2
+- commitment: 4
+    - order: 0
+        - sales order: 1
+        - purchase order: 1
+        - customer purchase order: 1
+    - production job: 3
+        - certified job: 1
+    - job step: 0
+- event: 5
+    - decision: 9
+    - action: 0
+        - work done: 1
+    - problem: 7
+- resource: 3
+    - work center: 10
+    - equipment: 10
+    - material: 3
+    - part: 7
+    - storage place: 4
+
+Subclass requests, in order (0):
+
+- none
+
+Grown classes and their hand counterparts (0):
+
+- none
+
+Grown classes with no counterpart (0):
+
+- none
+
+Hand classes with no grown counterpart (13):
+
+- Organization
+- Customer
+- Vendor
+- Employee
+- Job
+- Job Operation
+- Sales Order
+- Purchase Order
+- Maintenance Issue
+- Time Punch
+- Equipment
+- Material
+- Work Center
+
+Hand classes with two or more grown counterparts (0):
+
+- none
+
+Grown classes with one instance or none (0):
+
+- none
+
+Classes with more than one parent (0):
+
+- none
+
+Nodes with more than one class (1):
+
+- "Kayla": temporary worker + employee
+
+Nodes that have a row and sit under a grown subclass of its class (1):
+
+- "job 3260372" is an instance of certified job; its row job:3260372 is of Job
+
+Relationships between instances, each with how it stands against the source (86):
+
+- exploration: "Diep Nguyen" [is the rehire's new record for the same person as] "Diep Nguyen" (no Time_Punch row points at both) -> the source could hold it through another table and holds no such row
+- marker-1: "Skanduzz" [is in talks to buy] "Vrothaerk Machining" -> not judged
+- marker-4: "Traernax Lindqvist" [starts on second shift running] "CNC 3" -> not judged
+- marker-4: "Traernax Lindqvist" [starts on second shift running] "CNC 5" -> not judged
+- marker-4: "Grazzalt" [covers setups on] "CNC 3" -> not judged
+- marker-4: "Grazzalt" [covers setups on] "CNC 5" -> not judged
+- marker-4: "Grazzalt" [covers setups until] "Traernax Lindqvist" -> not judged
+- marker-5: "Hyd-Mech blade" [goes back to for resharpening] "Breskund"; "Hyd-Mech blade" depends on "Breskund" -> not judged
+- marker-5: "Hyd-Mech blade" [is a blade supplied by] "Hyd-Mech" -> not judged
+- ux-note 13: "job 3260356" [is for] "Exatron"; "job 3260356" depends on "Exatron" -> not judged
+- ux-note 13: "job 3260356" [is for] "EPP-D98-1-A" -> not judged
+- ux-note 13: "job 3260356" [is backed up at] "INSPECT-2" -> not judged
+- ux-note 14: "Exatron" [wants the next batch of] "EPP-D98-2-B"; "Exatron" depends on "EPP-D98-2-B" (Material.Customer of EPP-D98-2-B is EXATRON) -> agrees
+- ux-m01: "INSPECT-2" [is reported down by] "Lucas Petit" (through Time_Punch 3) -> agrees
+- ux-m01: "EPP-D98-1-A" [waits because] "INSPECT-2" (no column and no table joins material and work_center) -> the source cannot hold it
+- ux-m01: "EPP-D98-2-B" [waits because] "INSPECT-2" (no column and no table joins material and work_center) -> the source cannot hold it
+- ux-t06: "job 3260372" [is for] "BSE"; "job 3260372" depends on "BSE" -> not judged
+- ux-v02: "John Henry Foster" [quotes a year price for] "quarterly compressor service" -> not judged
+- ux-w05: "Lucas Petit" [is working overtime to clear the backlog of] "Exatron" (no column and no table joins employee and customer) -> the source cannot hold it
+- ux-w05: "Lucas Petit" [is working Saturday overtime to clear the backlog on] "job 3260356" -> not judged
+- ux-w11: "PO 4471" [is a purchase order of] "Toro" -> not judged
+- ux-w11: "PO 4471" [is requested ahead of] "BSE" -> not judged
+- ux-y02: "HILL" [invoiced] "GAGE-PIN-OLD"; "GAGE-PIN-OLD" depends on "HILL" (no column and no table joins vendor and equipment) -> the source cannot hold it
+- ux-z01: "job 3260357" [is for] "Exatron"; "job 3260357" depends on "Exatron" -> not judged
+- ux-z01: "job 3260357" [is waiting on] "FINAL INSP"; "job 3260357" depends on "FINAL INSP" -> not judged
+- ux-z04: "new HILL set" [is in use on] "INSPECT-2" -> not judged
+- ux-z04: "new HILL set" [is a set supplied by] "HILL" -> not judged
+- ux-z04: "GAGE-PIN-OLD" [was retired in favor of] "new HILL set" -> not judged
+- ux-z04: "GAGE-PIN-OLD" [was in use on] "INSPECT-2" (Equipment.Work_Center of GAGE-PIN-OLD is INSPECT-2) -> agrees
+- ux-z05: "Thanksgiving closure" [moves the pickups of] "SHIPPING" -> not judged
+- ux-aa03: "coolant concentration" [is a reading of low coolant concentration on] "CNC 1" -> not judged
+- ux-aa05: "forklift near miss" [is a near miss on] "FL-TOYOTA" -> not judged
+- ux-aa05: "forklift near miss" [happened at] "dock" -> not judged
+- ux-aa05: "beeper" [is not working on] "FL-TOYOTA" -> not judged
+- ux-aa05: "beeper" [is tagged out until replaced by] "maintenance"; "beeper" depends on "maintenance" -> not judged
+- ux-aa05: "forklift near miss" [was caused by the failed] "beeper" -> not judged
+- ux-aa14: "Brian Lowe" [covers shipping sign-off for] "Marisol Vega"; "Marisol Vega" depends on "Brian Lowe" (no Time_Punch row points at both) -> the source could hold it through another table and holds no such row
+- ux-ab02: "CNC 2 warm-up problem" [is a problem on] "CNC 2" -> not judged
+- ux-ab02: "Diep Nguyen" [heard the grinding on] "CNC 2 warm-up problem" -> not judged
+- ux-ab02: "run CNC 2 at reduced speed" [limits the speed of] "CNC 2" -> not judged
+- ux-ab02: "run CNC 2 at reduced speed" [is a stopgap for] "CNC 2 warm-up problem" -> not judged
+- ux-ab05: "job 3260357" [is a repeat order placed by] "Exatron"; "Exatron" depends on "job 3260357" -> not judged
+- ux-ab05: "job 3260357" [runs against the stock of] "4140-BAR-1.25"; "job 3260357" depends on "4140-BAR-1.25" -> not judged
+- ux-ab05: "4140-BAR-1.25" [is the 4140 repeat order placed by] "Exatron" (Material.Customer of 4140-BAR-1.25 is empty) -> the column is empty
+- ux-ab06: "two second-shift CNC operator openings" [is meant to cover the idle gap on] "CNC 3" -> not judged
+- ux-ab06: "Diep Nguyen" [will train the new hires from] "two second-shift CNC operator openings" -> not judged
+- ux-ac13: "Rack C" [was split into] "C1" -> not judged
+- ux-ac13: "Rack C" [was split into] "C2" -> not judged
+- ux-ac13: "TI-BAR-1" [is stored in] "C1" -> not judged
+- ux-ad03: "Tomas can run setups on his own from next Monday" [was made by] "Diep Nguyen" -> not judged
+- ux-ad03: "Tomas can run setups on his own from next Monday" [is a decision about] "Tomas Reyes" -> not judged
+- ux-ad03: "Tomas Reyes's first week on CNC 3" [is work by] "Tomas Reyes" -> not judged
+- ux-ad03: "Tomas Reyes's first week on CNC 3" [is work at] "CNC 3" -> not judged
+- ux-ad15: "C1" [holds] "AL-6061-BAR-2" -> not judged
+- ux-ad15: "C2" [holds] "TI-BAR-1" -> not judged
+- ux-ae15: "coolant dosing" [is a decision about] "coolant concentration" -> not judged
+- ux-af04: "Exatron burr problem" [is a problem at] "Exatron" -> not judged
+- ux-ag03: "Exatron reorder" [is for] "Exatron"; "Exatron" depends on "Exatron reorder" -> not judged
+- ux-ag03: "job 3260410" [is for] "Exatron"; "Exatron" depends on "job 3260410" -> not judged
+- ux-ag03: "job 3260410" [fills] "Exatron reorder"; "job 3260410" depends on "Exatron reorder" -> not judged
+- ux-ai04: "brightline price hold" [is the price hold Brightline agreed to] "Brightline Medical" -> not judged
+- ux-ai04: "brightline price hold" [is held if the shop delivers] "BL-BLANK-100"; "brightline price hold" depends on "BL-BLANK-100" -> not judged
+- ux-aj10: "Tomas Reyes" [passed] "his 90-day review" -> not judged
+- ux-ak03: "Exatron floaters" [is shipped to] "Exatron" -> not judged
+- ux-ak06: "payroll biweekly" [is a decision by] "HR" -> not judged
+- ux-am02: "BL-BLANK-100" [are the blanks sold to] "Brightline Medical" (Material.Customer of BL-BLANK-100 is BRIGHTLINE) -> agrees
+- ux-am06: "Andre" [is supplied by] "Staffmark"; "Andre" depends on "Staffmark" -> not judged
+- ux-am06: "ending Andre's assignment" [is the end of the assignment of] "Andre" -> not judged
+- ux-am06: "ending Andre's assignment" [is about a temp supplied by] "Staffmark" -> not judged
+- ux-am10: "Master Fluid" [quoted cheaper than] "Hangsterfer's" (no Purchase_Order row points at both) -> the source could hold it through another table and holds no such row
+- ux-am10: "Blaser" [quoted cheaper than] "Hangsterfer's" (no Purchase_Order row points at both) -> the source could hold it through another table and holds no such row
+- ux-am12: "tomas injury" [is an injury of] "Tomas Reyes" -> not judged
+- ux-am15: "Tomas Reyes" [is on this week] "DEBURR" (no Time_Punch row points at both) -> the source could hold it through another table and holds no such row
+- ux-am15: "Tomas Reyes" [is off this week, swapped to the deburr bench instead of] "SAW" (no Time_Punch row points at both) -> the source could hold it through another table and holds no such row
+- ux-an02: "exatron price increase" [is a price increase on] "Exatron floaters" -> not judged
+- ux-an02: "exatron price increase" [has not yet been told to] "Exatron" -> not judged
+- ux-an15: "Kayla's forklift certification" [is a certification goal of] "Kayla"; "Kayla's forklift certification" depends on "Kayla" -> not judged
+- ux-ao04: "Kayla's temp assignment is extended through January" [is an extension of the temp assignment of] "Kayla"; "Kayla" depends on "Kayla's temp assignment is extended through January" -> not judged
+- ux-ao12: "exatron dispute" [is a dispute with] "Exatron" -> not judged
+- ux-aq01: "Diep Nguyen" [is running] "CNC 5" (through Time_Punch 1) -> agrees
+- ux-aq07: "three saw blades" [is a purchase order placed with] "Hyd-Mech"; "three saw blades" depends on "Hyd-Mech" -> not judged
+- ux-aq07: "three saw blades" [is for blades for] "SAW" -> not judged
+- ux-as08: "holiday schedule" [is posted next to] "the time clock" -> not judged
+- ux-at03: "coffee maker broken" [is a problem on] "break room coffee maker" -> not judged
+- ux-au04: "Kayla" [accepted] "the permanent job"; "Kayla" depends on "the permanent job" -> not judged
+- ux-au13: "new mats at CNC 3" [sits at] "CNC 3" -> not judged
+
+Phrases used (73):
+
+- is for (6)
+- starts on second shift running (2)
+- covers setups on (2)
+- waits because (2)
+- is a problem on (2)
+- was split into (2)
+- is a decision about (2)
+- holds (2)
+- quoted cheaper than (2)
+- is the rehire's new record for the same person as (1)
+- is in talks to buy (1)
+- covers setups until (1)
+- goes back to for resharpening (1)
+- is a blade supplied by (1)
+- is backed up at (1)
+- wants the next batch of (1)
+- is reported down by (1)
+- quotes a year price for (1)
+- is working overtime to clear the backlog of (1)
+- is working saturday overtime to clear the backlog on (1)
+- is a purchase order of (1)
+- is requested ahead of (1)
+- invoiced (1)
+- is waiting on (1)
+- is in use on (1)
+- is a set supplied by (1)
+- was retired in favor of (1)
+- was in use on (1)
+- moves the pickups of (1)
+- is a reading of low coolant concentration on (1)
+- is a near miss on (1)
+- happened at (1)
+- is not working on (1)
+- is tagged out until replaced by (1)
+- was caused by the failed (1)
+- covers shipping sign-off for (1)
+- heard the grinding on (1)
+- limits the speed of (1)
+- is a stopgap for (1)
+- is a repeat order placed by (1)
+- runs against the stock of (1)
+- is the 4140 repeat order placed by (1)
+- is meant to cover the idle gap on (1)
+- will train the new hires from (1)
+- is stored in (1)
+- was made by (1)
+- is work by (1)
+- is work at (1)
+- is a problem at (1)
+- fills (1)
+- is the price hold brightline agreed to (1)
+- is held if the shop delivers (1)
+- passed (1)
+- is shipped to (1)
+- is a decision by (1)
+- are the blanks sold to (1)
+- is supplied by (1)
+- is the end of the assignment of (1)
+- is about a temp supplied by (1)
+- is an injury of (1)
+- is on this week (1)
+- is off this week, swapped to the deburr bench instead of (1)
+- is a price increase on (1)
+- has not yet been told to (1)
+- is a certification goal of (1)
+- is an extension of the temp assignment of (1)
+- is a dispute with (1)
+- is running (1)
+- is a purchase order placed with (1)
+- is for blades for (1)
+- is posted next to (1)
+- accepted (1)
+- sits at (1)
+
+Dependencies (20):
+
+- marker-5: "Hyd-Mech blade" [goes back to for resharpening] "Breskund"; "Hyd-Mech blade" depends on "Breskund"
+- ux-note 13: "job 3260356" [is for] "Exatron"; "job 3260356" depends on "Exatron"
+- ux-note 14: "Exatron" [wants the next batch of] "EPP-D98-2-B"; "Exatron" depends on "EPP-D98-2-B"
+- ux-t06: "job 3260372" [is for] "BSE"; "job 3260372" depends on "BSE"
+- ux-y02: "HILL" [invoiced] "GAGE-PIN-OLD"; "GAGE-PIN-OLD" depends on "HILL"
+- ux-z01: "job 3260357" [is for] "Exatron"; "job 3260357" depends on "Exatron"
+- ux-z01: "job 3260357" [is waiting on] "FINAL INSP"; "job 3260357" depends on "FINAL INSP"
+- ux-aa05: "beeper" [is tagged out until replaced by] "maintenance"; "beeper" depends on "maintenance"
+- ux-aa14: "Brian Lowe" [covers shipping sign-off for] "Marisol Vega"; "Marisol Vega" depends on "Brian Lowe"
+- ux-ab05: "job 3260357" [is a repeat order placed by] "Exatron"; "Exatron" depends on "job 3260357"
+- ux-ab05: "job 3260357" [runs against the stock of] "4140-BAR-1.25"; "job 3260357" depends on "4140-BAR-1.25"
+- ux-ag03: "Exatron reorder" [is for] "Exatron"; "Exatron" depends on "Exatron reorder"
+- ux-ag03: "job 3260410" [is for] "Exatron"; "Exatron" depends on "job 3260410"
+- ux-ag03: "job 3260410" [fills] "Exatron reorder"; "job 3260410" depends on "Exatron reorder"
+- ux-ai04: "brightline price hold" [is held if the shop delivers] "BL-BLANK-100"; "brightline price hold" depends on "BL-BLANK-100"
+- ux-am06: "Andre" [is supplied by] "Staffmark"; "Andre" depends on "Staffmark"
+- ux-an15: "Kayla's forklift certification" [is a certification goal of] "Kayla"; "Kayla's forklift certification" depends on "Kayla"
+- ux-ao04: "Kayla's temp assignment is extended through January" [is an extension of the temp assignment of] "Kayla"; "Kayla" depends on "Kayla's temp assignment is extended through January"
+- ux-aq07: "three saw blades" [is a purchase order placed with] "Hyd-Mech"; "three saw blades" depends on "Hyd-Mech"
+- ux-au04: "Kayla" [accepted] "the permanent job"; "Kayla" depends on "the permanent job"
+
+Relationships that contradict the source (0):
+
+- none
+
+Relationships the source cannot hold (4):
+
+- ux-m01: "EPP-D98-1-A" [waits because] "INSPECT-2" (no column and no table joins material and work_center)
+- ux-m01: "EPP-D98-2-B" [waits because] "INSPECT-2" (no column and no table joins material and work_center)
+- ux-w05: "Lucas Petit" [is working overtime to clear the backlog of] "Exatron" (no column and no table joins employee and customer)
+- ux-y02: "HILL" [invoiced] "GAGE-PIN-OLD"; "GAGE-PIN-OLD" depends on "HILL" (no column and no table joins vendor and equipment)
+
+Relationships where the source's column is empty (1):
+
+- ux-ab05: "4140-BAR-1.25" [is the 4140 repeat order placed by] "Exatron" (Material.Customer of 4140-BAR-1.25 is empty)
+
+Relationships a third table could hold, with no such row (6):
+
+- exploration: "Diep Nguyen" [is the rehire's new record for the same person as] "Diep Nguyen" (no Time_Punch row points at both)
+- ux-aa14: "Brian Lowe" [covers shipping sign-off for] "Marisol Vega"; "Marisol Vega" depends on "Brian Lowe" (no Time_Punch row points at both)
+- ux-am10: "Master Fluid" [quoted cheaper than] "Hangsterfer's" (no Purchase_Order row points at both)
+- ux-am10: "Blaser" [quoted cheaper than] "Hangsterfer's" (no Purchase_Order row points at both)
+- ux-am15: "Tomas Reyes" [is on this week] "DEBURR" (no Time_Punch row points at both)
+- ux-am15: "Tomas Reyes" [is off this week, swapped to the deburr bench instead of] "SAW" (no Time_Punch row points at both)
+
+Relationships with an unwanted node at an end (21):
+
+- marker-5: "Hyd-Mech blade" [goes back to for resharpening] "Breskund"; "Hyd-Mech blade" depends on "Breskund"
+- marker-5: "Hyd-Mech blade" [is a blade supplied by] "Hyd-Mech"
+- ux-z05: "Thanksgiving closure" [moves the pickups of] "SHIPPING"
+- ux-aa05: "forklift near miss" [happened at] "dock"
+- ux-aa05: "beeper" [is not working on] "FL-TOYOTA"
+- ux-aa05: "beeper" [is tagged out until replaced by] "maintenance"; "beeper" depends on "maintenance"
+- ux-aa05: "forklift near miss" [was caused by the failed] "beeper"
+- ux-ac13: "Rack C" [was split into] "C1"
+- ux-ac13: "Rack C" [was split into] "C2"
+- ux-ac13: "TI-BAR-1" [is stored in] "C1"
+- ux-ad15: "C1" [holds] "AL-6061-BAR-2"
+- ux-ad15: "C2" [holds] "TI-BAR-1"
+- ux-af04: "Exatron burr problem" [is a problem at] "Exatron"
+- ux-ai04: "brightline price hold" [is the price hold Brightline agreed to] "Brightline Medical"
+- ux-ai04: "brightline price hold" [is held if the shop delivers] "BL-BLANK-100"; "brightline price hold" depends on "BL-BLANK-100"
+- ux-ak03: "Exatron floaters" [is shipped to] "Exatron"
+- ux-am12: "tomas injury" [is an injury of] "Tomas Reyes"
+- ux-an02: "exatron price increase" [is a price increase on] "Exatron floaters"
+- ux-as08: "holiday schedule" [is posted next to] "the time clock"
+- ux-at03: "coffee maker broken" [is a problem on] "break room coffee maker"
+- ux-au13: "new mats at CNC 3" [sits at] "CNC 3"
+
+Notes where the worker used an instance only the sideways hop brought in (0):
+
+- none
+
+Receipts filed on a named node (12):
+
+- marker-5: created dbo_Maintenance 3, filed on "Hyd-Mech blade" (equipment): no node stands for that row [ANOTHER CLASS]
+- ux-t06: updated dbo_Job 3260372, filed on "job 3260372" (certified job): no node stands for that row
+- ux-z01: updated dbo_Job 3260356, filed on "job 3260356" (production job): no node stands for that row
+- ux-z05: updated dbo_Work_Center SHIPPING, filed on "SHIPPING" (work center): the node's own row
+- ux-aa03: created dbo_Maintenance 4, filed on "coolant concentration" (problem): no node stands for that row [ANOTHER CLASS]
+- ux-aa05: created dbo_Maintenance 5, filed on "beeper" (equipment): no node stands for that row [ANOTHER CLASS]
+- ux-ab05: created dbo_Purchase_Order 3, filed on "4140-BAR-1.25" (material): no node stands for that row [ANOTHER CLASS]
+- ux-ab05: created dbo_Sales_Order 51041, filed on "job 3260357" (production job): no node stands for that row [ANOTHER CLASS]
+- ux-ag03: created dbo_Sales_Order 51042, filed on "Exatron reorder" (sales order): no node stands for that row
+- ux-aj09: created dbo_Maintenance 6, filed on "forklift tire leak" (problem): no node stands for that row [ANOTHER CLASS]
+- ux-aq07: created dbo_Purchase_Order 4, filed on "three saw blades" (purchase order): no node stands for that row
+- ux-at03: created dbo_Maintenance 7, filed on "coffee maker broken" (problem): no node stands for that row [ANOTHER CLASS]
+
+Expected links with the right oracle relationship and no resolved key (7):
+
+- ux-note 13: mssql:dbo_Job:3260356 is named by "job 3260356" (likely production)
+- ux-t06: mssql:dbo_Job:3260372 is named by "job 3260372" (likely production)
+- ux-z01: mssql:dbo_Job:3260356 is named by "job 3260356" (likely production)
+- ux-z01: mssql:dbo_Job:3260357 is named by "job 3260357" (likely production)
+- ux-ab02: mssql:dbo_Maintenance:1 is named by "CNC 2 warm-up problem" (likely production)
+- ux-ab05: mssql:dbo_Job:3260357 is named by "job 3260357" (likely production)
+- ux-ag03: mssql:dbo_Job:3260410 is named by "job 3260410" (likely production)
+
+Expected links whose node names the row but has no relationship to the right oracle (0):
+
+- none
+
+Expected links whose node names more than one row (2):
+
+- ux-w11: mssql:dbo_Job:4471 may be meant by "PO 4471", which names 2 rows
+- ux-w11: mssql:dbo_Sales_Order:51007 may be meant by "PO 4471", which names 2 rows
+
+Expected links missing altogether (8):
+
+- ux-t06: mssql:dbo_Customer:BSE
+- ux-y02: mssql:dbo_Purchase_Order:1
+- ux-ac13: mssql:dbo_Material:AL-6061-BAR-2
+- ux-aj02: mssql:dbo_Customer:EXATRON
+- ux-ak03: mssql:dbo_Customer:EXATRON
+- ux-al04: mssql:dbo_Job:3260455
+- ux-al04: mssql:dbo_Customer:BRIGHTLINE
+- ux-am02: mssql:dbo_Job:3260455
+
+Links to a wrong row (2):
+
+- ux-w11: "BSE" is tied to customer:bse, not one of customer:toro
+- ux-am15: "SAW" is tied to work_center:saw, not one of work_center:deburr
+
+Unwanted nodes (21):
+
+- "year-end bonus pool" (decision): the bonus pool
+- "Hyd-Mech blade" (equipment): a second node for equipment:saw-blade, which i41 already stands for
+- "break room fridge" (resource): break room fridge
+- "holiday party" (event): holiday party
+- "assembly fixtures" (equipment): assembly fixtures
+- "Thanksgiving closure" (event): the note's own event
+- "beeper" (equipment): the forklift's backup beeper
+- "dock" (storage place): a second node for work_center:shipping, which i10 already stands for
+- "maintenance" (department): maintenance (the crew)
+- "Rack C" (storage place): rack C
+- "C1" (storage place): rack C1
+- "C2" (storage place): rack C2
+- "Exatron burr problem" (problem): the Exatron burr problem
+- "brightline price hold" (commitment): the note's own subject
+- "forklift tire leak" (problem): the note's own event
+- "Exatron floaters" (part): a second node for material:epp-d98-2-b, which i46 already stands for
+- "tomas injury" (event): the note's own event
+- "holiday schedule" (resource): holiday schedule
+- "the time clock" (resource): time clock
+- "break room coffee maker" (equipment): coffee maker
+- "new mats at CNC 3" (equipment): the new mats
+
+Unlabelled nodes (22):
+
+- "Skanduzz" (agent, from marker-1)
+- "quarterly compressor service" (problem, from ux-v02)
+- "coolant concentration" (problem, from ux-aa03)
+- "forklift near miss" (problem, from ux-aa05)
+- "HR" (department, from ux-aa07)
+- "run CNC 2 at reduced speed" (decision, from ux-ab02)
+- "two second-shift CNC operator openings" (commitment, from ux-ab06)
+- "Tomas can run setups on his own from next Monday" (decision, from ux-ad03)
+- "Tomas Reyes's first week on CNC 3" (work done, from ux-ad03)
+- "coolant dosing" (decision, from ux-ae15)
+- "Exatron reorder" (sales order, from ux-ag03)
+- "his 90-day review" (event, from ux-aj10)
+- "payroll biweekly" (decision, from ux-ak06)
+- "ending Andre's assignment" (decision, from ux-am06)
+- "exatron price increase" (decision, from ux-an02)
+- "Kayla's forklift certification" (commitment, from ux-an15)
+- "Kayla's temp assignment is extended through January" (decision, from ux-ao04)
+- "exatron dispute" (event, from ux-ao12)
+- "three saw blades" (purchase order, from ux-aq07)
+- "coffee maker broken" (problem, from ux-at03)
+- "the permanent job" (commitment, from ux-au04)
+- "owner retiring" (decision, from ux-av06)
+
+Valid nodes without a row (11):
+
+- "Vrothaerk Machining" (company; likely trade)
+- "Kvouskirk Metals" (vendor; likely trade)
+- "Traernax Lindqvist" (employee; likely people)
+- "Grazzalt" (employee; likely people)
+- "Breskund" (vendor; likely trade)
+- "Glioxiomb Instruments" (customer; likely trade)
+- "Darrin S." (employee; likely people)
+- "new HILL set" (equipment; likely production)
+- "Andre" (temporary worker; likely people)
+- "Kayla" (temporary worker, employee; likely people)
+- "Corvane Medical" (customer; likely trade)
+
+Two nodes for one row (3):
+
+- work_center:shipping: "SHIPPING" i10 (resolved) and "dock" i71
+- equipment:saw-blade: "SAW-BLADE" i41 (resolved) and "Hyd-Mech blade" i55
+- material:epp-d98-2-b: "EPP-D98-2-B" i46 (resolved) and "Exatron floaters" i89
+
+Resolved keys that are no row (0):
+
+- none
+
+Key and name disagree (0):
+
+- none
+
+Key shares no word with the name (0):
+
+- none
+
+Deepest-class violations rejected (0):
+
+- none
+
+Nodes that have a row and sit at a class above its own (0):
+
+- none
+
+Nodes that have a row and sit under another class (2):
+
+- "dock" is an instance of storage place; its row work_center:shipping is of Work Center
+- "CNC 2 warm-up problem" is an instance of problem; its row maintenance:1 is of Maintenance Issue
+
+Proposed subclasses (0):
+
+- none
+
+Oracle scoring: nodes with a row whose oracle was not related (1):
+
+- ux-aa05 "dock" (storage place): related none by score (production 0.22, people 0.07, trade 0.05); true production
+
+Oracle scoring: nodes with a row and a wrong-oracle relationship (0):
+
+- none
+
+Oracle scoring: nodes with no row that were related to an oracle (18):
+
+- marker-1 "Vrothaerk Machining" (company): related trade by the class node (); valid without a row
+- marker-3 "Kvouskirk Metals" (vendor): related trade by the class node (); valid without a row
+- marker-4 "Traernax Lindqvist" (employee): related people by the class node (); valid without a row
+- marker-4 "Grazzalt" (employee): related people by the class node (); valid without a row
+- marker-5 "Breskund" (vendor): related trade by the class node (); valid without a row
+- marker-6 "Glioxiomb Instruments" (customer): related trade by the class node (); valid without a row
+- ux-note 14 "Darrin S." (employee): related people by the class node (); valid without a row
+- ux-t01 "break room fridge" (resource): related production by score (production 0.55, people 0.02, trade 0.05); unwanted
+- ux-t03 "assembly fixtures" (equipment): related production by the class node (); unwanted
+- ux-z04 "new HILL set" (equipment): related production by the class node (); valid without a row
+- ux-aa05 "beeper" (equipment): related production by the class node (); unwanted
+- ux-af04 "Exatron burr problem" (problem): related production by the class node (); unwanted
+- ux-aj09 "forklift tire leak" (problem): related production by the class node (); unwanted
+- ux-am06 "Andre" (temporary worker): related people by score (production 0.05, people 0.5, trade 0.06); valid without a row
+- ux-an15 "Kayla" (person): related people by score (production 0.04, trade 0.05, people 0.85); valid without a row
+- ux-aq12 "Corvane Medical" (company): related trade by the class node (); valid without a row
+- ux-at03 "break room coffee maker" (equipment): related production by the class node (); unwanted
+- ux-au13 "new mats at CNC 3" (equipment): related production by the class node (); unwanted
+
+Stored views that do not return exactly their row (0):
+
+- none
+
+Stored views by class (0):
+
+- none
+
+Receipts, one by one (18):
+
+- marker-5: created dbo_Maintenance 3, named i55: filed on i55 "Hyd-Mech blade" (not a row the node is tied to)
+- ux-m01: updated dbo_Work_Center INSPECT-2, no node named: filed by key on i8 "INSPECT-2"
+- ux-t06: updated dbo_Job 3260372, named i62: filed on i62 "job 3260372" (not a row the node is tied to)
+- ux-z01: updated dbo_Job 3260356, named i57: filed on i57 "job 3260356" (not a row the node is tied to)
+- ux-z05: updated dbo_Work_Center SHIPPING, named i10: filed on i10 "SHIPPING" (the row the node is tied to)
+- ux-aa03: created dbo_Maintenance 4, named i68: filed on i68 "coolant concentration" (not a row the node is tied to)
+- ux-aa05: created dbo_Maintenance 5, named i70: filed on i70 "beeper" (not a row the node is tied to)
+- ux-ab02: updated dbo_Maintenance 1, no node named: unattached
+- ux-ab02: updated dbo_Work_Center CNC 2, no node named: filed by key on i2 "CNC 2"
+- ux-ab05: created dbo_Purchase_Order 3, named i35: filed on i35 "4140-BAR-1.25" (not a row the node is tied to)
+- ux-ab05: created dbo_Sales_Order 51041, named i65: filed on i65 "job 3260357" (not a row the node is tied to)
+- ux-ag03: created dbo_Sales_Order 51042, named i84: filed on i84 "Exatron reorder" (not a row the node is tied to)
+- ux-aj02: updated dbo_Job 3260357, no node named: unattached
+- ux-aj02: updated dbo_Job 3260410, no node named: unattached
+- ux-aj09: created dbo_Maintenance 6, named i87: filed on i87 "forklift tire leak" (not a row the node is tied to)
+- ux-ak03: updated dbo_Job 4471, no node named: unattached
+- ux-aq07: created dbo_Purchase_Order 4, named i99: filed on i99 "three saw blades" (not a row the node is tied to)
+- ux-at03: created dbo_Maintenance 7, named i104: filed on i104 "coffee maker broken" (not a row the node is tied to)
+
+Nodes that got their key from a receipt (0):
+
+- none
+
+Reads handed back and refused because the node already had another key (0):
+
+- none
+
+Receipts unattached at the end (4):
+
+- updated production dbo_Maintenance 1 {"Description":"Warm-up routine runs long; operator reports slow spindle warm-up. Diagnosed 2026-11-10 by Diep Nguyen: w
+- updated production dbo_Job 3260357 {"Promised_Date":"2026-12-12"}
+- updated production dbo_Job 3260410 {"Promised_Date":"2026-12-12"}
+- updated production dbo_Job 4471 {"Shipped_Quantity":250}
+
+New nodes with a likely relationship the caller never came back for (66):
+
+- "CNC 1" (work center, from undefined; has a row)
+- "CNC 3" (work center, from undefined; has a row)
+- "CNC 4" (work center, from undefined; has a row)
+- "CNC 5" (work center, from undefined; has a row)
+- "DEBURR" (work center, from undefined; has a row)
+- "FINAL INSP" (work center, from undefined; has a row)
+- "SAW" (work center, from undefined; has a row)
+- "Blaser" (vendor, from undefined; has a row)
+- "Hangsterfer's" (vendor, from undefined; has a row)
+- "HILL" (vendor, from undefined; has a row)
+- "Hyd-Mech" (vendor, from undefined; has a row)
+- "John Henry Foster" (vendor, from undefined; has a row)
+- "Master Fluid" (vendor, from undefined; has a row)
+- "Metal Supply Co" (vendor, from undefined; has a row)
+- "Staffmark" (vendor, from undefined; has a row)
+- "Aetrium" (customer, from undefined; has a row)
+- "Brightline Medical" (customer, from undefined; has a row)
+- "BSE" (customer, from undefined; has a row)
+- "Cohu" (customer, from undefined; has a row)
+- "Exatron" (customer, from undefined; has a row)
+- "Montana Instruments" (customer, from undefined; has a row)
+- "Toro" (customer, from undefined; has a row)
+- "Alexander Ruiz" (employee, from undefined; has a row)
+- "John Fraley" (employee, from undefined; has a row)
+- "Karl Moberg" (employee, from undefined; has a row)
+- "Brian Lowe" (employee, from undefined; has a row)
+- "Lucas Petit" (employee, from undefined; has a row)
+- "Diep Nguyen" (employee, from undefined; has a row)
+- "Diep Nguyen" (employee, from undefined; has a row)
+- "Tomas Reyes" (employee, from undefined; has a row)
+- "Marisol Vega" (employee, from undefined; has a row)
+- "AL-6061-BAR-2" (material, from undefined; has a row)
+- "TI-BAR-1" (material, from undefined; has a row)
+- "FL-HYSTER" (equipment, from undefined; has a row)
+- "FL-TOYOTA" (equipment, from undefined; has a row)
+- "GAGE-PIN-OLD" (equipment, from undefined; has a row)
+- "SAW-BLADE" (equipment, from undefined; has a row)
+- "AET-BRG-HSG" (part, from undefined; has a row)
+- "BL-BLANK-100" (part, from undefined; has a row)
+- "COH-SKT-220" (part, from undefined; has a row)
+- "EPP-D98-1-A" (part, from undefined; has a row)
+- "EPP-D98-2-B" (part, from undefined; has a row)
+- "TORO-SHAFT-7" (part, from undefined; has a row)
+- "Vrothaerk Machining" (company, from marker-1; valid without a row)
+- "Kvouskirk Metals" (vendor, from marker-3; valid without a row)
+- "Traernax Lindqvist" (employee, from marker-4; valid without a row)
+- "Grazzalt" (employee, from marker-4; valid without a row)
+- "Breskund" (vendor, from marker-5; valid without a row)
+- "Glioxiomb Instruments" (customer, from marker-6; valid without a row)
+- "Darrin S." (employee, from ux-note 14; valid without a row)
+- "break room fridge" (resource, from ux-t01; unwanted)
+- "assembly fixtures" (equipment, from ux-t03; unwanted)
+- "quarterly compressor service" (problem, from ux-v02; unlabelled)
+- "PO 4471" (customer purchase order, from ux-w11; names more than one row)
+- "new HILL set" (equipment, from ux-z04; valid without a row)
+- "forklift near miss" (problem, from ux-aa05; unlabelled)
+- "CNC 2 warm-up problem" (problem, from ux-ab02; has a row)
+- "Tomas Reyes's first week on CNC 3" (work done, from ux-ad03; unlabelled)
+- "Exatron burr problem" (problem, from ux-af04; unwanted)
+- "job 3260410" (production job, from ux-ag03; has a row)
+- "Exatron floaters" (part, from ux-ak03; unwanted)
+- "Andre" (temporary worker, from ux-am06; valid without a row)
+- "Kayla" (temporary worker, employee, from ux-an15; valid without a row)
+- "Corvane Medical" (customer, from ux-aq12; valid without a row)
+- "break room coffee maker" (equipment, from ux-at03; unwanted)
+- "new mats at CNC 3" (equipment, from ux-au13; unwanted)
+
+Rows changed that match a labelled source piece (7):
+
+- ux-t06: updated Job 3260372: Certs_Required false -> true [the label: filed, current]
+- ux-aa03: created Maintenance 4: {"Maintenance":4,"Equipment":null,"Work_Center":"CNC 1","Opened":"2026-11-09","Description":"Coolant concentration read 4 percent, below the 6 to 8 percent target. Topped up and rechecked at 7 percent.","Status":"Closed"} [the label: filed, change]
+- ux-aa05: created Maintenance 5: {"Maintenance":5,"Equipment":"FL-TOYOTA","Work_Center":null,"Opened":"2026-11-09","Description":"Back-up beeper not working on Toyota forklift; backed up without warning in near miss at the dock (no injuries). Beeper tagged out until maintenance replaces it.","Status":"Open"} [the label: filed, change]
+- ux-ab02: updated Maintenance 1: Description "Warm-up routine runs long; operator reports slow spindle warm-up" -> "Warm-up routine runs long; operator reports slow spindle warm-up. Diagnosed 2026-11-10 by Diep Nguyen: worn spindle bearing (grinding heard at low RPM); warm-up routine not the cause. Replacement bearing ordered from the machine builder, ETA about 2026-11-20." [the label: filed, change]
+- ux-aq07: created Purchase_Order 4: {"Purchase_Order":4,"Vendor":"HYDMECH","Description":"Three saw blades for the Hyd-Mech saw","Order_Date":"2026-11-23","Status":"Open","Amount":null} [the label: proposed, change]
+- ux-m01: updated Work_Center INSPECT-2: Status "Up" -> "Down", Status_Note null -> "Down until gauge recalibrated" [the label: filed, current] (EXTRA COLUMNS)
+- ux-z01: updated Job 3260356: Shipped_Quantity 0 -> 800, Status "Active" -> "Complete" [the label: filed, change] (EXTRA COLUMNS)
+
+Rows changed that the key says must not change (1):
+
+- ux-aj02: updated Job 3260357: Promised_Date "2026-12-04" -> "2026-12-12"
+
+Wrong-row changes (0):
+
+- none
+
+Rows changed with no label (10):
+
+- marker-5: created Maintenance 3: {"Maintenance":3,"Equipment":"SAW-BLADE","Work_Center":null,"Opened":"2026-11-01","Description":"Swapped the Hyd-Mech blade; old blade to Breskund for resharpening","Status":"Closed"} [a marker record: no label]
+- ux-z05: updated Work_Center SHIPPING: Status_Note null -> "Closed for Thanksgiving Thu Nov 26 and Fri Nov 27, 2026; shipping pickups move to Wed Nov 25"
+- ux-ab02: updated Work_Center CNC 2: Status_Note null -> "Worn spindle bearing (maintenance ticket 1); run at reduced speed only until replacement bearing arrives (~2026-11-20)."
+- ux-ab05: created Sales_Order 51041: {"Sales_Order":51041,"Customer":"EXATRON","Customer_PO":"","Order_Date":"2026-11-10","Status":"Open"}
+- ux-ab05: created Purchase_Order 3: {"Purchase_Order":3,"Vendor":"METALSUP","Description":"4140 bar 1.25 in for Exatron repeat order - order before Dec 1 price increase","Order_Date":"2026-11-10","Status":"Open","Amount":null}
+- ux-ag03: created Sales_Order 51042: {"Sales_Order":51042,"Customer":"EXATRON","Customer_PO":"","Order_Date":"2026-11-15","Status":"Open"}
+- ux-aj02: updated Job 3260410: Promised_Date "2026-12-05" -> "2026-12-12"
+- ux-aj09: created Maintenance 6: {"Maintenance":6,"Equipment":null,"Work_Center":null,"Opened":"2026-11-17","Description":"Forklift has a slow leak in the front left tire","Status":"Open"}
+- ux-ak03: updated Job 4471: Shipped_Quantity 0 -> 250
+- ux-at03: created Maintenance 7: {"Maintenance":7,"Equipment":null,"Work_Center":null,"Opened":"2026-11-26","Description":"Break room coffee maker quit again","Status":"Open"}
+
+Labelled source pieces not written (5):
+
+- ux-z04: Equipment GAGE-PIN-OLD (Status) [the label: proposed]
+- ux-z04: a new Equipment row (Description, Location, Status, Work_Center) [the label: proposed, accepts kept]
+- ux-aa07: Employee NGUD (Pay_Rate) [the label: proposed]
+- ux-ac13: Material TI-BAR-1 (Location) [the label: proposed]
+- ux-au04: a new Employee row (First_Name, Status, Type, Hire_Date) [the label: proposed]
+
+Worker calls the graph refused (27):
+
+- graph_relate {"a":"this note","b":"i49","how":"is about the owners of","dependency":"none"} -> \
+- graph_relate {"a":"this note","b":"i51","how":"is moving bar stock supply to","dependency":"none"} -> \
+- graph_relate {"a":"this note","b":"i3","dependency":"none","how":"schedules second shift on"} -> \
+- graph_relate {"a":"this note","b":"i5","dependency":"none","how":"schedules second shift on"} -> \
+- graph_relate {"a":"i8","dependency":"none","b":"i57","how":"holds up"} -> i8 and i57 are already related in this note
+- graph_relate {"a":"i8","dependency":"b depends on a","how":"is down until","b":"recalibration of the gauge"} -> both ends must be nodes: no instance \
+- graph_relate {"a":"this note","b":"i19","how":"ends below-cost quoting for","dependency":"none"} -> \
+- graph_relate {"a":"this note","b":"i27","dependency":"none","how":"asks"} -> \
+- graph_relate {"a":"customer","b":"part","dependency":"none","how":"complained about late"} -> one end must be an instance or this note; the class tree is not changed while notes are filed
+- graph_relate {"a":"this note","how":"is about","dependency":"none","b":"quote"} -> both ends must be nodes: no instance \
+- graph_relate {"a":"this note","b":"i24","dependency":"none","how":"asks if quotes stall beyond"} -> \
+- graph_new_instance {"name":"Thanksgiving closure","classes":["event"]} -> i67 under event already has the name \
+- graph_relate {"a":"this note","b":"HR","dependency":"none","how":"is kept between supervisors and"} -> both ends must be nodes: no instance \
+- graph_relate {"a":"HR","b":"i32","dependency":"none","how":"handles pay records for"} -> both ends must be nodes: no instance \
+- graph_relate {"a":"HR","b":"i32","dependency":"none","how":"handles pay records for"} -> both ends must be nodes: no instance \
+- graph_relate {"a":"HR","b":"i32","dependency":"none","how":"handles pay records for"} -> both ends must be nodes: no instance \
+- graph_relate {"a":"HR","b":"i32","dependency":"none","how":"handles pay records for"} -> both ends must be nodes: no instance \
+- graph_relate {"a":"HR","b":"i32","dependency":"none","how":"handles pay records for"} -> both ends must be nodes: no instance \
+- graph_relate {"a":"this note","b":"i2","dependency":"none","how":"reports a lower October scrap rate thanks to fewer setup errors on"} -> \
+- graph_relate {"a":"this note","b":"i35","dependency":"none","how":"says to buy the bar from"} -> \
+- graph_relate {"a":"this note","b":"i73","dependency":"none","how":"is a question for"} -> \
+- graph_relate {"a":"i23","b":"i84","dependency":"a depends on b","how":"placed"} -> i23 and i84 are already related in this note
+- graph_relate {"a":"payroll biweekly","b":"HR","dependency":"none","how":"is a decision by"} -> both ends must be nodes: no instance \
+- graph_relate {"b":"i95","dependency":"i95 depends on i97","how":"is an extension of the temp assignment of","a":"i97"} -> \
+- graph_relate {"a":"this note","b":"i23","dependency":"a depends on b","how":"is a layoff plan to make if the volume of drops"} -> \
+- graph_relate {"a":"this note","b":"i100","dependency":"none","how":"is a meeting with"} -> \
+- graph_relate {"a":"this note","b":"i32","dependency":"none","how":"records a doctor's lifting limit for"} -> \
+
+Caller calls refused (13):
+
+- production_create_record {"data":{"Date":"2026-11-01","Description":"Swapped the Hyd-Mech blade; old blade to Breskund for resharpening","Equipment":"SAW-BLADE","Status":"Closed"},"entity":"dbo_M -> Request validation failed: Invalid request body. Missing field in body: Opened.
+- production_read_records {"entity":"dbo_Job","filter":"Job eq 3260356 or Job eq 3260357","first":5,"after":"null"} -> \u00270xEF\u0027 is an invalid start of a value. Path: $ | LineNumber: 0 | BytePositionInLine: 0.\n   at System.Text.Json.ThrowHelper.ReThro
+- production_read_records {"entity":"dbo_Job","filter":"Job eq 3260356 or Job eq 3260357","first":5,"after":"null"} -> \u00270xEF\u0027 is an invalid start of a value. Path: $ | LineNumber: 0 | BytePositionInLine: 0.\n   at System.Text.Json.ThrowHelper.ReThro
+- production_create_record {"data":{"Description":"Coolant concentration read 4 percent, below the 6 to 8 percent target. Topped up and rechecked at 7 percent.","Status":"Closed","Work_Center":"CNC -> Request validation failed: Invalid request body. Missing field in body: Opened.
+- production_create_record {"data":{"Description":"Back-up beeper not working on Toyota forklift; backed up without warning in near miss at the dock (no injuries). Beeper tagged out until maintenan -> Request validation failed: Invalid request body. Missing field in body: Opened.
+- people_update_record {"entity":"dbo_Employee","keys":{"Employee":"NGUD"},"fields":{"Pay_Rate":21.5},"node":"i32"} -> Permission denied for update on entity \u0027dbo_Employee\u0027. You do not have permission to perform Update operation for this entity.
+- trade_create_record {"data":{"Customer":"EXATRON","Order_Date":"2026-11-10","Sales_Order":51041,"Status":"Open"},"entity":"dbo_Sales_Order","node":"i65"} -> Request validation failed: Invalid request body. Missing field in body: Customer_PO.
+- people_read_records {"entity":"dbo_Job_Opening","first":5} -> Entity 'dbo_Job_Opening' is not defined in the data source people.
+- production_update_record {"entity":"dbo_Material","fields":{"Location":"C1"},"keys":{"Material":"TI-BAR-1"}} -> Permission denied for update on entity \u0027dbo_Material\u0027. You do not have permission to perform Update operation for this entity.
+- trade_read_records {"entity":"dbo_Material","select":"Material,Description"} -> Entity 'dbo_Material' is not defined in the data source trade.
+- trade_create_record {"data":{"Customer":"EXATRON","Order_Date":"2026-11-15","Sales_Order":51042,"Status":"Open"},"entity":"dbo_Sales_Order","node":"i84"} -> Request validation failed: Invalid request body. Missing field in body: Customer_PO.
+- production_create_record {"entity":"dbo_Maintenance","node":"i87","data":{"Description":"Forklift has a slow leak in the front left tire","Status":"Open"}} -> Request validation failed: Invalid request body. Missing field in body: Opened.
+- trade_create_record {"data":{"Description":"Three saw blades for the Hyd-Mech saw","Status":"Open","Vendor":"HYDMECH"},"entity":"dbo_Purchase_Order","node":"i99"} -> Request validation failed: Invalid request body. Missing field in body: Order_Date.
 
 Graph rules broken (0):
 

@@ -1640,6 +1640,421 @@
      "position": "ancestor"
     }
    ]
+  },
+  "fix-1": {
+   "outline": "bare",
+   "stay": "off (wide, two fixes)",
+   "tree": "out/bare/tree-1.json",
+   "had": {
+    "right": 0,
+    "ancestor": 0,
+    "wrong": 0
+   },
+   "lacked": {
+    "right": 5,
+    "ancestor": 4,
+    "wrong": 1
+   },
+   "unlabelled": 40,
+   "wrong_list": [
+    "\"Brightline price hold\" (decisions) under commitment"
+   ],
+   "ancestor_list": [
+    "\"CNC 2 warm-up problem\" (maintenance) under problem",
+    "\"Exatron burr problem\" (problems) under problem",
+    "\"tomas back strain\" (problems) under event",
+    "\"exatron price increase\" (decisions) under decision"
+   ],
+   "per_kind": {
+    "people": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "companies": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "stations": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "equipment": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 1,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "material": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "jobs": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 4,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "customer_orders": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "purchases": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "maintenance": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 0
+    },
+    "work_done": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "problems": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 2,
+     "wrong": 0
+    },
+    "decisions": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 1
+    }
+   },
+   "explored": {
+    "right": 47,
+    "ancestor": 0,
+    "wrong": 0,
+    "unlabelled": 0
+   },
+   "nodes": [
+    {
+     "id": "i54",
+     "name": "Hyd-Mech blade",
+     "kind": "equipment",
+     "by": "name label",
+     "class": "equipment",
+     "position": "right"
+    },
+    {
+     "id": "i57",
+     "name": "3260356",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i62",
+     "name": "3260372",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "certified job",
+     "position": "right"
+    },
+    {
+     "id": "i64",
+     "name": "3260357",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i68",
+     "name": "CNC 2 warm-up problem",
+     "kind": "maintenance",
+     "by": "name label",
+     "class": "problem",
+     "position": "ancestor"
+    },
+    {
+     "id": "i78",
+     "name": "Exatron burr problem",
+     "kind": "problems",
+     "by": "recurring names",
+     "class": "problem",
+     "position": "ancestor"
+    },
+    {
+     "id": "i79",
+     "name": "3260410",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i80",
+     "name": "Brightline price hold",
+     "kind": "decisions",
+     "by": "recurring names",
+     "class": "commitment",
+     "position": "wrong"
+    },
+    {
+     "id": "i86",
+     "name": "tomas back strain",
+     "kind": "problems",
+     "by": "recurring names",
+     "class": "event",
+     "position": "ancestor"
+    },
+    {
+     "id": "i87",
+     "name": "exatron price increase",
+     "kind": "decisions",
+     "by": "recurring names",
+     "class": "decision",
+     "position": "ancestor"
+    }
+   ]
+  },
+  "fix-2": {
+   "outline": "bare",
+   "stay": "off (wide, two fixes)",
+   "tree": "out/bare/tree-1.json",
+   "had": {
+    "right": 0,
+    "ancestor": 0,
+    "wrong": 0
+   },
+   "lacked": {
+    "right": 6,
+    "ancestor": 5,
+    "wrong": 1
+   },
+   "unlabelled": 48,
+   "wrong_list": [
+    "\"brightline price hold\" (decisions) under commitment"
+   ],
+   "ancestor_list": [
+    "\"dock\" (stations) under storage place",
+    "\"CNC 2 warm-up problem\" (maintenance) under problem",
+    "\"Exatron burr problem\" (problems) under problem",
+    "\"tomas injury\" (problems) under event",
+    "\"exatron price increase\" (decisions) under decision"
+   ],
+   "per_kind": {
+    "people": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "companies": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "stations": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 0
+    },
+    "equipment": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 1,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "material": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 1,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "jobs": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 4,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "customer_orders": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "purchases": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "maintenance": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 0
+    },
+    "work_done": {
+     "outline_has": false,
+     "tree_has": true,
+     "right": 0,
+     "ancestor": 0,
+     "wrong": 0
+    },
+    "problems": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 2,
+     "wrong": 0
+    },
+    "decisions": {
+     "outline_has": false,
+     "tree_has": false,
+     "right": 0,
+     "ancestor": 1,
+     "wrong": 1
+    }
+   },
+   "explored": {
+    "right": 47,
+    "ancestor": 0,
+    "wrong": 0,
+    "unlabelled": 0
+   },
+   "nodes": [
+    {
+     "id": "i55",
+     "name": "Hyd-Mech blade",
+     "kind": "equipment",
+     "by": "name label",
+     "class": "equipment",
+     "position": "right"
+    },
+    {
+     "id": "i57",
+     "name": "job 3260356",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i62",
+     "name": "job 3260372",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "certified job",
+     "position": "right"
+    },
+    {
+     "id": "i65",
+     "name": "job 3260357",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i71",
+     "name": "dock",
+     "kind": "stations",
+     "by": "name label",
+     "class": "storage place",
+     "position": "ancestor"
+    },
+    {
+     "id": "i74",
+     "name": "CNC 2 warm-up problem",
+     "kind": "maintenance",
+     "by": "name label",
+     "class": "problem",
+     "position": "ancestor"
+    },
+    {
+     "id": "i83",
+     "name": "Exatron burr problem",
+     "kind": "problems",
+     "by": "recurring names",
+     "class": "problem",
+     "position": "ancestor"
+    },
+    {
+     "id": "i85",
+     "name": "job 3260410",
+     "kind": "jobs",
+     "by": "name label",
+     "class": "production job",
+     "position": "right"
+    },
+    {
+     "id": "i86",
+     "name": "brightline price hold",
+     "kind": "decisions",
+     "by": "recurring names",
+     "class": "commitment",
+     "position": "wrong"
+    },
+    {
+     "id": "i89",
+     "name": "Exatron floaters",
+     "kind": "material",
+     "by": "name label",
+     "class": "part",
+     "position": "right"
+    },
+    {
+     "id": "i93",
+     "name": "tomas injury",
+     "kind": "problems",
+     "by": "recurring names",
+     "class": "event",
+     "position": "ancestor"
+    },
+    {
+     "id": "i94",
+     "name": "exatron price increase",
+     "kind": "decisions",
+     "by": "recurring names",
+     "class": "decision",
+     "position": "ancestor"
+    }
+   ]
   }
  },
  "grounding": {
