@@ -246,3 +246,76 @@ Per graph: runs/RSCORE3.md.
 **Spend:** $0.62 for part 3 (135.943 → 136.560; cap $1.50). $18.44 left.
 
 **Commits:** 290570a (freeze), plus the results commit.
+
+---
+
+# Part 4: was the agent shown the wider facts it missed?
+
+**Takeaway.**
+- **Both problems are real, and which one dominates depends on the graph.**
+  - On the tight graphs (A), most missed wider facts were never connected: 23 a run, not connected within three connections of the question's direct notes, against 11 shown and not used. That is an insertion problem.
+  - On the generous graphs (B), the largest group is facts the agent was shown and left out: 15 to 17.5 a run, against 10 to 13.5 not connected. That is a retrieval (use) problem.
+  - On the embedding graphs (C) the two are about even: 10 to 15.5 shown and not used, 14.5 to 15 not connected.
+- **Facts that were within reach but never shown are few:** 1.5 to 5.5 a run. So the default neighbourhood returns almost everything that is connected nearby.
+- **Facts reachable only through the systems:** 4.5 to 6.5 a run without the systems; 1.5 to 2 with them, where the agent mostly made the hop.
+- **Why shown facts were left out.** In 9 of the 10 answers I read, the agent judged the fact not relevant to the question and wrote a focused answer. In the tenth it used a neighbouring note on the same matter instead. None was cut short: no answer stopped, and none hit a limit.
+- **Insertion still sets the ceiling.** The share of the 74 wider facts whose note lies within two connections of the direct notes is 0.32 (A), 0.44 (B) and 0.49 (C).
+
+**Method (no model calls, no containers; reach4.mjs):**
+- **Which note holds each fact:** out/fact-notes.json, read by me. A question's direct nodes are the notes that hold its direct facts.
+- **"Shown":** every read call the agent made was replayed against the saved graph. The calls are deterministic: search with the default neighbourhood, open, and read_note. A fact counts as shown when a note holding it appeared in what came back.
+  - Counting a note as shown only when its text came back, not just its id in a connection list, gives the same numbers (runs/REACH4-strict.md).
+  - Source reads were not checked. The facts sit in notes, and no source row holds them.
+- **The four classes:**
+  1. shown and not used;
+  2. within three current connections (no membership edges) of the direct notes but not shown;
+  3. not connected within three;
+  4. not connected, but bridgeable through the systems (out/bridges.json).
+
+| graph | way | wider missed | 1 shown, not used | 2 in reach, not shown | 3 not connected | 4 systems only, hop not made | wider got |
+|---|---|--:|--:|--:|--:|--:|--:|
+| A-1 | default neighbourhood | 43 | 10 | 2 | 24 | 7 | 31 |
+| A-1 | + systems | 31 | 13 | 2 | 15 | 1 | 43 |
+| A-2 | default neighbourhood | 44 | 12 | 4 | 22 | 6 | 30 |
+| A-2 | + systems | 32 | 12 | 2 | 16 | 2 | 42 |
+| B-1 | default neighbourhood | 38 | 14 | 7 | 12 | 5 | 36 |
+| B-1 | + systems | 34 | 19 | 4 | 9 | 2 | 40 |
+| B-2 | default neighbourhood | 41 | 16 | 4 | 15 | 6 | 33 |
+| B-2 | + systems | 35 | 16 | 6 | 11 | 2 | 39 |
+| C-1 | default neighbourhood | 32 | 10 | 1 | 16 | 5 | 42 |
+| C-1 | + systems | 33 | 14 | 0 | 18 | 1 | 41 |
+| C-2 | default neighbourhood | 30 | 10 | 2 | 14 | 4 | 44 |
+| C-2 | + systems | 34 | 17 | 3 | 11 | 3 | 40 |
+
+| arm (mean of two graphs) | way | 1 shown, not used | 2 in reach, not shown | 3 not connected | 4 systems only | wider got | share of the 74 wider facts within two connections of the direct notes |
+|---|---|--:|--:|--:|--:|--:|--:|
+| A | default neighbourhood | 11.0 | 3.0 | 23.0 | 6.5 | 30.5 | 0.32 |
+| A | + systems | 12.5 | 2.0 | 15.5 | 1.5 | 42.5 | 0.32 |
+| B | default neighbourhood | 15.0 | 5.5 | 13.5 | 5.5 | 34.5 | 0.44 |
+| B | + systems | 17.5 | 5.0 | 10.0 | 2.0 | 39.5 | 0.44 |
+| C | default neighbourhood | 10.0 | 1.5 | 15.0 | 4.5 | 43.0 | 0.49 |
+| C | + systems | 15.5 | 1.5 | 14.5 | 2.0 | 40.5 | 0.49 |
+
+The agent got more wider facts than lie within two connections (for example A got 30 or more, against 0.32 × 74 ≈ 24) because it also searches notes by their words, not only walks from the direct notes.
+
+**Ten class 1 answers** (a seeded draw, one per fact; why the fact was left out, my reading):
+
+| graph and way | question | fact left out | why |
+|---|---|---|---|
+| B-1 + systems | o07 CNC 2 | Diep is running CNC 5 | judged not relevant: Diep is mentioned only as the one who heard the bearing |
+| A-1 + systems | o09 HILL invoice | Lucas reported INSPECT-2 down | judged not relevant: the answer gives the gauge history without who reported it |
+| C-1 default | o09 HILL invoice | customers complained about late parts | judged not relevant to an invoice call |
+| A-2 default | o15 Cohu and Aetrium | Exatron's price to 15.10 | judged not relevant: other customers' pricing left out |
+| A-2 + systems | o06 bar stock | three saw blades ordered | judged not relevant to a bar order |
+| B-1 default | o12 Toro rush | inspection backed up | judged not relevant: the answer settles on BSE's certs |
+| B-1 + systems | o07 CNC 2 | inspection backed up | judged not relevant: "CNC 2 … has no jobs queued", so no downstream concern raised |
+| B-1 default | o13 Diep | Saturday overtime is double time | judged not relevant to scheduling Diep |
+| C-2 + systems | o07 CNC 2 | BSE's job needs certs | judged not relevant: no job on CNC 2 |
+| A-2 + systems | o13 Diep | Traernax starts on second shift | something else: it used the openings note (same matter) and named no new hire |
+
+**What this says to work on:**
+- **Insertion, for the tight graphs:** connecting what bears on what. Even generous linking leaves 10 to 15 wider facts a run not connected.
+- **Retrieval, for the generous graphs:** the agent drops shown context it judges not relevant. The fix is in how it is asked to answer (what "fully aware" includes), not in what it is shown.
+- **The systems:** they close most of the bridgeable gap when the agent may read them.
+
+**No spend:** no model calls, no containers. Files: reach4.mjs, out/fact-notes.json (mine), runs/REACH4.md, runs/REACH4-strict.md and their .json.

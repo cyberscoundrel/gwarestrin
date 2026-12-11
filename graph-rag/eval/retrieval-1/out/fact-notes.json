@@ -1,0 +1,21 @@
+{
+ "by": "this agent, part 4: the note(s) holding each fact of out/questions2.json (by fact text), read from the notes; a question's direct nodes are the notes holding its direct facts",
+ "o01": {"d": [["add-02", "ux-aj02"], ["ux-aj02"], ["ux-ak03"]], "w": [["ux-z04"], ["add-14"], ["ux-t22"]]},
+ "o02": {"d": [["ux-m01"], ["ux-note 13"], ["ux-z04"], ["ux-z01"]], "w": [["ux-y02"], ["ux-w05"], ["ux-ab05"], ["add-02", "ux-aj02"]]},
+ "o03": {"d": [["marker-4"], ["marker-4"], ["marker-4"], ["ux-au13"]], "w": [["add-03", "ux-am15"], ["ux-aj10"], ["add-05", "ux-aw10"], ["add-08", "ux-ai06"]]},
+ "o04": {"d": [["ux-ai04"], ["ux-al04"], ["ux-am02"], ["ux-ac13"]], "w": [["add-01", "ux-ad15"], ["ux-ac13"], ["add-04", "marker-3"], ["ux-ab05"]]},
+ "o05": {"d": [["marker-4"], ["ux-ab06"], ["ux-am06"], ["ux-au04"]], "w": [["add-05", "ux-aw10"], ["add-03", "ux-am15"], ["ux-aa14"], ["ux-aq10"], ["add-09", "ux-ak06"], ["add-08", "ux-ai06"]]},
+ "o06": {"d": [["add-04", "marker-3"], ["ux-ab05"]], "w": [["add-01", "ux-ac13", "ux-ad15"], ["ux-ac13"], ["ux-aq07"]]},
+ "o07": {"d": [["ux-ab02"], ["ux-ab02"], ["ux-ab02"], ["ux-aa13"]], "w": [["ux-w11"], ["ux-t06"], ["ux-aq01"], ["ux-note 13"]]},
+ "o08": {"d": [["ux-af04"], ["ux-aq10"]], "w": [["ux-ag03"], ["ux-ab05"], ["ux-ao12"], ["ux-av06"], ["marker-1"], ["ux-an02"]]},
+ "o09": {"d": [["ux-y02"], ["ux-y02"], ["ux-z04"], ["add-14"]], "w": [["ux-m01"], ["ux-m01"], ["ux-t22"], ["ux-m01"]]},
+ "o10": {"d": [["add-08", "ux-ai06"], ["ux-ai06"], ["add-09", "ux-ak06"]], "w": [["ux-aa07"], ["marker-4"], ["ux-w05"], ["marker-2"], ["ux-aa14"]]},
+ "o11": {"d": [["ux-z05"], ["add-07", "ux-z05"]], "w": [["ux-as08"], ["add-10", "ux-t02"], ["add-02", "ux-aj02"], ["ux-aj02"]]},
+ "o12": {"d": [["ux-w11", "add-12"]], "w": [["ux-t06"], ["ux-ab02"], ["ux-note 13", "ux-m01"], ["ux-w05"], ["add-02", "ux-aj02"]]},
+ "o13": {"d": [["ux-aa07"], ["add-05", "ux-aw10"], ["ux-aq01"]], "w": [["marker-4"], ["marker-4"], ["add-08", "ux-ai06"]]},
+ "o14": {"d": [["ux-aa05"], ["ux-aa05"], ["ux-aj09"]], "w": [["ux-an15"], ["ux-am12"], ["add-05", "ux-aw10"]]},
+ "o15": {"d": [["ux-t07"], ["ux-m03"]], "w": [["ux-am02"], ["ux-an02"], ["ux-w14"]]},
+ "o16": {"d": [["ux-am06"], ["ux-ao04"], ["ux-au04"]], "w": [["ux-an15"], ["add-13"], ["ux-ab06"]]},
+ "o17": {"d": [["add-07", "ux-z05"], ["ux-z05"], ["ux-aa14"]], "w": [["ux-ak03", "ux-aj02"], ["ux-t06"], ["ux-z01"], ["ux-w11"]]},
+ "o18": {"d": [["add-10", "ux-t02"], ["marker-2"]], "w": [["add-09", "ux-ak06"], ["ux-au04"], ["add-02", "ux-aj02"], ["add-04", "marker-3"], ["ux-an02"], ["ux-av06"]]}
+}
