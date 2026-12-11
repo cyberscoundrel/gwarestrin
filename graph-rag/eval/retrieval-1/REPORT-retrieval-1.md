@@ -90,8 +90,8 @@ Connections per run:
 | C-1 / C-2 | 6,584 / 138,256; 5,884 / 138,958 | 5/9; 5/8 | 40/486; 27/236 | 1/0; 0/1 |
 
 **Spend:**
-- $4.24 in all (131.438 → 135.674; cap $5.00).
+- $4.25 in all (131.438 → 135.688, read after teardown; cap $5.00).
 - The first run of each arm together cost $2.13, under the $2.60 stop, so all six runs ran.
-- $19.33 left.
+- $19.31 left.
 
 **Commits:** 8ddf2f0 (freeze), plus the results commit.
