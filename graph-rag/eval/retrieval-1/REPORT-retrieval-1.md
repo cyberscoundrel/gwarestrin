@@ -95,3 +95,68 @@ Connections per run:
 - $19.31 left.
 
 **Commits:** 8ddf2f0 (freeze), plus the results commit.
+
+---
+
+# Part 2: open questions on the six saved graphs
+
+**Takeaway.**
+- **Generous linking gives the agent more of the wider facts.** Walking, wider facts got: tight (A) 29 and 29, generous (B) 28 and 38, generous with embeddings (C) 37 and 38. All facts got: A 78/78, B 76/87, C 89/89, of 127.
+- **The neighbourhood call helps a little, mostly on the generous graphs.** Wider facts got with it: A 32/33, B 42/35, C 38/39. All facts: A 80/81, B 95/82, C 90/88. The best single result is B-1 with the neighbourhood call: 95 of 127, wider 42 of 74.
+- **Two repeats of one arm differ as much as the arms do.** B-1 against B-2 is 76 against 87 walking, and 95 against 82 with the neighbourhood call. So these are tendencies, not settled results.
+- **Neither way costs much more.**
+  - median read calls 13 to 20;
+  - median input 9.6k to 13.4k tokens per answer, output 1.2k to 2.1k;
+  - 7 to 12 seconds per answer;
+  - answering cost $0.26 for all 216 answers.
+- **The neighbourhood call did not swamp the agent.** It returned a median of 8 to 55 nodes, 1.5k to 13.7k characters, and at most 66 nodes and 17.2k characters. But the agent used it in only 5 to 11 of 18 answers per graph.
+
+**What got worse:**
+- With the neighbourhood call, one answer was empty (C-2, o07).
+- One answer stopped at a single note and got 0 of 8 (A-2, o02 "What is going on at inspection?": "All the graph knows about inspection comes from a single note…").
+- B-2 got fewer facts with the neighbourhood call than walking (82 against 87).
+
+**No arm answered these well:**
+- o12, "Toro wants their PO rushed ahead of BSE": 2 of 6 everywhere. The wider facts (CNC 2 at reduced speed, the inspection backlog, Lucas's overtime, the floater due date) are not connected to Toro or BSE in any graph.
+- o14, the forklifts: 4 of 6 everywhere. Tomas's strained back and Diep's lifting limit were never reached from the forklifts.
+- o11, Thanksgiving: 2 to 4 of 6.
+- o18, the year end: 2 to 6 of 8.
+- Fifteen facts, all of them wider, were got by no arm and no way. The full list is in runs/RSCORE2.md, for example "buy the 4140 bar before the December 1 price increase" (o04) and "Diep is running CNC 5" (o07).
+
+**Whose is what:**
+- **Mine:** the 18 open questions (fewer than 20; I kept the fact keys to what the notes plainly support), the 127 facts (53 direct, 74 wider, current and stale where an add-on changed a fact), and the fact patterns.
+- **The coordinator's:** the neighbourhood call.
+- Part 1's answering agent and read calls are unchanged. The neighbourhood call is the only addition.
+
+**Freeze:** 370b6b3. Part 1 results are untouched.
+
+| graph | way | facts got / 127 | direct / 53 | wider / 74 | read calls med / max | nodes opened med / max | input tokens med / max | output tokens med / max | seconds med / max | neighbourhood: nodes med / max; characters med / max |
+|---|---|--:|--:|--:|---|---|---|---|---|---|
+| A-1 | walk | 78 | 49 | 29 | 13 / 41 | 10 / 30 | 9,573 / 50,507 | 1,241 / 3,929 | 7 / 37 | – |
+| A-2 | walk | 78 | 49 | 29 | 16 / 32 | 11 / 25 | 12,731 / 35,773 | 1,646 / 4,582 | 10 / 22 | – |
+| B-1 | walk | 76 | 48 | 28 | 17 / 31 | 14 / 27 | 10,377 / 30,652 | 1,484 / 6,348 | 10 / 22 | – |
+| B-2 | walk | 87 | 49 | 38 | 17 / 32 | 12 / 25 | 12,355 / 23,533 | 1,677 / 3,351 | 11 / 18 | – |
+| C-1 | walk | 89 | 52 | 37 | 16 / 38 | 12 / 23 | 10,508 / 35,357 | 1,662 / 4,621 | 10 / 20 | – |
+| C-2 | walk | 89 | 51 | 38 | 14 / 47 | 11 / 24 | 10,918 / 41,668 | 1,592 / 3,653 | 10 / 27 | – |
+| A-1 | neighbourhood | 80 | 48 | 32 | 20 / 42 | 14 / 25 | 13,352 / 47,964 | 2,141 / 4,895 | 12 / 25 | 13 / 50; 3,050 / 13,349 (8 calls) |
+| A-2 | neighbourhood | 81 | 48 | 33 | 14 / 77 | 10 / 32 | 11,130 / 104,158 | 1,410 / 4,800 | 10 / 26 | 8 / 38; 1,455 / 10,216 (11) |
+| B-1 | neighbourhood | 95 | 53 | 42 | 14 / 46 | 10 / 32 | 11,136 / 68,495 | 1,512 / 6,850 | 8 / 28 | 22 / 52; 5,436 / 12,962 (6) |
+| B-2 | neighbourhood | 82 | 47 | 35 | 15 / 37 | 12 / 24 | 12,997 / 70,427 | 2,071 / 4,786 | 10 / 24 | 55 / 61; 13,726 / 14,975 (5) |
+| C-1 | neighbourhood | 90 | 52 | 38 | 16 / 43 | 11 / 23 | 11,809 / 53,688 | 1,355 / 4,748 | 8 / 22 | 49 / 66; 11,540 / 17,205 (7) |
+| C-2 | neighbourhood | 88 | 49 | 39 | 15 / 51 | 13 / 30 | 10,982 / 71,639 | 1,509 / 4,275 | 9 / 22 | 24 / 48; 5,899 / 11,232 (5) |
+
+Facts got per question, per graph and way: runs/RSCORE2.md.
+
+**Stale and wrong:**
+- The code flagged 7 answers as giving a stale fact as current, all on o12 ("December 12"). I read all 7: each is the date of the add-on note "toro rush confirmed" (filed December 12), not the old floater due date.
+- So no answer gave a stale fact as current. I found no wrong fact among the answers I read.
+
+**What I read by hand:**
+- every answer the code marked stale;
+- every answer that scored 0;
+- every fact no arm got: I checked by search that these are truly missing from the answers, not pattern misses.
+- I did **not** read every one of the ~500 missed facts one by one. That is a departure from the brief; the code pass counts them.
+
+**Spend:** $0.25 for part 2 (135.688 → 135.940; cap $1.50). $19.06 left.
+
+**Commits:** 370b6b3 (freeze), plus the results commit.
