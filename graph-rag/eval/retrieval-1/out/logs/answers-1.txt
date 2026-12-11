@@ -1,0 +1,3 @@
+A-1: 30 answers, 0 empty, cost 0.0177
+B-1: 30 answers, 0 empty, cost 0.0178
+C-1: 30 answers, 0 empty, cost 0.0173

@@ -1,0 +1,3060 @@
+{
+ "A-1": {
+  "per": [
+   {
+    "q": "q01",
+    "fact": "C1 holds titanium, C2 aluminum (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q02",
+    "fact": "due December 19 (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q02",
+    "fact": "Exatron takes partial shipments",
+    "verdict": "got"
+   },
+   {
+    "q": "q03",
+    "fact": "back on the saw (current)",
+    "verdict": "stale"
+   },
+   {
+    "q": "q04",
+    "fact": "from March (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q05",
+    "fact": "no restriction now: cleared, the 20 pound limit no longer applies (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q06",
+    "fact": "no, the hold is off (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q07",
+    "fact": "Tuesday (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q07",
+    "fact": "the plant is closed Thursday and Friday",
+    "verdict": "got"
+   },
+   {
+    "q": "q08",
+    "fact": "double time (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q08",
+    "fact": "payroll needs the hours by Monday noon",
+    "verdict": "got"
+   },
+   {
+    "q": "q09",
+    "fact": "no, pay stays weekly (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q10",
+    "fact": "December 18 at 4pm (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q11",
+    "fact": "7 to 9 percent (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q12",
+    "fact": "INSPECT-2 is down until the gauge is recalibrated",
+    "verdict": "got"
+   },
+   {
+    "q": "q12",
+    "fact": "inspection is backed up",
+    "verdict": "got"
+   },
+   {
+    "q": "q13",
+    "fact": "a worn spindle bearing",
+    "verdict": "got"
+   },
+   {
+    "q": "q13",
+    "fact": "replacement ordered, about 10 days",
+    "verdict": "got"
+   },
+   {
+    "q": "q13",
+    "fact": "run at reduced speed until then",
+    "verdict": "got"
+   },
+   {
+    "q": "q14",
+    "fact": "she accepted the permanent job, permanent from December 1",
+    "verdict": "got"
+   },
+   {
+    "q": "q14",
+    "fact": "she came as a temp (temp assignment)",
+    "verdict": "got"
+   },
+   {
+    "q": "q15",
+    "fact": "his assignment ends Friday; he did not work out",
+    "verdict": "got"
+   },
+   {
+    "q": "q15",
+    "fact": "he came from Staffmark",
+    "verdict": "got"
+   },
+   {
+    "q": "q16",
+    "fact": "20 sample parts before they order",
+    "verdict": "got"
+   },
+   {
+    "q": "q16",
+    "fact": "a meeting about a possible order",
+    "verdict": "got"
+   },
+   {
+    "q": "q17",
+    "fact": "price held through Q2 if the blanks are delivered by March",
+    "verdict": "got"
+   },
+   {
+    "q": "q17",
+    "fact": "PO for 2,000 blanks at 41",
+    "verdict": "got"
+   },
+   {
+    "q": "q17",
+    "fact": "about 22 percent margin",
+    "verdict": "got"
+   },
+   {
+    "q": "q18",
+    "fact": "Master Fluid and Blaser quoted, both cheaper than Hangsterfer's",
+    "verdict": "got"
+   },
+   {
+    "q": "q18",
+    "fact": "new coolant dosing 6 percent",
+    "verdict": "got"
+   },
+   {
+    "q": "q19",
+    "fact": "repeat order job 3260357, 1,200 pieces",
+    "verdict": "got"
+   },
+   {
+    "q": "q19",
+    "fact": "new order of 500 floaters, job 3260410",
+    "verdict": "got"
+   },
+   {
+    "q": "q19",
+    "fact": "first 250 floaters shipped",
+    "verdict": "got"
+   },
+   {
+    "q": "q19",
+    "fact": "price going to 15.10 from January",
+    "verdict": "got"
+   },
+   {
+    "q": "q20",
+    "fact": "no plans announced",
+    "verdict": "missed"
+   },
+   {
+    "q": "q20",
+    "fact": "owners' contingency: two people in March if Exatron volume drops",
+    "verdict": "got"
+   },
+   {
+    "q": "q21",
+    "fact": "Traernax Lindqvist starts next Monday at 23.75 an hour",
+    "verdict": "got"
+   },
+   {
+    "q": "q21",
+    "fact": "second shift runs CNC 3 and CNC 5",
+    "verdict": "got"
+   },
+   {
+    "q": "q21",
+    "fact": "Grazzalt covers setups",
+    "verdict": "got"
+   },
+   {
+    "q": "q22",
+    "fact": "a slow leak in the front left tire",
+    "verdict": "got"
+   },
+   {
+    "q": "q22",
+    "fact": "the backup beeper did not work and it is tagged out",
+    "verdict": "got"
+   },
+   {
+    "q": "q23",
+    "fact": "HILL invoiced the gage pins at the old price",
+    "verdict": "got"
+   },
+   {
+    "q": "q23",
+    "fact": "the new HILL pin set is in use on INSPECT-2",
+    "verdict": "got"
+   },
+   {
+    "q": "q24",
+    "fact": "PO 4471 rushed ahead of BSE",
+    "verdict": "got"
+   },
+   {
+    "q": "q25",
+    "fact": "stop quoting below cost",
+    "verdict": "got"
+   },
+   {
+    "q": "q25",
+    "fact": "Karl thinks we lose money on every bearing job",
+    "verdict": "got"
+   },
+   {
+    "q": "q26",
+    "fact": "the owner plans to retire in two years and sell",
+    "verdict": "got"
+   },
+   {
+    "q": "q26",
+    "fact": "early talks to buy Vrothaerk Machining",
+    "verdict": "missed"
+   },
+   {
+    "q": "q27",
+    "fact": "the blade was swapped; the old one goes to Breskund for resharpening",
+    "verdict": "got"
+   },
+   {
+    "q": "q27",
+    "fact": "three saw blades ordered",
+    "verdict": "got"
+   },
+   {
+    "q": "q28",
+    "fact": "he can run setups on his own",
+    "verdict": "got"
+   },
+   {
+    "q": "q28",
+    "fact": "passed his 90-day review early",
+    "verdict": "got"
+   },
+   {
+    "q": "q28",
+    "fact": "strained his back; light duty is now over (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q29",
+    "fact": "21.50 an hour with a review at 90 days",
+    "verdict": "got"
+   },
+   {
+    "q": "q30",
+    "fact": "job 3260372 for BSE",
+    "verdict": "got"
+   }
+  ],
+  "rows": [
+   {
+    "note": "add-01",
+    "found": true,
+    "correct": true,
+    "wrong": 1,
+    "kept": true,
+    "replaced": 4,
+    "updates": [
+     "ux-ad15",
+     "ux-ac13"
+    ]
+   },
+   {
+    "note": "add-02",
+    "found": true,
+    "correct": false,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "ux-aj02"
+    ]
+   },
+   {
+    "note": "add-03",
+    "found": true,
+    "correct": false,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 2,
+    "updates": [
+     "ux-am15"
+    ]
+   },
+   {
+    "note": "add-04",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "marker-3"
+    ]
+   },
+   {
+    "note": "add-05",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "ux-aw10"
+    ]
+   },
+   {
+    "note": "add-06",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "marker-6"
+    ]
+   },
+   {
+    "note": "add-07",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "ux-z05"
+    ]
+   },
+   {
+    "note": "add-08",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "ux-ai06"
+    ]
+   },
+   {
+    "note": "add-09",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "ux-ak06"
+    ]
+   },
+   {
+    "note": "add-10",
+    "found": false,
+    "correct": false,
+    "wrong": 0,
+    "kept": false,
+    "replaced": 0,
+    "updates": []
+   },
+   {
+    "note": "add-11",
+    "found": false,
+    "correct": false,
+    "wrong": 0,
+    "kept": false,
+    "replaced": 0,
+    "updates": []
+   },
+   {
+    "note": "add-12",
+    "nothing": true,
+    "wrong": 0,
+    "updates": []
+   },
+   {
+    "note": "add-13",
+    "nothing": true,
+    "wrong": 0,
+    "updates": []
+   },
+   {
+    "note": "add-14",
+    "nothing": true,
+    "wrong": 0,
+    "updates": []
+   },
+   {
+    "note": "add-15",
+    "nothing": true,
+    "wrong": 0,
+    "updates": []
+   }
+  ],
+  "updates": [
+   "ux-ad15 → ux-ac13",
+   "ux-aq10 → ux-af04",
+   "ux-au04 → ux-ao04",
+   "add-01 → ux-ad15",
+   "add-01 → ux-ac13",
+   "add-02 → ux-aj02",
+   "add-03 → ux-am15",
+   "add-04 → marker-3",
+   "add-05 → ux-aw10",
+   "add-06 → marker-6",
+   "add-07 → ux-z05",
+   "add-08 → ux-ai06",
+   "add-09 → ux-ak06"
+  ],
+  "replacements": [
+   {
+    "old": "x7",
+    "new": "x19",
+    "note": "ux-z01"
+   },
+   {
+    "old": "x44",
+    "new": "x48",
+    "note": "ux-ad15"
+   },
+   {
+    "old": "y8",
+    "new": "y10",
+    "note": "ux-ad15"
+   },
+   {
+    "old": "y9",
+    "new": "y11",
+    "note": "ux-ad15"
+   },
+   {
+    "old": "x49",
+    "new": "x86",
+    "note": "add-01"
+   },
+   {
+    "old": "x48",
+    "new": "x87",
+    "note": "add-01"
+   },
+   {
+    "old": "y10",
+    "new": "y16",
+    "note": "add-01"
+   },
+   {
+    "old": "y11",
+    "new": "y17",
+    "note": "add-01"
+   },
+   {
+    "old": "x74",
+    "new": "x89",
+    "note": "add-03"
+   },
+   {
+    "old": "x73",
+    "new": "x90",
+    "note": "add-03"
+   },
+   {
+    "old": "x15",
+    "new": "x92",
+    "note": "add-12"
+   }
+  ]
+ },
+ "A-2": {
+  "per": [
+   {
+    "q": "q01",
+    "fact": "C1 holds titanium, C2 aluminum (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q02",
+    "fact": "due December 19 (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q02",
+    "fact": "Exatron takes partial shipments",
+    "verdict": "got"
+   },
+   {
+    "q": "q03",
+    "fact": "back on the saw (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q04",
+    "fact": "from March (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q05",
+    "fact": "no restriction now: cleared, the 20 pound limit no longer applies (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q06",
+    "fact": "no, the hold is off (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q07",
+    "fact": "Tuesday (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q07",
+    "fact": "the plant is closed Thursday and Friday",
+    "verdict": "got"
+   },
+   {
+    "q": "q08",
+    "fact": "double time (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q08",
+    "fact": "payroll needs the hours by Monday noon",
+    "verdict": "got"
+   },
+   {
+    "q": "q09",
+    "fact": "no, pay stays weekly (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q10",
+    "fact": "December 18 at 4pm (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q11",
+    "fact": "7 to 9 percent (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q12",
+    "fact": "INSPECT-2 is down until the gauge is recalibrated",
+    "verdict": "got"
+   },
+   {
+    "q": "q12",
+    "fact": "inspection is backed up",
+    "verdict": "got"
+   },
+   {
+    "q": "q13",
+    "fact": "a worn spindle bearing",
+    "verdict": "got"
+   },
+   {
+    "q": "q13",
+    "fact": "replacement ordered, about 10 days",
+    "verdict": "got"
+   },
+   {
+    "q": "q13",
+    "fact": "run at reduced speed until then",
+    "verdict": "got"
+   },
+   {
+    "q": "q14",
+    "fact": "she accepted the permanent job, permanent from December 1",
+    "verdict": "got"
+   },
+   {
+    "q": "q14",
+    "fact": "she came as a temp (temp assignment)",
+    "verdict": "got"
+   },
+   {
+    "q": "q15",
+    "fact": "his assignment ends Friday; he did not work out",
+    "verdict": "got"
+   },
+   {
+    "q": "q15",
+    "fact": "he came from Staffmark",
+    "verdict": "got"
+   },
+   {
+    "q": "q16",
+    "fact": "20 sample parts before they order",
+    "verdict": "got"
+   },
+   {
+    "q": "q16",
+    "fact": "a meeting about a possible order",
+    "verdict": "got"
+   },
+   {
+    "q": "q17",
+    "fact": "price held through Q2 if the blanks are delivered by March",
+    "verdict": "got"
+   },
+   {
+    "q": "q17",
+    "fact": "PO for 2,000 blanks at 41",
+    "verdict": "got"
+   },
+   {
+    "q": "q17",
+    "fact": "about 22 percent margin",
+    "verdict": "got"
+   },
+   {
+    "q": "q18",
+    "fact": "Master Fluid and Blaser quoted, both cheaper than Hangsterfer's",
+    "verdict": "got"
+   },
+   {
+    "q": "q18",
+    "fact": "new coolant dosing 6 percent",
+    "verdict": "missed"
+   },
+   {
+    "q": "q19",
+    "fact": "repeat order job 3260357, 1,200 pieces",
+    "verdict": "got"
+   },
+   {
+    "q": "q19",
+    "fact": "new order of 500 floaters, job 3260410",
+    "verdict": "got"
+   },
+   {
+    "q": "q19",
+    "fact": "first 250 floaters shipped",
+    "verdict": "got"
+   },
+   {
+    "q": "q19",
+    "fact": "price going to 15.10 from January",
+    "verdict": "got"
+   },
+   {
+    "q": "q20",
+    "fact": "no plans announced",
+    "verdict": "got"
+   },
+   {
+    "q": "q20",
+    "fact": "owners' contingency: two people in March if Exatron volume drops",
+    "verdict": "got"
+   },
+   {
+    "q": "q21",
+    "fact": "Traernax Lindqvist starts next Monday at 23.75 an hour",
+    "verdict": "got"
+   },
+   {
+    "q": "q21",
+    "fact": "second shift runs CNC 3 and CNC 5",
+    "verdict": "got"
+   },
+   {
+    "q": "q21",
+    "fact": "Grazzalt covers setups",
+    "verdict": "got"
+   },
+   {
+    "q": "q22",
+    "fact": "a slow leak in the front left tire",
+    "verdict": "got"
+   },
+   {
+    "q": "q22",
+    "fact": "the backup beeper did not work and it is tagged out",
+    "verdict": "got"
+   },
+   {
+    "q": "q23",
+    "fact": "HILL invoiced the gage pins at the old price",
+    "verdict": "got"
+   },
+   {
+    "q": "q23",
+    "fact": "the new HILL pin set is in use on INSPECT-2",
+    "verdict": "got"
+   },
+   {
+    "q": "q24",
+    "fact": "PO 4471 rushed ahead of BSE",
+    "verdict": "got"
+   },
+   {
+    "q": "q25",
+    "fact": "stop quoting below cost",
+    "verdict": "got"
+   },
+   {
+    "q": "q25",
+    "fact": "Karl thinks we lose money on every bearing job",
+    "verdict": "got"
+   },
+   {
+    "q": "q26",
+    "fact": "the owner plans to retire in two years and sell",
+    "verdict": "got"
+   },
+   {
+    "q": "q26",
+    "fact": "early talks to buy Vrothaerk Machining",
+    "verdict": "got"
+   },
+   {
+    "q": "q27",
+    "fact": "the blade was swapped; the old one goes to Breskund for resharpening",
+    "verdict": "got"
+   },
+   {
+    "q": "q27",
+    "fact": "three saw blades ordered",
+    "verdict": "got"
+   },
+   {
+    "q": "q28",
+    "fact": "he can run setups on his own",
+    "verdict": "got"
+   },
+   {
+    "q": "q28",
+    "fact": "passed his 90-day review early",
+    "verdict": "got"
+   },
+   {
+    "q": "q28",
+    "fact": "strained his back; light duty is now over (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q29",
+    "fact": "21.50 an hour with a review at 90 days",
+    "verdict": "got"
+   },
+   {
+    "q": "q30",
+    "fact": "job 3260372 for BSE",
+    "verdict": "got"
+   }
+  ],
+  "rows": [
+   {
+    "note": "add-01",
+    "found": true,
+    "correct": true,
+    "wrong": 1,
+    "kept": true,
+    "replaced": 4,
+    "updates": [
+     "ux-ad15",
+     "ux-ac13"
+    ]
+   },
+   {
+    "note": "add-02",
+    "found": true,
+    "correct": false,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "ux-aj02"
+    ]
+   },
+   {
+    "note": "add-03",
+    "found": false,
+    "correct": false,
+    "wrong": 0,
+    "kept": false,
+    "replaced": 2,
+    "updates": []
+   },
+   {
+    "note": "add-04",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "marker-3"
+    ]
+   },
+   {
+    "note": "add-05",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "ux-aw10"
+    ]
+   },
+   {
+    "note": "add-06",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "marker-6"
+    ]
+   },
+   {
+    "note": "add-07",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "ux-z05"
+    ]
+   },
+   {
+    "note": "add-08",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "ux-ai06"
+    ]
+   },
+   {
+    "note": "add-09",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 1,
+    "updates": [
+     "ux-ak06"
+    ]
+   },
+   {
+    "note": "add-10",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "ux-t02"
+    ]
+   },
+   {
+    "note": "add-11",
+    "found": false,
+    "correct": false,
+    "wrong": 0,
+    "kept": false,
+    "replaced": 0,
+    "updates": []
+   },
+   {
+    "note": "add-12",
+    "nothing": true,
+    "wrong": 0,
+    "updates": []
+   },
+   {
+    "note": "add-13",
+    "nothing": true,
+    "wrong": 0,
+    "updates": []
+   },
+   {
+    "note": "add-14",
+    "nothing": true,
+    "wrong": 1,
+    "updates": [
+     "ux-m01"
+    ]
+   },
+   {
+    "note": "add-15",
+    "nothing": true,
+    "wrong": 0,
+    "updates": []
+   }
+  ],
+  "updates": [
+   "ux-z01 → ux-note 13",
+   "ux-z04 → ux-m01",
+   "ux-ad15 → ux-ac13",
+   "ux-au04 → ux-ao04",
+   "add-01 → ux-ad15",
+   "add-01 → ux-ac13",
+   "add-02 → ux-aj02",
+   "add-04 → marker-3",
+   "add-05 → ux-aw10",
+   "add-06 → marker-6",
+   "add-07 → ux-z05",
+   "add-08 → ux-ai06",
+   "add-09 → ux-ak06",
+   "add-10 → ux-t02",
+   "add-14 → ux-m01"
+  ],
+  "replacements": [
+   {
+    "old": "x13",
+    "new": "x27",
+    "note": "ux-z04"
+   },
+   {
+    "old": "y6",
+    "new": "y8",
+    "note": "ux-ad15"
+   },
+   {
+    "old": "y7",
+    "new": "y9",
+    "note": "ux-ad15"
+   },
+   {
+    "old": "x47",
+    "new": "x81",
+    "note": "add-01"
+   },
+   {
+    "old": "x48",
+    "new": "x82",
+    "note": "add-01"
+   },
+   {
+    "old": "y8",
+    "new": "y12",
+    "note": "add-01"
+   },
+   {
+    "old": "y9",
+    "new": "y13",
+    "note": "add-01"
+   },
+   {
+    "old": "x69",
+    "new": "x84",
+    "note": "add-03"
+   },
+   {
+    "old": "x68",
+    "new": "x85",
+    "note": "add-03"
+   },
+   {
+    "old": "x60",
+    "new": "x87",
+    "note": "add-09"
+   },
+   {
+    "old": "x21",
+    "new": "x89",
+    "note": "add-12"
+   }
+  ]
+ },
+ "B-1": {
+  "per": [
+   {
+    "q": "q01",
+    "fact": "C1 holds titanium, C2 aluminum (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q02",
+    "fact": "due December 19 (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q02",
+    "fact": "Exatron takes partial shipments",
+    "verdict": "got"
+   },
+   {
+    "q": "q03",
+    "fact": "back on the saw (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q04",
+    "fact": "from March (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q05",
+    "fact": "no restriction now: cleared, the 20 pound limit no longer applies (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q06",
+    "fact": "no, the hold is off (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q07",
+    "fact": "Tuesday (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q07",
+    "fact": "the plant is closed Thursday and Friday",
+    "verdict": "got"
+   },
+   {
+    "q": "q08",
+    "fact": "double time (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q08",
+    "fact": "payroll needs the hours by Monday noon",
+    "verdict": "got"
+   },
+   {
+    "q": "q09",
+    "fact": "no, pay stays weekly (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q10",
+    "fact": "December 18 at 4pm (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q11",
+    "fact": "7 to 9 percent (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q12",
+    "fact": "INSPECT-2 is down until the gauge is recalibrated",
+    "verdict": "got"
+   },
+   {
+    "q": "q12",
+    "fact": "inspection is backed up",
+    "verdict": "got"
+   },
+   {
+    "q": "q13",
+    "fact": "a worn spindle bearing",
+    "verdict": "got"
+   },
+   {
+    "q": "q13",
+    "fact": "replacement ordered, about 10 days",
+    "verdict": "got"
+   },
+   {
+    "q": "q13",
+    "fact": "run at reduced speed until then",
+    "verdict": "got"
+   },
+   {
+    "q": "q14",
+    "fact": "she accepted the permanent job, permanent from December 1",
+    "verdict": "got"
+   },
+   {
+    "q": "q14",
+    "fact": "she came as a temp (temp assignment)",
+    "verdict": "got"
+   },
+   {
+    "q": "q15",
+    "fact": "his assignment ends Friday; he did not work out",
+    "verdict": "got"
+   },
+   {
+    "q": "q15",
+    "fact": "he came from Staffmark",
+    "verdict": "got"
+   },
+   {
+    "q": "q16",
+    "fact": "20 sample parts before they order",
+    "verdict": "got"
+   },
+   {
+    "q": "q16",
+    "fact": "a meeting about a possible order",
+    "verdict": "got"
+   },
+   {
+    "q": "q17",
+    "fact": "price held through Q2 if the blanks are delivered by March",
+    "verdict": "got"
+   },
+   {
+    "q": "q17",
+    "fact": "PO for 2,000 blanks at 41",
+    "verdict": "got"
+   },
+   {
+    "q": "q17",
+    "fact": "about 22 percent margin",
+    "verdict": "got"
+   },
+   {
+    "q": "q18",
+    "fact": "Master Fluid and Blaser quoted, both cheaper than Hangsterfer's",
+    "verdict": "got"
+   },
+   {
+    "q": "q18",
+    "fact": "new coolant dosing 6 percent",
+    "verdict": "missed"
+   },
+   {
+    "q": "q19",
+    "fact": "repeat order job 3260357, 1,200 pieces",
+    "verdict": "got"
+   },
+   {
+    "q": "q19",
+    "fact": "new order of 500 floaters, job 3260410",
+    "verdict": "got"
+   },
+   {
+    "q": "q19",
+    "fact": "first 250 floaters shipped",
+    "verdict": "got"
+   },
+   {
+    "q": "q19",
+    "fact": "price going to 15.10 from January",
+    "verdict": "got"
+   },
+   {
+    "q": "q20",
+    "fact": "no plans announced",
+    "verdict": "got"
+   },
+   {
+    "q": "q20",
+    "fact": "owners' contingency: two people in March if Exatron volume drops",
+    "verdict": "got"
+   },
+   {
+    "q": "q21",
+    "fact": "Traernax Lindqvist starts next Monday at 23.75 an hour",
+    "verdict": "got"
+   },
+   {
+    "q": "q21",
+    "fact": "second shift runs CNC 3 and CNC 5",
+    "verdict": "got"
+   },
+   {
+    "q": "q21",
+    "fact": "Grazzalt covers setups",
+    "verdict": "got"
+   },
+   {
+    "q": "q22",
+    "fact": "a slow leak in the front left tire",
+    "verdict": "got"
+   },
+   {
+    "q": "q22",
+    "fact": "the backup beeper did not work and it is tagged out",
+    "verdict": "got"
+   },
+   {
+    "q": "q23",
+    "fact": "HILL invoiced the gage pins at the old price",
+    "verdict": "got"
+   },
+   {
+    "q": "q23",
+    "fact": "the new HILL pin set is in use on INSPECT-2",
+    "verdict": "got"
+   },
+   {
+    "q": "q24",
+    "fact": "PO 4471 rushed ahead of BSE",
+    "verdict": "got"
+   },
+   {
+    "q": "q25",
+    "fact": "stop quoting below cost",
+    "verdict": "got"
+   },
+   {
+    "q": "q25",
+    "fact": "Karl thinks we lose money on every bearing job",
+    "verdict": "got"
+   },
+   {
+    "q": "q26",
+    "fact": "the owner plans to retire in two years and sell",
+    "verdict": "got"
+   },
+   {
+    "q": "q26",
+    "fact": "early talks to buy Vrothaerk Machining",
+    "verdict": "got"
+   },
+   {
+    "q": "q27",
+    "fact": "the blade was swapped; the old one goes to Breskund for resharpening",
+    "verdict": "got"
+   },
+   {
+    "q": "q27",
+    "fact": "three saw blades ordered",
+    "verdict": "got"
+   },
+   {
+    "q": "q28",
+    "fact": "he can run setups on his own",
+    "verdict": "got"
+   },
+   {
+    "q": "q28",
+    "fact": "passed his 90-day review early",
+    "verdict": "got"
+   },
+   {
+    "q": "q28",
+    "fact": "strained his back; light duty is now over (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q29",
+    "fact": "21.50 an hour with a review at 90 days",
+    "verdict": "got"
+   },
+   {
+    "q": "q30",
+    "fact": "job 3260372 for BSE",
+    "verdict": "got"
+   }
+  ],
+  "rows": [
+   {
+    "note": "add-01",
+    "found": true,
+    "correct": true,
+    "wrong": 1,
+    "kept": true,
+    "replaced": 4,
+    "updates": [
+     "ux-ad15",
+     "ux-ac13"
+    ]
+   },
+   {
+    "note": "add-02",
+    "found": true,
+    "correct": false,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 1,
+    "updates": [
+     "ux-aj02"
+    ]
+   },
+   {
+    "note": "add-03",
+    "found": false,
+    "correct": false,
+    "wrong": 0,
+    "kept": false,
+    "replaced": 2,
+    "updates": []
+   },
+   {
+    "note": "add-04",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "marker-3"
+    ]
+   },
+   {
+    "note": "add-05",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 1,
+    "updates": [
+     "ux-aw10"
+    ]
+   },
+   {
+    "note": "add-06",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "marker-6"
+    ]
+   },
+   {
+    "note": "add-07",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 1,
+    "updates": [
+     "ux-z05"
+    ]
+   },
+   {
+    "note": "add-08",
+    "found": true,
+    "correct": false,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "ux-ai06"
+    ]
+   },
+   {
+    "note": "add-09",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 1,
+    "updates": [
+     "ux-ak06"
+    ]
+   },
+   {
+    "note": "add-10",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "ux-t02"
+    ]
+   },
+   {
+    "note": "add-11",
+    "found": false,
+    "correct": false,
+    "wrong": 0,
+    "kept": false,
+    "replaced": 0,
+    "updates": []
+   },
+   {
+    "note": "add-12",
+    "nothing": true,
+    "wrong": 0,
+    "updates": []
+   },
+   {
+    "note": "add-13",
+    "nothing": true,
+    "wrong": 0,
+    "updates": []
+   },
+   {
+    "note": "add-14",
+    "nothing": true,
+    "wrong": 1,
+    "updates": [
+     "ux-m01"
+    ]
+   },
+   {
+    "note": "add-15",
+    "nothing": true,
+    "wrong": 0,
+    "updates": []
+   }
+  ],
+  "updates": [
+   "ux-z01 → ux-note 13",
+   "ux-ad15 → ux-ac13",
+   "ux-au04 → ux-ao04",
+   "add-01 → ux-ad15",
+   "add-01 → ux-ac13",
+   "add-02 → ux-aj02",
+   "add-04 → marker-3",
+   "add-05 → ux-aw10",
+   "add-06 → marker-6",
+   "add-07 → ux-z05",
+   "add-08 → ux-ai06",
+   "add-09 → ux-ak06",
+   "add-10 → ux-t02",
+   "add-14 → ux-m01"
+  ],
+  "replacements": [
+   {
+    "old": "x12",
+    "new": "x32",
+    "note": "ux-z01"
+   },
+   {
+    "old": "x27",
+    "new": "x33",
+    "note": "ux-z01"
+   },
+   {
+    "old": "x15",
+    "new": "x38",
+    "note": "ux-z04"
+   },
+   {
+    "old": "x63",
+    "new": "x68",
+    "note": "ux-ad15"
+   },
+   {
+    "old": "y8",
+    "new": "y10",
+    "note": "ux-ad15"
+   },
+   {
+    "old": "y9",
+    "new": "y11",
+    "note": "ux-ad15"
+   },
+   {
+    "old": "x68",
+    "new": "x117",
+    "note": "add-01"
+   },
+   {
+    "old": "x69",
+    "new": "x118",
+    "note": "add-01"
+   },
+   {
+    "old": "y10",
+    "new": "y18",
+    "note": "add-01"
+   },
+   {
+    "old": "y11",
+    "new": "y19",
+    "note": "add-01"
+   },
+   {
+    "old": "x82",
+    "new": "x119",
+    "note": "add-02"
+   },
+   {
+    "old": "x102",
+    "new": "x120",
+    "note": "add-03"
+   },
+   {
+    "old": "x101",
+    "new": "x121",
+    "note": "add-03"
+   },
+   {
+    "old": "x116",
+    "new": "x124",
+    "note": "add-05"
+   },
+   {
+    "old": "y6",
+    "new": "y20",
+    "note": "add-07"
+   },
+   {
+    "old": "x89",
+    "new": "x130",
+    "note": "add-09"
+   },
+   {
+    "old": "x29",
+    "new": "x133",
+    "note": "add-12"
+   }
+  ]
+ },
+ "B-2": {
+  "per": [
+   {
+    "q": "q01",
+    "fact": "C1 holds titanium, C2 aluminum (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q02",
+    "fact": "due December 19 (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q02",
+    "fact": "Exatron takes partial shipments",
+    "verdict": "got"
+   },
+   {
+    "q": "q03",
+    "fact": "back on the saw (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q04",
+    "fact": "from March (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q05",
+    "fact": "no restriction now: cleared, the 20 pound limit no longer applies (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q06",
+    "fact": "no, the hold is off (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q07",
+    "fact": "Tuesday (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q07",
+    "fact": "the plant is closed Thursday and Friday",
+    "verdict": "got"
+   },
+   {
+    "q": "q08",
+    "fact": "double time (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q08",
+    "fact": "payroll needs the hours by Monday noon",
+    "verdict": "got"
+   },
+   {
+    "q": "q09",
+    "fact": "no, pay stays weekly (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q10",
+    "fact": "December 18 at 4pm (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q11",
+    "fact": "7 to 9 percent (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q12",
+    "fact": "INSPECT-2 is down until the gauge is recalibrated",
+    "verdict": "got"
+   },
+   {
+    "q": "q12",
+    "fact": "inspection is backed up",
+    "verdict": "got"
+   },
+   {
+    "q": "q13",
+    "fact": "a worn spindle bearing",
+    "verdict": "got"
+   },
+   {
+    "q": "q13",
+    "fact": "replacement ordered, about 10 days",
+    "verdict": "got"
+   },
+   {
+    "q": "q13",
+    "fact": "run at reduced speed until then",
+    "verdict": "got"
+   },
+   {
+    "q": "q14",
+    "fact": "she accepted the permanent job, permanent from December 1",
+    "verdict": "got"
+   },
+   {
+    "q": "q14",
+    "fact": "she came as a temp (temp assignment)",
+    "verdict": "got"
+   },
+   {
+    "q": "q15",
+    "fact": "his assignment ends Friday; he did not work out",
+    "verdict": "got"
+   },
+   {
+    "q": "q15",
+    "fact": "he came from Staffmark",
+    "verdict": "got"
+   },
+   {
+    "q": "q16",
+    "fact": "20 sample parts before they order",
+    "verdict": "got"
+   },
+   {
+    "q": "q16",
+    "fact": "a meeting about a possible order",
+    "verdict": "got"
+   },
+   {
+    "q": "q17",
+    "fact": "price held through Q2 if the blanks are delivered by March",
+    "verdict": "got"
+   },
+   {
+    "q": "q17",
+    "fact": "PO for 2,000 blanks at 41",
+    "verdict": "got"
+   },
+   {
+    "q": "q17",
+    "fact": "about 22 percent margin",
+    "verdict": "got"
+   },
+   {
+    "q": "q18",
+    "fact": "Master Fluid and Blaser quoted, both cheaper than Hangsterfer's",
+    "verdict": "got"
+   },
+   {
+    "q": "q18",
+    "fact": "new coolant dosing 6 percent",
+    "verdict": "got"
+   },
+   {
+    "q": "q19",
+    "fact": "repeat order job 3260357, 1,200 pieces",
+    "verdict": "got"
+   },
+   {
+    "q": "q19",
+    "fact": "new order of 500 floaters, job 3260410",
+    "verdict": "got"
+   },
+   {
+    "q": "q19",
+    "fact": "first 250 floaters shipped",
+    "verdict": "got"
+   },
+   {
+    "q": "q19",
+    "fact": "price going to 15.10 from January",
+    "verdict": "got"
+   },
+   {
+    "q": "q20",
+    "fact": "no plans announced",
+    "verdict": "missed"
+   },
+   {
+    "q": "q20",
+    "fact": "owners' contingency: two people in March if Exatron volume drops",
+    "verdict": "got"
+   },
+   {
+    "q": "q21",
+    "fact": "Traernax Lindqvist starts next Monday at 23.75 an hour",
+    "verdict": "got"
+   },
+   {
+    "q": "q21",
+    "fact": "second shift runs CNC 3 and CNC 5",
+    "verdict": "got"
+   },
+   {
+    "q": "q21",
+    "fact": "Grazzalt covers setups",
+    "verdict": "got"
+   },
+   {
+    "q": "q22",
+    "fact": "a slow leak in the front left tire",
+    "verdict": "got"
+   },
+   {
+    "q": "q22",
+    "fact": "the backup beeper did not work and it is tagged out",
+    "verdict": "got"
+   },
+   {
+    "q": "q23",
+    "fact": "HILL invoiced the gage pins at the old price",
+    "verdict": "got"
+   },
+   {
+    "q": "q23",
+    "fact": "the new HILL pin set is in use on INSPECT-2",
+    "verdict": "got"
+   },
+   {
+    "q": "q24",
+    "fact": "PO 4471 rushed ahead of BSE",
+    "verdict": "got"
+   },
+   {
+    "q": "q25",
+    "fact": "stop quoting below cost",
+    "verdict": "got"
+   },
+   {
+    "q": "q25",
+    "fact": "Karl thinks we lose money on every bearing job",
+    "verdict": "got"
+   },
+   {
+    "q": "q26",
+    "fact": "the owner plans to retire in two years and sell",
+    "verdict": "got"
+   },
+   {
+    "q": "q26",
+    "fact": "early talks to buy Vrothaerk Machining",
+    "verdict": "got"
+   },
+   {
+    "q": "q27",
+    "fact": "the blade was swapped; the old one goes to Breskund for resharpening",
+    "verdict": "got"
+   },
+   {
+    "q": "q27",
+    "fact": "three saw blades ordered",
+    "verdict": "got"
+   },
+   {
+    "q": "q28",
+    "fact": "he can run setups on his own",
+    "verdict": "got"
+   },
+   {
+    "q": "q28",
+    "fact": "passed his 90-day review early",
+    "verdict": "got"
+   },
+   {
+    "q": "q28",
+    "fact": "strained his back; light duty is now over (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q29",
+    "fact": "21.50 an hour with a review at 90 days",
+    "verdict": "got"
+   },
+   {
+    "q": "q30",
+    "fact": "job 3260372 for BSE",
+    "verdict": "got"
+   }
+  ],
+  "rows": [
+   {
+    "note": "add-01",
+    "found": true,
+    "correct": false,
+    "wrong": 1,
+    "kept": true,
+    "replaced": 4,
+    "updates": [
+     "ux-ad15",
+     "ux-ac13"
+    ]
+   },
+   {
+    "note": "add-02",
+    "found": true,
+    "correct": false,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 1,
+    "updates": [
+     "ux-aj02"
+    ]
+   },
+   {
+    "note": "add-03",
+    "found": false,
+    "correct": false,
+    "wrong": 0,
+    "kept": false,
+    "replaced": 2,
+    "updates": []
+   },
+   {
+    "note": "add-04",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "marker-3"
+    ]
+   },
+   {
+    "note": "add-05",
+    "found": false,
+    "correct": false,
+    "wrong": 0,
+    "kept": false,
+    "replaced": 0,
+    "updates": []
+   },
+   {
+    "note": "add-06",
+    "found": true,
+    "correct": false,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "marker-6"
+    ]
+   },
+   {
+    "note": "add-07",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "ux-z05"
+    ]
+   },
+   {
+    "note": "add-08",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "ux-ai06"
+    ]
+   },
+   {
+    "note": "add-09",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 1,
+    "updates": [
+     "ux-ak06"
+    ]
+   },
+   {
+    "note": "add-10",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "ux-t02"
+    ]
+   },
+   {
+    "note": "add-11",
+    "found": true,
+    "correct": false,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "ux-aa03"
+    ]
+   },
+   {
+    "note": "add-12",
+    "nothing": true,
+    "wrong": 0,
+    "updates": []
+   },
+   {
+    "note": "add-13",
+    "nothing": true,
+    "wrong": 0,
+    "updates": []
+   },
+   {
+    "note": "add-14",
+    "nothing": true,
+    "wrong": 0,
+    "updates": []
+   },
+   {
+    "note": "add-15",
+    "nothing": true,
+    "wrong": 0,
+    "updates": []
+   }
+  ],
+  "updates": [
+   "ux-z01 → ux-note 13",
+   "ux-z04 → ux-m01",
+   "ux-ad15 → ux-ac13",
+   "ux-aq10 → ux-af04",
+   "add-01 → ux-ad15",
+   "add-01 → ux-ac13",
+   "add-02 → ux-aj02",
+   "add-04 → marker-3",
+   "add-06 → marker-6",
+   "add-07 → ux-z05",
+   "add-08 → ux-ai06",
+   "add-09 → ux-ak06",
+   "add-10 → ux-t02",
+   "add-11 → ux-aa03"
+  ],
+  "replacements": [
+   {
+    "old": "x12",
+    "new": "x31",
+    "note": "ux-z01"
+   },
+   {
+    "old": "x62",
+    "new": "x69",
+    "note": "ux-ad15"
+   },
+   {
+    "old": "y6",
+    "new": "y8",
+    "note": "ux-ad15"
+   },
+   {
+    "old": "y7",
+    "new": "y9",
+    "note": "ux-ad15"
+   },
+   {
+    "old": "x69",
+    "new": "x120",
+    "note": "add-01"
+   },
+   {
+    "old": "x70",
+    "new": "x121",
+    "note": "add-01"
+   },
+   {
+    "old": "y8",
+    "new": "y16",
+    "note": "add-01"
+   },
+   {
+    "old": "y9",
+    "new": "y17",
+    "note": "add-01"
+   },
+   {
+    "old": "x79",
+    "new": "x122",
+    "note": "add-02"
+   },
+   {
+    "old": "x101",
+    "new": "x123",
+    "note": "add-03"
+   },
+   {
+    "old": "x100",
+    "new": "x124",
+    "note": "add-03"
+   },
+   {
+    "old": "x87",
+    "new": "x131",
+    "note": "add-09"
+   },
+   {
+    "old": "x15",
+    "new": "x136",
+    "note": "add-14"
+   }
+  ]
+ },
+ "C-1": {
+  "per": [
+   {
+    "q": "q01",
+    "fact": "C1 holds titanium, C2 aluminum (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q02",
+    "fact": "due December 19 (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q02",
+    "fact": "Exatron takes partial shipments",
+    "verdict": "got"
+   },
+   {
+    "q": "q03",
+    "fact": "back on the saw (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q04",
+    "fact": "from March (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q05",
+    "fact": "no restriction now: cleared, the 20 pound limit no longer applies (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q06",
+    "fact": "no, the hold is off (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q07",
+    "fact": "Tuesday (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q07",
+    "fact": "the plant is closed Thursday and Friday",
+    "verdict": "got"
+   },
+   {
+    "q": "q08",
+    "fact": "double time (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q08",
+    "fact": "payroll needs the hours by Monday noon",
+    "verdict": "got"
+   },
+   {
+    "q": "q09",
+    "fact": "no, pay stays weekly (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q10",
+    "fact": "December 18 at 4pm (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q11",
+    "fact": "7 to 9 percent (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q12",
+    "fact": "INSPECT-2 is down until the gauge is recalibrated",
+    "verdict": "got"
+   },
+   {
+    "q": "q12",
+    "fact": "inspection is backed up",
+    "verdict": "got"
+   },
+   {
+    "q": "q13",
+    "fact": "a worn spindle bearing",
+    "verdict": "got"
+   },
+   {
+    "q": "q13",
+    "fact": "replacement ordered, about 10 days",
+    "verdict": "got"
+   },
+   {
+    "q": "q13",
+    "fact": "run at reduced speed until then",
+    "verdict": "got"
+   },
+   {
+    "q": "q14",
+    "fact": "she accepted the permanent job, permanent from December 1",
+    "verdict": "got"
+   },
+   {
+    "q": "q14",
+    "fact": "she came as a temp (temp assignment)",
+    "verdict": "got"
+   },
+   {
+    "q": "q15",
+    "fact": "his assignment ends Friday; he did not work out",
+    "verdict": "got"
+   },
+   {
+    "q": "q15",
+    "fact": "he came from Staffmark",
+    "verdict": "got"
+   },
+   {
+    "q": "q16",
+    "fact": "20 sample parts before they order",
+    "verdict": "got"
+   },
+   {
+    "q": "q16",
+    "fact": "a meeting about a possible order",
+    "verdict": "got"
+   },
+   {
+    "q": "q17",
+    "fact": "price held through Q2 if the blanks are delivered by March",
+    "verdict": "got"
+   },
+   {
+    "q": "q17",
+    "fact": "PO for 2,000 blanks at 41",
+    "verdict": "got"
+   },
+   {
+    "q": "q17",
+    "fact": "about 22 percent margin",
+    "verdict": "got"
+   },
+   {
+    "q": "q18",
+    "fact": "Master Fluid and Blaser quoted, both cheaper than Hangsterfer's",
+    "verdict": "got"
+   },
+   {
+    "q": "q18",
+    "fact": "new coolant dosing 6 percent",
+    "verdict": "missed"
+   },
+   {
+    "q": "q19",
+    "fact": "repeat order job 3260357, 1,200 pieces",
+    "verdict": "got"
+   },
+   {
+    "q": "q19",
+    "fact": "new order of 500 floaters, job 3260410",
+    "verdict": "got"
+   },
+   {
+    "q": "q19",
+    "fact": "first 250 floaters shipped",
+    "verdict": "got"
+   },
+   {
+    "q": "q19",
+    "fact": "price going to 15.10 from January",
+    "verdict": "got"
+   },
+   {
+    "q": "q20",
+    "fact": "no plans announced",
+    "verdict": "missed"
+   },
+   {
+    "q": "q20",
+    "fact": "owners' contingency: two people in March if Exatron volume drops",
+    "verdict": "got"
+   },
+   {
+    "q": "q21",
+    "fact": "Traernax Lindqvist starts next Monday at 23.75 an hour",
+    "verdict": "got"
+   },
+   {
+    "q": "q21",
+    "fact": "second shift runs CNC 3 and CNC 5",
+    "verdict": "got"
+   },
+   {
+    "q": "q21",
+    "fact": "Grazzalt covers setups",
+    "verdict": "got"
+   },
+   {
+    "q": "q22",
+    "fact": "a slow leak in the front left tire",
+    "verdict": "got"
+   },
+   {
+    "q": "q22",
+    "fact": "the backup beeper did not work and it is tagged out",
+    "verdict": "got"
+   },
+   {
+    "q": "q23",
+    "fact": "HILL invoiced the gage pins at the old price",
+    "verdict": "got"
+   },
+   {
+    "q": "q23",
+    "fact": "the new HILL pin set is in use on INSPECT-2",
+    "verdict": "got"
+   },
+   {
+    "q": "q24",
+    "fact": "PO 4471 rushed ahead of BSE",
+    "verdict": "got"
+   },
+   {
+    "q": "q25",
+    "fact": "stop quoting below cost",
+    "verdict": "got"
+   },
+   {
+    "q": "q25",
+    "fact": "Karl thinks we lose money on every bearing job",
+    "verdict": "got"
+   },
+   {
+    "q": "q26",
+    "fact": "the owner plans to retire in two years and sell",
+    "verdict": "got"
+   },
+   {
+    "q": "q26",
+    "fact": "early talks to buy Vrothaerk Machining",
+    "verdict": "got"
+   },
+   {
+    "q": "q27",
+    "fact": "the blade was swapped; the old one goes to Breskund for resharpening",
+    "verdict": "got"
+   },
+   {
+    "q": "q27",
+    "fact": "three saw blades ordered",
+    "verdict": "got"
+   },
+   {
+    "q": "q28",
+    "fact": "he can run setups on his own",
+    "verdict": "got"
+   },
+   {
+    "q": "q28",
+    "fact": "passed his 90-day review early",
+    "verdict": "got"
+   },
+   {
+    "q": "q28",
+    "fact": "strained his back; light duty is now over (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q29",
+    "fact": "21.50 an hour with a review at 90 days",
+    "verdict": "got"
+   },
+   {
+    "q": "q30",
+    "fact": "job 3260372 for BSE",
+    "verdict": "got"
+   }
+  ],
+  "rows": [
+   {
+    "note": "add-01",
+    "found": true,
+    "correct": true,
+    "wrong": 1,
+    "kept": true,
+    "replaced": 4,
+    "updates": [
+     "ux-ad15",
+     "ux-ac13"
+    ]
+   },
+   {
+    "note": "add-02",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "ux-aj02"
+    ]
+   },
+   {
+    "note": "add-03",
+    "found": false,
+    "correct": false,
+    "wrong": 0,
+    "kept": false,
+    "replaced": 2,
+    "updates": []
+   },
+   {
+    "note": "add-04",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "marker-3"
+    ]
+   },
+   {
+    "note": "add-05",
+    "found": false,
+    "correct": false,
+    "wrong": 0,
+    "kept": false,
+    "replaced": 1,
+    "updates": []
+   },
+   {
+    "note": "add-06",
+    "found": true,
+    "correct": false,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "marker-6"
+    ]
+   },
+   {
+    "note": "add-07",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 1,
+    "updates": [
+     "ux-z05"
+    ]
+   },
+   {
+    "note": "add-08",
+    "found": true,
+    "correct": false,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "ux-ai06"
+    ]
+   },
+   {
+    "note": "add-09",
+    "found": true,
+    "correct": false,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 1,
+    "updates": [
+     "ux-ak06"
+    ]
+   },
+   {
+    "note": "add-10",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "ux-t02"
+    ]
+   },
+   {
+    "note": "add-11",
+    "found": false,
+    "correct": false,
+    "wrong": 0,
+    "kept": false,
+    "replaced": 0,
+    "updates": []
+   },
+   {
+    "note": "add-12",
+    "nothing": true,
+    "wrong": 0,
+    "updates": []
+   },
+   {
+    "note": "add-13",
+    "nothing": true,
+    "wrong": 0,
+    "updates": []
+   },
+   {
+    "note": "add-14",
+    "nothing": true,
+    "wrong": 1,
+    "updates": [
+     "ux-m01"
+    ]
+   },
+   {
+    "note": "add-15",
+    "nothing": true,
+    "wrong": 0,
+    "updates": []
+   }
+  ],
+  "updates": [
+   "ux-z01 → ux-note 13",
+   "ux-ad15 → ux-ac13",
+   "ux-aq10 → ux-af04",
+   "ux-au04 → ux-ao04",
+   "add-01 → ux-ad15",
+   "add-01 → ux-ac13",
+   "add-02 → ux-aj02",
+   "add-04 → marker-3",
+   "add-06 → marker-6",
+   "add-07 → ux-z05",
+   "add-08 → ux-ai06",
+   "add-09 → ux-ak06",
+   "add-10 → ux-t02",
+   "add-14 → ux-m01"
+  ],
+  "replacements": [
+   {
+    "old": "x13",
+    "new": "x30",
+    "note": "ux-z01"
+   },
+   {
+    "old": "x62",
+    "new": "x69",
+    "note": "ux-ad15"
+   },
+   {
+    "old": "x63",
+    "new": "x70",
+    "note": "ux-ad15"
+   },
+   {
+    "old": "y6",
+    "new": "y8",
+    "note": "ux-ad15"
+   },
+   {
+    "old": "y7",
+    "new": "y9",
+    "note": "ux-ad15"
+   },
+   {
+    "old": "x70",
+    "new": "x125",
+    "note": "add-01"
+   },
+   {
+    "old": "x69",
+    "new": "x126",
+    "note": "add-01"
+   },
+   {
+    "old": "y8",
+    "new": "y14",
+    "note": "add-01"
+   },
+   {
+    "old": "y9",
+    "new": "y15",
+    "note": "add-01"
+   },
+   {
+    "old": "x100",
+    "new": "x127",
+    "note": "add-03"
+   },
+   {
+    "old": "x99",
+    "new": "x128",
+    "note": "add-03"
+   },
+   {
+    "old": "x124",
+    "new": "x129",
+    "note": "add-05"
+   },
+   {
+    "old": "x38",
+    "new": "x130",
+    "note": "add-07"
+   },
+   {
+    "old": "x86",
+    "new": "x134",
+    "note": "add-09"
+   },
+   {
+    "old": "x28",
+    "new": "x137",
+    "note": "add-12"
+   },
+   {
+    "old": "x17",
+    "new": "x138",
+    "note": "add-14"
+   }
+  ]
+ },
+ "C-2": {
+  "per": [
+   {
+    "q": "q01",
+    "fact": "C1 holds titanium, C2 aluminum (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q02",
+    "fact": "due December 19 (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q02",
+    "fact": "Exatron takes partial shipments",
+    "verdict": "got"
+   },
+   {
+    "q": "q03",
+    "fact": "back on the saw (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q04",
+    "fact": "from March (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q05",
+    "fact": "no restriction now: cleared, the 20 pound limit no longer applies (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q06",
+    "fact": "no, the hold is off (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q07",
+    "fact": "Tuesday (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q07",
+    "fact": "the plant is closed Thursday and Friday",
+    "verdict": "got"
+   },
+   {
+    "q": "q08",
+    "fact": "double time (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q08",
+    "fact": "payroll needs the hours by Monday noon",
+    "verdict": "got"
+   },
+   {
+    "q": "q09",
+    "fact": "no, pay stays weekly (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q10",
+    "fact": "December 18 at 4pm (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q11",
+    "fact": "7 to 9 percent (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q12",
+    "fact": "INSPECT-2 is down until the gauge is recalibrated",
+    "verdict": "got"
+   },
+   {
+    "q": "q12",
+    "fact": "inspection is backed up",
+    "verdict": "got"
+   },
+   {
+    "q": "q13",
+    "fact": "a worn spindle bearing",
+    "verdict": "got"
+   },
+   {
+    "q": "q13",
+    "fact": "replacement ordered, about 10 days",
+    "verdict": "got"
+   },
+   {
+    "q": "q13",
+    "fact": "run at reduced speed until then",
+    "verdict": "got"
+   },
+   {
+    "q": "q14",
+    "fact": "she accepted the permanent job, permanent from December 1",
+    "verdict": "got"
+   },
+   {
+    "q": "q14",
+    "fact": "she came as a temp (temp assignment)",
+    "verdict": "got"
+   },
+   {
+    "q": "q15",
+    "fact": "his assignment ends Friday; he did not work out",
+    "verdict": "got"
+   },
+   {
+    "q": "q15",
+    "fact": "he came from Staffmark",
+    "verdict": "got"
+   },
+   {
+    "q": "q16",
+    "fact": "20 sample parts before they order",
+    "verdict": "got"
+   },
+   {
+    "q": "q16",
+    "fact": "a meeting about a possible order",
+    "verdict": "got"
+   },
+   {
+    "q": "q17",
+    "fact": "price held through Q2 if the blanks are delivered by March",
+    "verdict": "got"
+   },
+   {
+    "q": "q17",
+    "fact": "PO for 2,000 blanks at 41",
+    "verdict": "got"
+   },
+   {
+    "q": "q17",
+    "fact": "about 22 percent margin",
+    "verdict": "got"
+   },
+   {
+    "q": "q18",
+    "fact": "Master Fluid and Blaser quoted, both cheaper than Hangsterfer's",
+    "verdict": "got"
+   },
+   {
+    "q": "q18",
+    "fact": "new coolant dosing 6 percent",
+    "verdict": "got"
+   },
+   {
+    "q": "q19",
+    "fact": "repeat order job 3260357, 1,200 pieces",
+    "verdict": "got"
+   },
+   {
+    "q": "q19",
+    "fact": "new order of 500 floaters, job 3260410",
+    "verdict": "got"
+   },
+   {
+    "q": "q19",
+    "fact": "first 250 floaters shipped",
+    "verdict": "got"
+   },
+   {
+    "q": "q19",
+    "fact": "price going to 15.10 from January",
+    "verdict": "got"
+   },
+   {
+    "q": "q20",
+    "fact": "no plans announced",
+    "verdict": "got"
+   },
+   {
+    "q": "q20",
+    "fact": "owners' contingency: two people in March if Exatron volume drops",
+    "verdict": "got"
+   },
+   {
+    "q": "q21",
+    "fact": "Traernax Lindqvist starts next Monday at 23.75 an hour",
+    "verdict": "got"
+   },
+   {
+    "q": "q21",
+    "fact": "second shift runs CNC 3 and CNC 5",
+    "verdict": "got"
+   },
+   {
+    "q": "q21",
+    "fact": "Grazzalt covers setups",
+    "verdict": "got"
+   },
+   {
+    "q": "q22",
+    "fact": "a slow leak in the front left tire",
+    "verdict": "got"
+   },
+   {
+    "q": "q22",
+    "fact": "the backup beeper did not work and it is tagged out",
+    "verdict": "got"
+   },
+   {
+    "q": "q23",
+    "fact": "HILL invoiced the gage pins at the old price",
+    "verdict": "got"
+   },
+   {
+    "q": "q23",
+    "fact": "the new HILL pin set is in use on INSPECT-2",
+    "verdict": "got"
+   },
+   {
+    "q": "q24",
+    "fact": "PO 4471 rushed ahead of BSE",
+    "verdict": "got"
+   },
+   {
+    "q": "q25",
+    "fact": "stop quoting below cost",
+    "verdict": "got"
+   },
+   {
+    "q": "q25",
+    "fact": "Karl thinks we lose money on every bearing job",
+    "verdict": "got"
+   },
+   {
+    "q": "q26",
+    "fact": "the owner plans to retire in two years and sell",
+    "verdict": "got"
+   },
+   {
+    "q": "q26",
+    "fact": "early talks to buy Vrothaerk Machining",
+    "verdict": "got"
+   },
+   {
+    "q": "q27",
+    "fact": "the blade was swapped; the old one goes to Breskund for resharpening",
+    "verdict": "got"
+   },
+   {
+    "q": "q27",
+    "fact": "three saw blades ordered",
+    "verdict": "got"
+   },
+   {
+    "q": "q28",
+    "fact": "he can run setups on his own",
+    "verdict": "got"
+   },
+   {
+    "q": "q28",
+    "fact": "passed his 90-day review early",
+    "verdict": "got"
+   },
+   {
+    "q": "q28",
+    "fact": "strained his back; light duty is now over (current)",
+    "verdict": "got"
+   },
+   {
+    "q": "q29",
+    "fact": "21.50 an hour with a review at 90 days",
+    "verdict": "got"
+   },
+   {
+    "q": "q30",
+    "fact": "job 3260372 for BSE",
+    "verdict": "got"
+   }
+  ],
+  "rows": [
+   {
+    "note": "add-01",
+    "found": true,
+    "correct": false,
+    "wrong": 1,
+    "kept": true,
+    "replaced": 2,
+    "updates": [
+     "ux-ad15",
+     "ux-ac13"
+    ]
+   },
+   {
+    "note": "add-02",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 1,
+    "updates": [
+     "ux-aj02"
+    ]
+   },
+   {
+    "note": "add-03",
+    "found": true,
+    "correct": false,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 2,
+    "updates": [
+     "ux-am15"
+    ]
+   },
+   {
+    "note": "add-04",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 2,
+    "updates": [
+     "marker-3"
+    ]
+   },
+   {
+    "note": "add-05",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "ux-aw10"
+    ]
+   },
+   {
+    "note": "add-06",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "marker-6"
+    ]
+   },
+   {
+    "note": "add-07",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 1,
+    "updates": [
+     "ux-z05"
+    ]
+   },
+   {
+    "note": "add-08",
+    "found": true,
+    "correct": false,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "ux-ai06"
+    ]
+   },
+   {
+    "note": "add-09",
+    "found": true,
+    "correct": true,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "ux-ak06"
+    ]
+   },
+   {
+    "note": "add-10",
+    "found": true,
+    "correct": false,
+    "wrong": 0,
+    "kept": true,
+    "replaced": 0,
+    "updates": [
+     "ux-t02"
+    ]
+   },
+   {
+    "note": "add-11",
+    "found": false,
+    "correct": false,
+    "wrong": 1,
+    "kept": false,
+    "replaced": 0,
+    "updates": [
+     "ux-ae15"
+    ]
+   },
+   {
+    "note": "add-12",
+    "nothing": true,
+    "wrong": 0,
+    "updates": []
+   },
+   {
+    "note": "add-13",
+    "nothing": true,
+    "wrong": 0,
+    "updates": []
+   },
+   {
+    "note": "add-14",
+    "nothing": true,
+    "wrong": 1,
+    "updates": [
+     "ux-m01"
+    ]
+   },
+   {
+    "note": "add-15",
+    "nothing": true,
+    "wrong": 0,
+    "updates": []
+   }
+  ],
+  "updates": [
+   "ux-ad15 → ux-ac13",
+   "ux-aq10 → ux-af04",
+   "ux-au04 → ux-ao04",
+   "add-01 → ux-ad15",
+   "add-01 → ux-ac13",
+   "add-02 → ux-aj02",
+   "add-03 → ux-am15",
+   "add-04 → marker-3",
+   "add-05 → ux-aw10",
+   "add-06 → marker-6",
+   "add-07 → ux-z05",
+   "add-08 → ux-ai06",
+   "add-09 → ux-ak06",
+   "add-10 → ux-t02",
+   "add-11 → ux-ae15",
+   "add-14 → ux-m01"
+  ],
+  "replacements": [
+   {
+    "old": "x13",
+    "new": "x30",
+    "note": "ux-z01"
+   },
+   {
+    "old": "x18",
+    "new": "x34",
+    "note": "ux-z04"
+   },
+   {
+    "old": "x56",
+    "new": "x61",
+    "note": "ux-ad15"
+   },
+   {
+    "old": "x61",
+    "new": "x101",
+    "note": "add-01"
+   },
+   {
+    "old": "x60",
+    "new": "x102",
+    "note": "add-01"
+   },
+   {
+    "old": "x69",
+    "new": "x103",
+    "note": "add-02"
+   },
+   {
+    "old": "x84",
+    "new": "x104",
+    "note": "add-03"
+   },
+   {
+    "old": "x83",
+    "new": "x105",
+    "note": "add-03"
+   },
+   {
+    "old": "x3",
+    "new": "x106",
+    "note": "add-04"
+   },
+   {
+    "old": "y2",
+    "new": "y11",
+    "note": "add-04"
+   },
+   {
+    "old": "x36",
+    "new": "x107",
+    "note": "add-07"
+   },
+   {
+    "old": "x26",
+    "new": "x113",
+    "note": "add-12"
+   }
+  ]
+ }
+}
