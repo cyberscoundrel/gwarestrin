@@ -160,3 +160,89 @@ Facts got per question, per graph and way: runs/RSCORE2.md.
 **Spend:** $0.25 for part 2 (135.688 → 135.940; cap $1.50). $19.06 left.
 
 **Commits:** 370b6b3 (freeze), plus the results commit.
+
+---
+
+# Part 3: the neighbourhood by default, and the shop's systems
+
+**Takeaway.**
+- **Returning the neighbourhood with every search is about as good as leaving it to the agent, and cheaper in calls.** Means over the six graphs:
+
+  | way | facts got, of 127 | wider facts, of 74 |
+  |---|--:|--:|
+  | walking (part 2) | 82.8 | 33.2 |
+  | neighbourhood on call (part 2) | 86.0 | 36.5 |
+  | neighbourhood by default | 86.5 | 36.0 |
+
+  By default, the median read calls fell from 13–20 to 5–7.
+- **On the embedding graphs the default neighbourhood did best of the graph-only ways:** C-1 95 and C-2 97 facts, 42 and 44 wider.
+- **Reading the shop's systems as well adds the most:** mean 92.0 facts and 40.8 wider.
+  - Of the 31 wider facts the synthetic DB can bridge, the agent got a mean of 23.0 with the systems, against 19.7 without.
+  - Five of the 15 facts no way got in part 2 are now got only with the systems.
+- **The systems cost about four times the input:** median input 46k to 78k tokens per answer (max 212k), against 11k to 17k; 6 to 8 source reads per answer; 13 to 19 seconds. Answering cost $0.62 for all 216 part 3 answers, $0.46 of it in the systems arm.
+- **The default neighbourhood did not swamp the agent.** A search returned a median of 13 to 28 nodes and 2.2k to 7.6k characters, at most 98 nodes and 26.8k characters.
+
+**What got worse:**
+- With the default neighbourhood, A-2 fell to 76 facts, below its walking score of 78.
+- Two answers scored 0:
+  - A-2 o02 ("What is going on at inspection?") again stopped at the one note that says "inspection"; that graph's word match never reaches the notes that say INSPECT-2 or "inspect-".
+  - B-1 o05: the model wrote tool-call markup into its answer instead of calling the tools ("search_instances消耗text: staffing…"), so the answer is empty of facts.
+- With the systems, the tight graphs (A) gained most (92 and 92, from 78 and 78). The generous ones gained less, and B-1 got slightly fewer facts with the systems than with the neighbourhood on call (93 against 95).
+
+**What came from the systems, and whether it was stated wrongly or over a newer note:**
+- The agent often set the systems against the notes and said which holds. For example: "the production system still shows the older promised date of Dec 5, so don't go by the system alone"; "the note says 1,200 … the system shows 600 … reconcile".
+- I found no statement that read the systems wrongly.
+- I found two answers that stated a system value in place of a note without saying so: A-2 o01 and B-2 o11 give job 3260357 as "600 pieces, promised Dec 4" with no word of the note's 1,200 due mid-December.
+- No answer gave a stale fact as current. The 9 stale flags are all false: 6 are the add-on note's "Dec 12" date, 2 mention the old fact as replaced, and 1 is the Kvouskirk correction.
+
+**The DB as a bridge** (out/bridges.json; my judgement, every cited record checked against the DB: 43 of 43 found):
+- 31 of the 74 wider facts can be reached from the question's subject through a record: a job's routing, a time punch, a purchase order's description, a material's location, a vendor's supplies, or the staff list. 43 cannot.
+- Of the 15 facts no way got in part 2, 3 are bridgeable:
+  - "buy the 4140 bar before the December 1 price increase" (o04);
+  - "inspection has been backed up" (o12, via job 4471's FINAL INSP step);
+  - "Toro wants PO 4471 rushed" (o17).
+
+**Got now, of part 2's 15** (by which way):
+
+| fact | bridgeable | got by |
+|---|---|---|
+| o07 Diep is running CNC 5 | no | default neighbourhood, and with the systems |
+| o11 Exatron takes partial shipments | no | systems |
+| o12 CNC 2 at reduced speed | no | systems |
+| o12 inspection backed up | yes | systems |
+| o15 floater price to 15.10 | no | systems |
+| o17 Toro wants PO 4471 rushed | yes | systems |
+| o18 the owner plans to retire | no | default neighbourhood, and with the systems |
+
+Some facts with no bridge were got with the systems. This is because the agent, reading the systems, searched the graph with the words it found there (job numbers, machines).
+
+**Still reached by nobody** (8 facts), and why:
+- **No bridge in the graph or the DB, though a bridge exists:**
+  - "buy the 4140 bar…" (o04): the vendor row says Metal Supply supplies 4140, but no answer went from Brightline's titanium to the 4140 note.
+- **No connection and no record:**
+  - "three saw blades ordered for the Hyd-Mech" (o06);
+  - "inspection has been backed up" (o07, CNC 2);
+  - "Lucas on Saturday overtime" and "floaters due December 19" (o12, Toro);
+  - "Tomas strained his back" and "Diep's lifting limit was lifted" (o14, forklifts);
+  - "two second-shift operator openings" (o16, Staffmark temps).
+  - These are notes a person would connect by judgement (lifting injuries to forklift safety; openings to temps). No note link, relationship or record makes the connection.
+
+| way, mean over six graphs | facts got / 127 | wider / 74 | bridgeable wider / 31 | read calls (median of medians) | source reads per answer, median | input tokens per answer, median | seconds per answer, median |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| walking (part 2) | 82.8 | 33.2 | 19.7 | 16 | – | 10.7k | 10 |
+| neighbourhood on call (part 2) | 86.0 | 36.5 | 19.8 | 15 | – | 11.5k | 9 |
+| neighbourhood by default | 86.5 | 36.0 | 19.7 | 6 | – | 14.0k | 6.5 |
+| neighbourhood by default + systems | 92.0 | 40.8 | 23.0 | 12.5 | 7 | 59.1k | 13.5 |
+
+Per graph: runs/RSCORE3.md.
+
+**Whose is what:**
+- **The coordinator's:** the two ways and the prompt sentence ("The graph holds what people wrote and the shop's systems hold the records; you may use both.").
+- **Mine:** the bridge judgements and my reading of the answers. I read every answer the code marked stale, both zero-score answers, every fact no way got, and every systems-arm answer that cites a quantity or date from the systems.
+- Questions, facts and patterns are unchanged from 370b6b3, and part 2's prompt is unchanged. The source calls were reads only (describe and read).
+
+**Freeze:** 290570a.
+
+**Spend:** $0.62 for part 3 (135.943 → 136.560; cap $1.50). $18.44 left.
+
+**Commits:** 290570a (freeze), plus the results commit.
