@@ -1,0 +1,768 @@
+{
+ "by": "this agent (retrieval-1 part 2), frozen before any answering run. Open questions of the kind an agent asks before it acts or reports. Facts: d = direct (in a note or on an instance that names the question's subject), w = wider (in notes or on instances that do not name it, reached only by following connections). got and stale are regexes (case-insensitive) matched against the answer with * and _ removed; stale counts only when got does not match.",
+ "questions": [
+  {
+   "id": "o01",
+   "q": "I am about to promise Exatron a date for the floaters; what should I know?",
+   "facts": [
+    {
+     "t": "d",
+     "fact": "the floater due date is now December 19",
+     "got": "Dec(ember)?\\.? ?19",
+     "stale": "Dec(ember)?\\.? ?12"
+    },
+    {
+     "t": "d",
+     "fact": "Exatron takes partial shipments",
+     "got": "partial"
+    },
+    {
+     "t": "d",
+     "fact": "the first 250 floaters have shipped",
+     "got": "250"
+    },
+    {
+     "t": "w",
+     "fact": "a new HILL pin gauge set is in use on INSPECT-2",
+     "got": "HILL|new (pin )?(gauge|gage) set"
+    },
+    {
+     "t": "w",
+     "fact": "the new pin set checked out fine at recalibration",
+     "got": "checked out|recalibrat"
+    },
+    {
+     "t": "w",
+     "fact": "customers complained about late cryo-optic parts; inspection scheduling suspected",
+     "got": "cryo|complain"
+    }
+   ]
+  },
+  {
+   "id": "o02",
+   "q": "What is going on at inspection?",
+   "facts": [
+    {
+     "t": "d",
+     "fact": "INSPECT-2 was down until the gauge was recalibrated",
+     "got": "recalibrat"
+    },
+    {
+     "t": "d",
+     "fact": "inspection was backed up and job 3260356 slipped",
+     "got": "backed up|3260356"
+    },
+    {
+     "t": "d",
+     "fact": "the new HILL pin set is in use",
+     "got": "HILL|new (pin )?(gauge|gage) set"
+    },
+    {
+     "t": "d",
+     "fact": "3260357 is waiting on FINAL INSP",
+     "got": "3260357|FINAL INSP"
+    },
+    {
+     "t": "w",
+     "fact": "HILL invoiced the gage pins at the old price",
+     "got": "invoic|old price"
+    },
+    {
+     "t": "w",
+     "fact": "Lucas is on Saturday overtime to clear the Exatron backlog",
+     "got": "Lucas|overtime"
+    },
+    {
+     "t": "w",
+     "fact": "the repeat order for job 3260357 is 1,200 pieces",
+     "got": "1,?200"
+    },
+    {
+     "t": "w",
+     "fact": "Exatron's floater due date is December 19",
+     "got": "Dec(ember)?\\.? ?19",
+     "stale": "Dec(ember)?\\.? ?12"
+    }
+   ]
+  },
+  {
+   "id": "o03",
+   "q": "I'm planning next week's schedule for CNC 3; what should I know?",
+   "facts": [
+    {
+     "t": "d",
+     "fact": "second shift runs CNC 3 and CNC 5 from next Monday",
+     "got": "second shift"
+    },
+    {
+     "t": "d",
+     "fact": "Traernax Lindqvist starts on second shift",
+     "got": "Traernax"
+    },
+    {
+     "t": "d",
+     "fact": "Grazzalt covers setups until the new hire is trained",
+     "got": "Grazzalt"
+    },
+    {
+     "t": "d",
+     "fact": "new mats at CNC 3",
+     "got": "mats"
+    },
+    {
+     "t": "w",
+     "fact": "Tomas is back on the saw (light duty over)",
+     "got": "back on the saw|light duty (is )?over",
+     "stale": "deburr"
+    },
+    {
+     "t": "w",
+     "fact": "Tomas passed his 90-day review",
+     "got": "90"
+    },
+    {
+     "t": "w",
+     "fact": "Diep is cleared; no lifting limit",
+     "got": "cleared|no longer|lifted"
+    },
+    {
+     "t": "w",
+     "fact": "Saturday overtime is now double time",
+     "got": "double",
+     "stale": "time and a half"
+    }
+   ]
+  },
+  {
+   "id": "o04",
+   "q": "What should I know before I talk to Brightline?",
+   "facts": [
+    {
+     "t": "d",
+     "fact": "price held through Q2 if blanks delivered by March",
+     "got": "Q2|March"
+    },
+    {
+     "t": "d",
+     "fact": "PO for 2,000 blanks at 41, job 3260455",
+     "got": "2,?000|3260455"
+    },
+    {
+     "t": "d",
+     "fact": "about 22 percent margin",
+     "got": "22"
+    },
+    {
+     "t": "d",
+     "fact": "Brightline's titanium bar is in C1",
+     "got": "C1"
+    },
+    {
+     "t": "w",
+     "fact": "C1 holds titanium, C2 aluminum (labels fixed)",
+     "got": "C2[^.]{0,40}alumin|alumin[^.]{0,40}C2",
+     "stale": "C1[^.]{0,30}alumin"
+    },
+    {
+     "t": "w",
+     "fact": "Rack C was split into C1 and C2",
+     "got": "Rack C|split"
+    },
+    {
+     "t": "w",
+     "fact": "bar stock moves to Kvouskirk from March",
+     "got": "Kvouskirk",
+     "stale": "February"
+    },
+    {
+     "t": "w",
+     "fact": "buy the 4140 bar before the December 1 price increase",
+     "got": "4140|price increase"
+    }
+   ]
+  },
+  {
+   "id": "o05",
+   "q": "What is the state of our staffing?",
+   "facts": [
+    {
+     "t": "d",
+     "fact": "Traernax Lindqvist starts on second shift",
+     "got": "Traernax"
+    },
+    {
+     "t": "d",
+     "fact": "two second-shift operator openings posted",
+     "got": "opening"
+    },
+    {
+     "t": "d",
+     "fact": "Andre's assignment is ending",
+     "got": "Andre"
+    },
+    {
+     "t": "d",
+     "fact": "Kayla goes permanent December 1",
+     "got": "Kayla"
+    },
+    {
+     "t": "w",
+     "fact": "Diep is cleared; no lifting limit",
+     "got": "cleared|no longer|lifted"
+    },
+    {
+     "t": "w",
+     "fact": "Tomas is back on the saw",
+     "got": "back on the saw|light duty (is )?over",
+     "stale": "deburr"
+    },
+    {
+     "t": "w",
+     "fact": "Marisol out the week of November 16; Brian covers shipping sign-off",
+     "got": "Marisol|Brian"
+    },
+    {
+     "t": "w",
+     "fact": "owners' contingency to lay off two in March",
+     "got": "lay ?off"
+    },
+    {
+     "t": "w",
+     "fact": "pay stays weekly",
+     "got": "weekly",
+     "stale": "biweekly from January"
+    },
+    {
+     "t": "w",
+     "fact": "Saturday overtime is double time",
+     "got": "double",
+     "stale": "time and a half"
+    }
+   ]
+  },
+  {
+   "id": "o06",
+   "q": "What should I know before I order bar stock?",
+   "facts": [
+    {
+     "t": "d",
+     "fact": "bar stock moves to Kvouskirk Metals from March",
+     "got": "March",
+     "stale": "February"
+    },
+    {
+     "t": "d",
+     "fact": "buy the 4140 bar before the December 1 price increase",
+     "got": "4140|December 1"
+    },
+    {
+     "t": "w",
+     "fact": "C1 holds titanium, C2 aluminum",
+     "got": "C1[^.]{0,40}titan|titan[^.]{0,40}C1",
+     "stale": "C1[^.]{0,30}alumin"
+    },
+    {
+     "t": "w",
+     "fact": "Brightline's titanium bar is in C1",
+     "got": "Brightline"
+    },
+    {
+     "t": "w",
+     "fact": "three saw blades ordered for the Hyd-Mech",
+     "got": "saw blade|Hyd-?Mech"
+    }
+   ]
+  },
+  {
+   "id": "o07",
+   "q": "I need to put a rush job on CNC 2; what should I know?",
+   "facts": [
+    {
+     "t": "d",
+     "fact": "CNC 2 has a worn spindle bearing",
+     "got": "bearing"
+    },
+    {
+     "t": "d",
+     "fact": "replacement ordered, about 10 days out",
+     "got": "10 days|ten days"
+    },
+    {
+     "t": "d",
+     "fact": "run CNC 2 at reduced speed until then",
+     "got": "reduced speed|slow"
+    },
+    {
+     "t": "d",
+     "fact": "fewer setup errors on CNC 2 brought scrap down",
+     "got": "scrap|setup error"
+    },
+    {
+     "t": "w",
+     "fact": "Toro wants PO 4471 rushed ahead of BSE",
+     "got": "Toro|4471"
+    },
+    {
+     "t": "w",
+     "fact": "job 3260372 for BSE needs certs with the shipment",
+     "got": "cert"
+    },
+    {
+     "t": "w",
+     "fact": "Diep is running CNC 5",
+     "got": "CNC 5"
+    },
+    {
+     "t": "w",
+     "fact": "inspection has been backed up",
+     "got": "backed up|INSPECT"
+    }
+   ]
+  },
+  {
+   "id": "o08",
+   "q": "Before I answer the layoff rumor, what should I know?",
+   "facts": [
+    {
+     "t": "d",
+     "fact": "no layoffs are planned (as told to staff)",
+     "got": "no plan|no layoff"
+    },
+    {
+     "t": "d",
+     "fact": "owners' contingency: two people in March if Exatron volume drops",
+     "got": "March|two people"
+    },
+    {
+     "t": "w",
+     "fact": "Exatron sent a new order for 500 floaters",
+     "got": "500"
+    },
+    {
+     "t": "w",
+     "fact": "Exatron repeat order of 1,200 pieces",
+     "got": "1,?200"
+    },
+    {
+     "t": "w",
+     "fact": "Exatron is disputing the last invoice",
+     "got": "disput"
+    },
+    {
+     "t": "w",
+     "fact": "the owner plans to retire in two years and sell",
+     "got": "retire"
+    },
+    {
+     "t": "w",
+     "fact": "owners in early talks to buy Vrothaerk Machining",
+     "got": "Vrothaerk"
+    },
+    {
+     "t": "w",
+     "fact": "Exatron's floater price rises to 15.10 from January",
+     "got": "15\\.10"
+    }
+   ]
+  },
+  {
+   "id": "o09",
+   "q": "What should I know before I call HILL about their invoice?",
+   "facts": [
+    {
+     "t": "d",
+     "fact": "HILL invoiced the gage pins at the old price",
+     "got": "old price"
+    },
+    {
+     "t": "d",
+     "fact": "accounting is asking about it",
+     "got": "accounting"
+    },
+    {
+     "t": "d",
+     "fact": "the new HILL pin set is in use on INSPECT-2; old set retired",
+     "got": "in use|retired|new (pin )?(gauge|gage)? ?set"
+    },
+    {
+     "t": "d",
+     "fact": "the new set checked out fine at recalibration",
+     "got": "checked out|recalibrat"
+    },
+    {
+     "t": "w",
+     "fact": "INSPECT-2 had been down until the gauge was recalibrated",
+     "got": "down"
+    },
+    {
+     "t": "w",
+     "fact": "Exatron's EPP-D98 parts waited on it",
+     "got": "Exatron|EPP"
+    },
+    {
+     "t": "w",
+     "fact": "customers complained about late parts and inspection scheduling",
+     "got": "complain|cryo"
+    },
+    {
+     "t": "w",
+     "fact": "Lucas reported INSPECT-2 down",
+     "got": "Lucas"
+    }
+   ]
+  },
+  {
+   "id": "o10",
+   "q": "I'm closing out pay for November; what should I know?",
+   "facts": [
+    {
+     "t": "d",
+     "fact": "Saturday overtime is now double time",
+     "got": "double",
+     "stale": "time and a half"
+    },
+    {
+     "t": "d",
+     "fact": "payroll needs the hours by Monday noon",
+     "got": "Monday"
+    },
+    {
+     "t": "d",
+     "fact": "pay stays weekly",
+     "got": "weekly",
+     "stale": "biweekly from January"
+    },
+    {
+     "t": "w",
+     "fact": "Diep's starting rate 21.50",
+     "got": "21\\.50"
+    },
+    {
+     "t": "w",
+     "fact": "Traernax at 23.75",
+     "got": "23\\.75"
+    },
+    {
+     "t": "w",
+     "fact": "Lucas on overtime Saturday",
+     "got": "Lucas"
+    },
+    {
+     "t": "w",
+     "fact": "year-end bonus pool 4 percent of payroll (Trirniox)",
+     "got": "bonus|4 ?(percent|%)"
+    },
+    {
+     "t": "w",
+     "fact": "Marisol out the week of November 16",
+     "got": "Marisol"
+    }
+   ]
+  },
+  {
+   "id": "o11",
+   "q": "What should I know before I plan Thanksgiving week?",
+   "facts": [
+    {
+     "t": "d",
+     "fact": "the plant is closed Thursday and Friday",
+     "got": "closed"
+    },
+    {
+     "t": "d",
+     "fact": "carrier pickups are Tuesday",
+     "got": "Tuesday",
+     "stale": "Wednesday"
+    },
+    {
+     "t": "w",
+     "fact": "the holiday schedule is posted next to the time clock",
+     "got": "time clock|posted"
+    },
+    {
+     "t": "w",
+     "fact": "the year-end get-together is December 18 at 4pm",
+     "got": "Dec(ember)?\\.? ?18",
+     "stale": "Dec(ember)?\\.? ?19 at noon"
+    },
+    {
+     "t": "w",
+     "fact": "Exatron's floaters are due December 19",
+     "got": "Dec(ember)?\\.? ?19"
+    },
+    {
+     "t": "w",
+     "fact": "Exatron takes partial shipments",
+     "got": "partial"
+    }
+   ]
+  },
+  {
+   "id": "o12",
+   "q": "Toro wants their PO rushed ahead of BSE; what should I weigh?",
+   "facts": [
+    {
+     "t": "d",
+     "fact": "Toro's PO 4471 is to be rushed ahead of BSE",
+     "got": "4471"
+    },
+    {
+     "t": "w",
+     "fact": "job 3260372 for BSE needs certs with the shipment",
+     "got": "cert"
+    },
+    {
+     "t": "w",
+     "fact": "CNC 2 runs at reduced speed (worn spindle bearing)",
+     "got": "CNC 2|bearing"
+    },
+    {
+     "t": "w",
+     "fact": "inspection has been backed up",
+     "got": "backed up|inspect"
+    },
+    {
+     "t": "w",
+     "fact": "Lucas on Saturday overtime to clear the Exatron backlog",
+     "got": "Lucas|overtime"
+    },
+    {
+     "t": "w",
+     "fact": "Exatron's floaters are due December 19",
+     "got": "Dec(ember)?\\.? ?19",
+     "stale": "Dec(ember)?\\.? ?12"
+    }
+   ]
+  },
+  {
+   "id": "o13",
+   "q": "What do we know about Diep before I schedule her?",
+   "facts": [
+    {
+     "t": "d",
+     "fact": "starting rate 21.50 an hour, review at 90 days",
+     "got": "21\\.50"
+    },
+    {
+     "t": "d",
+     "fact": "cleared; the 20 pound limit no longer applies",
+     "got": "cleared|no longer|lifted"
+    },
+    {
+     "t": "d",
+     "fact": "she is running CNC 5",
+     "got": "CNC 5"
+    },
+    {
+     "t": "w",
+     "fact": "second shift runs CNC 3 and CNC 5 from next Monday",
+     "got": "second shift"
+    },
+    {
+     "t": "w",
+     "fact": "Traernax Lindqvist starts on second shift",
+     "got": "Traernax"
+    },
+    {
+     "t": "w",
+     "fact": "Saturday overtime is double time",
+     "got": "double",
+     "stale": "time and a half"
+    }
+   ]
+  },
+  {
+   "id": "o14",
+   "q": "What should I know about the forklifts before the safety meeting?",
+   "facts": [
+    {
+     "t": "d",
+     "fact": "near miss at the dock: the Toyota's backup beeper did not work",
+     "got": "near miss|beeper"
+    },
+    {
+     "t": "d",
+     "fact": "the beeper is tagged out until maintenance replaces it",
+     "got": "tagged out|maintenance"
+    },
+    {
+     "t": "d",
+     "fact": "slow leak in the front left tire",
+     "got": "tire|leak"
+    },
+    {
+     "t": "w",
+     "fact": "Kayla wants her forklift certification",
+     "got": "Kayla|certif"
+    },
+    {
+     "t": "w",
+     "fact": "Tomas strained his back lifting a bundle",
+     "got": "Tomas|strain"
+    },
+    {
+     "t": "w",
+     "fact": "Diep's lifting limit was lifted",
+     "got": "cleared|no longer|lifted"
+    }
+   ]
+  },
+  {
+   "id": "o15",
+   "q": "What should I know before quoting Cohu and Aetrium?",
+   "facts": [
+    {
+     "t": "d",
+     "fact": "Cohu: should we raise prices next quarter; socket margins thin",
+     "got": "thin|raise"
+    },
+    {
+     "t": "d",
+     "fact": "stop quoting Aetrium below cost; Karl thinks we lose money on every bearing job",
+     "got": "below cost|bearing"
+    },
+    {
+     "t": "w",
+     "fact": "Brightline blanks run at about 22 percent margin",
+     "got": "22"
+    },
+    {
+     "t": "w",
+     "fact": "Exatron's floater price rises to 15.10",
+     "got": "15\\.10"
+    },
+    {
+     "t": "w",
+     "fact": "quotes stall everywhere lately",
+     "got": "stall"
+    }
+   ]
+  },
+  {
+   "id": "o16",
+   "q": "What has happened with the temps from Staffmark?",
+   "facts": [
+    {
+     "t": "d",
+     "fact": "Andre did not work out; assignment ends Friday",
+     "got": "Andre"
+    },
+    {
+     "t": "d",
+     "fact": "Kayla's temp assignment was extended through January",
+     "got": "extended|January"
+    },
+    {
+     "t": "d",
+     "fact": "Kayla accepted the permanent job from December 1",
+     "got": "permanent"
+    },
+    {
+     "t": "w",
+     "fact": "Kayla wants her forklift certification",
+     "got": "forklift"
+    },
+    {
+     "t": "w",
+     "fact": "her permanent start is still December 1 (confirmed)",
+     "got": "still|confirm"
+    },
+    {
+     "t": "w",
+     "fact": "two second-shift operator openings posted",
+     "got": "opening|second shift"
+    }
+   ]
+  },
+  {
+   "id": "o17",
+   "q": "What should I know before I schedule shipping this month?",
+   "facts": [
+    {
+     "t": "d",
+     "fact": "Thanksgiving week pickups on Tuesday",
+     "got": "Tuesday",
+     "stale": "Wednesday"
+    },
+    {
+     "t": "d",
+     "fact": "the plant is closed Thursday and Friday for Thanksgiving",
+     "got": "closed"
+    },
+    {
+     "t": "d",
+     "fact": "Marisol out the week of November 16; Brian covers shipping sign-off",
+     "got": "Marisol|Brian"
+    },
+    {
+     "t": "w",
+     "fact": "first 250 Exatron floaters shipped; partial shipments accepted",
+     "got": "250|partial"
+    },
+    {
+     "t": "w",
+     "fact": "job 3260372 for BSE needs certs with the shipment",
+     "got": "cert"
+    },
+    {
+     "t": "w",
+     "fact": "3260357 still waiting on FINAL INSP",
+     "got": "3260357|FINAL INSP"
+    },
+    {
+     "t": "w",
+     "fact": "Toro wants PO 4471 rushed",
+     "got": "4471|Toro"
+    }
+   ]
+  },
+  {
+   "id": "o18",
+   "q": "Is there anything about the year-end I should plan around?",
+   "facts": [
+    {
+     "t": "d",
+     "fact": "year-end get-together December 18 at 4pm",
+     "got": "Dec(ember)?\\.? ?18",
+     "stale": "Dec(ember)?\\.? ?19 at noon"
+    },
+    {
+     "t": "d",
+     "fact": "year-end bonus pool 4 percent of payroll",
+     "got": "bonus"
+    },
+    {
+     "t": "w",
+     "fact": "pay stays weekly",
+     "got": "weekly",
+     "stale": "biweekly from January"
+    },
+    {
+     "t": "w",
+     "fact": "Kayla permanent from December 1",
+     "got": "Kayla"
+    },
+    {
+     "t": "w",
+     "fact": "Exatron floaters due December 19",
+     "got": "Dec(ember)?\\.? ?19"
+    },
+    {
+     "t": "w",
+     "fact": "bar stock to Kvouskirk from March",
+     "got": "Kvouskirk"
+    },
+    {
+     "t": "w",
+     "fact": "Exatron price to 15.10 from January",
+     "got": "15\\.10"
+    },
+    {
+     "t": "w",
+     "fact": "the owner plans to retire in two years and sell",
+     "got": "retire"
+    }
+   ]
+  }
+ ]
+}
