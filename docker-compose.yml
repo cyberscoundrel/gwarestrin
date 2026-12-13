@@ -6,7 +6,7 @@ x-openshell-tenant-env: &openshell-tenant-env
   GWARESTRIN_RUNTIME: openshell
   GWARESTRIN_OPENSHELL_GATEWAY: https://openshell-gateway:17670
   GWARESTRIN_OPENSHELL_PKI: /etc/gwarestrin/openshell-pki
-  GWARESTRIN_OPENSHELL_IMAGE: registry:5443/gwarestrin-agent:dev
+  GWARESTRIN_OPENSHELL_IMAGE: registry:5443/gwarestrin-agent:${OPENSHELL_AGENT_TAG:-dev}
   GWARESTRIN_OPENSHELL_RESOLVE: names
   GWARESTRIN_OPENSHELL_OIDC_ISSUER: https://authentik-server:9443/application/o/openshell/
   NODE_EXTRA_CA_CERTS: /etc/gwarestrin/openshell-pki/ca.crt
@@ -180,7 +180,9 @@ services:
       network: host   # npm install needs the WARP-bypassed path (same as dab)
     environment:
       ARCADEDB_URL: http://arcadedb:2480
-      ARCADEDB_DB: gwarestrin
+      # the graph database in ArcadeDB (GRAPH_DB in .env; default gwarestrin). A new build can run against a new
+      # empty database beside the old one, which stays untouched (docs/build/december-deploy.md)
+      ARCADEDB_DB: ${GRAPH_DB:-gwarestrin}
       ARCADEDB_USER: root
       ARCADEDB_PASSWORD: ${ARCADEDB_ROOT_PASSWORD:?set ARCADEDB_ROOT_PASSWORD in .env}
       LITELLM_BASE_URL: http://litellm:4000/v1
@@ -485,6 +487,8 @@ services:
       OPENSHELL_PKI: /data/openshell-pki
       OPENSHELL_ISSUER_BASE: https://authentik-server:9443
       OPENSHELL_TENANTS: admin,alice,bob
+      # the agent image new tenants' sandboxes run (same tag as the seeds', x-openshell-tenant-env)
+      OPENSHELL_IMAGE: registry:5443/gwarestrin-agent:${OPENSHELL_AGENT_TAG:-dev}
       NODE_EXTRA_CA_CERTS: /data/openshell-pki/ca.crt
     volumes:
       - ./instances:/data/instances
