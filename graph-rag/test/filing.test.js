@@ -960,10 +960,11 @@ test("I-41: the refiles argument is in the filing tools' schemas only when the i
     return tools;
   };
   const first = schemas(identity);
-  for (const t of ["file_to_source", "hold_piece", "keep_piece"]) assert.ok(!("refiles" in first.get(t)), `${t}: no refiles on a first-time filing`);
+  assert.ok(!first.has("file_to_source"), "December: no source write for a worker");
+  for (const t of ["hold_piece", "keep_piece"]) assert.ok(!("refiles" in first.get(t)), `${t}: no refiles on a first-time filing`);
   assert.ok(first.has("find_rows"));
   const again = schemas({ ...identity, refiling: true });
-  for (const t of ["file_to_source", "hold_piece", "keep_piece"]) assert.ok("refiles" in again.get(t), `${t}: refiles when re-filing`);
+  for (const t of ["hold_piece", "keep_piece"]) assert.ok("refiles" in again.get(t), `${t}: refiles when re-filing`);
 });
 
 test("R16: a Filed write can be undone by a person with authority for its class: the old value back, the entry marked; never by an agent, never over a row that moved", async () => {
