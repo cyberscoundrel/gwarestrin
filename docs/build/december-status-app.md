@@ -86,6 +86,10 @@ Driver scripts (not in the project): `.gwnext/drive.mjs`, `put-notes.sh`, `appro
   Parallel workers duplicated instances (CNC 3 twice; "Forklift" and "Toyota forklift"). alice's own pay notes are
   shown to her as "admins-only" (as in November: she wrote them).
 
+## Final check on the final images (1ef91de, 21:08 UTC)
+A new note by alice ("deburr bench light") was approved, filed by a worker at 20:54:45, and the connecting pass
+visited it after filing had been quiet for 5 minutes (21:08:31): 1 note, 2 connections added.
+
 ## Known broken / limits
 - No class tree beyond the six roots on gwnext: discovery was not run (out of scope tonight), so workers file
   instances under the roots.
