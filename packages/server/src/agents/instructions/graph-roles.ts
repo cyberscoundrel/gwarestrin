@@ -9,8 +9,9 @@ import { HANDLER_INSTRUCTIONS } from "./handler.js";
 import { LIAISON_INSTRUCTIONS } from "./liaison.js";
 import { MASTER_INSTRUCTIONS } from "./master.js";
 import { WORKER_INSTRUCTIONS } from "./worker.js";
+import { CONNECTOR_INSTRUCTIONS } from "./connector.js";
 
-export type GraphRoleKind = "worker" | "liaison" | "master" | "handler";
+export type GraphRoleKind = "worker" | "liaison" | "master" | "handler" | "connector";
 
 export function buildGraphRoleInstructions({
   graph,
@@ -38,7 +39,7 @@ export function buildGraphRoleInstructions({
   if (connections.length) src.push("  Look up what you need directly, with a filter. Never read a whole table.");
   return [
     src.join("\n"),
-    graphRole === "liaison" ? LIAISON_INSTRUCTIONS : graphRole === "master" ? MASTER_INSTRUCTIONS : graphRole === "handler" ? HANDLER_INSTRUCTIONS : WORKER_INSTRUCTIONS,
+    graphRole === "liaison" ? LIAISON_INSTRUCTIONS : graphRole === "master" ? MASTER_INSTRUCTIONS : graphRole === "handler" ? HANDLER_INSTRUCTIONS : graphRole === "connector" ? CONNECTOR_INSTRUCTIONS : WORKER_INSTRUCTIONS,
     ...(profileInstructions?.trim() ? [`The organization's guidance for graph work (from the Graph worker profile)\n\n${profileInstructions.trim()}`] : []),
   ].join("\n\n");
 }

@@ -36,7 +36,7 @@ export function graphTokenFor(
       ? { r: "worker", j: role.job, e: role.entry }
       : role?.kind === "handler"
         ? { r: "handler", j: role.job }
-        : role?.kind === "liaison" || role?.kind === "master"
+        : role?.kind === "liaison" || role?.kind === "master" || role?.kind === "connector"
           ? { r: role.kind }
           : {}),
     iat: Math.floor(now / 1000),

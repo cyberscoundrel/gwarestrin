@@ -58,6 +58,8 @@
     "3": existing?.graphWorker?.levelModels?.["3"] ?? null,
   });
   // at most this many of a level's threads at once ("" = no limit): a model on your own hardware serves a few at a time
+  // the connecting pass (December): on unless switched off
+  let connectPass = $state(existing?.graphWorker?.connectPass?.enabled !== false);
   let levelLimits = $state<Record<"1" | "2" | "3", string>>({
     "1": String(existing?.graphWorker?.levelLimits?.["1"] ?? ""),
     "2": String(existing?.graphWorker?.levelLimits?.["2"] ?? ""),
@@ -205,6 +207,7 @@
                     model: workerModel,
                     levelModels: Object.fromEntries(Object.entries($state.snapshot(levelModels)).filter(([, m]) => m)) as Record<string, { provider: string; modelId: string }>,
                     levelLimits: limitsOf($state.snapshot(levelLimits)),
+                    connectPass: { enabled: connectPass, ...(existing?.graphWorker?.connectPass?.everyMinutes ? { everyMinutes: existing.graphWorker.connectPass.everyMinutes } : {}) },
                   }
                 : null,
             }
@@ -336,6 +339,11 @@
       </div>
       <span class="field-hint">The master gives each worker a level: {LEVELS.map((l) => `${l.label.toLowerCase()} (${l.hint})`).join("; ")}. Only labeled models are offered. Give a model on your own hardware a limit near the number of requests it serves at once: more wait in its queue until they time out. Levels on the same model share the lowest limit.</span>
     </div>
+    <label class="field flex items-center gap-2">
+      <input type="checkbox" bind:checked={connectPass} aria-label="connecting pass" />
+      <span class="field-label">Connecting pass</span>
+      <span class="field-hint">After filing goes quiet (at most hourly), an agent visits each note filed since the last pass and adds connections that are missing between notes, instances and classes. It only adds; Graph worker shows how many it added.</span>
+    </label>
   {/if}
   {#if worker}
     <span class="text-xs text-faint">

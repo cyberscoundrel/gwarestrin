@@ -327,6 +327,8 @@ export async function registerAgentRoutes(app: FastifyInstance, config: ServerCo
             levelLimits: Type.Optional(
               Type.Object(Object.fromEntries(["1", "2", "3"].map((l) => [l, Type.Optional(Type.Integer({ minimum: 1, maximum: 32 }))])), { additionalProperties: false }),
             ),
+            // the connecting pass (December): its switch, and how often at most
+            connectPass: Type.Optional(Type.Object({ enabled: Type.Boolean(), everyMinutes: Type.Optional(Type.Integer({ minimum: 1, maximum: 10080 })) }, { additionalProperties: false })),
           }),
           Type.Null(),
         ]),

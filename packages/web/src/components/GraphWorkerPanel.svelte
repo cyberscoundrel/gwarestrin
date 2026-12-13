@@ -19,6 +19,9 @@
   let questions = $state<WorkerQuestion[]>([]);
   let proposals = $state<WorkerProposal[]>([]);
   let handlers = $state<WorkerHandler[]>([]);
+  // the connecting pass (December): what each pass added
+  let passes = $state<Awaited<ReturnType<typeof api.connectPasses>>>([]);
+  const passAdded = $derived(passes.filter((p) => p.status !== "undone").reduce((n, p) => n + (p.added ?? 0), 0));
   let loadError = $state("");
   let draft = $state<PoolSettings | null>(null);
   let saving = $state(false);
@@ -57,7 +60,7 @@
       }
       status = w;
       draft = w.pool ? { ...w.pool } : null;
-      [threads, questions, proposals, handlers] = await Promise.all([api.workerThreads(), api.workerQuestions(), api.workerProposals(), api.workerHandlers().catch(() => [])]);
+      [threads, questions, proposals, handlers, passes] = await Promise.all([api.workerThreads(), api.workerQuestions(), api.workerProposals(), api.workerHandlers().catch(() => []), api.connectPasses().catch(() => [])]);
     } catch (e) {
       loadError = e instanceof Error ? e.message : String(e);
     }
@@ -73,7 +76,7 @@
       const w = await api.graphWorker();
       // the saved settings stay what the form compares against until the admin saves
       if (w) status = { ...w, ...(status?.pool ? { pool: status.pool } : {}) };
-      [threads, questions, proposals, handlers] = await Promise.all([api.workerThreads(), api.workerQuestions(), api.workerProposals(), api.workerHandlers().catch(() => [])]);
+      [threads, questions, proposals, handlers, passes] = await Promise.all([api.workerThreads(), api.workerQuestions(), api.workerProposals(), api.workerHandlers().catch(() => []), api.connectPasses().catch(() => [])]);
     } catch {
       /* the next refresh tries again */
     }
@@ -204,7 +207,7 @@
         <p class="m-0 text-xs text-faint">
           {status.profile ? `From the ${status.profile} profile` : "No profile runs the graph worker: mark one in its profile's Graph worker section"} ·
           {status.threads?.running ?? 0} working · {status.threads?.waiting ?? 0} waiting on you · {status.threads?.pending ?? 0} queued ·
-          {status.threads?.today ?? 0}{status.pool ? ` of ${status.pool.dailyThreads}` : ""} started today · {status.things} things known{#if filing}<br />Filing log: {filing.filed ?? 0} filed · {filing.proposed ?? 0} proposed · {filing.held ?? 0} held · {filing.kept ?? 0} kept · {filingStatus?.open_requests ?? 0} requests waiting on the orchestrator · {filingStatus?.open_held_questions ?? 0} questions waiting on whoever put records on record{/if}
+          {status.threads?.today ?? 0}{status.pool ? ` of ${status.pool.dailyThreads}` : ""} started today · {status.things} things known{#if filing}<br />Filing log: {filing.filed ?? 0} filed · {filing.proposed ?? 0} proposed · {filing.held ?? 0} held · {filing.kept ?? 0} kept · {filingStatus?.open_requests ?? 0} requests waiting on the orchestrator · {filingStatus?.open_held_questions ?? 0} questions waiting on whoever put records on record{/if}<br />Connecting pass: {passes.length ? `${passAdded} connections added in ${passes.filter((p) => p.status !== "undone").length} pass(es)${passes[0]?.status === "open" ? " · one running now" : ""}; last ${passes[0]?.finished_at ? `finished ${passes[0].finished_at.slice(0, 16).replace("T", " ")}, added ${passes[0].added ?? 0}` : "not finished yet"}` : "no pass yet"} (switch it in the Graph worker profile)
         </p>
 
         {#if outages.length || failingLoops.length || status.awaiting_grading}

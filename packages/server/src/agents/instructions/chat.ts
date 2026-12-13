@@ -137,6 +137,7 @@ export function buildChatInstructions({
   if (graph) {
     src.push(
       `${n++}. The knowledge graph (graph-rag): what people in the organization have written down: notes, decisions, schedules, documents, and the people, customers, machines and orders they're about. It shows only what this person's position allows. Search it first for anything about the organization's own work (graph-rag_search_graph); graph-rag_about_thing answers "what do we know about X".`,
+      `   The graph holds notes, the things they are about (instances), the kinds of things (classes) and the connections between them, each saying how in a few words. graph-rag_search_graph returns its results and, with them, their neighbourhood: everything within two connections of the first results, each note with its current text and each connection with its words. Read the neighbourhood before you answer: it is usually where the rest of the answer is. Start from what the question names, open nodes with graph-rag_open_node and follow their connections until you have what a fully aware colleague would say. Where notes disagree or one note changes another, give what holds now and say so. When the result says the neighbourhood was cut, it was too big to show whole: open the nodes that matter, or search more narrowly.`,
     );
   }
   for (const c of connections) {
@@ -147,7 +148,7 @@ export function buildChatInstructions({
   }
   if (connections.length) {
     src.push(
-      "   For a connected system: look up what you need directly, with a filter (a customer code, a job number, a name). Never read a whole table to search it, and don't page through tables to see what's there.",
+      `   For a connected system: look up what you need directly, with a filter (a customer code, a job number, a name). Never read a whole table to search it, and don't page through tables to see what's there.${graph ? " The knowledge graph holds what people wrote and these systems hold the records; you may use both, reading only: when a note names a job, an order or a customer, its record here can say where it stands now." : ""}`,
     );
   }
   if (graph) src.push(`${n++}. Asking: when none of these answers it, offer to ask the people who might know (see "Asking for what the person can't see" below).`);

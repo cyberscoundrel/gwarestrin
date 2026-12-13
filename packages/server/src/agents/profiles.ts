@@ -103,6 +103,7 @@ export class ProfileStore {
                 model: input.graphWorker.model,
                 ...(input.graphWorker.levelModels && Object.keys(input.graphWorker.levelModels).length ? { levelModels: input.graphWorker.levelModels } : {}),
                 ...(input.graphWorker.levelLimits && Object.keys(input.graphWorker.levelLimits).length ? { levelLimits: input.graphWorker.levelLimits } : {}),
+                ...(input.graphWorker.connectPass ? { connectPass: input.graphWorker.connectPass } : {}),
               },
             }
           : {}

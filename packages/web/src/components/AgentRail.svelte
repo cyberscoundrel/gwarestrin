@@ -53,7 +53,7 @@
    * there stays listed while selected.
    */
   function workerShown(members: import("../lib/stores.svelte.js").AgentListItem[]): import("../lib/stores.svelte.js").AgentListItem[] {
-    const rank = (a: (typeof members)[number]) => (a.graphRole?.kind === "master" ? 0 : a.graphRole?.kind === "handler" ? 1 : 2);
+    const rank = (a: (typeof members)[number]) => (a.graphRole?.kind === "master" ? 0 : a.graphRole?.kind === "handler" ? 1 : a.graphRole?.kind === "connector" ? 2 : 3);
     return members
       .filter((a) => a.graphRole?.kind !== "worker" || a.id === store.selectedId)
       .sort((a, b) => rank(a) - rank(b) || b.createdAt.localeCompare(a.createdAt));

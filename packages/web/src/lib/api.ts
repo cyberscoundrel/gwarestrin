@@ -448,6 +448,13 @@ export const api = {
   async workerHandlers(): Promise<WorkerHandler[]> {
     return (await json<{ handlers: WorkerHandler[] }>(await fetch("/api/graph-worker/handlers"))).handlers;
   },
+  /** the connecting pass's passes, newest first, with how many connections each added (empty when none or not the root) */
+  async connectPasses(): Promise<Array<{ id: string; status: string; started_at: string | null; finished_at: string | null; added: number | null }>> {
+    const r = await fetch("/api/graph-worker/connect-passes");
+    if (!r.ok) return [];
+    const b = (await r.json()) as { passes?: Array<{ id: string; status: string; started_at: string | null; finished_at: string | null; added: number | null }> } | Array<never>;
+    return Array.isArray(b) ? b : (b.passes ?? []);
+  },
   async workerThreads(): Promise<WorkerThread[]> {
     return (await json<{ threads: WorkerThread[] }>(await fetch("/api/graph-worker/threads"))).threads;
   },

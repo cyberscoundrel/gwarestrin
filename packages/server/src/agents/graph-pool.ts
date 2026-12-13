@@ -16,6 +16,8 @@ import type { AgentRecord, GraphRole, WorkerLevel } from "@gwarestrin/shared";
 import { instanceSettings, modelRefusal } from "../instance/settings.js";
 import { scoped } from "../util/log.js";
 import type { AgentManager } from "./manager.js";
+import { McpHttpClient } from "../analyze/mcp-client.js";
+import { graphTokenFor } from "./graph-token.js";
 
 const log = scoped("graph-pool");
 
@@ -47,6 +49,8 @@ export interface ClaimedThread {
 
 interface PoolStatus {
   pool?: { poolSize: number; keepDays: number };
+  /** filing threads by status (pending, running, ...) */
+  threads?: Record<string, number>;
   open_questions?: number;
   open_proposals?: number;
   master?: { on: boolean; halted: boolean; handlers: number; signals: number } | null;
@@ -62,6 +66,7 @@ interface ClaimedHandler {
 /** a thread's agent name: readable in the rail, unique */
 export const threadName = (title: string, job: string): string => `graph · ${title.replace(/\s+/g, " ").trim().slice(0, 48)} · ${job.slice(0, 4)}`;
 export const LIAISON_NAME = "Graph liaison";
+export const CONNECTOR_NAME = "Graph connecting pass";
 export const MASTER_NAME = "Graph orchestrator"; // the role kind stays `master` (NEEDS A RULING F13): only the name people see changes (R7)
 /** a handler's agent name: in the rail, for the operator to open */
 export const handlerName = (title: string, job: string): string => `handler · ${title.replace(/\s+/g, " ").trim().slice(0, 44)} · ${job.slice(0, 4)}`;
@@ -75,6 +80,20 @@ const CARRY_ON =
 const CUT_OFF =
   "Your last reply was cut off (it was too long, or the model failed) before you finished. Carry on with the signals above from where you were: check what you already started (worker_status) before starting anything again, and start workers a few at a time, keeping each call short.";
 const HANDLER_TURN_MS = 20 * 60_000;
+const VISIT_MS = 20 * 60_000;
+/** visits between compactions of the pass agent's conversation */
+const VISITS_PER_COMPACT = 8;
+
+/** one visit of the connecting pass: the note and what to do with it (the wording is connect-1's) */
+export const visitMessage = (n: { note: string; day?: string | null; title?: string | null; text?: string | null }): string =>
+  `THE NOTE ${n.note}${n.day ? ` (${n.day})` : ""}: ${JSON.stringify((n.title ? `${n.title}: ` : "") + (n.text ?? ""))}\n\nLook at what lies within two connections of it (graph-rag_open_node on the note, then on what it is connected to). Add the connections this note's part of the graph is missing, if any; then answer with one short sentence.`;
+
+/** the connecting pass's switch and interval, from the Graph worker profile (on unless switched off) */
+export function passSettings(settings: { connectPass?: { enabled: boolean; everyMinutes?: number | undefined } | undefined } | undefined): { enabled: boolean; everyMs: number } {
+  const c = settings?.connectPass;
+  const minutes = typeof c?.everyMinutes === "number" && c.everyMinutes >= 1 ? c.everyMinutes : 60;
+  return { enabled: c?.enabled !== false, everyMs: minutes * 60_000 };
+}
 
 export class GraphPool {
   /** threads running now: job -> the model it runs on ("provider/modelId", or "" for the profile's own) */
@@ -82,6 +101,10 @@ export class GraphPool {
   private masterBusy = false;
   private lastMasterTurn = 0;
   private handlersBusy = false;
+  private passBusy = false;
+  private lastPass = 0;
+  /** the last connecting pass, for the panel: when, how many notes visited, how many connections it added */
+  lastPassResult: { at: string; pass: string | null; visited: number; added: number; error?: string } | null = null;
   private ticking = false;
   private lastCleanup = 0;
   private timer: NodeJS.Timeout | null = null;
@@ -117,7 +140,7 @@ export class GraphPool {
     let decided: Set<string> | null = null;
     for (const a of this.manager.store.list()) {
       const role = a.graphRole;
-      if (!role || role.kind === "master" || role.kind === "liaison") continue;
+      if (!role || role.kind === "master" || role.kind === "liaison" || role.kind === "connector") continue;
       if (role.kind === "worker" && this.active.has(role.job)) continue; // the pool is running it
       const agent = this.manager.getRunning(a.id);
       if (!agent || agent.busy) continue;
@@ -163,6 +186,12 @@ export class GraphPool {
       if (Date.now() - this.lastCleanup > 3_600_000) {
         this.lastCleanup = Date.now();
         await this.cleanup(status.pool?.keepDays ?? 14).catch((e) => log.warn(`cleanup: ${e instanceof Error ? e.message : String(e)}`));
+      }
+      // the connecting pass: once filing has gone quiet (nothing pending or running), at most once per interval
+      const filing = (status.threads?.pending ?? 0) + (status.threads?.running ?? 0) + this.active.size;
+      const pass = passSettings(profile.graphWorker);
+      if (pass.enabled && !filing && !this.passBusy && Date.now() - this.lastPass > pass.everyMs && this.manager.runningCount() < this.maxAgents()) {
+        void this.connectPass(profile.id).catch((e) => log.warn(`connecting pass: ${e instanceof Error ? e.message : String(e)}`));
       }
       // with a master, workers leave one agent slot free: the master's turns and handlers never starve
       const reserve = status.master?.on ? 1 : 0;
@@ -356,6 +385,66 @@ export class GraphPool {
         (e) => (clearInterval(timer), reject(e)),
       );
     });
+  }
+
+  /**
+   * The connecting pass, one more kind of job for the pool's agents: an agent under the Graph worker profile with the
+   * connector role (graph-rag sees it as the root, with only the pass calls and reads). The pool lists the notes filed
+   * since the last pass with that agent's own token (pass_sections opens the pass for it), sends the agent one note
+   * per prompt, and finishes the pass (pass_finish). It only adds connections; graph-rag counts them on the pass.
+   */
+  async connectPass(profileId: string): Promise<{ visited: number; added: number } | null> {
+    if (this.passBusy) return null;
+    this.passBusy = true;
+    this.lastPass = Date.now();
+    let agentId: string | null = null;
+    let visited = 0;
+    let passId: string | null = null;
+    try {
+      // no graph connection here (yet): no pass, and no agent made for one
+      const url = this.manager.mcpServerUrl?.("graph-rag") ?? process.env.GWARESTRIN_GRAPH_MCP_URL;
+      if (!url) return null;
+      const agent = this.manager.store.list().find((a) => a.graphRole?.kind === "connector") ?? (await this.manager.createAgent({ name: CONNECTOR_NAME, profileId }, { graphRole: { kind: "connector" } }));
+      agentId = agent.id;
+      const token = graphTokenFor(agent, this.manager.profiles.resolve(agent.profileId));
+      if (!token) throw new Error("no graph-rag token for the pass");
+      const mcp = new McpHttpClient(url, token);
+      const notes: Array<{ note: string; day?: string | null; title?: string | null; text?: string | null }> = [];
+      for (let offset = 0; ; ) {
+        const page = JSON.parse(await mcp.callTool("pass_sections", { limit: 200, offset })) as { pass?: string; sections?: typeof notes; next_offset?: number; error?: string };
+        if (page.error) throw new Error(page.error);
+        passId = page.pass ?? passId;
+        notes.push(...(page.sections ?? []));
+        if (typeof page.next_offset !== "number" || page.next_offset <= offset) break;
+        offset = page.next_offset;
+      }
+      if (notes.length) log.info(`connecting pass ${(passId ?? "").slice(0, 8)}: ${notes.length} note(s) to visit`);
+      for (const n of notes) {
+        if (!this.manager.getRunning(agentId)) await this.manager.start(agentId);
+        const settled = this.manager.waitSettled(agentId, VISIT_MS);
+        settled.catch(() => undefined);
+        await this.manager.promptAgent(agentId, visitMessage(n), VISIT_MS);
+        await settled;
+        visited++;
+        const turn = await this.manager.lastTurn(agentId);
+        if (turn.ended) log.warn(`connecting pass, note ${n.note}: ${turn.ended}`);
+        if (visited % VISITS_PER_COMPACT === 0) await this.manager.compactAgent(agentId).catch(() => undefined);
+      }
+      const done = JSON.parse(await mcp.callTool("pass_finish", {})) as { pass?: string; added?: number; error?: string };
+      if (done.error) throw new Error(done.error);
+      const added = Number(done.added ?? 0);
+      this.lastPassResult = { at: new Date().toISOString(), pass: done.pass ?? passId, visited, added };
+      if (visited) log.info(`connecting pass ${(done.pass ?? "").slice(0, 8)} finished: ${visited} note(s) visited, ${added} connection(s) added`);
+      return { visited, added };
+    } catch (e) {
+      const message = e instanceof Error ? e.message : String(e);
+      this.lastPassResult = { at: new Date().toISOString(), pass: passId, visited, added: 0, error: message };
+      throw e;
+    } finally {
+      const id = agentId;
+      if (id && this.manager.getRunning(id)) await this.manager.releaseAgent(id).catch(() => undefined);
+      this.passBusy = false;
+    }
   }
 
   async ensureMaster(profileId: string): Promise<AgentRecord> {

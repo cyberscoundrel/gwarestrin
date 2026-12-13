@@ -85,7 +85,9 @@ export type GraphRole =
   /** the long-running master: plans batches, starts workers, settles or hands on their stops */
   | { kind: "master" }
   /** settles one stopped worker with the operator (job: its handler job; worker: the stopped worker's job) */
-  | { kind: "handler"; job: string; worker: string; title: string };
+  | { kind: "handler"; job: string; worker: string; title: string }
+  /** the connecting pass (December): visits each note filed since the last pass and adds connections only */
+  | { kind: "connector" };
 
 export interface AgentRuntimeSummary {
   id: string;
@@ -204,4 +206,9 @@ export interface GraphWorkerSettings {
    * out. No limit = only the pool's size.
    */
   levelLimits?: Partial<Record<WorkerLevel, number>> | undefined;
+  /**
+   * The connecting pass (December): after filing has gone quiet, one agent visit per note filed since the last
+   * pass, adding connections only. On unless switched off; at most once per everyMinutes (default 60).
+   */
+  connectPass?: { enabled: boolean; everyMinutes?: number | undefined } | undefined;
 }

@@ -68,11 +68,13 @@ describe("graph worker tools", () => {
     expect(w).toMatch(/mssql \(read-only\): the ERP/);
     expect(w).toMatch(/You file what people put on record/);
     // the filing tools (graph-rag worker-tools.js), the four outcomes, low and high stakes, the account (R2, R10, R11)
-    for (const t of ["resolve_name", "file_to_source", "hold_piece", "keep_piece", "create_instance", "relate_section", "section_key", "state_dependency", "request", "give_account"]) expect(w).toContain(`graph-rag_${t}`);
-    for (const o of ["Filed:", "Proposed:", "Held:", "Kept:"]) expect(w).toContain(o);
-    expect(w).toMatch(/You never pick Filed or Proposed/);
-    expect(w).toMatch(/You never make or change a class/);
-    expect(w).toMatch(/Keep requests few/);
+    // December: the filing tools without any source write, the linking, relationship, earlier-note and updating calls
+    for (const t of ["resolve_name", "hold_piece", "keep_piece", "create_instance", "relate_section", "add_class", "relate", "replace_relationship", "search_notes", "read_note", "list_notes", "link_note", "update_note", "open_node", "section_key", "request", "give_account"]) expect(w).toContain(`graph-rag_${t}`);
+    expect(w, "the user: the workers should not write to data sources").not.toMatch(/file_to_source|Filed:|Proposed:/);
+    expect(w).toMatch(/You write to no data source/);
+    expect(w).toMatch(/A missing connection costs more than an extra one/);
+    expect(w).toMatch(/you make no class and change none/);
+    expect(w).toMatch(/keep requests few/);
     expect(w).not.toMatch(/beyond|query_graph/, "a worker sees only its audience (R11): no beyond, no raw queries");
     expect(w).not.toMatch(/link_things|upsert_entities|merge_things|confirm_claim|resolve_subject|record_conflict|enter_data|mark_need_met|raise_question/);
     expect(w).toMatch(/Customers go by ERP code/);
