@@ -210,7 +210,7 @@ services:
       # data entry is proposed, none applied. DAB_SYSTEM is the key prefix ("mssql:dbo_Job:4471").
       DAB_SYSTEM: mssql
       DAB_READ_URL: http://dab:5000/mcp
-      DAB_WRITE_URL: ${DAB_WRITE_URL:-http://dab-write:5000/mcp}
+      DAB_WRITE_URL: ${DAB_WRITE_URL-http://dab-write:5000/mcp}
     # public resolvers past WARP's DNS interception (the decision model's host), as for litellm
     dns:
       - 1.1.1.1
