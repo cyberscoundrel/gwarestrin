@@ -11,14 +11,18 @@ async function exec(ctx, command) {
 }
 
 /** a record on record at `home`, its sections, and the filing job its worker runs as */
-async function record(ctx, tag, texts, home = "floor") {
+async function record(ctx, tag, texts, home = "floor", by = "bob") {
   const doc = `${PREFIX}-${tag}-${ctx.randomUUID().slice(0, 8)}`;
   const now = new Date().toISOString();
-  await exec(ctx, `CREATE VERTEX Entity SET name = '${doc} title', _kind = 'document', _doc_id = '${doc}', _home = '${home}', _origin = '${home}', _on_record = true, _recorded_by = 'bob', _record_position = '${home}', updated_at = '${now}'`);
+  await exec(ctx, `CREATE VERTEX Entity SET name = '${doc} title', _kind = 'document', _doc_id = '${doc}', _home = '${home}', _origin = '${home}', _on_record = true, _recorded_by = '${by}', _record_position = '${home}', updated_at = '${now}'`);
   const sections = [];
   for (const [i, text] of texts.entries()) {
-    await exec(ctx, `CREATE VERTEX Entity SET name = '${doc} §${i + 1}', _kind = 'section', _doc_id = '${doc}', _doc_title = '${doc}', _section = ${i}, _home = '${home}', _origin = '${home}', _written_by = 'bob', text_identity = '${q(text)}', _filed_at = '${now}', updated_at = '${now}'`);
-    sections.push(String((await ctx.sql(`SELECT @rid AS rid FROM Entity WHERE name = '${doc} §${i + 1}' AND _kind = 'section'`))[0].rid));
+    await exec(ctx, `CREATE VERTEX Entity SET name = '${doc} §${i + 1}', _kind = 'section', _doc_id = '${doc}', _doc_title = '${doc}', _section = ${i}, _home = '${home}', _origin = '${home}', _written_by = '${by}', text_identity = '${q(text)}', _filed_at = '${now}', updated_at = '${now}'`);
+    const rid = String((await ctx.sql(`SELECT @rid AS rid FROM Entity WHERE name = '${doc} §${i + 1}' AND _kind = 'section'`))[0].rid);
+    // embedded as a write would embed it (the fake model's word vectors), so search_graph finds it
+    const vec = (await ctx.models("/v1/embeddings", { model: "embed", input: [text] })).data?.[0]?.embedding;
+    if (vec) await exec(ctx, `UPDATE ${rid} SET embed_identity = [${vec.join(",")}]`);
+    sections.push(rid);
   }
   const job = ctx.randomUUID();
   const payload = JSON.stringify({ rid: sections[0], sections, record: doc, home, parent: "master", label: `${PREFIX} ${tag}` });
@@ -68,7 +72,7 @@ export default [
       const diep = await thing(ctx, `E2E Diep ${tag}`, ["floor"]);
       const early = await record(ctx, "early", [`E2E CNC ${tag} spindle bearing ${tag} is noisy.`]);
       const later = await record(ctx, "later", [`E2E CNC ${tag} bearing ${tag} replaced; full speed again.`]);
-      const opsRec = await record(ctx, "ops", [`Ops: rush on E2E CNC ${tag} bearing ${tag} parts.`], "ops");
+      const opsRec = await record(ctx, "ops", [`Ops: rush on E2E CNC ${tag} bearing ${tag} parts.`], "ops", "alice");
       await exec(ctx, `CREATE EDGE ABOUT FROM ${early.sections[0]} TO ${cnc} SET role = 'about'`);
       await exec(ctx, `CREATE EDGE ABOUT FROM ${opsRec.sections[0]} TO ${cnc} SET role = 'about'`);
       const w = later.worker;
@@ -124,7 +128,7 @@ export default [
       const cnc = await thing(ctx, `E2E Saw ${tag}`, ["floor"]);
       const a = await record(ctx, "hood-a", [`E2E saw ${tag} blade is dull and wanders.`]);
       const b = await record(ctx, "hood-b", [`Three blades ordered for the saw ${tag}.`]);
-      const o = await record(ctx, "hood-o", [`Ops: the saw ${tag} vendor raised prices.`], "ops");
+      const o = await record(ctx, "hood-o", [`Ops: the saw ${tag} vendor raised prices.`], "ops", "alice");
       for (const s of [a, b, o]) await exec(ctx, `CREATE EDGE ABOUT FROM ${s.sections[0]} TO ${cnc} SET role = 'about'`);
       const r = await ctx.tool("bob", "search_graph", { query: `saw ${tag} blade dull wanders` });
       const nodes = r.neighbourhood?.nodes ?? [];
