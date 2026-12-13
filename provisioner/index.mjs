@@ -359,11 +359,25 @@ function ensureMetadata(name, tier, { token, delegationKey }, oshValues) {
 
 // ---------- docker containers ----------
 
+const PROJECT = process.env.COMPOSE_PROJECT ?? "gwarestrin";
+const TENANT_IMAGE = process.env.TENANT_IMAGE ?? "gwarestrin:local";
+const TENANT_PREFIX = process.env.TENANT_CONTAINER_PREFIX ?? "gw-";
+/** compose seeds by their project label; provisioner-made tenants by gwarestrin.project (unlabelled ones
+ * predate the label and belong to the default project) */
+function ownContainer(labels) {
+  const compose = labels["com.docker.compose.project"];
+  if (compose) return compose === PROJECT;
+  return (labels["gwarestrin.project"] ?? "gwarestrin") === PROJECT;
+}
+
 async function tenantContainers() {
   const { json } = await docker("GET", `/containers/json?all=true&filters=${encodeURIComponent(JSON.stringify({ label: ["gwarestrin.tenant"] }))}`);
   const map = new Map(); // tenant -> {id, state, compose}
   for (const c of json ?? []) {
     const tenant = c.Labels?.["gwarestrin.tenant"];
+    // the docker API shows every container on the host: only this deployment's own count (a second
+    // compose project on the same host must never start or stop the first one's tenants)
+    if (!ownContainer(c.Labels ?? {})) continue;
     if (tenant) {
       map.set(tenant, {
         id: c.Id,
@@ -406,12 +420,12 @@ function tenantContainerSpec(name, tier) {
     }
   }
   return {
-    Image: "gwarestrin:local",
-    Labels: { "gwarestrin.tenant": name, "gwarestrin.runtime": sandboxed ? "openshell" : "local" },
+    Image: TENANT_IMAGE,
+    Labels: { "gwarestrin.tenant": name, "gwarestrin.runtime": sandboxed ? "openshell" : "local", "gwarestrin.project": PROJECT },
     Env: env,
     HostConfig: {
       Mounts: [
-        { Type: "volume", Source: `gw-${name}-state`, Target: "/var/lib/gwarestrin" },
+        { Type: "volume", Source: `${TENANT_PREFIX}${name}-state`, Target: "/var/lib/gwarestrin" },
         { Type: "bind", Source: `${HOST_BASE}/providers.json`, Target: "/etc/gwarestrin/providers.json", ReadOnly: true },
         { Type: "bind", Source: `${HOST_BASE}/instances/${name}.json`, Target: "/etc/gwarestrin/instance.json", ReadOnly: true },
         ...(sandboxed
@@ -420,7 +434,7 @@ function tenantContainerSpec(name, tier) {
               { Type: "bind", Source: `${HOST_BASE}/openshell/pki/ca.crt`, Target: "/etc/gwarestrin/openshell-pki/ca.crt", ReadOnly: true },
               { Type: "bind", Source: `${HOST_BASE}/openshell/pki/client`, Target: "/etc/gwarestrin/openshell-pki/client", ReadOnly: true },
             ]
-          : [{ Type: "volume", Source: `gw-${name}-gondolin`, Target: "/home/node/.cache/gondolin" }]),
+          : [{ Type: "volume", Source: `${TENANT_PREFIX}${name}-gondolin`, Target: "/home/node/.cache/gondolin" }]),
       ],
       // KVM only for gondolin; OpenShell agents run in the gateway's microVMs
       ...(sandboxed
@@ -455,7 +469,7 @@ async function ensureContainer(name, tier, containers) {
   }
   if (existsSync("/data/providers.json") === false) throw new Error("providers.json missing — cannot provision container");
   const spec = tenantContainerSpec(name, tier);
-  const created = await docker("POST", `/containers/create?name=gw-${name}`, spec);
+  const created = await docker("POST", `/containers/create?name=${TENANT_PREFIX}${name}`, spec);
   const id = created.json?.Id;
   if (!id) throw new Error(`container create for ${name} failed: ${JSON.stringify(created.json).slice(0, 140)}`);
   // attach to the default (outbound) network too

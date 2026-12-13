@@ -30,3 +30,7 @@ instances/
 
 # OpenShell deployment PKI (private keys)
 openshell/pki/
+
+# gwnext test stack (docker-compose.gwnext.yml): runtime files, secrets
+.gwnext/
+graph-rag-config/
