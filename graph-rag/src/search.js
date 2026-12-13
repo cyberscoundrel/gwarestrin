@@ -11,6 +11,7 @@ import { embedBatch } from "./models.js";
 import { homeFilter, homeLabel, positionMap, SCOPED, viaOf } from "./scope.js";
 import { recordReads } from "./floor.js";
 import { ASSERTIONS, openNeedsClause } from "./requests.js";
+import { neighbourhood as neighbourhoodOf } from "./connections.js";
 
 /** a question in results: who asked, until when; it's a request, not a fact */
 const questionOf = (row) =>
@@ -48,7 +49,7 @@ export function identityText(name, labels, props) {
 
 /** ---- tool implementations ---- */
 
-export async function searchGraph({ query, facets, k = 8, temporal_filter, include_expired = false, assertions_only = false }, scope = { homes: null }, readHomes = [], { ownEntry = null } = {}) {
+export async function searchGraph({ query, facets, k = 8, temporal_filter, include_expired = false, assertions_only = false, neighbourhood: withHood = false, max_nodes }, scope = { homes: null }, readHomes = [], { ownEntry = null } = {}) {
   console.log(`[graph-rag] search_graph: ${JSON.stringify({ query: query.slice(0, 80), facets, temporal_filter })}`);
   const facetList = (facets?.length ? facets : Object.keys(FACETS)).map((f) => {
     if (typeof f !== "string" || !FACET_RE.test(f)) throw new Error(`invalid facet: ${f}`);
@@ -209,7 +210,20 @@ export async function searchGraph({ query, facets, k = 8, temporal_filter, inclu
   );
   if (ownEntry) skip.add(String(ownEntry));
   readHomes.push(...shown.filter((r) => !skip.has(String(r.rid))).map((r) => r.home?.id), ...neighbourHomes.map((h) => (SCOPED && positionMap ? effectiveHome(positionMap, h) : h)));
+  // December: everything within two current connections of the first five, with the words and the notes' current text
+  let hood = null;
+  if (withHood) {
+    const seen = [];
+    try {
+      hood = await neighbourhoodOf(rids.slice(0, 5), scope, { maxNodes: max_nodes, readHomes: seen });
+    } catch (e) {
+      log.warn(`neighbourhood failed: ${String(e).slice(0, 160)}`);
+      hood = { nodes: [], connections: [], note: "the neighbourhood could not be read" };
+    }
+    readHomes.push(...seen.map((h) => (SCOPED && positionMap ? effectiveHome(positionMap, h) : h)));
+  }
   return {
+    ...(hood ? { neighbourhood: hood } : {}),
     query,
     // exactly k results (the schema allows 1..32, default 8)
     results: results.slice(0, k).map(({ rid: _rid, _mentioned, _reviewed, ...r }) => r),

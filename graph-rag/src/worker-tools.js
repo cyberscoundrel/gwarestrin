@@ -11,9 +11,10 @@
  * The filing stream owns this module.
  */
 import { z } from "zod";
-import { createInstance, describeSourceFor, fileToSource, findText, giveAccount, holdPiece, jobContext, keepPiece, liveEnv, relateSection, requestOrchestrator, resolveName, sectionKey, stateDependency } from "./filing.js";
+import { createInstance, describeSourceFor, findText, giveAccount, holdPiece, jobContext, keepPiece, liveEnv, relateSection, requestOrchestrator, resolveName, sectionKey, stateDependency } from "./filing.js";
 import { REQUEST_KINDS } from "./model/filing.js";
 import { resolveEntryRef, resolveSectionRef, shortSectionId } from "./model/brief.js";
+import { addClass, linkNote, linkSectionToClass, relate, replaceRelationship, updateNote, workerListNotes, workerReadNote, workerSearchNotes } from "./connections.js";
 
 /** a worker writes no entries: the record is on record as its person put it */
 export async function workerUpsert() {
@@ -78,31 +79,8 @@ export function registerWorkerTools(server, { identity, need }) {
   );
   server.tool("find_rows", FIND_ROWS_HELP, FIND_ROWS_ARGS, run(findText, "read", null, { tables: true }));
   server.tool("describe_source", DESCRIBE_SOURCE_HELP, DESCRIBE_SOURCE_ARGS, run(describeSourceFor, "read", null, { tables: true }));
-  server.tool(
-    "file_to_source",
-    `File one piece of the record into its source row: the row's key ("mssql:dbo_Job:4471"), the columns
-to write and their values in the record's own words, and the existing class it falls under. To add a
-row to a table that takes new rows, give the table with :new ("mssql:dbo_Maintenance:new") and every
-column a new row needs; never a key: the source makes it. graph-rag decides the outcome (R16, R19):
-Filed (written, the old value kept so it can be undone) when the person who put the record on record
-holds the authority the class map names, the record names the row (or only that row matches it), every
-value written is in the record (a yes/no or fixed-choice column takes any value it allows), and the row
-hasn't changed since it was read; Proposed when they lack the authority or the table takes no such
-write; Held, asking them, otherwise. When a value isn't in the record's words you are told once, with
-nothing filed: send the piece again with those values in the record's exact words, or without them.
-said is your account of what this piece writes. You never pick the outcome.`,
-    {
-      section: sectionId,
-      piece: pieceText,
-      said: z.string().min(3).max(2000),
-      class: z.string().min(1).max(80),
-      key: z.string().min(5).max(300),
-      fields: z.record(z.union([z.string().max(2000), z.number(), z.boolean(), z.null()])),
-      question: z.string().max(1000).optional(),
-      ...refiles,
-    },
-    run(fileToSource, "write", "required", { tables: true }),
-  );
+  // December: no file_to_source. "the workers should not write to data sources": a worker never reaches a source
+  // write (fileToSource stays for nothing; no worker tool imports it). A piece a source should hold is Held or Kept.
   server.tool(
     "hold_piece",
     `Hold a piece a source should hold when it's unclear which record it means: nothing is written, and
@@ -129,9 +107,60 @@ source refuses: store the key on the section instead.`,
   );
   server.tool(
     "relate_section",
-    "Relate one of your sections to an instance your audience can see (by id).",
-    { section: sectionId, instance: z.string().min(2).max(200).describe("the instance's id (#12:3); a name is taken when exactly one instance you see has it"), role: z.string().max(40).optional() },
-    run(relateSection, "write", "required"),
+    `Link one of your sections to an instance your audience can see (by id), or to a class when the note says something
+about a kind as a whole (by name; words: the note's own words for the kind, when no class names it).`,
+    {
+      section: sectionId,
+      instance: z.string().min(2).max(200).optional().describe("the instance's id (#12:3); a name is taken when exactly one instance you see has it"),
+      class: z.string().min(1).max(80).optional().describe("a class name, instead of an instance"),
+      words: z.string().max(80).optional().describe("only with a class: the note's own words for the kind"),
+      role: z.string().max(40).optional(),
+    },
+    run((a, i, e) => (a.class && !a.instance ? linkSectionToClass(a, i, e) : relateSection(a, i, e)), "write", "required"),
+  );
+  // ---- December: classes, relationships, earlier notes and updating (connections.js) ----
+  const END = z.string().min(1).max(200).describe('an instance id (#12:3), a class name, or "this note"');
+  const DEP = z.enum(["none", "a depends on b", "b depends on a"]).describe("whether one cannot go ahead, be done or be delivered without the other, as the note states it; otherwise none");
+  server.tool(
+    "add_class",
+    "Add a class to an instance already in the graph that the note shows is also a member of it. A class below one it has moves it down; one above is already implied.",
+    { section: sectionId, instance: z.string().min(2).max(200), class: z.string().min(1).max(80) },
+    run(addClass, "write", "required"),
+  );
+  server.tool(
+    "relate",
+    `State how two things are related, as this note states or plainly implies it: two instances, an instance and a
+class, or this note and an instance or a class. how reads "a ... b" ("is a job for", "is supplied by"). A dependency
+(one cannot go ahead without the other) is stated with it.`,
+    { section: sectionId, a: END, b: END, how: z.string().min(1).max(80), dependency: DEP },
+    run(relate, "write", "required"),
+  );
+  server.tool(
+    "replace_relationship",
+    "Replace a relationship this note makes out of date: the new one stands, the old one is kept as history, marked replaced. Its id is in open_node's connections.",
+    { section: sectionId, relationship: z.string().min(3).max(40), a: END, b: END, how: z.string().min(1).max(80), dependency: DEP },
+    run(replaceRelationship, "write", "required"),
+  );
+  server.tool(
+    "search_notes",
+    "Look for earlier notes your audience sees whose title or text holds the words. Up to 10, best first, each with its id and first line.",
+    { text: z.string().min(1).max(300) },
+    run(workerSearchNotes, "read"),
+  );
+  server.tool("read_note", "Read one earlier note in full (its current text), with its connections.", { note: z.string().min(2).max(40) }, run(workerReadNote, "read"));
+  server.tool("list_notes", "List every note on an instance, newest first, with its current text.", { instance: z.string().min(2).max(40) }, run(workerListNotes, "read"));
+  server.tool(
+    "link_note",
+    "Link this note to an earlier note it bears on, saying how in a few words: follows up, corrects, answers, same matter, or your own.",
+    { section: sectionId, note: z.string().min(2).max(40), how: z.string().min(1).max(80) },
+    run(linkNote, "write", "required"),
+  );
+  server.tool(
+    "update_note",
+    `Change an earlier note this note makes out of date: give its whole new text, with only the out-of-date part changed.
+The previous version is kept behind it with this note's id, and the two notes are linked. Do not change a note that still holds.`,
+    { section: sectionId, note: z.string().min(2).max(40), text: z.string().min(1).max(4000) },
+    run(updateNote, "write", "required"),
   );
   server.tool(
     "section_key",
@@ -171,8 +200,10 @@ again to correct it); the orchestrator checks it against the source itself.`,
 }
 
 /** for tests and the integrator: the tools a worker has now, and the ones earlier designs had */
-export const WORKER_TOOLS = ["resolve_name", "find_rows", "describe_source", "file_to_source", "hold_piece", "keep_piece", "create_instance", "relate_section", "section_key", "state_dependency", "request", "give_account"];
+export const WORKER_TOOLS = ["resolve_name", "find_rows", "describe_source", "hold_piece", "keep_piece", "create_instance", "relate_section", "section_key", "state_dependency", "request", "give_account", "add_class", "relate", "replace_relationship", "search_notes", "read_note", "list_notes", "link_note", "update_note"];
 export const REMOVED_WORKER_TOOLS = [
+  // December: "the workers should not write to data sources"
+  "file_to_source",
   // asking the admin: Held pieces ask the recorder, and requests go to the orchestrator (R2, R10)
   "raise_question",
   // the claim-shaped reconciliation (R2: atomic claims go)

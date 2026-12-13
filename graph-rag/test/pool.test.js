@@ -51,7 +51,8 @@ test("a filing brief (R7): the record, its sections, the class tree, connected i
   assert.match(b, /#80:1 depends on #80:2: waits on the plating/);
   assert.match(b, /- mssql: takes updates on dbo_Job, dbo_Maintenance only, and new rows on dbo_Maintenance \(key mssql:<table>:new; the source makes the key\); a piece for another table is Proposed/, "what the declaration allows, not a blanket update");
   assert.match(b, /- erp2: read-only: a clear piece for it is Proposed/);
-  for (const t of ["graph-rag_file_to_source", "graph-rag_hold_piece", "graph-rag_keep_piece", "graph-rag_request", "graph-rag_give_account", "graph-rag_resolve_name"]) assert.match(b, new RegExp(t), t);
+  assert.doesNotMatch(b, /file_to_source/, "December: a worker never writes to a data source");
+  for (const t of ["graph-rag_hold_piece", "graph-rag_keep_piece", "graph-rag_request", "graph-rag_give_account", "graph-rag_resolve_name"]) assert.match(b, new RegExp(t), t);
   for (const gone of REMOVED_WORKER_TOOLS) assert.doesNotMatch(b, new RegExp(`graph-rag_${gone}\\b`), `${gone} is gone`);
   assert.doesNotMatch(b, /claim/i, "no claims (R2)");
   // a title above the audience isn't shown (R11: a title takes the strictest home among its sections)

@@ -98,6 +98,17 @@ export function resolveAgentToken(token, entryFor, map, now = Date.now()) {
       positions: tenantPositions,
     };
   }
+  // December: the connecting pass, run by the app; it sees as the root and writes only its own connections
+  if (rootTenant && payload.r === "connector") {
+    return {
+      user: `${entry.user}/connector:${payload.a.slice(0, 8)}`,
+      key: `${entry.user}/agent:${payload.a}`,
+      agent: payload.a,
+      role: { kind: "connector" },
+      caps: { read: true, write: "deny", approve: false, raw: false },
+      positions: tenantPositions,
+    };
+  }
   if (rootTenant && payload.r === "handler" && typeof payload.j === "string" && /^[0-9a-f-]{36}$/i.test(payload.j)) {
     return {
       user: `${entry.user}/handler:${payload.a.slice(0, 8)}`,

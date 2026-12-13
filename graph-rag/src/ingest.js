@@ -41,7 +41,7 @@ export async function ensureDocumentSchema() {
   for (const t of ["PART_OF", "NEXT"]) await adbCommand(`CREATE EDGE TYPE ${t} IF NOT EXISTS`).catch(() => {});
 }
 
-async function storedChunks(docId) {
+export async function storedChunks(docId) {
   if (chunkCache.has(docId)) return chunkCache.get(docId);
   const { text, meta } = await docStore.get(docId);
   // a record's sections are the spans its ingest stored (older texts without spans are chunked as they read)
@@ -81,6 +81,8 @@ async function ingestDocument(p) {
   const { text, meta } = await docStore.get(p.doc_id);
   const chunks = Array.isArray(meta?.sections) ? sectionChunks(text, meta.sections) : chunk(text);
   chunkCache.set(p.doc_id, chunks);
+  // December: when its sections were filed, so the connecting pass lists what is new
+  const filedAt = Number.isNaN(Date.parse(p.written_at ?? "")) ? new Date().toISOString() : new Date(p.written_at).toISOString();
   const vu = p.valid_until; // ISO, "lasting", or undefined: as resolved when it was written
   const keyOf = (name, kind) => adbQuery(`SELECT @rid AS rid, _home, _doc_id, _on_record FROM ${ENTITY_LABEL} WHERE name = :name AND _origin = :origin AND _kind = :kind LIMIT 1`, { name, origin: p.home, kind });
   const title = await recordTitle(p.title, p.doc_id, p.home, chunks);
@@ -98,7 +100,7 @@ async function ingestDocument(p) {
         _text: c.text,
         ...(c.heading ? { properties: { heading: c.heading } } : {}),
         ...(vu ? { valid_until: vu } : {}),
-        _system: { _kind: "section", _doc_id: p.doc_id, _doc_title: untitled(p.doc_id), _section: c.index },
+        _system: { _kind: "section", _doc_id: p.doc_id, _doc_title: untitled(p.doc_id), _section: c.index, _filed_at: filedAt },
       })),
       // R11.5: a section starts at the position of the person who put it on record
       home: p.home,

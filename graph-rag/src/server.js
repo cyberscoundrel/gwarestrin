@@ -39,6 +39,28 @@ import { app } from "./routes.js";
 import { registerClassTools } from "./routes-classes.js";
 import { gateDiscoveryTools } from "./discovery.js";
 import { discoveryRunOf } from "./classes.js";
+import { openNode, passConnect, passFinish, passSections, readNote, searchNotes } from "./connections.js";
+
+/** the connecting pass's calls: it sees as the root (the orchestrator's sight) and writes only its own connections */
+function registerPassTools(server, { identity, need }) {
+  const ROOT = { homes: null, root: true };
+  const out = (v) => ({ content: [{ type: "text", text: JSON.stringify(v) }] });
+  server.tool(
+    "pass_sections",
+    "The notes filed or changed since the last finished pass started, with their current text. Opens your pass if none is open. Page with offset.",
+    { limit: z.number().int().min(1).max(200).optional(), offset: z.number().int().min(0).optional() },
+    async (args) => (need("read"), out(await passSections(args, identity))),
+  );
+  server.tool(
+    "pass_connect",
+    "Add one connection that is missing: between two notes, a note and an instance, a note and a class, two instances, or an instance and a class. how reads \"a ... b\"; notes are the ids of the notes it rests on.",
+    { a: z.string().min(1).max(200), b: z.string().min(1).max(200), how: z.string().min(1).max(80), notes: z.array(z.string().min(2).max(40)).min(1).max(20) },
+    async (args) => (need("read"), out(await passConnect(args, identity))),
+  );
+  server.tool("pass_finish", "Finish your pass: the next pass lists the notes filed after this one started.", {}, async () => (need("read"), out(await passFinish(identity))));
+  server.tool("search_notes", "Notes whose title or text holds the words. Up to 10, best first, with id and first line.", { text: z.string().min(1).max(300) }, async (args) => (need("read"), out(await searchNotes({ text: args.text }, ROOT))));
+  server.tool("read_note", "One note's current text, with its connections.", { note: z.string().min(2).max(40) }, async (args) => (need("read"), out(await readNote(args, ROOT))));
+}
 
 /** ---- MCP server (fresh instance per request: stateless) ---- */
 const facetDoc = Object.entries(FACETS)
@@ -100,7 +122,9 @@ export function createServer(identity) {
     "search_graph",
     `Semantic (embedding) search over per-facet vector indexes of the knowledge graph. Facets:
 ${facetDoc}
-Custom facets created via upsert_entities are also searchable. Use for conceptual or
+Custom facets created via upsert_entities are also searchable. With the results comes their
+neighbourhood: everything within two connections of the first five, each connection with its words and each note
+with its current text; it says plainly when it was cut at max_nodes. Use for conceptual or
 paraphrased questions; temporal_filter (property + after/before ISO datetimes) narrows by
 a datetime property. Entries past their end date (valid_until) are left out; include_expired
 shows them too, marked expired (for history: "who was on shift last Friday?"). Falls back to
@@ -115,6 +139,8 @@ It searches what the people who see your entry see, and nothing more.`
       include_expired: z.boolean().optional(),
       facets: z.array(z.string()).optional(),
       k: z.number().int().min(1).max(32).optional(),
+      neighbourhood: z.boolean().optional().describe("default true: everything within two connections of the first five results"),
+      max_nodes: z.number().int().min(1).max(300).optional().describe("the neighbourhood's bound, default 80"),
       temporal_filter: z
         .object({
           property: z.string(),
@@ -126,7 +152,7 @@ It searches what the people who see your entry see, and nothing more.`
     async (args) => {
       need("read");
       const read = [];
-      const result = await searchGraph(args, await readScope(), read, { ownEntry: identity.role?.entry ?? null });
+      const result = await searchGraph({ ...args, neighbourhood: args.neighbourhood !== false }, await readScope(), read, { ownEntry: identity.role?.entry ?? null });
       recordReads(identity, read);
       return { content: [{ type: "text", text: JSON.stringify(result) }] };
     },
@@ -277,6 +303,25 @@ questions, and to find related entries after a search.${role === "worker" ? " Li
     },
   );
 
+
+  // ---- December: open one node with its connections (everyone who reads; connections.js) ----
+  if (SCOPED) server.tool(
+    "open_node",
+    `Open one node: an instance or note id (#12:3) or a class name. Returns it with all its current connections, each
+with its id and words; a note with its current text, an instance with its classes and the source rows it stands for,
+a class with its parents and description.${role === "worker" ? " It shows what your entry's people see, and nothing more." : ""}`,
+    { node: z.string().min(1).max(200) },
+    async (args) => {
+      need("read");
+      const read = [];
+      const r = await openNode(args, await readScope(), { readHomes: read });
+      recordReads(identity, read);
+      return { content: [{ type: "text", text: JSON.stringify(r) }] };
+    },
+  );
+
+  // ---- December: the connecting pass (role connector; the app runs the agent, graph-rag only answers) ----
+  if (SCOPED && role === "connector") registerPassTools(server, { identity, need });
 
   // ---- a graph worker thread's own tools (one queue entry: its entry) ----
   if (SCOPED && role === "worker") registerWorkerTools(server, { identity, scope, need });

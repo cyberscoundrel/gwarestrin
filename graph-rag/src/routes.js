@@ -548,3 +548,13 @@ app.get("/api/entities", (req, res) => {
     (e) => httpError(res, e),
   );
 });
+
+// ---- December: the connecting pass's record, and taking out what a pass added (connections.js) ----
+app.get("/api/connect-passes", (req, res) => {
+  if (!rootOnly(req, res)) return;
+  void import("./connections.js").then((c) => c.passes()).then((r) => res.json({ passes: r }), (e) => httpError(res, e));
+});
+app.post("/api/connect-passes/:id/undo", (req, res) => {
+  if (!rootOnly(req, res)) return;
+  void import("./connections.js").then((c) => c.undoPass(String(req.params.id))).then((r) => res.json(r), (e) => httpError(res, e));
+});
