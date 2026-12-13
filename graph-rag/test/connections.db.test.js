@@ -210,3 +210,25 @@ t("the pass: lists new notes, connects with the notes it rests on at the stricte
   assert.equal(u.removed, 1);
   assert.equal((await db.adbQuery(`SELECT count(*) AS n FROM RELATES_TO WHERE pass = :p`, { p: s.pass }))[0].n, 0);
 });
+
+t("the pool's HTTP side: pending lists what a new pass would, opening nothing; a pass is finished by its id", async () => {
+  const p00 = { user: "admin/connector:t0", agent: "pass-0", role: { kind: "connector" } };
+  await C.passSections({}, p00);
+  await C.passFinish(p00);
+  const before = (await db.adbQuery("SELECT count(*) AS n FROM ConnectPass"))[0].n;
+  const p0 = await C.pendingSections();
+  assert.ok(p0.since, "after the finished pass above");
+  assert.equal(p0.sections.length, 0);
+  assert.equal((await db.adbQuery("SELECT count(*) AS n FROM ConnectPass"))[0].n, before, "pending opens no pass");
+  await db.adbCommand(`CREATE VERTEX Entity SET name = 'new §1', _kind = 'section', _home = 'floor', _doc_id = 'doc-new', _doc_title = 'doc-new', _section = 0, text_identity = 'A new note.', _filed_at = :f`, "sql", { f: new Date(Date.now() + 1000).toISOString() });
+  const p1 = await C.pendingSections();
+  assert.equal(p1.sections.length, 1);
+  assert.deepEqual(Object.keys(p1.sections[0]).sort(), ["day", "note", "title"]);
+  const p = { user: "admin/connector:test2", agent: "pass-2", role: { kind: "connector" } };
+  const s = await C.passSections({}, p);
+  assert.equal(s.total, 1);
+  const f = await C.finishPassById(s.pass);
+  assert.equal(f.finished, true);
+  await assert.rejects(C.finishPassById(s.pass), /not open/);
+  await assert.rejects(C.finishPassById("nope"), /no pass/);
+});

@@ -674,3 +674,26 @@ export async function undoPass(id, db = realDb) {
   await db.adbCommand(`UPDATE ConnectPass SET status = 'undone' WHERE ${all ? "status <> 'undone'" : "id = :id"}`, "sql", { id });
   return { removed: n, pass: id };
 }
+
+/** the start of the last finished pass: the next pass lists the notes filed or changed from then */
+export async function lastSince(db = realDb) {
+  return (await db.adbQuery("SELECT started_at FROM ConnectPass WHERE status = 'finished' ORDER BY started_at DESC LIMIT 1").catch(() => []))[0]?.started_at ?? null;
+}
+
+/** for the app's pool over HTTP: the notes a new pass would list, without opening one (ids, days and titles) */
+export async function pendingSections({ limit = 500 } = {}, db = realDb) {
+  const since = await lastSince(db);
+  const lim = Math.max(1, Math.min(5000, Number(limit) || 500));
+  const where = since ? " AND (_filed_at >= :since OR _changed_at >= :since)" : "";
+  const rows = await db.adbQuery(`SELECT ${NODE_FIELDS} FROM ${ENTITY_LABEL} WHERE _kind = 'section'${where} ORDER BY _filed_at ASC, @rid ASC LIMIT ${lim}`, { since }).catch(() => []);
+  return { since, sections: rows.map((r) => ({ note: String(r.rid), day: dayOf(r), title: titleOf(r) })) };
+}
+
+/** for the app's pool over HTTP: finish an open pass by its id (pass_finish is the agent's own way) */
+export async function finishPassById(id, db = realDb) {
+  const p = (await db.adbQuery("SELECT FROM ConnectPass WHERE id = :id", { id }).catch(() => []))[0];
+  if (!p) throw Object.assign(refuse(`no pass ${id}`), { status: 404 });
+  if (p.status !== "open") throw refuse(`pass ${id} is ${p.status}, not open`);
+  await db.adbCommand("UPDATE ConnectPass SET status = 'finished', finished_at = :at WHERE id = :id", "sql", { id, at: new Date().toISOString() });
+  return { pass: id, added: p.added ?? 0, finished: true };
+}

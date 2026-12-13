@@ -11,14 +11,18 @@ async function exec(ctx, command) {
 }
 
 /** a record on record at `home`, its sections, and the filing job its worker runs as */
-async function record(ctx, tag, texts, home = "floor") {
+async function record(ctx, tag, texts, home = "floor", by = "bob") {
   const doc = `${PREFIX}-${tag}-${ctx.randomUUID().slice(0, 8)}`;
   const now = new Date().toISOString();
-  await exec(ctx, `CREATE VERTEX Entity SET name = '${doc} title', _kind = 'document', _doc_id = '${doc}', _home = '${home}', _origin = '${home}', _on_record = true, _recorded_by = 'bob', _record_position = '${home}', updated_at = '${now}'`);
+  await exec(ctx, `CREATE VERTEX Entity SET name = '${doc} title', _kind = 'document', _doc_id = '${doc}', _home = '${home}', _origin = '${home}', _on_record = true, _recorded_by = '${by}', _record_position = '${home}', updated_at = '${now}'`);
   const sections = [];
   for (const [i, text] of texts.entries()) {
-    await exec(ctx, `CREATE VERTEX Entity SET name = '${doc} §${i + 1}', _kind = 'section', _doc_id = '${doc}', _doc_title = '${doc}', _section = ${i}, _home = '${home}', _origin = '${home}', _written_by = 'bob', text_identity = '${q(text)}', _filed_at = '${now}', updated_at = '${now}'`);
-    sections.push(String((await ctx.sql(`SELECT @rid AS rid FROM Entity WHERE name = '${doc} §${i + 1}' AND _kind = 'section'`))[0].rid));
+    await exec(ctx, `CREATE VERTEX Entity SET name = '${doc} §${i + 1}', _kind = 'section', _doc_id = '${doc}', _doc_title = '${doc}', _section = ${i}, _home = '${home}', _origin = '${home}', _written_by = '${by}', text_identity = '${q(text)}', _filed_at = '${now}', updated_at = '${now}'`);
+    const rid = String((await ctx.sql(`SELECT @rid AS rid FROM Entity WHERE name = '${doc} §${i + 1}' AND _kind = 'section'`))[0].rid);
+    // embedded as a write would embed it (the fake model's word vectors), so search_graph finds it
+    const vec = (await ctx.models("/v1/embeddings", { model: "embed", input: [text] })).data?.[0]?.embedding;
+    if (vec) await exec(ctx, `UPDATE ${rid} SET embed_identity = [${vec.join(",")}]`);
+    sections.push(rid);
   }
   const job = ctx.randomUUID();
   const payload = JSON.stringify({ rid: sections[0], sections, record: doc, home, parent: "master", label: `${PREFIX} ${tag}` });
@@ -68,7 +72,7 @@ export default [
       const diep = await thing(ctx, `E2E Diep ${tag}`, ["floor"]);
       const early = await record(ctx, "early", [`E2E CNC ${tag} spindle bearing ${tag} is noisy.`]);
       const later = await record(ctx, "later", [`E2E CNC ${tag} bearing ${tag} replaced; full speed again.`]);
-      const opsRec = await record(ctx, "ops", [`Ops: rush on E2E CNC ${tag} bearing ${tag} parts.`], "ops");
+      const opsRec = await record(ctx, "ops", [`Ops: rush on E2E CNC ${tag} bearing ${tag} parts.`], "ops", "alice");
       await exec(ctx, `CREATE EDGE ABOUT FROM ${early.sections[0]} TO ${cnc} SET role = 'about'`);
       await exec(ctx, `CREATE EDGE ABOUT FROM ${opsRec.sections[0]} TO ${cnc} SET role = 'about'`);
       const w = later.worker;
@@ -96,14 +100,18 @@ export default [
       ctx.check(!(o.connections ?? []).some((c) => c.a === opsRec.sections[0]), "bob at the floor does not see the ops note's connection");
       const alice = await ctx.tool("alice", "open_node", { node: cnc });
       ctx.check((alice.connections ?? []).some((c) => c.a === opsRec.sections[0]), "alice at Operations does");
-      // the pass, as the app would run it
+      // the pass, as the app would run it: the pool asks over HTTP what is pending, the agent works by MCP
+      const pending = await ctx.api("/api/connect-passes/pending");
+      ctx.check((pending.sections ?? []).some((x) => x.note === early.sections[0]), `pending lists the new notes: ${JSON.stringify(pending).slice(0, 200)}`);
       const pass = ctx.delegated({ r: "connector" });
       const s = await ctx.tool(pass, "pass_sections", { limit: 200 });
       ctx.check(Boolean(s.pass) && (s.sections ?? []).length > 0, `listed: ${JSON.stringify(s).slice(0, 200)}`);
       const c = await ctx.tool(pass, "pass_connect", { a: opsRec.sections[0], b: early.sections[0], how: "same bearing matter", notes: [opsRec.sections[0]] });
       ctx.check(/^#\d+:\d+$/.test(String(c.connection)), `connected: ${JSON.stringify(c)}`);
-      const f = await ctx.tool(pass, "pass_finish", {});
-      ctx.check(f.added === 1, `finished: ${JSON.stringify(f)}`);
+      const f = await ctx.api(`/api/connect-passes/${s.pass}/finish`, { method: "POST" });
+      ctx.check(f.added === 1 && f.finished === true, `finished over HTTP: ${JSON.stringify(f)}`);
+      const again = await ctx.tool(pass, "pass_finish", {});
+      ctx.check(Boolean(again.error), `nothing left open for the agent: ${JSON.stringify(again).slice(0, 160)}`);
       const list = await ctx.api("/api/connect-passes");
       ctx.check((list.passes ?? []).some((x) => x.id === s.pass && x.status === "finished"), `the pass is listed: ${JSON.stringify(list).slice(0, 200)}`);
       const u = await ctx.api(`/api/connect-passes/${s.pass}/undo`, { method: "POST" });
@@ -120,7 +128,7 @@ export default [
       const cnc = await thing(ctx, `E2E Saw ${tag}`, ["floor"]);
       const a = await record(ctx, "hood-a", [`E2E saw ${tag} blade is dull and wanders.`]);
       const b = await record(ctx, "hood-b", [`Three blades ordered for the saw ${tag}.`]);
-      const o = await record(ctx, "hood-o", [`Ops: the saw ${tag} vendor raised prices.`], "ops");
+      const o = await record(ctx, "hood-o", [`Ops: the saw ${tag} vendor raised prices.`], "ops", "alice");
       for (const s of [a, b, o]) await exec(ctx, `CREATE EDGE ABOUT FROM ${s.sections[0]} TO ${cnc} SET role = 'about'`);
       const r = await ctx.tool("bob", "search_graph", { query: `saw ${tag} blade dull wanders` });
       const nodes = r.neighbourhood?.nodes ?? [];
