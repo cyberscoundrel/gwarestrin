@@ -18,7 +18,7 @@ import { addClass, linkNote, linkSectionToClass, relate, replaceRelationship, up
 
 /** a worker writes no entries: the record is on record as its person put it */
 export async function workerUpsert() {
-  throw new Error("A worker writes no entries: the record is on record as its person put it. File its pieces (graph-rag_file_to_source, graph-rag_hold_piece, graph-rag_keep_piece).");
+  throw new Error("A worker writes no entries: the record is on record as its person put it. Hold or keep its pieces (graph-rag_hold_piece, graph-rag_keep_piece) and link them (graph-rag_relate_section, graph-rag_relate).");
 }
 
 const reply = (v) => ({ content: [{ type: "text", text: JSON.stringify(v) }] });

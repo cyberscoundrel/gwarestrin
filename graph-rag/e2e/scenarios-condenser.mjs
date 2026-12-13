@@ -144,7 +144,7 @@ export const scenarios = [
         request_access: { question: M + " what is our Q4 margin on the Exatron account" },
       };
       // what an off-record agent may call: reads, and nothing else. A new tool is in neither list until someone decides, and this fails.
-      const READS = ["search_graph", "schema_graph", "about_thing", "read_document", "find_shareable", "list_grants"];
+      const READS = ["search_graph", "schema_graph", "about_thing", "read_document", "find_shareable", "list_grants", "open_node"];
       const listed = await listTools(ctx, token);
       const unclassified = listed.filter((n) => !READS.includes(n) && !CALLS[n]);
       check(unclassified.length === 0, "every tool is either a read or refused here: " + unclassified.join(", "));
