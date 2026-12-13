@@ -123,6 +123,20 @@ and status; old database counts identical; health on :3000; :80 redirects to sig
 branch `dec-app`. Fix: compose uses `${DAB_WRITE_URL-...}` (empty stays empty), proven on gwnext (graph-rag sees an
 empty value and starts cleanly). The deploy file now names that commit.
 
+## Deployed into the application 2026-12-13 22:38 UTC (c3f6c24)
+On the user's approval, by the coordinator's instruction: steps 1 to 6 of docs/build/december-deploy.md; steps 7
+(gw-test) and 8 (Graph worker profile and pool: the user's) skipped. Pre-checks: 39 containers up; old database 59
+types, 10733 records; no filing thread running; no log lines in 10 minutes; 11 GB free. Step 1's :pre-dec tags and
+.env.pre-dec verified, not rewritten. Checkout kept tenants.yml (checksum) and every untracked file. Every
+DAB_WRITE_URL in `docker compose config` was "" before building. Database gwarestrin_dec created; images built;
+agent image published as registry:5443/gwarestrin-agent:dec (dev still there); graph-rag, provisioner, gwarestrin,
+gw-alice, gw-bob recreated. Checked at +6 minutes: the three app containers healthy, graph-rag and provisioner
+running, no restarts; the same 39 containers up; graph-rag listening on gwarestrin_dec with DAB_WRITE_URL empty, its
+28 types made, no errors; provisioner "platform admin connected", no container action and no error in its log, gw-test
+not restarted; old database counts unchanged (10733); health on :3000; :80 redirects to sign-in. Not checked (it
+would mean acting as a person): the six root classes, which graph-rag seeds on the first read of the class tree;
+the Graph worker profile and pool, which the user saves; a note filed end to end.
+
 ## Known broken / limits
 - No class tree beyond the six roots on gwnext: discovery was not run (out of scope tonight), so workers file
   instances under the roots.
