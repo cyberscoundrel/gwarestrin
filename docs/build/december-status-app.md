@@ -97,6 +97,20 @@ Driver scripts (not in the project): `.gwnext/drive.mjs`, `put-notes.sh`, `appro
 - Not run after the merge: graph-rag/e2e/e2e.sh (graph-rag npm test: 409 pass, 0 fail; server and web checks green).
 - Workers never used update_note on gwnext (they linked instead): the updating wording may need to say more plainly
   when an earlier note's text should change.
+- Merged `claude/dec-graph` again at 703f0b4 (adds GET /api/connect-passes/pending and POST .../:id/finish). The
+  pool does not use them: it lists with pass_sections under the pass agent's own token, which was proven end to end.
+- The pass once visited a note approved but not yet filed (between approval and the orchestrator's batch). Fixed in
+  1ef91de: the pass waits until intake, the orchestrator's inbox and threads have been empty for 5 minutes. Better
+  still would be graph-rag listing only notes whose filing is done (a request for dec-graph).
+- A brand-new chat agent switched on record by API and prompted at once answered "off record" once (the record state
+  reached it a moment later; the same message again worked). Not seen through the UI.
+- Who sees what after step 4 (the coordinator asked whether notes end up hidden from those who recorded them): 20 of
+  23 notes stayed at Operations, alice's position; 3 went to the root (admins only): "diep pay rate" and "Staffing for
+  second shift" (pay), and "tomas first week", raised one level because the typed check was unsure ("none at 0.54"),
+  as the November rules do. None came from the wider search reads. alice still sees all three, as their recorder;
+  others at Operations do not see "tomas first week". 11 connections are homed at the root because one end or a
+  note they rest on is there (8 by workers, 3 by the pass). Instances: 20 at Operations, 5 at the root, 5 "everyone".
+- Merged `claude/dec-graph` at f0cea8a (docs only since 703f0b4; graph-rag code on gwnext is current).
 - Model connection drops from inside sandboxes (see step 4) predate December (seen 2026-11-12 too); unresolved.
 
 ## Next, for a successor
