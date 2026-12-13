@@ -35,5 +35,5 @@ graph-rag starts and prompts no agent and makes no model call for any of it.
 - final full run at 703f0b4: 78/78 scenarios passed. Unit: 409 pass (the 12 DB tests skip there). DB: 12/12.
 
 ## Known limits
-- search_notes matches the stored 400-character preview (and a changed note's whole text), not the full text
+- (fixed) search_notes matches the whole text of a note: _text_full is stored at ingest; notes filed before this change match only their preview
 - the filing code that writes to sources (filing.js fileToSource and its tests) stays, reachable by no worker

@@ -123,7 +123,7 @@ export function ancestorsOf(classes, key) {
 
 /* ------------------------------------------------------------------ reading the graph */
 
-const NODE_FIELDS = "@rid AS rid, _kind, _home, _homes, label, name, _keys, _class_name, _class_key, _description, heading, _doc_id, _doc_title, _section, text_identity, _text_now, _history, _filed_at, _changed_at, _written_by, _valid_until";
+const NODE_FIELDS = "@rid AS rid, _kind, _home, _homes, label, name, _keys, _class_name, _class_key, _description, heading, _doc_id, _doc_title, _section, text_identity, _text_full, _text_now, _history, _filed_at, _changed_at, _written_by, _valid_until";
 
 async function classesNow() {
   const { allClasses } = await import("./classes.js");
@@ -171,6 +171,7 @@ export async function edgesOf(rids, db = realDb) {
 /** a section's current text: its updated text, else its text as filed (the document store), else the preview */
 export async function sectionText(row) {
   if (row?._text_now) return String(row._text_now);
+  if (row?._text_full) return String(row._text_full);
   try {
     const { storedChunks } = await import("./ingest.js");
     const c = (await storedChunks(row._doc_id)).find((x) => x.index === Number(row._section));
@@ -336,7 +337,7 @@ export async function openNode({ node }, scope, { db = realDb, readHomes = null 
   }
   if (row._kind === "thing") {
     const notes = rows.filter((r) => r._kind === "section").sort((a, b) => String(b._filed_at ?? "").localeCompare(String(a._filed_at ?? ""))).slice(0, 5);
-    out.recent_notes = notes.map((r) => ({ note: r.rid, day: dayOf(r), first_line: firstLine(titleOf(r), r._text_now ?? r.text_identity) }));
+    out.recent_notes = notes.map((r) => ({ note: r.rid, day: dayOf(r), first_line: firstLine(titleOf(r), r._text_now ?? r._text_full ?? r.text_identity) }));
   }
   if (row._kind === "class") {
     const c = row.class ?? cls.byRid.get(row.rid);
@@ -501,15 +502,15 @@ export async function searchNotes({ text, exclude = [], limit = 10 }, scope, db 
   const terms = searchTerms(text);
   if (!terms.length) throw refuse('give "text": a few words to look for (three letters or more)');
   const like = (t) => t.replace(/[%_'\\]/g, "");
-  const conds = terms.map((t) => `(text_identity ILIKE '%${like(t)}%' OR _text_now ILIKE '%${like(t)}%' OR name ILIKE '%${like(t)}%' OR heading ILIKE '%${like(t)}%')`);
+  const conds = terms.map((t) => `(text_identity ILIKE '%${like(t)}%' OR _text_full ILIKE '%${like(t)}%' OR _text_now ILIKE '%${like(t)}%' OR name ILIKE '%${like(t)}%' OR heading ILIKE '%${like(t)}%')`);
   const rows = await db.adbQuery(`SELECT ${NODE_FIELDS} FROM ${ENTITY_LABEL} WHERE _kind = 'section' AND (${conds.join(" OR ")})${homeFilter(scope)}${liveClause()} LIMIT 300`).catch(() => []);
   const skip = new Set(exclude.map(String));
   const hits = rows
     .map((r) => ({ ...r, rid: String(r.rid) }))
     .filter((r) => !skip.has(r.rid))
-    .map((r) => ({ r, s: termScore(terms, `${r.name ?? ""} ${r.heading ?? ""} ${r._text_now ?? r.text_identity ?? ""}`) }))
+    .map((r) => ({ r, s: termScore(terms, `${r.name ?? ""} ${r.heading ?? ""} ${r._text_now ?? r._text_full ?? r.text_identity ?? ""}`) }))
     .sort((a, b) => b.s - a.s || String(b.r._filed_at ?? "").localeCompare(String(a.r._filed_at ?? "")));
-  return { matches: hits.length, notes: hits.slice(0, limit).map(({ r }) => ({ note: r.rid, day: dayOf(r), title: titleOf(r), first_line: firstLine(null, r._text_now ?? r.text_identity) })) };
+  return { matches: hits.length, notes: hits.slice(0, limit).map(({ r }) => ({ note: r.rid, day: dayOf(r), title: titleOf(r), first_line: firstLine(null, r._text_now ?? r._text_full ?? r.text_identity) })) };
 }
 export async function workerSearchNotes(args, identity, env) {
   const { ctx, scope } = await workerJob(identity, env);

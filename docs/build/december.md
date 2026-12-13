@@ -23,7 +23,7 @@ so `read_dependencies` keeps working. A replaced edge stays as history and is ne
 
 Section properties added: `_text_now` (the current text after an update; absent = the text as filed), `_history`
 (JSON list of `{ text, changed_by, at }`, oldest first: every earlier version and the note that caused the change),
-`_changed_at`, `_filed_at` (set at ingest).
+`_changed_at`, `_filed_at` and `_text_full` (the whole text as filed; both set at ingest).
 
 New document type `ConnectPass`: `id`, `agent`, `status` (`open` | `finished` | `undone`), `started_at`,
 `finished_at`, `since` (the start of the last finished pass), `added` (count).
@@ -118,8 +118,8 @@ HTTP (root person, the admin token; the app's pool uses these):
 
 - Code: `graph-rag/src/connections.js`; wiring in `worker-tools.js`, `server.js`, `delegation.js`, `routes.js`,
   `search.js`; `instances.js` (read_dependencies hides a replaced dependency); `ingest.js` (`_filed_at`).
-- `search_notes` matches words in the stored preview of a note (its first 400 characters) and in a changed note's
-  whole text; a word past the first 400 characters of an unchanged long note is not found.
+- `search_notes` matches words anywhere in a note: its whole text as filed (`_text_full`, stored at ingest) or its
+  changed text. Notes filed before this build have no `_text_full` and match on their 400-character preview only.
 - `update_note` takes the text whole (at most 4000 characters) and re-embeds it; if the embedding route is out it is
   embedded later by the sweep.
 - A connection with an instance end takes no home from the instance; whether the reader sees the instance is checked

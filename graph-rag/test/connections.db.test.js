@@ -95,6 +95,17 @@ t("search_notes and read_note: only what the audience sees, never this record's 
   assert.ok(!n.connections.some((c) => c.a === ids.e3 || c.b === ids.e3));
 });
 
+t("search_notes matches the whole text of a note, a word past character 400 included, and keeps the filter", async () => {
+  const long = "The coolant on CNC 5 was checked. " + "Nothing else of note happened on the shift that day. ".repeat(10) + "Then the zirconfloat gasket split.";
+  assert.ok(long.indexOf("zirconfloat") > 400);
+  const preview = long.slice(0, 399) + "…";
+  for (const [key, home] of [["long", "floor"], ["longOps", "ops"]]) ids[key] = rid(await db.adbCommand("CREATE VERTEX Entity SET name = :n, _kind = 'section', _home = :h, _origin = :h, _doc_id = :d, _doc_title = :d, _section = 0, text_identity = :p, _text_full = :t, _filed_at = '2026-12-02T00:00:00.000Z'", "sql", { n: key + " §1", h: home, d: "doc-" + key, p: preview, t: long }));
+  const s = await C.workerSearchNotes({ text: "zirconfloat gasket" }, worker(ids.jobA, ids.sA1), env);
+  assert.deepEqual(s.notes.map((n) => n.note), [ids.long], "found past character 400; the ops note is not shown to the floor");
+  const r = await C.workerReadNote({ note: ids.long }, worker(ids.jobA, ids.sA1), env);
+  assert.match(r.text, /zirconfloat gasket split/, "read in full");
+});
+
 t("list_notes: the notes on an instance the audience sees, newest first", async () => {
   const l = await C.workerListNotes({ instance: ids.cnc2 }, worker(ids.jobA, ids.sA1), env);
   const notes = l.notes.map((n) => n.note);
