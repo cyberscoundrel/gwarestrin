@@ -114,5 +114,8 @@ keepDays.
 
 - Models stay the application's own routing (the local Qwen via litellm, as the Graph worker profile names). gwnext
   ran on GLM 5.3 Flash; filing and pass turn times on the local model will be longer.
+- Recreating the app while a filing thread runs leaves that thread "running" until its lease runs out (November
+  behaviour); the connecting pass waits for it. Deploy while Graph worker shows nothing working, or release the
+  thread (POST graph-rag /api/worker/threads/:id/release with the admin token).
 - Parallel workers can make the same instance twice (seen on gwnext: "CNC 3" twice, "Forklift" and "Toyota forklift").
 - See docs/build/december-status-app.md, "Known broken / limits", for the rest.
