@@ -53,7 +53,7 @@ interface PoolStatus {
   threads?: Record<string, number>;
   open_questions?: number;
   open_proposals?: number;
-  master?: { on: boolean; halted: boolean; handlers: number; signals: number } | null;
+  master?: { on: boolean; halted: boolean; handlers: number; signals: number; intake?: number } | null;
 }
 
 interface ClaimedHandler {
@@ -81,6 +81,8 @@ const CUT_OFF =
   "Your last reply was cut off (it was too long, or the model failed) before you finished. Carry on with the signals above from where you were: check what you already started (worker_status) before starting anything again, and start workers a few at a time, keeping each call short.";
 const HANDLER_TURN_MS = 20 * 60_000;
 const VISIT_MS = 20 * 60_000;
+/** how long filing must have been quiet before a connecting pass starts */
+const QUIET_MS = 5 * 60_000;
 /** visits between compactions of the pass agent's conversation */
 const VISITS_PER_COMPACT = 8;
 
@@ -103,6 +105,8 @@ export class GraphPool {
   private handlersBusy = false;
   private passBusy = false;
   private lastPass = 0;
+  /** the last tick at which anything was on its way to being filed (intake, the orchestrator's signals, threads) */
+  private lastFilingBusy = Date.now();
   /** the last connecting pass, for the panel: when, how many notes visited, how many connections it added */
   lastPassResult: { at: string; pass: string | null; visited: number; added: number; error?: string } | null = null;
   private ticking = false;
@@ -189,9 +193,12 @@ export class GraphPool {
       }
       // the connecting pass: while the pool runs at all (size above 0), once filing has gone quiet (nothing pending or
       // running), at most once per interval
-      const filing = (status.threads?.pending ?? 0) + (status.threads?.running ?? 0) + this.active.size;
+      // a note put on record waits in the intake, then in a batch for the orchestrator, before its thread exists:
+      // the pass waits until nothing has been on its way for QUIET_MS, so it visits notes after they are filed
+      const filing = (status.threads?.pending ?? 0) + (status.threads?.running ?? 0) + this.active.size + (status.master?.intake ?? 0) + (status.master?.signals ?? 0);
+      if (filing) this.lastFilingBusy = Date.now();
       const pass = passSettings(profile.graphWorker);
-      if (pass.enabled && size > 0 && !filing && !this.passBusy && Date.now() - this.lastPass > pass.everyMs && this.manager.runningCount() < this.maxAgents()) {
+      if (pass.enabled && size > 0 && !filing && Date.now() - this.lastFilingBusy > QUIET_MS && !this.passBusy && Date.now() - this.lastPass > pass.everyMs && this.manager.runningCount() < this.maxAgents()) {
         void this.connectPass(profile.id).catch((e) => log.warn(`connecting pass: ${e instanceof Error ? e.message : String(e)}`));
       }
       // with a master, workers leave one agent slot free: the master's turns and handlers never starve
