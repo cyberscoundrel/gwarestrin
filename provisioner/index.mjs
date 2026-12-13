@@ -467,6 +467,9 @@ async function ensureContainer(name, tier, containers) {
     }
     return;
   }
+  // seed tenants are compose-managed: their containers come from compose (which needs the instance file this
+  // pass just wrote), never from here
+  if (SEED.has(name)) return;
   if (existsSync("/data/providers.json") === false) throw new Error("providers.json missing — cannot provision container");
   const spec = tenantContainerSpec(name, tier);
   const created = await docker("POST", `/containers/create?name=${TENANT_PREFIX}${name}`, spec);
