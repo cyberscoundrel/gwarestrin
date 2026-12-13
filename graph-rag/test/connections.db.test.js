@@ -55,6 +55,9 @@ before(async () => {
   await db.adbCommand("INSERT INTO Job SET id = :id, kind = 'review', payload = :p", "sql", { id: ids.jobA, p: JSON.stringify({ record: "doc-A", sections: [ids.sA1], home: "floor" }) });
   await db.adbCommand("INSERT INTO Job SET id = :id, kind = 'review', payload = :p", "sql", { id: ids.jobB, p: JSON.stringify({ record: "doc-B", sections: [ids.sB1], home: "ops" }) });
   env = await (await import("../src/filing.js")).liveEnv();
+  // the earlier notes' filing is finished (a done filing job covers them), so the pass lists them
+  ids.jobDone = randomUUID();
+  await db.adbCommand("INSERT INTO Job SET id = :id, kind = 'review', status = 'done', payload = :p", "sql", { id: ids.jobDone, p: JSON.stringify({ record: "doc-1", sections: [ids.e1, ids.e2, ids.e3, ids.e4], home: "org" }) });
 });
 
 t("relate_section with a class: an ABOUT edge to the class with the note's own words", async () => {
@@ -203,6 +206,7 @@ t("the pass: lists new notes, connects with the notes it rests on at the stricte
   const s = await C.passSections({}, p);
   assert.equal(s.since, null);
   assert.ok(s.sections.some((x) => x.note === ids.e3));
+  assert.ok(!s.sections.some((x) => x.note === ids.sA1 || x.note === ids.sB1), "a note whose filing is not finished is not listed");
   const c = await C.passConnect({ a: ids.e3, b: ids.e2, how: "same bearing matter", notes: [ids.e3, ids.e2] }, p);
   const e = (await db.adbQuery(`SELECT home, by_kind, pass, rests_on FROM ${c.connection}`))[0];
   assert.deepEqual([e.home, e.by_kind, e.pass], ["ops", "pass", s.pass]);
@@ -231,7 +235,15 @@ t("the pool's HTTP side: pending lists what a new pass would, opening nothing; a
   assert.ok(p0.since, "after the finished pass above");
   assert.equal(p0.sections.length, 0);
   assert.equal((await db.adbQuery("SELECT count(*) AS n FROM ConnectPass"))[0].n, before, "pending opens no pass");
-  await db.adbCommand(`CREATE VERTEX Entity SET name = 'new §1', _kind = 'section', _home = 'floor', _doc_id = 'doc-new', _doc_title = 'doc-new', _section = 0, text_identity = 'A new note.', _filed_at = :f`, "sql", { f: new Date(Date.now() + 1000).toISOString() });
+  const newRid = rid(await db.adbCommand(`CREATE VERTEX Entity SET name = 'new §1', _kind = 'section', _home = 'floor', _doc_id = 'doc-new', _doc_title = 'doc-new', _section = 0, text_identity = 'A new note.', _filed_at = :f`, "sql", { f: new Date(Date.now() + 1000).toISOString() }));
+  const newJob = randomUUID();
+  await db.adbCommand("INSERT INTO Job SET id = :id, kind = 'review', status = 'running', payload = :p", "sql", { id: newJob, p: JSON.stringify({ record: "doc-new", sections: [newRid], home: "floor" }) });
+  assert.equal((await C.pendingSections()).sections.length, 0, "approved and on record, but its filing is still running: not listed");
+  await db.adbCommand("UPDATE Job SET status = 'done' WHERE id = :id", "sql", { id: newJob });
+  const kick = randomUUID();
+  await db.adbCommand("INSERT INTO Job SET id = :id, kind = 'review', status = 'pending', payload = :p", "sql", { id: kick, p: JSON.stringify({ record: "doc-new", sections: [newRid], home: "floor" }) });
+  assert.equal((await C.pendingSections()).sections.length, 0, "a fresh worker still to file it (a kick-back): not listed");
+  await db.adbCommand("UPDATE Job SET status = 'done' WHERE id = :id", "sql", { id: kick });
   const p1 = await C.pendingSections();
   assert.equal(p1.sections.length, 1);
   assert.deepEqual(Object.keys(p1.sections[0]).sort(), ["day", "note", "title"]);

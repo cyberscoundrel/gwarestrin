@@ -32,7 +32,8 @@ graph-rag starts and prompts no agent and makes no model call for any of it.
 ## Replay
 - full run before the last fix: 76/78; both failures were in scenarios-december.mjs (bob wrote the ops note
   himself, so he saw it; notes made by SQL had no embedding). Both fixed; ONLY=december 4/4.
-- final full run at 703f0b4: 78/78 scenarios passed. Unit: 409 pass (the 12 DB tests skip there). DB: 12/12.
+- pass_sections and /pending list only notes whose filing is finished (a done review Job covers them, none still open)
+- final full run with that change: 78/78 scenarios passed. Earlier at 703f0b4: 78/78. Unit: 409 pass (the 12 DB tests skip there). DB: 12/12.
 
 ## Known limits
 - (fixed) search_notes matches the whole text of a note: _text_full is stored at ingest; notes filed before this change match only their preview

@@ -101,6 +101,8 @@ export default [
       const alice = await ctx.tool("alice", "open_node", { node: cnc });
       ctx.check((alice.connections ?? []).some((c) => c.a === opsRec.sections[0]), "alice at Operations does");
       // the pass, as the app would run it: the pool asks over HTTP what is pending, the agent works by MCP
+      ctx.check((await ctx.api("/api/connect-passes/pending")).sections?.every((x) => x.note !== early.sections[0]), "a note still being filed is not pending");
+      await exec(ctx, `UPDATE Job SET status = 'done' WHERE id = '${early.job}'`);
       const pending = await ctx.api("/api/connect-passes/pending");
       ctx.check((pending.sections ?? []).some((x) => x.note === early.sections[0]), `pending lists the new notes: ${JSON.stringify(pending).slice(0, 200)}`);
       const pass = ctx.delegated({ r: "connector" });

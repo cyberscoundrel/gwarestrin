@@ -621,14 +621,47 @@ export async function openPass(agent, db = realDb) {
   return p;
 }
 
-/** pass_sections: the notes filed or changed since the last finished pass started */
+/**
+ * The notes whose filing is finished, as the November build marks it: a filing job (Job, kind review) that covers
+ * the section is done, and none that covers it is still pending, running or waiting (a kick-back's fresh worker).
+ */
+export async function filingFinished(rids, db = realDb) {
+  const want = new Set(rids.map(String));
+  const done = new Set();
+  const open = new Set();
+  const jobs = await db.adbQuery("SELECT status, payload FROM Job WHERE kind = 'review' LIMIT 50000").catch(() => []);
+  for (const j of jobs) {
+    let p = null;
+    try {
+      p = typeof j.payload === "string" ? JSON.parse(j.payload) : j.payload;
+    } catch {
+      continue;
+    }
+    for (const s of Array.isArray(p?.sections) ? p.sections.map(String) : []) {
+      if (!want.has(s)) continue;
+      if (j.status === "done") done.add(s);
+      else if (["pending", "running", "waiting", "new"].includes(j.status)) open.add(s);
+    }
+  }
+  return new Set([...done].filter((s) => !open.has(s)));
+}
+
+/** the notes filed or changed since `since` whose filing is finished, oldest first */
+async function newFinished(since, db) {
+  const where = since ? " AND (_filed_at >= :since OR _changed_at >= :since)" : "";
+  const rows = (await db.adbQuery(`SELECT ${NODE_FIELDS} FROM ${ENTITY_LABEL} WHERE _kind = 'section'${where} ORDER BY _filed_at ASC, @rid ASC LIMIT 5000`, { since }).catch(() => [])).map((r) => ({ ...r, rid: String(r.rid) }));
+  const fin = await filingFinished(rows.map((r) => r.rid), db);
+  return rows.filter((r) => fin.has(r.rid));
+}
+
+/** pass_sections: the notes filed or changed since the last finished pass started, whose filing is finished */
 export async function passSections({ limit = 50, offset = 0 }, identity, db = realDb) {
   const p = await openPass(identity.agent ?? identity.user, db);
   const lim = Math.max(1, Math.min(200, Number(limit) || 50));
   const off = Math.max(0, Number(offset) || 0);
-  const where = p.since ? " AND (_filed_at >= :since OR _changed_at >= :since)" : "";
-  const total = (await db.adbQuery(`SELECT count(*) AS n FROM ${ENTITY_LABEL} WHERE _kind = 'section'${where}`, { since: p.since }).catch(() => []))[0]?.n ?? 0;
-  const rows = await db.adbQuery(`SELECT ${NODE_FIELDS} FROM ${ENTITY_LABEL} WHERE _kind = 'section'${where} ORDER BY _filed_at ASC, @rid ASC SKIP ${off} LIMIT ${lim}`, { since: p.since }).catch(() => []);
+  const all = await newFinished(p.since, db);
+  const total = all.length;
+  const rows = all.slice(off, off + lim);
   const sections = [];
   for (const r of rows) {
     const row = { ...r, rid: String(r.rid) };
@@ -685,9 +718,8 @@ export async function lastSince(db = realDb) {
 export async function pendingSections({ limit = 500 } = {}, db = realDb) {
   const since = await lastSince(db);
   const lim = Math.max(1, Math.min(5000, Number(limit) || 500));
-  const where = since ? " AND (_filed_at >= :since OR _changed_at >= :since)" : "";
-  const rows = await db.adbQuery(`SELECT ${NODE_FIELDS} FROM ${ENTITY_LABEL} WHERE _kind = 'section'${where} ORDER BY _filed_at ASC, @rid ASC LIMIT ${lim}`, { since }).catch(() => []);
-  return { since, sections: rows.map((r) => ({ note: String(r.rid), day: dayOf(r), title: titleOf(r) })) };
+  const rows = (await newFinished(since, db)).slice(0, lim);
+  return { since, sections: rows.map((r) => ({ note: r.rid, day: dayOf(r), title: titleOf(r) })) };
 }
 
 /** for the app's pool over HTTP: finish an open pass by its id (pass_finish is the agent's own way) */

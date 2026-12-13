@@ -86,7 +86,7 @@ capability other than these calls.
 
 | tool | arguments | result |
 |---|---|---|
-| `pass_sections` | `limit` (default 50, at most 200); `offset` | Opens a pass for this agent if none is open. `{ pass, since, sections: [{ note, day, title, text }], total, next_offset? }`: the notes filed or changed since the last finished pass started. |
+| `pass_sections` | `limit` (default 50, at most 200); `offset` | Opens a pass for this agent if none is open. `{ pass, since, sections: [{ note, day, title, text }], total, next_offset? }`: the notes filed or changed since the last finished pass started, **whose filing is finished**: a filing job (Job, kind review) covering the note is done and none covering it is pending, running or waiting. |
 | `pass_connect` | `a`, `b`: an instance id, a class name or a note id; `how` (1 to 80 chars); `notes`: the ids of the notes it rests on (at least one) | `{ connection }`. A RELATES_TO marked `by_kind: "pass"`, with `pass` and `rests_on`; refused when the two are already connected, class to class, or a node to itself. |
 | `pass_finish` | none | `{ pass, added }`: the pass is finished; the next pass lists from its start. |
 
@@ -94,7 +94,8 @@ Also given to the pass: `search_graph`, `open_node`, `search_notes` (as the root
 
 HTTP (root person, the admin token; the app's pool uses these):
 - `GET /api/connect-passes/pending` (optional `?limit=`, default 500): `{ since, sections: [{ note, day, title }] }`, the notes
-  a new pass would list (filed or changed since the last finished pass started). Opens nothing.
+  a new pass would list (filed or changed since the last finished pass started, and their filing finished, as for
+  `pass_sections`). Opens nothing.
 - `POST /api/connect-passes/:id/finish`: finishes an open pass by id (the id `pass_sections` returned to the agent).
   `{ pass, added, finished: true }`. Refused when the pass is not open. Same effect as the agent's `pass_finish`.
 - `GET /api/connect-passes`: the passes with their counts (`id, agent, status, started_at, finished_at, since, added`).
