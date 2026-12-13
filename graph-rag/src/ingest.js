@@ -100,7 +100,7 @@ async function ingestDocument(p) {
         _text: c.text,
         ...(c.heading ? { properties: { heading: c.heading } } : {}),
         ...(vu ? { valid_until: vu } : {}),
-        _system: { _kind: "section", _doc_id: p.doc_id, _doc_title: untitled(p.doc_id), _section: c.index, _filed_at: filedAt },
+        _system: { _kind: "section", _doc_id: p.doc_id, _doc_title: untitled(p.doc_id), _section: c.index, _filed_at: filedAt, _text_full: c.text },
       })),
       // R11.5: a section starts at the position of the person who put it on record
       home: p.home,

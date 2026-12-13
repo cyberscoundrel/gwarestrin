@@ -76,6 +76,7 @@ export const TYPES = {
       _recorded_at: "STRING",
       _record_position: "STRING", // where its sections start (R11)
       _record_reason: "STRING",
+      _text_full: "STRING", // a section: its whole text as filed (ingest), so search_notes matches all of it
       _filed_at: "STRING", // a section: when it was filed (ingest), so the connecting pass lists what is new
       _text_now: "STRING", // a section: its current text once an earlier version was changed (December)
       _history: "STRING", // a section: JSON [{ text, changed_by, changed_by_record, at }], every earlier version
