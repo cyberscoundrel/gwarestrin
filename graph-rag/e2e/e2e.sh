@@ -12,7 +12,7 @@
 #   ONLY=condenser graph-rag/e2e/e2e.sh  only the scenarios whose name, file or stream matches
 set -euo pipefail
 cd "$(dirname "$0")/.."
-NET="gr-e2e-$$"
+NET="${E2E_NET:-gr-e2e-$$}"
 CFG="$(mktemp -d)"
 ADB_IMAGE="${ADB_IMAGE:-arcadedata/arcadedb:latest}"
 NODE="node:22-alpine"

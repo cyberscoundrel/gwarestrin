@@ -15,7 +15,7 @@ All MCP tool names get the server prefix the app adds (`graph-rag_...`).
 | edge | from -> to | properties |
 |---|---|---|
 | `ABOUT` | section -> instance **or class** | `role`, `words` (the note's own words for the kind, class links only), `at` |
-| `RELATES_TO` (new) | any of instance, class, section -> any of instance, class, section (never class -> class, never a node to itself) | `how` (a few words, reads "a how b"), `dependency` (`none`, `a depends on b`, `b depends on a`), `home`, `by` (`worker`, `pass`, `person`), `stated_by` (user), `source` (the section that states it), `rests_on` (LIST of section ids; a pass connection's), `pass` (pass id), `at`, `replaced_by` (edge id), `replaced_in` (section id), `replaced_at` |
+| `RELATES_TO` (new) | any of instance, class, section -> any of instance, class, section (never class -> class, never a node to itself) | `how` (a few words, reads "a how b"), `dependency` (`none`, `a depends on b`, `b depends on a`), `home`, `by_kind` (`worker` or `pass`), `stated_by` (user), `source` (the section that states it), `rests_on` (LIST of section ids; a pass connection's), `pass` (pass id), `at`, `replaced_by` (edge id), `replaced_in` (section id), `replaced_at` |
 | `DEPENDS_ON` | instance **or class** -> instance or class | as before, plus `relation` (the RELATES_TO it came with), `replaced_by`, `replaced_at` |
 
 A relationship stated with a dependency is one `RELATES_TO` plus one `DEPENDS_ON` (dependent -> what it depends on),
@@ -52,10 +52,10 @@ A piece a source should hold is now Held or Kept by the worker, never Filed or P
 | tool | arguments | result |
 |---|---|---|
 | `relate_section` (extended) | `section`; `instance` (id) **or** `class` (name); `words` (optional, class only: the note's own words for the kind); `role` | `{ section, instance }` or `{ section, class, words }` |
-| `add_class` | `instance` (id), `class` (name) | `{ instance, classes, moved_down_from? }`. A class below one it already has moves it down (the old INSTANCE_OF edge goes); a class above one it has is refused as already implied. |
-| `relate` | `section`; `a`, `b`: an instance id, a class name, or `"this note"`; `how` (1 to 80 chars, reads "a how b"); `dependency`: `none` \| `a depends on b` \| `b depends on a` | `{ relationship: "#45:0", a, b, how, dependency, home }` |
+| `add_class` | `section`, `instance` (id), `class` (name) | `{ instance, classes, moved_down_from? }`. A class below one it already has moves it down (the old INSTANCE_OF edge goes); a class above one it has is refused as already implied. |
+| `relate` | `section`; `a`, `b`: an instance id, a class name, or `"this note"`; `how` (1 to 80 chars, reads "a how b"); `dependency`: `none` \| `a depends on b` \| `b depends on a` (refused with a note end) | `{ relationship: "#45:0", a, b, how, dependency }`. Also relates the section to each instance end (ABOUT). Refused: class to class, a node to itself, the same two already related in this note. |
 | `replace_relationship` | `section`; `relationship` (edge id from `open_node`); `a`, `b`, `how`, `dependency` as in `relate` | `{ replaced, by }`: the new one stands, the old one is kept, marked replaced |
-| `search_notes` | `text`; `section` (optional, to leave this record out) | `{ notes: [{ note, day, title, first_line }] }`, up to 10, notes the audience sees, word match, newest first among equals; this record's own sections left out |
+| `search_notes` | `text` | `{ notes: [{ note, day, title, first_line }] }`, up to 10, notes the audience sees, word match, newest first among equals; this record's own sections left out |
 | `read_note` | `note` (id) | `{ note, day, title, text (current), changed: n?, linked_to: [...], connections: [{ id, reads }] }` |
 | `list_notes` | `instance` (id) | `{ instance, name, notes: [{ note, day, title, text, changed? }] }`, newest first |
 | `link_note` | `section`; `note` (an earlier note's id); `how` | `{ relationship }`: a RELATES_TO from this note to that one |
@@ -87,7 +87,7 @@ capability other than these calls.
 | tool | arguments | result |
 |---|---|---|
 | `pass_sections` | `limit` (default 50, at most 200); `offset` | Opens a pass for this agent if none is open. `{ pass, since, sections: [{ note, day, title, text }], total, next_offset? }`: the notes filed or changed since the last finished pass started. |
-| `pass_connect` | `a`, `b`: an instance id, a class name or a note id; `how` (1 to 80 chars); `notes`: the ids of the notes it rests on (at least one) | `{ connection }`. A RELATES_TO marked `by: "pass"`, with `pass` and `rests_on`; refused when the two are already connected, class to class, or a node to itself. |
+| `pass_connect` | `a`, `b`: an instance id, a class name or a note id; `how` (1 to 80 chars); `notes`: the ids of the notes it rests on (at least one) | `{ connection }`. A RELATES_TO marked `by_kind: "pass"`, with `pass` and `rests_on`; refused when the two are already connected, class to class, or a node to itself. |
 | `pass_finish` | none | `{ pass, added }`: the pass is finished; the next pass lists from its start. |
 
 Also given to the pass: `search_graph`, `open_node`, `search_notes` (as the root).
