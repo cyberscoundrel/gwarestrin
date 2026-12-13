@@ -12,7 +12,7 @@ Settled by the user: the application gets **a new empty graph database beside th
 
 | Part | Change | Restart |
 |---|---|---|
-| code | `~/gwarestrin` from 0e48d84 to DEPLOY_COMMIT (branch `claude/dec-app` on the `~/gw-dev` clone) | |
+| code | `~/gwarestrin` from 0e48d84 to 291efd9 (branch `claude/dec-app` on the `~/gw-dev` clone; later commits on the branch touch docs only) | |
 | image `gwarestrin:local` | rebuilt (server, web, shared) | `gwarestrin`, `gw-alice`, `gw-bob` recreated; `gw-test` (provisioner-made) restarted by hand, see step 7 |
 | image `gwarestrin-graph-rag` | rebuilt (December graph-rag: connections, updating, the pass's calls) | `graph-rag` recreated |
 | image `gwarestrin-provisioner` | rebuilt (counts only its own project's tenants; never creates the seeds' containers) | `provisioner` recreated |
@@ -40,7 +40,7 @@ Run on the host as `cyber`. Nothing here prints a secret; passwords are read fro
 2. **Fetch and check out the build** (the application's clone does not have the branch; take it from `~/gw-dev`):
    ```bash
    git fetch ~/gw-dev claude/dec-app:dec-app
-   git checkout --detach DEPLOY_COMMIT    # keeps the local traefik/dynamic/tenants.yml change; untracked files stay
+   git checkout --detach 291efd9    # keeps the local traefik/dynamic/tenants.yml change; untracked files stay
    ```
 3. **`.env`**: add three lines (edit by hand; do not print the file):
    ```
@@ -84,6 +84,14 @@ Run on the host as `cyber`. Nothing here prints a secret; passwords are read fro
 What the new database does not have: everything in the old one (notes, instances, the class tree beyond the six
 roots, source declarations, the class map / organization policy, open questions and approvals). Who sees what is
 unchanged: positions and tokens come from `graph-rag-config/` (files), not the database.
+
+Proven on gwnext (2026-12-13): `create database` through the server API, graph-rag pointed at the new database by
+`GRAPH_DB` (it came up empty, pool settings at their defaults), and pointed back (the 21 notes, 27 instances and
+the pool settings were all there again).
+
+The connecting pass runs only while the pool runs (pool size above 0) and filing is quiet, at most hourly unless the
+profile says otherwise. To keep it off at first, untick "Connecting pass" in the Graph worker profile before step 8's
+save.
 
 ## Going back
 

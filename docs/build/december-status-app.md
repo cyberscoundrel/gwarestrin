@@ -49,8 +49,42 @@ Deadline: ready to go into the application by the morning of 2026-12-14 (US East
     switched off, hourly by default). Count: Graph worker panel line from GET /api/graph-worker/connect-passes.
   - Checks: server tsc + vitest (192), web svelte-check, vitest, vite build all green.
 
-## In progress
-- Step 4: 21 synthetic notes on record as alice (approved by admin), filing, the pass, 6 open questions.
+## Step 4: end to end on gwnext (2026-12-13, 20:23-20:46 UTC, all synthetic, GLM 5.3 Flash)
+
+Through the real app path: alice's chat agent put 21 notes on record (one chat message each; ux-ab02, ux-aa13,
+ux-t06, ux-w11, ux-m01, ux-note 13, ux-w05, ux-ai06, ux-aj02, ux-ak03, ux-aa07, ux-aw10, ux-aq01, ux-aa05, ux-aj09,
+marker-4, ux-ad03, then the four changes add-02, add-05, add-08, add-12). admin approved them in the review queue
+(17 first; the 4 changes after those were filed). The orchestrator batched them and the pool ran 21 filing threads,
+21 done, 0 failed. Then the connecting pass (switched on in the profile), then 6 open questions from
+retrieval-1/out/questions2.json (o07, o13, o14, o01, o12, o03) asked by alice in fresh chats, before and after the pass.
+Driver scripts (not in the project): `.gwnext/drive.mjs`, `put-notes.sh`, `approve.mjs`, `ask.sh`, logs in `.gwnext/logs/`.
+
+- Linked: 57 note-to-instance/class links (ABOUT), 20 relationships stated by workers (RELATES_TO), 2 dependencies;
+  21 instances made (Diep, CNC 2/3/5, Toro, PO 4471, BSE, Exatron, INSPECT-2, job 3260356, Tomas Reyes, Traernax
+  Lindqvist, Grazzalt, Lucas, ...). Earlier notes linked: Tomas's first week -> second-shift staffing; inspect
+  backed up -> INSPECT-2 down; and each change to the note it changes.
+- Filing log: 29 Kept, 2 Held (questions to alice: no dbo_Employee row for Traernax; which of two Diep Nguyen rows
+  takes the pay rate). No data source was written: the write DAB received no request at all.
+- Updated: 1 relationship replaced (Toro: "queued behind BSE" -> "ahead of BSE"). No earlier note's text was
+  updated: for the floater date, Diep's lifting limit and the overtime rate the workers linked the new note to the
+  old one ("follows up: pushes the date ... to Dec 19", "clears the 20-pound limit") instead. For overtime the worker
+  also made an instance "Saturday overtime rate" (a rate is not an instance).
+- The pass: 21 visits in 2 min 20 s, 14 connections added (count shown by GET /api/graph-worker/connect-passes and the
+  panel). All read as sound or weak, none meaningless: e.g. "job 3260356 slips because INSPECT-2 is down",
+  "Toro rush delays Job 3260372's cert'd shipment", "supersedes: overtime raised to double time", and it flagged the
+  duplicates ("both name CNC 3; same machine under two ids").
+- Answers (before / after the pass): all six answered the direct facts, with the current values (floaters Dec 19,
+  Diep cleared, overtime double time). Wider facts reached: o01 INSPECT-2, job 3260356 slip, Lucas's overtime, CNC 2;
+  o07 INSPECT-2, Diep on CNC 5, double time, scrap rate (after the pass); o03 second shift, Traernax, Grazzalt,
+  Tomas, Diep cleared, double time, plus a Brightline job read from the synthetic SQL; o14 both forklift notes;
+  o12 (after) the BSE certs job and the inspection backlog, but called overtime "time-and-a-half" (stale); o13 rate,
+  limit cleared, CNC 5.
+- Failures: model connection drops inside the OpenShell sandbox ("Connection error"/"terminated" with litellm
+  logging only 200s): 4 of 6 first calls in round 1, 4 in round 2; the driver re-sent once. Two answers were cut
+  mid-turn (r1 o12, r2 o13; o13 asked again and answered). The chat agents' SQL reads often failed on entity or
+  column names (EntityNotFound 'Job', 'Work_Center'; missing 'entity'), then succeeded with the dbo_ names.
+  Parallel workers duplicated instances (CNC 3 twice; "Forklift" and "Toyota forklift"). alice's own pay notes are
+  shown to her as "admins-only" (as in November: she wrote them).
 
 ## Known broken / limits
 - No class tree beyond the six roots on gwnext: discovery was not run (out of scope tonight), so workers file
