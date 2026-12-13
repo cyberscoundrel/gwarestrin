@@ -418,7 +418,9 @@ export class GraphPool {
         if (typeof page.next_offset !== "number" || page.next_offset <= offset) break;
         offset = page.next_offset;
       }
-      if (notes.length) log.info(`connecting pass ${(passId ?? "").slice(0, 8)}: ${notes.length} note(s) to visit`);
+      // nothing new: the pass stays open (the next one lists from the same point), nothing to finish
+      if (!notes.length) return { visited: 0, added: 0 };
+      log.info(`connecting pass ${(passId ?? "").slice(0, 8)}: ${notes.length} note(s) to visit`);
       for (const n of notes) {
         if (!this.manager.getRunning(agentId)) await this.manager.start(agentId);
         const settled = this.manager.waitSettled(agentId, VISIT_MS);
