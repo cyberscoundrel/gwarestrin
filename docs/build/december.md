@@ -102,6 +102,25 @@ HTTP (root person, the admin token; the app's pool uses these):
 
 ## What the app side must do
 
-- Mint `r: "connector"` tokens for the pass agent and run it (one visit per new note was what worked in connect-1).
-- Rewrite the worker's instructions: no `file_to_source`; the new linking, relationship, earlier-note and updating calls.
-- Show the cut note of `search_graph` to agents as it is.
+- Mint `r: "connector"` tokens (signed as for `master`) for the pass agent and run it; graph-rag runs no agent. The
+  pool can ask `GET /api/connect-passes/pending` whether there is anything to do, give the agent the ids, and close
+  the pass with `POST /api/connect-passes/:id/finish` (or let the agent call `pass_finish`).
+- Rewrite the worker's instructions (packages/server ... instructions/worker.ts): no `file_to_source`; a piece a
+  source should hold is Held (`hold_piece`, a question to the recorder) or Kept; the new linking, relationship,
+  earlier-note and updating calls above. The brief graph-rag composes (pool.js `taskBrief`) now says "You never write
+  to a data source" in place of the file_to_source sentence; nothing else in it changed. It still lists what each
+  source takes (updates, new rows): that is information, not an invitation.
+- Every `search_graph` now carries the neighbourhood by default (median a few kB, bounded at 80 nodes). An agent that
+  should not get it can pass `neighbourhood: false`.
+- The orchestrator (`r: "master"`) does not get the pass's calls.
+
+## Built where, and limits
+
+- Code: `graph-rag/src/connections.js`; wiring in `worker-tools.js`, `server.js`, `delegation.js`, `routes.js`,
+  `search.js`; `instances.js` (read_dependencies hides a replaced dependency); `ingest.js` (`_filed_at`).
+- `search_notes` matches words in the stored preview of a note (its first 400 characters) and in a changed note's
+  whole text; a word past the first 400 characters of an unchanged long note is not found.
+- `update_note` takes the text whole (at most 4000 characters) and re-embeds it; if the embedding route is out it is
+  embedded later by the sweep.
+- A connection with an instance end takes no home from the instance; whether the reader sees the instance is checked
+  when it is read, as for DEPENDS_ON.
