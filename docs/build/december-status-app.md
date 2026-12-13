@@ -94,6 +94,18 @@ Driver scripts (not in the project): `.gwnext/drive.mjs`, `put-notes.sh`, `appro
 - The context engine (profiles with a contextEngine) cuts search_graph output at 3000 characters; with the
   neighbourhood that cuts more. No profile uses it on gwnext.
 
+- Not run after the merge: graph-rag/e2e/e2e.sh (graph-rag npm test: 409 pass, 0 fail; server and web checks green).
+- Workers never used update_note on gwnext (they linked instead): the updating wording may need to say more plainly
+  when an earlier note's text should change.
+- Model connection drops from inside sandboxes (see step 4) predate December (seen 2026-11-12 too); unresolved.
+
+## Next, for a successor
+- The stack is left running (scripts/gwnext.sh check). To rerun step 4 on a fresh graph: stop graph-rag and
+  arcadedb, `docker volume rm gwnext_arcadedb-data`, up both, re-save the Graph worker profile and pool (see Done),
+  then `.gwnext/put-notes.sh`, `node .gwnext/approve.mjs http://127.0.0.1:3200 first` (then `updates`),
+  `.gwnext/ask.sh TAG`. Admin is on :3200; alice/bob by container IP (they change on recreate).
+- Deploy: docs/build/december-deploy.md (not carried out).
+
 ## Boundary (user, via coordinator)
 - No test harness code in the project: workers and the connecting pass are agents on the admin instance run by the
   November machinery (graph pool, worker profile, instructions). Only wording and behaviour come from `graph-rag/eval/`.
