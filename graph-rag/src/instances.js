@@ -291,15 +291,16 @@ export async function readDependencies({ instance }, scope, identity = null) {
   const node = await findInstance({ instance }, scope);
   if (!node) throw bad("instance", `no instance ${instance} that you can see`, 404);
   const edges = [
-    ...(await adbQuery(`SELECT @out AS src, @in AS dst, stated_as, stated_by, source, note, stated_at, valid_from, valid_until, home FROM DEPENDS_ON WHERE @out = ${node.rid}`)),
-    ...(await adbQuery(`SELECT @out AS src, @in AS dst, stated_as, stated_by, source, note, stated_at, valid_from, valid_until, home FROM DEPENDS_ON WHERE @in = ${node.rid}`)),
+    ...(await adbQuery(`SELECT @out AS src, @in AS dst, stated_as, stated_by, source, note, stated_at, valid_from, valid_until, home, replaced_by FROM DEPENDS_ON WHERE @out = ${node.rid}`)),
+    ...(await adbQuery(`SELECT @out AS src, @in AS dst, stated_as, stated_by, source, note, stated_at, valid_from, valid_until, home, replaced_by FROM DEPENDS_ON WHERE @in = ${node.rid}`)),
   ].map(({ src, dst, ...e }) => ({ ...e, from: String(src), to: String(dst) }));
   const ends = [...new Set(edges.flatMap((e) => [e.from, e.to]))];
   const rows = ends.length ? await adbQuery(`SELECT ${NODE} FROM [${ends.join(",")}]`) : [];
   const byRid = new Map(rows.map((r) => [String(r.rid), r]));
   const sees = (rid) => seesNode(scope, byRid.get(rid));
   const label = (rid) => byRid.get(rid)?.label ?? byRid.get(rid)?.name ?? rid;
-  const shown = edges.filter((e) => dependencyVisible(e, sees) && seesHome(scope, e.home ?? positionMap.root));
+  // December: a dependency replaced with its relationship is history, not current
+  const shown = edges.filter((e) => !e.replaced_by && dependencyVisible(e, sees) && seesHome(scope, e.home ?? positionMap.root));
   const links = await adbQuery(`SELECT @in AS c, home FROM INSTANCE_OF WHERE @out = ${node.rid}`).catch(() => []);
   const classes = (await allClasses()).filter((c) => seesHome(scope, c.home) && links.some((l) => String(l.c) === c.rid && seesHome(scope, l.home ?? positionMap.root))).map((c) => c.name);
   if (identity) recordReads(identity, shown.flatMap((e) => [e.from, e.to]).flatMap((rid) => homesOf(byRid.get(rid) ?? {})).filter((h) => seesHome(scope, h)));

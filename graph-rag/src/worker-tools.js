@@ -80,7 +80,7 @@ export function registerWorkerTools(server, { identity, need }) {
   server.tool("find_rows", FIND_ROWS_HELP, FIND_ROWS_ARGS, run(findText, "read", null, { tables: true }));
   server.tool("describe_source", DESCRIBE_SOURCE_HELP, DESCRIBE_SOURCE_ARGS, run(describeSourceFor, "read", null, { tables: true }));
   // December: no file_to_source. "the workers should not write to data sources": a worker never reaches a source
-  // write (fileToSource stays for nothing; no worker tool imports it). A piece a source should hold is Held or Kept.
+  // write (filing.js keeps the source write for nothing; no worker tool imports it). A piece a source should hold is Held or Kept.
   server.tool(
     "hold_piece",
     `Hold a piece a source should hold when it's unclear which record it means: nothing is written, and

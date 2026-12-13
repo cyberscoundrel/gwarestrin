@@ -11,7 +11,7 @@ import { embedBatch } from "./models.js";
 import { homeFilter, homeLabel, positionMap, SCOPED, viaOf } from "./scope.js";
 import { recordReads } from "./floor.js";
 import { ASSERTIONS, openNeedsClause } from "./requests.js";
-import { neighbourhood as neighbourhoodOf } from "./connections.js";
+import { edgeHomeSeen, neighbourhood as neighbourhoodOf } from "./connections.js";
 
 /** a question in results: who asked, until when; it's a request, not a fact */
 const questionOf = (row) =>
@@ -180,7 +180,8 @@ export async function searchGraph({ query, facets, k = 8, temporal_filter, inclu
   const top = results.slice(0, k).filter((r) => RID_RE.test(String(r.rid)));
   if (top.length > 0) {
     try {
-      const raw = await adbQuery(`SELECT @rid AS rid, @type AS rel, @out AS src, @in AS dst FROM (SELECT expand(bothE()) FROM [${top.map((r) => r.rid).join(",")}]) LIMIT 50`);
+      // December: a replaced relationship is history, and a connection homed above the reader is not shown
+      const raw = (await adbQuery(`SELECT @rid AS rid, @type AS rel, @out AS src, @in AS dst, home, replaced_by FROM (SELECT expand(bothE()) FROM [${top.map((r) => r.rid).join(",")}]) LIMIT 50`)).filter((e) => !e.replaced_by && (e.rel === "ABOUT" || !["RELATES_TO", "DEPENDS_ON", "INSTANCE_OF"].includes(e.rel) || edgeHomeSeen({ type: e.rel, home: e.home }, scope)));
       // an edge between two top results comes back once per end
       const edges = [...new Map(raw.map((e) => [String(e.rid), e])).values()];
       const ends = [...new Set(edges.flatMap((e) => [String(e.src), String(e.dst)]).filter((r) => RID_RE.test(r)))];

@@ -370,9 +370,9 @@ export async function connected(a, b, db = realDb) {
 export async function createRelation({ a, b, how, dependency = "none", by, statedBy, source = null, restsOn = [], pass = null, home }, db = realDb) {
   const at = new Date().toISOString();
   const r = await db.adbCommand(
-    `CREATE EDGE RELATES_TO FROM ${a} TO ${b} SET how = :how, dependency = :dependency, home = :home, by_kind = :by, stated_by = :who, source = :source, rests_on = :rests, pass = :pass, at = :at`,
+    `CREATE EDGE RELATES_TO FROM ${a} TO ${b} SET how = :how, dependency = :dependency, home = :home, by_kind = :bykind, stated_by = :who, source = :source, rests_on = :rests, pass = :pass, at = :at`,
     "sql",
-    { how, dependency, home, by, who: statedBy ?? null, source, rests: restsOn, pass, at },
+    { how, dependency, home, bykind: by, who: statedBy ?? null, source, rests: restsOn, pass, at },
   );
   const id = String(r?.[0]?.["@rid"] ?? "");
   if (dependency !== "none") {
@@ -491,8 +491,8 @@ export async function replaceRelationship(args, identity, env) {
   if (old.replaced_by) throw refuse(`${id} was already replaced by ${old.replaced_by}`);
   const r = await relate(args, identity, env, { replacing: id });
   const at = new Date().toISOString();
-  await env.db.adbCommand(`UPDATE ${id} SET replaced_by = :by, replaced_in = :s, replaced_at = :at`, "sql", { by: r.relationship, s: section, at });
-  await env.db.adbCommand(`UPDATE DEPENDS_ON SET replaced_by = :by, replaced_at = :at WHERE relation = :old`, "sql", { by: r.relationship, at, old: id });
+  await env.db.adbCommand(`UPDATE ${id} SET replaced_by = :newrel, replaced_in = :s, replaced_at = :at`, "sql", { newrel: r.relationship, s: section, at });
+  await env.db.adbCommand(`UPDATE DEPENDS_ON SET replaced_by = :newrel, replaced_at = :at WHERE relation = :old`, "sql", { newrel: r.relationship, at, old: id });
   return { replaced: id, by: r.relationship };
 }
 
