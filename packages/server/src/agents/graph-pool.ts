@@ -187,10 +187,11 @@ export class GraphPool {
         this.lastCleanup = Date.now();
         await this.cleanup(status.pool?.keepDays ?? 14).catch((e) => log.warn(`cleanup: ${e instanceof Error ? e.message : String(e)}`));
       }
-      // the connecting pass: once filing has gone quiet (nothing pending or running), at most once per interval
+      // the connecting pass: while the pool runs at all (size above 0), once filing has gone quiet (nothing pending or
+      // running), at most once per interval
       const filing = (status.threads?.pending ?? 0) + (status.threads?.running ?? 0) + this.active.size;
       const pass = passSettings(profile.graphWorker);
-      if (pass.enabled && !filing && !this.passBusy && Date.now() - this.lastPass > pass.everyMs && this.manager.runningCount() < this.maxAgents()) {
+      if (pass.enabled && size > 0 && !filing && !this.passBusy && Date.now() - this.lastPass > pass.everyMs && this.manager.runningCount() < this.maxAgents()) {
         void this.connectPass(profile.id).catch((e) => log.warn(`connecting pass: ${e instanceof Error ? e.message : String(e)}`));
       }
       // with a master, workers leave one agent slot free: the master's turns and handlers never starve
