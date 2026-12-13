@@ -1,0 +1,110 @@
+# Putting the December build into the application
+
+Not carried out. These are the steps for whoever deploys it into the application at `~/gwarestrin` (compose project
+`gwarestrin`, app on :3000), written 2026-12-13 against the application as it then was: commit 0e48d84, images from
+early November (`gwarestrin:local` 5b8e2b7cddfe, built 2026-11-02). The build was proven on the `gwnext` test stack
+first (docs/build/december-status-app.md).
+
+Settled by the user: the application gets **a new empty graph database beside the old one**. The old database
+(`gwarestrin` in ArcadeDB) is left exactly as it is, and going back means pointing at it again.
+
+## What changes
+
+| Part | Change | Restart |
+|---|---|---|
+| code | `~/gwarestrin` from 0e48d84 to DEPLOY_COMMIT (branch `claude/dec-app` on the `~/gw-dev` clone) | |
+| image `gwarestrin:local` | rebuilt (server, web, shared) | `gwarestrin`, `gw-alice`, `gw-bob` recreated; `gw-test` (provisioner-made) restarted by hand, see step 7 |
+| image `gwarestrin-graph-rag` | rebuilt (December graph-rag: connections, updating, the pass's calls) | `graph-rag` recreated |
+| image `gwarestrin-provisioner` | rebuilt (counts only its own project's tenants; never creates the seeds' containers) | `provisioner` recreated |
+| agent image | published as `registry:5443/gwarestrin-agent:dec` (new tag; `:dev` stays for going back) | agents get it on their next sandbox |
+| `.env` | `GRAPH_DB=gwarestrin_dec`, `OPENSHELL_AGENT_TAG=dec`, `DAB_WRITE_URL=` (empty) | |
+| ArcadeDB | a new database `gwarestrin_dec` created in the running server; `gwarestrin` untouched | none |
+| unchanged | arcadedb, litellm, authentik (4), traefik, dab, docker-proxy (2), the OpenShell gateway and registry, providers.json, litellm-config, graph-rag-config, instances/ | none |
+
+Not started: the new `dab-write` service. The workers no longer write to any data source, so nothing needs it;
+`DAB_WRITE_URL=` (empty) makes graph-rag's leftover source-write path propose instead of apply, and no worker can
+call it anyway.
+
+## Steps
+
+Run on the host as `cyber`. Nothing here prints a secret; passwords are read from files by the commands.
+
+1. **Freeze the old images under a name, so going back is a retag** (nothing is removed):
+   ```bash
+   cd ~/gwarestrin
+   docker tag gwarestrin:local gwarestrin:pre-dec
+   docker tag gwarestrin-graph-rag:latest gwarestrin-graph-rag:pre-dec
+   docker tag gwarestrin-provisioner:latest gwarestrin-provisioner:pre-dec
+   cp .env .env.pre-dec
+   ```
+2. **Fetch and check out the build** (the application's clone does not have the branch; take it from `~/gw-dev`):
+   ```bash
+   git fetch ~/gw-dev claude/dec-app:dec-app
+   git checkout --detach DEPLOY_COMMIT    # keeps the local traefik/dynamic/tenants.yml change; untracked files stay
+   ```
+3. **`.env`**: add three lines (edit by hand; do not print the file):
+   ```
+   GRAPH_DB=gwarestrin_dec
+   OPENSHELL_AGENT_TAG=dec
+   DAB_WRITE_URL=
+   ```
+4. **Create the new empty database beside the old one** (ArcadeDB is published on the host's loopback only):
+   ```bash
+   curl -s -u "root:$(cat arcadedb-config/root-pw)" -H 'content-type: application/json' \
+     http://127.0.0.1:2480/api/v1/server -d '{"command":"create database gwarestrin_dec"}'
+   curl -s -u "root:$(cat arcadedb-config/root-pw)" http://127.0.0.1:2480/api/v1/databases   # lists both
+   ```
+   graph-rag makes its types and indexes in it on first start.
+5. **Build and publish**:
+   ```bash
+   docker compose build gwarestrin graph-rag provisioner
+   openshell/scripts/publish-agent.sh dec       # -> registry:5443/gwarestrin-agent:dec (on gwarestrin_backend)
+   ```
+6. **Recreate only what changed**:
+   ```bash
+   docker compose up -d --no-deps graph-rag provisioner gwarestrin gw-alice gw-bob
+   ```
+   Do not run a bare `docker compose up -d`: it would also start the new `dab-write` service, whose config
+   directory (`dab-config-write/`) does not exist here.
+7. **`gw-test`** (made by the provisioner, not compose) still runs the old image. To move it: `docker rm -f gw-test`
+   and the provisioner makes it again on its next pass (30 s) from `gwarestrin:local`, keeping its volume
+   `gw-test-state`. Leave it if it isn't used.
+8. **Graph worker settings live in the graph database**, so the new one starts with the pool off. As admin, in the
+   web app: open the **Graph worker** profile and save it (pushes its model to graph-rag; set the connecting pass
+   switch there, on by default), then in **Graph worker** set the pool as it was (the old database still has the
+   old values: poolSize 5, master on, maxHandlers 12, dailyThreads 200 per the November notes). Per-workspace agent
+   limits are the provisioner's (`instances/.instance-settings.json`) and carry over.
+9. **Check**:
+   - `curl -s localhost:3000/api/health`; `docker logs --tail 20 gwarestrin-graph-rag-1` shows `listening on :8000`
+     and no ArcadeDB errors; `docker logs --tail 20 gwarestrin-provisioner-1` shows `platform admin connected`.
+   - All 39 containers up: `docker ps --format '{{.Names}}' | wc -l`.
+   - As a person: put a short note on record, approve it as admin, and see a `graph · file ...` thread finish in
+     Graph worker; then the panel's "Connecting pass" line counts a pass after filing goes quiet.
+
+What the new database does not have: everything in the old one (notes, instances, the class tree beyond the six
+roots, source declarations, the class map / organization policy, open questions and approvals). Who sees what is
+unchanged: positions and tokens come from `graph-rag-config/` (files), not the database.
+
+## Going back
+
+```bash
+cd ~/gwarestrin
+cp .env.pre-dec .env                     # GRAPH_DB unset -> gwarestrin, agent tag dev, DAB_WRITE_URL default
+git checkout main                        # 0e48d84
+docker tag gwarestrin:pre-dec gwarestrin:local
+docker tag gwarestrin-graph-rag:pre-dec gwarestrin-graph-rag:latest
+docker tag gwarestrin-provisioner:pre-dec gwarestrin-provisioner:latest
+docker compose up -d --no-deps graph-rag provisioner gwarestrin gw-alice gw-bob
+```
+The old database was never written by the new build, so the application is back where it was. The new database
+`gwarestrin_dec` stays in ArcadeDB until someone drops it (`{"command":"drop database gwarestrin_dec"}`); keep it
+if the December build is to be tried again. Agents' conversations made under the new build stay in the app's state
+volumes; their graph threads point at jobs the old database doesn't know, and the pool cleans those up after
+keepDays.
+
+## Known before deploying
+
+- Models stay the application's own routing (the local Qwen via litellm, as the Graph worker profile names). gwnext
+  ran on GLM 5.3 Flash; filing and pass turn times on the local model will be longer.
+- Parallel workers can make the same instance twice (seen on gwnext: "CNC 3" twice, "Forklift" and "Toyota forklift").
+- See docs/build/december-status-app.md, "Known broken / limits", for the rest.
