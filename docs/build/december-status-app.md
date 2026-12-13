@@ -90,6 +90,26 @@ Driver scripts (not in the project): `.gwnext/drive.mjs`, `put-notes.sh`, `appro
 A new note by alice ("deburr bench light") was approved, filed by a worker at 20:54:45, and the connecting pass
 visited it after filing had been quiet for 5 minutes (21:08:31): 1 note, 2 connections added.
 
+## Pre-deploy checks (2026-12-13, 21:10-21:45 UTC)
+- Merged `claude/dec-graph` at e59f0e5 (search_notes on the whole text; the pass lists only notes whose filing is
+  finished): merge 7308202. gwnext rebuilt (graph-rag, app).
+- Replay harness (graph-rag/e2e/e2e.sh, network gwnext-e2e-b): 78/78. graph-rag unit tests 409 pass, 0 fail, 13
+  skipped. Server tsc clean, vitest 192/192; web svelte-check 0 errors, vitest 5/5, vite build ok.
+- The reworded worker instruction, with 7 fresh notes by alice (coolant concentration, coolant dosing, rack C split,
+  Brightline PO, payroll biweekly, then the changes "pay schedule" (biweekly is off) and "coolant target" 7 to 9):
+  7 threads done, 0 failed, 0 retried. The relationship words now go between the ends ("is stored in", "cancels:
+  ...", "same matter: ..."), no more "a ... b". Still no earlier note changed in place: "pay schedule" was linked
+  to "payroll biweekly" as "cancels", and "coolant target" was put on an instance. Bad instances remain: "Payroll
+  schedule", "Coolant concentration target" (both under commitment) and "the new coolant". Good ones: CNC 1,
+  Rack C1, Rack C2, Brightline, Brightline titanium bar.
+- The connecting pass on the merged graph: it listed the 7 new notes only after their filing finished (21:42:16),
+  visited 7, added 4 connections.
+- The application's Graph worker profile (read from the volume gwarestrin_gwarestrin-state, mounted read-only in a
+  throwaway container; no container touched): "ux-graph-worker", linking model "ds-flash" (litellm alias for
+  OpenRouter deepseek-v4.1-flash), level 1 the local Qwen3.8-27B (at most 2 at once), level 3 OpenRouter
+  deepseek/deepseek-v4-pro, level 2 not set, so the profile's own default, OpenRouter deepseek/deepseek-v4.1-flash.
+  On gwnext the orchestrator gave every filing thread level 2: in the application that is a hosted model.
+
 ## Known broken / limits
 - No class tree beyond the six roots on gwnext: discovery was not run (out of scope tonight), so workers file
   instances under the roots.

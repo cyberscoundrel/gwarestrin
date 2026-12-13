@@ -12,7 +12,7 @@ Settled by the user: the application gets **a new empty graph database beside th
 
 | Part | Change | Restart |
 |---|---|---|
-| code | `~/gwarestrin` from 0e48d84 to 1ef91de (branch `claude/dec-app` on the `~/gw-dev` clone; later commits on the branch touch docs only) | |
+| code | `~/gwarestrin` from 0e48d84 to 7308202 (branch `claude/dec-app` on the `~/gw-dev` clone; later commits on the branch touch docs only) | |
 | image `gwarestrin:local` | rebuilt (server, web, shared) | `gwarestrin`, `gw-alice`, `gw-bob` recreated; `gw-test` (provisioner-made) restarted by hand, see step 7 |
 | image `gwarestrin-graph-rag` | rebuilt (December graph-rag: connections, updating, the pass's calls) | `graph-rag` recreated |
 | image `gwarestrin-provisioner` | rebuilt (counts only its own project's tenants; never creates the seeds' containers) | `provisioner` recreated |
@@ -40,7 +40,7 @@ Run on the host as `cyber`. Nothing here prints a secret; passwords are read fro
 2. **Fetch and check out the build** (the application's clone does not have the branch; take it from `~/gw-dev`):
    ```bash
    git fetch ~/gw-dev claude/dec-app:dec-app
-   git checkout --detach 1ef91de    # keeps the local traefik/dynamic/tenants.yml change; untracked files stay
+   git checkout --detach 7308202    # keeps the local traefik/dynamic/tenants.yml change; untracked files stay
    ```
 3. **`.env`**: add three lines (edit by hand; do not print the file):
    ```
@@ -112,7 +112,10 @@ keepDays.
 
 ## Known before deploying
 
-- Models stay the application's own routing (the local Qwen via litellm, as the Graph worker profile names). gwnext
+- Models stay the application's own routing. The Graph worker profile ("ux-graph-worker") names the local Qwen for
+  level 1 only; level 2, which the orchestrator gave every filing thread on gwnext, runs on the profile's default,
+  OpenRouter deepseek-v4.1-flash, and level 3 on deepseek-v4-pro: shop notes would go to a hosted model unless the
+  profile is changed. gwnext
   ran on GLM 5.3 Flash; filing and pass turn times on the local model will be longer.
 - Recreating the app while a filing thread runs leaves that thread "running" until its lease runs out (November
   behaviour); the connecting pass waits for it. Deploy while Graph worker shows nothing working, or release the
