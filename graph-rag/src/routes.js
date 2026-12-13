@@ -554,6 +554,15 @@ app.get("/api/connect-passes", (req, res) => {
   if (!rootOnly(req, res)) return;
   void import("./connections.js").then((c) => c.passes()).then((r) => res.json({ passes: r }), (e) => httpError(res, e));
 });
+// the app's pool: what a new pass would list (opens nothing), and finishing a pass by id
+app.get("/api/connect-passes/pending", (req, res) => {
+  if (!rootOnly(req, res)) return;
+  void import("./connections.js").then((c) => c.pendingSections({ limit: req.query?.limit })).then((r) => res.json(r), (e) => httpError(res, e));
+});
+app.post("/api/connect-passes/:id/finish", (req, res) => {
+  if (!rootOnly(req, res)) return;
+  void import("./connections.js").then((c) => c.finishPassById(String(req.params.id))).then((r) => res.json(r), (e) => httpError(res, e));
+});
 app.post("/api/connect-passes/:id/undo", (req, res) => {
   if (!rootOnly(req, res)) return;
   void import("./connections.js").then((c) => c.undoPass(String(req.params.id))).then((r) => res.json(r), (e) => httpError(res, e));

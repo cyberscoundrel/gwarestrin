@@ -96,14 +96,18 @@ export default [
       ctx.check(!(o.connections ?? []).some((c) => c.a === opsRec.sections[0]), "bob at the floor does not see the ops note's connection");
       const alice = await ctx.tool("alice", "open_node", { node: cnc });
       ctx.check((alice.connections ?? []).some((c) => c.a === opsRec.sections[0]), "alice at Operations does");
-      // the pass, as the app would run it
+      // the pass, as the app would run it: the pool asks over HTTP what is pending, the agent works by MCP
+      const pending = await ctx.api("/api/connect-passes/pending");
+      ctx.check((pending.sections ?? []).some((x) => x.note === early.sections[0]), `pending lists the new notes: ${JSON.stringify(pending).slice(0, 200)}`);
       const pass = ctx.delegated({ r: "connector" });
       const s = await ctx.tool(pass, "pass_sections", { limit: 200 });
       ctx.check(Boolean(s.pass) && (s.sections ?? []).length > 0, `listed: ${JSON.stringify(s).slice(0, 200)}`);
       const c = await ctx.tool(pass, "pass_connect", { a: opsRec.sections[0], b: early.sections[0], how: "same bearing matter", notes: [opsRec.sections[0]] });
       ctx.check(/^#\d+:\d+$/.test(String(c.connection)), `connected: ${JSON.stringify(c)}`);
-      const f = await ctx.tool(pass, "pass_finish", {});
-      ctx.check(f.added === 1, `finished: ${JSON.stringify(f)}`);
+      const f = await ctx.api(`/api/connect-passes/${s.pass}/finish`, { method: "POST" });
+      ctx.check(f.added === 1 && f.finished === true, `finished over HTTP: ${JSON.stringify(f)}`);
+      const again = await ctx.tool(pass, "pass_finish", {});
+      ctx.check(Boolean(again.error), `nothing left open for the agent: ${JSON.stringify(again).slice(0, 160)}`);
       const list = await ctx.api("/api/connect-passes");
       ctx.check((list.passes ?? []).some((x) => x.id === s.pass && x.status === "finished"), `the pass is listed: ${JSON.stringify(list).slice(0, 200)}`);
       const u = await ctx.api(`/api/connect-passes/${s.pass}/undo`, { method: "POST" });

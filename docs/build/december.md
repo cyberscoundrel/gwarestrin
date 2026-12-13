@@ -92,8 +92,12 @@ capability other than these calls.
 
 Also given to the pass: `search_graph`, `open_node`, `search_notes` (as the root).
 
-HTTP (root person, the admin token):
-- `GET /api/connect-passes`: the passes with their counts.
+HTTP (root person, the admin token; the app's pool uses these):
+- `GET /api/connect-passes/pending` (optional `?limit=`, default 500): `{ since, sections: [{ note, day, title }] }`, the notes
+  a new pass would list (filed or changed since the last finished pass started). Opens nothing.
+- `POST /api/connect-passes/:id/finish`: finishes an open pass by id (the id `pass_sections` returned to the agent).
+  `{ pass, added, finished: true }`. Refused when the pass is not open. Same effect as the agent's `pass_finish`.
+- `GET /api/connect-passes`: the passes with their counts (`id, agent, status, started_at, finished_at, since, added`).
 - `POST /api/connect-passes/:id/undo`: takes out every connection that pass added (`:id` = `all` for every pass). `{ removed }`.
 
 ## What the app side must do
