@@ -110,6 +110,19 @@ visited it after filing had been quiet for 5 minutes (21:08:31): 1 note, 2 conne
   deepseek/deepseek-v4-pro, level 2 not set, so the profile's own default, OpenRouter deepseek/deepseek-v4.1-flash.
   On gwnext the orchestrator gave every filing thread level 2: in the application that is a hosted model.
 
+## Deploy attempt 2026-12-13 22:32 UTC: stopped at step 3 and went back
+With the user's approval (via the coordinator) the deploy of 7308202 started: pre-checks (39 containers up, the old
+database 59 types / 10733 records, no filing thread running, no log lines in 10 minutes), step 1 (images tagged
+:pre-dec, .env copied to .env.pre-dec), step 2 (checkout of 7308202; tenants.yml change and untracked files kept),
+step 3 (three keys appended). Then `docker compose config` showed graph-rag still getting
+`DAB_WRITE_URL=http://dab-write:5000/mcp`: compose's `${DAB_WRITE_URL:-...}` treats empty as unset. Nothing had been
+built, created or recreated. Went back: .env restored from .env.pre-dec, `git checkout main` (0e48d84), images
+retagged from :pre-dec (same ids as the running containers). Checked: the 39 containers with the same names, images
+and status; old database counts identical; health on :3000; :80 redirects to sign-in; ArcadeDB holds only
+`gwarestrin`. Left in ~/gwarestrin: .env.pre-dec (copy of .env, mode 600), the :pre-dec image tags, the fetched
+branch `dec-app`. Fix: compose uses `${DAB_WRITE_URL-...}` (empty stays empty), proven on gwnext (graph-rag sees an
+empty value and starts cleanly). The deploy file now names that commit.
+
 ## Known broken / limits
 - No class tree beyond the six roots on gwnext: discovery was not run (out of scope tonight), so workers file
   instances under the roots.

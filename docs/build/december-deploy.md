@@ -12,12 +12,12 @@ Settled by the user: the application gets **a new empty graph database beside th
 
 | Part | Change | Restart |
 |---|---|---|
-| code | `~/gwarestrin` from 0e48d84 to 7308202 (branch `claude/dec-app` on the `~/gw-dev` clone; later commits on the branch touch docs only) | |
+| code | `~/gwarestrin` from 0e48d84 to c3f6c24 (branch `claude/dec-app` on the `~/gw-dev` clone; later commits on the branch touch docs only) | |
 | image `gwarestrin:local` | rebuilt (server, web, shared) | `gwarestrin`, `gw-alice`, `gw-bob` recreated; `gw-test` (provisioner-made) restarted by hand, see step 7 |
 | image `gwarestrin-graph-rag` | rebuilt (December graph-rag: connections, updating, the pass's calls) | `graph-rag` recreated |
 | image `gwarestrin-provisioner` | rebuilt (counts only its own project's tenants; never creates the seeds' containers) | `provisioner` recreated |
 | agent image | published as `registry:5443/gwarestrin-agent:dec` (new tag; `:dev` stays for going back) | agents get it on their next sandbox |
-| `.env` | `GRAPH_DB=gwarestrin_dec`, `OPENSHELL_AGENT_TAG=dec`, `DAB_WRITE_URL=` (empty) | |
+| `.env` | `GRAPH_DB=gwarestrin_dec`, `OPENSHELL_AGENT_TAG=dec`, `DAB_WRITE_URL=` (empty; from this commit on compose keeps it empty, check with `docker compose config \| grep DAB_WRITE_URL`: every line `""`) | |
 | ArcadeDB | a new database `gwarestrin_dec` created in the running server; `gwarestrin` untouched | none |
 | unchanged | arcadedb, litellm, authentik (4), traefik, dab, docker-proxy (2), the OpenShell gateway and registry, providers.json, litellm-config, graph-rag-config, instances/ | none |
 
@@ -40,7 +40,7 @@ Run on the host as `cyber`. Nothing here prints a secret; passwords are read fro
 2. **Fetch and check out the build** (the application's clone does not have the branch; take it from `~/gw-dev`):
    ```bash
    git fetch ~/gw-dev claude/dec-app:dec-app
-   git checkout --detach 7308202    # keeps the local traefik/dynamic/tenants.yml change; untracked files stay
+   git checkout --detach c3f6c24    # keeps the local traefik/dynamic/tenants.yml change; untracked files stay
    ```
 3. **`.env`**: add three lines (edit by hand; do not print the file):
    ```
