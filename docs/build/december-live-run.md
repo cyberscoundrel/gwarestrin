@@ -156,3 +156,33 @@ Code = `c81b2c5` + `0034c17` (decisions ZDR) + the compose change; docs otherwis
   marker); no Entity, no class, no edge.
 - Spend: the application and gwnext use the same OpenRouter key (same hash), so its usage covers both; gwnext is
   idle. At 08:12 UTC: 144.2331 USD.
+
+## Before step 4: agents the pool reuses, and alice's agents
+
+- The admin workspace held graph agents from October/November that the pool reuses by role, each with its own stored
+  model: "Graph master" (the orchestrator) and "Graph liaison" on openrouter / deepseek/deepseek-v4.1-flash
+  (OpenRouter directly, not through litellm), and an old stopped handler, likewise. `ensureMaster`/`ensureLiaison`
+  reuse the record, so the orchestrator would have read the shop's notes on DeepSeek. None had run since the pool
+  went on (app log). Each was moved to local-inference / glm-5.3-flash (PATCH /api/agents/:id {model}), 08:10 UTC.
+  The connecting-pass agent was made by the profile save on GLM. New graph agents (discovery, explorers, analyst,
+  filing threads) take the profile's models, all GLM.
+- alice's chat agents are made by the driver with model local-inference / glm-5.3-flash (`.gwnext/live/drive.mjs`
+  refuses to send a message to an agent on any other model). The app's default model is the local Qwen (down).
+
+## Step 4.1: discovery, empty outline
+
+- Try 1 (`run-20261214081117-8gg8`, 08:11:17-08:13:15 UTC): **the loop guard fired**: the agent called `mcp` with
+  `action: "none"` (no tool name) and the same arguments (a 3-row sample of one table) 20 times in a row; stopped,
+  nudged, looped again, 3 times; the run failed with no class made. About 0.03 USD.
+- Try 2 (`run-20261214081523-ynbm`, 08:15:23-08:16:25, 62 s): done on its first turn, 30 tables examined, **24
+  classes made** (34 with the six roots and four position mirrors), all homed at Everyone (CONNECTION_HOMES):
+
+      agent:      Organization > Customer, Vendor; Person > Contact, Employee           (members in the graph)
+      commitment: Invoice, Job, Purchase Order, Quote                                   (members in the graph)
+      event > action: Accounting Entry, Inventory Transaction, Payment, Production Operation, RFQ, Shipment,
+                      Work Session                                                       (rows stay in the source)
+      event > decision: Quoting Decision                                                 (no table)
+      resource:   Location, Material, Part (no table), Service, Work Center > Machine   (members in the graph)
+
+  Every table-backed class names one table of the shop's SQL (`mssql:dbo_*`). Abstractions with no table of their
+  own: Organization, Person, Part, Quoting Decision.
