@@ -124,3 +124,11 @@ test("December: the discovery claim's phase (k tree, or k explore with x its cla
   assert.equal(noClass.role.phase, undefined, "an explorer names its class");
   assert.equal(resolveAgentToken(signAgentToken(KEY, { u: "alice", a: "a1", p: [], r: "master", d: "run-1", k: "tree", iat: 1 }), entryFor, map).role, undefined);
 });
+
+test("December: the class analysis claim (k analysis) on the admin's master token only; it writes nothing outside the graph", () => {
+  const A = "a".repeat(64);
+  const an = resolveAgentToken(signAgentToken(A, { u: "admin", a: "c1", p: [], r: "master", d: "an-20261214-ab12", k: "analysis", iat: 1 }), entryFor, map);
+  assert.deepEqual(an.role, { kind: "master", discovery: true, run: "an-20261214-ab12", phase: "analysis" });
+  assert.equal(an.caps.write, "deny");
+  assert.equal(resolveAgentToken(signAgentToken(KEY, { u: "alice", a: "a1", p: [], r: "master", d: "an-1", k: "analysis", iat: 1 }), entryFor, map).role, undefined, "not on anyone else's token");
+});

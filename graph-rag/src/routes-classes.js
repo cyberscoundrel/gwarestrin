@@ -22,6 +22,7 @@ import { addDependency, readDependencies, relateInstance } from "./instances.js"
 import { connectionHome, discoveryBrief, discoveryPartBrief, loadHistory, newTables, readHistory } from "./discovery.js";
 import { treeReport } from "./model/classes.js";
 import { exploreJobs, exploreNote, runState, setExploreStatus, setRunStatus, startTreeRun, treeList } from "./exploration.js";
+import { addSubclass, analysisState, mergeClasses, moveClass, moveInstance, renameClass, setAnalysisStatus, signalsText, startAnalysisRun } from "./analysis.js";
 
 const text = (v) => ({ content: [{ type: "text", text: JSON.stringify(v) }] });
 
@@ -237,6 +238,52 @@ row says that would help someone recognise it or tell it from another. Say only 
     );
   }
 
+  // December: the class analysis agent (analysis.js): reads the tree and its signal, changes the class tree only,
+  // every change with its reason; it makes no instance or note and removes no note
+  const analyst = orchestrator && identity.role.phase === "analysis";
+  if (analyst) {
+    const actor = async () => ({ user: identity.user, agent: identity.agent ?? null, run: await runOf(identity), identity });
+    const reason = z.string().min(10).max(4000);
+    server.tool(
+      "class_signals",
+      "The class tree as it stands now, with its signal: each class's instances (their keys, the notes about them, the relationships they take part in) and the notes linked to the class itself.",
+      {},
+      async () => ({ content: [{ type: "text", text: await signalsText() }] }),
+    );
+    server.tool(
+      "add_subclass",
+      `Add a class under one or more existing classes, with one line saying what its members are, and move the instances named (ids
+like #12:3, record keys or names) into it from the class above it they sit on. It is seen where its parents are. Evidence is optional
+(tables as system:table, row keys, note ids); your reason is recorded with it.`,
+      { name: z.string().min(1).max(80), parents: z.array(z.string().min(1).max(80)).min(1).max(8), members_are: z.string().min(3).max(1000), instances: z.array(z.string().min(1).max(300)).max(100).optional(), evidence: evidenceArg.optional(), reason },
+      async (args) => text(await addSubclass(args, await actor())),
+    );
+    server.tool(
+      "move_class",
+      "Give a class other parents (the list replaces its parents); its subclasses and instances go with it, and it is seen where its new parents are.",
+      { class: z.string().min(1).max(80), parents: z.array(z.string().min(1).max(80)).min(1).max(8), reason },
+      async (args) => text(await moveClass(args, await actor())),
+    );
+    server.tool(
+      "rename_class",
+      "Give a class a new name: the name of the kind of thing its members are.",
+      { class: z.string().min(1).max(80), to: z.string().min(1).max(80), reason },
+      async (args) => text(await renameClass(args, await actor())),
+    );
+    server.tool(
+      "merge_classes",
+      "Fold one class into another existing class: its instances, the links notes have to it and its subclasses go to the other, and it is retired. Needs the most evidence of all.",
+      { class: z.string().min(1).max(80), into: z.string().min(1).max(80), reason },
+      async (args) => text(await mergeClasses(args, await actor())),
+    );
+    server.tool(
+      "move_instance",
+      "Move one instance (id like #12:3, record key or name) from one class to another existing class. Leave out from when it is in one class only.",
+      { instance: z.string().min(1).max(300), from: z.string().min(1).max(80).optional(), to: z.string().min(1).max(80), reason },
+      async (args) => text(await moveInstance(args, await actor())),
+    );
+  }
+
   if (orchestrator) {
     server.tool(
       "start_discovery_worker",
@@ -344,6 +391,26 @@ export function registerClassRoutes(app) {
   app.post("/api/classes/discovery/:run/explore/:cls", (req, res) => {
     if (!admin(req, res)) return;
     void setExploreStatus(String(req.params.run), String(req.params.cls), req.body ?? {}).then((r) => res.json(r), (e) => httpError(res, e));
+  });
+  /**
+   * December: start a class analysis run { run, empty, filed, brief? }. With no filed note the run is done at once and
+   * says why (empty: true, no brief); otherwise the app's pool runs the analysis agent on the brief.
+   */
+  app.post("/api/classes/analysis", (req, res) => {
+    const identity = admin(req, res);
+    if (!identity) return;
+    void startAnalysisRun(identity.user).then((r) => res.json(r), (e) => httpError(res, e));
+  });
+  /** December: the latest analysis run (or ?run=), its changes (what, from, to, why) and the earlier runs */
+  app.get("/api/classes/analysis", (req, res) => {
+    if (!admin(req, res)) return;
+    const run = typeof req.query.run === "string" && req.query.run ? req.query.run : null;
+    void analysisState(run).then((r) => res.json(r), (e) => httpError(res, e));
+  });
+  /** December: the app reports the analysis agent's status { status, summary? } */
+  app.post("/api/classes/analysis/:run/status", (req, res) => {
+    if (!admin(req, res)) return;
+    void setAnalysisStatus(String(req.params.run), req.body ?? {}).then((r) => res.json(r), (e) => httpError(res, e));
   });
   /** December: the class tree as an indented list, with instance counts (for the admin's panel) */
   app.get("/api/classes/tree", (req, res) => {

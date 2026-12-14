@@ -16,6 +16,7 @@
 //   BriefLog (document)    every brief as sent to a worker, for the leak gate (docs/build/integrate.md, 2.6)
 //   DiscoveryRun (document) a discovery run and the tables it examined (classes.js, R9)
 //   ExploreJob (document) December: one class's exploration in a discovery run (exploration.js)
+//   AnalysisRun, ClassChange (document) December: a class analysis run and each change it made (analysis.js)
 //
 // Gone (R2, R3, R9): CLAIMS, SourceRef, REFERS_TO, AuditEvent, WROTE, CommitmentClass.
 
@@ -206,6 +207,18 @@ export const TYPES = {
     kind: "document",
     doc: "December: one class's exploration in a discovery run (exploration.js): pending | running | done | failed",
     properties: { id: "STRING", run: "STRING", class: "STRING", name: "STRING", status: "STRING", created_at: "STRING", started_at: "STRING", finished_at: "STRING", summary: "STRING" },
+    indexes: [{ properties: ["id"], unique: true }, { properties: ["run"], unique: false }],
+  },
+  AnalysisRun: {
+    kind: "document",
+    doc: "December: a class analysis run (analysis.js): who started it, how many filed notes it found, its status and the agent's answer",
+    properties: { id: "STRING", started_by: "STRING", started_at: "STRING", filed: "INTEGER", status: "STRING", running_at: "STRING", finished_at: "STRING", summary: "STRING" },
+    indexes: [{ properties: ["id"], unique: true }],
+  },
+  ClassChange: {
+    kind: "document",
+    doc: "December: one change the class analysis made to the class tree, with the agent's reason in its own words (analysis.js)",
+    properties: { id: "STRING", run: "STRING", seq: "INTEGER", kind: "STRING", what: "STRING", from_text: "STRING", to_text: "STRING", reason: "STRING", detail: "STRING", by_agent: "STRING", at: "STRING" },
     indexes: [{ properties: ["id"], unique: true }, { properties: ["run"], unique: false }],
   },
   WorkerRequest: {

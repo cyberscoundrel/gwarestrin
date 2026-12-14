@@ -40,7 +40,7 @@ import {
 } from "./model/classes.js";
 import { ShapeError } from "./model/text.js";
 
-const COLS = "@rid AS rid, _class_name, _class_key, _home, _description, _evidence, _rows_are_nodes, _record_table, _stages, _status, _corrections, _run, _mirror";
+const COLS = "@rid AS rid, _class_name, _class_key, _home, _description, _evidence, _rows_are_nodes, _record_table, _stages, _status, _corrections, _run, _mirror, _home_from, _merged_into";
 
 const json = (v, fallback) => {
   if (Array.isArray(v)) return v;
@@ -69,6 +69,9 @@ function shape(r) {
     corrections: json(r._corrections, []),
     run: r._run ?? null,
     mirror: r._mirror ?? null,
+    // December: a class the class analysis made sits where its parents are (analysis.js); a merged class names its heir
+    home_from: r._home_from ?? null,
+    merged_into: r._merged_into ?? null,
   };
 }
 
@@ -301,6 +304,8 @@ async function ownHome(c) {
   if (SEEDED_KEYS.includes(c.key) || c.mirror) return c.home;
   const p = pinned(c.corrections);
   if (p.home) return p.home;
+  // December: a class the analysis made takes its parents' home (everyone here, made no wider than the parents below)
+  if (c.home_from === "parents") return EVERYONE;
   return homeFromEvidence(c.evidence, await evidenceContext(c.evidence));
 }
 

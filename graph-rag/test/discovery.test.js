@@ -161,3 +161,30 @@ test("December: an exploration brief names its class, its sources, its subclasse
   assert.match(b, /graph-rag_explore_note/);
   assert.match(b, /class "Machine"/);
 });
+
+// ---- December: class analysis, its own job ----
+
+test("December: the class analysis agent gets reads, the source reads and the tree changes only: no instance, note or source tool", () => {
+  const an = discovery.gateDiscoveryTools(fakeServer(), { role: { kind: "master", discovery: true, run: "an-1", phase: "analysis" } });
+  const all = ["search_graph", "list_classes", "create_class", "update_class", "describe_source", "find_rows", "record_examined", "relate_instance", "add_dependency", "explore_note", "start_discovery_worker", "upsert_entities", "start_worker", "record_document", "open_node", "about_thing", "class_signals", "add_subclass", "move_class", "rename_class", "merge_classes", "move_instance", "enter_data", "add_data", "delete_note"];
+  for (const name of all) an.tool(name, {}, async () => "ok");
+  assert.deepEqual([...an.tools.keys()].sort(), ["about_thing", "add_subclass", "class_signals", "describe_source", "find_rows", "list_classes", "merge_classes", "move_class", "move_instance", "open_node", "rename_class", "search_graph"]);
+});
+
+test("December: the analysis brief carries the user's direction, the value test, sparse trees and context clues, the tools, the outline and the signal; no count bar", () => {
+  const b = discovery.analysisBrief({ run: "an-1", signals: "- resource | seen from Everyone\n  - Equipment", outline: "What we work with (resources): machines.", filed: 21 });
+  assert.match(b, /Class analysis, run an-1/);
+  assert.match(b, /21 filed notes/);
+  assert.match(b, /intended to coerce the graph to better generalize the organization/);
+  assert.match(b, /abstractions that are only meaningful to the erp software it comes from/);
+  assert.match(b, /You may make a class for a distinction you find only in the data sources/);
+  assert.match(b, /No change is an easy and respectable answer/);
+  assert.match(b, /placing:.*\n- flagging:.*\n- relationships:.*\n- lasting:/);
+  assert.match(b, /context clues/);
+  assert.match(b, /many subclasses may have few members or none yet/);
+  for (const t of ["add_subclass", "move_class", "rename_class", "merge_classes", "move_instance", "describe_source", "find_rows", "class_signals"]) assert.match(b, new RegExp(`graph-rag_${t}`));
+  assert.match(b, /never make an instance or a note, never remove a note/);
+  assert.match(b, /What we work with \(resources\)/);
+  assert.match(b, /THE GRAPH AS IT STANDS[\s\S]*- Equipment/);
+  assert.doesNotMatch(b, /evidence across several instances|at least \d+ (instances|notes)/i, "no count bar (recovery-4)");
+});
