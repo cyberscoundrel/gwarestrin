@@ -150,7 +150,7 @@ Watched with `GET :3200/api/graph-worker/connect-passes` and the app log line `[
   - meaningless: none.
 - Homes: 4 of the 15 at the root (they rest on root notes: Staffing for second shift, tomas first week).
 
-## Stage 5: the six open questions (02:10-02:16 UTC)
+## Stage 5: the six open questions (02:10-02:13 UTC)
 
 `.gwnext/ask.sh lc > .gwnext/logs/ask-lc.log` (alice, a fresh off-record chat agent per question, stopped after).
 Facts expected: graph-rag/eval/retrieval-1/out/questions2.json. Some expected wider facts (Kayla's forklift
@@ -201,3 +201,42 @@ model call, inside the OpenShell sandbox; the driver re-sent once and each answe
 - So the reading "only the November discovery is there, and (b) and (c) are absent" is right, with one correction:
   the November discovery is there in graph-rag but is not wired into the application at all, so in practice none of
   the three can be run by a person through the app.
+
+## Overall (01:38-02:13 UTC, OpenRouter usage of the key +1.34 USD, 137.91 -> 139.25)
+
+Discovery cannot be started through the application, so the graph was built with the six roots (and the four
+position mirrors) as its whole tree. Everything after that worked through the real application path with no fix:
+21 notes put on record by alice's chat agent, approved by admin, 21 filing threads done (0 failed, 1 retried), 21
+instances all under the roots, 2 earlier notes changed in place with their previous text kept (a first on gwnext), 1
+relationship added where it should have been replaced, a connecting pass that added 13 sound-or-weak connections (then
+an unneeded second pass over the same notes, 2 more), six current answers, and no request to the write data service.
+
+## To repeat this in another instance of the application
+
+1. Empty the graph: stop graph-rag and ArcadeDB, remove the ArcadeDB volume, start both (the application's names
+   instead of gwnext's). Everything else (app state, profiles, maxAgents) stays.
+2. As admin, re-save the Graph worker profile (it is what tells graph-rag the worker profile and model) and set the
+   pool: poolSize, master on, batchMinutes, dailyThreads, threadMinutes (Graph worker panel, or PUT
+   /api/profiles/:id and PUT /api/graph-worker/pool). Check each workspace's maxAgents leaves room (8 here).
+3. Before notes arrive, expect the pass to open an empty pass at once (see stage 4); consider switching the pass off
+   in the profile until the first notes are filed, then on, so the first pass does not revisit everything twice.
+4. Discovery: there is no application path. Recording that is the step; do not use the survey expecting classes.
+5. Notes: put on record by a person's chat agent, approved in the review queue (first the 17, then the 4 changes
+   once the 17 are done). Watch GET /api/graph-worker/threads and /api/graph-worker.
+6. Wait for the pass (5 minutes of quiet filing, then its interval); watch GET /api/graph-worker/connect-passes and the
+   app log "[graph-pool] connecting pass".
+7. Ask the questions in fresh chats; expect a "Connection error" on about half of the first model calls in sandboxes
+   (send once more).
+8. Check the write data service's log for requests since the reset (none expected).
+
+## Not verified
+- Who sees what (bob, homes of notes and connections from bob's side) was not checked in this run.
+- The survey with a fix to `readerOf` was not tried; nor was the November discovery run by hand (no harness code).
+- The spend figure is the key's whole usage over the window; nothing else was seen using it, but it was not isolated.
+- Stage 2's count of source reads (44 MCP calls to gwnext-dab-1) includes the chat agent's tool listing; which worker
+  read what was not traced.
+
+## Changed
+- Nothing in the project's code. This file only. Helpers added in `.gwnext/` (not in the project): spend.sh,
+  threads.mjs, classes.sh, qc.sh, stats.sh, commit.sh; logs lc-put.log, lc-stage2/3/4.txt, ask-lc.log,
+  discovery-start.json. gwnext left running, its graph holding this run.
