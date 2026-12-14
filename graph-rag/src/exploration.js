@@ -163,8 +163,10 @@ export async function exploreNote({ instance, text }, identity) {
   const docId = stableUuid("explore", run, cls.key);
   const docTitle = `Explored: ${cls.name}`;
   const index = Number((await adbQuery(`SELECT count(*) AS n FROM ${ENTITY_LABEL} WHERE _kind = 'section' AND _doc_id = :d`, { d: docId }))[0]?.n ?? 0) + 1;
-  // a name only this note has: an agent's calls can run at once, and two of them count the same index
-  const name = `${docTitle} ${index}: ${String(node.label ?? node.name).slice(0, 60)} (${randomUUID().slice(0, 8)})`;
+  // found again by a token only this note has (its name is rewritten as a section's when it is written, and an agent's
+  // calls can run at once and count the same index)
+  const mint = randomUUID();
+  const name = `${docTitle} ${index}: ${String(node.label ?? node.name).slice(0, 60)} (${mint.slice(0, 8)})`;
   const decided = [{ home, note: `at its class's home (${homeName(positionMap, home)})`, graded: true }];
   await upsertEntities({
     entities: [
@@ -173,7 +175,7 @@ export async function exploreNote({ instance, text }, identity) {
         facets: { identity: body.slice(0, 400) },
         _text: body,
         properties: { heading: String(node.label ?? node.name).slice(0, 120) },
-        _system: { _kind: "section", _doc_id: docId, _doc_title: docTitle, _section: index, _text_full: body, _explored: run, _explore_class: cls.key },
+        _system: { _kind: "section", _doc_id: docId, _doc_title: docTitle, _section: index, _text_full: body, _explored: run, _explore_class: cls.key, _mint: mint },
       },
     ],
     home,
@@ -181,7 +183,7 @@ export async function exploreNote({ instance, text }, identity) {
     floor: home,
     decided,
   });
-  const sec = (await adbQuery(`SELECT @rid AS rid FROM ${ENTITY_LABEL} WHERE _kind = 'section' AND _doc_id = :d AND name = :n LIMIT 1`, { d: docId, n: name }))[0];
+  const sec = (await adbQuery(`SELECT @rid AS rid FROM ${ENTITY_LABEL} WHERE _kind = 'section' AND _mint = :m LIMIT 1`, { m: mint }))[0];
   if (!sec) throw new Error("the note wasn't written");
   let doc = (await adbQuery(`SELECT @rid AS rid FROM ${ENTITY_LABEL} WHERE _kind = 'document' AND _doc_id = :d LIMIT 1`, { d: docId }))[0];
   if (!doc) {
