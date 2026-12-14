@@ -228,6 +228,9 @@ t("the pass: lists new notes, connects with the notes it rests on at the stricte
 
 t("the pool's HTTP side: pending lists what a new pass would, opening nothing; a pass is finished by its id", async () => {
   const p00 = { user: "admin/connector:t0", agent: "pass-0", role: { kind: "connector" } };
+  // the pass above was undone: what it listed waits again, so a pass opens and finishes here
+  assert.ok((await C.passSections({}, p00)).pass);
+  await C.passFinish(p00);
   const before = (await db.adbQuery("SELECT count(*) AS n FROM ConnectPass"))[0].n;
   const empty = await C.passSections({}, p00);
   assert.equal(empty.pass, null, "nothing filed since the last pass: no pass opens");
