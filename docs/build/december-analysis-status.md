@@ -71,6 +71,14 @@ nothing from it; no file under `graph-rag/src` or `packages/` imports from an `e
   meanwhile; the empty graph starts none; refused while filing or exploration runs), discovery-routes (the routes).
   tsc and svelte-check clean; server 29 files 205 tests, web 5 tests green.
 
+## How an admin uses it
+
+Graph worker panel (admin's workspace) > "Class analysis": "Analyze classes". The button is off, with the reason beside
+it, while discovery, exploration, another analysis, filing or the connecting pass runs. On a graph with no filed note
+the run ends at once and says so. Otherwise one agent appears in the rail ("graph · class analysis · xxxx"); its
+changes are listed as made (#, change, what, from, to, why), with the agent's answer when it finishes; earlier runs can
+be picked. The class tree (under "Discovery and exploration") shows the tree as changed.
+
 ## Defaults the coordinator took (not the user's): for a person to confirm
 
 1. Every change is recorded with the agent's reason and goes live as made, with no person gate (like discovery).
