@@ -163,7 +163,8 @@ export async function exploreNote({ instance, text }, identity) {
   const docId = stableUuid("explore", run, cls.key);
   const docTitle = `Explored: ${cls.name}`;
   const index = Number((await adbQuery(`SELECT count(*) AS n FROM ${ENTITY_LABEL} WHERE _kind = 'section' AND _doc_id = :d`, { d: docId }))[0]?.n ?? 0) + 1;
-  const name = `${docTitle} ${index}: ${String(node.label ?? node.name).slice(0, 60)}`;
+  // a name only this note has: an agent's calls can run at once, and two of them count the same index
+  const name = `${docTitle} ${index}: ${String(node.label ?? node.name).slice(0, 60)} (${randomUUID().slice(0, 8)})`;
   const decided = [{ home, note: `at its class's home (${homeName(positionMap, home)})`, graded: true }];
   await upsertEntities({
     entities: [
@@ -180,7 +181,7 @@ export async function exploreNote({ instance, text }, identity) {
     floor: home,
     decided,
   });
-  const sec = (await adbQuery(`SELECT @rid AS rid FROM ${ENTITY_LABEL} WHERE _kind = 'section' AND _doc_id = :d AND _section = :i LIMIT 1`, { d: docId, i: index }))[0];
+  const sec = (await adbQuery(`SELECT @rid AS rid FROM ${ENTITY_LABEL} WHERE _kind = 'section' AND _doc_id = :d AND name = :n LIMIT 1`, { d: docId, n: name }))[0];
   if (!sec) throw new Error("the note wasn't written");
   let doc = (await adbQuery(`SELECT @rid AS rid FROM ${ENTITY_LABEL} WHERE _kind = 'document' AND _doc_id = :d LIMIT 1`, { d: docId }))[0];
   if (!doc) {
