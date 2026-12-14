@@ -109,7 +109,7 @@ const EXPLORE_CARRY_ON =
  */
 const REPEAT_LIMIT = 20;
 const LOOP_CARRY_ON = (call: string) =>
-  `You made the same call (${call.slice(0, 120)}) ${REPEAT_LIMIT} times in a row with the same arguments, and it changes nothing: your turn was stopped. Don't repeat it. Call a graph-rag tool by its name with its arguments (for example graph-rag_find_rows), and carry on with your task from where you were.`;
+  `You made the same call (${call.slice(0, 120)}) ${REPEAT_LIMIT} times in a row with the same arguments, and it changes nothing: your turn was stopped. Don't repeat it. A call through the mcp tool names the tool it calls in "tool", with its arguments in "args", for example mcp({ tool: "graph-rag_find_rows", args: { table: "mssql:dbo_Employee" } }). Carry on with your task from where you were.`;
 /** the discovery agent's and an exploration agent's names in the rail */
 export const discoveryName = (run: string): string => `graph · discovery · ${run.slice(-4)}`;
 export const explorerName = (name: string, run: string): string => `explore · ${name.replace(/\s+/g, " ").trim().slice(0, 40)} · ${run.slice(-4)}`;
