@@ -90,6 +90,29 @@ const VISITS_PER_COMPACT = 8;
 export const visitMessage = (n: { note: string; day?: string | null; title?: string | null; text?: string | null }): string =>
   `THE NOTE ${n.note}${n.day ? ` (${n.day})` : ""}: ${JSON.stringify((n.title ? `${n.title}: ` : "") + (n.text ?? ""))}\n\nLook at what lies within two connections of it (graph-rag_open_node on the note, then on what it is connected to). Add the connections this note's part of the graph is missing, if any; then answer with one short sentence.`;
 
+/**
+ * December: discovery and exploration get no short time limit and no token cap: how long they take is not
+ * predictable (the user: "why would you ever want a token limit on a process that is inherently non deterministic in
+ * time and complexity"). A day is only there so a turn that never ends is noticed.
+ */
+const DISCOVERY_TURN_MS = 24 * 60 * 60_000;
+/** a turn cut off by the model (an outage, a cut reply) is told to carry on, a few times */
+const DISCOVERY_NUDGES = 3;
+const TREE_CARRY_ON =
+  "Your last turn was cut off (the model failed, or the reply was too long) before you finished. Carry on from where you were: graph-rag_list_classes shows the classes you already made.";
+const EXPLORE_CARRY_ON =
+  "Your last turn was cut off (the model failed, or the reply was too long) before you finished. Carry on from where you were: graph-rag_search_graph shows the instances you already made; make none twice.";
+/** the discovery agent's and an exploration agent's names in the rail */
+export const discoveryName = (run: string): string => `graph · discovery · ${run.slice(-4)}`;
+export const explorerName = (name: string, run: string): string => `explore · ${name.replace(/\s+/g, " ").trim().slice(0, 40)} · ${run.slice(-4)}`;
+
+export interface ExploreJob {
+  class: string;
+  name: string;
+  status: string;
+  brief: string;
+}
+
 /** the connecting pass's switch and interval, from the Graph worker profile (on unless switched off) */
 export function passSettings(settings: { connectPass?: { enabled: boolean; everyMinutes?: number | undefined } | undefined } | undefined): { enabled: boolean; everyMs: number } {
   const c = settings?.connectPass;
@@ -110,6 +133,13 @@ export class GraphPool {
   /** the last connecting pass, for the panel: when, how many notes visited, how many connections it added */
   lastPassResult: { at: string; pass: string | null; visited: number; added: number; error?: string } | null = null;
   private ticking = false;
+  /** December: the discovery run whose agent is running here, and the run being explored */
+  private discovering: string | null = null;
+  private exploring: string | null = null;
+  /** exploration agents made but not yet running (they count against the workspace's agents already) */
+  private starting = 0;
+  /** how long a discovery or exploration agent waits after a model outage before carrying on */
+  outageWaitMs = 30_000;
   private lastCleanup = 0;
   private timer: NodeJS.Timeout | null = null;
 
@@ -145,6 +175,7 @@ export class GraphPool {
     for (const a of this.manager.store.list()) {
       const role = a.graphRole;
       if (!role || role.kind === "master" || role.kind === "liaison" || role.kind === "connector") continue;
+      if (role.kind === "discovery" || role.kind === "explorer") continue; // their runner gives them back
       if (role.kind === "worker" && this.active.has(role.job)) continue; // the pool is running it
       const agent = this.manager.getRunning(a.id);
       if (!agent || agent.busy) continue;
@@ -454,6 +485,162 @@ export class GraphPool {
       const id = agentId;
       if (id && this.manager.getRunning(id)) await this.manager.releaseAgent(id).catch(() => undefined);
       this.passBusy = false;
+    }
+  }
+
+  /* ---- December: discovery, then exploration (graph-rag holds the runs, composes the briefs and answers the tools) ---- */
+
+  /** what runs here now, for the panel */
+  discoveryState(): { discovering: string | null; exploring: string | null } {
+    return { discovering: this.discovering, exploring: this.exploring };
+  }
+
+  /**
+   * One agent turn that carries on when the model cut it off: the brief first, then "carry on" up to
+   * DISCOVERY_NUDGES times, in the same conversation. No short limit (DISCOVERY_TURN_MS).
+   */
+  private async longTurn(agentId: string, message: string, carryOn: string): Promise<{ text: string; ended: string | null }> {
+    for (let n = 0; ; n++) {
+      if (!this.manager.getRunning(agentId)) await this.manager.start(agentId);
+      const settled = this.manager.waitSettled(agentId, DISCOVERY_TURN_MS);
+      settled.catch(() => undefined);
+      await this.manager.promptAgent(agentId, n === 0 ? message : carryOn, DISCOVERY_TURN_MS);
+      await settled;
+      const turn = await this.manager.lastTurn(agentId);
+      if (!turn.ended || turn.ended === "the turn was stopped" || n >= DISCOVERY_NUDGES) return turn;
+      log.warn(`${this.manager.store.get(agentId)?.name ?? agentId}: ${turn.ended}; told to carry on`);
+      // the model's connection: give it a moment before carrying on
+      if (isModelOutage(turn.ended)) await new Promise((r) => setTimeout(r, this.outageWaitMs));
+    }
+  }
+
+  /**
+   * Start discovery (the admin, from the Graph worker panel): graph-rag records the run with the people's outline and
+   * composes the brief; one agent under the Graph worker profile (role discovery: the discovery claim, the class tools,
+   * the sources through graph-rag) builds the class tree. Exploration follows when it is done.
+   */
+  async startDiscovery(outline: string): Promise<{ status: number; body: unknown }> {
+    if (this.discovering) return { status: 409, body: { error: `discovery run ${this.discovering} is still running` } };
+    if (this.exploring) return { status: 409, body: { error: `run ${this.exploring} is still being explored` } };
+    const profile = this.manager.profiles.graphWorker();
+    if (!profile) return { status: 409, body: { error: "no profile holds the Graph worker role" } };
+    const r = await this.call("/api/classes/discovery", { method: "POST", body: { outline: String(outline ?? "") } });
+    if (!r) return { status: 409, body: { error: "this workspace has no knowledge graph" } };
+    if (r.status !== 200) return r;
+    const { run, brief } = r.body as { run: string; brief: string };
+    this.discovering = run;
+    void this.runDiscovery(run, brief, profile.id).catch((e) => log.warn(`discovery ${run}: ${e instanceof Error ? e.message : String(e)}`));
+    return { status: 200, body: { run } };
+  }
+
+  private async runDiscovery(run: string, brief: string, profileId: string): Promise<void> {
+    const slot = `discovery:${run}`;
+    this.active.set(slot, "");
+    let agentId: string | null = null;
+    let ok = false;
+    try {
+      await this.call(`/api/classes/discovery/${encodeURIComponent(run)}/status`, { method: "POST", body: { status: "running" } });
+      log.info(`discovery ${run}: starting the discovery agent`);
+      agentId = (await this.manager.createAgent({ name: discoveryName(run), profileId }, { graphRole: { kind: "discovery", run } })).id;
+      const turn = await this.longTurn(agentId, brief, TREE_CARRY_ON);
+      ok = !turn.ended;
+      await this.call(`/api/classes/discovery/${encodeURIComponent(run)}/status`, { method: "POST", body: { status: ok ? "done" : "failed", summary: turn.ended ? `${turn.text}\n\n(${turn.ended})` : turn.text } });
+      log.info(`discovery ${run}: ${ok ? "done" : `failed (${turn.ended})`}`);
+    } catch (e) {
+      const message = e instanceof Error ? e.message : String(e);
+      log.warn(`discovery ${run} failed: ${message}`);
+      await this.call(`/api/classes/discovery/${encodeURIComponent(run)}/status`, { method: "POST", body: { status: "failed", summary: message } }).catch(() => null);
+    } finally {
+      const id = agentId;
+      if (id) await this.manager.releaseAgent(id).catch(() => undefined);
+      this.active.delete(slot);
+      this.discovering = null;
+    }
+    // exploration starts when discovery finishes
+    if (ok) await this.startExploration(run).catch((e) => log.warn(`exploration ${run}: ${e instanceof Error ? e.message : String(e)}`));
+  }
+
+  /**
+   * Explore a run's classes (after discovery, or the admin alone; no run: the latest): one agent per class (role
+   * explorer), as many at once as the pool's size and the workspace's agents allow, each given its class's brief.
+   */
+  async startExploration(run?: string): Promise<{ status: number; body: unknown }> {
+    if (this.exploring) return { status: 409, body: { error: `run ${this.exploring} is still being explored` } };
+    if (this.discovering) return { status: 409, body: { error: `discovery run ${this.discovering} is still running` } };
+    const profile = this.manager.profiles.graphWorker();
+    if (!profile) return { status: 409, body: { error: "no profile holds the Graph worker role" } };
+    let id = run;
+    if (!id) {
+      const s = await this.call("/api/classes/discovery");
+      if (s?.status !== 200) return s ?? { status: 409, body: { error: "this workspace has no knowledge graph" } };
+      id = (s.body as { run?: string | null }).run ?? undefined;
+      if (!id) return { status: 409, body: { error: "no discovery run yet: start discovery first" } };
+    }
+    const r = await this.call(`/api/classes/discovery/${encodeURIComponent(id)}/explore`, { method: "POST", body: {} });
+    if (!r || r.status !== 200) return r ?? { status: 409, body: { error: "this workspace has no knowledge graph" } };
+    const jobs = (r.body as { jobs?: ExploreJob[] }).jobs ?? [];
+    this.exploring = id;
+    log.info(`exploration ${id}: ${jobs.length} class(es) to explore`);
+    void this.runExploration(id, jobs, profile.id).catch((e) => log.warn(`exploration ${id}: ${e instanceof Error ? e.message : String(e)}`));
+    return { status: 200, body: { run: id, classes: jobs.length } };
+  }
+
+  /** how many more exploration agents may start now: the pool's size, and the workspace's agents (one kept free with a master) */
+  private async exploreRoom(): Promise<number> {
+    const st = await this.call("/api/worker").catch(() => null);
+    if (st?.status !== 200) return 0;
+    const status = st.body as PoolStatus;
+    const reserve = status.master?.on ? 1 : 0;
+    return Math.min((status.pool?.poolSize ?? 0) - this.active.size, this.maxAgents() - this.manager.runningCount() - this.starting - reserve);
+  }
+
+  private async runExploration(run: string, jobs: ExploreJob[], profileId: string, waitMs = 15_000): Promise<void> {
+    const queue = [...jobs];
+    const running = new Set<Promise<void>>();
+    try {
+      while (queue.length || running.size) {
+        const room = queue.length ? await this.exploreRoom() : 0;
+        if (room > 0) {
+          for (const job of queue.splice(0, room)) {
+            const p: Promise<void> = this.explore(run, job, profileId).finally(() => running.delete(p));
+            running.add(p);
+          }
+          continue;
+        }
+        await Promise.race([new Promise((r) => setTimeout(r, waitMs)), ...running]);
+      }
+      log.info(`exploration ${run}: every class explored`);
+    } finally {
+      this.exploring = null;
+    }
+  }
+
+  private async explore(run: string, job: ExploreJob, profileId: string): Promise<void> {
+    const slot = `explore:${run}:${job.class}`;
+    const path = `/api/classes/discovery/${encodeURIComponent(run)}/explore/${encodeURIComponent(job.class)}`;
+    this.active.set(slot, "");
+    this.starting++;
+    let started = false;
+    let agentId: string | null = null;
+    try {
+      await this.call(path, { method: "POST", body: { status: "running" } });
+      const existing = this.manager.store.list().find((a) => a.graphRole?.kind === "explorer" && a.graphRole.run === run && a.graphRole.cls === job.class);
+      agentId = existing?.id ?? (await this.manager.createAgent({ name: explorerName(job.name, run), profileId }, { graphRole: { kind: "explorer", run, cls: job.class, title: job.name } })).id;
+      await this.manager.start(agentId);
+      this.starting--;
+      started = true;
+      const turn = await this.longTurn(agentId, job.brief, EXPLORE_CARRY_ON);
+      await this.call(path, { method: "POST", body: { status: turn.ended ? "failed" : "done", summary: turn.ended ? `${turn.text}\n\n(${turn.ended})` : turn.text } });
+      log.info(`exploration ${run}, ${job.name}: ${turn.ended ? `failed (${turn.ended})` : "done"}`);
+    } catch (e) {
+      const message = e instanceof Error ? e.message : String(e);
+      log.warn(`exploration ${run}, ${job.name} failed: ${message}`);
+      await this.call(path, { method: "POST", body: { status: "failed", summary: message } }).catch(() => null);
+    } finally {
+      if (!started) this.starting--;
+      const id = agentId;
+      if (id) await this.manager.releaseAgent(id).catch(() => undefined);
+      this.active.delete(slot);
     }
   }
 

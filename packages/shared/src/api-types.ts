@@ -87,7 +87,11 @@ export type GraphRole =
   /** settles one stopped worker with the operator (job: its handler job; worker: the stopped worker's job) */
   | { kind: "handler"; job: string; worker: string; title: string }
   /** the connecting pass (December): visits each note filed since the last pass and adds connections only */
-  | { kind: "connector" };
+  | { kind: "connector" }
+  /** December: the one discovery agent of a run, which builds the class tree from the people's outline */
+  | { kind: "discovery"; run: string }
+  /** December: the exploration agent of one class in a run (cls: the class's key), which populates that class */
+  | { kind: "explorer"; run: string; cls: string; title: string };
 
 export interface AgentRuntimeSummary {
   id: string;

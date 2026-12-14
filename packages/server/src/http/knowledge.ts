@@ -1,5 +1,6 @@
 import type { FastifyInstance, FastifyReply } from "fastify";
 import type { AgentManager } from "../agents/manager.js";
+import type { GraphPool } from "../agents/graph-pool.js";
 import { getInstanceMetadata } from "../instance/metadata.js";
 
 /**
@@ -49,7 +50,7 @@ export async function syncGraphWorker(manager: AgentManager): Promise<{ error?: 
   }
 }
 
-export async function registerKnowledgeRoutes(app: FastifyInstance, manager: AgentManager): Promise<void> {
+export async function registerKnowledgeRoutes(app: FastifyInstance, manager: AgentManager, pool?: Pick<GraphPool, "startDiscovery" | "startExploration" | "discoveryState">): Promise<void> {
   const target = () => {
     const values = getInstanceMetadata()?.values as Record<string, { token?: unknown }> | undefined;
     const token = typeof values?.graph?.token === "string" ? values.graph.token : undefined;
@@ -133,6 +134,32 @@ export async function registerKnowledgeRoutes(app: FastifyInstance, manager: Age
     const { id } = req.params as { id: string };
     return proxy(reply, `/api/worker/proposals/${encodeURIComponent(id)}`, { method: "POST", body: req.body ?? {} });
   });
+  // December: discovery (one agent builds the class tree from the admin's outline) and exploration (one agent per class),
+  // run by this workspace's graph pool; graph-rag lets only a person at the root start a run or read its state
+  app.get("/api/graph-worker/discovery", async (req, reply) => {
+    const run = (req.query as { run?: string }).run;
+    const t = target();
+    if (!t) return reply.code(409).send({ error: "this workspace has no knowledge graph" });
+    const r = await graphRag(manager, `/api/classes/discovery${run ? `?run=${encodeURIComponent(run)}` : ""}`).catch((e: unknown) => ({ status: 502, body: { error: `graph unreachable: ${e instanceof Error ? e.message : String(e)}` } }));
+    if (!r) return reply.code(409).send({ error: "this workspace has no knowledge graph" });
+    if (r.status !== 200) return reply.code(r.status).send(r.body);
+    return reply.send({ ...(r.body as object), here: pool?.discoveryState() ?? null });
+  });
+  app.post("/api/graph-worker/discovery", async (req, reply) => {
+    if (!pool) return reply.code(409).send({ error: "this workspace runs no graph pool" });
+    const outline = (req.body as { outline?: unknown } | undefined)?.outline;
+    if (outline !== undefined && typeof outline !== "string") return reply.code(400).send({ error: "outline: text" });
+    if (typeof outline === "string" && outline.length > 8000) return reply.code(400).send({ error: "outline: at most 8000 characters" });
+    const r = await pool.startDiscovery(outline ?? "");
+    return reply.code(r.status).send(r.body);
+  });
+  app.post("/api/graph-worker/exploration", async (req, reply) => {
+    if (!pool) return reply.code(409).send({ error: "this workspace runs no graph pool" });
+    const run = (req.body as { run?: unknown } | undefined)?.run;
+    const r = await pool.startExploration(typeof run === "string" && run ? run : undefined);
+    return reply.code(r.status).send(r.body);
+  });
+  app.get("/api/graph-worker/classes", async (_req, reply) => proxy(reply, "/api/classes/tree"));
   // what pruning removed (graph-rag shows it only to the root), and pruning now
   app.get("/api/pruned", async (_req, reply) => proxy(reply, "/api/pruned"));
   app.post("/api/pruned/run", async (_req, reply) => proxy(reply, "/api/pruned/run", { method: "POST", body: {} }));

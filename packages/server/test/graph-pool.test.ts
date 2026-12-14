@@ -310,3 +310,68 @@ describe("models by level", () => {
     expect(byJob["0f8fad5b-0000-0000-0000-0000000000e2"]).toBeNull();
   });
 });
+
+// ---- December: discovery (one agent builds the tree), then exploration (one agent per class) ----
+
+function fakeDiscoveryGraph(opts: { poolSize?: number; jobs?: number } = {}) {
+  const calls: Array<[string, unknown]> = [];
+  const jobs = Array.from({ length: opts.jobs ?? 3 }, (_, i) => ({ class: `class-${i}`, name: `Class ${i}`, status: "pending", brief: `Explore class ${i}.` }));
+  const call: GraphCall = async (path, init) => {
+    calls.push([path, init?.body]);
+    if (path === "/api/worker") return { status: 200, body: { pool: { poolSize: opts.poolSize ?? 2, keepDays: 14 } } };
+    if (path === "/api/classes/discovery" && init?.method === "POST") return { status: 200, body: { run: "run-20261214-abcd", brief: "Discovery run run-20261214-abcd. Build the tree." } };
+    if (path === "/api/classes/discovery") return { status: 200, body: { run: "run-20261214-abcd" } };
+    if (path.endsWith("/explore")) return { status: 200, body: { run: "run-20261214-abcd", jobs } };
+    return { status: 200, body: {} };
+  };
+  return { call, calls };
+}
+const until = async (cond: () => boolean, ms = 3000) => {
+  for (const t = Date.now(); !cond() && Date.now() - t < ms; ) await new Promise((r) => setTimeout(r, 10));
+};
+
+describe("graph worker pool: December discovery and exploration", () => {
+  it("discovery: graph-rag's brief to one discovery agent, its status reported, then one exploration agent per class", async () => {
+    const { manager, records, prompts, promptWaits, running } = fakeManager();
+    const { call, calls } = fakeDiscoveryGraph({ jobs: 3 });
+    const pool = new GraphPool(manager, call, () => 8);
+    const r = await pool.startDiscovery("Who we deal with (agents): the people and companies we work with.");
+    expect(r).toEqual({ status: 200, body: { run: "run-20261214-abcd" } });
+    expect(calls[0]).toEqual(["/api/classes/discovery", { outline: "Who we deal with (agents): the people and companies we work with." }]);
+    expect((await pool.startDiscovery("again")).status).toBe(409);
+    await until(() => calls.filter(([p, b]) => p.includes("/explore/") && (b as { status?: string }).status === "done").length === 3);
+    const agents = [...records.values()];
+    expect(agents[0]!.graphRole).toEqual({ kind: "discovery", run: "run-20261214-abcd" });
+    expect(agents.slice(1).map((a) => a.graphRole)).toEqual([0, 1, 2].map((i) => ({ kind: "explorer", run: "run-20261214-abcd", cls: `class-${i}`, title: `Class ${i}` })));
+    expect(prompts.map(([, m]) => m)).toEqual(["Discovery run run-20261214-abcd. Build the tree.", "Explore class 0.", "Explore class 1.", "Explore class 2."]);
+    // no short limit: a day, not minutes
+    expect(Math.min(...promptWaits)).toBeGreaterThanOrEqual(24 * 60 * 60_000);
+    const status = calls.filter(([p]) => p.endsWith("/status")).map(([, b]) => (b as { status: string }).status);
+    expect(status).toEqual(["running", "done"]);
+    expect(running.size).toBe(0);
+    await until(() => pool.discoveryState().exploring === null);
+    expect(pool.discoveryState()).toEqual({ discovering: null, exploring: null });
+  });
+
+  it("exploration runs no more agents at once than the pool's size", async () => {
+    const { manager, running } = fakeManager({ settle: "never" });
+    const { call } = fakeDiscoveryGraph({ poolSize: 2, jobs: 5 });
+    const pool = new GraphPool(manager, call, () => 8);
+    expect(await pool.startExploration()).toEqual({ status: 200, body: { run: "run-20261214-abcd", classes: 5 } });
+    await flush();
+    expect(running.size).toBe(2);
+    expect((await pool.startExploration()).status).toBe(409);
+  });
+
+  it("a discovery turn cut off by the model is told to carry on, then reported failed, and exploration doesn't start", async () => {
+    const { manager, prompts } = fakeManager({ ended: "the turn ended with an error: Connection error." });
+    const { call, calls } = fakeDiscoveryGraph();
+    const pool = new GraphPool(manager, call, () => 8);
+    pool.outageWaitMs = 5;
+    await pool.startDiscovery("");
+    await until(() => calls.some(([p, b]) => p.endsWith("/status") && (b as { status?: string }).status === "failed"));
+    expect(prompts).toHaveLength(4);
+    expect(prompts[1]![1]).toMatch(/Carry on from where you were/);
+    expect(calls.some(([p]) => p.endsWith("/explore"))).toBe(false);
+  });
+});

@@ -59,7 +59,9 @@ async function main(): Promise<void> {
   await registerAgentRoutes(app, config, manager);
   await registerFileRoutes(app, config, manager);
   await registerGraphQueueRoutes(app);
-  await registerKnowledgeRoutes(app, manager);
+  // the graph worker pool: threads run here only when graph-rag takes this workspace for the organization's root
+  const graphPool = new GraphPool(manager, (p, init) => graphRag(manager, p, init), () => instanceSettings().maxAgents ?? config.maxAgents);
+  await registerKnowledgeRoutes(app, manager, graphPool);
   await registerInstanceRoutes(app, registry);
   await registerMcpRoutes(app, mcpRegistry);
   await registerWs(app, config, manager);
@@ -70,8 +72,7 @@ async function main(): Promise<void> {
   });
   // instance settings apply to running agents too
   onInstanceMetadataChange(() => manager.applyInstanceSettings());
-  // the graph worker pool: threads run here only when graph-rag takes this workspace for the organization's root
-  new GraphPool(manager, (p, init) => graphRag(manager, p, init), () => instanceSettings().maxAgents ?? config.maxAgents).start();
+  graphPool.start();
 
   if (existsSync(config.webDistDir)) {
     await app.register(fastifyStatic, {

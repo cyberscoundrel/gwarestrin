@@ -30,6 +30,14 @@ describe("graphTokenFor", () => {
     expect(decode(l).r).toBe("liaison");
   });
 
+  it("December: the discovery agent's token carries the discovery claim (tree); an explorer's, the claim and its class", () => {
+    const decode = (t: string | undefined) => JSON.parse(Buffer.from(t!.split(".")[1]!, "base64url").toString());
+    const d = graphTokenFor({ id: "a3", graphRole: { kind: "discovery", run: "run-20261214-abcd" } }, {}, md({ token: "inst", delegationKey: KEY }), 1_000_000);
+    expect(decode(d)).toEqual({ u: "alice", a: "a3", p: [], r: "master", d: "run-20261214-abcd", k: "tree", iat: 1000 });
+    const x = graphTokenFor({ id: "a4", graphRole: { kind: "explorer", run: "run-20261214-abcd", cls: "machine", title: "Machine" } }, {}, md({ token: "inst", delegationKey: KEY }), 1_000_000);
+    expect(decode(x)).toEqual({ u: "alice", a: "a4", p: [], r: "master", d: "run-20261214-abcd", k: "explore", x: "machine", iat: 1000 });
+  });
+
   it("falls back to the instance token without a delegation key", () => {
     expect(graphTokenFor({ id: "agent-1" }, { positions: ["x"] }, md({ token: "inst" }))).toBe("inst");
     expect(graphTokenFor({ id: "agent-1" }, {}, undefined)).toBeUndefined();

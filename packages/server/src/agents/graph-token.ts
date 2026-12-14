@@ -38,7 +38,12 @@ export function graphTokenFor(
         ? { r: "handler", j: role.job }
         : role?.kind === "liaison" || role?.kind === "master" || role?.kind === "connector"
           ? { r: role.kind }
-          : {}),
+          : // December: discovery and exploration run as the orchestrator with the discovery claim (d) and its phase
+            role?.kind === "discovery"
+            ? { r: "master", d: role.run, k: "tree" }
+            : role?.kind === "explorer"
+              ? { r: "master", d: role.run, k: "explore", x: role.cls }
+              : {}),
     iat: Math.floor(now / 1000),
   };
   const body = Buffer.from(JSON.stringify(payload)).toString("base64url");
