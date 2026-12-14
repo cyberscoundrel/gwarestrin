@@ -45,3 +45,30 @@ class to create entities like instances and notes from the data sources that are
    Explore classes, the run's state and class count, a table of classes with exploration status, instances and notes,
    and the class tree as an indented list (read-only). svelte-check clean.
 4. The small fix: see step 1 (`connections.js`); connections.db.test.js passes 13/13 on a throwaway ArcadeDB.
+
+## Trying it on gwnext (2026-12-14 UTC), and what that changed
+
+Outline: the synthetic shop's bare outline from graph-rag/eval/discovery-6 (`outline-bare.md`, four lines), typed into
+the start call as the panel sends it. Model glm-5.3-flash only; pool 4, master on, maxAgents 8. Driver (outside the
+project): `.gwnext/disc.mjs` (setup, start, explore, state, tree) and `.gwnext/dc-run.sh` (the whole run).
+
+- Run 1 (02:32-02:35 UTC): discovery 35 s, 14 classes under the roots (customer, vendor, employee; job, sales_order,
+  purchase_order; operation, work_session, maintenance_event under action; equipment, work_center, material with
+  raw_material and finished_part). Exploration of 14 classes in about 2 minutes, 4 at a time. **Every class came out at
+  the root (admins only)**: the synthetic connection had no home (`CONNECTION_HOMES` unset counts as the root), so a
+  filing worker at Operations would never see a discovered class. Fixed for gwnext only: `docker-compose.gwnext.yml`
+  sets `CONNECTION_HOMES={"mssql":"everyone"}` (the synthetic data is for everyone). The application has the same gap;
+  see "for a person to confirm".
+- Also from run 1: material's explorer related the same rows its subclasses did (one node, two classes). The brief now
+  tells an explorer that its subclasses' members are theirs.
+- Run 2 (02:35-02:54 UTC): discovery 36 s, 15 classes (Organization > Customer, Vendor; Person; Purchase Order, Sales
+  Order, Work Order; Operation, Work Session under action; Maintenance under event; Equipment, Work Center, Material >
+  Raw Material, Finished Part), all at Everyone. 14 explorers done in 2.5 min. **Person looped**: GLM called the mcp
+  tool without a tool name (`mcp {action:"tool"}`) 445 times in one turn, never ending. Added a loop guard to the pool
+  (the same call with the same arguments 20 times running stops the turn and tells the agent how a call through mcp
+  names its tool; after 3 tries the class is marked failed), a way to explore chosen classes again (panel: Again), and a
+  fresh agent per try. The third try made 9 people with 9 notes in 42 s.
+- **explore_note bug** found in run 2's graph: an agent's parallel note calls counted the same section index, so a
+  note was looked up by index and linked to the wrong instance (Equipment: one "Toyota forklift" note on four
+  instances; 25 of 53 notes linked to nothing). Fixed: a note is found by its own name. Run 2's filing was stopped
+  and the whole run done again from an empty graph (run 3, below).
