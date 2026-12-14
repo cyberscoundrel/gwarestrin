@@ -145,7 +145,7 @@ class tree" opens the tree as an indented list. Agents appear in the rail ("grap
 
 ## What failed or is unfinished
 
-- explore_note linked notes wrongly in runs 2 and 3 (fixed in `d15fd15`, only thinly verified live). On gwnext now, 44
+- explore_note linked notes wrongly in runs 2 and 3 (fixed in `d15fd15`, only thinly verified live). On gwnext now, 41
   of run 3's explored notes are not linked to their instance.
 - GLM loops: two of 33 exploration agents over the night repeated one call until the loop guard stopped them (the
   guard and "Again" got them through). A discovery or exploration turn has no time limit by design; the only stop is
