@@ -29,7 +29,7 @@ export function buildGraphRoleInstructions({
   if (graph) {
     src.push(
       graphRole === "worker"
-        ? "- The knowledge graph (graph-rag): as the people who see your sections see it, and nothing above it."
+        ? "- The knowledge graph (graph-rag): as your brief says you read it (the top of the organization, or the people who see your sections)."
         : "- The knowledge graph (graph-rag): the whole organization's, in full.",
     );
   }

@@ -33,6 +33,7 @@ import { addConditions, writeConditions } from "./model/write-conditions.js";
 import { tableShape, writable as declaredWritable } from "./model/sources.js";
 import { loadSources, sourceFor } from "./sources.js";
 import { addDependency, relateInstance } from "./instances.js";
+import { linksWiden, workerReader } from "./worker-audience.js";
 
 const realDb = { adbCommand: realCommand, adbQuery: realQuery };
 const json = (v) => (v === null || v === undefined ? null : JSON.stringify(v));
@@ -234,8 +235,15 @@ function ownSection(ctx, section) {
   return s;
 }
 
-/** can this worker's audience see something homed at `home` (R7, R11: a worker sees only its audience) */
-const audienceSees = (env, ctx, home) => !env.positions || canSee(env.positions, [ctx.home], home ?? env.positions.root);
+/**
+ * The home this worker reads as (worker-audience.js): December, the user's ruling "Linking workers should run admin for
+ * full link": the top of the organization, whatever the writer's position; WORKER_AUDIENCE=writer gives the November rule
+ * (R7, R11: the note's own home, ctx.home). The note's home (ctx.home) is still where everything the worker files lands.
+ */
+const audienceOf = (env, ctx) => workerReader(ctx.home, env.positions);
+
+/** can this worker's audience see something homed at `home` (as audienceOf reads; `as` another home to ask for it) */
+const audienceSees = (env, ctx, home, as = audienceOf(env, ctx)) => !env.positions || canSee(env.positions, [as], home ?? env.positions.root);
 
 /**
  * May this worker read a table of a source (R7, R11.6, R11.9)? Its audience must see the home of the connection
@@ -246,20 +254,23 @@ const audienceSees = (env, ctx, home) => !env.positions || canSee(env.positions,
  * NEEDS A RULING (F22): a class above the audience pointing at a table refuses it, even when the connection's own
  * home is visible: the strictest wins.
  */
-async function assertTableReadable(env, ctx, table) {
+async function assertTableReadable(env, ctx, table, as = audienceOf(env, ctx)) {
   const t = String(table ?? "").trim();
   const [system] = t.split(":");
   const conn = await env.connectionHome(system);
-  if (conn !== undefined && !audienceSees(env, ctx, conn)) throw refuse(`${t} is read through a connection above your audience: hold the piece, or request it of the orchestrator`);
+  if (conn !== undefined && !audienceSees(env, ctx, conn, as)) throw refuse(`${t} is read through a connection above your audience: hold the piece, or request it of the orchestrator`);
   const classes = await env.classesForTable(t);
   if (!classes.length && conn === undefined) throw refuse(`no class you can see records ${t}: request one (graph-rag_request, kind "class")`);
-  if (classes.some((c) => !audienceSees(env, ctx, c.home))) throw refuse(`${t} is above your audience: hold the piece, or request it of the orchestrator`);
+  if (classes.some((c) => !audienceSees(env, ctx, c.home, as))) throw refuse(`${t} is above your audience: hold the piece, or request it of the orchestrator`);
 }
+
+/** could the note's writer (its home, not the worker's audience) read this table: the same rule as assertTableReadable */
+const writerMayRead = (env, ctx, table) => assertTableReadable(env, ctx, table, ctx.home).then(() => true, () => false);
 
 /** a worker's read of a row: only from a table its audience may read */
 async function workerRead(env, ctx, key) {
   await assertTableReadable(env, ctx, tableOf(key));
-  const read = await env.readRow(key, { audience: ctx.home });
+  const read = await env.readRow(key, { audience: audienceOf(env, ctx) });
   if (read.status === "refused") throw refuse(`${key}: ${read.error}`);
   return read;
 }
@@ -788,8 +799,9 @@ export async function answerRequest(id, raw, by, env) {
   if (r.raised_by === GRAPH_RAG) return settleKickback(r, answer.decision, by, env);
   if (answer.class) {
     const cls = await env.classes.get(answer.class);
-    // the worker sees only its audience (R11): a class above it can't be named to it
-    if (!cls || cls.status === "retired" || (env.positions && !canSee(env.positions, [r.home], cls.home ?? env.positions.root))) throw refuse(`${answer.class} isn't a class the worker's audience can see: name one at or below ${r.home}, or answer keep or hold`);
+    // the worker sees as its audience (worker-audience.js: the top by default, the note's home with WORKER_AUDIENCE=writer)
+    const as = workerReader(r.home, env.positions);
+    if (!cls || cls.status === "retired" || (env.positions && !canSee(env.positions, [as], cls.home ?? env.positions.root))) throw refuse(`${answer.class} isn't a class the worker's audience can see: name one at or below ${as}, or answer keep or hold`);
   }
   await env.store.updateRequest(r.id, { status: "answered", answer: JSON.stringify(answer), answered_by: String(by).slice(0, 120) });
   await env.resume(r.worker, { request: r.id, decision: answer.decision, class: answer.class, answered_by: "the orchestrator" });
@@ -930,17 +942,26 @@ async function visibleInstance(env, ctx, rid) {
   return { rid: String(row.rid), label: row.label, keys: Array.isArray(row._keys) ? row._keys : [] };
 }
 
-/** a section relates to an instance (ABOUT), and the instance is seen from the section's home (R2, R11) */
-async function relate(env, ctx, section, rid, role = "about") {
+/**
+ * A section relates to an instance (ABOUT). Before December the instance was then seen from the section's home too
+ * (R2, R11: "visible wherever a section about it is"). The coordinator's default (worker-audience.js linksWiden): a link
+ * does not widen who sees the linked thing. The note's home is added only when the instance is already seen from there
+ * (nothing changes), or `widen` says the worker made it from the note's own words or a row the writer may read.
+ * LINKS_WIDEN=on: always added, as before.
+ */
+async function relate(env, ctx, section, rid, role = "about", { widen = false } = {}) {
   const out = await env.db.adbQuery(`SELECT @in AS dst FROM (SELECT expand(outE('ABOUT')) FROM ${section})`).catch(() => []);
   if (!out.some((e) => String(e.dst) === rid)) await env.db.adbCommand(`CREATE EDGE ABOUT FROM ${section} TO ${rid} SET role = :role`, "sql", { role });
-  const row = (await env.db.adbQuery(`SELECT _homes FROM ${rid}`))[0];
+  const row = (await env.db.adbQuery(`SELECT _home, _homes FROM ${rid}`))[0];
   const homes = Array.isArray(row?._homes) ? row._homes : [];
-  if (!homes.includes(ctx.home)) await env.db.adbCommand(`UPDATE ${rid} SET _homes = :homes`, "sql", { homes: [...homes, ctx.home] });
+  if (homes.includes(ctx.home)) return;
+  const seenFromNote = [row?._home, ...homes].filter(Boolean).some((h) => h === EVERYONE || audienceSees(env, ctx, h, ctx.home));
+  if (!(widen || seenFromNote || linksWiden())) return;
+  await env.db.adbCommand(`UPDATE ${rid} SET _homes = :homes`, "sql", { homes: [...homes, ctx.home] });
 }
 
-/** the worker's audience as a reader scope (classes.js seesHome): the homes visible from its job's home */
-const workerScope = (env, ctx) => ({ homes: env.positions ? visibleHomes(env.positions, [ctx.home]) : null, granted: null });
+/** the worker's audience as a reader scope (classes.js seesHome): the homes visible from what it reads as (audienceOf) */
+const workerScope = (env, ctx) => ({ homes: env.positions ? visibleHomes(env.positions, [audienceOf(env, ctx)]) : null, granted: null });
 /** the actor the classes stream's instance functions write as: the worker, with its identity for the write floor (R11.13) */
 const workerActor = (identity) => ({ user: identity.user, agent: true, run: null, identity });
 
@@ -968,7 +989,10 @@ export async function createInstance(args, identity, env) {
   if (args.key && !key) throw refuse(`key: not system:table:row: ${args.key}`);
   if (key) await rowExists(env, ctx, key);
   const r = await env.instances.relate({ class: args.class, ...(key ? { key } : {}), name: label }, workerScope(env, ctx), workerActor(identity), { home: ctx.home });
-  await relate(env, ctx, section, r.instance);
+  // seen from the note's home as before when the worker made it (coordinator's default: homed as today), unless it was
+  // made from a row of a table the writer can't read; an instance that already existed is not widened by the link
+  const widen = r.created && (!key || (await writerMayRead(env, ctx, tableOf(key))));
+  await relate(env, ctx, section, r.instance, "about", { widen });
   return { instance: r.instance, created: r.created, class: r.class, note: r.created ? "Made, and the section relates to it." : "An instance already held this; the section now relates to it." };
 }
 
@@ -1021,7 +1045,12 @@ export async function stateDependency(args, identity, env) {
     workerActor(identity),
     { home: ctx.home },
   );
-  for (const rid of [r.dependency.from, r.dependency.to]) await relate(env, ctx, section, rid);
+  // an end named by a row's key the writer may read is seen from the note's home, as before; an existing instance named by id is not widened
+  const ends = [[r.dependency.from, args.from], [r.dependency.to, args.to]];
+  for (const [rid, given] of ends) {
+    const k = RID_RE.test(String(given ?? "").trim()) ? null : parseKey(String(given ?? "").trim())?.key;
+    await relate(env, ctx, section, rid, "about", { widen: Boolean(k) && (await writerMayRead(env, ctx, tableOf(k))) });
+  }
   return { from: r.dependency.from, to: r.dependency.to, stated_as: r.dependency.stated_as, note: "Stated. It is seen only by someone who sees both ends (R11)." };
 }
 
@@ -1038,7 +1067,7 @@ export async function resolveName(args, identity, env) {
     const t = String(args.table).split(":");
     if (t.length !== 2) throw refuse("table: system:table");
     await assertTableReadable(env, ctx, String(args.table).trim());
-    source = await env.findRows(t[0], t[1], String(args.column), String(args.name), { audience: ctx.home });
+    source = await env.findRows(t[0], t[1], String(args.column), String(args.name), { audience: audienceOf(env, ctx) });
     if (source.status === "refused") throw refuse(`${args.table}: ${source.error}`);
   }
   return { instances, ...(source ? { source } : {}), note: source?.status === "unreachable" ? "The source can't be reached: a piece that needs it is Held." : undefined };
@@ -1059,7 +1088,7 @@ export async function resolveName(args, identity, env) {
 async function readerOf(identity, env, orchestrator) {
   if (orchestrator) return { ctx: null, opts: {} };
   const ctx = await jobContext(identity, env.db);
-  if (ctx) return { ctx, opts: { audience: ctx.home } };
+  if (ctx) return { ctx, opts: { audience: audienceOf(env, ctx) } };
   const part = identity?.role?.discovery && env.discoveryPart ? await env.discoveryPart(identity.role.entry) : null;
   if (part) return { ctx: null, opts: { audience: part.home ?? env.positions?.root ?? null } };
   throw refuse("this thread has no record to file");

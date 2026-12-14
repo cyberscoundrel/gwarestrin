@@ -14,6 +14,7 @@ import { EMBED_MODEL, health, log, loops, WORKER_DAILY_CALLS, WORKER_MODEL, WORK
 import { adbCommand, adbQuery, ENTITY_LABEL, PENDING_ID_RE, RID_RE } from "./db.js";
 import { chat } from "./models.js";
 import { recordReads } from "./floor.js";
+import { workerReader } from "./worker-audience.js";
 import { assertBrief, scopeBrief, shortSectionId } from "./model/brief.js";
 import { briefSource } from "./model/sources.js";
 import { accountGiven, ensureFilingSchema, kickBack, liveEnv, settleProposals } from "./filing.js";
@@ -266,6 +267,9 @@ export async function filingJob(jobId, payload, db = { adbQuery, adbCommand }, p
  */
 export async function composeFilingBrief(payload, { db = { adbQuery }, positions = positionMap, sources, entries } = {}) {
   const home = payload.home;
+  // December (worker-audience.js): the worker reads as the top by default (the user's ruling), as the note's home with
+  // WORKER_AUDIENCE=writer. The note's home stays `home`: the brief names it as the writer's, and marks what's above it.
+  const reader = workerReader(home, positions);
   const rids = payload.sections;
   const rows = await db.adbQuery(`SELECT @rid AS rid, name, heading, text_identity, _home, _doc_id FROM [${rids.join(",")}] WHERE _kind = 'section'`);
   // in the job's own order, each with the short id a worker names it by (s1, s2 ...), the record id beside it
@@ -283,9 +287,10 @@ export async function composeFilingBrief(payload, { db = { adbQuery }, positions
   const sub = classRows.length ? await db.adbQuery("SELECT @out AS o, @in AS i FROM SUBCLASS_OF").catch(() => []) : [];
   const parents = new Map();
   for (const e of sub) if (keyOf.has(String(e.o)) && keyOf.has(String(e.i))) parents.set(keyOf.get(String(e.o)), [...(parents.get(keyOf.get(String(e.o))) ?? []), keyOf.get(String(e.i))]);
-  const classes = classRows.map((c) => ({ key: c._class_key, name: c._class_name ?? c._class_key, parents: parents.get(c._class_key) ?? [], home: c._home ?? null, description: c._description ?? null, rows_are_nodes: c._rows_are_nodes === true, record_table: c._record_table ?? null }));
+  const aboveWriter = (h) => reader !== home && !canSee(positions, [home], h ?? positions.root);
+  const classes = classRows.map((c) => ({ key: c._class_key, name: c._class_name ?? c._class_key, parents: parents.get(c._class_key) ?? [], home: c._home ?? null, description: c._description ?? null, rows_are_nodes: c._rows_are_nodes === true, record_table: c._record_table ?? null, ...(aboveWriter(c._home) ? { above_writer: true } : {}) }));
   // a link (INSTANCE_OF, DEPENDS_ON) is seen where its home is seen; one with no home counts as the root's
-  const linkSeen = (h) => canSee(positions, [home], h ?? positions.root);
+  const linkSeen = (h) => canSee(positions, [reader], h ?? positions.root);
   const related = await db.adbQuery(`SELECT @rid AS rid, label, _homes, _keys FROM (SELECT expand(out('ABOUT')) FROM [${rids.join(",")}]) WHERE _kind = 'thing'`).catch(() => []);
   const instances = [];
   const seen = new Set();
@@ -301,9 +306,11 @@ export async function composeFilingBrief(payload, { db = { adbQuery }, positions
   // sources whose read home the audience sees (R11.6, R11.9; no home: the root). Never a URL (briefSource).
   const decls = sources ?? (await (await import("./sources.js")).loadSources(undefined, { ttlMs: 0 }).catch(() => ({})));
   const srcs = Object.values(decls)
-    .filter((d) => d && canSee(positions, [home], d.read?.home ?? positions.root))
+    .filter((d) => d && canSee(positions, [reader], d.read?.home ?? positions.root))
     .map(briefSource);
-  const { brief, dropped } = scopeBrief({ audience: home, record, sections, classes, instances, sources: srcs }, positions);
+  const scoped = scopeBrief({ audience: reader, record, sections, classes, instances, sources: srcs }, positions);
+  const { dropped } = scoped;
+  const brief = reader === home ? scoped.brief : { ...scoped.brief, writer: home };
   // a dependency is seen only by someone who sees both ends (R11): only between instances the brief keeps
   const kept = new Set(brief.instances.map((i) => i.rid));
   const deps = kept.size ? await db.adbQuery(`SELECT @out AS src, @in AS dst, stated_as, note, home FROM (SELECT expand(outE('DEPENDS_ON')) FROM [${[...kept].join(",")}])`).catch(() => []) : [];

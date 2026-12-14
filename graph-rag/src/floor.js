@@ -13,6 +13,7 @@ import { decideWrite, queueWrite } from "./write.js";
 import { instanceSeenFrom } from "./instances.js";
 import { settleDocument } from "./document-home.js";
 import { policy } from "./org-policy.js";
+import { workerReader } from "./worker-audience.js";
 
 /** ---- derived data: what an identity read bounds where its writes land ---- */
 
@@ -114,6 +115,13 @@ export async function entryAudience(role) {
   if (!SCOPED || !positionMap || !RID_RE.test(String(rid ?? ""))) return null;
   const rec = (await adbQuery(`SELECT _home, _kind FROM ${rid}`).catch(() => []))[0];
   if (!rec?._home) return null;
+  // December (worker-audience.js): a filing worker reads as the top of the organization by default, the user's ruling
+  // "Linking workers should run admin for full link"; WORKER_AUDIENCE=writer gives back the entry's own audience.
+  // Only a filing worker (its entry is a note): a discovery part or a task keeps its own audience.
+  if (rec._kind === "section" || rec._kind === "document") {
+    const as = workerReader(effectiveHome(positionMap, rec._home), positionMap);
+    if (as === positionMap.root) return { homes: null, root: false };
+  }
   let homes = [rec._home];
   if (rec._kind === "task") {
     const payload = JSON.parse((await adbQuery("SELECT payload FROM Job WHERE id = :id", { id: role.job }).catch(() => []))[0]?.payload || "{}");

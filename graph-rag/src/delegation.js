@@ -13,7 +13,10 @@
 // only when the tenant is the organization's root with direct writes (its
 // admin); anyone else's claim is ignored and the token is an ordinary agent's:
 //   worker   one queue entry's thread (j: job id, e: the entry's rid). Reads
-//            only its entry's audience (server.js readScope; R11), so it is
+//            as graph-rag worker-audience.js says (server.js readScope, floor.js
+//            entryAudience): December, the top of the organization by default
+//            ("Linking workers should run admin for full link"), its entry's
+//            audience with WORKER_AUDIENCE=writer (R11). It is
 //            never offered query_graph, which no home filter covers; it writes
 //            directly, and proposes (then waits) what it judges a large
 //            change. Raw writes and widening who sees something are always

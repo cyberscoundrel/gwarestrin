@@ -16,6 +16,7 @@ import { liveClause } from "./extent.js";
 import { effectiveHome, visibleHomes } from "./positions.js";
 import { strictestHome } from "./model/classes.js";
 import { derivedFloor } from "./floor.js";
+import { workerAudienceMode, workerReader } from "./worker-audience.js";
 
 const realDb = { adbQuery: realQuery, adbCommand: realCommand };
 export const refuse = (msg) => Object.assign(new Error(msg), { refused: true });
@@ -393,7 +394,8 @@ async function workerJob(identity, env) {
   const { jobContext } = await import("./filing.js");
   const ctx = await jobContext(identity, env.db);
   if (!ctx) throw refuse("this thread has no record to file");
-  const scope = { homes: env.positions ? visibleHomes(env.positions, [ctx.home]) : null, granted: null };
+  // what the worker reads as (worker-audience.js): the top by default (the user's ruling), the note's home with WORKER_AUDIENCE=writer
+  const scope = { homes: env.positions ? visibleHomes(env.positions, [workerReader(ctx.home, env.positions)]) : null, granted: null };
   return { ctx, scope };
 }
 function ownSection(ctx, section) {
@@ -692,6 +694,14 @@ export async function passConnect(args, identity, db = realDb) {
   const notes = (await nodeRows(refs.map((r) => (r.startsWith("#") ? r : `#${r}`)), db)).filter((r) => r._kind === "section");
   if (!notes.length) throw refuse('give "notes": the ids of the notes this connection rests on');
   if (await connected(A.rid, B.rid, db)) throw refuse("they are already connected");
+  // the pass reads as the top; with WORKER_AUDIENCE=writer it follows the filing workers' November rule (the coordinator's
+  // default, worker-audience.js): both ends must be seen from the home of every note the connection rests on
+  if (workerAudienceMode() === "writer" && positionMap) {
+    for (const n of notes) {
+      const from = { homes: visibleHomes(positionMap, [effectiveHome(positionMap, n._home ?? positionMap.root)]), granted: null };
+      if ((await visibleRids([A.rid, B.rid], from, db)).size < 2) throw refuse(`an end is not seen from where note ${n.rid} is: connect only what its writer sees`);
+    }
+  }
   const home = connectionHome([homeOfEnd(A), homeOfEnd(B), ...notes.map((n) => n._home)]);
   const id = await createRelation({ a: A.rid, b: B.rid, how, by: "pass", statedBy: identity.user, restsOn: notes.map((n) => n.rid), pass: p.id, home }, db);
   await db.adbCommand("UPDATE ConnectPass SET added = added + 1 WHERE id = :id", "sql", { id: p.id });

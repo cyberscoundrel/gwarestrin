@@ -14,6 +14,13 @@ import { accountEvidence, accountGiven, answerRequest, createInstance, describeS
 import { normalizeClass } from "../src/model/classes.js";
 import { parsePositionMap } from "../src/positions.js";
 
+/** the November rule (a worker sees only its writer's audience), kept behind WORKER_AUDIENCE=writer (worker-audience.js) */
+function writerAudience(t) {
+  const was = process.env.WORKER_AUDIENCE;
+  process.env.WORKER_AUDIENCE = "writer";
+  t.after(() => (was === undefined ? delete process.env.WORKER_AUDIENCE : (process.env.WORKER_AUDIENCE = was)));
+}
+
 const read = (f) => JSON.parse(readFileSync(new URL(`./fixtures/${f}`, import.meta.url), "utf8"));
 const map = parsePositionMap(read("positions.json"));
 const people = {
@@ -316,7 +323,8 @@ test("the recorder who has left can't stand behind a write: Held, asking them (B
   assert.equal(h.dab.rows[0].Status, null);
 });
 
-test("a worker files only its own sections under classes its audience sees, and makes no class (R5, R7, R11)", async () => {
+test("a worker files only its own sections under classes its audience sees, and makes no class (R5, R7, R11) [the November rule: WORKER_AUDIENCE=writer]", async (t) => {
+  writerAudience(t);
   const h = setup();
   await assert.rejects(fileToSource(piece({ section: "#99:1" }), identity, h.env), /no section #99:1 in your brief/);
   // orders is homed at Operations: above a floor worker's audience
@@ -349,7 +357,8 @@ test("re-filing a Kept piece points back at it and the Kept entry stays (R11: no
   assert.equal(h.store.entries_[0].outcome, "kept", "the Kept entry is unchanged");
 });
 
-test("requests (R10): structured answers only, naming a class the worker's audience sees; at most three open", async () => {
+test("requests (R10): structured answers only, naming a class the worker's audience sees; at most three open [the November rule: WORKER_AUDIENCE=writer]", async (t) => {
+  writerAudience(t);
   const h = setup();
   const r = await requestOrchestrator({ kind: "class", question: "No class fits a forklift booking", suggestion: "under event" }, identity, h.env);
   await assert.rejects(answerRequest(r.request, { decision: "use_class", class: "orders" }, "orch", h.env), /isn't a class the worker's audience can see/, "orders is above the floor");
@@ -456,7 +465,8 @@ function graphDb({ onRecord = true, ungraded = null, docHome = "floor", jobs = [
   };
 }
 
-test("a brief holds only what its audience sees (R7, R11): marked items above the floor never reach a floor worker's brief", async () => {
+test("a brief holds only what its audience sees (R7, R11): marked items above the floor never reach a floor worker's brief [the November rule: WORKER_AUDIENCE=writer]", async (t) => {
+  writerAudience(t);
   const db = graphDb({ docHome: "ops" });
   // the declarations (model/sources.js): one read at the floor's home, one read at the top (above a floor worker)
   const sources = {
@@ -548,7 +558,8 @@ test("the sources adapter's held answer (a write that didn't land) is a Held ent
 });
 
 // the reviewer's probe on b0e8ca7 (F-B1): a floor worker reading the pay row of an org-level table
-test("F-B1: a worker reads no table above its audience: resolve_name, file_to_source and a dependency's row are refused before anything is read (R7, R11.6, R11.9)", async () => {
+test("F-B1: a worker reads no table above its audience: resolve_name, file_to_source and a dependency's row are refused before anything is read (R7, R11.6, R11.9) [the November rule: WORKER_AUDIENCE=writer]", async (t) => {
+  writerAudience(t);
   const { resolveName, stateDependency } = await import("../src/filing.js");
   const h = setup();
   await assert.rejects(resolveName({ name: "Bob", table: "mssql:dbo_Pay", column: "Name" }, identity, h.env), /mssql:dbo_Pay is above your audience/);
@@ -566,7 +577,8 @@ test("F-B1: a worker reads no table above its audience: resolve_name, file_to_so
   assert.equal((await resolveName({ name: "Bob", table: "mssql:dbo_Job", column: "Name" }, identity, h.env)).source.status, "ok");
 });
 
-test("every brief is logged as sent (BriefLog, for the leak gate), and one that can't be logged is refused", async () => {
+test("every brief is logged as sent (BriefLog, for the leak gate), and one that can't be logged is refused [the November rule: WORKER_AUDIENCE=writer]", async (t) => {
+  writerAudience(t);
   const composed = await composeFilingBrief({ record: "doc-1", home: "floor", sections: ["#71:3"] }, { db: graphDb({ docHome: "ops" }), positions: map, sources: {}, entries: async () => [] });
   const seen = [];
   const message = taskBrief({ ...composed, why: "re-filing: a class may fit now" });
@@ -583,7 +595,8 @@ test("every brief is logged as sent (BriefLog, for the leak gate), and one that 
   await assert.rejects(logBrief({ record: "doc-1", worker: "job-1", composed }, { adbCommand: async () => { throw new Error("no such type BriefLog"); } }), /couldn't be logged, so it isn't sent/);
 });
 
-test("F-B1, the connection's home: a worker's reads go through the read adapter with its audience, and a connection above it refuses them (R11.6, R11.9)", async () => {
+test("F-B1, the connection's home: a worker's reads go through the read adapter with its audience, and a connection above it refuses them (R11.6, R11.9) [the November rule: WORKER_AUDIENCE=writer]", async (t) => {
+  writerAudience(t);
   const h = setup();
   h.db.readHome = "ops";
   await assert.rejects(fileToSource(piece(), identity, h.env), /above this audience/);
@@ -606,7 +619,8 @@ test("the journal's store names no column ArcadeDB reads as a keyword (before, t
   assert.deepEqual((await store.attempt("a1")).before, { Status: null });
 });
 
-test("create_instance goes through the classes stream's relateInstance (C-B7): the row is read first, the audience and the section's home are handed over, and the section relates to it after", async () => {
+test("create_instance goes through the classes stream's relateInstance (C-B7): the row is read first, the audience and the section's home are handed over, and the section relates to it after [the November rule: WORKER_AUDIENCE=writer]", async (t) => {
+  writerAudience(t);
   const h = setup();
   await assert.rejects(createInstance({ section: "#71:3", name: "Nobody", class: "people", key: "mssql:dbo_Crew:E9" }, identity, h.env), /no such row/);
   assert.equal(h.related.length, 0, "no node without its row (R3)");
@@ -893,7 +907,8 @@ test("R17 narrows I-39: a section at its recorder's own level updates a source r
 
 // ---- I-40, I-41, I-42: the two largest sources of tool errors in C-1, and names where an id is wanted ----
 
-test("I-40: find_rows finds rows by words the source's filter can't take, refuses an unknown table or column with the real ones, and reads only what the worker's audience may", async () => {
+test("I-40: find_rows finds rows by words the source's filter can't take, refuses an unknown table or column with the real ones, and reads only what the worker's audience may [the November rule: WORKER_AUDIENCE=writer]", async (t) => {
+  writerAudience(t);
   const { findText } = await import("../src/filing.js");
   const { searchRows } = await import("../src/data-entry.js");
   const h = setup();
@@ -921,7 +936,8 @@ test("I-40: find_rows finds rows by words the source's filter can't take, refuse
   await assert.rejects(findText({ table: "mssql:dbo_Crew", text: "diep" }, identity, h.env), /connection above your audience/);
 });
 
-test("I-42: a name where an instance id is wanted is taken when exactly one instance the worker sees has it; otherwise refused as before", async () => {
+test("I-42: a name where an instance id is wanted is taken when exactly one instance the worker sees has it; otherwise refused as before [the November rule: WORKER_AUDIENCE=writer]", async (t) => {
+  writerAudience(t);
   const h = setup();
   h.db.things = [{ rid: "#80:1", norm: "forklift 2", _homes: ["floor"] }];
   const k = await keepPiece({ section: "#71:4", piece: "the forklift is booked Thursday", instances: ["Forklift 2"] }, identity, h.env);
@@ -1176,7 +1192,8 @@ test("I-58: a reference column in a new row takes a key the record names; free w
   assert.equal(b.dab.tables.dbo_Maintenance.rows.at(-1).Equipment, undefined, "never the note's free words");
 });
 
-test("I-59: describe_source and find_rows read a source as the agent's audience: a worker its record's, a discovery part its part's, the orchestrator none", async () => {
+test("I-59: describe_source and find_rows read a source as the agent's audience: a worker its record's, a discovery part its part's, the orchestrator none [the November rule: WORKER_AUDIENCE=writer]", async (t) => {
+  writerAudience(t);
   const h = setup();
   Object.assign(h.env, {
     systems: async () => ["mssql"],
@@ -1203,4 +1220,109 @@ test("I-59: describe_source and find_rows read a source as the agent's audience:
   h.db.readHome = "floor";
   forgetSources();
   assert.equal((await findText({ table: "mssql:dbo_Job", where: { Job: 4471 } }, part, h.env)).rows[0].key, "mssql:dbo_Job:4471");
+});
+
+/* ---- December: filing workers read as the top (the user's ruling, "Linking workers should run admin for full link") ---- */
+
+test("worker-audience: the top by default, the note's own home with WORKER_AUDIENCE=writer; LINKS_WIDEN off by default", async (t) => {
+  const { workerAudienceMode, workerReader, linksWiden } = await import("../src/worker-audience.js");
+  const was = { a: process.env.WORKER_AUDIENCE, l: process.env.LINKS_WIDEN };
+  t.after(() => {
+    for (const [k, v] of [["WORKER_AUDIENCE", was.a], ["LINKS_WIDEN", was.l]]) v === undefined ? delete process.env[k] : (process.env[k] = v);
+  });
+  delete process.env.WORKER_AUDIENCE;
+  delete process.env.LINKS_WIDEN;
+  assert.equal(workerAudienceMode(), "top");
+  assert.equal(workerReader("floor", map), "org");
+  assert.equal(workerReader("floor", null), "floor", "no positions: nothing to read above");
+  assert.equal(linksWiden(), false);
+  process.env.WORKER_AUDIENCE = "writer";
+  assert.equal(workerReader("floor", map), "floor");
+  process.env.LINKS_WIDEN = "on";
+  assert.equal(linksWiden(), true);
+});
+
+test("a floor worker reads as the top by default: an org table, an org class and an org instance are open to it, and its note stays at the floor", async () => {
+  const { resolveName, relateSection } = await import("../src/filing.js");
+  const h = setup();
+  const r = await resolveName({ name: "Bob", table: "mssql:dbo_Pay", column: "Name" }, identity, h.env);
+  assert.equal(r.source.status, "ok");
+  assert.equal(h.found[0][4].audience, "org", "the read adapter is asked as the top");
+  // its reads go through the adapter as the top: a connection read at Operations no longer refuses a floor worker
+  h.env.connectionHome = (system) => (system === "mssql" ? "ops" : undefined);
+  assert.equal((await resolveName({ name: "Bob", table: "mssql:dbo_Job", column: "Name" }, identity, h.env)).source.status, "ok");
+  h.env.connectionHome = () => undefined;
+  // an instance only the top sees can be linked
+  assert.deepEqual(await relateSection({ section: "#71:3", instance: "#80:9" }, identity, h.env), { section: "#71:3", instance: "#80:9", related: true });
+  // a new instance: the worker sees everything, the node is still homed from the note's home
+  await createInstance({ section: "#71:3", name: "Diep", class: "people", key: "mssql:dbo_Crew:E1" }, identity, h.env);
+  const call = h.related.at(-1);
+  assert.equal(call.scope.homes, null, "the worker's scope is the top's");
+  assert.deepEqual(call.opts, { home: "floor" }, "a new node is homed at the section's home, as before");
+  // every filing-log entry it writes is at the note's home
+  await keepPiece({ section: "#71:3", piece: "Diep worked the weekend", instances: ["#80:9"] }, identity, h.env);
+  assert.deepEqual(h.store.entries_.map((e) => e.home), ["floor"]);
+});
+
+test("a link does not widen who sees the linked thing (the coordinator's default); LINKS_WIDEN=on gives the old widening back", async (t) => {
+  const { relateSection, stateDependency } = await import("../src/filing.js");
+  const was = process.env.LINKS_WIDEN;
+  t.after(() => (was === undefined ? delete process.env.LINKS_WIDEN : (process.env.LINKS_WIDEN = was)));
+  delete process.env.LINKS_WIDEN;
+  const h = setup();
+  const homesOf = { "#80:9": { _home: "org", _homes: ["org"] }, "#80:1": { _home: "floor", _homes: ["floor"] }, "#80:5": { _home: "org", _homes: ["org"] }, "#80:6": { _home: "org", _homes: ["org"] } };
+  const query = h.db.adbQuery.bind(h.db);
+  h.db.adbQuery = async (sql, params) => {
+    const m = sql.match(/^SELECT _home, _homes FROM (#\d+:\d+)$/);
+    return m ? [homesOf[m[1]] ?? { _home: "org", _homes: ["org"] }] : query(sql, params);
+  };
+  const widened = (rid) => h.db.statements.filter((s) => s.startsWith(`UPDATE ${rid} SET _homes`)).length;
+  // an existing instance above the note: the link is made, the instance stays where it is seen
+  await relateSection({ section: "#71:3", instance: "#80:9" }, identity, h.env);
+  assert.ok(h.db.statements.some((s) => s.startsWith("CREATE EDGE ABOUT FROM #71:3 TO #80:9")), "the link is made");
+  assert.equal(widened("#80:9"), 0, "the floor does not come to see the org instance by the link");
+  // made by the worker from a row of a table the writer can't read (pay): not widened
+  const answer = (a) => (h.env.instances.relate = async () => a);
+  answer({ instance: "#80:6", name: "Bob", class: "payroll", created: true, related: true });
+  await createInstance({ section: "#71:3", name: "Bob", class: "payroll", key: "mssql:dbo_Pay:E1" }, identity, h.env).catch(() => {});
+  assert.equal(widened("#80:6"), 0, "a node made from a row the writer can't read is not shown to the writer");
+  // made by the worker from the note's own words: seen from the note's home, as before
+  answer({ instance: "#80:5", name: "the new press", class: "tools", created: true, related: true });
+  await createInstance({ section: "#71:3", name: "the new press", class: "tools" }, identity, h.env);
+  assert.equal(widened("#80:5"), 1, "a new instance from the note is seen where the note is (homed as before)");
+  // a dependency's ends: an existing instance by id is not widened
+  await stateDependency({ section: "#71:3", from: "#80:9", to: "#80:1", stated_as: "record" }, identity, h.env);
+  assert.equal(widened("#80:9"), 0);
+  // the switch: every link adds the note's home, as before December
+  process.env.LINKS_WIDEN = "on";
+  await relateSection({ section: "#71:3", instance: "#80:9" }, identity, h.env);
+  assert.equal(widened("#80:9"), 1, "LINKS_WIDEN=on widens");
+});
+
+test("the brief of a worker reading as the top: audience the top, the note's home named as the writer's, classes above the writer marked, and the question rule", async () => {
+  const db = graphDb({ docHome: "floor" });
+  const sources = { zebra: { system: "zebra", description: null, read: { via: "dab-mcp", url: "http://z", home: "org" }, commit: { via: "none" } } };
+  const composed = await composeFilingBrief({ record: "doc-1", home: "floor", sections: ["#71:3"] }, { db, positions: map, sources, entries: async () => [] });
+  assert.equal(composed.brief.audience, "org");
+  assert.equal(composed.brief.writer, "floor");
+  assert.deepEqual(composed.brief.sections.map((s) => s.home), ["floor"], "the note's sections keep their home");
+  assert.deepEqual(composed.brief.classes.map((c) => [c.key, Boolean(c.above_writer)]), [["jobs", false], ["zebra_pay_class", true]]);
+  assert.equal(composed.brief.sources.length, 1, "a source read at the top is listed");
+  const text = taskBrief(composed);
+  assert.match(text, /Your audience: the top of the organization \(org\)/);
+  assert.match(text, /The note stays at floor/);
+  assert.match(text, /never a figure, a name or a row you found only in what is above them/);
+  assert.match(text, /zebra_pay_class.*, above the writer/);
+  assert.match(text, /ZEBRA-INSTANCE/, "instances only the top sees are in the brief");
+});
+
+test("the orchestrator may name any class to a worker reading as the top; with WORKER_AUDIENCE=writer only one the note's home sees", async (t) => {
+  const h = setup();
+  const ask = async () => requestOrchestrator({ section: "#71:3", kind: "class", question: "which class holds pay?" }, identity, h.env);
+  const r1 = await ask();
+  const a = await answerRequest(r1.request ?? r1.id ?? h.store.requests_.at(-1).id, { decision: "use_class", class: "payroll" }, "orchestrator", h.env);
+  assert.equal(a.class, "payroll");
+  writerAudience(t);
+  await ask();
+  await assert.rejects(answerRequest(h.store.requests_.at(-1).id, { decision: "use_class", class: "payroll" }, "orchestrator", h.env), /isn't a class the worker's audience can see/);
 });
