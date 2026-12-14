@@ -337,7 +337,8 @@ export function registerClassRoutes(app) {
   /** December: the exploration jobs of a run (one per class, made once), each with its brief; those not done */
   app.post("/api/classes/discovery/:run/explore", (req, res) => {
     if (!admin(req, res)) return;
-    void exploreJobs(String(req.params.run)).then((r) => res.json(r), (e) => httpError(res, e));
+    const only = Array.isArray(req.body?.classes) ? req.body.classes.filter((x) => typeof x === "string").slice(0, 200) : null;
+    void exploreJobs(String(req.params.run), { only }).then((r) => res.json(r), (e) => httpError(res, e));
   });
   /** December: the app reports one class's exploration { status, summary? } */
   app.post("/api/classes/discovery/:run/explore/:cls", (req, res) => {

@@ -64,7 +64,8 @@ async function counts(run) {
  * Exploration jobs for a run: one per explorable class (made once; a class made later gets one the next time),
  * each with its brief. Returns every job that isn't done, so the app can run (or re-run) them.
  */
-export async function exploreJobs(run) {
+export async function exploreJobs(run, { only = null } = {}) {
+  const want = Array.isArray(only) && only.length ? new Set(only.map((x) => String(x).toLowerCase())) : null;
   const r = await runRow(run);
   if (!r) throw bad(`no discovery run ${run}`, 404);
   const all = await allClasses();
@@ -76,7 +77,8 @@ export async function exploreJobs(run) {
       j = { id: randomUUID(), run, class: c.key, name: c.name, status: "pending", created_at: now() };
       await adbCommand("INSERT INTO ExploreJob SET id = :id, run = :run, class = :class, name = :name, status = :status, created_at = :created_at", "sql", j);
     }
-    if (j.status === "done") continue;
+    // `only`: these classes again (the admin's "explore again"), done or not; otherwise every class not done
+    if (want ? !want.has(c.key.toLowerCase()) && !want.has(c.name.toLowerCase()) : j.status === "done") continue;
     const subclasses = all.filter((x) => x.parents.includes(c.key) && x.status !== "retired").map((x) => x.name);
     jobs.push({ class: c.key, name: c.name, status: j.status, brief: exploreBrief({ run, cls: { ...c, parents: c.parent_names ?? c.parents }, subclasses, outline: r.outline ?? "" }) });
   }

@@ -602,7 +602,7 @@ export class GraphPool {
    * Explore a run's classes (after discovery, or the admin alone; no run: the latest): one agent per class (role
    * explorer), as many at once as the pool's size and the workspace's agents allow, each given its class's brief.
    */
-  async startExploration(run?: string): Promise<{ status: number; body: unknown }> {
+  async startExploration(run?: string, classes?: string[]): Promise<{ status: number; body: unknown }> {
     if (this.exploring) return { status: 409, body: { error: `run ${this.exploring} is still being explored` } };
     if (this.discovering) return { status: 409, body: { error: `discovery run ${this.discovering} is still running` } };
     const profile = this.manager.profiles.graphWorker();
@@ -614,7 +614,7 @@ export class GraphPool {
       id = (s.body as { run?: string | null }).run ?? undefined;
       if (!id) return { status: 409, body: { error: "no discovery run yet: start discovery first" } };
     }
-    const r = await this.call(`/api/classes/discovery/${encodeURIComponent(id)}/explore`, { method: "POST", body: {} });
+    const r = await this.call(`/api/classes/discovery/${encodeURIComponent(id)}/explore`, { method: "POST", body: classes?.length ? { classes } : {} });
     if (!r || r.status !== 200) return r ?? { status: 409, body: { error: "this workspace has no knowledge graph" } };
     const jobs = (r.body as { jobs?: ExploreJob[] }).jobs ?? [];
     this.exploring = id;
@@ -662,8 +662,8 @@ export class GraphPool {
     let agentId: string | null = null;
     try {
       await this.call(path, { method: "POST", body: { status: "running" } });
-      const existing = this.manager.store.list().find((a) => a.graphRole?.kind === "explorer" && a.graphRole.run === run && a.graphRole.cls === job.class);
-      agentId = existing?.id ?? (await this.manager.createAgent({ name: explorerName(job.name, run), profileId }, { graphRole: { kind: "explorer", run, cls: job.class, title: job.name } })).id;
+      // a fresh conversation each time: one that went wrong (a loop) is not carried into the next try
+      agentId = (await this.manager.createAgent({ name: explorerName(job.name, run), profileId }, { graphRole: { kind: "explorer", run, cls: job.class, title: job.name } })).id;
       await this.manager.start(agentId);
       this.starting--;
       started = true;

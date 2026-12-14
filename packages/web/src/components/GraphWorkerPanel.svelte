@@ -73,11 +73,11 @@
       busy = null;
     }
   }
-  async function startExploration(): Promise<void> {
+  async function startExploration(classes?: string[]): Promise<void> {
     busy = "exploration";
     discoveryMsg = "";
     try {
-      const r = await api.startExploration(discovery?.run ?? undefined);
+      const r = await api.startExploration(discovery?.run ?? undefined, classes);
       discoveryMsg = `Exploring ${r.classes} class${r.classes === 1 ? "" : "es"} of run ${r.run}, as many at once as the pool allows.`;
       await loadDiscovery();
     } catch (e) {
@@ -385,7 +385,7 @@
               {#if discovery.summary}<details class="text-faint"><summary class="cursor-pointer">The discovery agent's answer</summary><p class="m-0 mt-1 whitespace-pre-wrap">{discovery.summary}</p></details>{/if}
               {#if discovery.explore?.length}
                 <table class="mt-1 w-full text-left">
-                  <thead><tr class="text-faint"><th class="font-normal">Class</th><th class="font-normal">Exploration</th><th class="font-normal">Instances</th><th class="font-normal">Notes</th></tr></thead>
+                  <thead><tr class="text-faint"><th class="font-normal">Class</th><th class="font-normal">Exploration</th><th class="font-normal">Instances</th><th class="font-normal">Notes</th><th></th></tr></thead>
                   <tbody>
                     {#each discovery.explore as j (j.class)}
                       <tr title={j.summary ?? ""}>
@@ -393,6 +393,7 @@
                         <td class={j.status === "failed" ? "text-err" : j.status === "done" ? "text-dim" : "text-faint"}>{j.status}</td>
                         <td class="text-dim">{j.instances}</td>
                         <td class="text-dim">{j.notes}</td>
+                        <td>{#if j.status === "done" || j.status === "failed"}<button class="btn btn-ghost btn-sm" disabled={busy !== null || discoveryBusy} onclick={() => void startExploration([j.class])}>Again</button>{/if}</td>
                       </tr>
                     {/each}
                   </tbody>

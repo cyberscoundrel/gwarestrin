@@ -155,8 +155,9 @@ export async function registerKnowledgeRoutes(app: FastifyInstance, manager: Age
   });
   app.post("/api/graph-worker/exploration", async (req, reply) => {
     if (!pool) return reply.code(409).send({ error: "this workspace runs no graph pool" });
-    const run = (req.body as { run?: unknown } | undefined)?.run;
-    const r = await pool.startExploration(typeof run === "string" && run ? run : undefined);
+    const { run, classes } = (req.body ?? {}) as { run?: unknown; classes?: unknown };
+    const only = Array.isArray(classes) ? classes.filter((c): c is string => typeof c === "string").slice(0, 200) : undefined;
+    const r = await pool.startExploration(typeof run === "string" && run ? run : undefined, only);
     return reply.code(r.status).send(r.body);
   });
   app.get("/api/graph-worker/classes", async (_req, reply) => proxy(reply, "/api/classes/tree"));

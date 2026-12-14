@@ -481,8 +481,8 @@ export const api = {
   async startDiscovery(outline: string): Promise<{ run: string }> {
     return json(await fetch("/api/graph-worker/discovery", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ outline }) }));
   },
-  async startExploration(run?: string): Promise<{ run: string; classes: number }> {
-    return json(await fetch("/api/graph-worker/exploration", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(run ? { run } : {}) }));
+  async startExploration(run?: string, classes?: string[]): Promise<{ run: string; classes: number }> {
+    return json(await fetch("/api/graph-worker/exploration", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...(run ? { run } : {}), ...(classes?.length ? { classes } : {}) }) }));
   },
   /** the class tree as an indented list, with instance counts */
   async classTree(): Promise<ClassLine[]> {

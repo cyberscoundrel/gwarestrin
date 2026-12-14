@@ -9,7 +9,7 @@ describe("discovery and exploration routes", () => {
     const seen: Array<[string, unknown]> = [];
     const pool = {
       startDiscovery: async (outline: string) => (seen.push(["discovery", outline]), { status: 200, body: { run: "run-1" } }),
-      startExploration: async (run?: string) => (seen.push(["exploration", run]), { status: 200, body: { run: run ?? "run-1", classes: 4 } }),
+      startExploration: async (run?: string, classes?: string[]) => (seen.push(["exploration", run, ...(classes ? [classes] : [])]), { status: 200, body: { run: run ?? "run-1", classes: 4 } }),
       discoveryState: () => ({ discovering: null, exploring: null }),
     };
     const app = Fastify();
@@ -25,11 +25,13 @@ describe("discovery and exploration routes", () => {
     expect((await app.inject({ method: "POST", url: "/api/graph-worker/discovery", payload: {} })).statusCode).toBe(200);
     expect((await app.inject({ method: "POST", url: "/api/graph-worker/exploration", payload: {} })).json()).toEqual({ run: "run-1", classes: 4 });
     await app.inject({ method: "POST", url: "/api/graph-worker/exploration", payload: { run: "run-9" } });
+    await app.inject({ method: "POST", url: "/api/graph-worker/exploration", payload: { run: "run-9", classes: ["person", 3] } });
     expect(seen).toEqual([
       ["discovery", "What we work with (resources): the machines."],
       ["discovery", ""],
       ["exploration", undefined],
       ["exploration", "run-9"],
+      ["exploration", "run-9", ["person"]],
     ]);
   });
 
