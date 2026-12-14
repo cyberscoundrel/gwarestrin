@@ -186,3 +186,29 @@ Code = `c81b2c5` + `0034c17` (decisions ZDR) + the compose change; docs otherwis
 
   Every table-backed class names one table of the shop's SQL (`mssql:dbo_*`). Abstractions with no table of their
   own: Organization, Person, Part, Quoting Decision.
+
+## Step 4.2: exploration (08:16:25-08:24:02 UTC), one agent per class, 4 at a time
+
+| class | instances | notes | | class | instances | notes |
+|---|---|---|---|---|---|---|
+| Vendor | 372 | 0 | | Work Center | 22 | 22 |
+| Material | 198 | 0 | | Employee | 16 | 16 |
+| Customer | 141 | 0 | | Location | 9 | 9 |
+| Service | 55 | 55 | | Machine | 6 | 6 |
+| Contact | 0 | 0 (stopped by hand, failed) | | the other 15 | 0 | 0 |
+
+- **819 instances, 108 notes**, all at Everyone. Every explored note is linked to exactly one instance (108 of 108).
+- No instances (each agent said why, quickly): Organization, Person, Part (their members are their subclasses' or
+  none); Invoice, Job, Purchase Order, Quote (transactional, left in the source although discovery marked their rows
+  as nodes); every event class (rows stay); Quoting Decision.
+- **Vendor, Material and Customer took the whole list** (372, 198, 141 rows): the brief asks for "a naturally small,
+  lasting set, by judgement", and these explorers judged every row lasting. On gwnext (synthetic, ~10 rows a table)
+  this could not show. A person should judge whether the whole vendor, material and customer lists belong in the
+  graph at Everyone.
+- **Contact: stopped by hand** at 08:23:41 (`POST /api/agents/:id/stop`): it read contact rows one key at a time
+  and planned, in its own words, to "re-probe keys 1-460" one by one. Different arguments each call, so the loop
+  guard could not see it; it had made nothing in 7 minutes. Contact people's details were read by the model
+  (GLM, ZDR) but nothing was written. Class marked failed ("the agent stopped"); not run again.
+- Checked by keyword counts only (no text copied): no explored note mentions pay, a money figure, a phone number,
+  an e-mail address or a street address; 7 work-center notes use the word "rate" or "hourly" (machine rates).
+- Spend: 144.5829 USD at 08:24 (+0.35 since the start of step 4).
