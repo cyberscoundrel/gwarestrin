@@ -106,3 +106,53 @@ Flash and Jev, both zero-retention.
   environment takes both from `.env`, empty by default (empty reads as unset in graph-rag: `|| null`, `if (!raw)`).
   Proven with `docker compose config graph-rag` against a placeholder env: set -> `'{"mssql":"everyone"}'` and
   `everyone`; unset -> `""` (and `DAB_WRITE_URL` empty when `.env` says so).
+
+## Step 2: deployed `2861ca1` into `~/gwarestrin` (2026-12-14 08:02-08:08 UTC)
+
+Code = `c81b2c5` + `0034c17` (decisions ZDR) + the compose change; docs otherwise. Logs in `.gwnext/live/`.
+
+- Pre-checks: 39 non-gwnext containers up; no filing thread; the app logged only the sidecar registration lines
+  (graph-rag and provisioner nothing in 10 minutes); disk 113 GB free, memory 8 GB available; old database
+  `gwarestrin` 59 types, 10733 records (identical to the record of the 2026-12-13 deploy).
+- Frozen: images tagged `:dec1` (gwarestrin 63901a8af992, graph-rag df4ca159f243, provisioner 5857925931e7, the
+  running ones); `.env.dec1` (600), `litellm-config/litellm-config.yaml.dec1`, `providers.json.dec1`. `:pre-dec` and
+  `.env.pre-dec` untouched.
+- `git fetch ~/gw-dev +claude/dec-app:dec-app`, `git checkout --detach 2861ca1`: tenants.yml checksum unchanged; git
+  status the same plus the two new backup files.
+- `.env`: added `DAB_READ_HOME=everyone`, `CONNECTION_HOMES='{"mssql":"everyone"}'` (nothing else changed).
+  `docker compose config`: graph-rag gets both; every `DAB_WRITE_URL` is `""`; `ARCADEDB_DB: gwarestrin_dec`.
+- litellm (`litellm-config.yaml`): `grader` from openrouter/deepseek/deepseek-v4.1-flash to openrouter/z-ai/glm-5.3-flash
+  with `provider {ignore [OpenInference, Darkbloom], zdr: true, data_collection: deny}`; `embed-minilm` gained
+  `provider {zdr: true, data_collection: deny}`; `glm-5.3-flash` added (routing as grader, timeouts 86400). The local
+  Qwen entry and `ds-flash` unchanged. `docker restart gwarestrin-litellm-1` once: healthy in 20 s; synthetic
+  "ready" from ds-flash (Reka), glm-5.3-flash (CoreWeave, a ZDR endpoint), grader (Wafer, ZDR); embed-minilm 384 dims.
+- `providers.json`: the litellm provider (`local-inference`) lists `glm-5.3-flash` (131072 context, 98304 out).
+- Built gwarestrin:local be562e570378, gwarestrin-graph-rag b2e85d92d792, gwarestrin-provisioner 01e24797fed0.
+  `docker compose up -d --no-deps graph-rag provisioner gwarestrin gw-alice gw-bob`: four recreated; the provisioner
+  was left on its old container (compose saw no change), so `--force-recreate provisioner` (its image includes
+  packages/shared, which changed).
+- Checks (+5 min): app, gw-alice, gw-bob healthy, graph-rag and provisioner running, 0 restarts; the same 39
+  containers; gw-test not restarted (started 2026-11-02); `:3000/api/health` 200; `:80` (Host admin.gw.home) 302 to
+  sign-in; graph-rag "listening on :8000" on `gwarestrin_dec`, `DAB_WRITE_URL` empty, `CONNECTION_HOMES`
+  `{"mssql":"everyone"}`, `DAB_READ_HOME` everyone, the running decisions.js sends the ZDR provider; provisioner
+  "platform admin connected"; old database identical (10733).
+
+## Step 3: setup as admin (08:09-08:12 UTC)
+
+- Graph worker profile `ux-graph-worker` (id 90caf4df-...), before (full copy `.gwnext/live/profile-before.json`):
+  default model openrouter / deepseek/deepseek-v4.1-flash (OpenRouter directly, not through litellm); linking model
+  `ds-flash`; level 1 local-inference / the Qwen3.8-27B gguf; level 2 not set (so the default); level 3 openrouter /
+  deepseek/deepseek-v4-pro; levelLimits {1: 2}; no connectPass (so on, hourly).
+  After: default model, linking model and levels 1, 2, 3 all `local-inference` / `glm-5.3-flash` (litellm);
+  levelLimits {1: 2}; connectPass {enabled: true, everyMinutes: 60}. Instructions and connections unchanged.
+- To save it the model needed a label (labels are enforced: only labelled models run agents). Added one label,
+  `local-inference/glm-5.3-flash`: tier standard, hosting public-api, notes on the ZDR routing. Existing labels
+  unchanged (the Qwen gguf, openrouter deepseek-v4.1-flash, openrouter deepseek-v4-pro, and a missing laguna).
+- Pool: was poolSize 0, master off, batchMinutes 15, dailyThreads 20, threadMinutes 20 (the new database's defaults;
+  sortFirst true, keepDays 14, batchSize 20, maxHandlers 5). Now poolSize 4, master on, batchMinutes 2, dailyThreads
+  5000, threadMinutes 60; the rest unchanged. Per-workspace agent limits (`instances/.instance-settings.json`): admin
+  10, bob 2, alice the default; not changed.
+- The new graph before the run: OrgPolicy 1 (the worker settings just saved), PolicyChange 1 (graph-rag's start
+  marker); no Entity, no class, no edge.
+- Spend: the application and gwnext use the same OpenRouter key (same hash), so its usage covers both; gwnext is
+  idle. At 08:12 UTC: 144.2331 USD.
