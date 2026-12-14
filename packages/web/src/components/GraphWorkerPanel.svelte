@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { Network, TriangleAlert } from "lucide";
-  import { api, type ClassLine, type DependencyHealth, type DiscoveryView, type GraphWorkerView, type LoopHealth, type PoolSettings, type WorkerHandler, type WorkerProposal, type WorkerQuestion, type WorkerThread } from "../lib/api.js";
+  import { api, type AnalysisView, type ClassLine, type DependencyHealth, type DiscoveryView, type GraphWorkerView, type LoopHealth, type PoolSettings, type WorkerHandler, type WorkerProposal, type WorkerQuestion, type WorkerThread } from "../lib/api.js";
   import { store } from "../lib/stores.svelte.js";
   import Dialog from "./Dialog.svelte";
   import Icon from "./Icon.svelte";
@@ -55,10 +55,34 @@
   let tree = $state<ClassLine[]>([]);
   let outline = $state("");
   let discoveryMsg = $state("");
-  const discoveryBusy = $derived(!!discovery?.here?.discovering || !!discovery?.here?.exploring);
+  const discoveryBusy = $derived(!!discovery?.here?.discovering || !!discovery?.here?.exploring || !!discovery?.here?.analyzing);
   const explored = $derived((discovery?.explore ?? []).filter((j) => j.status === "done").length);
+  // December: class analysis, its own job (one agent changes the class tree from the graph's signal; admin only)
+  let analysis = $state<AnalysisView | null>(null);
+  let analysisRun = $state<string | null>(null);
+  let analysisMsg = $state("");
+  const analysisBlocked = $derived(analysis?.blocked ?? null);
+  const KIND: Record<string, string> = { add_subclass: "added subclass", move_class: "moved class", rename_class: "renamed class", merge_classes: "merged class", move_instance: "moved instance" };
+  async function loadAnalysis(): Promise<void> {
+    analysis = await api.analysis(analysisRun ?? undefined).catch(() => null);
+  }
+  async function startAnalysis(): Promise<void> {
+    busy = "analysis";
+    analysisMsg = "";
+    try {
+      const r = await api.startAnalysis();
+      analysisRun = null;
+      analysisMsg = r.empty ? (r.summary ?? "The graph has no filed notes yet: nothing to analyze.") : `Class analysis ${r.run} started on ${r.filed ?? "the"} filed notes: one agent reads the tree and its signal and changes it, each change listed below with its reason.`;
+      await loadAnalysis();
+    } catch (e) {
+      analysisMsg = e instanceof Error ? e.message : String(e);
+    } finally {
+      busy = null;
+    }
+  }
   async function loadDiscovery(): Promise<void> {
     [discovery, tree] = await Promise.all([api.discovery().catch(() => null), api.classTree().catch(() => [])]);
+    await loadAnalysis();
   }
   async function startDiscovery(): Promise<void> {
     busy = "discovery";
@@ -412,6 +436,49 @@
                 {/each}
               </ul>
             </details>
+          {/if}
+        </section>
+
+        <section class="grid gap-2" aria-label="class analysis">
+          <h4 class="m-0 text-xs font-medium text-dim">Class analysis</h4>
+          <span class="text-xs text-faint">One agent reads the class tree and how filed notes and instances are linked to it, may read the connected systems to ground a decision, and changes the tree so it generalizes the organization better, away from copies of tables: it adds a subclass, moves or renames a class, merges two, or moves an instance to a better class. It makes no instance or note and only reads the systems. Changes go live as made; each is listed with the agent's reason. Only meaningful once notes have been filed; it can't start while discovery, exploration or filing runs.</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button class="btn btn-primary btn-sm" disabled={busy !== null || !!analysisBlocked} title={analysisBlocked ?? ""} onclick={() => void startAnalysis()}>{busy === "analysis" ? "Starting…" : analysis?.here?.analyzing ? "Analyzing…" : "Analyze classes"}</button>
+            {#if analysisBlocked && !analysis?.here?.analyzing}<span class="text-xs text-faint">Not now: {analysisBlocked}</span>{/if}
+            {#if analysisMsg}<span class="text-xs text-dim" role="status">{analysisMsg}</span>{/if}
+          </div>
+          {#if analysis?.run}
+            <div class="grid gap-1 text-xs">
+              <div class="flex flex-wrap items-baseline gap-2">
+                <span class="font-mono text-fg">{analysis.run}</span>
+                <span class={analysis.status === "failed" ? "text-err" : "text-dim"}>{analysis.here?.analyzing === analysis.run ? "running" : (analysis.status ?? "?")}</span>
+                <span class="text-dim">{analysis.filed ?? 0} filed notes · {analysis.changes?.length ?? 0} change{analysis.changes?.length === 1 ? "" : "s"}</span>
+                {#if analysis.started_at}<span class="text-faint">{when(analysis.started_at)}</span>{/if}
+                {#if (analysis.runs?.length ?? 0) > 1}
+                  <select class="input text-xs" aria-label="analysis run" value={analysis.run} onchange={(e) => { analysisRun = (e.currentTarget as HTMLSelectElement).value; void loadAnalysis(); }}>
+                    {#each analysis.runs ?? [] as r (r.run)}<option value={r.run}>{r.run} ({r.status ?? "?"})</option>{/each}
+                  </select>
+                {/if}
+              </div>
+              {#if analysis.summary}<details class="text-faint"><summary class="cursor-pointer">The analysis agent's answer</summary><p class="m-0 mt-1 whitespace-pre-wrap">{analysis.summary}</p></details>{/if}
+              {#if analysis.changes?.length}
+                <table class="mt-1 w-full text-left" aria-label="class analysis changes">
+                  <thead><tr class="text-faint"><th class="font-normal">#</th><th class="font-normal">Change</th><th class="font-normal">What</th><th class="font-normal">From</th><th class="font-normal">To</th><th class="font-normal">Why</th></tr></thead>
+                  <tbody>
+                    {#each analysis.changes as c (c.seq)}
+                      <tr class="align-top" title={c.detail ?? ""}>
+                        <td class="text-faint">{c.seq}</td>
+                        <td class="text-dim">{KIND[c.kind] ?? c.kind}</td>
+                        <td class="text-fg">{c.what}</td>
+                        <td class="text-dim">{c.from ?? "–"}</td>
+                        <td class="text-dim">{c.to ?? "–"}</td>
+                        <td class="whitespace-pre-wrap text-dim">{c.reason}{c.detail ? ` (${c.detail})` : ""}</td>
+                      </tr>
+                    {/each}
+                  </tbody>
+                </table>
+              {/if}
+            </div>
           {/if}
         </section>
 

@@ -137,7 +137,7 @@ export async function scaffoldAgent(
       // I-59 (R11.6): a filing worker and the orchestrator (discovery included) read a source only through
       // graph-rag (describe_source, find_rows, resolve_name), as their audience; they get no other connection
       const role = agent.graphRole?.kind ?? "worker";
-      if (instanceOpts?.graphWorker && name !== GRAPH_MCP && (role === "worker" || role === "master" || role === "connector" || role === "discovery" || role === "explorer")) {
+      if (instanceOpts?.graphWorker && name !== GRAPH_MCP && (role === "worker" || role === "master" || role === "connector" || role === "discovery" || role === "explorer" || role === "analyst")) {
         log.info(`mcp server ${name} left out for graph ${role} ${agent.name}: it reads sources through graph-rag only`);
         continue;
       }

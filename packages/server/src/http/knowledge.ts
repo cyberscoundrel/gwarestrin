@@ -50,7 +50,7 @@ export async function syncGraphWorker(manager: AgentManager): Promise<{ error?: 
   }
 }
 
-export async function registerKnowledgeRoutes(app: FastifyInstance, manager: AgentManager, pool?: Pick<GraphPool, "startDiscovery" | "startExploration" | "discoveryState">): Promise<void> {
+export async function registerKnowledgeRoutes(app: FastifyInstance, manager: AgentManager, pool?: Pick<GraphPool, "startDiscovery" | "startExploration" | "discoveryState" | "startAnalysis" | "analysisBlocker">): Promise<void> {
   const target = () => {
     const values = getInstanceMetadata()?.values as Record<string, { token?: unknown }> | undefined;
     const token = typeof values?.graph?.token === "string" ? values.graph.token : undefined;
@@ -161,6 +161,22 @@ export async function registerKnowledgeRoutes(app: FastifyInstance, manager: Age
     return reply.code(r.status).send(r.body);
   });
   app.get("/api/graph-worker/classes", async (_req, reply) => proxy(reply, "/api/classes/tree"));
+  // December: class analysis, its own job: one agent changes the class tree from the graph's signal, each change
+  // recorded with its reason; graph-rag lets only a person at the root start it or read its changes
+  app.get("/api/graph-worker/analysis", async (req, reply) => {
+    const run = (req.query as { run?: string }).run;
+    if (!target()) return reply.code(409).send({ error: "this workspace has no knowledge graph" });
+    const r = await graphRag(manager, `/api/classes/analysis${run ? `?run=${encodeURIComponent(run)}` : ""}`).catch((e: unknown) => ({ status: 502, body: { error: `graph unreachable: ${e instanceof Error ? e.message : String(e)}` } }));
+    if (!r) return reply.code(409).send({ error: "this workspace has no knowledge graph" });
+    if (r.status !== 200) return reply.code(r.status).send(r.body);
+    const blocked = pool ? await pool.analysisBlocker().catch(() => null) : "this workspace runs no graph pool";
+    return reply.send({ ...(r.body as object), here: pool?.discoveryState() ?? null, blocked });
+  });
+  app.post("/api/graph-worker/analysis", async (_req, reply) => {
+    if (!pool) return reply.code(409).send({ error: "this workspace runs no graph pool" });
+    const r = await pool.startAnalysis();
+    return reply.code(r.status).send(r.body);
+  });
   // what pruning removed (graph-rag shows it only to the root), and pruning now
   app.get("/api/pruned", async (_req, reply) => proxy(reply, "/api/pruned"));
   app.post("/api/pruned/run", async (_req, reply) => proxy(reply, "/api/pruned/run", { method: "POST", body: {} }));

@@ -350,7 +350,7 @@ describe("graph worker pool: December discovery and exploration", () => {
     expect(status).toEqual(["running", "done"]);
     expect(running.size).toBe(0);
     await until(() => pool.discoveryState().exploring === null);
-    expect(pool.discoveryState()).toEqual({ discovering: null, exploring: null });
+    expect(pool.discoveryState()).toEqual({ discovering: null, exploring: null, analyzing: null });
   });
 
   it("an agent caught in a loop (the same call again and again) is stopped and told to carry on differently", async () => {
@@ -392,5 +392,83 @@ describe("graph worker pool: December discovery and exploration", () => {
     expect(prompts).toHaveLength(4);
     expect(prompts[1]![1]).toMatch(/Carry on from where you were/);
     expect(calls.some(([p]) => p.endsWith("/explore"))).toBe(false);
+  });
+});
+
+// ---- December: class analysis, its own job ----
+
+function fakeAnalysisGraph(opts: { empty?: boolean; threads?: { pending?: number; running?: number }; intake?: number } = {}) {
+  const calls: Array<[string, unknown]> = [];
+  const call: GraphCall = async (path, init) => {
+    calls.push([path, init?.body]);
+    if (path === "/api/worker") return { status: 200, body: { pool: { poolSize: 2, keepDays: 14 }, threads: opts.threads ?? {}, master: { on: false, intake: opts.intake ?? 0, signals: 0 } } };
+    if (path === "/api/classes/analysis" && init?.method === "POST")
+      return opts.empty
+        ? { status: 200, body: { run: "an-20261214-ab12", empty: true, filed: 0, summary: "The graph has no filed notes yet. Class analysis is only meaningful in an existing environment." } }
+        : { status: 200, body: { run: "an-20261214-ab12", empty: false, filed: 21, brief: "Class analysis, run an-20261214-ab12. The graph as it stands." } };
+    if (path === "/api/classes/discovery" && init?.method === "POST") return { status: 200, body: { run: "run-20261214-abcd", brief: "Discovery run." } };
+    return { status: 200, body: {} };
+  };
+  return { call, calls };
+}
+
+describe("graph worker pool: December class analysis", () => {
+  it("one analysis agent on graph-rag's brief, no short limit, its status reported; filing and discovery wait meanwhile", async () => {
+    const { manager, records, prompts, promptWaits, running } = fakeManager({ settle: "never" });
+    const { call, calls } = fakeAnalysisGraph();
+    const pool = new GraphPool(manager, call, () => 8);
+    expect(await pool.startAnalysis()).toEqual({ status: 200, body: { run: "an-20261214-ab12", filed: 21 } });
+    await until(() => prompts.length === 1);
+    expect([...records.values()][0]!.graphRole).toEqual({ kind: "analyst", run: "an-20261214-ab12" });
+    expect(prompts[0]![1]).toBe("Class analysis, run an-20261214-ab12. The graph as it stands.");
+    expect(Math.min(...promptWaits)).toBeGreaterThanOrEqual(24 * 60 * 60_000);
+    expect(pool.discoveryState().analyzing).toBe("an-20261214-ab12");
+    expect(await pool.analysisBlocker()).toMatch(/class analysis an-20261214-ab12 is still running/);
+    expect((await pool.startAnalysis()).status).toBe(409);
+    expect((await pool.startDiscovery("")).status).toBe(409);
+    // no filing thread is claimed while the tree changes
+    calls.length = 0;
+    await pool.tick();
+    expect(calls.some(([p]) => p === "/api/worker/threads/claim")).toBe(false);
+    expect(running.size).toBe(1);
+  });
+
+  it("the agent's turn done: reported done with its answer, its sandbox given back", async () => {
+    const { manager, running } = fakeManager();
+    const { call, calls } = fakeAnalysisGraph();
+    const pool = new GraphPool(manager, call, () => 8);
+    await pool.startAnalysis();
+    await until(() => calls.some(([p, b]) => p.endsWith("/status") && (b as { status?: string }).status === "done"));
+    expect(calls.filter(([p]) => p === "/api/classes/analysis/an-20261214-ab12/status").map(([, b]) => (b as { status: string }).status)).toEqual(["running", "done"]);
+    await until(() => pool.discoveryState().analyzing === null);
+    expect(running.size).toBe(0);
+  });
+
+  it("on a graph with no filed notes graph-rag says so and no agent starts", async () => {
+    const { manager, records } = fakeManager();
+    const { call } = fakeAnalysisGraph({ empty: true });
+    const pool = new GraphPool(manager, call, () => 8);
+    const r = await pool.startAnalysis();
+    expect(r.status).toBe(200);
+    expect(r.body).toMatchObject({ run: "an-20261214-ab12", empty: true });
+    expect((r.body as { summary: string }).summary).toMatch(/only meaningful in an existing environment/);
+    expect(records.size).toBe(0);
+    expect(pool.discoveryState().analyzing).toBeNull();
+  });
+
+  it("refused while filing runs (threads, or notes waiting for the orchestrator) and while exploration runs", async () => {
+    for (const opts of [{ threads: { running: 1 } }, { threads: { pending: 2 } }, { intake: 3 }]) {
+      const { manager, records } = fakeManager();
+      const pool = new GraphPool(manager, fakeAnalysisGraph(opts).call, () => 8);
+      const r = await pool.startAnalysis();
+      expect(r.status).toBe(409);
+      expect((r.body as { error: string }).error).toMatch(/filing is running/);
+      expect(records.size).toBe(0);
+    }
+    const { manager } = fakeManager({ settle: "never" });
+    const { call } = fakeDiscoveryGraph({ jobs: 1 });
+    const pool = new GraphPool(manager, call, () => 8);
+    await pool.startExploration();
+    expect(await pool.analysisBlocker()).toMatch(/being explored/);
   });
 });

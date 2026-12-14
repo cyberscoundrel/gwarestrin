@@ -99,7 +99,31 @@ export interface DiscoveryView {
   made?: number;
   explore?: Array<{ class: string; name: string; status: "pending" | "running" | "done" | "failed"; started_at: string | null; finished_at: string | null; summary: string | null; instances: number; notes: number }>;
   /** what this workspace's pool is running now */
-  here?: { discovering: string | null; exploring: string | null } | null;
+  here?: { discovering: string | null; exploring: string | null; analyzing?: string | null } | null;
+}
+/** December: a class analysis run (one agent changes the class tree from the graph's signal) and every change it made */
+export interface AnalysisChange {
+  seq: number;
+  kind: "add_subclass" | "move_class" | "rename_class" | "merge_classes" | "move_instance";
+  what: string;
+  from: string | null;
+  to: string | null;
+  reason: string;
+  detail: string | null;
+  at: string;
+}
+export interface AnalysisView {
+  run: string | null;
+  status?: "pending" | "running" | "done" | "failed" | null;
+  started_at?: string | null;
+  finished_at?: string | null;
+  filed?: number;
+  summary?: string | null;
+  changes?: AnalysisChange[];
+  runs?: Array<{ run: string; status: string | null; started_at: string | null; finished_at: string | null; filed: number }>;
+  here?: { discovering: string | null; exploring: string | null; analyzing?: string | null } | null;
+  /** why Analyze classes can't start now (discovery, exploration, filing or an analysis running), or null */
+  blocked?: string | null;
 }
 export interface ClassLine {
   depth: number;
@@ -483,6 +507,14 @@ export const api = {
   },
   async startExploration(run?: string, classes?: string[]): Promise<{ run: string; classes: number }> {
     return json(await fetch("/api/graph-worker/exploration", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...(run ? { run } : {}), ...(classes?.length ? { classes } : {}) }) }));
+  },
+  /** December: the latest class analysis run (or a named one) and its changes (the organization's root only; null elsewhere) */
+  async analysis(run?: string): Promise<AnalysisView | null> {
+    const r = await fetch(`/api/graph-worker/analysis${run ? `?run=${encodeURIComponent(run)}` : ""}`);
+    return r.ok ? json(r) : null;
+  },
+  async startAnalysis(): Promise<{ run: string; empty?: boolean; summary?: string | null; filed?: number | null }> {
+    return json(await fetch("/api/graph-worker/analysis", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" }));
   },
   /** the class tree as an indented list, with instance counts */
   async classTree(): Promise<ClassLine[]> {

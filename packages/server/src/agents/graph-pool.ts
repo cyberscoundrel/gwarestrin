@@ -110,6 +110,10 @@ const EXPLORE_CARRY_ON =
 const REPEAT_LIMIT = 20;
 const LOOP_CARRY_ON = (call: string) =>
   `You made the same call (${call.slice(0, 120)}) ${REPEAT_LIMIT} times in a row with the same arguments, and it changes nothing: your turn was stopped. Don't repeat it. A call through the mcp tool names the tool it calls in "tool", with its arguments in "args", for example mcp({ tool: "graph-rag_find_rows", args: { table: "mssql:dbo_Employee" } }). Carry on with your task from where you were.`;
+const ANALYSIS_CARRY_ON =
+  "Your last turn was cut off (the model failed, or the reply was too long) before you finished. Carry on from where you were: graph-rag_class_signals shows the tree as it stands now, with the changes you already made; make none twice.";
+/** the class analysis agent's name in the rail */
+export const analystName = (run: string): string => `graph · class analysis · ${run.slice(-4)}`;
 /** the discovery agent's and an exploration agent's names in the rail */
 export const discoveryName = (run: string): string => `graph · discovery · ${run.slice(-4)}`;
 export const explorerName = (name: string, run: string): string => `explore · ${name.replace(/\s+/g, " ").trim().slice(0, 40)} · ${run.slice(-4)}`;
@@ -144,6 +148,8 @@ export class GraphPool {
   /** December: the discovery run whose agent is running here, and the run being explored */
   private discovering: string | null = null;
   private exploring: string | null = null;
+  /** December: the class analysis run whose agent is running here */
+  private analyzing: string | null = null;
   /** exploration agents made but not yet running (they count against the workspace's agents already) */
   private starting = 0;
   /** how long a discovery or exploration agent waits after a model outage before carrying on */
@@ -183,7 +189,7 @@ export class GraphPool {
     for (const a of this.manager.store.list()) {
       const role = a.graphRole;
       if (!role || role.kind === "master" || role.kind === "liaison" || role.kind === "connector") continue;
-      if (role.kind === "discovery" || role.kind === "explorer") continue; // their runner gives them back
+      if (role.kind === "discovery" || role.kind === "explorer" || role.kind === "analyst") continue; // their runner gives them back
       if (role.kind === "worker" && this.active.has(role.job)) continue; // the pool is running it
       const agent = this.manager.getRunning(a.id);
       if (!agent || agent.busy) continue;
@@ -230,6 +236,8 @@ export class GraphPool {
         this.lastCleanup = Date.now();
         await this.cleanup(status.pool?.keepDays ?? 14).catch((e) => log.warn(`cleanup: ${e instanceof Error ? e.message : String(e)}`));
       }
+      // while the class analysis changes the tree, no filing thread or connecting pass starts (notes wait in the intake)
+      if (this.analyzing) return { started: 0 };
       // the connecting pass: while the pool runs at all (size above 0), once filing has gone quiet (nothing pending or
       // running), at most once per interval
       // a note put on record waits in the intake, then in a batch for the orchestrator, before its thread exists:
@@ -499,8 +507,8 @@ export class GraphPool {
   /* ---- December: discovery, then exploration (graph-rag holds the runs, composes the briefs and answers the tools) ---- */
 
   /** what runs here now, for the panel */
-  discoveryState(): { discovering: string | null; exploring: string | null } {
-    return { discovering: this.discovering, exploring: this.exploring };
+  discoveryState(): { discovering: string | null; exploring: string | null; analyzing: string | null } {
+    return { discovering: this.discovering, exploring: this.exploring, analyzing: this.analyzing };
   }
 
   /**
@@ -559,6 +567,7 @@ export class GraphPool {
    */
   async startDiscovery(outline: string): Promise<{ status: number; body: unknown }> {
     if (this.discovering) return { status: 409, body: { error: `discovery run ${this.discovering} is still running` } };
+    if (this.analyzing) return { status: 409, body: { error: `class analysis ${this.analyzing} is still running` } };
     if (this.exploring) return { status: 409, body: { error: `run ${this.exploring} is still being explored` } };
     const profile = this.manager.profiles.graphWorker();
     if (!profile) return { status: 409, body: { error: "no profile holds the Graph worker role" } };
@@ -605,6 +614,7 @@ export class GraphPool {
   async startExploration(run?: string, classes?: string[]): Promise<{ status: number; body: unknown }> {
     if (this.exploring) return { status: 409, body: { error: `run ${this.exploring} is still being explored` } };
     if (this.discovering) return { status: 409, body: { error: `discovery run ${this.discovering} is still running` } };
+    if (this.analyzing) return { status: 409, body: { error: `class analysis ${this.analyzing} is still running` } };
     const profile = this.manager.profiles.graphWorker();
     if (!profile) return { status: 409, body: { error: "no profile holds the Graph worker role" } };
     let id = run;
@@ -680,6 +690,83 @@ export class GraphPool {
       const id = agentId;
       if (id) await this.manager.releaseAgent(id).catch(() => undefined);
       this.active.delete(slot);
+    }
+  }
+
+  /* ---- December: class analysis, its own job (graph-rag holds the run and its changes, composes the brief, answers the tools) ---- */
+
+  /**
+   * Why class analysis can't start now, or null: discovery, exploration, another analysis, filing (threads pending or
+   * running, notes in the intake or the orchestrator's signals) or the connecting pass is running.
+   */
+  async analysisBlocker(): Promise<string | null> {
+    if (this.analyzing) return `class analysis ${this.analyzing} is still running`;
+    if (this.discovering) return `discovery run ${this.discovering} is still running`;
+    if (this.exploring) return `run ${this.exploring} is still being explored`;
+    if (this.passBusy) return "the connecting pass is running";
+    const threads = [...this.active.keys()].filter((k) => !k.includes(":")).length;
+    if (threads) return `${threads} filing thread(s) are running`;
+    const st = await this.call("/api/worker").catch(() => null);
+    if (st?.status !== 200) return null;
+    const s = st.body as PoolStatus;
+    const filing = (s.threads?.pending ?? 0) + (s.threads?.running ?? 0);
+    if (filing) return `filing is running (${filing} thread(s) pending or running)`;
+    const waiting = (s.master?.intake ?? 0) + (s.master?.signals ?? 0);
+    if (waiting) return `filing is running (${waiting} note(s) waiting for the orchestrator)`;
+    return null;
+  }
+
+  /**
+   * Analyze classes (the admin, from the Graph worker panel): graph-rag records the run and composes the brief from the
+   * graph as it stands; one agent under the Graph worker profile (role analyst: the analysis claim, the tree tools, the
+   * sources through graph-rag) changes the class tree, each change recorded with its reason. On a graph with no filed
+   * note graph-rag finishes the run at once and says why: no agent starts. Refused while discovery, exploration or
+   * filing runs.
+   */
+  async startAnalysis(): Promise<{ status: number; body: unknown }> {
+    const blocked = await this.analysisBlocker();
+    if (blocked) return { status: 409, body: { error: blocked } };
+    const profile = this.manager.profiles.graphWorker();
+    if (!profile) return { status: 409, body: { error: "no profile holds the Graph worker role" } };
+    this.analyzing = "starting";
+    try {
+      const r = await this.call("/api/classes/analysis", { method: "POST", body: {} });
+      if (!r) return { status: 409, body: { error: "this workspace has no knowledge graph" } };
+      if (r.status !== 200) return r;
+      const { run, brief, empty, summary, filed } = r.body as { run: string; brief?: string; empty?: boolean; summary?: string; filed?: number };
+      if (empty || !brief) {
+        log.info(`class analysis ${run}: no filed notes, nothing to analyze`);
+        return { status: 200, body: { run, empty: true, summary: summary ?? null } };
+      }
+      this.analyzing = run;
+      void this.runAnalysis(run, brief, profile.id).catch((e) => log.warn(`class analysis ${run}: ${e instanceof Error ? e.message : String(e)}`));
+      return { status: 200, body: { run, filed: filed ?? null } };
+    } finally {
+      if (this.analyzing === "starting") this.analyzing = null;
+    }
+  }
+
+  private async runAnalysis(run: string, brief: string, profileId: string): Promise<void> {
+    const slot = `analysis:${run}`;
+    const path = `/api/classes/analysis/${encodeURIComponent(run)}/status`;
+    this.active.set(slot, "");
+    let agentId: string | null = null;
+    try {
+      await this.call(path, { method: "POST", body: { status: "running" } });
+      log.info(`class analysis ${run}: starting the analysis agent`);
+      agentId = (await this.manager.createAgent({ name: analystName(run), profileId }, { graphRole: { kind: "analyst", run } })).id;
+      const turn = await this.longTurn(agentId, brief, ANALYSIS_CARRY_ON);
+      await this.call(path, { method: "POST", body: { status: turn.ended ? "failed" : "done", summary: turn.ended ? `${turn.text}\n\n(${turn.ended})` : turn.text } });
+      log.info(`class analysis ${run}: ${turn.ended ? `failed (${turn.ended})` : "done"}`);
+    } catch (e) {
+      const message = e instanceof Error ? e.message : String(e);
+      log.warn(`class analysis ${run} failed: ${message}`);
+      await this.call(path, { method: "POST", body: { status: "failed", summary: message } }).catch(() => null);
+    } finally {
+      const id = agentId;
+      if (id) await this.manager.releaseAgent(id).catch(() => undefined);
+      this.active.delete(slot);
+      this.analyzing = null;
     }
   }
 

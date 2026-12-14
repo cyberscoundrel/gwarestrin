@@ -43,7 +43,10 @@ export function graphTokenFor(
             ? { r: "master", d: role.run, k: "tree" }
             : role?.kind === "explorer"
               ? { r: "master", d: role.run, k: "explore", x: role.cls }
-              : {}),
+              : // December: class analysis, with its own run and phase (graph-rag holds it to the analysis tools)
+                role?.kind === "analyst"
+                ? { r: "master", d: role.run, k: "analysis" }
+                : {}),
     iat: Math.floor(now / 1000),
   };
   const body = Buffer.from(JSON.stringify(payload)).toString("base64url");

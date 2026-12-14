@@ -10,9 +10,9 @@ import { LIAISON_INSTRUCTIONS } from "./liaison.js";
 import { MASTER_INSTRUCTIONS } from "./master.js";
 import { WORKER_INSTRUCTIONS } from "./worker.js";
 import { CONNECTOR_INSTRUCTIONS } from "./connector.js";
-import { DISCOVERY_INSTRUCTIONS, EXPLORER_INSTRUCTIONS } from "./discovery.js";
+import { ANALYST_INSTRUCTIONS, DISCOVERY_INSTRUCTIONS, EXPLORER_INSTRUCTIONS } from "./discovery.js";
 
-export type GraphRoleKind = "worker" | "liaison" | "master" | "handler" | "connector" | "discovery" | "explorer";
+export type GraphRoleKind = "worker" | "liaison" | "master" | "handler" | "connector" | "discovery" | "explorer" | "analyst";
 
 export function buildGraphRoleInstructions({
   graph,
@@ -52,7 +52,9 @@ export function buildGraphRoleInstructions({
               ? DISCOVERY_INSTRUCTIONS
               : graphRole === "explorer"
                 ? EXPLORER_INSTRUCTIONS
-                : WORKER_INSTRUCTIONS,
+                : graphRole === "analyst"
+                  ? ANALYST_INSTRUCTIONS
+                  : WORKER_INSTRUCTIONS,
     ...(profileInstructions?.trim() ? [`The organization's guidance for graph work (from the Graph worker profile)\n\n${profileInstructions.trim()}`] : []),
   ].join("\n\n");
 }

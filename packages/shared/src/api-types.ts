@@ -91,7 +91,9 @@ export type GraphRole =
   /** December: the one discovery agent of a run, which builds the class tree from the people's outline */
   | { kind: "discovery"; run: string }
   /** December: the exploration agent of one class in a run (cls: the class's key), which populates that class */
-  | { kind: "explorer"; run: string; cls: string; title: string };
+  | { kind: "explorer"; run: string; cls: string; title: string }
+  /** December: the class analysis agent of an analysis run, which changes the class tree from the graph's signal */
+  | { kind: "analyst"; run: string };
 
 export interface AgentRuntimeSummary {
   id: string;

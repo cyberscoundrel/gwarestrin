@@ -38,6 +38,12 @@ describe("graphTokenFor", () => {
     expect(decode(x)).toEqual({ u: "alice", a: "a4", p: [], r: "master", d: "run-20261214-abcd", k: "explore", x: "machine", iat: 1000 });
   });
 
+  it("December: the class analysis agent's token carries its run and the analysis phase", () => {
+    const decode = (t: string | undefined) => JSON.parse(Buffer.from(t!.split(".")[1]!, "base64url").toString());
+    const a = graphTokenFor({ id: "a5", graphRole: { kind: "analyst", run: "an-20261214-abcd" } }, {}, md({ token: "inst", delegationKey: KEY }), 1_000_000);
+    expect(decode(a)).toEqual({ u: "alice", a: "a5", p: [], r: "master", d: "an-20261214-abcd", k: "analysis", iat: 1000 });
+  });
+
   it("falls back to the instance token without a delegation key", () => {
     expect(graphTokenFor({ id: "agent-1" }, { positions: ["x"] }, md({ token: "inst" }))).toBe("inst");
     expect(graphTokenFor({ id: "agent-1" }, {}, undefined)).toBeUndefined();
