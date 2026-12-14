@@ -108,6 +108,65 @@ tests in `test/class-homes.db.test.js` pass on a throwaway ArcadeDB (`CONNECTION
 test/connections-db.sh test/class-homes.db.test.js`); analysis.db (5) and connections.db (13) still pass, each run
 alone. Server: tsc clean, 208 pass (206 + 2 in `test/class-home-route.test.ts`). Web: svelte-check 0 errors, 5 pass.
 
-## gwnext run
+## gwnext run (2026-12-14 18:44-19:05 UTC), synthetic data, GLM 5.3 Flash only
 
-(in progress)
+Images rebuilt from this branch (graph-rag, app); graph emptied before each arm (`.gwnext/dc-homes.sh off|on`, logs
+`.gwnext/logs/homes-*`, report `.gwnext/homes-report.mjs`, `.gwnext/links.mjs`). Positions: org (root) > Operations >
+Production floor; org > Sales. alice holds Operations, so the only home above her is the root.
+
+**Off arm** (the earlier bare outline, nothing about who sees what): discovery 61 s, 14 classes made, all 24 at
+Everyone, none from the outline (`_home_from` null on all). Same homes as the earlier runs.
+
+**On arm**: the bare outline plus two lines: "People: only the top of the organization (admins) may see our people and
+anything about them." and "Pay: anything about pay (wages, pay rates, overtime pay) only the top of the organization
+(admins) may see." (`.gwnext/outline-homes.md`).
+- Discovery 63 s, 14 classes. **Employee at the root, from the outline** (`_home_from = outline`); every other class at
+  Everyone. The agent made no Person class and no pay class (pay is a column of the employee table, not a class), so
+  "people" landed on Employee only.
+- Exploration: 47 instances (Customer 7, Employee 9 at the root, Equipment 4, Finished Part 6, Raw Material 3, Vendor 8,
+  Work Center 10), 49 notes. Equipment's explorer was stopped by the loop guard (the same find_rows 20 times) and run
+  again by hand (4 instances, 4 notes).
+- **The check on explored notes**: 40 checked from Everyone, 9 Employee notes at the root unchecked (nothing above).
+  **6 moved higher, all Vendor notes, Everyone -> root, all "unsure"** (category "none" or "budgets and company
+  finances" at 0.25-0.50; texts are vendor supply lines and payment terms). 34 stayed at Everyone: Customer 9 ("customer
+  financials, but its writer's position may see it": credit limits), Finished Part 6 ("pricing and margins, but ..."
+  : a unit price), Work Center 10, Raw Material 3, Equipment 4, Vendor 2 ("no restricted category").
+- **The review path for those 6 is broken** (found, not fixed): only 2 got a rehome proposal back to Everyone, and both
+  failed when approved ("no longer exists": `settleDocument` rebuilds an explored note's name without its mint suffix,
+  and `applyRehome` matches by name). The other 4 got none (not traced; likely the same renaming racing the lookup in
+  `upsertEntities`). Also: the driver's `approve.mjs first` approves every pending entry, these included.
+- **What alice sees vs admin** (computed from homes, before the move test): classes 23 of 24 (Employee hidden);
+  instances 43 of 55 (all 9 Employee and the worker-made ones at the root hidden); explored notes 34 of 49; filed notes
+  18 of 21 by home (3 raised to the root by the check: "Staffing for second shift", "tomas first week", "diep pay rate";
+  she still sees those as their writer).
+- **Filing at Operations** (21 notes, 22 threads, 23 Kept, 12 Held, 12 open questions to alice): Operations workers'
+  briefs said "1 more class above your audience"; **no worker read was refused** and none tried the employee table.
+  **They linked nothing about people to the explored employees** (which they cannot see). Instead they made people
+  instances under the root class `agent` at Operations: "Diep" (from three notes), "Dieter Diep" (a wrong name from the
+  CNC 2 note) and "Lucas", beside the explored employee rows. The overtime notes linked to the class `org` (the root
+  position mirror) and to Time Punch. The 3 root-homed notes' workers (audience root) read the employee table (the
+  read service logged employee reads, pay column included, at 18:52), linked to the explored Tomas Reyes and Diep Nguyen
+  and made Employee instances Grazzalt, Traernax Lindqvist and a second "Diep Nguyen (NGUD)" at the root.
+  Held reasons: which row (forklift, inspect work center, floater job), whether the source should change, a PO number,
+  and "No source I can see holds pay rates" for the overtime rate.
+- **Pay figures shown to alice**: none from the employee table; no Held question carries a figure. Two of her six
+  answers quote pay rates from her own notes ($21.50/h from "diep pay rate", $23.75/h from "Staffing for second shift"),
+  both at the root after the check, seen by her as their writer. Answers also quote customer credit limits and a unit
+  price from explored notes the check left at Everyone.
+- **An admin moves one class's home** (through the app, `POST :3200/api/graph-worker/classes/Customer/home {home:"Sales"}`):
+  1 class moved; in 0.2 s the re-homing loop moved **7 instances and 9 explored notes** to Sales (0 already higher).
+  alice: Customer class hidden, 3 of 7 customers still visible (Exatron, Toro, BSE: her notes are about them), explored
+  notes 34 -> 25. The same call as alice: 403. Back to Everyone: 7 instances followed, **9 explored notes left at
+  Sales** (builder's default); they are still there on gwnext.
+- Cost (the gwsynth key's whole usage): 145.4134 before the off arm, 145.4434 before the on arm, 145.8017 after the
+  questions, 145.8050 at the end: **about +0.36 USD for the on arm, +0.39 in all**.
+
+## Not verified
+
+- bob's side (not acted as bob); alice's view of classes and instances is computed from homes, plus her six answers.
+- The check from Everyone was never sure-and-restricting here (every raise was "unsure"); the sure-category path is
+  unit-tested only. No answer from the check (admin-only, recheck from Everyone) is DB-tested, not seen live.
+- The panel control was type-checked and its route tested, not clicked in a browser.
+- Moves made by the class analysis now also make instances and explored notes follow (settleHomes is shared); not run
+  live.
+- Why 4 of the 6 unsure explored notes got no proposal.
