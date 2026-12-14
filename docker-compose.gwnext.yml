@@ -12,6 +12,12 @@ services:
       - "3200:3000"
     environment:
       <<: *gwnext-openshell
+  # the synthetic shop's data is for everyone: a class or instance from its tables is seen from Everyone (R11,
+  # CONNECTION_HOMES). Without it a connection counts as the root and filing workers below the root can't see the
+  # discovered classes (the first December discovery run on gwnext, 2026-12-14).
+  graph-rag:
+    environment:
+      CONNECTION_HOMES: '{"mssql":"everyone"}'
   gw-alice:
     image: gwnext-app:local
     environment:
