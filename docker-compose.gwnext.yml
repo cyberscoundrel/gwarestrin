@@ -15,9 +15,13 @@ services:
   # the synthetic shop's data is for everyone: a class or instance from its tables is seen from Everyone (R11,
   # CONNECTION_HOMES). Without it a connection counts as the root and filing workers below the root can't see the
   # discovered classes (the first December discovery run on gwnext, 2026-12-14).
+  # and its read home (the source declaration's read.home, DAB_READ_HOME): without it the connection is read at the
+  # root, so a filing worker whose record is at Operations or below is refused every read of the synthetic SQL ("read
+  # through a connection above your audience") and holds the piece (December run 3: most of the 15 Held pieces)
   graph-rag:
     environment:
       CONNECTION_HOMES: '{"mssql":"everyone"}'
+      DAB_READ_HOME: everyone
   gw-alice:
     image: gwnext-app:local
     environment:
