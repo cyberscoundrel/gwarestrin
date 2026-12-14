@@ -72,3 +72,55 @@ project): `.gwnext/disc.mjs` (setup, start, explore, state, tree) and `.gwnext/d
   note was looked up by index and linked to the wrong instance (Equipment: one "Toyota forklift" note on four
   instances; 25 of 53 notes linked to nothing). Fixed: a note is found by its own name. Run 2's filing was stopped
   and the whole run done again from an empty graph (run 3, below).
+
+## Run 3: the proof on gwnext, from an empty graph (02:59-03:26 UTC, then the pass)
+
+Reset as the rehearsal's stage 0 (graph-rag and ArcadeDB, volume removed), profile re-saved, pool 4 with master on.
+**No connecting pass opened on the empty graph** (`connect-passes` empty after the reset, and through discovery and
+exploration). Then, as admin through the application (`POST /api/graph-worker/discovery` with the bare outline), only:
+
+- **Discovery: 65 s** (02:59:40-03:00:45), one agent, done on its first turn, 12 tables examined. **17 classes**, all
+  at Everyone (27 with the six roots and the four position mirrors):
+
+      agent: Company > Customer (dbo_Customer, members in the graph), Vendor (dbo_Vendor, in the graph);
+             Person > Employee (dbo_Employee, in the graph)
+      commitment: Order > Sales Order, Purchase Order (stay in the source); Job > Operation (stay; stages Open, Active, Complete)
+      event > action: Work Session (dbo_Time_Punch), Maintenance (dbo_Maintenance) (stay)
+      resource: Equipment (in the graph), Work Center (in the graph), Material > Raw Material, Customer Part (in the graph)
+
+  Abstractions above the tables (Company, Person, Order, Material) with no table of their own; the leaves are still
+  close to the tables (the same finding as discovery-6). Nothing under decision: no table holds decisions.
+- **Exploration: 17 agents, 03:00:45-03:04:42**, 4 at a time (+1 class re-run). Instances per class: Customer 7,
+  Vendor 8, Employee 9 (both Diep Nguyen rows, NGDT inactive and NGUD active), Equipment 4, Work Center 9, Raw
+  Material 3, Customer Part 6 (second try, 03:04:58-03:06:28: the first stopped by the loop guard, the same find_rows
+  call 20 times); **0** for Company, Person, Material (their members are their subclasses'), Order, Sales Order,
+  Purchase Order, Job, Operation, Work Session, Maintenance: each said why (transactional, the outline says leave them
+  in the systems). 46 instances in all, at Everyone. Notes: 53 written, but **only 9 linked to their instance**: the
+  explore_note lookup bug (found again here; the by-name fix of run 2 did not hold, since a section's name is rewritten
+  when it is written). Fixed after the run (`d15fd15`, a token minted per note); see "verified after" below.
+- **The 21 notes** (alice's chat agent, on record; 17 approved 03:10:10, 4 changes 03:21:42): 22 filing threads, 21
+  done, 1 failed ("overtime pay rate": the thread ended without an account), 0 questions open to alice.
+  - **Instances made by workers: 4** (the rehearsal: 21, all under the roots), **all under discovered classes**:
+    Traernax Lindqvist and Grazzalt (Employee; new people no source row has), Diep (Employee) and Toyota forklift
+    (Equipment). The change notes made none.
+  - **Links from filed notes to instances: 26, of which 20 to explored instances** (CNC 2, CNC 3, CNC 5, INSPECT-2,
+    Exatron, Toro, BSE, Tomas Reyes, Diep Nguyen, EPP-D98-1-A, EPP-D98-2-B) and 6 to the 4 worker-made ones.
+  - **Duplicates: 2.** "Diep" (3 notes) beside the two explored Diep Nguyen rows: the source has two, and the workers
+    could not read dbo_Employee to tell them apart (below). "Toyota forklift" beside the explored FL-TOYOTA, whose
+    explored note ("Toyota forklift, in the Dock...") was one of the unlinked ones, so a search by those words could
+    not reach it. "Lucas" was linked to the class Employee with the words "the unnamed employee Lucas", not to the
+    explored Lucas Petit.
+  - Note-to-class links 18 (Employee, Work Center, Equipment, Order, Customer, Customer Part, Job, Work Session; the
+    position mirrors org and Production floor twice). One filed note linked to an explored note ("floater due date
+    moved" names EPP-D98-2-B's note).
+  - Changes: "floater due date moved" and "overtime pay rate" changed in place with their history (as in the
+    rehearsal); 14 worker relationships, 2 dependencies (Grazzalt covers until Traernax is trained; Tomas authorized
+    by Diep Nguyen, the explored row).
+  - Filing log: 20 Kept, 15 Held. Most Held questions say the worker **could not read the source at Operations**
+    ("read through a connection above your audience"): a filing worker's source read is allowed by the source
+    declaration's read home (filing.js `connectionHome`, `sources.js`), which gwnext does not set, so it counts as the
+    root; `CONNECTION_HOMES` only places classes. Not changed tonight; see "for a person to confirm".
+- **Write data service**: gwnext-dab-write-1 received **no HTTP request** since 02:30 UTC (0 "Request starting");
+  the read service took 477 (sources read through graph-rag).
+- Spend (the gwsynth key's whole usage, not isolated): 139.2451 USD at the start of the night, 140.9791 after run 3's
+  exploration, 142.0979 after the 21 notes were filed.
