@@ -256,3 +256,29 @@ Code = `c81b2c5` + `0034c17` (decisions ZDR) + the compose change; docs otherwis
   database, and the worker kept a graph entry keyed to that real job row. No source was written: the application's
   graph-rag has no write address and no write service runs (`dab-write` is not started).
 - Spend: 145.3412 USD at 08:51 (+1.11 since 08:11).
+- **The loop guard, in full** (app log): besides discovery try 1, it fired on two filing threads. "forklift tire
+  leak" looped on all three of its tries (a tool-less `mcp {action: "tool"}`, then its own account and pieces calls),
+  stopped 4 times each try, then the thread was closed; "lucas overtime" repeated a name lookup 20 times once and
+  then finished.
+
+## Step 4.4: the connecting pass (09:10:26-09:11:50 UTC)
+
+- No pass ran between 08:51 (filing quiet) and 09:10: the pool tried one at 08:10, right after the pool went on, on
+  the empty graph; graph-rag opened none (the small fix), but the pool's `lastPass` was set by the try, so with the
+  profile's hourly interval the next try was 09:10:26. As designed; with an empty graph at the start a person waits
+  up to an hour for the first pass (or sets a shorter interval).
+- One pass: **20 notes visited, 11 connections added**, 84 s. No second pass.
+- Judged: sound 8 (three flag the duplicates as "the same employee / customer / machine"; a part variant; a part for
+  its customer; Lucas's overtime against the inspection backlog; the double-time rate against his overtime hours;
+  partial shipments against the shipped floaters); weak 3 (the pay-rate note linked to both employee instances,
+  the ambiguity the worker asked alice about; CNC 2's reduced speed against the scrap rate, speculative);
+  meaningless none.
+
+## Step 4.5: class analysis, once (09:12:06-09:12:46 UTC, run `an-20261214091206-u182`)
+
+21 filed notes. **One change**: move_instance "forklift" (made by a worker) from Work Center to Machine; the agent's
+reason: it is shop equipment that no job or operation routes to, its notes are a condition and a near miss, and it is
+the same machine as a Machine instance. **Sound.** Weighed and declined, each with a reason: CNC 3/5 to Machine
+("table-copying"), a spare-part purchase-order subclass (one note), a vehicle class (one real thing), moving Shift out
+of the Production floor branch ("speculative"), merging duplicate instances (no tool). It changed something, so it
+was not run a second time. The tree still carries discovery's table-shaped classes (as on gwnext).
