@@ -21,12 +21,14 @@ import {
   MIRROR_HOME,
   applyCorrections,
   assertCreatable,
+  assertHomeUnderParents,
   assertParents,
   assertUnpinned,
   classIndex,
   classKey,
   evidenceSystem,
   homeFromEvidence,
+  homeNamed,
   mayHaveStages,
   normalizeClass,
   normalizeCorrection,
@@ -40,7 +42,7 @@ import {
 } from "./model/classes.js";
 import { ShapeError } from "./model/text.js";
 
-const COLS = "@rid AS rid, _class_name, _class_key, _home, _description, _evidence, _rows_are_nodes, _record_table, _stages, _status, _corrections, _run, _mirror, _home_from, _merged_into";
+const COLS = "@rid AS rid, _class_name, _class_key, _home, _description, _evidence, _rows_are_nodes, _record_table, _stages, _status, _corrections, _run, _mirror, _home_from, _home_own, _merged_into";
 
 const json = (v, fallback) => {
   if (Array.isArray(v)) return v;
@@ -71,6 +73,8 @@ function shape(r) {
     mirror: r._mirror ?? null,
     // December: a class the class analysis made sits where its parents are (analysis.js); a merged class names its heir
     home_from: r._home_from ?? null,
+    // December (coordinator's call): the home the discovery agent gave the class from the people's outline
+    home_own: r._home_own ?? null,
     merged_into: r._merged_into ?? null,
   };
 }
@@ -304,6 +308,8 @@ async function ownHome(c) {
   if (SEEDED_KEYS.includes(c.key) || c.mirror) return c.home;
   const p = pinned(c.corrections);
   if (p.home) return p.home;
+  // December (coordinator's call): a home the discovery agent gave from the outline, below a person's correction
+  if (c.home_from === "outline" && c.home_own) return c.home_own;
   // December: a class the analysis made takes its parents' home (everyone here, made no wider than the parents below)
   if (c.home_from === "parents") return EVERYONE;
   return homeFromEvidence(c.evidence, await evidenceContext(c.evidence));
@@ -313,7 +319,7 @@ async function ownHome(c) {
  * Work every class's home out again, parents first, and store the ones that changed: a parent's home
  * tightening tightens every class below it (R9); wider evidence widens a class (R11). Returns the moves.
  */
-export async function settleHomes() {
+export async function settleHomes({ by = "a change to the class tree" } = {}) {
   const all = await allClasses();
   const own = new Map();
   for (const c of all) own.set(c.key, await ownHome(c));
@@ -326,8 +332,20 @@ export async function settleHomes() {
       moved.push({ class: c.key, from: c.home, to });
     }
   }
+  // December: the class's instances and explored notes follow it, through the re-homing loop (tightening.js), so a
+  // restart finishes what a move started. Lazily: tightening.js reaches instances.js, which reaches this module.
+  if (moved.length) {
+    const { queueClassHomeMoves } = await import("./tightening.js");
+    moved.change = await queueClassHomeMoves(moved, by).catch((e) => {
+      console.warn(`[graph-rag] class home moves not queued for re-homing: ${String(e).slice(0, 200)}`);
+      return null;
+    });
+  }
   return moved;
 }
+
+/** a class's parents as assertHomeUnderParents reads them */
+const parentHomes = (keys, all) => keys.map((k) => all.find((c) => c.key === k)).filter(Boolean).map((p) => ({ name: p.name, home: p.home }));
 
 async function linkParents(rid, parents, all, by) {
   const ridOf = new Map(all.map((c) => [c.key, c.rid]));
@@ -406,6 +424,7 @@ export async function createClass(input, actor) {
   const index = treeIndex(all);
   let cls;
   let home;
+  let asked = null;
   try {
     const parents = (Array.isArray(input.parents) ? input.parents : []).map((p, i) => resolveClass(p, all, `parents[${i}]`).key);
     cls = normalizeClass({ ...input, parents, stages: [], home: positionMap.root, status: "active" }, { positions: positionMap });
@@ -415,16 +434,21 @@ export async function createClass(input, actor) {
     const trial = classIndex([...all, cls]);
     cls.stages = input.stages?.length ? stageList(input.stages) : [];
     if (cls.stages.length && !mayHaveStages(cls.key, trial)) throw new ShapeError("stages", "only a class under commitment has stages (R11)");
-    const own = homeFromEvidence(cls.evidence, await evidenceContext(cls.evidence));
+    // December (coordinator's call): the discovery agent may give a home where the outline says who sees the branch;
+    // never lower than a parent (builder's default: refused). Nothing said: from the evidence, as before.
+    if (input.home !== undefined && input.home !== null && String(input.home).trim() !== "") {
+      asked = assertHomeUnderParents(positionMap, homeNamed(positionMap, input.home), parentHomes(cls.parents, all));
+    }
+    const own = asked ?? homeFromEvidence(cls.evidence, await evidenceContext(cls.evidence));
     home = treeHomes(trial, (c) => (c.key === cls.key ? own : c.home), positionMap).get(cls.key);
   } catch (e) {
     throw refuse(e);
   }
   try {
     await adbCommand(
-      `CREATE VERTEX ${ENTITY_LABEL} SET name = :name, _kind = 'class', _class_name = :name, _class_key = :key, _home = :home, _origin = :home, _description = :description, _evidence = :evidence, _rows_are_nodes = :nodes, _record_table = :table, _stages = :stages, _status = 'active', _corrections = '[]', _run = :run, _written_by = :who, _created_at = :at`,
+      `CREATE VERTEX ${ENTITY_LABEL} SET name = :name, _kind = 'class', _class_name = :name, _class_key = :key, _home = :home, _origin = :home, _description = :description, _evidence = :evidence, _rows_are_nodes = :nodes, _record_table = :table, _stages = :stages, _status = 'active', _corrections = '[]', _run = :run, _written_by = :who, _created_at = :at, _home_from = :hf, _home_own = :ho`,
       "sql",
-      { name: cls.name, key: cls.key, home, description: cls.description, evidence: JSON.stringify(cls.evidence), nodes: cls.rows_are_nodes, table: cls.record_table, stages: cls.stages, run: actor.run ?? null, who: actor.user, at: new Date().toISOString() },
+      { name: cls.name, key: cls.key, home, description: cls.description, evidence: JSON.stringify(cls.evidence), nodes: cls.rows_are_nodes, table: cls.record_table, stages: cls.stages, run: actor.run ?? null, who: actor.user, at: new Date().toISOString(), hf: asked ? "outline" : null, ho: asked },
     );
   } catch (e) {
     if (isDuplicate(e)) throw refuse(new ShapeError("name", `${cls.name} exists already`)); // made meanwhile by another call
@@ -480,13 +504,20 @@ export async function updateClass(name, patch, actor) {
       sets._stages = stageList(patch.stages);
       if (sets._stages.length && !mayHaveStages(cur.key, index)) throw new ShapeError("stages", "only a class under commitment has stages (R11)");
     }
+    // December (coordinator's call): the discovery agent's home from the outline; a person's home correction stays
+    if (patch.home !== undefined && patch.home !== null && String(patch.home).trim() !== "") {
+      touch("home");
+      const keys = [...cur.parents, ...parents];
+      sets._home_own = assertHomeUnderParents(positionMap, homeNamed(positionMap, patch.home), parentHomes(keys, all));
+      sets._home_from = "outline";
+    }
   } catch (e) {
     throw refuse(e);
   }
   const keys = Object.keys(sets);
   if (keys.length) await adbCommand(`UPDATE ${cur.rid} SET ${keys.map((k) => `${k} = :${k}`).join(", ")}`, "sql", sets);
   if (parents.length) await linkParents(cur.rid, parents, all, actor.user);
-  const moved = await settleHomes();
+  const moved = await settleHomes({ by: actor.user });
   return { class: (await allClasses()).find((c) => c.rid === cur.rid), moved };
 }
 
@@ -500,7 +531,9 @@ export async function correctClass(name, raw, person) {
   const index = treeIndex(all);
   let c;
   try {
-    c = normalizeCorrection({ ...raw, by: person, from: cur.name }, { positions: positionMap });
+    // December: a home may be named in words (a position's name, Everyone); stored as the home's id
+    const named = raw?.kind === "home" && typeof raw.value === "string" && raw.value.trim() ? { ...raw, value: homeNamed(positionMap, raw.value, "value") } : raw;
+    c = normalizeCorrection({ ...named, by: person, from: cur.name }, { positions: positionMap });
     if (fixedClass(cur) && (cur.mirror || c.kind !== "description")) throw new ShapeError("class", `${fixedClass(cur)}${cur.mirror ? "" : ": only its description changes"}`);
     if (c.kind === "rename" && classKey(c.value) !== cur.key && all.some((x) => x.key === classKey(c.value))) throw new ShapeError("value", `a class called ${c.value} exists already`);
     if (c.kind === "parents") {
@@ -511,6 +544,9 @@ export async function correctClass(name, raw, person) {
       if (stages.length && !mayHaveStages(cur.key, trial)) throw new ShapeError("value", `${cur.name} has stages, and only a class under commitment has them (R11): correct its stages to none first`);
     }
     if (c.kind === "stages" && c.value.length && !mayHaveStages(cur.key, index)) throw new ShapeError("value", "only a class under commitment has stages (R11)");
+    // December: a person's home in words (a position's name or id, Everyone), never lower than a parent (builder's
+    // default: refused, where before it was clamped to the parent's home without a word)
+    if (c.kind === "home") assertHomeUnderParents(positionMap, c.value, parentHomes(cur.parents, all), "value");
   } catch (e) {
     throw refuse(e);
   }
@@ -529,7 +565,7 @@ export async function correctClass(name, raw, person) {
     const target = RID_RE.test(c.instance) ? c.instance : (await adbQuery(`SELECT @rid AS rid FROM ${ENTITY_LABEL} WHERE _kind = 'thing' AND _keys CONTAINS :k LIMIT 1`, { k: c.instance }))[0]?.rid;
     if (target) await adbCommand(`DELETE FROM INSTANCE_OF WHERE @out = ${target} AND @in = ${cur.rid}`, "sql");
   }
-  const moved = await settleHomes();
+  const moved = await settleHomes({ by: person });
   return { class: (await allClasses()).find((x) => x.rid === cur.rid), correction: c, moved };
 }
 

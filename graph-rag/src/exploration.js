@@ -8,17 +8,23 @@
  *   exploration  one agent per class (k "explore", x the class) populates its class with instances, and notes where
  *                the source holds something worth a note, only where the set is naturally small and lasting
  *
- * Explored instances and notes sit at their class's home (a coordinator's default, not a ruling).
+ * Explored instances sit at their class's home (a coordinator's default, not a ruling). Explored notes start there and
+ * go through the audience check, which may only move them higher (December, docs/build/december-class-homes.md, the
+ * coordinator's call); EXPLORED_NOTES_CHECK=off puts them back at the class's home unchecked, as before.
  */
 import { randomUUID } from "node:crypto";
 import { adbCommand, adbQuery, ENTITY_LABEL, RID_RE } from "./db.js";
 import { positionMap } from "./scope.js";
 import { homeName } from "./positions.js";
 import { allClasses, startRun } from "./classes.js";
-import { SEEDED_KEYS } from "./model/classes.js";
+import { pinned, SEEDED_KEYS } from "./model/classes.js";
 import { exploreBrief, treeBrief } from "./discovery.js";
 import { aboutOnce, findInstance } from "./instances.js";
 import { stableUuid } from "./documents.js";
+import { settleDocument } from "./document-home.js";
+
+/** is the audience check on for explored notes (default on; EXPLORED_NOTES_CHECK=off is the old behaviour) */
+export const exploredNotesChecked = (env = process.env) => !/^(off|0|false|no)$/i.test(String(env.EXPLORED_NOTES_CHECK ?? "").trim());
 
 const STATUSES = new Set(["pending", "running", "done", "failed"]);
 const bad = (message, status = 400) => Object.assign(new Error(message), { status });
@@ -130,7 +136,10 @@ export async function treeList() {
   const out = [];
   const seen = new Set();
   const visit = (c, depth) => {
-    out.push({ depth, name: c.name, description: c.description ?? null, home: homeName(positionMap, c.home), record_table: c.record_table ?? null, rows_are_nodes: c.rows_are_nodes, mirror: Boolean(c.mirror), instances: inst.get(c.rid) ?? 0, ...(seen.has(c.key) ? { again: true } : {}) });
+    // December: the class's key and home id, whether a person can move it (not a root, seeded or mirrored class), and
+    // where its home came from (a person's correction, the outline, else evidence and parents)
+    const how = pinned(c.corrections).home ? "person" : c.home_from === "outline" && c.home_own ? "outline" : null;
+    out.push({ depth, name: c.name, key: c.key, description: c.description ?? null, home: homeName(positionMap, c.home), home_id: c.home, ...(how ? { home_set_by: how } : {}), fixed: Boolean(c.mirror) || SEEDED_KEYS.includes(c.key), record_table: c.record_table ?? null, rows_are_nodes: c.rows_are_nodes, mirror: Boolean(c.mirror), instances: inst.get(c.rid) ?? 0, ...(seen.has(c.key) ? { again: true } : {}) });
     if (seen.has(c.key)) return; // a class under several parents is listed under each, its subtree once
     seen.add(c.key);
     for (const k of all.filter((x) => x.parents.includes(c.key)).sort((a, b) => a.name.localeCompare(b.name))) visit(k, depth + 1);
@@ -168,6 +177,7 @@ export async function exploreNote({ instance, text }, identity) {
   const mint = randomUUID();
   const name = `${docTitle} ${index}: ${String(node.label ?? node.name).slice(0, 60)} (${mint.slice(0, 8)})`;
   const decided = [{ home, note: `at its class's home (${homeName(positionMap, home)})`, graded: true }];
+  const checked = exploredNotesChecked();
   await upsertEntities({
     entities: [
       {
@@ -181,9 +191,10 @@ export async function exploreNote({ instance, text }, identity) {
     home,
     written_by: identity.user,
     floor: home,
-    decided,
+    // the check starts it at its class's home and may only raise it; off: placed there, unchecked (before December)
+    ...(checked ? { check_everyone: true } : { decided }),
   });
-  const sec = (await adbQuery(`SELECT @rid AS rid FROM ${ENTITY_LABEL} WHERE _kind = 'section' AND _mint = :m LIMIT 1`, { m: mint }))[0];
+  const sec = (await adbQuery(`SELECT @rid AS rid, _home, _grade FROM ${ENTITY_LABEL} WHERE _kind = 'section' AND _mint = :m LIMIT 1`, { m: mint }))[0];
   if (!sec) throw new Error("the note wasn't written");
   let doc = (await adbQuery(`SELECT @rid AS rid FROM ${ENTITY_LABEL} WHERE _kind = 'document' AND _doc_id = :d LIMIT 1`, { d: docId }))[0];
   if (!doc) {
@@ -197,6 +208,8 @@ export async function exploreNote({ instance, text }, identity) {
     doc = (await adbQuery(`SELECT @rid AS rid FROM ${ENTITY_LABEL} WHERE _kind = 'document' AND _doc_id = :d LIMIT 1`, { d: docId }))[0];
   }
   if (doc) await adbCommand(`CREATE EDGE PART_OF FROM ${String(sec.rid)} TO ${String(doc.rid)}`).catch(() => undefined);
+  // the title follows its sections (R11.13): the first note's check ran before its document existed
+  if (checked) await settleDocument(docId).catch(() => undefined);
   await aboutOnce(String(sec.rid), node.rid, "about");
-  return { note: String(sec.rid), instance: node.rid, class: cls.name, home: homeName(positionMap, home) };
+  return { note: String(sec.rid), instance: node.rid, class: cls.name, home: homeName(positionMap, sec._home ?? home) };
 }

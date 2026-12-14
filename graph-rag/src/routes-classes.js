@@ -20,7 +20,7 @@ import { allClasses, correctClass, createClass, createPartTask, discoveryPartOf,
 import { recordReads } from "./floor.js";
 import { addDependency, readDependencies, relateInstance } from "./instances.js";
 import { connectionHome, discoveryBrief, discoveryPartBrief, loadHistory, newTables, readHistory } from "./discovery.js";
-import { treeReport } from "./model/classes.js";
+import { homeChoices, treeReport } from "./model/classes.js";
 import { exploreJobs, exploreNote, runState, setExploreStatus, setRunStatus, startTreeRun, treeList } from "./exploration.js";
 import { addSubclass, analysisState, mergeClasses, moveClass, moveInstance, renameClass, setAnalysisStatus, signalsText, startAnalysisRun } from "./analysis.js";
 
@@ -120,10 +120,22 @@ sit under event.`,
     },
   );
 
+  // December (coordinator's call, not a ruling): only the discovery agent (phase "tree") may give a class a home, and
+  // only where the people's outline says who sees that branch; every other caller's home is worked out as before
+  const homeWords = orchestrator && identity.role.phase === "tree" && positionMap ? homeChoices(positionMap) : null;
+  const homeArg = z.string().min(1).max(120).optional();
   if (orchestrator) {
     server.tool(
       "create_class",
-      `Create a class: under one or more parents (class names), with the evidence it rests on (tables as system:table, row keys as
+      homeWords
+        ? `Create a class: under one or more parents (class names), with the evidence it rests on (tables as system:table, row keys as
+system:table:row, note ids, or a note). Its home says who sees the class, its subclasses and its members. Give home only where the
+people's outline says who may see this kind of thing (for example "supervisors and above", "management only"): name the position
+it says, one of: ${homeWords}. A class is never seen by more people than its parent. Where the outline says nothing, leave home out:
+the class is then seen where its parents and its evidence are. For a class with a table, say whether its rows become instance nodes
+(lasting individuals do; transactional rows stay in the source). Only a class under commitment has stages. A name is taken once in
+the organization; a class a person retired or renamed can't be made again.`
+        : `Create a class: under one or more parents (class names), with the evidence it rests on (tables as system:table, row keys as
 system:table:row, note ids, or a note). You don't choose its home: it is worked out from the evidence and its parents. For a class
 with a table, say whether its rows become instance nodes (lasting individuals do; transactional rows stay in the source). Only a
 class under commitment has stages. A name is taken once in the organization; a class a person retired or renamed can't be made again.`,
@@ -135,12 +147,13 @@ class under commitment has stages. A name is taken once in the organization; a c
         record_table: z.string().max(200).optional(),
         rows_are_nodes: z.boolean().optional(),
         stages: z.array(z.string().min(1).max(60)).max(30).optional(),
+        ...(homeWords ? { home: homeArg } : {}),
       },
-      async (args) => text({ class: await show(await createClass(args, await writer()), ALL) }),
+      async ({ home, ...args }) => text({ class: await show(await createClass(homeWords ? { ...args, home } : args, await writer()), ALL) }),
     );
     server.tool(
       "update_class",
-      `Change a class you made: add parents or evidence, or set its description, record table, stages or whether its rows become nodes.
+      `Change a class you made: add parents or evidence, or set its description, record table, stages or whether its rows become nodes${homeWords ? ", or its home where the people's outline says who may see it (as create_class)" : ""}.
 What a person corrected stays as they set it, and a retired class can't be changed.`,
       {
         name: z.string().min(1).max(80),
@@ -150,9 +163,10 @@ What a person corrected stays as they set it, and a retired class can't be chang
         record_table: z.string().max(200).nullable().optional(),
         rows_are_nodes: z.boolean().optional(),
         stages: z.array(z.string().min(1).max(60)).max(30).optional(),
+        ...(homeWords ? { home: homeArg } : {}),
       },
-      async ({ name, ...patch }) => {
-        const r = await updateClass(name, patch, await writer());
+      async ({ name, home, ...patch }) => {
+        const r = await updateClass(name, homeWords ? { ...patch, home } : patch, await writer());
         return text({ class: await show(r.class, ALL), homes_moved: r.moved.length });
       },
     );
@@ -177,7 +191,9 @@ the relation is seen where the record that states it is (source: its id), else w
       async (args) => {
         if (explorer) {
           const c = await ownClass(args.class);
-          return text(await relateInstance({ ...args, class: c.key }, await readAs(args), await writer(), { home: c.home }));
+          // December (coordinator's call): explored instances sit at their class's home, unchecked and not floored by
+          // what the explorer read (its list of the tree names every class's home)
+          return text(await relateInstance({ ...args, class: c.key }, await readAs(args), await writer(), { home: c.home, exact: true }));
         }
         return text(await relateInstance(args, await readAs(args), await writer()));
       },
@@ -344,7 +360,7 @@ export function registerClassRoutes(app) {
     const identity = admin(req, res);
     if (!identity) return;
     void correctClass(String(req.params.name ?? ""), req.body ?? {}, identity.user)
-      .then(async (r) => ({ class: await show(r.class, ALL), correction: r.correction, homes_moved: r.moved }))
+      .then(async (r) => ({ class: await show(r.class, ALL), correction: r.correction, homes_moved: r.moved, ...(r.moved.change ? { following: r.moved.change } : {}) }))
       .then((r) => res.json(r), (e) => httpError(res, e));
   });
   /**
@@ -415,6 +431,11 @@ export function registerClassRoutes(app) {
   /** December: the class tree as an indented list, with instance counts (for the admin's panel) */
   app.get("/api/classes/tree", (req, res) => {
     if (!admin(req, res)) return;
-    void treeList().then((classes) => res.json({ classes }), (e) => httpError(res, e));
+    // December: the homes a class may be given (for the admin's control) and the latest home moves with what followed
+    void (async () => {
+      const { classHomeChanges } = await import("./tightening.js");
+      const ids = positionMap ? [EVERYONE, ...Object.keys(positionMap.positions)] : [];
+      return { classes: await treeList(), homes: ids.map((id) => ({ id, name: homeName(positionMap, id) })), home_changes: await classHomeChanges(5) };
+    })().then((r) => res.json(r), (e) => httpError(res, e));
   });
 }

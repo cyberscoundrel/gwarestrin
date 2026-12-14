@@ -227,7 +227,8 @@ export async function relateInstance(args, scope, actor, opts = {}) {
     if ((await unseenRefs(args.notes ?? [], scope)).length) throw bad("notes", "you cite a record you can't see: an instance is made only from what you can read");
     const ctx = await evidenceContext((args.notes ?? []).map((ref) => ({ kind: "notes", ref })), scope);
     const base = instanceHome({ key, notes: args.notes ?? [], home: opts.home ?? null, writer: await writerHome(identity) }, ctx);
-    const home = identity ? await writeFloor(identity, base, { given: Boolean(opts.home) }) : base;
+    // `opts.exact` (December, an explorer): at the given home exactly, not floored by what the writer read
+    const home = identity && !(opts.exact && opts.home) ? await writeFloor(identity, base, { given: Boolean(opts.home) }) : base;
     node = await makeNode({ key, name: args.name, home, run: actor.run, by: actor.user });
     created = true;
   }

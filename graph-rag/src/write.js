@@ -73,14 +73,15 @@ export function decideWrite(identity, { kind, lives } = {}, ctx = {}) {
 }
 
 /** `home` is already resolved by the caller (resolveWriteHome); undefined = unscoped */
-export async function upsertEntities({ entities, home, floor, regrade_floor, written_at, from_worker, written_by, decided }) {
+export async function upsertEntities({ entities, home, floor, regrade_floor, written_at, from_worker, written_by, decided, check_everyone = false }) {
   if (!Array.isArray(entities) || entities.length === 0) throw new Error("entities[] required");
   if (entities.length > 64) throw new Error("max 64 entities per call");
   // dates in the content ("next Friday") mean the day it was written, not approved
   const writtenAt = Number.isFinite(Date.parse(written_at)) ? Date.parse(written_at) : Date.now();
   // scoped: `home` is the origin; grading decides where each entity is seen from
   // `decided`: placed already by the caller (a document's entry, ingest.js), not graded twice
-  const graded = decided ?? (home === undefined || !positionMap ? null : await placeEntities(entities, home, floor ?? home, writtenAt));
+  // `check_everyone` (December, an explored note): a write at Everyone is checked too (floor.js placeEntities)
+  const graded = decided ?? (home === undefined || !positionMap ? null : await placeEntities(entities, home, floor ?? home, writtenAt, { everyone: check_everyone }));
   // a worker's update (direct, or a proposal someone approved) never hides an entry from the people
   // who see it: its text is mostly the worker's own reading. Hiding it is a set_home, said on purpose
   const placements = graded?.map((p) => (from_worker && p?.restricted ? { ...p, home: p.restricted.from, note: heldNote(p.restricted.from, p.restricted.reason), restricted: undefined } : p));

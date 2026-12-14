@@ -16,6 +16,7 @@
 //   BriefLog (document)    every brief as sent to a worker, for the leak gate (docs/build/integrate.md, 2.6)
 //   DiscoveryRun (document) a discovery run and the tables it examined (classes.js, R9)
 //   ExploreJob (document) December: one class's exploration in a discovery run (exploration.js)
+//   ClassHomeChange (document) December: classes whose home moved; their instances and explored notes follow (tightening.js)
 //   AnalysisRun, ClassChange (document) December: a class analysis run and each change it made (analysis.js)
 //
 // Gone (R2, R3, R9): CLAIMS, SourceRef, REFERS_TO, AuditEvent, WROTE, CommitmentClass.
@@ -208,6 +209,12 @@ export const TYPES = {
     doc: "December: one class's exploration in a discovery run (exploration.js): pending | running | done | failed",
     properties: { id: "STRING", run: "STRING", class: "STRING", name: "STRING", status: "STRING", created_at: "STRING", started_at: "STRING", finished_at: "STRING", summary: "STRING" },
     indexes: [{ properties: ["id"], unique: true }, { properties: ["run"], unique: false }],
+  },
+  ClassHomeChange: {
+    kind: "document",
+    doc: "December: classes whose home moved (classes.js settleHomes), pending until their instances and explored notes have followed (tightening.js)",
+    properties: { id: "STRING", changed_at: "STRING", changed_by: "STRING", moves: "STRING", rehome_status: "STRING", rehome_moved: "STRING", rehome_done_at: "STRING" },
+    indexes: [{ properties: ["id"], unique: true }],
   },
   AnalysisRun: {
     kind: "document",

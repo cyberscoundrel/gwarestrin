@@ -185,7 +185,7 @@ export async function gradeBatch(_origin, entities) {
  * checked the same way here, sections or not (the restrict-only side). Nothing at the root or for everyone
  * is checked: nothing is above it to restrict to.
  */
-export async function placeEntities(entities, origin, floor) {
+export async function placeEntities(entities, origin, floor, _writtenAt, { everyone = false } = {}) {
   const existing = await Promise.all(
     entities.map((e) =>
       adbQuery(`SELECT _home, _ungraded FROM ${ENTITY_LABEL} WHERE name = :name AND _origin = :origin LIMIT 1`, { name: e.name, origin }).then((rows) =>
@@ -194,7 +194,9 @@ export async function placeEntities(entities, origin, floor) {
     ),
   );
   const at = (i) => existing[i]?.home;
-  if (origin === EVERYONE || origin === positionMap.root) {
+  // December: `everyone` (an explored note at a class homed at Everyone) is checked like any origin below the root;
+  // every other write at Everyone stays unchecked, as before
+  if ((origin === EVERYONE && !everyone) || origin === positionMap.root) {
     const note = origin === EVERYONE ? "for everyone" : "at the root: nothing above it to restrict to";
     return entities.map((_, i) => ({ ...applyFloor(positionMap, { home: at(i) ?? origin, note }, origin, floor), graded: true }));
   }
@@ -253,8 +255,9 @@ export async function regradeTick() {
     } catch {
       /* unreadable: nothing to check from */
     }
-    // its origin is gone from the tree: it stays where it waits (no lower home to return to)
-    if (!w || !positionMap.positions[w.origin]) {
+    // its origin is gone from the tree: it stays where it waits (no lower home to return to). Everyone is an origin
+    // only an explored note has (December), and it never leaves the tree
+    if (!w || (w.origin !== EVERYONE && !positionMap.positions[w.origin])) {
       await adbCommand(`UPDATE ${rid} SET _ungraded = null`);
       continue;
     }

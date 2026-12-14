@@ -320,6 +320,10 @@ export function treeBrief({ run, outline = "" }) {
     "You have tools to read the organization's data sources: graph-rag_describe_source (with no table it lists every source's tables) and graph-rag_find_rows. They only read. Explore them for as long as you need, then come up with the class structure. Use your own judgement about what deserves to be a class.",
     "",
     "Make each class with graph-rag_create_class: its parents, one line saying what its members are, and the evidence it rests on (the tables you read, or, for a kind only the outline names, a note quoting the outline). When a data source holds its members, give that table as its record_table, and set rows_are_nodes to say whether its members belong in the graph itself (the outline's direction where it gives one, else your judgement) or stay in the source. Record the tables you looked at with graph-rag_record_examined. When you are done, answer with the tree in a few lines.",
+    // December (coordinator's call): who sees a branch comes from the outline's own words, never from a table
+    ...(text
+      ? ["", "Where the outline says who may see a kind of thing, give the class for it the home the outline names (create_class's home: a position, or Everyone); its subclasses and members are then seen only there and above. Where the outline says nothing about who may see something, leave home out."]
+      : []),
   ].join("\n");
 }
 

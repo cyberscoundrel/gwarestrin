@@ -14,7 +14,7 @@
 //                                          -> admin-only (the root) until it is checked (R11.11)
 //
 // The pure parts (checkRequest, checkVerdict) are tested in test/check.test.js; checkEntities makes the calls.
-import { ancestors, commonAncestor } from "./positions.js";
+import { ancestors, commonAncestor, EVERYONE } from "./positions.js";
 import { askDecisionModel } from "./decisions.js";
 
 export const CONFIDENCE_MIN = 0.6;
@@ -29,8 +29,12 @@ export const PIECE_OVERLAP = 400;
 /** the root, as the check's "admin-only" (NEEDS A RULING: R11.11 says admin-only; the root position is read as that) */
 export const adminOnly = (map) => map.root;
 
-/** one level higher than `home` (the root stays the root) */
-export const oneUp = (map, home) => map.positions[home]?.parent ?? home;
+/**
+ * one level higher than `home` (the root stays the root). December, builder's default: from Everyone, which sits below
+ * every position and has no one position above it, one level higher is the root (admins only): the only home that is
+ * above Everyone on every branch.
+ */
+export const oneUp = (map, home) => (home === EVERYONE ? map.root : (map.positions[home]?.parent ?? home));
 
 /** the stricter of two homes on one line through the origin (the one fewer people see) */
 const stricter = (map, a, b) => (ancestors(map, a).includes(b) ? b : a);
@@ -51,6 +55,8 @@ export function checkRequest(map, origin, entity, topics, text = textOf(entity))
   const up = levels(map, origin);
   const byLabel = new Map(up.map((id, i) => [`P${i + 1}`, id]));
   const describe = (id) => {
+    // December: an explored note starts at its class's home, which may be Everyone (checkEntities' `everyone`)
+    if (id === EVERYONE) return "Everyone (everyone in the organization, whatever their position)";
     const p = map.positions[id];
     // the root's own description reads as "everyone" to a model; in this tree only the top sees it
     const what = p.parent === null ? "the top of the organization only: its owners and leadership" : p.description;
@@ -62,7 +68,7 @@ export function checkRequest(map, origin, entity, topics, text = textOf(entity))
   return {
     state: {
       entry: text,
-      positions: up.map((id, i) => `P${i + 1}: ${describe(id)}${i === 0 ? " (the writer's own position)" : ""}`).join("\n"),
+      positions: up.map((id, i) => `P${i + 1}: ${describe(id)}${i === 0 ? (id === EVERYONE ? " (where it is written now)" : " (the writer's own position)") : ""}`).join("\n"),
     },
     questions: {
       category: { type: "choice", instructions: "Which restricted category is the text in `entry` about, if any?", criteria },
