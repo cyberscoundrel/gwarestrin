@@ -85,6 +85,34 @@ export type DependencyHealth = { ok: true; at?: string | null } | { ok: false; s
 export type LoopHealth = { ok: true; at?: string | null } | { ok: false; since: string; failures: number; error: string };
 
 /** the graph worker pool: agent threads, one per queue entry (see graph-rag/src/pool.js) */
+/** December: a discovery run (one agent builds the class tree) and its exploration (one agent per class) */
+export interface DiscoveryView {
+  run: string | null;
+  status?: "pending" | "running" | "done" | "failed" | null;
+  phase?: "tree" | "explore" | null;
+  started_at?: string | null;
+  finished_at?: string | null;
+  outline?: string;
+  summary?: string | null;
+  /** every class in the tree, and those this run made */
+  classes?: number;
+  made?: number;
+  explore?: Array<{ class: string; name: string; status: "pending" | "running" | "done" | "failed"; started_at: string | null; finished_at: string | null; summary: string | null; instances: number; notes: number }>;
+  /** what this workspace's pool is running now */
+  here?: { discovering: string | null; exploring: string | null } | null;
+}
+export interface ClassLine {
+  depth: number;
+  name: string;
+  description: string | null;
+  home: string | null;
+  record_table: string | null;
+  rows_are_nodes: boolean;
+  mirror: boolean;
+  instances: number;
+  again?: boolean;
+}
+
 export interface PoolSettings {
   poolSize: number;
   sortFirst: boolean;
@@ -444,6 +472,22 @@ export const api = {
   /** start a survey of a tool connection: a task thread maps it, seeds its records and relates them */
   async startSurvey(connection: string, focus: string, audience: "everyone" | "admin" = "everyone"): Promise<{ task: string; job: string }> {
     return json(await fetch("/api/graph-worker/survey", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ connection, focus, audience }) }));
+  },
+  /** December: the latest discovery run and its exploration (the organization's root only; null elsewhere) */
+  async discovery(): Promise<DiscoveryView | null> {
+    const r = await fetch("/api/graph-worker/discovery");
+    return r.ok ? json(r) : null;
+  },
+  async startDiscovery(outline: string): Promise<{ run: string }> {
+    return json(await fetch("/api/graph-worker/discovery", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ outline }) }));
+  },
+  async startExploration(run?: string): Promise<{ run: string; classes: number }> {
+    return json(await fetch("/api/graph-worker/exploration", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(run ? { run } : {}) }));
+  },
+  /** the class tree as an indented list, with instance counts */
+  async classTree(): Promise<ClassLine[]> {
+    const r = await fetch("/api/graph-worker/classes");
+    return r.ok ? ((await r.json()) as { classes: ClassLine[] }).classes : [];
   },
   async workerHandlers(): Promise<WorkerHandler[]> {
     return (await json<{ handlers: WorkerHandler[] }>(await fetch("/api/graph-worker/handlers"))).handlers;

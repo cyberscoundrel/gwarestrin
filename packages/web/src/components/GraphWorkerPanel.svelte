@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { Network, TriangleAlert } from "lucide";
-  import { api, type DependencyHealth, type GraphWorkerView, type LoopHealth, type PoolSettings, type WorkerHandler, type WorkerProposal, type WorkerQuestion, type WorkerThread } from "../lib/api.js";
+  import { api, type ClassLine, type DependencyHealth, type DiscoveryView, type GraphWorkerView, type LoopHealth, type PoolSettings, type WorkerHandler, type WorkerProposal, type WorkerQuestion, type WorkerThread } from "../lib/api.js";
   import { store } from "../lib/stores.svelte.js";
   import Dialog from "./Dialog.svelte";
   import Icon from "./Icon.svelte";
@@ -50,6 +50,43 @@
   }
   let actionError = $state("");
 
+  // December: discovery (one agent builds the class tree from the outline) and exploration (one agent per class)
+  let discovery = $state<DiscoveryView | null>(null);
+  let tree = $state<ClassLine[]>([]);
+  let outline = $state("");
+  let discoveryMsg = $state("");
+  const discoveryBusy = $derived(!!discovery?.here?.discovering || !!discovery?.here?.exploring);
+  const explored = $derived((discovery?.explore ?? []).filter((j) => j.status === "done").length);
+  async function loadDiscovery(): Promise<void> {
+    [discovery, tree] = await Promise.all([api.discovery().catch(() => null), api.classTree().catch(() => [])]);
+  }
+  async function startDiscovery(): Promise<void> {
+    busy = "discovery";
+    discoveryMsg = "";
+    try {
+      const r = await api.startDiscovery(outline.trim());
+      discoveryMsg = `Discovery run ${r.run} started: one agent builds the class tree; exploration follows when it is done.`;
+      await loadDiscovery();
+    } catch (e) {
+      discoveryMsg = e instanceof Error ? e.message : String(e);
+    } finally {
+      busy = null;
+    }
+  }
+  async function startExploration(): Promise<void> {
+    busy = "exploration";
+    discoveryMsg = "";
+    try {
+      const r = await api.startExploration(discovery?.run ?? undefined);
+      discoveryMsg = `Exploring ${r.classes} class${r.classes === 1 ? "" : "es"} of run ${r.run}, as many at once as the pool allows.`;
+      await loadDiscovery();
+    } catch (e) {
+      discoveryMsg = e instanceof Error ? e.message : String(e);
+    } finally {
+      busy = null;
+    }
+  }
+
   async function load(): Promise<void> {
     loadError = "";
     try {
@@ -61,6 +98,7 @@
       status = w;
       draft = w.pool ? { ...w.pool } : null;
       [threads, questions, proposals, handlers, passes] = await Promise.all([api.workerThreads(), api.workerQuestions(), api.workerProposals(), api.workerHandlers().catch(() => []), api.connectPasses().catch(() => [])]);
+      await loadDiscovery();
     } catch (e) {
       loadError = e instanceof Error ? e.message : String(e);
     }
@@ -77,6 +115,7 @@
       // the saved settings stay what the form compares against until the admin saves
       if (w) status = { ...w, ...(status?.pool ? { pool: status.pool } : {}) };
       [threads, questions, proposals, handlers, passes] = await Promise.all([api.workerThreads(), api.workerQuestions(), api.workerProposals(), api.workerHandlers().catch(() => []), api.connectPasses().catch(() => [])]);
+      await loadDiscovery();
     } catch {
       /* the next refresh tries again */
     }
@@ -324,6 +363,56 @@
             </div>
           </section>
         {/if}
+
+        <section class="grid gap-2" aria-label="discovery and exploration">
+          <h4 class="m-0 text-xs font-medium text-dim">Discovery and exploration</h4>
+          <span class="text-xs text-faint">Discovery: one agent reads the connected systems and builds the class tree under the roots (agent, commitment, event, resource) from your outline. Exploration then gives each class an agent of its own, which brings its members into the graph only where they are a small, lasting set worth having there; the rest stay in the source. Both only read the systems.</span>
+          <textarea class="input min-h-24 text-xs" maxlength="8000" aria-label="outline" placeholder={"Your rough outline of the organization (optional), e.g.\nWho we deal with (agents): the people and companies we work with. In the graph from the start.\nWhat has been promised (commitments): the work and orders we owe or are owed. Leave these in our systems."} bind:value={outline}></textarea>
+          <div class="flex flex-wrap items-center gap-2">
+            <button class="btn btn-primary btn-sm" disabled={busy !== null || discoveryBusy} onclick={() => void startDiscovery()}>{busy === "discovery" ? "Starting…" : "Start discovery"}</button>
+            <button class="btn btn-ghost btn-sm" disabled={busy !== null || discoveryBusy || !discovery?.run} onclick={() => void startExploration()}>{busy === "exploration" ? "Starting…" : "Explore classes"}</button>
+            {#if discoveryMsg}<span class="text-xs text-dim" role="status">{discoveryMsg}</span>{/if}
+          </div>
+          {#if discovery?.run}
+            <div class="grid gap-1 rounded-md border border-edge bg-bg px-3 py-2 text-xs">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-fg">{discovery.run}</span>
+                <span class={discovery.status === "failed" ? "text-err" : "text-dim"}>discovery {discovery.here?.discovering === discovery.run ? "running" : (discovery.status ?? "?")}</span>
+                <span class="text-dim">{discovery.classes ?? 0} classes ({discovery.made ?? 0} made by this run)</span>
+                {#if discovery.explore?.length}<span class="text-dim">explored {explored} of {discovery.explore.length}{discovery.here?.exploring === discovery.run ? " (running)" : ""}</span>{/if}
+                {#if discovery.started_at}<span class="text-faint">{when(discovery.started_at)}</span>{/if}
+              </div>
+              {#if discovery.summary}<details class="text-faint"><summary class="cursor-pointer">The discovery agent's answer</summary><p class="m-0 mt-1 whitespace-pre-wrap">{discovery.summary}</p></details>{/if}
+              {#if discovery.explore?.length}
+                <table class="mt-1 w-full text-left">
+                  <thead><tr class="text-faint"><th class="font-normal">Class</th><th class="font-normal">Exploration</th><th class="font-normal">Instances</th><th class="font-normal">Notes</th></tr></thead>
+                  <tbody>
+                    {#each discovery.explore as j (j.class)}
+                      <tr title={j.summary ?? ""}>
+                        <td class="text-fg">{j.name}</td>
+                        <td class={j.status === "failed" ? "text-err" : j.status === "done" ? "text-dim" : "text-faint"}>{j.status}</td>
+                        <td class="text-dim">{j.instances}</td>
+                        <td class="text-dim">{j.notes}</td>
+                      </tr>
+                    {/each}
+                  </tbody>
+                </table>
+              {/if}
+            </div>
+          {/if}
+          {#if tree.length}
+            <details>
+              <summary class="cursor-pointer text-xs text-dim">The class tree ({tree.filter((c) => !c.again).length} classes)</summary>
+              <ul class="m-0 mt-1 grid list-none gap-0.5 p-0 font-mono text-xs" aria-label="class tree">
+                {#each tree as c, i (i)}
+                  <li style="padding-left: {c.depth * 1.25}rem" class={c.mirror ? "text-faint" : "text-fg"} title={c.description ?? ""}>
+                    {c.name}{#if c.again}<span class="text-faint"> (also under another parent)</span>{:else}<span class="text-faint">{c.instances ? ` · ${c.instances} instance${c.instances === 1 ? "" : "s"}` : ""}{c.record_table ? ` · ${c.record_table}` : ""}{c.record_table && !c.rows_are_nodes ? " (stays in the source)" : ""}{c.mirror ? " · a position" : ""}</span>{/if}
+                  </li>
+                {/each}
+              </ul>
+            </details>
+          {/if}
+        </section>
 
         <section class="grid gap-2">
           <h4 class="m-0 text-xs font-medium text-dim">Survey a connection</h4>
