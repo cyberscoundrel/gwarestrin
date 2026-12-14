@@ -128,13 +128,33 @@ export interface AnalysisView {
 export interface ClassLine {
   depth: number;
   name: string;
+  /** December: the class's key, its home's id, who set its home (a person, the outline; else evidence and parents), and whether it can be moved */
+  key?: string;
   description: string | null;
   home: string | null;
+  home_id?: string | null;
+  home_set_by?: "person" | "outline";
+  fixed?: boolean;
   record_table: string | null;
   rows_are_nodes: boolean;
   mirror: boolean;
   instances: number;
   again?: boolean;
+}
+/** December: a home a class may be given (a position, or Everyone) */
+export interface HomeChoice {
+  id: string;
+  name: string;
+}
+/** December: one admin move of class homes and what followed it (graph-rag's re-homing loop) */
+export interface ClassHomeChange {
+  id: string;
+  at: string;
+  by: string;
+  status: string;
+  done_at: string | null;
+  moves: Array<{ class: string; from: string; to: string }>;
+  followed: { instances: number; notes: number; instances_kept: number; notes_kept: number; notes_left: number } | null;
 }
 
 export interface PoolSettings {
@@ -518,8 +538,18 @@ export const api = {
   },
   /** the class tree as an indented list, with instance counts */
   async classTree(): Promise<ClassLine[]> {
+    return (await api.classTreeView()).classes;
+  },
+  /** December: the class tree with the homes a class may take and the latest home moves (empty when not the root) */
+  async classTreeView(): Promise<{ classes: ClassLine[]; homes: HomeChoice[]; home_changes: ClassHomeChange[] }> {
     const r = await fetch("/api/graph-worker/classes");
-    return r.ok ? ((await r.json()) as { classes: ClassLine[] }).classes : [];
+    if (!r.ok) return { classes: [], homes: [], home_changes: [] };
+    const b = (await r.json()) as { classes?: ClassLine[]; homes?: HomeChoice[]; home_changes?: ClassHomeChange[] };
+    return { classes: b.classes ?? [], homes: b.homes ?? [], home_changes: b.home_changes ?? [] };
+  },
+  /** December: an admin moves one class's home; its subclasses, instances and explored notes follow, except those set higher */
+  async setClassHome(cls: string, home: string, reason?: string): Promise<{ homes_moved: Array<{ class: string; from: string; to: string }>; following?: string }> {
+    return json(await fetch(`/api/graph-worker/classes/${encodeURIComponent(cls)}/home`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ home, ...(reason ? { reason } : {}) }) }));
   },
   async workerHandlers(): Promise<WorkerHandler[]> {
     return (await json<{ handlers: WorkerHandler[] }>(await fetch("/api/graph-worker/handlers"))).handlers;

@@ -161,6 +161,16 @@ export async function registerKnowledgeRoutes(app: FastifyInstance, manager: Age
     return reply.code(r.status).send(r.body);
   });
   app.get("/api/graph-worker/classes", async (_req, reply) => proxy(reply, "/api/classes/tree"));
+  // December (coordinator's call, docs/build/december-class-homes.md): an admin moves one class's home (a position's id
+  // or name, or Everyone); its subclasses, instances and explored notes follow in graph-rag, except those set higher.
+  // A person's home correction there: graph-rag lets only a person at the root make it, and refuses lower than a parent
+  app.post("/api/graph-worker/classes/:name/home", async (req, reply) => {
+    const { name } = req.params as { name: string };
+    const { home, reason } = (req.body ?? {}) as { home?: unknown; reason?: unknown };
+    if (typeof home !== "string" || !home.trim() || home.length > 120) return reply.code(400).send({ error: "home: a position's id or name, or everyone" });
+    if (reason !== undefined && (typeof reason !== "string" || reason.length > 600)) return reply.code(400).send({ error: "reason: text, at most 600 characters" });
+    return proxy(reply, `/api/classes/${encodeURIComponent(name)}/corrections`, { method: "POST", body: { kind: "home", value: home.trim(), ...(reason ? { reason } : {}) } });
+  });
   // December: class analysis, its own job: one agent changes the class tree from the graph's signal, each change
   // recorded with its reason; graph-rag lets only a person at the root start it or read its changes
   app.get("/api/graph-worker/analysis", async (req, reply) => {

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { Network, TriangleAlert } from "lucide";
-  import { api, type AnalysisView, type ClassLine, type DependencyHealth, type DiscoveryView, type GraphWorkerView, type LoopHealth, type PoolSettings, type WorkerHandler, type WorkerProposal, type WorkerQuestion, type WorkerThread } from "../lib/api.js";
+  import { api, type AnalysisView, type ClassHomeChange, type ClassLine, type HomeChoice, type DependencyHealth, type DiscoveryView, type GraphWorkerView, type LoopHealth, type PoolSettings, type WorkerHandler, type WorkerProposal, type WorkerQuestion, type WorkerThread } from "../lib/api.js";
   import { store } from "../lib/stores.svelte.js";
   import Dialog from "./Dialog.svelte";
   import Icon from "./Icon.svelte";
@@ -53,6 +53,11 @@
   // December: discovery (one agent builds the class tree from the outline) and exploration (one agent per class)
   let discovery = $state<DiscoveryView | null>(null);
   let tree = $state<ClassLine[]>([]);
+  // December (coordinator's call): who sees a class; an admin moves one class's home and what is under it follows
+  let homes = $state<HomeChoice[]>([]);
+  let homeChanges = $state<ClassHomeChange[]>([]);
+  let homeDraft = $state<Record<string, string>>({});
+  let homeMsg = $state("");
   let outline = $state("");
   let discoveryMsg = $state("");
   const discoveryBusy = $derived(!!discovery?.here?.discovering || !!discovery?.here?.exploring || !!discovery?.here?.analyzing);
@@ -81,8 +86,30 @@
     }
   }
   async function loadDiscovery(): Promise<void> {
-    [discovery, tree] = await Promise.all([api.discovery().catch(() => null), api.classTree().catch(() => [])]);
+    const [d, view] = await Promise.all([api.discovery().catch(() => null), api.classTreeView().catch(() => ({ classes: [], homes: [], home_changes: [] }))]);
+    discovery = d;
+    tree = view.classes;
+    homes = view.homes;
+    homeChanges = view.home_changes;
     await loadAnalysis();
+  }
+  async function setHome(c: ClassLine): Promise<void> {
+    const key = c.key ?? c.name;
+    const to = homeDraft[key];
+    if (!to || to === c.home_id) return;
+    busy = "home";
+    homeMsg = "";
+    try {
+      const r = await api.setClassHome(key, to);
+      const name = homes.find((h) => h.id === to)?.name ?? to;
+      homeMsg = `${c.name} is now seen by ${name}${r.homes_moved.length > 1 ? ` (${r.homes_moved.length - 1} subclass${r.homes_moved.length === 2 ? "" : "es"} moved with it)` : ""}; its instances and explored notes follow, except those already set higher.`;
+      delete homeDraft[key];
+      await loadDiscovery();
+    } catch (e) {
+      homeMsg = e instanceof Error ? e.message : String(e);
+    } finally {
+      busy = null;
+    }
   }
   async function startDiscovery(): Promise<void> {
     busy = "discovery";
@@ -431,10 +458,26 @@
               <ul class="m-0 mt-1 grid list-none gap-0.5 p-0 font-mono text-xs" aria-label="class tree">
                 {#each tree as c, i (i)}
                   <li style="padding-left: {c.depth * 1.25}rem" class={c.mirror ? "text-faint" : "text-fg"} title={c.description ?? ""}>
-                    {c.name}{#if c.again}<span class="text-faint"> (also under another parent)</span>{:else}<span class="text-faint">{c.instances ? ` · ${c.instances} instance${c.instances === 1 ? "" : "s"}` : ""}{c.record_table ? ` · ${c.record_table}` : ""}{c.record_table && !c.rows_are_nodes ? " (stays in the source)" : ""}{c.mirror ? " · a position" : ""}</span>{/if}
+                    {c.name}{#if c.again}<span class="text-faint"> (also under another parent)</span>{:else}<span class="text-faint">{c.instances ? ` · ${c.instances} instance${c.instances === 1 ? "" : "s"}` : ""}{c.record_table ? ` · ${c.record_table}` : ""}{c.record_table && !c.rows_are_nodes ? " (stays in the source)" : ""}{c.mirror ? " · a position" : ""}{c.home ? ` · seen by ${c.home}` : ""}{c.home_set_by === "person" ? " (set by a person)" : c.home_set_by === "outline" ? " (from the outline)" : ""}</span>
+                      {#if !c.fixed && homes.length}
+                        <select class="input ml-2 py-0 text-xs" aria-label="who sees {c.name}" value={homeDraft[c.key ?? c.name] ?? c.home_id ?? ""} onchange={(e) => (homeDraft[c.key ?? c.name] = (e.currentTarget as HTMLSelectElement).value)}>
+                          {#each homes as h (h.id)}<option value={h.id}>{h.name}</option>{/each}
+                        </select>
+                        {#if homeDraft[c.key ?? c.name] && homeDraft[c.key ?? c.name] !== c.home_id}<button class="btn btn-ghost btn-sm" disabled={busy !== null} onclick={() => void setHome(c)}>{busy === "home" ? "Moving…" : "Set"}</button>{/if}
+                      {/if}
+                    {/if}
                   </li>
                 {/each}
               </ul>
+              <span class="text-xs text-faint">Who sees a class: its subclasses, instances and explored notes follow a move, except those already set higher. A class can't be seen by more people than its parent.</span>
+              {#if homeMsg}<span class="block text-xs text-dim" role="status">{homeMsg}</span>{/if}
+              {#if homeChanges.length}
+                <ul class="m-0 mt-1 grid list-none gap-0.5 p-0 text-xs text-faint" aria-label="class home moves">
+                  {#each homeChanges as h (h.id)}
+                    <li>{when(h.at)} {h.by}: {h.moves.map((m) => `${m.class} ${m.from} → ${m.to}`).join(", ")} · {h.status}{h.followed ? ` · ${h.followed.instances} instances and ${h.followed.notes} explored notes followed${h.followed.instances_kept + h.followed.notes_kept ? `, ${h.followed.instances_kept + h.followed.notes_kept} already higher` : ""}${h.followed.notes_left ? `, ${h.followed.notes_left} notes left where they are` : ""}` : ""}</li>
+                  {/each}
+                </ul>
+              {/if}
             </details>
           {/if}
         </section>
