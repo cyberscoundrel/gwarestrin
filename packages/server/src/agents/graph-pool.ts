@@ -663,7 +663,8 @@ export class GraphPool {
     try {
       await this.call(path, { method: "POST", body: { status: "running" } });
       // a fresh conversation each time: one that went wrong (a loop) is not carried into the next try
-      agentId = (await this.manager.createAgent({ name: explorerName(job.name, run), profileId }, { graphRole: { kind: "explorer", run, cls: job.class, title: job.name } })).id;
+      const tries = this.manager.store.list().filter((a) => a.graphRole?.kind === "explorer" && a.graphRole.run === run && a.graphRole.cls === job.class).length;
+      agentId = (await this.manager.createAgent({ name: `${explorerName(job.name, run)}${tries ? ` · ${tries + 1}` : ""}`, profileId }, { graphRole: { kind: "explorer", run, cls: job.class, title: job.name } })).id;
       await this.manager.start(agentId);
       this.starting--;
       started = true;
