@@ -91,7 +91,9 @@ Graph dumps: `.gwnext/stats.sh` (logs/lc-stage2.txt after the 17, lc-stage3.txt 
   raised to the root), CNC 5 twice (same split), Forklift and "Toyota forklift". Parallel workers and the root/Operations
   split both make them.
 - Kept/Held: 24 Kept, 2 Held (diep pay rate: two Diep Nguyen rows in mssql:dbo_Employee, NGDT inactive and NGUD
-  active, the worker asked alice which; and one other), 0 open requests, 0 failures in the worker status.
+  active, the worker asked alice which; Staffing for second shift: no dbo_Employee row for Traernax Lindqvist nor
+  Grazzalt), 2 open questions to alice, 0 open requests, 0 failures in the worker status. After the 4 changes: 29
+  Kept, 2 Held.
 - Sources: graph-rag reads mssql through gwnext-dab-1 (44 MCP POSTs since the reset, from workers'
   describe_source/find_rows). **gwnext-dab-write-1 received no request at all since the reset** (graph-rag's
   DAB_WRITE_URL is empty). Several workers still wrote "no source is connected/readable at this position" in their
@@ -116,3 +118,34 @@ Graph dumps: `.gwnext/stats.sh` (logs/lc-stage2.txt after the 17, lc-stage3.txt 
   the note was linked "settles the open question in" toro rush.
 - **diep cleared (add-05): only linked to the instance Diep.** Not linked to "diep lifting limit", which was not
   changed; the limit and the clearance now stand side by side on Diep.
+
+## Stage 4: the connecting pass (02:03-02:08 UTC)
+
+Nothing to start: the pool runs it once filing has been quiet for 5 minutes (profile: connectPass on, every 1 minute).
+Watched with `GET :3200/api/graph-worker/connect-passes` and the app log line `[graph-pool] connecting pass ...`.
+
+- **A pass opened at 01:38:46, right after the reset**, when the graph was empty: the pool's first tick found filing
+  quiet, the agent's `pass_sections` opened a pass with nothing in it, and it stayed open (by design: "nothing new: the
+  pass stays open"). Its start became the `since` of the next pass.
+- Pass 1 (that open pass) ran 02:03:30-02:06:31: **21 notes visited, 13 connections added**.
+- **Then the pool started a second pass at once over the same 21 notes** (02:06:31-02:08:04, 21 visited, 2 added):
+  its `since` was pass 1's start (01:38:46, before any note was filed), so every note counted again. A finding: a pass
+  that sat open while the graph was empty makes the next pass revisit everything. A third pass opened at 02:08:16
+  (since 02:06:31) with nothing to visit and stays open. Cost of the repeat: about 1.5 minutes of GLM.
+- The 15 connections, judged:
+  - sound (10): "diep lifting limit -- the doctor's clearance lifts this two-week 20-pound lifting limit -- diep
+    cleared" (the link stage 3's worker missed), "toro rush confirmed -- PO 4471 confirmed ahead of BSE delays job
+    3260372's cert'd shipment -- bse certs", "exatron floater date again -- the December 19 due date follows the first
+    250 floaters shipped -- first floaters shipped", "first floaters shipped -- the shipped floaters went to customer
+    -- Exatron", "inspect-2 down -- Lucas reported the INSPECT-2 downtime -- Lucas", "Traernax Lindqvist starts on
+    second shift running CNC 3 / CNC 5" (2), "tomas first week -- Tomas running CNC 3 setups bears on second-shift
+    staffing -- Staffing for second shift", "lucas overtime -- paid at the (now double-time) Saturday rate -- overtime
+    pay rate", "forklift near miss -- two forklift defects the same day, possibly the same machine -- forklift tire
+    leak" (it flags the duplicate instances Forklift / Toyota forklift).
+  - weak (5): "overtime rate -- the double-time rate applies to Lucas's Saturday overtime hours -- lucas overtime"
+    (repeats the one above through the newer note), "diep pay rate -- both confidential new-hire starting rates --
+    Staffing for second shift", "cnc 2 spindle bearing -- reduced speed ... may affect output and scrap -- scrap rate
+    october" (speculative: the scrap note credits fewer setup errors), and pass 2's "bse certs -> commitment",
+    "toro rush -> commitment" (a note tied to a root class).
+  - meaningless: none.
+- Homes: 4 of the 15 at the root (they rest on root notes: Staffing for second shift, tomas first week).
