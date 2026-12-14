@@ -353,6 +353,25 @@ describe("graph worker pool: December discovery and exploration", () => {
     expect(pool.discoveryState()).toEqual({ discovering: null, exploring: null });
   });
 
+  it("an agent caught in a loop (the same call again and again) is stopped and told to carry on differently", async () => {
+    const { manager, prompts, running, aborted } = fakeManager({ settle: "never" });
+    const { call, calls } = fakeDiscoveryGraph({ jobs: 1 });
+    const pool = new GraphPool(manager, call, () => 8);
+    await pool.startExploration();
+    await until(() => running.size === 1 && prompts.length === 1);
+    const ev = [...running.values()][0]!;
+    for (let i = 0; i < 20; i++) ev.emit("event", { type: "tool_execution_start", toolName: "mcp", args: { action: "tool" } });
+    await until(() => prompts.length === 2);
+    expect(aborted()).toBe(1);
+    expect(prompts[1]![1]).toMatch(/same call .*20 times in a row/);
+    // different calls are work, not a loop
+    const ev2 = [...running.values()][0]!;
+    for (let i = 0; i < 30; i++) ev2.emit("event", { type: "tool_execution_start", toolName: "graph-rag_find_rows", args: { offset: i } });
+    await flush();
+    expect(aborted()).toBe(1);
+    expect(calls.some(([p, b]) => p.includes("/explore/") && (b as { status?: string }).status === "failed")).toBe(false);
+  });
+
   it("exploration runs no more agents at once than the pool's size", async () => {
     const { manager, running } = fakeManager({ settle: "never" });
     const { call } = fakeDiscoveryGraph({ poolSize: 2, jobs: 5 });

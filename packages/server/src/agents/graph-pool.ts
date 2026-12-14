@@ -102,6 +102,14 @@ const TREE_CARRY_ON =
   "Your last turn was cut off (the model failed, or the reply was too long) before you finished. Carry on from where you were: graph-rag_list_classes shows the classes you already made.";
 const EXPLORE_CARRY_ON =
   "Your last turn was cut off (the model failed, or the reply was too long) before you finished. Carry on from where you were: graph-rag_search_graph shows the instances you already made; make none twice.";
+/**
+ * A model caught in a loop (the same call with the same arguments, again and again: on gwnext GLM called
+ * `mcp {action:"tool"}` 445 times in one exploration turn) is not doing work: its turn is stopped and it is told to
+ * carry on differently. This watches what it does; it is not a limit on how long or how much it works.
+ */
+const REPEAT_LIMIT = 20;
+const LOOP_CARRY_ON = (call: string) =>
+  `You made the same call (${call.slice(0, 120)}) ${REPEAT_LIMIT} times in a row with the same arguments, and it changes nothing: your turn was stopped. Don't repeat it. Call a graph-rag tool by its name with its arguments (for example graph-rag_find_rows), and carry on with your task from where you were.`;
 /** the discovery agent's and an exploration agent's names in the rail */
 export const discoveryName = (run: string): string => `graph · discovery · ${run.slice(-4)}`;
 export const explorerName = (name: string, run: string): string => `explore · ${name.replace(/\s+/g, " ").trim().slice(0, 40)} · ${run.slice(-4)}`;
@@ -500,13 +508,43 @@ export class GraphPool {
    * DISCOVERY_NUDGES times, in the same conversation. No short limit (DISCOVERY_TURN_MS).
    */
   private async longTurn(agentId: string, message: string, carryOn: string): Promise<{ text: string; ended: string | null }> {
+    let next = message;
     for (let n = 0; ; n++) {
       if (!this.manager.getRunning(agentId)) await this.manager.start(agentId);
-      const settled = this.manager.waitSettled(agentId, DISCOVERY_TURN_MS);
-      settled.catch(() => undefined);
-      await this.manager.promptAgent(agentId, n === 0 ? message : carryOn, DISCOVERY_TURN_MS);
-      await settled;
-      const turn = await this.manager.lastTurn(agentId);
+      // a loop: the same call with the same arguments REPEAT_LIMIT times in a row stops the turn
+      const agent = this.manager.getRunning(agentId) as { on?: (e: string, f: (ev: unknown) => void) => void; off?: (e: string, f: (ev: unknown) => void) => void } | undefined;
+      let last = "";
+      let same = 0;
+      let looped: string | null = null;
+      const onEvent = (raw: unknown) => {
+        const ev = raw as { type?: string; toolName?: string; args?: unknown };
+        if (ev?.type !== "tool_execution_start" || looped) return;
+        const call = `${ev.toolName ?? "?"} ${JSON.stringify(ev.args ?? {})}`;
+        same = call === last ? same + 1 : 1;
+        last = call;
+        if (same >= REPEAT_LIMIT) {
+          looped = call;
+          log.warn(`${this.manager.store.get(agentId)?.name ?? agentId}: the same call ${same} times in a row (${call.slice(0, 100)}): stopped`);
+          void this.manager.abortAgent(agentId).catch(() => undefined);
+        }
+      };
+      agent?.on?.("event", onEvent);
+      let turn: { text: string; ended: string | null };
+      try {
+        const settled = this.manager.waitSettled(agentId, DISCOVERY_TURN_MS);
+        settled.catch(() => undefined);
+        await this.manager.promptAgent(agentId, next, DISCOVERY_TURN_MS);
+        await settled;
+        turn = await this.manager.lastTurn(agentId);
+      } finally {
+        agent?.off?.("event", onEvent);
+      }
+      if (looped) {
+        if (n >= DISCOVERY_NUDGES) return { text: turn.text, ended: `stopped in a loop: the same call ${REPEAT_LIMIT} times in a row (${String(looped).slice(0, 100)})` };
+        next = LOOP_CARRY_ON(looped);
+        continue;
+      }
+      next = carryOn;
       if (!turn.ended || turn.ended === "the turn was stopped" || n >= DISCOVERY_NUDGES) return turn;
       log.warn(`${this.manager.store.get(agentId)?.name ?? agentId}: ${turn.ended}; told to carry on`);
       // the model's connection: give it a moment before carrying on
