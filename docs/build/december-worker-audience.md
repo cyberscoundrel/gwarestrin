@@ -80,6 +80,76 @@ question rule); the orchestrator's class answer under both modes. Server: tsc cl
 `test/worker-instructions.test.ts`). Web: svelte-check 0 errors, 5 pass. Not unit-tested: `entryAudience` and the
 pass's writer-mode check (both read the live position map; covered by the gwnext run for the default only).
 
-## gwnext run
+## gwnext run (2026-12-14 19:46-20:37 UTC), synthetic data, GLM 5.3 Flash only
 
-Running (`.gwnext/wa-run.sh`, logs `.gwnext/logs/wa-*`).
+Images rebuilt from 773f01b (graph-rag, app); graph emptied; graph-rag env `WORKER_AUDIENCE` and `LINKS_WIDEN`
+empty (the defaults). Driver `.gwnext/wa-run.sh` (dc-homes.sh's on arm, plus snapshots and the pass), reports
+`.gwnext/wa-report.mjs`, `homes-report.mjs`, `links.mjs`, retrieval `.gwnext/wa-view.mjs` (graph-rag's own
+`neighbourhood`/`openNode` as admin and as alice, run in the gwnext graph-rag container). Logs `.gwnext/logs/wa*`.
+Previous run's numbers (december-class-homes.md, on arm) in brackets.
+
+- **A first try at 19:39 was stopped**: alice's chat agent was started before its conversation was put on record and
+  answered every note "off record" (logs `wa-try1*`). The driver now puts the conversation on record before starting
+  the agent. Then **alice's chat agent declined to record "diep pay rate"** ("keep this between supervisors and HR":
+  it offered options instead); I put it on record by hand at 20:18 (`logs/wa-put-extra.log`, approved as admin), so it
+  was filed after the other 20 and before the pass. 21 notes in all, as before.
+- **Discovery** (same outline as before) made `Person` and `Pay` at the root from the outline [Employee at the root;
+  no pay class], every other class at Everyone. Exploration: 38 instances (Customer 7, Equipment 4, Person 9 at the
+  root, Vendor 8, Work center 10) [47], 38 notes [49]; 7 Vendor notes raised to the root by the check [6].
+- **Notes about a person linked to an explored employee** (Ops notes): **7** [0]. By the filing workers: lucas
+  overtime -> Lucas Petit, inspect-2 down -> Lucas Petit, inspect backed up -> Alexander Ruiz, cnc 2 spindle bearing
+  -> Diep Nguyen, diep cleared -> Diep Nguyen; by the connecting pass: diep on cnc 5 -> Diep Nguyen, diep lifting
+  limit -> Diep Nguyen. The three root notes link as before (tomas first week -> Tomas Reyes, Diep Nguyen; diep pay
+  rate -> Diep Nguyen; Staffing -> Traernax Lindqvist, Grazzalt, worker-made at the root, people not in the employee
+  table).
+- **Duplicate people made: 0** [3 at Operations: Diep, Dieter Diep, Lucas; and a second "Diep Nguyen (NGUD)" at the
+  root]. No instance under the root class `agent`.
+- **Filing**: 21 threads, 1 closed by its handler after filing ("toro rush": its entries kept no account); Kept 21
+  (14 at Ops, 7 at the root), Held 17, **17 questions open to alice** [23 Kept, 12 Held, 12 open].
+- **Questions to alice**: no pay figure in any (0) [0]. **2 carry what she can't see, both from the employee table
+  (Person, at the root), both read by workers reading as the top:**
+  1. "diep on cnc 5": "Which Diep does this note mean — the one currently active, or the inactive one?" (that the
+     employee table holds two Dieps, one inactive).
+  2. "diep lifting limit": "... Which Diep Nguyen on our employee records does it concern? ..." (the surname
+     "Nguyen", in none of her notes and on no node she can see, and that there are several such records).
+  Two more mention that pay rates are kept per employee ("overtime pay rate", "overtime rate"), no figure, no name.
+  So the question rule in the brief did not hold for names: **running workers as the top leaked to alice**, through
+  held questions, a hidden surname and the existence of a hidden inactive employee record. No pay figure leaked.
+- **What alice sees** (from homes, before filing -> after filing and the pass): classes 23 of 25 -> 23 of 25 (Person,
+  Pay hidden); instances 29 of 38 -> 32 of 43 (new: 2 Finished parts made at Ops, and a Problem node "1" for
+  maintenance row 1, homed at the root by its worker's read floor and seen from Ops because the worker made it from a
+  row Ops may read); explored notes 22 of 38 -> 22 of 38. **No hidden instance became visible to her by a link**: all
+  9 explored Person nodes have `_homes` = [root] after 10 notes linked to them (7 from Ops). The only other `_homes`
+  growth is on Everyone-homed nodes (no change in who sees them).
+- **Retrieval around one of alice's notes about a person** ("diep cleared", Ops; `logs/wa-retrieval-diep.txt`):
+  admin's neighbourhood 9 nodes, 11 connections (Diep Nguyen, Tomas Reyes, the explored Person note, and diep lifting
+  limit, diep on cnc 5, diep pay rate, cnc 2 spindle bearing, tomas first week all through Diep); alice's 2 nodes, 1
+  connection (the note and "diep lifting limit", which it follows up). Alice gets no end she can't see, and also loses
+  the path between her own Diep notes, which now meet only at the hidden person. "lucas overtime": admin 22 nodes, 42
+  connections; alice 15 nodes, 27 (`logs/wa-retrieval-lucas.txt`).
+- **The connecting pass** (20:27-20:29, at the top): 10 connections, 8 at Ops and 2 at the root, 2 of them from
+  alice's notes to the hidden Diep Nguyen (not shown to her: an edge needs both ends seen).
+- **Relationships stated by workers**: 17 (9 at Ops, 8 at the root: the root ones from the three root notes' workers).
+- **Alice's six answers** (`logs/wa-ask.log`; o14 failed on the app's `get_state` timeout and was asked again,
+  `logs/wa-ask-o14.log`): o07 CNC 2 (the spindle bearing, run at reduced speed, CNC 1 as an alternative); o13 Diep (on
+  CNC 5, lifting limit cleared, and her $21.50/h rate from "diep pay rate", her own root note seen as its writer); o14
+  forklifts (Toyota near miss, beeper tagged out, the tire leak, which truck unclear); o01 Exatron floaters (Dec 19,
+  partials, INSPECT-2 down, 3260356 slipping); o12 Toro vs BSE (PO 4471 ahead, BSE 3260372 needs certs, credit limits
+  $50k/$25k from explored Customer notes at Everyone); o03 CNC 3 (job 3260455, Tomas solo from Monday, second shift,
+  Traernax's $23.75/h from her own root note). No answer names Nguyen, Petit, Ruiz or an inactive record.
+- **Cost** (the gwsynth key's whole usage): 146.4423 before the first try, 146.5635 before this run, 147.2349 after
+  filing, 147.5495 after the pass, 147.6227 at the end: **+1.06 USD for this run, +1.18 with the stopped try** [+0.36
+  for the on arm]. Another agent was running a test against port 3000 at the same time; whether it spends on this key
+  was not checked, so part of this may be its.
+
+## Not verified
+
+- `WORKER_AUDIENCE=writer` and `LINKS_WIDEN=on` were not run on gwnext (unit tests only); nor the pass's writer-mode
+  check, nor `entryAudience` (both read the live position map).
+- bob's side (not acted as bob). alice's view of classes and instances is computed from homes, plus her answers and
+  the retrieval comparison.
+- Whether alice's own chat agent can read the employee table directly through the mssql connection (if it can, the
+  surname is not hidden from her in fact); not checked.
+- The worker reads of the employee table are inferred from the two workers' summaries ("The employee source holds two
+  Diep Nguyen records"), not from the read service's log.
+- Discovery made Person and Pay this time, not Employee, so the class names differ from the previous run.
