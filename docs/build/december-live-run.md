@@ -282,3 +282,61 @@ the same machine as a Machine instance. **Sound.** Weighed and declined, each wi
 ("table-copying"), a spare-part purchase-order subclass (one note), a vehicle class (one real thing), moving Shift out
 of the Production floor branch ("speculative"), merging duplicate instances (no tool). It changed something, so it
 was not run a second time. The tree still carries discovery's table-shaped classes (as on gwnext).
+
+## Step 4.6: the six questions (alice, a fresh off-record GLM agent each, 09:12:53-09:15 UTC)
+
+All six answered. Re-sends: 4 of 6 (o07, o13, o14, o01: one "Connection error" on the first model call inside the
+sandbox, re-sent once; as on gwnext). Every agent searched the graph first (search_graph 6, about_thing 1); four
+also read the shop's SQL directly through alice's own `mssql` connection (read_records 8, query 1, others 2).
+- Current values: o01 gives the floater date as December 19 ("supersedes the earlier date"); o13 and o14 say the
+  lifting limit is lifted; o12 says the rush is decided ("toro rush confirmed" settles it). None states a superseded
+  value as holding.
+- Wider facts reached: o07 the bearing, scrap rate and second shift; o01 INSPECT-2, the backlog, the slipping job and
+  the overtime; o12 the BSE job's state and certs from the source, the Exatron date; o03 Tomas, second shift, the new
+  hire, CNC 2's constraint (CNC 3 not found in the source, which has no such work center).
+- What alice saw: o13 quotes the pay rate from "diep pay rate" (alice's own note, which the check left at
+  Operations) and details of a real employee record the pass linked as "the same person"; o03 quotes the new hire's
+  pay rate from alice's own note.
+
+## Checks at the end (09:16 UTC)
+
+- **Models**: every agent made during the run is on local-inference / glm-5.3-flash: 50 in admin's workspace
+  (discovery 2, explorers 24, filing workers 22, analyst 1, connector 1; plus the reused master, liaison, handler
+  moved to GLM) and 7 in alice's (notes agent and six question agents). No agent is running now. litellm served
+  1257 chat and 174 embedding requests between 08:05 and 09:16, all 200; its log names no model per request, so the
+  model per call is shown by the agents' settings and litellm's aliases (glm-5.3-flash, grader = GLM, embed-minilm),
+  not by the log. The other aliases (ds-flash, the Qwen) were not chosen by any agent; the direct `openrouter`
+  provider was used by none.
+- **Audience check**: 21 sections checked under ZDR, 21 answered, 0 fell back to the root; graph-rag logged no
+  failure of the decisions, grader or embedding calls.
+- **Sources**: no write service exists in the application (no `dab-write` container); graph-rag's write address
+  is empty.
+- **Spend** (the shared key): 144.2331 USD before step 4, 145.4122 at the end: **+1.18 USD** (includes the gwnext
+  proof, a few cents).
+- The application: 39 containers, the same names; app, gw-alice, gw-bob, litellm healthy; graph-rag and provisioner
+  running; 0 restarts; gw-test untouched; health 200; the old database identical (59 types, 10733 records);
+  `~/gwarestrin` on 2861ca1, tenants.yml unchanged, untracked files kept. Pool on (4, master on); the test's data
+  stays in `gwarestrin_dec` for the user to keep or wipe. gwnext left running.
+
+## Worth a person's attention
+
+1. The synthetic notes coincide with the database the application reads: the people (two employee rows with the
+   synthetic employee's name, one of them carrying the same hourly rate as the synthetic pay note), a customer and a
+   job number exist there. The pass linked synthetic instances to real rows as "the same". Whether this database
+   is the shop's real data or a copy the synthetic set was built from was not established here.
+2. Filing workers at Operations read pay columns of the employee table (DAB_READ_HOME=everyone) and quoted real rates
+   in questions to alice. alice's own chat agents read the same SQL directly anyway.
+3. Exploration copied the whole vendor (372), material (198) and customer (141) lists into the graph at Everyone.
+4. The check let alice's position see the pay-rate note that asks to be kept between supervisors and HR.
+5. GLM loops: the guard stopped discovery try 1 and two filing threads; one explorer (Contact) ran away in a way the
+   guard cannot see (a different key each call) and was stopped by hand.
+6. The first connecting pass waits up to the profile's interval (an hour) after a try on the empty graph.
+
+## Not verified
+
+- Who sees what from bob's side (not acted as bob).
+- The model of each litellm call from litellm itself (its log has no model names); shown by agent settings instead.
+- That OpenRouter served every GLM and Jev call from a ZDR endpoint: proven by the routing preference (a request
+  that cannot be served under ZDR fails), and the endpoints seen in the one-word checks are on OpenRouter's ZDR list;
+  per-call provider records were not read.
+- Analysis was not run twice (run 1 made a change).
