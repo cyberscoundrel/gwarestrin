@@ -52,15 +52,62 @@ What exists that this work reuses: the `home` correction and `settleHomes` (clas
 its `raise` (instances seen from, homes left, titles following, restart-safe pending rows), `placeEntities` and the
 check, `assertTableReadable` unchanged.
 
-## Plan (coordinator's call unless marked)
+## What was built (commits 6563cf7 graph-rag, b5713eb app)
 
-1. Discovery agent may give a class a home where the outline says who sees a branch (`create_class` gets `home`).
-2. Unsaid classes: today's rule (evidence, made no wider than any parent).
-3. Lower than a parent: refused.
-4. An admin's home change: the existing `home` correction, with instances and explored notes following through the
-   re-homing loop.
-5. Explored notes through the check, with a switch back.
+The coordinator's call throughout, not a ruling; "builder's default" marks a gap I filled.
 
-## Progress
+1. **A class's home from the outline** (graph-rag `routes-classes.js`, `classes.js`, `model/classes.js`, `discovery.js`).
+   `create_class` and `update_class` take an optional `home` **only for the discovery agent** (token phase `tree`); the
+   filing orchestrator, the analyst and the explorers keep "You don't choose its home" (builder's default: the brief
+   said the discovery agent sets it). The tool's description lists the homes in words (Everyone; each position with
+   its parent; the root as "top of the organization (admins only)"); `homeNamed` takes a position's name (any case),
+   its id, Everyone or the root's shown name. The tree brief, when there is an outline, adds one sentence: give a
+   class the home the outline names where it says who may see something, else leave home out. The class stores
+   `_home_from = 'outline'`, `_home_own = <id>`; `ownHome` reads it below a person's correction and above evidence.
+2. **Nothing said**: today's rule unchanged (evidence, made no wider than any parent), so under a restricted parent a
+   class sits with its parent, and a top-level class gets its connection's home. An outline that says nothing gives
+   the old homes (checked on gwnext, below).
+3. **Higher than the parent: taken. Lower or beside: refused** with the parent named (builder's default, as the
+   coordinator proposed), for the agent's home and for a person's home correction alike (before, a person's
+   correction lower than a parent was clamped silently).
+4. **An admin changes one class's home**: the existing `POST /api/classes/:name/corrections {kind:"home"}` (a
+   position's name or id now accepted). `settleHomes` (used by every class move: corrections, the discovery agent's
+   update, the analysis) now records a `ClassHomeChange` row, pending, and the existing re-homing loop
+   (`tightening.js settleTightening`, every 10 s and at once) works it through after the class-map changes, with the
+   same `raise` (instances seen from, homes left, document titles following):
+   - up (stricter): every instance of each moved class goes to the stricter of where it is and the new home; its
+     explored notes likewise; one already higher stays; a note a person placed since stays. Instances keep being seen
+     from the homes of sections about them (filed notes are not the class's to move).
+   - down (wider): an instance exactly at the old home goes with the class; **explored notes stay where they are**
+     (builder's default: they were checked, or left unchecked at the root, from where they are; widening them would
+     show unchecked text to more people). Counted as `notes_left`.
+   - subclasses follow through `treeHomes` (strictest wins); one with its own higher home stays.
+   - App: `POST /api/graph-worker/classes/:name/home {home, reason?}` (packages/server/src/http/knowledge.ts) passes a
+     person's home correction with the workspace's own token; graph-rag lets only a person at the root make it. The
+     class tree in GraphWorkerPanel.svelte shows "seen by ..." per class (and "from the outline" / "set by a person"),
+     a home select and Set for every class but the roots, decision/action and position mirrors, and the last five
+     home moves with what followed. `/api/classes/tree` gives `key`, `home_id`, `home_set_by`, `fixed`, `homes`,
+     `home_changes`.
+5. **Explored notes through the check** (`exploration.js`, `write.js`, `floor.js`, `check.js`). An explored note is
+   written without `decided`, so `placeEntities` checks it from its class's home and may only raise it. Since the
+   check skipped Everyone (and most classes sit at Everyone), it now checks from Everyone too, **for explored notes
+   only** (`placeEntities(..., { everyone: true })`; every other write at Everyone stays unchecked as before): the
+   choices are Everyone (P1) then every position; a sure "none" stays at Everyone; a sure category with a sure
+   position goes there; **unsure goes to the root** (builder's default: no one position is above Everyone on every
+   branch) and is flagged for a person (a rehome proposal back to Everyone); no answer is admin-only until checked
+   and rechecked later (`regradeTick` now accepts Everyone as an origin). The document title settles after the note.
+   **Switch**: `EXPLORED_NOTES_CHECK=off` on graph-rag gives the old behaviour (class's home, unchecked). Explored
+   instances stay at their class's home, unchecked, and now exactly there: `relateInstance(..., { exact: true })` for an
+   explorer, so the explorer's own reads (its list of the tree names every class's home) no longer floor them
+   (builder's default; with a class at the root that floor would have put every explored instance at the root).
+6. **Nothing on tables.** No per-table or per-column setting was added. `assertTableReadable` is unchanged: a class
+   above a filing worker's audience closes that class's record table to it (a property of the class's home).
 
-(updated as the work goes)
+Tests: graph-rag 425 pass (419 + 6 in `test/class-homes.test.js`), 0 fail, 23 skipped (18 + 5 DB tests); the 5 DB
+tests in `test/class-homes.db.test.js` pass on a throwaway ArcadeDB (`CONNECTION_HOMES='{"mssql":"everyone"}'
+test/connections-db.sh test/class-homes.db.test.js`); analysis.db (5) and connections.db (13) still pass, each run
+alone. Server: tsc clean, 208 pass (206 + 2 in `test/class-home-route.test.ts`). Web: svelte-check 0 errors, 5 pass.
+
+## gwnext run
+
+(in progress)
