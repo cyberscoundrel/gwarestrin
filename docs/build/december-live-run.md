@@ -87,3 +87,22 @@ The choices, for the user (none taken):
   deepseek/deepseek-v4.1-flash, `embed-minilm` on all-minilm-l6-v2; no provider preferences on any entry.
 - No other direct model call in graph-rag or the server besides litellm and the decisions API (the server's provider
   registry has openai/anthropic entries, used only if providers.json names them).
+
+## Coordinator's decision (after step 1) and the change it needed
+
+The coordinator chose option 1: the check stays on Jev, made zero-retention; shop text reaches two models, GLM 5.3
+Flash and Jev, both zero-retention.
+
+- `0034c17` graph-rag `decisions.js`: every decisions call sends `provider: {zdr: true, data_collection: "deny"}`
+  (`DECISION_PROVIDER`); a refused call throws (no answer: admin-only until checked), never retried without it. New
+  `test/decisions.test.js` (3 tests). graph-rag unit tests: 419 pass, 0 fail, 18 skipped.
+- gwnext's graph-rag rebuilt and recreated (only it). Inside it, the rebuilt module sent
+  `{"zdr":true,"data_collection":"deny"}` to `~typesafe/jev-latest` and got 200 (typesafe/jev-1.14-20261014).
+- A synthetic note by alice on gwnext ("bench vise at station 6", 07:57 UTC), approved by admin: checked at
+  approval with a real answer (home Operations, its writer's position; not marked unchecked), filed by a worker at
+  08:01:01. graph-rag logged no "gave no answer" line.
+- Found while preparing step 2: the main `docker-compose.yml` did not pass `DAB_READ_HOME` or `CONNECTION_HOMES` to
+  graph-rag (only gwnext's override file sets them), so `.env` alone could not set them. Fixed: graph-rag's
+  environment takes both from `.env`, empty by default (empty reads as unset in graph-rag: `|| null`, `if (!raw)`).
+  Proven with `docker compose config graph-rag` against a placeholder env: set -> `'{"mssql":"everyone"}'` and
+  `everyone`; unset -> `""` (and `DAB_WRITE_URL` empty when `.env` says so).

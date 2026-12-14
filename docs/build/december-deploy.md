@@ -122,3 +122,55 @@ keepDays.
   thread (POST graph-rag /api/worker/threads/:id/release with the admin token).
 - Parallel workers can make the same instance twice (seen on gwnext: "CNC 3" twice, "Forklift" and "Toyota forklift").
 - See docs/build/december-status-app.md, "Known broken / limits", for the rest.
+
+## Second deploy, 2026-12-14 (US Eastern, just after midnight): the full December build, models on GLM 5.3 Flash
+
+From `c3f6c24` (deployed 2026-12-13 22:38 UTC) to the head of `claude/dec-app`: `c81b2c5`'s code plus `0034c17`
+(graph-rag's decisions calls ask OpenRouter for zero-data-retention endpoints only) and the compose change that passes
+`DAB_READ_HOME` and `CONNECTION_HOMES` from `.env` to graph-rag (empty by default, as before). Status and results:
+docs/build/december-live-run.md. Differences from the steps above:
+
+0. Pre-checks as before: the 39 containers up, no filing thread, the app quiet (only the sidecar registration lines),
+   disk and memory, the old database's counts (`.gwnext/deploy/counts.sh gwarestrin`: 59 types, 10733 records).
+1. **Freeze tonight's state** (the `:pre-dec` tags and `.env.pre-dec` stay as they are):
+   ```bash
+   cd ~/gwarestrin
+   docker tag gwarestrin:local gwarestrin:dec1
+   docker tag gwarestrin-graph-rag:latest gwarestrin-graph-rag:dec1
+   docker tag gwarestrin-provisioner:latest gwarestrin-provisioner:dec1
+   cp -p .env .env.dec1 && chmod 600 .env.dec1
+   cp -p litellm-config/litellm-config.yaml litellm-config/litellm-config.yaml.dec1
+   cp -p providers.json providers.json.dec1
+   ```
+2. `git fetch ~/gw-dev +claude/dec-app:dec-app` and `git checkout --detach <deploy commit>`.
+3. `.env`: add `DAB_READ_HOME=everyone` and `CONNECTION_HOMES='{"mssql":"everyone"}'` (`mssql` is graph-rag's only
+   connection: the `dab` service, which serves the sandbox database and, as data-source files, INTEGRATIONS,
+   stockcount and tcminventory). Check `docker compose config graph-rag`: both set, `DAB_WRITE_URL: ""`.
+4. Application litellm (`litellm-config/litellm-config.yaml`), every OpenRouter entry below with
+   `extra_body.provider: {ignore: [OpenInference, Darkbloom], zdr: true, data_collection: deny}` (embeddings:
+   `{zdr: true, data_collection: deny}`):
+   - add `glm-5.3-flash` (openrouter/z-ai/glm-5.3-flash, the application's own OpenRouter key, timeouts as gwnext);
+   - `grader` repointed from deepseek-v4.1-flash to GLM 5.3 Flash (compose fixes `GRADER_MODEL=grader`, so no setting
+     can point graph-rag elsewhere);
+   - `embed-minilm` gets the zero-retention routing (compose fixes `EMBED_MODEL=embed-minilm`);
+   - every other entry unchanged. `docker restart gwarestrin-litellm-1` once; check health and that `ds-flash` answers.
+5. `providers.json`: `glm-5.3-flash` added to the litellm provider's models; nothing else.
+6. Build `gwarestrin graph-rag provisioner` (no new database: `gwarestrin_dec` exists; the agent image `:dec` is
+   unchanged), recreate the same five containers, check as before.
+7. Life cycle: the new graph `gwarestrin_dec` is emptied first (it holds only what c3f6c24 seeded; see the status file).
+
+### Going back to tonight's earlier state (c3f6c24)
+```bash
+cd ~/gwarestrin
+cp -p .env.dec1 .env
+cp -p litellm-config/litellm-config.yaml.dec1 litellm-config/litellm-config.yaml
+cp -p providers.json.dec1 providers.json
+git checkout --detach c3f6c24
+docker tag gwarestrin:dec1 gwarestrin:local
+docker tag gwarestrin-graph-rag:dec1 gwarestrin-graph-rag:latest
+docker tag gwarestrin-provisioner:dec1 gwarestrin-provisioner:latest
+docker compose up -d --no-deps graph-rag provisioner gwarestrin gw-alice gw-bob
+docker restart gwarestrin-litellm-1
+```
+Going back to before December: the same, then the "Going back" steps above (`.env.pre-dec`, `main`, `:pre-dec`); the
+litellm config and providers.json from `.dec1` are the pre-December ones too (neither changed on 2026-12-13).

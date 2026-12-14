@@ -210,6 +210,11 @@ services:
       # data entry is proposed, none applied. DAB_SYSTEM is the key prefix ("mssql:dbo_Job:4471").
       DAB_SYSTEM: mssql
       DAB_READ_URL: http://dab:5000/mcp
+      # who may read the source through graph-rag (the env declaration's read.home; empty = the root), and the home
+      # of each connection discovered classes come from (JSON {"mssql":"everyone"}; empty = every connection at the
+      # root). Both from .env; docs/build/december-analysis-status.md, "What the live application would need".
+      DAB_READ_HOME: ${DAB_READ_HOME:-}
+      CONNECTION_HOMES: ${CONNECTION_HOMES:-}
       DAB_WRITE_URL: ${DAB_WRITE_URL-http://dab-write:5000/mcp}
     # public resolvers past WARP's DNS interception (the decision model's host), as for litellm
     dns:
