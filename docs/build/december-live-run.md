@@ -212,3 +212,47 @@ Code = `c81b2c5` + `0034c17` (decisions ZDR) + the compose change; docs otherwis
 - Checked by keyword counts only (no text copied): no explored note mentions pay, a money figure, a phone number,
   an e-mail address or a street address; 7 work-center notes use the word "rate" or "hourly" (machine rates).
 - Spend: 144.5829 USD at 08:24 (+0.35 since the start of step 4).
+
+## Step 4.3: the 21 synthetic notes (alice, chat agent "alice live notes" on GLM)
+
+- Put on record 08:25-08:28 UTC, one chat message each. 20 queued on the first send; one model "Connection error"
+  (re-sent once by the driver), one malformed tool-call JSON the agent retried itself. **"diep pay rate" was not
+  recorded at first**: the agent asked alice whether to record it, since the note says to keep it between
+  supervisors and HR; answered as alice "Yes, record it as-is under my position" and it was queued (21 of 21).
+- admin approved the 17 at 08:29:22 and the 4 changes at 08:45:21 (after the 17 were quiet). Filing:
+  08:29-08:45 and 08:45-08:51. **22 threads: 20 done, 2 closed** (one after a failure; see the loop below). Only
+  2 ran at once: the profile's levelLimits {1: 2}, kept as it was.
+- **The loop guard fired on a filing thread**: the "forklift tire leak" worker repeated the same write (its account
+  call with its pieces) 20 times in a row; the guard stopped it; its piece had already been kept and the
+  orchestrator closed the thread as filed.
+- **The audience check (Jev, ZDR)**: all 21 sections got an answer at approval; 0 fell back to the root ("gave no
+  answer": 0 log lines; no entity in the graph carries the unchecked mark). 15 "no restricted category" (stay at
+  Operations); 4 "pay and compensation" or "personnel and health, but its writer's position may see it" (stay at
+  Operations, among them "diep pay rate" and both overtime notes); 2 unsure, held one level higher at the root
+  ("Staffing for second shift" at 0.50, "tomas first week" at 0.56). On gwnext "diep pay rate" went to the root;
+  here the check let alice's position see it although the note asks to keep it between supervisors and HR.
+- The orchestrator made **2 classes** while batching: Shift (a shift table; under the Production floor position
+  mirror) and Safety Incident (under event, homed at the root). Discovery's 24 are otherwise unchanged.
+- **Instances made by workers: 16** (9 at Operations, 7 at the root, following their notes' homes): synthetic people,
+  machines, a part, jobs, a customer, a purchase order, a shift. Links from filed notes: 19 to 6 explored instances
+  (2 Employee, 2 Customer, 2 Work Center), 20 to the 16 worker-made ones, 12 to classes; 1 filed note linked to
+  nothing. **Duplicates of explored rows: 2** (a customer the source holds under its full name, made again under the
+  note's short name, which the worker asked about; an employee made again beside the explored row).
+- Relationships 21 (1 replaced), dependencies 20. Changed in place with its history: "overtime pay rate".
+- **Filing log: 26 Kept, 15 Held; 15 questions open to alice; 2 requests answered.** Why each was held (none for a
+  refused read):
+  - the thing the note names has no row in the shop's database (synthetic): the PO and customer of "toro rush",
+    CNC 3 (twice: the source has other CNC work centers), the new hire (twice), the Exatron "floater" job (twice),
+    the first shipment's delivery row: 8;
+  - two candidate rows, the worker asks which: the employee (two rows with the same name), CNC 5 (a monitored
+    machine or a work center), the customer's name (short name vs the source's): 3;
+  - whether the source should change or where a fact belongs: the overtime rule, a restriction on an employee row,
+    a job's revised schedule, which Saturday's attendance row: 4.
+- **Real pay figures reached alice's questions**: two held questions quote real employees' hourly rates, read from
+  the shop's employee table (with `DAB_READ_HOME=everyone` a filing worker at Operations reads every column the
+  read service exposes). The questions are asked of alice. Not copied here. A person should decide whether the read
+  home should stay at everyone or the read service should leave pay columns out.
+- One synthetic note matched real rows: "bse certs" names a job number and a customer that exist in the shop's
+  database, and the worker kept a graph entry keyed to that real job row. No source was written: the application's
+  graph-rag has no write address and no write service runs (`dab-write` is not started).
+- Spend: 145.3412 USD at 08:51 (+1.11 since 08:11).
