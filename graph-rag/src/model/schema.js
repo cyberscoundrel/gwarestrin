@@ -15,6 +15,7 @@
 //   WorkerRequest (document) a worker's request of the orchestrator (filing.js, R10)
 //   BriefLog (document)    every brief as sent to a worker, for the leak gate (docs/build/integrate.md, 2.6)
 //   DiscoveryRun (document) a discovery run and the tables it examined (classes.js, R9)
+//   ExploreJob (document) December: one class's exploration in a discovery run (exploration.js)
 //
 // Gone (R2, R3, R9): CLAIMS, SourceRef, REFERS_TO, AuditEvent, WROTE, CommitmentClass.
 
@@ -197,8 +198,15 @@ export const TYPES = {
   DiscoveryRun: {
     kind: "document",
     doc: "a discovery run (classes.js): who started it, and every table it examined, so a rerun reads only new ones (R9)",
-    properties: { id: "STRING", started_by: "STRING", started_at: "STRING", focus: "STRING", examined: "LIST" },
+    // December (exploration.js): the people's outline, the run's status, and its phase (tree, then explore)
+    properties: { id: "STRING", started_by: "STRING", started_at: "STRING", focus: "STRING", examined: "LIST", outline: "STRING", status: "STRING", phase: "STRING", running_at: "STRING", finished_at: "STRING", summary: "STRING" },
     indexes: [{ properties: ["id"], unique: true }],
+  },
+  ExploreJob: {
+    kind: "document",
+    doc: "December: one class's exploration in a discovery run (exploration.js): pending | running | done | failed",
+    properties: { id: "STRING", run: "STRING", class: "STRING", name: "STRING", status: "STRING", created_at: "STRING", started_at: "STRING", finished_at: "STRING", summary: "STRING" },
+    indexes: [{ properties: ["id"], unique: true }, { properties: ["run"], unique: false }],
   },
   WorkerRequest: {
     kind: "document",

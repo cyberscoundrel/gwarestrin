@@ -123,3 +123,41 @@ test("I-59: discovery reads a source through graph-rag alone: describe_source an
   const { discoveryBrief } = await import("../src/discovery.js");
   assert.match(discoveryBrief({ run: "r", connections: [{ name: "mssql" }] }), /graph-rag_describe_source/);
 });
+
+// ---- December: one discovery agent builds the tree, then one exploration agent per class ----
+
+test("December: the tree agent gets the tree tools and the source reads, no instances; the explorer its class's tools, no tree", () => {
+  const tree = discovery.gateDiscoveryTools(fakeServer(), { role: { kind: "master", discovery: true, run: "r1", phase: "tree" } });
+  const explore = discovery.gateDiscoveryTools(fakeServer(), { role: { kind: "master", discovery: true, run: "r1", phase: "explore", class: "machine" } });
+  const all = ["search_graph", "list_classes", "create_class", "update_class", "describe_source", "find_rows", "record_examined", "relate_instance", "add_dependency", "explore_note", "start_discovery_worker", "read_history", "upsert_entities", "start_worker", "record_document", "open_node", "about_thing"];
+  for (const s of [tree, explore]) for (const name of all) s.tool(name, {}, async () => "ok");
+  assert.deepEqual([...tree.tools.keys()].sort(), ["create_class", "describe_source", "find_rows", "list_classes", "record_examined", "search_graph", "update_class"]);
+  assert.deepEqual([...explore.tools.keys()].sort(), ["about_thing", "add_dependency", "describe_source", "explore_note", "find_rows", "list_classes", "open_node", "relate_instance", "search_graph"]);
+});
+
+test("December: the tree brief carries the outline and the four roots; with no outline it says so", () => {
+  const b = discovery.treeBrief({ run: "run-1", outline: "Who we deal with (agents): the people and companies we work with. In the graph from the start." });
+  assert.match(b, /Discovery run run-1/);
+  assert.match(b, /four roots: agent, commitment, event, resource/);
+  assert.match(b, /Who we deal with \(agents\)/);
+  assert.match(b, /graph-rag_create_class/);
+  assert.match(b, /a table is evidence for a class, not its definition/);
+  assert.doesNotMatch(b, /rows? count|more than \d+ rows/i, "no row-count rule");
+  assert.match(discovery.treeBrief({ run: "run-2", outline: "  " }), /not written an outline/);
+});
+
+test("December: an exploration brief names its class, its sources, its subclasses and the judgement, never a row count", () => {
+  const b = discovery.exploreBrief({
+    run: "run-1",
+    cls: { name: "Machine", parents: ["resource"], description: "the machines work moves through", record_table: "mssql:dbo_Work_Center", rows_are_nodes: true, evidence: [{ kind: "table", ref: "mssql:dbo_Work_Center" }, { kind: "table", ref: "mssql:dbo_Equipment" }] },
+    subclasses: ["Saw"],
+    outline: "What we work with (resources): the machines. In the graph from the start.",
+  });
+  assert.match(b, /YOUR CLASS: Machine \(a subclass of resource\)/);
+  assert.match(b, /mssql:dbo_Work_Center, mssql:dbo_Equipment/);
+  assert.match(b, /Its subclasses.*Saw/);
+  assert.match(b, /naturally small and lasting/);
+  assert.match(b, /not by how many rows there are/);
+  assert.match(b, /graph-rag_explore_note/);
+  assert.match(b, /class "Machine"/);
+});

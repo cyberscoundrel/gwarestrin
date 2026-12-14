@@ -28,8 +28,18 @@
 //            operator's word; writes nothing itself.
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-/** d: a discovery run's id, on a master or worker token: the identity is held to the discovery tools (discovery.js, R11) */
-const discoveryClaim = (payload) => (typeof payload.d === "string" && /^[a-z0-9-]{1,60}$/i.test(payload.d) ? { discovery: true, run: payload.d } : {});
+/**
+ * d: a discovery run's id, on a master or worker token: the identity is held to the discovery tools (discovery.js, R11).
+ * December, on a master token with d: k "tree" is the one discovery agent that builds the class tree from the people's
+ * outline; k "explore" with x (a class name) is the exploration agent of that one class. Each is held to its own tools.
+ */
+const discoveryClaim = (payload) => {
+  if (!(typeof payload.d === "string" && /^[a-z0-9-]{1,60}$/i.test(payload.d))) return {};
+  const claim = { discovery: true, run: payload.d };
+  if (payload.k === "tree") return { ...claim, phase: "tree" };
+  if (payload.k === "explore" && typeof payload.x === "string" && payload.x.trim() && payload.x.length <= 80) return { ...claim, phase: "explore", class: payload.x };
+  return claim;
+};
 import { heldPositions, visibleHomes } from "./positions.js";
 
 export const PREFIX = "gwa1.";

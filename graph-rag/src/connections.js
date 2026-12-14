@@ -656,7 +656,15 @@ async function newFinished(since, db) {
 
 /** pass_sections: the notes filed or changed since the last finished pass started, whose filing is finished */
 export async function passSections({ limit = 50, offset = 0 }, identity, db = realDb) {
-  const p = await openPass(identity.agent ?? identity.user, db);
+  // a pass opens only when at least one filed note waits that no pass has listed: an empty pass left open would become
+  // the next pass's starting point and make it visit again everything filed meanwhile (the rehearsal's stage 4)
+  const agent = identity.agent ?? identity.user;
+  const open = (await db.adbQuery("SELECT id FROM ConnectPass WHERE agent = :a AND status = 'open' LIMIT 1", { a: agent }).catch(() => []))[0];
+  if (!open) {
+    const since = await lastSince(db);
+    if (!(await newFinished(since, db)).length) return { pass: null, since, total: 0, sections: [] };
+  }
+  const p = await openPass(agent, db);
   const lim = Math.max(1, Math.min(200, Number(limit) || 50));
   const off = Math.max(0, Number(offset) || 0);
   const all = await newFinished(p.since, db);

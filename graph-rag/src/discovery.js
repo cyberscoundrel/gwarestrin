@@ -128,6 +128,23 @@ export const DISCOVERY_TOOLS = new Set([
  */
 export const DISCOVERY_PART_TOOLS = new Set(["list_classes", "read_dependencies", "read_history", "new_tables", "relate_instance", "add_dependency", "record_examined", "request", "raise_question", "describe_source", "find_rows"]);
 
+/**
+ * December: the one discovery agent (token claim k "tree") reads the sources and builds the class tree; it seeds no
+ * instance (exploration does). The exploration agent of one class (k "explore", x its class) reads the sources and
+ * populates that class with instances and notes. Both read the sources through graph-rag only, and write nothing
+ * outside the graph.
+ */
+export const TREE_TOOLS = new Set(["list_classes", "create_class", "update_class", "describe_source", "find_rows", "search_graph", "record_examined"]);
+export const EXPLORE_TOOLS = new Set(["list_classes", "describe_source", "find_rows", "search_graph", "about_thing", "open_node", "relate_instance", "add_dependency", "explore_note"]);
+
+/** the tools a discovery identity is held to */
+export function discoveryToolsOf(identity) {
+  const phase = identity?.role?.phase;
+  if (phase === "tree") return TREE_TOOLS;
+  if (phase === "explore") return EXPLORE_TOOLS;
+  return identity?.role?.kind === "worker" ? DISCOVERY_PART_TOOLS : DISCOVERY_TOOLS;
+}
+
 export const DISCOVERY_REFUSAL = "discovery is read-only: this tool isn't one a discovery run has (R11)";
 
 /**
@@ -145,7 +162,7 @@ export const isDiscoveryRole = (identity) => identity?.role?.discovery === true;
 export function gateDiscoveryTools(server, identity, { isDiscoveryEntry = async () => false } = {}) {
   const register = server.tool.bind(server);
   const worker = identity?.role?.kind === "worker";
-  const allowed = worker ? DISCOVERY_PART_TOOLS : DISCOVERY_TOOLS;
+  const allowed = discoveryToolsOf(identity);
   server.tool = (name, ...rest) => {
     if (isDiscoveryRole(identity)) return allowed.has(name) ? register(name, ...rest) : undefined; // never listed
     if (!worker || !identity.role.entry || DISCOVERY_PART_TOOLS.has(name)) return register(name, ...rest);
@@ -271,6 +288,63 @@ export function discoveryBrief({ run, connections = [], history = 0, examined = 
     "A person may have corrected or retired a class: the tools refuse to undo that. Don't work around a refusal. Finish with a short report: the tree, what you seeded, and what you left.",
   ];
   return lines.join("\n");
+}
+
+/* ---- December: one agent builds the tree from the people's outline, then one agent per class explores ---- */
+
+/**
+ * The December discovery agent's brief: the wording of the one plain agent that matched the staged pipeline
+ * (graph-rag/eval/discovery-6, prompt-one.md), with graph-rag's tools in place of a JSON answer. Few rules: the
+ * outline, the four roots, the tools, judgement. `outline`: the people's rough outline (may be empty).
+ */
+export function treeBrief({ run, outline = "" }) {
+  const text = String(outline ?? "").trim().slice(0, 8000);
+  return [
+    `Discovery run ${run}.`,
+    "",
+    "You are setting up the class tree for the knowledge graph of this organization. The organization's systems stay the place to look things up. The graph is for what those systems cannot say, and for connecting what people write in notes to the right things.",
+    "",
+    "The tree has four roots: agent, commitment, event, resource. Decision and action sit under event. Under them go classes and subclasses, as deep as is useful. A class can name the data source that holds its members, or have none. A class is a kind of thing in the organization; a table is evidence for a class, not its definition.",
+    "",
+    ...(text
+      ? ["This is how the people in the organization describe what they have:", '"""', text, '"""']
+      : ["The people have not written an outline yet: work out the kinds of things from what the data sources show."]),
+    "",
+    "You have tools to read the organization's data sources: graph-rag_describe_source (with no table it lists every source's tables) and graph-rag_find_rows. They only read. Explore them for as long as you need, then come up with the class structure. Use your own judgement about what deserves to be a class.",
+    "",
+    "Make each class with graph-rag_create_class: its parents, one line saying what its members are, and the evidence it rests on (the tables you read, or, for a kind only the outline names, a note quoting the outline). When a data source holds its members, give that table as its record_table, and set rows_are_nodes to say whether its members belong in the graph itself (the outline's direction where it gives one, else your judgement) or stay in the source. Record the tables you looked at with graph-rag_record_examined. When you are done, answer with the tree in a few lines.",
+  ].join("\n");
+}
+
+/**
+ * The exploration agent's brief for one class: discovery-5's exploration subagent (EXPLORE_SYSTEM), with the user's
+ * direction that only a naturally small, lasting set comes into the graph, by judgement and the outline, never by a
+ * row count. `cls`: { name, parents, description, record_table, rows_are_nodes, evidence }; `subclasses`: names.
+ */
+export function exploreBrief({ run, cls, subclasses = [], outline = "" }) {
+  const text = String(outline ?? "").trim().slice(0, 8000);
+  const tables = [...new Set([cls.record_table, ...(cls.evidence ?? []).filter((e) => e.kind === "table" && e.ref).map((e) => e.ref)].filter(Boolean))];
+  return [
+    `Exploration, discovery run ${run}.`,
+    "",
+    `YOUR CLASS: ${cls.name}${cls.parents?.length ? ` (a subclass of ${cls.parents.join(", ")})` : ""}`,
+    `Its members are: ${cls.description ?? "(no description)"}`,
+    `Data sources indicated for it: ${tables.length ? tables.join(", ") : "none named"}`,
+    `Discovery's judgement on whether its members belong in the graph: ${cls.rows_are_nodes ? "yes" : "no, they stay in the source"}`,
+    ...(subclasses.length ? [`Its subclasses, each with its own exploration agent (their members are theirs): ${subclasses.join(", ")}`] : []),
+    ...(text ? ["", "How the people in the organization describe what they have:", '"""', text, '"""'] : []),
+    "",
+    "You are an exploration agent of the organization's knowledge graph. You populate ONE class with instances, and notes where the source holds something worth a note, from the data sources indicated for it, using your read tools (graph-rag_describe_source and graph-rag_find_rows; they only read).",
+    "",
+    "Bring into the graph only a set that is naturally small and lasting: things people refer to by name and that it is useful to have as nodes of their own, such as the organization's buildings, machines, people or customers. Go by the outline's direction and your judgement of what the members are, not by how many rows there are. Members that are ephemeral or transactional (orders, operations, time punches) or unimportant stay in the source, where they are looked up: then make none, and say why.",
+    "",
+    "When you populate:",
+    `1. Read the source's members. Make one instance for each with graph-rag_relate_instance (class "${cls.name}", key system:table:row with the row's key, name as the source has it). Invent none, and never two for one row: graph-rag_search_graph first when a member may already be in the graph.`,
+    "2. Where the row holds something that would help someone recognise the member or tell it from another (who or what it is, its status, what it belongs to), write one short note on it with graph-rag_explore_note. Say only what the row says. Never copy personal details (pay, social security numbers, home addresses, phone numbers).",
+    "3. When a row says one of your instances depends on another, you may say so with graph-rag_add_dependency.",
+    "",
+    "You change nothing outside the graph. When you are done, answer with one short sentence: how many instances and notes you made, or why none.",
+  ].join("\n");
 }
 
 /** what a worker starts a part of a discovery run from */

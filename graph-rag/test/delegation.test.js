@@ -112,3 +112,15 @@ test("a discovery run's claim marks the admin's master and worker tokens, and no
   assert.equal(resolveAgentToken(signAgentToken(KEY, { u: "alice", a: "a1", p: [], r: "master", d: "run-1", iat: 1 }), entryFor, map).role, undefined);
   assert.equal(resolveAgentToken(signAgentToken(A, { u: "admin", a: "m1", p: [], r: "master", d: "bad id!", iat: 1 }), entryFor, map).role.discovery, undefined);
 });
+
+test("December: the discovery claim's phase (k tree, or k explore with x its class) on the admin's master token only", () => {
+  const A = "a".repeat(64);
+  const tree = resolveAgentToken(signAgentToken(A, { u: "admin", a: "d1", p: [], r: "master", d: "run-1", k: "tree", iat: 1 }), entryFor, map);
+  assert.deepEqual(tree.role, { kind: "master", discovery: true, run: "run-1", phase: "tree" });
+  assert.equal(tree.caps.write, "deny", "it writes nothing outside the graph: the class tools write by role");
+  const ex = resolveAgentToken(signAgentToken(A, { u: "admin", a: "x1", p: [], r: "master", d: "run-1", k: "explore", x: "Machine", iat: 1 }), entryFor, map);
+  assert.deepEqual(ex.role, { kind: "master", discovery: true, run: "run-1", phase: "explore", class: "Machine" });
+  const noClass = resolveAgentToken(signAgentToken(A, { u: "admin", a: "x2", p: [], r: "master", d: "run-1", k: "explore", iat: 1 }), entryFor, map);
+  assert.equal(noClass.role.phase, undefined, "an explorer names its class");
+  assert.equal(resolveAgentToken(signAgentToken(KEY, { u: "alice", a: "a1", p: [], r: "master", d: "run-1", k: "tree", iat: 1 }), entryFor, map).role, undefined);
+});

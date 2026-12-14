@@ -21,6 +21,7 @@ import { recordReads } from "./floor.js";
 import { addDependency, readDependencies, relateInstance } from "./instances.js";
 import { connectionHome, discoveryBrief, discoveryPartBrief, loadHistory, newTables, readHistory } from "./discovery.js";
 import { treeReport } from "./model/classes.js";
+import { exploreJobs, exploreNote, runState, setExploreStatus, setRunStatus, startTreeRun, treeList } from "./exploration.js";
 
 const text = (v) => ({ content: [{ type: "text", text: JSON.stringify(v) }] });
 
@@ -65,6 +66,15 @@ export function registerClassTools(server, { identity, scope, need, readScope = 
   if (role !== "master" && role !== "worker") return;
   const orchestrator = role === "master";
   const part = role === "worker" && identity.role.discovery === true;
+  // December: the exploration agent of one class (exploration.js); it populates only its own class, at the class's home
+  const explorer = orchestrator && identity.role.phase === "explore" ? String(identity.role.class) : null;
+  const ownClass = async (name) => {
+    const all = await allClasses();
+    const want = String(name ?? "").trim().toLowerCase();
+    const c = all.find((x) => x.key === explorer || x.name === explorer);
+    if (!c || (c.key.toLowerCase() !== want && c.name.toLowerCase() !== want)) throw new Error(`you explore ${c?.name ?? explorer} only: relate its members to it`);
+    return c;
+  };
   // a discovery part reads as its home; anyone else as the server says (a worker: its record's audience)
   const readAs = async (args) => {
     if (role === "worker") {
@@ -163,7 +173,13 @@ the relation is seen where the record that states it is (source: its id), else w
         notes: z.array(z.string().max(120)).max(20).optional(),
         source: z.string().max(40).optional(),
       },
-      async (args) => text(await relateInstance(args, await readAs(args), await writer())),
+      async (args) => {
+        if (explorer) {
+          const c = await ownClass(args.class);
+          return text(await relateInstance({ ...args, class: c.key }, await readAs(args), await writer(), { home: c.home }));
+        }
+        return text(await relateInstance(args, await readAs(args), await writer()));
+      },
     );
     server.tool(
       "add_dependency",
@@ -208,6 +224,16 @@ when it holds. Refused when you have read what someone who sees both ends can't.
       "In a discovery run: record the tables of a connection you examined, whether or not they became classes, so a later run looks only at new ones.",
       { system: z.string().min(1).max(40), tables: z.array(z.string().min(1).max(120)).min(1).max(500) },
       async (args) => text(await recordExamined(await inRun(), args.system, args.tables)),
+    );
+  }
+
+  if (explorer) {
+    server.tool(
+      "explore_note",
+      `Write one short note on an instance of your class (by its record id, record key or name): a few plain sentences of what its
+row says that would help someone recognise it or tell it from another. Say only what the row says; never personal details.`,
+      { instance: z.string().min(1).max(300), text: z.string().min(3).max(2000) },
+      async (args) => text(await exploreNote(args, identity)),
     );
   }
 
@@ -282,6 +308,11 @@ export function registerClassRoutes(app) {
     const identity = admin(req, res);
     if (!identity) return;
     const b = req.body ?? {};
+    // December: the people's outline (may be empty) and the one discovery agent's brief; the app's pool runs it
+    if (typeof b.outline === "string") {
+      void startTreeRun(identity.user, b.outline).then((r) => res.json(r), (e) => httpError(res, e));
+      return;
+    }
     const connections = (Array.isArray(b.connections) ? b.connections : []).slice(0, 20).filter((c) => typeof c?.name === "string").map((c) => {
       const home = connectionHome(c.name);
       return { name: c.name, digest: typeof c.digest === "string" ? c.digest : null, home_name: home ? homeName(positionMap, home) : null };
@@ -291,5 +322,31 @@ export function registerClassRoutes(app) {
       const examined = (await examinedTables()).size;
       return { run, brief: discoveryBrief({ run, connections, history: loadHistory().length, examined, focus: b.focus ?? "" }) };
     })().then((r) => res.json(r), (e) => httpError(res, e));
+  });
+  /** December: the latest run (or ?run=) with its status, class count and each class's exploration */
+  app.get("/api/classes/discovery", (req, res) => {
+    if (!admin(req, res)) return;
+    const run = typeof req.query.run === "string" && req.query.run ? req.query.run : null;
+    void runState(run).then((r) => res.json(r), (e) => httpError(res, e));
+  });
+  /** December: the app reports the discovery agent's status { status: running | done | failed, summary? } */
+  app.post("/api/classes/discovery/:run/status", (req, res) => {
+    if (!admin(req, res)) return;
+    void setRunStatus(String(req.params.run), req.body ?? {}).then((r) => res.json(r), (e) => httpError(res, e));
+  });
+  /** December: the exploration jobs of a run (one per class, made once), each with its brief; those not done */
+  app.post("/api/classes/discovery/:run/explore", (req, res) => {
+    if (!admin(req, res)) return;
+    void exploreJobs(String(req.params.run)).then((r) => res.json(r), (e) => httpError(res, e));
+  });
+  /** December: the app reports one class's exploration { status, summary? } */
+  app.post("/api/classes/discovery/:run/explore/:cls", (req, res) => {
+    if (!admin(req, res)) return;
+    void setExploreStatus(String(req.params.run), String(req.params.cls), req.body ?? {}).then((r) => res.json(r), (e) => httpError(res, e));
+  });
+  /** December: the class tree as an indented list, with instance counts (for the admin's panel) */
+  app.get("/api/classes/tree", (req, res) => {
+    if (!admin(req, res)) return;
+    void treeList().then((classes) => res.json({ classes }), (e) => httpError(res, e));
   });
 }
