@@ -57,3 +57,62 @@ Tried, as admin:
 Class tree after stage 1 (graph-rag seeds it on the first read): agent, commitment, event (decision, action under it),
 resource; and the position mirrors org < agent, Operations and Sales < org, Production floor < Operations; all
 homed at Everyone. 10 classes, depth 3 (agent > org > Operations > Production floor).
+
+## Stage 2: filing the 17 first notes (01:41-01:53 UTC)
+
+Commands (worktree root): `AGENT="alice lc notes" .gwnext/put-notes.sh > .gwnext/logs/lc-put.log` (all 21 notes, one
+chat message each, alice's chat agent on record, alice's container by its gwnext_backend IP), then
+`node .gwnext/approve.mjs http://127.0.0.1:3200 first` (admin approves the 17 first in the review queue, 01:43:12).
+Graph dumps: `.gwnext/stats.sh` (logs/lc-stage2.txt after the 17, lc-stage3.txt after the changes).
+
+- Putting on record: 21 chat turns in about 1 minute, 21 entries in the review queue, no duplicate. One "Connection
+  error" on the second note's first model call (the driver re-sent; one entry). The agent's first try on note 1 used
+  mcpScript with `tools.graph-rag_record_document` (ReferenceError: the dash), then the plain mcp tool worked.
+- Filing: the orchestrator batched them (batchMinutes 2) and the pool (4 at once) ran 17 filing threads: **17 done,
+  0 failed**. 16 were done by 01:48; "bse certs" ran alone until ~01:53 (GLM's long silent stretch; it finished).
+  "Staffing for second shift" was back in pending once with a partial summary, then done (retried once).
+- **The orchestrator created no class.** The tree stayed at the 10 classes (six roots + four position mirrors).
+- Links: 35 note -> instance (ABOUT), 11 note -> class (ABOUT with the note's words): Production floor 7 times
+  ("machine status, inspection station down", "shipment of finished goods", "Saturday overtime pay rate and shift
+  hours" ...), agent 2 ("payroll department", "second-shift machinists"), commitment 1 ("customer order due date"),
+  resource 1. Production floor is a position mirror (a place in the org), used here as a topic.
+- Relationships: 13 RELATES_TO by workers (6 between instances: "Diep is running this afternoon CNC 5", "Tomas Reyes
+  runs setups on CNC 3", "Tomas Reyes is authorized by Diep", "PO 4471 is a purchase order of Toro", "Lucas works
+  overtime to clear backlog of work for Exatron", "replacement spindle bearing ... replaces a worn bearing on CNC 2";
+  6 note-to-note "same matter" links: inspect backed up -> INSPECT-2 down, Lucas -> both, floater date -> first
+  floaters, toro rush -> bse certs, diep on cnc 5 -> cnc 2 bearing), 3 DEPENDS_ON (EPP-D98 parts on INSPECT-2,
+  CNC 2 reduced speed until the bearing, Lindqvist on Grazzalt until trained).
+- Instances: 21 made by workers (plus 5 the graph makes: admin, alice, bob, Orchestrator, Graph worker).
+  **All 21 under the roots** (agent 9, resource 10, commitment 1): there was no tree below the roots to use, and the
+  workers did not use the position mirrors as classes for instances (one worker: "org/operations are
+  position-mirrored and refused creation"). Customers (Exatron, Toro, BSE) and a department (payroll) are "agent";
+  PO 4471 is "commitment".
+- Duplicates: Diep twice (one at Operations, one at the root, made by the "tomas first week" worker whose note was
+  raised to the root), CNC 5 twice (same split), Forklift and "Toyota forklift". Parallel workers and the root/Operations
+  split both make them.
+- Kept/Held: 24 Kept, 2 Held (diep pay rate: two Diep Nguyen rows in mssql:dbo_Employee, NGDT inactive and NGUD
+  active, the worker asked alice which; and one other), 0 open requests, 0 failures in the worker status.
+- Sources: graph-rag reads mssql through gwnext-dab-1 (44 MCP POSTs since the reset, from workers'
+  describe_source/find_rows). **gwnext-dab-write-1 received no request at all since the reset** (graph-rag's
+  DAB_WRITE_URL is empty). Several workers still wrote "no source is connected/readable at this position" in their
+  reports and Kept pieces without looking; the diep pay rate worker did read dbo_Employee.
+- Homes: 18 notes at Operations, 3 at the root (Staffing for second shift and tomas first week raised by the
+  grading check; diep pay rate).
+
+## Stage 3: the four change notes (approved 01:54:39, filed by 01:58)
+
+`node .gwnext/approve.mjs http://127.0.0.1:3200 updates` after the 17 were done. 4 threads, 4 done, 0 failed.
+
+- **exatron floater date again (add-02): earlier note changed in place.** update_note on "floater due date moved":
+  its text now ends "[Changed 2026-12-14: Exatron pushed the floater due date back again, to December 19.]", the
+  previous text kept in `_history` with the changing note's id; also a link "follows up: pushes the due date this
+  note set (Dec 12) back again to December 19".
+- **overtime rate (add-08): earlier note changed in place.** "overtime pay rate" now reads "Saturday overtime is paid
+  at double time from now on (superseded 2026-12-14; was time and a half). Payroll still needs the hours by Monday
+  noon."; previous text in `_history`; a "changes" link from the new note. First time on gwnext that workers used
+  update_note (before: never).
+- **toro rush confirmed (add-12): a new relationship, nothing replaced.** "PO 4471 goes ahead of BSE" was stated
+  beside the old "PO 4471 open question: rush ahead of BSE work", which stays current (replace_relationship not used);
+  the note was linked "settles the open question in" toro rush.
+- **diep cleared (add-05): only linked to the instance Diep.** Not linked to "diep lifting limit", which was not
+  changed; the limit and the clearance now stand side by side on Diep.
