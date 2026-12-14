@@ -472,3 +472,19 @@ describe("graph worker pool: December class analysis", () => {
     expect(await pool.analysisBlocker()).toMatch(/being explored/);
   });
 });
+
+describe("graph worker pool: the loop guard on filing threads", () => {
+  it("a filing worker calling the same thing again and again is stopped and told how to call, then carries on", async () => {
+    const { manager, prompts, running, aborted } = fakeManager({ settle: "never" });
+    const { call } = fakeGraph([thread("0f8fad5b-0000-0000-0000-0000000000f1")]);
+    const pool = new GraphPool(manager, call, () => 8);
+    await pool.tick();
+    await until(() => running.size === 1 && prompts.length === 1);
+    const ev = [...running.values()][0]!;
+    for (let i = 0; i < 20; i++) ev.emit("event", { type: "tool_execution_start", toolName: "mcp", args: { action: "keep_piece", args: { section: "s1" } } });
+    await until(() => prompts.length === 2);
+    expect(aborted()).toBe(1);
+    expect(prompts[1]![1]).toMatch(/same call .*20 times in a row/);
+    expect(prompts[1]![1]).toMatch(/names the tool it calls in "tool"/);
+  });
+});

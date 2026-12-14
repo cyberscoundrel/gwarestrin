@@ -331,14 +331,29 @@ export class GraphPool {
         await this.call(`/api/worker/threads/${t.job}/agent`, { method: "POST", body: { agent_id: agentId } });
       }
       if (!this.manager.getRunning(agentId)) await this.manager.start(agentId);
-      const settled = this.manager.waitSettled(agentId, t.minutes * 60_000);
-      settled.catch(() => undefined); // awaited below; never unhandled
-      // a resumed conversation may compact before the prompt is taken: that's part of the turn
-      await this.manager.promptAgent(agentId, t.message, t.minutes * 60_000);
-      await settled;
+      // December: the loop guard of discovery and exploration watches a filing thread too (on gwnext a worker called
+      // mcp {action:"keep_piece"} 700 times in one turn): stopped and told how to call, up to DISCOVERY_NUDGES times
+      let next = t.message;
+      let looped: string | null = null;
+      for (let n = 0; ; n++) {
+        const watch = this.watchLoop(agentId);
+        try {
+          const settled = this.manager.waitSettled(agentId, t.minutes * 60_000);
+          settled.catch(() => undefined); // awaited below; never unhandled
+          // a resumed conversation may compact before the prompt is taken: that's part of the turn
+          await this.manager.promptAgent(agentId, next, t.minutes * 60_000);
+          await settled;
+        } finally {
+          looped = watch.stop();
+        }
+        if (!looped || n >= DISCOVERY_NUDGES) break;
+        if (!this.manager.getRunning(agentId)) await this.manager.start(agentId);
+        next = LOOP_CARRY_ON(looped);
+      }
       // a turn that ended on a model error (after pi's own retries) or a stop hasn't done its work:
       // it goes back for another try, in the same conversation, instead of counting as done
-      const turn = await this.manager.lastTurn(agentId);
+      const last = await this.manager.lastTurn(agentId);
+      const turn = looped ? { ...last, ended: `stopped in a loop: the same call ${REPEAT_LIMIT} times in a row (${looped.slice(0, 100)})` } : last;
       if (turn.ended) {
         log.warn(`thread ${t.job.slice(0, 8)} (${t.name}): ${turn.ended}`);
         const summary = turn.text ? `${turn.text}\n\n(${turn.ended})` : turn.ended;
@@ -515,28 +530,43 @@ export class GraphPool {
    * One agent turn that carries on when the model cut it off: the brief first, then "carry on" up to
    * DISCOVERY_NUDGES times, in the same conversation. No short limit (DISCOVERY_TURN_MS).
    */
+  /**
+   * Watch a running agent for a loop: the same call with the same arguments REPEAT_LIMIT times in a row aborts its
+   * turn. `stop()` ends the watch and returns the call it looped on, or null.
+   */
+  private watchLoop(agentId: string): { stop: () => string | null } {
+    const agent = this.manager.getRunning(agentId) as { on?: (e: string, f: (ev: unknown) => void) => void; off?: (e: string, f: (ev: unknown) => void) => void } | undefined;
+    let last = "";
+    let same = 0;
+    let looped: string | null = null;
+    const onEvent = (raw: unknown) => {
+      const ev = raw as { type?: string; toolName?: string; args?: unknown };
+      if (ev?.type !== "tool_execution_start" || looped) return;
+      const call = `${ev.toolName ?? "?"} ${JSON.stringify(ev.args ?? {})}`;
+      same = call === last ? same + 1 : 1;
+      last = call;
+      if (same >= REPEAT_LIMIT) {
+        looped = call;
+        log.warn(`${this.manager.store.get(agentId)?.name ?? agentId}: the same call ${same} times in a row (${call.slice(0, 100)}): stopped`);
+        void this.manager.abortAgent(agentId).catch(() => undefined);
+      }
+    };
+    agent?.on?.("event", onEvent);
+    return {
+      stop: () => {
+        agent?.off?.("event", onEvent);
+        return looped;
+      },
+    };
+  }
+
   private async longTurn(agentId: string, message: string, carryOn: string): Promise<{ text: string; ended: string | null }> {
     let next = message;
     for (let n = 0; ; n++) {
       if (!this.manager.getRunning(agentId)) await this.manager.start(agentId);
       // a loop: the same call with the same arguments REPEAT_LIMIT times in a row stops the turn
-      const agent = this.manager.getRunning(agentId) as { on?: (e: string, f: (ev: unknown) => void) => void; off?: (e: string, f: (ev: unknown) => void) => void } | undefined;
-      let last = "";
-      let same = 0;
+      const watch = this.watchLoop(agentId);
       let looped: string | null = null;
-      const onEvent = (raw: unknown) => {
-        const ev = raw as { type?: string; toolName?: string; args?: unknown };
-        if (ev?.type !== "tool_execution_start" || looped) return;
-        const call = `${ev.toolName ?? "?"} ${JSON.stringify(ev.args ?? {})}`;
-        same = call === last ? same + 1 : 1;
-        last = call;
-        if (same >= REPEAT_LIMIT) {
-          looped = call;
-          log.warn(`${this.manager.store.get(agentId)?.name ?? agentId}: the same call ${same} times in a row (${call.slice(0, 100)}): stopped`);
-          void this.manager.abortAgent(agentId).catch(() => undefined);
-        }
-      };
-      agent?.on?.("event", onEvent);
       let turn: { text: string; ended: string | null };
       try {
         const settled = this.manager.waitSettled(agentId, DISCOVERY_TURN_MS);
@@ -545,7 +575,7 @@ export class GraphPool {
         await settled;
         turn = await this.manager.lastTurn(agentId);
       } finally {
-        agent?.off?.("event", onEvent);
+        looped = watch.stop();
       }
       if (looped) {
         if (n >= DISCOVERY_NUDGES) return { text: turn.text, ended: `stopped in a loop: the same call ${REPEAT_LIMIT} times in a row (${String(looped).slice(0, 100)})` };
