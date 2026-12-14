@@ -215,6 +215,11 @@ services:
       # root). Both from .env; docs/build/december-analysis-status.md, "What the live application would need".
       DAB_READ_HOME: ${DAB_READ_HOME:-}
       CONNECTION_HOMES: ${CONNECTION_HOMES:-}
+      # December, whom a filing worker reads as (graph-rag/src/worker-audience.js): empty = the top of the organization
+      # (the user's ruling); "writer" = the note's own audience (the November rule). LINKS_WIDEN=on: a link adds the
+      # note's home to the instance's homes again (empty = it doesn't, the coordinator's default).
+      WORKER_AUDIENCE: ${WORKER_AUDIENCE:-}
+      LINKS_WIDEN: ${LINKS_WIDEN:-}
       DAB_WRITE_URL: ${DAB_WRITE_URL-http://dab-write:5000/mcp}
     # public resolvers past WARP's DNS interception (the decision model's host), as for litellm
     dns:
