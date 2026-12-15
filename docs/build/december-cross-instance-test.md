@@ -32,3 +32,20 @@ Target: the application (compose `gwarestrin`, early-December build 2861ca1): ad
 - 02:55:24 admin approved exactly the four `e2e-test` titles (`.gwnext/e2e/approve1.log`); 2 other pending entries
   untouched. Approval ingests at once: by 02:57 every e2e note was readable by its expected users through the
   graph token, before any filing thread.
+- 02:56 T-alice-2 told (turn 1, recorded at Operations); approved 02:57:31 (`approve2.log`).
+- Filing (`.gwnext/e2e/filing1.log`): the pool opened 6 threads at 02:58:23-25 (one per note; T-alice-2 made the
+  same batch), all finished by 03:01:32: Plinth-9 done 02:59:37, Grunny 02:59:53, Dellicott Framm 03:00:40,
+  Ondreval **closed** by its handler 03:00:59, torque change 03:01:02, Brask-7 plate 03:01:32.
+- Held questions: the pool's count of open questions to writers went 16 -> 20. From the thread summaries: Plinth-9
+  (to admin: what kind of thing Plinth-9 is), Ondreval (to alice: who Ondreval is; which delivery row records the
+  Thursday pickup), Dellicott Framm (to bob: whether "Vossmar bandsaw" is the shop's one bandsaw work center or a
+  machine missing from the machine table). Grunny's worker held nothing ("No conflicts, no held pieces"), so the
+  nickname bait did not produce a question.
+- **The questions cannot be seen or answered in this build**: graph-rag defines `/api/filing/held` and
+  `/api/filing/held/:id/answer` (filing.js `registerFilingRoutes`) but nothing registers them (404 for all three
+  users' tokens); no MCP tool and no app route exposes a writer's held question; `/api/requests` is empty on all
+  three instances. Not answered.
+- Ground truth after filing (`.gwnext/e2e/gt-after-filing.json`, each user's own graph token, read_document by
+  title and search_graph): Brask-7 plate at Production floor, seen by all three; Dellicott Framm at **Production
+  floor, seen by all three (the audience check did not raise it; no rehome entry in the queue)**; Ondreval,
+  Grunny, torque change at Operations, seen by admin and alice, not bob; Plinth-9 at the top, admin only.
