@@ -34,7 +34,7 @@ export const OFF_RECORD_REFUSAL = "this conversation is off record, so nothing f
  * What an off-record chat agent may call: the tools that only read and carry nothing of the conversation into the
  * graph. Everything else is refused, so a tool added later is closed until someone decides it belongs here.
  */
-export const OFF_RECORD_TOOLS = new Set(["search_graph", "schema_graph", "query_graph", "about_thing", "open_node", "read_document", "find_shareable", "list_grants", "list_pending_writes", "open_needs"]);
+export const OFF_RECORD_TOOLS = new Set(["search_graph", "schema_graph", "query_graph", "about_thing", "open_node", "read_document", "find_shareable", "list_grants", "list_pending_writes", "open_needs", "held_questions"]);
 
 /** every tool registered on this server from here on refuses an off-record chat agent at the call, before its handler */
 export function gateOffRecordTools(server, identity) {

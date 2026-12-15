@@ -325,6 +325,16 @@ export interface NewGrant {
 }
 
 /** a request for access routed to this person: someone asked; these entries of theirs match */
+/** a question a filing worker holds for this person about something they put on record (graph-rag filing.js) */
+export interface HeldQuestion {
+  id: string;
+  question: string;
+  /** the record's title and the piece the question is about, when known */
+  record?: string;
+  piece?: string;
+  asked_at: string;
+}
+
 export interface IncomingRequest {
   id: string;
   question: string;
@@ -479,6 +489,18 @@ export const api = {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ entries, ...(until ? { until } : {}) }),
+      }),
+    );
+  },
+  async heldQuestions(): Promise<{ questions: HeldQuestion[] }> {
+    return json(await fetch("/api/filing/held"));
+  },
+  async answerHeld(id: string, answer: string): Promise<{ answered: string; worker?: string }> {
+    return json(
+      await fetch(`/api/filing/held/${encodeURIComponent(id)}/answer`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ answer }),
       }),
     );
   },

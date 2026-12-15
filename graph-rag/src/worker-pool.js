@@ -452,23 +452,31 @@ export async function finishThread(jobId, { status, summary, outage }) {
   return { status: next };
 }
 
-/** wake a thread that waited: it resumes with this message */
-export async function resumeThread(jobId, resume) {
-  const job = (await adbQuery("SELECT payload, status FROM Job WHERE id = :id AND kind = 'review'", { id: jobId }))[0];
-  if (!job) return;
+/**
+ * Wake a thread that waited: it resumes with this message. `reopen` (a Held question its recorder answered, R2): a
+ * thread that was closed or failed meanwhile is woken too, since the answer is what its piece waited for and nobody
+ * else would file it. Returns what became of it: "resumed", "queued" (it resumes once its running turn ends),
+ * "missing", or "not resumed (<status>)".
+ */
+export async function resumeThread(jobId, resume, { reopen = false } = {}, db = { adbQuery, adbCommand }) {
+  const job = (await db.adbQuery("SELECT payload, status FROM Job WHERE id = :id AND kind = 'review'", { id: jobId }))[0];
+  if (!job) return "missing";
   if (job.status === "running" || job.status === "pending") {
     // still working (or about to): it resumes with this once its turn ends
     const p = JSON.parse(job.payload || "{}");
     p.next_resume = [...(p.next_resume ?? []), resume].slice(-5);
-    await adbCommand("UPDATE Job SET payload = :p WHERE id = :id", "sql", { p: JSON.stringify(p), id: jobId });
-    return;
+    await db.adbCommand("UPDATE Job SET payload = :p WHERE id = :id", "sql", { p: JSON.stringify(p), id: jobId });
+    return "queued";
   }
+  const from = reopen ? ["waiting", "done", "closed", "failed"] : ["waiting", "done"];
+  if (!from.includes(job.status)) return `not resumed (${job.status})`;
   const payload = { ...JSON.parse(job.payload || "{}"), resume };
-  await adbCommand("UPDATE Job SET status = 'pending', payload = :p, priority = 8, run_after = :now, updated_at = :now WHERE id = :id AND status IN ['waiting', 'done']", "sql", {
+  await db.adbCommand(`UPDATE Job SET status = 'pending', payload = :p, priority = 8, run_after = :now, updated_at = :now WHERE id = :id AND status IN [${from.map((s) => `'${s}'`).join(", ")}]`, "sql", {
     p: JSON.stringify(payload),
     now: new Date().toISOString(),
     id: jobId,
   });
+  return "resumed";
 }
 
 export async function listQuestions(status = "open") {

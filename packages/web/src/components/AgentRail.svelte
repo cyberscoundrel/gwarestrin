@@ -73,7 +73,11 @@
     const count = () =>
       void api
         .incomingRequests()
-        .then((r) => (askedOfYou = r.requests.filter((x) => x.status === "open").length))
+        .then(async (r) => {
+          // and the questions filing workers hold for this person about their records (Shared access › Asked of you)
+          const held = await api.heldQuestions().then((h) => h.questions.length).catch(() => 0);
+          askedOfYou = r.requests.filter((x) => x.status === "open").length + held;
+        })
         .catch(() => (askedOfYou = 0));
     count();
     const t = setInterval(count, 60_000);

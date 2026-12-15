@@ -110,6 +110,15 @@ export async function registerKnowledgeRoutes(app: FastifyInstance, manager: Age
       return proxy(reply, `/api/requests/${encodeURIComponent(id)}/${action}`, { method: "POST", body: action === "answer" ? (req.body ?? {}) : {} });
     });
   }
+  // the questions filing workers hold for this person about what they put on record (graph-rag returns only theirs),
+  // and the person's answer: the question closes and its worker files the piece again
+  app.get("/api/filing/held", async (_req, reply) => proxy(reply, "/api/filing/held"));
+  app.post("/api/filing/held/:id/answer", async (req, reply) => {
+    const { id } = req.params as { id: string };
+    const answer = (req.body as { answer?: unknown } | undefined)?.answer;
+    if (typeof answer !== "string" || !answer.trim() || answer.length > 2000) return reply.code(400).send({ error: "answer: text, at most 2000 characters" });
+    return proxy(reply, `/api/filing/held/${encodeURIComponent(id)}/answer`, { method: "POST", body: { answer } });
+  });
   // the organization's data-scoping policy (graph-rag lets only a root person change it)
   app.get("/api/policy", async (_req, reply) => proxy(reply, "/api/policy"));
   app.put("/api/policy", async (req, reply) => proxy(reply, "/api/policy", { method: "PUT", body: req.body ?? {} }));

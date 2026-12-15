@@ -23,6 +23,7 @@
  * The filing stream owns this module.
  */
 import { randomUUID } from "node:crypto";
+import { z } from "zod";
 import { adbCommand as realCommand, adbQuery as realQuery, ENTITY_LABEL, RID_RE } from "./db.js";
 import { canSee, EVERYONE, visibleHomes } from "./positions.js";
 import { classKey } from "./model/classes.js";
@@ -202,7 +203,9 @@ export async function liveEnv(over = {}) {
     enter: over.enter ?? ((args, opts = {}) => enterData(args, { db, fetch: over.fetch, positions, people: over.people, policy: over.policy, journal: makeJournal(env), index: over.index, ...opts })),
     add: over.add ?? ((args, opts = {}) => addData(args, { db, fetch: over.fetch, positions, people: over.people, policy: over.policy, journal: makeJournal(env), index: over.index, ...opts })),
     signal: over.signal ?? (async (kind, payload) => (await import("./master-tools.js")).emitSignal(kind, payload)),
-    resume: over.resume ?? (async (job, message) => (await import("./worker-pool.js")).resumeThread(job, message)),
+    // an answered Held question wakes its worker even when the thread was closed or failed meanwhile (R2: the recorder's
+    // answer is what it waited for); every other resume goes only to a thread that waits or is done
+    resume: over.resume ?? (async (job, message) => (await import("./worker-pool.js")).resumeThread(job, message, { reopen: Boolean(message && "held" in message) })),
     now: over.now ?? (() => new Date().toISOString()),
     rule: over.rule,
   };
@@ -1318,21 +1321,39 @@ export async function settleProposals(env) {
   return { filed };
 }
 
-/** the Held questions put to this person (only theirs: R2 asks whoever put it on record) */
+/**
+ * The Held questions put to this person (only theirs: R2 asks whoever put it on record), each with the title of the
+ * record and the piece it is about, so the person (or their own chat agent) knows what it asks about. The record is
+ * the person's own, and a writer always reads what they wrote.
+ */
 export async function heldQuestionsFor(person, db = realDb) {
-  const rows = await db.adbQuery("SELECT id, job_id, question, filing_entry, status, answer, created_at FROM WorkerQuestion WHERE asked_of = :p AND status = 'open' ORDER BY created_at ASC LIMIT 200", { p: String(person) }).catch(() => []);
-  return rows.map((r) => ({ id: r.id, question: r.question, entry: r.filing_entry, asked_at: r.created_at }));
+  if (!String(person ?? "").trim()) return [];
+  const rows = await db.adbQuery("SELECT id, job_id, entry, question, filing_entry, status, answer, created_at FROM WorkerQuestion WHERE asked_of = :p AND status = 'open' ORDER BY created_at ASC LIMIT 200", { p: String(person) }).catch(() => []);
+  const out = [];
+  for (const r of rows) {
+    const e = r.filing_entry ? (await db.adbQuery("SELECT record, piece FROM FilingEntry WHERE id = :id LIMIT 1", { id: String(r.filing_entry) }).catch(() => []))[0] : null;
+    // a question with no entry (a kick-back the orchestrator held): its section names the record
+    const docId = e?.record ?? (RID_RE.test(String(r.entry ?? "")) ? (await db.adbQuery(`SELECT _doc_id FROM ${r.entry}`).catch(() => []))[0]?._doc_id : null);
+    const doc = docId ? (await db.adbQuery(`SELECT name FROM ${ENTITY_LABEL} WHERE _kind = 'document' AND _doc_id = :d LIMIT 1`, { d: String(docId) }).catch(() => []))[0] : null;
+    out.push({ id: r.id, question: r.question, entry: r.filing_entry ?? null, ...(doc?.name ? { record: doc.name } : {}), ...(e?.piece ? { piece: e.piece } : {}), asked_at: r.created_at });
+  }
+  return out;
 }
 
-/** the recorder answers a Held question: the worker is resumed to file the piece again (a new entry pointing back) */
-export async function answerHeld(id, answer, person, env) {
+/**
+ * The recorder answers a Held question (R2): the question closes and the worker that held the piece is resumed to file
+ * it again with the answer (a new entry pointing back, `refiles`). `via`: the person's own chat agent passing on their
+ * words (builder's choice, docs/build/december-held-questions.md: the agent acts for the person, as when it records).
+ * The reply says what became of the worker: resumed, queued behind its running turn, or not resumable.
+ */
+export async function answerHeld(id, answer, person, env, { via = null } = {}) {
   const q = (await env.db.adbQuery("SELECT FROM WorkerQuestion WHERE id = :id AND status = 'open'", { id: String(id) }))[0];
-  if (!q || q.asked_of !== person) throw refuse(`no open question ${id} for you`);
+  if (!q || !person || q.asked_of !== person) throw refuse(`no open question ${id} for you`);
   const text = String(answer ?? "").trim().slice(0, 2000);
   if (!text) throw refuse("an answer");
-  await env.db.adbCommand("UPDATE WorkerQuestion SET status = 'answered', answer = :a, answered_by = :u, answered_at = :now WHERE id = :id", "sql", { a: text, u: person, now: env.now(), id: q.id });
-  await env.resume(q.job_id, { held: q.filing_entry, question: q.question, answer: text, answered_by: person });
-  return { answered: q.id };
+  await env.db.adbCommand("UPDATE WorkerQuestion SET status = 'answered', answer = :a, answered_by = :u, answered_at = :now WHERE id = :id", "sql", { a: text, u: via ? `${person} (through ${String(via).slice(0, 80)})` : person, now: env.now(), id: q.id });
+  const worker = await env.resume(q.job_id, { held: q.filing_entry, question: q.question, answer: text, answered_by: person });
+  return { answered: q.id, worker: typeof worker === "string" ? worker : "resumed", note: "The worker that asked files the piece again with this answer." };
 }
 
 /** the log, for the admin and the orchestrator (NEEDS A RULING F16: who else sees it) */
@@ -1436,6 +1457,42 @@ export function registerFilingRoutes(app, { resolveIdentity, personOf, isRoot })
       res.status(e.refused ? 400 : 500).json({ error: String(e.message ?? e) });
     }
   });
+}
+
+/**
+ * The writer's own chat agent sees and answers the questions held for its person (R2): listed for any identity that
+ * is a person or acts for one (never a graph role: createServer registers these only when `!role`), and only that
+ * person's. Listing is a read (allowed off record, record-state.js); answering feeds a record, so it is a write and is
+ * refused off record like any other.
+ */
+export const HELD_LIST_TOOL = "held_questions";
+export const HELD_ANSWER_TOOL = "answer_held_question";
+export function registerHeldTools(server, { identity, need, personOf, envOf = () => liveEnv() }) {
+  const person = () => personOf(identity.user);
+  server.tool(
+    HELD_LIST_TOOL,
+    `The questions the filing workers hold for the person you work for: each is about a piece of something they put on
+record that a worker couldn't file without them (which job or row they meant, who or what a name is). Only this
+person's questions are listed. Each has an id, the question, and the record and piece it is about.`,
+    {},
+    async () => {
+      need("read");
+      const questions = await heldQuestionsFor(person(), (await envOf()).db);
+      return { content: [{ type: "text", text: JSON.stringify({ questions, ...(questions.length ? {} : { note: "No questions are open for this person." }) }) }] };
+    },
+  );
+  server.tool(
+    HELD_ANSWER_TOOL,
+    `Pass on the person's answer to one held question (its id from ${HELD_LIST_TOOL}), in their own words. Only once they
+have answered it themselves: never answer for them or guess. The question closes and the worker that asked files the
+piece again with the answer. Refused off record, like every write.`,
+    { id: z.string().min(1).max(80), answer: z.string().min(1).max(2000) },
+    async (args) => {
+      need("write");
+      const out = await answerHeld(args.id, args.answer, person(), await envOf(), { via: identity.agent ? identity.user : null });
+      return { content: [{ type: "text", text: JSON.stringify(out) }] };
+    },
+  );
 }
 
 /** WorkerQuestion carries who a Held question is for and which entry it holds (the filing stream's type, not the contract's) */

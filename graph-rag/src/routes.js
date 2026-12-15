@@ -22,6 +22,7 @@ import { createServer } from "./server.js";
 import { isOffRecord, OFF_RECORD_REFUSAL } from "./record-state.js";
 import { registerClassRoutes } from "./routes-classes.js";
 import { withDiscoveryRole } from "./classes.js";
+import { registerFilingRoutes } from "./filing.js";
 
 /** ---- http ---- */
 export const app = express();
@@ -73,6 +74,8 @@ app.post("/mcp", async (req, res) => {
 app.get("/mcp", (_req, res) => res.status(405).json({ error: "POST only (stateless)" }));
 app.get("/health", (_req, res) => res.json({ ok: true, facets_indexed: [...knownIndexes] }));
 registerClassRoutes(app);
+// a person's held questions and their answers, and the filing log for the root (filing.js)
+registerFilingRoutes(app, { resolveIdentity, personOf, isRoot: (identity) => canEditPolicy(identity, scopeOf(identity)) });
 
 /** write-approval queue HTTP (for review UIs); approve-capability required */
 function queueIdentity(req) {

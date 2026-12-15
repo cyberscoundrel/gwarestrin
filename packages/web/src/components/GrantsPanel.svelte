@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { ArrowRight, CalendarClock, CircleCheck, Plus, Search, Share2, TriangleAlert, User, X } from "lucide";
-  import { api, type GrantView, type IncomingRequest, type PositionsView } from "../lib/api.js";
+  import { api, type GrantView, type HeldQuestion, type IncomingRequest, type PositionsView } from "../lib/api.js";
   import Dialog from "./Dialog.svelte";
   import Dropdown from "./Dropdown.svelte";
   import EmptyState from "./EmptyState.svelte";
@@ -22,6 +22,9 @@
   let requests = $state<IncomingRequest[]>([]);
   let reqPicked = $state<Record<string, string[]>>({});
   let reqUntil = $state<Record<string, string>>({});
+  // questions filing workers hold for this person about what they put on record, and the answers being written
+  let held = $state<HeldQuestion[]>([]);
+  let heldAnswer = $state<Record<string, string>>({});
   let loaded = $state(false);
   let error = $state("");
   let notice = $state("");
@@ -56,6 +59,7 @@
       if (tree.scoped) {
         grants = (await api.grants()).grants;
         requests = (await api.incomingRequests().catch(() => ({ requests: [] }))).requests;
+        held = (await api.heldQuestions().catch(() => ({ questions: [] }))).questions;
         for (const r of requests) {
           // only the closest match starts picked: looser ones are shown, for the owner to add
           const open = r.entries.filter((e) => !e.shared);
@@ -221,6 +225,26 @@
     }
   }
 
+  async function answerHeld(q: HeldQuestion): Promise<void> {
+    const text = (heldAnswer[q.id] ?? "").trim();
+    if (!text) {
+      error = "Write your answer first.";
+      return;
+    }
+    busyId = q.id;
+    error = "";
+    try {
+      await api.answerHeld(q.id, text);
+      notice = `Answered. The worker files ${q.record ? `“${q.record}”` : "that piece"} again with your answer.`;
+      delete heldAnswer[q.id];
+      await refresh();
+    } catch (e) {
+      error = e instanceof Error ? e.message : String(e);
+    } finally {
+      busyId = null;
+    }
+  }
+
   async function dismiss(r: IncomingRequest): Promise<void> {
     busyId = r.id;
     error = "";
@@ -330,7 +354,33 @@
   </li>
 {/snippet}
 
+{#snippet heldRow(q: HeldQuestion)}
+  <li class="animate-enter grid gap-3 rounded-lg border border-edge2 bg-panel p-4">
+    <div class="grid gap-1.5">
+      <span class="text-sm text-fg">About <span class="font-medium">{q.record ?? "something you put on record"}</span></span>
+      {#if q.piece}<span class="text-xs text-faint">{q.piece}</span>{/if}
+      <p class="m-0 border-l-2 border-edge2 pl-2.5 text-sm leading-relaxed text-dim">{q.question}</p>
+    </div>
+    <textarea class="input min-h-14 resize-y text-sm" aria-label="your answer to: {q.question}" bind:value={heldAnswer[q.id]} disabled={busyId === q.id} placeholder="Your answer, in your own words"></textarea>
+    <div class="flex">
+      <span class="ml-auto"></span>
+      <button class="btn btn-primary btn-sm" disabled={busyId === q.id || !(heldAnswer[q.id] ?? "").trim()} onclick={() => void answerHeld(q)}>
+        {busyId === q.id ? "Answering…" : "Answer"}
+      </button>
+    </div>
+    <span class="text-2xs text-faint">A worker filing your record couldn't settle this without you. Your agent can take the answer too.</span>
+  </li>
+{/snippet}
+
 {#snippet listView()}
+  {#if held.length}
+    <section class="grid gap-3 px-5 pt-5">
+      <h4 class="m-0 text-xs font-medium text-dim">Questions about your records</h4>
+      <ul class="m-0 grid list-none gap-3 p-0">
+        {#each held as q (q.id)}{@render heldRow(q)}{/each}
+      </ul>
+    </section>
+  {/if}
   {#if !tree?.scoped}
     <EmptyState icon={Share2} title="Nothing to share yet" hint="This workspace's knowledge graph isn't divided into positions, so everyone already sees all of it." />
   {:else}

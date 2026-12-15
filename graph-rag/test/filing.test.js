@@ -1326,3 +1326,133 @@ test("the orchestrator may name any class to a worker reading as the top; with W
   await ask();
   await assert.rejects(answerRequest(h.store.requests_.at(-1).id, { decision: "use_class", class: "payroll" }, "orchestrator", h.env), /isn't a class the worker's audience can see/);
 });
+
+// ---- December: the writer sees and answers the questions held for them (docs/build/december-held-questions.md) ----
+
+/** the fake database answers WorkerQuestion and FilingEntry reads from what was written (held questions) */
+function heldDb(h) {
+  const query = h.db.adbQuery.bind(h.db);
+  const command = h.db.adbCommand.bind(h.db);
+  const rows = () => h.db.questions.map((q) => ({ id: q.id, job_id: q.job, entry: q.entry, question: q.q, asked_of: q.of, filing_entry: q.fe, status: q.status ?? "open", answer: q.answer ?? null, answered_by: q.answered_by ?? null, created_at: q.now }));
+  h.db.adbQuery = async (sql, params = {}) => {
+    if (sql.includes("FROM WorkerQuestion WHERE asked_of")) return rows().filter((r) => r.asked_of === params.p && r.status === "open");
+    if (sql.includes("FROM WorkerQuestion WHERE id")) return rows().filter((r) => r.id === params.id && r.status === "open");
+    if (sql.includes("FROM FilingEntry WHERE id")) return h.store.entries_.filter((e) => e.id === params.id).map((e) => ({ record: e.record, piece: e.piece }));
+    if (sql.startsWith("SELECT name FROM Entity WHERE _kind = 'document' AND _doc_id = :d")) return params.d === "doc-1" ? [{ name: "Toro pickup" }] : [];
+    return query(sql, params);
+  };
+  h.db.adbCommand = async (sql, lang, params = {}) => {
+    if (sql.startsWith("UPDATE WorkerQuestion SET status = 'answered'")) Object.assign(h.db.questions.find((q) => q.id === params.id), { status: "answered", answer: params.a, answered_by: params.u });
+    return command(sql, lang, params);
+  };
+  return h;
+}
+
+test("held questions: the writer lists only their own, with the record and piece; answering closes it and resumes its worker to file the piece again", async () => {
+  const { answerHeld, heldQuestionsFor } = await import("../src/filing.js");
+  const { resumeBrief } = await import("../src/pool.js");
+  const h = heldDb(setup());
+  const held = await holdPiece({ section: "#71:3", piece: "the Toro job", question: "Which Toro job did you mean: 4471 or 4472?", class: "jobs" }, identity, h.env);
+  // one for someone else (another record's recorder)
+  h.db.questions.push({ id: "q-alice", job: "j2", entry: "#71:9", q: "Who is Ondreval?", of: "alice", fe: null, now: "2026-11-10T00:00:00.000Z" });
+  const bobs = await heldQuestionsFor("bob", h.db);
+  assert.equal(bobs.length, 1);
+  assert.deepEqual([bobs[0].question, bobs[0].entry, bobs[0].record, bobs[0].piece], ["Which Toro job did you mean: 4471 or 4472?", held.entry, "Toro pickup", "the Toro job"]);
+  assert.deepEqual((await heldQuestionsFor("alice", h.db)).map((q) => q.id), ["q-alice"]);
+  assert.deepEqual(await heldQuestionsFor("", h.db), [], "nobody: nothing");
+  // only the person it was put to answers it, with something to say
+  await assert.rejects(answerHeld(bobs[0].id, "4471", "alice", h.env), /no open question/);
+  await assert.rejects(answerHeld(bobs[0].id, "   ", "bob", h.env), /an answer/);
+  const r = await answerHeld(bobs[0].id, "the one for Toro due Thursday, 4471", "bob", h.env, { via: "bob/agent:c1" });
+  assert.equal(r.answered, bobs[0].id);
+  assert.equal(h.db.questions[0].status, "answered");
+  assert.equal(h.db.questions[0].answered_by, "bob (through bob/agent:c1)");
+  assert.deepEqual(await heldQuestionsFor("bob", h.db), [], "the question closed");
+  await assert.rejects(answerHeld(bobs[0].id, "again", "bob", h.env), /no open question/, "answered once");
+  // its worker is resumed with the answer, told to re-file that entry
+  assert.equal(h.resumed.length, 1);
+  assert.equal(h.resumed[0].job, identity.role.job);
+  assert.deepEqual([h.resumed[0].message.held, h.resumed[0].message.answer, h.resumed[0].message.answered_by], [held.entry, "the one for Toro due Thursday, 4471", "bob"]);
+  const brief = resumeBrief(h.resumed[0].message);
+  assert.match(brief, /bob answered your question/);
+  assert.match(brief, /4471/);
+  assert.match(brief, new RegExp(`refiles: "${held.entry}"`));
+  // and the resumed worker files the piece again, pointing back at the Held entry
+  const k = await keepPiece({ section: "#71:3", piece: "the Toro job is 4471", instances: ["#80:1"], refiles: held.entry }, identity, h.env);
+  assert.equal(h.store.entries_.find((e) => e.id === k.entry).refiled_from, held.entry);
+});
+
+test("held questions: an answer wakes the thread even when it was closed or failed meanwhile; other resumes don't, a running thread gets it after its turn", async () => {
+  const { resumeThread } = await import("../src/worker-pool.js");
+  const jobs = new Map([
+    ["closed", { status: "closed", payload: "{}" }],
+    ["failed", { status: "failed", payload: "{}" }],
+    ["done", { status: "done", payload: "{}" }],
+    ["running", { status: "running", payload: "{}" }],
+  ]);
+  const cmds = [];
+  const db = {
+    adbQuery: async (_sql, { id }) => (jobs.has(id) ? [jobs.get(id)] : []),
+    adbCommand: async (sql, _l, p) => (cmds.push({ sql, p }), [{ count: 1 }]),
+  };
+  assert.equal(await resumeThread("closed", { question: "q", answer: "a" }, {}, db), "not resumed (closed)", "an ordinary resume leaves a closed thread closed");
+  assert.equal(await resumeThread("closed", { held: "e1", answer: "a" }, { reopen: true }, db), "resumed");
+  assert.match(cmds.at(-1).sql, /status IN \['waiting', 'done', 'closed', 'failed'\]/);
+  assert.equal(JSON.parse(cmds.at(-1).p.p).resume.held, "e1");
+  assert.equal(await resumeThread("failed", { held: "e1", answer: "a" }, { reopen: true }, db), "resumed");
+  assert.equal(await resumeThread("done", { held: "e1", answer: "a" }, {}, db), "resumed");
+  assert.equal(await resumeThread("running", { held: "e1", answer: "a" }, { reopen: true }, db), "queued");
+  assert.deepEqual(JSON.parse(cmds.at(-1).p.p).next_resume, [{ held: "e1", answer: "a" }]);
+  assert.equal(await resumeThread("gone", { held: "e1" }, { reopen: true }, db), "missing");
+  // the live env reopens for a held answer only
+  const { liveEnv } = await import("../src/filing.js");
+  assert.equal(typeof (await liveEnv({ db: h0db() })).resume, "function");
+});
+const h0db = () => ({ adbQuery: async () => [], adbCommand: async () => [] });
+
+test("held questions: the chat agent's tools list and answer only its person's questions; listing is a read, answering a write", async () => {
+  const { registerHeldTools, HELD_LIST_TOOL, HELD_ANSWER_TOOL } = await import("../src/filing.js");
+  const { personOf } = await import("../src/scope.js");
+  const h = heldDb(setup());
+  await holdPiece({ section: "#71:3", piece: "the Toro job", question: "Which Toro job?", class: "jobs" }, identity, h.env);
+  h.db.questions.push({ id: "q-alice", job: "j2", entry: "#71:9", q: "Who is Ondreval?", of: "alice", fe: null, now: "2026-11-10T00:00:00.000Z" });
+  const tools = new Map();
+  const needs = [];
+  const agent = { user: "bob/agent:c1", agent: true, caps: { read: true, write: "queued" } };
+  registerHeldTools({ tool: (name, _d, _s, fn) => tools.set(name, fn) }, { identity: agent, need: (c) => needs.push(c), personOf, envOf: async () => h.env });
+  assert.deepEqual([...tools.keys()], [HELD_LIST_TOOL, HELD_ANSWER_TOOL]);
+  const listed = JSON.parse((await tools.get(HELD_LIST_TOOL)({})).content[0].text).questions;
+  assert.deepEqual(listed.map((q) => q.question), ["Which Toro job?"], "bob's agent sees bob's question, never alice's");
+  assert.deepEqual(needs, ["read"]);
+  await assert.rejects(tools.get(HELD_ANSWER_TOOL)({ id: "q-alice", answer: "a customer" }), /no open question/, "not someone else's");
+  const out = JSON.parse((await tools.get(HELD_ANSWER_TOOL)({ id: listed[0].id, answer: "4471" })).content[0].text);
+  assert.equal(out.answered, listed[0].id);
+  assert.deepEqual(needs, ["read", "write", "write"], "answering is a write (refused off record by need)");
+  assert.equal(h.resumed.length, 1);
+  // off record: need("write") refuses, nothing is answered
+  const off = new Map();
+  registerHeldTools({ tool: (name, _d, _s, fn) => off.set(name, fn) }, { identity: agent, need: (c) => { if (c === "write") throw new Error("off record"); }, personOf, envOf: async () => h.env });
+  h.db.questions.push({ id: "q-bob2", job: identity.role.job, entry: "#71:3", q: "And the quantity?", of: "bob", fe: null, now: "2026-11-10T00:00:09.000Z" });
+  await assert.rejects(off.get(HELD_ANSWER_TOOL)({ id: "q-bob2", answer: "500" }), /off record/);
+  assert.equal(h.db.questions.find((q) => q.id === "q-bob2").status ?? "open", "open");
+});
+
+test("held questions: the routes are registered, a person reads their own, the person answers over HTTP, an agent or a graph role doesn't", async () => {
+  const src = readFileSync(new URL("../src/routes.js", import.meta.url), "utf8");
+  assert.match(src, /registerFilingRoutes\(app, \{ resolveIdentity, personOf, isRoot/, "routes.js wires the filing routes");
+  const { registerFilingRoutes } = await import("../src/filing.js");
+  const routes = new Map();
+  const app = { get: (p, fn) => routes.set(`GET ${p}`, fn), post: (p, fn) => routes.set(`POST ${p}`, fn) };
+  const who = { "t-bob": { user: "bob", caps: {} }, "t-agent": { user: "bob/agent:c1", agent: true, caps: {} }, "t-worker": { user: "admin/agent:w", role: { kind: "worker" }, caps: {} } };
+  registerFilingRoutes(app, { resolveIdentity: (a) => who[String(a).replace("Bearer ", "")] ?? null, personOf: (u) => String(u).split("/agent:")[0], isRoot: () => false });
+  assert.ok(routes.has("GET /api/filing/held") && routes.has("POST /api/filing/held/:id/answer") && routes.has("GET /api/filing/log"));
+  const call = async (key, token, { params = {}, body = {} } = {}) => {
+    const res = { code: 200, body: null, status(c) { this.code = c; return this; }, json(b) { this.body = b; return this; } };
+    await routes.get(key)({ headers: { authorization: `Bearer ${token}` }, params, body, query: {} }, res);
+    return res;
+  };
+  assert.equal((await call("GET /api/filing/held", "t-worker")).code, 401);
+  assert.equal((await call("GET /api/filing/held", "nobody")).code, 401);
+  assert.equal((await call("POST /api/filing/held/:id/answer", "t-agent", { params: { id: "x" }, body: { answer: "a" } })).code, 401, "an agent answers through its tool, on record");
+  assert.equal((await call("GET /api/filing/log", "t-bob")).code, 403, "the log is the root's");
+});

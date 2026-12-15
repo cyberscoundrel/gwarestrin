@@ -19,7 +19,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { DOC_STORE, GRADER_MODEL, log, loops, PORT, POSITION_MAP_PATH, PRUNE_SINK, SWEEP_INTERVAL_MS, TOKEN_MAP_PATH } from "./context.js";
 import { adbCommand, ensureIndex, ENTITY_LABEL, FACETS, knownIndexes } from "./db.js";
-import { loadPositionMap, loadTokenMap, positionMap, requireCap, resolveWriteHome, SCOPED, scopeOf, writerOf } from "./scope.js";
+import { loadPositionMap, loadTokenMap, personOf, positionMap, requireCap, resolveWriteHome, SCOPED, scopeOf, writerOf } from "./scope.js";
 import { aboutThing, queryGraph, schemaGraph, searchGraph } from "./search.js";
 import { derivedFloor, ensureReadMarkSchema, entryAudience, recordReads, regradeTick } from "./floor.js";
 import { approvePending, backfillIdentity, decideWrite, ensurePendingSchema, executeGraph, listPending, queueWrite, rejectPending, setHome, upsertEntities } from "./write.js";
@@ -29,6 +29,7 @@ import { docStore, ensureDocumentSchema, readDocument, requestIngest, sweepOrpha
 import { ensureWorkerSchema, expireLeases, PROPOSED_NOTE, wakeIdleWaiting, worker, workerModel, workerTick } from "./worker-pool.js";
 import { registerWorkerTools, workerUpsert } from "./worker-tools.js";
 import { registerRecordTools } from "./record-tools.js";
+import { registerHeldTools } from "./filing.js";
 import { gateOffRecordTools, isOffRecord, loadThreadRecords, OFF_RECORD_REFUSAL, registerThreadRecordRoute } from "./record-state.js";
 import { statements as modelStatements } from "./model/schema.js";
 import { batchTick, ensureMasterSchema, registerHandlerTools, registerLiaisonTools, registerMasterTools } from "./master-tools.js";
@@ -328,6 +329,8 @@ a class with its parents and description.${role === "worker" ? " It shows what y
 
   // ---- a person's chat agent puts a condensed section of an on-record thread on record (record-tools.js) ----
   if (SCOPED && writable && !role) registerRecordTools(server, { identity, scope, need });
+  // the questions filing workers hold for this person (R2): their own chat agent lists and answers them (filing.js)
+  if (SCOPED && !role) registerHeldTools(server, { identity, need, personOf });
 
   // ---- the class tree, instances and dependency, by role (routes-classes.js) ----
   if (SCOPED) registerClassTools(server, { identity, scope, need, readScope });
