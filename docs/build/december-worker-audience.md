@@ -64,6 +64,8 @@ coordinator's choice for a gap the user did not speak to; **builder's default** 
 
 ## The cheap code-side guard for questions (proposed, not built)
 
+(Built 2026-12-22: `december-deploy-20261222.md`.)
+
 A worker's question text could be checked against what it read above the writer: record the values of rows it read
 from tables the writer can't read (`writerMayRead` false) during the job, and refuse a `hold_piece` question that
 contains one (a number, or a name column's value), telling the worker to word it from the note. About 30 lines in
