@@ -35,6 +35,7 @@ import { tableShape, writable as declaredWritable } from "./model/sources.js";
 import { loadSources, sourceFor } from "./sources.js";
 import { addDependency, relateInstance } from "./instances.js";
 import { linksWiden, workerReader } from "./worker-audience.js";
+import { ensureGuardSchema, guardQuestion, openRefusals, rememberRows } from "./question-guard.js";
 
 const realDb = { adbCommand: realCommand, adbQuery: realQuery };
 const json = (v) => (v === null || v === undefined ? null : JSON.stringify(v));
@@ -269,6 +270,9 @@ async function assertTableReadable(env, ctx, table, as = audienceOf(env, ctx)) {
 
 /** could the note's writer (its home, not the worker's audience) read this table: the same rule as assertTableReadable */
 const writerMayRead = (env, ctx, table) => assertTableReadable(env, ctx, table, ctx.home).then(() => true, () => false);
+
+/** rows the worker was shown, remembered for the guard on its questions (question-guard.js), as its recorder may read the table or not */
+const remember = async (env, ctx, table, rows) => rememberRows(env, ctx, rows, await assertTableReadable(env, ctx, table, ctx.recorder?.position ?? ctx.home).then(() => true, () => false));
 
 /** a worker's read of a row: only from a table its audience may read */
 async function workerRead(env, ctx, key) {
@@ -720,8 +724,12 @@ export async function holdPiece(args, identity, env) {
   const table = args.key ? tableOf(args.key) : args.table ? String(args.table).trim() : cls ? (await env.classes.get(cls))?.record_table : null;
   if (!table) throw refuse("a Held piece goes to a source: name its table or key, or its class's table. If no system holds it, keep it (graph-rag_keep_piece)");
   const target = { table, key: args.key ? parseKey(args.key)?.key ?? null : null, fields: args.fields ?? null };
-  const entry = await holdEntry(env, ctx, { section, piece, cls, target, question, refiled: await refiledFrom(env, ctx, args.refiles) });
-  return { outcome: HELD, entry: entry.id, note: "Held: whoever put it on record is asked. Carry on with the other pieces." };
+  const refiled = await refiledFrom(env, ctx, args.refiles);
+  // the writer may stand below what this worker reads: its words are checked before they are asked (question-guard.js)
+  const q = await guardQuestion(env, ctx, { section, piece, question, cls, target });
+  if (q.refuse) throw refuse(q.refuse);
+  const entry = await holdEntry(env, ctx, { section, piece: q.piece, cls, target, question: q.question, refiled, ...(q.built ? { reason: `the question was built by code: ${q.built}` } : {}) });
+  return { outcome: HELD, entry: entry.id, note: `Held: whoever put it on record is asked${q.built ? ", in words graph-rag chose: yours could carry what they can't see" : ""}. Carry on with the other pieces.` };
 }
 
 /** keep a piece no system holds: the document is the source, linked to the instances it is about (R2) */
@@ -1072,6 +1080,7 @@ export async function resolveName(args, identity, env) {
     await assertTableReadable(env, ctx, String(args.table).trim());
     source = await env.findRows(t[0], t[1], String(args.column), String(args.name), { audience: audienceOf(env, ctx) });
     if (source.status === "refused") throw refuse(`${args.table}: ${source.error}`);
+    await remember(env, ctx, String(args.table).trim(), source.rows);
   }
   return { instances, ...(source ? { source } : {}), note: source?.status === "unreachable" ? "The source can't be reached: a piece that needs it is Held." : undefined };
 }
@@ -1112,6 +1121,7 @@ export async function findText(args, identity, env, { orchestrator = false } = {
   if (r.status === "refused") throw refuse(`${table}: ${r.why}`);
   if (!["found", "ambiguous", "none"].includes(r.status)) return { status: "unreachable", note: `The source can't be reached: ${String(r.why ?? "").slice(0, 200)}. A piece that needs it is Held.` };
   const { filing: _f, ...out } = r;
+  if (ctx) await remember(env, ctx, table, (out.rows ?? []).map((x) => x.row));
   return out;
 }
 
@@ -1146,6 +1156,8 @@ export async function describeSourceFor(args, identity, env, { orchestrator = fa
   if (r.status === "refused") throw refuse(`${system}:${name}: ${r.why}`);
   if (r.status !== "found") return { status: "unreachable", note: `The source can't be reached: ${String(r.why ?? "").slice(0, 200)}` };
   const { filing: _f, status: _s, ...out } = r;
+  // the few values of a column are shown apart from their rows: each is remembered as one
+  if (ctx) await remember(env, ctx, `${system}:${name}`, [...(out.sample ?? []), ...Object.entries(out.values ?? {}).flatMap(([col, vs]) => vs.map((v) => ({ [col]: v })))]);
   return out;
 }
 
@@ -1192,6 +1204,8 @@ export async function giveAccount(args, identity, env) {
   const ctx = await jobContext(identity, env.db);
   if (!ctx) throw refuse("this thread has no record to file");
   if (Object.keys(ctx.corrections ?? {}).length) await settleCorrections(env, ctx);
+  // a hold the guard refused and the worker never sent again is held now, with a question built by code: none is lost
+  for (const q of await openRefusals(env, ctx)) await holdEntry(env, ctx, { ...q, reason: `the question was built by code: ${q.built}`, account: { said: "refused by the question guard and not sent again: held by graph-rag", at: env.now() } });
   const mine = await env.store.entries({ worker: ctx.job });
   const byId = new Map(mine.map((e) => [e.id, e]));
   for (const p of args.pieces ?? []) {
@@ -1497,6 +1511,7 @@ piece again with the answer. Refused off record, like every write.`,
 
 /** WorkerQuestion carries who a Held question is for and which entry it holds (the filing stream's type, not the contract's) */
 export async function ensureFilingSchema(db = realDb) {
+  await ensureGuardSchema(db);
   for (const prop of ["asked_of", "filing_entry"]) await db.adbCommand(`CREATE PROPERTY WorkerQuestion.${prop} IF NOT EXISTS STRING`).catch(() => {});
   await db.adbCommand("CREATE INDEX IF NOT EXISTS ON WorkerQuestion (asked_of) NOTUNIQUE").catch(() => {});
   await db.adbCommand(`CREATE PROPERTY ${ENTITY_LABEL}._keys IF NOT EXISTS LIST`).catch(() => {});

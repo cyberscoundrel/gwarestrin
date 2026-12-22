@@ -29,7 +29,8 @@ import { docStore, ensureDocumentSchema, readDocument, requestIngest, sweepOrpha
 import { ensureWorkerSchema, expireLeases, PROPOSED_NOTE, wakeIdleWaiting, worker, workerModel, workerTick } from "./worker-pool.js";
 import { registerWorkerTools, workerUpsert } from "./worker-tools.js";
 import { registerRecordTools } from "./record-tools.js";
-import { registerHeldTools } from "./filing.js";
+import { jobContext, liveEnv, registerHeldTools } from "./filing.js";
+import { watchWorkerReads } from "./question-guard.js";
 import { gateOffRecordTools, isOffRecord, loadThreadRecords, OFF_RECORD_REFUSAL, registerThreadRecordRoute } from "./record-state.js";
 import { statements as modelStatements } from "./model/schema.js";
 import { batchTick, ensureMasterSchema, registerHandlerTools, registerLiaisonTools, registerMasterTools } from "./master-tools.js";
@@ -99,6 +100,8 @@ export function createServer(identity) {
     : "";
   // a discovery run is held to read tools, the class tree and instances (discovery.js, R11)
   const server = gateDiscoveryTools(gateOffRecordTools(new McpServer({ name: "graph-rag", version: "0.3.0" }), identity), identity, { isDiscoveryEntry: async (rid) => Boolean(await discoveryRunOf(rid)) });
+  // what a filing worker is shown, remembered for the guard on its questions to the note's writer (question-guard.js)
+  if (SCOPED && role === "worker") watchWorkerReads(server, identity, async (id) => ({ env: await liveEnv(), ctx: await jobContext(id) }));
   // each identity is only shown the tools its capabilities allow (the
   // handlers check again: listing is not the boundary)
 
