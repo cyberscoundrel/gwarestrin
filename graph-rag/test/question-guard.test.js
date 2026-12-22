@@ -109,13 +109,18 @@ test("a hint that tells hidden candidates apart is refused; the same words about
   await h.readPeople();
   await assert.rejects(h.hold("Which Diep does this note mean — the one currently active, or the inactive one?"), /how many records there are/);
   await assert.rejects(h.hold("There are two people called Diep. Which one?"), /how many records there are/);
+  // what gwnext showed on 2026-12-22: no value, but it says what the hidden record lacks
+  const lacks = setup();
+  await lacks.readPeople();
+  await assert.rejects(lacks.hold("Diep's pay rate is not yet set in the employee system. Should it be entered as this record says?"), /what a system/);
   const seen = [{ p: ["hyster forklift"], n: ["hyster"] }];
   assert.equal(hintIn("We have two forklifts on record, a Hyster and a Toyota. Which one?", "the forklift has a fraying chain", [{ n: ["diep"] }], seen), null);
 });
 
-test("what matching can't catch, on record: a plain question that only implies there is more than one", async () => {
+test("what matching can't catch, on record: a plain question that only implies there is more than one, or a paraphrase", async () => {
   const h = setup();
   await h.readPeople();
+  assert.equal((await h.hold("Has her pay been raised since she was let go?", "her pay")).outcome, "held");
   assert.equal((await h.hold("Which Diep do you mean?")).outcome, "held");
 });
 

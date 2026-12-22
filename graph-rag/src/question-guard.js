@@ -12,7 +12,8 @@
  *
  * Its limit: it matches values, not meaning. A paraphrase, a date written another way, or a plain "which Diep?" that
  * tells the writer there is more than one, passes. One kind of hint is caught (hintIn): words that count or tell apart
- * candidates ("the active one or the inactive one") about a name for which the worker saw a hidden record.
+ * candidates ("the active one or the inactive one"), or say what a system holds of them, about a name of the note for
+ * which the worker saw a hidden record.
  *
  * The thresholds are the builder's choices.
  */
@@ -262,13 +263,15 @@ export function watchWorkerReads(server, identity, contextOf) {
 
 /** ---- the check ---- */
 
-/** words that count candidates or tell them apart */
+/** words that count candidates, tell them apart, or say what a system holds (or doesn't) of them; "the record" alone is the note */
 const HINTS = [
   /\b(two|three|four|five|several|multiple|both|more than one|another|duplicates?|\d+) (?:\p{L}+ ){0,2}(records?|entries|rows|people|persons?|employees?|ones|of them|with|named|called|by that name)\b/iu,
   /\b(there (are|is)|we have|i (see|find|found)) (two|three|four|five|several|multiple|more than one|another)\b/i,
   /\bwhich (one )?of (the|these|those|them)\b/i,
   /\bthe (active|inactive|former|terminated|retired|other|older|newer|one (who|that|with|currently))\b/i,
   /\b(inactive|terminated|no longer (active|employed|with))\b/i,
+  /\bour (?:\p{L}+ ){0,2}(records?|systems?|books|database|tables?|files?|roster|payroll|directory)\b/iu,
+  /\bthe (?:\p{L}+ ){0,2}(records|systems?|books|database|tables?|roster|payroll|directory)\b/iu,
 ];
 
 const ownWords = (own) => ({ text: ` ${norm(own)} `, words: new Set(words(own)), d: new Set([...numbersIn(own), ...moneyIn(own), ...datesIn(own)]), raw: String(own).toLowerCase() });
@@ -298,8 +301,9 @@ export function matches(text, own, hidden, seen, seenAlone = () => false) {
 }
 
 /**
- * The hint a value can't show: the question counts or tells apart candidates for a name of the note, the worker saw a
- * hidden record by that name, and the writer sees fewer than two. A hint in the note's own words is the writer's.
+ * The hint a value can't show: the question counts or tells apart candidates for a name of the note, or says what a system
+ * holds of it ("not yet set in the employee system"), the worker saw a hidden record by that name, and the writer sees
+ * fewer than two. A hint in the note's own words is the writer's.
  */
 export function hintIn(text, own, hidden, seen) {
   const said = HINTS.map((re) => re.exec(text)?.[0]).filter((h) => h && !String(own).toLowerCase().includes(h.toLowerCase()));
@@ -404,7 +408,7 @@ export async function guardQuestion(env, ctx, { section, piece, question, cls = 
     const hint = found.some((f) => f.kind === "hint");
     const values = found.filter((f) => f.kind !== "hint").map((f) => `"${f.value}"`);
     return {
-      refuse: `Not held, and nobody was asked: the question or the piece carries what whoever wrote the note can't see${values.length ? ` (${values.join(", ")})` : ""}${hint ? `${values.length ? "; it also" : ": it"} tells how many records there are, or how they differ` : ""}. Call graph-rag_hold_piece again with a piece and a question in the note's own words only, and what people at the writer's position can see: no name, number or record you found elsewhere, nothing on how many you found or which is active.`,
+      refuse: `Not held, and nobody was asked: the question or the piece carries what whoever wrote the note can't see${values.length ? ` (${values.join(", ")})` : ""}${hint ? `${values.length ? "; it also" : ": it"} tells how many records there are, how they differ, or what a system holds` : ""}. Call graph-rag_hold_piece again with a piece and a question in the note's own words only, and what people at the writer's position can see: no name, number or record you found elsewhere, nothing on how many you found, which is active, or what a system does or doesn't hold.`,
     };
   } catch (e) {
     log.warn(`${tag}: the check failed: ${String(e?.message ?? e).slice(0, 160)}`);
