@@ -471,11 +471,13 @@ export async function resumeThread(jobId, resume, { reopen = false } = {}, db = 
   const from = reopen ? ["waiting", "done", "closed", "failed"] : ["waiting", "done"];
   if (!from.includes(job.status)) return `not resumed (${job.status})`;
   const payload = { ...JSON.parse(job.payload || "{}"), resume };
-  await db.adbCommand(`UPDATE Job SET status = 'pending', payload = :p, priority = 8, run_after = :now, updated_at = :now WHERE id = :id AND status IN [${from.map((s) => `'${s}'`).join(", ")}]`, "sql", {
+  const [done] = await db.adbCommand(`UPDATE Job SET status = 'pending', payload = :p, priority = 8, run_after = :now, updated_at = :now WHERE id = :id AND status IN [${from.map((s) => `'${s}'`).join(", ")}]`, "sql", {
     p: JSON.stringify(payload),
     now: new Date().toISOString(),
     id: jobId,
   });
+  // another resume took the thread between the read and this write (two answers sent at once): this one is queued behind it
+  if (done && Number(done.count) === 0) return resumeThread(jobId, resume, { reopen }, db);
   return "resumed";
 }
 

@@ -1382,6 +1382,24 @@ test("held questions: the writer lists only their own, with the record and piece
   assert.equal(h.store.entries_.find((e) => e.id === k.entry).refiled_from, held.entry);
 });
 
+test("held questions: two answers sent at once both reach the thread: the one that finds it already resumed is queued", async () => {
+  const { resumeThread } = await import("../src/worker-pool.js");
+  const job = { status: "done", payload: "{}" };
+  const db = {
+    adbQuery: async () => [{ ...job }],
+    // as ArcadeDB answers: how many rows the WHERE left to change
+    adbCommand: async (sql, _l, p) => {
+      if (sql.includes("status IN") && job.status !== "done") return [{ count: 0 }];
+      if (sql.includes("status = 'pending'")) job.status = "pending";
+      job.payload = p.p;
+      return [{ count: 1 }];
+    },
+  };
+  assert.deepEqual((await Promise.all(["e1", "e2"].map((held) => resumeThread("j", { held, answer: "a" }, { reopen: true }, db)))).sort(), ["queued", "resumed"]);
+  const p = JSON.parse(job.payload);
+  assert.deepEqual([p.resume.held, p.next_resume.map((r) => r.held)], ["e1", ["e2"]]);
+});
+
 test("held questions: an answer wakes the thread even when it was closed or failed meanwhile; other resumes don't, a running thread gets it after its turn", async () => {
   const { resumeThread } = await import("../src/worker-pool.js");
   const jobs = new Map([
