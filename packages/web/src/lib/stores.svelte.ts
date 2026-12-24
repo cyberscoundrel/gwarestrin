@@ -17,7 +17,8 @@ export interface AgentListItem {
   allowedHosts?: string[] | undefined;
   createdAt: string;
   /** a graph worker thread or the liaison (made by the worker pool) */
-  graphRole?: import("@gwarestrin/shared").GraphRole | undefined;
+  /** made and driven by another service, not by a person */
+  hosted?: import("@gwarestrin/shared").HostedAgent | undefined;
   unread: number;
 }
 
@@ -180,7 +181,7 @@ class Store {
         contextStatus: a.contextStatus,
         allowedHosts: a.gondolin?.allowedHosts,
         createdAt: a.createdAt,
-        graphRole: a.graphRole,
+        hosted: a.hosted,
         unread: this.agents.find((x) => x.id === a.id)?.unread ?? 0,
       }));
       for (const a of agents) if (a.runtime) this.runtime.set(a.id, a.runtime);

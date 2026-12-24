@@ -9,7 +9,8 @@ import type { ProviderRegistry } from "../providers/registry.js";
 import { buildGeneratedProviders, generatedProvidersPath, writeGeneratedProviders } from "../providers/generate.js";
 import { scoped } from "../util/log.js";
 import { graphTokenFor } from "./graph-token.js";
-import { connectionDigest, readTools } from "./connection-digest.js";
+import { connectionDigest } from "./connection-digest.js";
+import { hostedMcpConfig, hostedSecrets, readHostSpec } from "./host-spec.js";
 import { buildStandingInstructions } from "./standing-instructions.js";
 
 /** read by the graph-context extension at every turn */
@@ -22,9 +23,8 @@ const log = scoped("scaffold");
 export const GRAPH_MCP = "graph-rag";
 
 /**
- * pi's tools for a graph worker agent: reading files and the MCP tools (the
- * graph in full; a liaison or handler also other connections' read tools). No
- * shell, no writing files: nothing to reach a connection around its read-only list.
+ * pi's tools for an agent under the Graph worker profile: reading files and the
+ * MCP tools (the graph alone). No shell, no writing files.
  */
 export const WORKER_TOOLS = ["read", "mcp"];
 
@@ -122,7 +122,14 @@ export async function scaffoldAgent(
 
   // MCP subset for pi-mcp-adapter (reads .mcp.json from cwd = workspace).
   // hostConfigDiscovery defaults to "off" in the adapter — no ambient config.
-  if (mcpRegistry) {
+  if (agent.hosted) {
+    // made by another service: its own servers and its own instructions, nothing of this workspace's added
+    const spec = readHostSpec(dirs.root);
+    const scripting = spec.scripting !== false && !instanceOpts?.graphWorker;
+    const config = { mcpServers: hostedMcpConfig(spec, (n) => mcpAllowed(n)), ...(scripting ? {} : { settings: { scriptMode: false } }) };
+    await writeFile(path.join(dirs.workspace, ".mcp.json"), JSON.stringify(config, null, 2) + "\n", "utf8");
+    await writeFile(path.join(dirs.home, STANDING_INSTRUCTIONS_FILE), spec.instructions + "\n", "utf8");
+  } else if (mcpRegistry) {
     // only the tool connections this workspace allows (instance settings)
     const subset = mcpSubset(mcpRegistry.list(), agent.mcpServers.filter((n) => mcpAllowed(n)));
     const resolved: Record<string, Omit<(typeof subset)[string], "description">> = {};
@@ -134,22 +141,9 @@ export async function scaffoldAgent(
         log.warn(`mcp server ${name} omitted for ${agent.name}: unresolvable instance references`);
         continue;
       }
-      // I-59 (R11.6): a filing worker and the orchestrator (discovery included) read a source only through
-      // graph-rag (describe_source, find_rows, resolve_name), as their audience; they get no other connection
-      const role = agent.graphRole?.kind ?? "worker";
-      if (instanceOpts?.graphWorker && name !== GRAPH_MCP && (role === "worker" || role === "master" || role === "connector" || role === "discovery" || role === "explorer" || role === "analyst")) {
-        log.info(`mcp server ${name} left out for graph ${role} ${agent.name}: it reads sources through graph-rag only`);
-        continue;
-      }
+      // I-59 (R11.6): an agent under the Graph worker profile reads a source only through the graph
       if (instanceOpts?.graphWorker && name !== GRAPH_MCP) {
-        // a graph worker only reads here: only the connection's read tools
-        // (none known = left out); it has no shell to reach around them
-        const tools = await readTools(name, { ...applied, readTools: mcpRegistry.list()[name]?.readTools });
-        if (!tools.length) {
-          log.warn(`mcp server ${name} omitted for graph worker ${agent.name}: no tool is known to only read`);
-          continue;
-        }
-        resolved[name] = { ...applied, includeTools: tools } as typeof applied;
+        log.info(`mcp server ${name} left out for ${agent.name}: its profile reads sources through ${GRAPH_MCP} only`);
         continue;
       }
       resolved[name] = applied;
@@ -172,7 +166,6 @@ export async function scaffoldAgent(
       graph: Object.keys(resolved).includes(GRAPH_MCP),
       connections,
       profileInstructions: instanceOpts?.profileInstructions,
-      ...(instanceOpts?.graphWorker ? { graphRole: agent.graphRole?.kind ?? "worker" } : {}),
     });
     if (text) await writeFile(instructions, text + "\n", "utf8");
     else await rm(instructions, { force: true });
@@ -224,8 +217,10 @@ export function piEnvFor(
   }
   // this agent's graph token for MCP bearer auth (agent defs reference it
   // via bearerTokenEnv: GWARESTRIN_GRAPH_TOKEN); carries the profile's positions
-  const graphToken = graphTokenFor(agent, profile);
+  // an agent another service made has that service's credentials instead, never this workspace's
+  const graphToken = agent.hosted ? undefined : graphTokenFor(agent, profile);
   if (graphToken) env.GWARESTRIN_GRAPH_TOKEN = graphToken;
+  if (agent.hosted) Object.assign(env, hostedSecrets(readHostSpec(dirs.root)));
   // gondolin secret values: extension resolves valueEnv from here
   for (const [name, def] of Object.entries(agent.gondolin.secrets)) {
     const value = process.env[def.valueEnv];

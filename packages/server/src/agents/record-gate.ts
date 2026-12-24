@@ -1,4 +1,4 @@
-import type { AgentRecord, GraphRole, ThreadRecordState } from "@gwarestrin/shared";
+import type { AgentRecord, ThreadRecordState } from "@gwarestrin/shared";
 import { McpHttpClient } from "../analyze/mcp-client.js";
 import { graphTokenFor } from "./graph-token.js";
 
@@ -89,7 +89,7 @@ export async function recordUpload(
 
 /** what recordUploadsFor needs of the agent manager (structural, so a test can hand it a real one) */
 export interface UploadAgents {
-  store: { get(id: string): (AgentRecord & { graphRole?: GraphRole | undefined }) | undefined };
+  store: { get(id: string): AgentRecord | undefined };
   threadRecord(id: string): ThreadRecordState;
   profileFor(record: { profileId?: string | undefined }): { positions?: string[] | undefined };
   mcpServerUrl(name: string): string | undefined;
@@ -106,7 +106,7 @@ export interface UploadedFile {
  * The upload route's half of R11.12: after files reach an agent's workspace, each one goes on record when the
  * agent's current thread is on record, through graph-rag's record_file with the agent's own delegated token
  * (graph-rag checks the thread again, and stamps the person and the position the thread is on record under).
- * Off record, or for a graph worker, nothing is sent and the result is empty. One file's failure is reported
+ * Off record, or for an agent another service made, nothing is sent and the result is empty. One file's failure is reported
  * for that file and never fails the upload.
  */
 export async function recordUploadsFor(
@@ -115,11 +115,11 @@ export async function recordUploadsFor(
   files: UploadedFile[],
   deps: {
     client?: (url: string, token: string | undefined) => { callTool(name: string, args: Record<string, unknown>): Promise<string> };
-    token?: (record: AgentRecord & { graphRole?: GraphRole | undefined }, profile: { positions?: string[] | undefined }) => string | undefined;
+    token?: (record: AgentRecord, profile: { positions?: string[] | undefined }) => string | undefined;
   } = {},
 ): Promise<UploadRecordResult[]> {
   const record = agents.store.get(id);
-  if (!record || record.graphRole) return [];
+  if (!record || record.hosted) return [];
   const state = agents.threadRecord(id);
   if (!state.on) return [];
   const url = agents.mcpServerUrl("graph-rag") ?? process.env.GWARESTRIN_GRAPH_MCP_URL;

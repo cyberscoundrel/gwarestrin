@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
-import type { AgentRecord, CreateAgentInput, GraphRole, PatchAgentInput, ThreadRecordState } from "@gwarestrin/shared";
+import type { AgentRecord, CreateAgentInput, HostedAgent, PatchAgentInput, ThreadRecordState } from "@gwarestrin/shared";
 import { offRecord } from "./condenser.js";
 import { scoped } from "../util/log.js";
 
@@ -47,13 +47,13 @@ export class AgentStore {
     return this.list().find((a) => a.name === name);
   }
 
-  /** `graphRole` comes only from the worker pool, never from a request */
-  create(input: CreateAgentInput, internal: { graphRole?: GraphRole } = {}): AgentRecord {
+  /** `internal` comes only from the agent-host API (http/agent-host.ts), never from a person's request */
+  create(input: CreateAgentInput, internal: { id?: string | undefined; hosted?: HostedAgent } = {}): AgentRecord {
     const name = input.name?.trim();
     if (!name) throw new Error("name required");
     if (this.getByName(name)) throw new Error(`agent name already in use: ${name}`);
     const record: AgentRecord = {
-      id: randomUUID(),
+      id: internal.id ?? randomUUID(),
       name,
       createdAt: new Date().toISOString(),
       status: "stopped",
@@ -72,7 +72,7 @@ export class AgentStore {
         ...(input.gondolin?.cpus !== undefined ? { cpus: input.gondolin.cpus } : {}),
         ...(input.gondolin?.memoryMB !== undefined ? { memoryMB: input.gondolin.memoryMB } : {}),
       },
-      ...(internal.graphRole ? { graphRole: internal.graphRole } : {}),
+      ...(internal.hosted ? { hosted: internal.hosted } : {}),
     };
     this.agents.set(record.id, record);
     void this.persist();

@@ -38,12 +38,8 @@ export interface AgentRecord {
   threads?: Record<string, ThreadRecordState> | undefined;
   /** outcome of the profile context engine at creation time */
   contextStatus?: "skipped" | "ok" | "failed" | undefined;
-  /**
-   * a graph worker agent (made by the worker pool, under the Graph worker
-   * profile): one queue entry's thread, or the liaison relaying threads'
-   * questions and proposals to the admin
-   */
-  graphRole?: GraphRole | undefined;
+  /** set when another service made this agent through the agent-host API; unset for a person's */
+  hosted?: HostedAgent | undefined;
 }
 
 /**
@@ -79,21 +75,11 @@ export interface SetThreadRecordInput {
   reason?: string | undefined;
 }
 
-export type GraphRole =
-  | { kind: "worker"; job: string; entry: string; title: string }
-  | { kind: "liaison" }
-  /** the long-running master: plans batches, starts workers, settles or hands on their stops */
-  | { kind: "master" }
-  /** settles one stopped worker with the operator (job: its handler job; worker: the stopped worker's job) */
-  | { kind: "handler"; job: string; worker: string; title: string }
-  /** the connecting pass (December): visits each note filed since the last pass and adds connections only */
-  | { kind: "connector" }
-  /** December: the one discovery agent of a run, which builds the class tree from the people's outline */
-  | { kind: "discovery"; run: string }
-  /** December: the exploration agent of one class in a run (cls: the class's key), which populates that class */
-  | { kind: "explorer"; run: string; cls: string; title: string }
-  /** December: the class analysis agent of an analysis run, which changes the class tree from the graph's signal */
-  | { kind: "analyst"; run: string };
+/** an agent another service made and drives (http/agent-host.ts) */
+export interface HostedAgent {
+  /** the service's own labels for it: short text, never a credential */
+  labels: Record<string, string>;
+}
 
 export interface AgentRuntimeSummary {
   id: string;
@@ -194,7 +180,6 @@ export interface UpsertProfileInput {
   graphWorker?: GraphWorkerSettings | null | undefined;
 }
 
-export type WorkerLevel = "1" | "2" | "3";
 
 /**
  * The Graph worker profile's graph-work settings: the one-call linking model
@@ -204,14 +189,14 @@ export type WorkerLevel = "1" | "2" | "3";
  */
 export interface GraphWorkerSettings {
   model: string;
-  levelModels?: Partial<Record<WorkerLevel, { provider: string; modelId: string }>> | undefined;
+  levelModels?: Record<string, { provider: string; modelId: string }> | undefined;
   /**
    * At most this many threads of a level at once. Levels on the same model
    * share the lowest of their limits: a model on the organization's own
    * hardware serves a few requests at a time, and more queue until they time
    * out. No limit = only the pool's size.
    */
-  levelLimits?: Partial<Record<WorkerLevel, number>> | undefined;
+  levelLimits?: Record<string, number> | undefined;
   /**
    * The connecting pass (December): after filing has gone quiet, one agent visit per note filed since the last
    * pass, adding connections only. On unless switched off; at most once per everyMinutes (default 60).

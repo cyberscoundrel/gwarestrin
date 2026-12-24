@@ -3,7 +3,7 @@ import { instanceSettings, mcpAllowed, modelRefusal } from "../instance/settings
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import type { AgentRecord, AgentRuntimeSummary, CreateAgentInput, GraphRole, PatchAgentInput, ProfileRecord, SetThreadRecordInput, ThreadRecordState } from "@gwarestrin/shared";
+import type { AgentRecord, AgentRuntimeSummary, CreateAgentInput, HostedAgent, PatchAgentInput, ProfileRecord, SetThreadRecordInput, ThreadRecordState } from "@gwarestrin/shared";
 import type { ServerConfig } from "../config.js";
 import type { McpRegistryStore } from "../mcp/registry-store.js";
 import type { ProviderRegistry } from "../providers/registry.js";
@@ -12,6 +12,7 @@ import { scoped } from "../util/log.js";
 import { RpcAgent } from "./rpc-agent.js";
 import { PiProcess } from "./pi-process.js";
 import { graphTokenFor } from "./graph-token.js";
+import { hostedSecrets, readHostSpec, removeHostSpec, writeHostSpec, type HostSpec } from "./host-spec.js";
 import { dirsFor, piEnvFor, scaffoldAgent, secretForEnv, WORKER_TOOLS } from "./scaffold.js";
 import { getInstanceMetadata } from "../instance/metadata.js";
 import { OpenShellAgentLauncher } from "../runtime/openshell-agent.js";
@@ -235,6 +236,7 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
   async setOnRecord(id: string, input: SetThreadRecordInput & { by: string; position?: string | null }): Promise<ThreadRecordState> {
     const record = this.store.get(id);
     if (!record) throw new Error(`no such agent: ${id}`);
+    if (record.hosted) throw new Error("this conversation is not a person's: it has no record");
     if (!this.running.has(id)) throw new Error("start the agent first: a conversation is on record while it runs");
     const thread = threadIdOf(record.sessionFile);
     if (!thread) throw new Error("this agent has no conversation yet");
@@ -259,6 +261,7 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
 
   /** the conversation changed (a new session, a fork, a start): its own record state applies */
   private async threadChanged(id: string): Promise<void> {
+    if (this.store.get(id)?.hosted) return; // not a person's conversation: it has no record
     const state = this.threadRecord(id);
     this.syncRecordGate(id);
     await this.syncRecordContext(id, state).catch((err) => log.warn(`record state for ${id} not written: ${err instanceof Error ? err.message : String(err)}`));
@@ -311,10 +314,10 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
   }
 
   /**
-   * Send a running agent a message as its user (the worker pool's threads).
+   * Send a running agent a message as its user (turns.ts).
    * pi answers only once the prompt's preflight is through, and that includes
    * compacting a long conversation first: on a slow model that takes minutes,
-   * so the pool passes its turn's own time limit.
+   * so the caller passes its turn's own time limit.
    */
   async promptAgent(id: string, message: string, timeoutMs = 120_000): Promise<void> {
     const agent = this.running.get(id);
@@ -405,7 +408,7 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
     await Promise.all([...this.running.keys()].map((id) => this.stop(id)));
   }
 
-  async createAgent(input: CreateAgentInput & { profileId?: string | undefined }, internal: { graphRole?: GraphRole } = {}): Promise<AgentRecord> {
+  async createAgent(input: CreateAgentInput & { profileId?: string | undefined }, internal: { id?: string | undefined; hosted?: HostedAgent; spec?: HostSpec } = {}): Promise<AgentRecord> {
     // resolution order: explicit create input > selected profile > default
     // profile > server defaults. The profile also fixes the MCP allowlist
     // unless the request overrides it explicitly.
@@ -414,11 +417,8 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
 
     const refused = input.model ? modelRefusal(input.model.provider, input.model.modelId) : null;
     if (refused) throw new Error(refused);
-    const profileModel = profile.defaults.model ?? undefined;
-    // a profile's model that isn't allowed here (provider, or no label) falls back to the default
-    if (!defaults.model && profileModel && !modelRefusal(profileModel.provider, profileModel.modelId)) defaults.model = profileModel;
     if (!defaults.model) {
-      const m = this.defaultModel();
+      const m = this.modelFor(profile);
       if (m) defaults.model = m;
     }
     if (defaults.thinkingLevel === undefined && profile.defaults.thinkingLevel !== undefined) {
@@ -427,21 +427,55 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
     if (defaults.providers === undefined && profile.defaults.tier) {
       // tier is a UI preselection hint; server-side it constrains nothing
     }
-    if (!defaults.mcpServers?.length) {
+    if (internal.spec) defaults.mcpServers = Object.keys(internal.spec.mcpServers);
+    else if (!defaults.mcpServers?.length) {
       defaults.mcpServers = profile.mcpServers === "all" ? this.defaultMcpServers() : profile.mcpServers;
     }
-    if (!defaults.mcpServers?.length) defaults.mcpServers = this.defaultMcpServers();
+    if (!defaults.mcpServers?.length && !internal.spec) defaults.mcpServers = this.defaultMcpServers();
 
     // a graph worker reaches nothing on the internet (its profile fixes it)
     if (profile.graphWorker) defaults.gondolin = { ...defaults.gondolin, allowedHosts: [], allowedInternalHosts: [] };
-    if (internal.graphRole && !profile.graphWorker) throw new Error("graph worker agents are made under the Graph worker profile");
-    const record = this.store.create(defaults, internal);
+    const record = this.store.create(defaults, { id: internal.id, ...(internal.hosted ? { hosted: internal.hosted } : {}) });
+    if (internal.spec) writeHostSpec(dirsFor(this.config.stateDir, record).root, internal.spec);
     await scaffoldAgent(this.config.stateDir, record, this.registry, this.extensionsRoot, this.mcpRegistry, {
       sharedTools: profile.sharedTools === false ? { enabled: false, hostDir: "" } : { enabled: true, hostDir: this.sharedToolsDir() },
       profileInstructions: profile.instructions,
       graphWorker: !!profile.graphWorker,
     });
     return record;
+  }
+
+  /**
+   * An agent another service makes and drives (http/agent-host.ts): its instructions, servers and credentials are
+   * that service's (host-spec.ts); the model, sandbox and limits are its profile's and this workspace's as usual.
+   */
+  async createHostedAgent(input: { id?: string; name: string; profileId: string; model?: { provider: string; modelId: string }; allowedHosts: string[]; labels: Record<string, string>; spec: HostSpec }): Promise<AgentRecord> {
+    return this.createAgent(
+      { name: input.name, profileId: input.profileId, ...(input.model ? { model: input.model } : {}), gondolin: { allowedHosts: input.allowedHosts } },
+      { id: input.id, hosted: { labels: input.labels }, spec: input.spec },
+    );
+  }
+
+  /** replace what a hosted agent was set up with; it takes it at its next start */
+  setHostSpec(id: string, spec: HostSpec): void {
+    const record = this.store.get(id);
+    if (!record?.hosted) throw new Error("no such agent");
+    writeHostSpec(dirsFor(this.config.stateDir, record).root, spec);
+    this.store.patch(id, { mcpServers: Object.keys(spec.mcpServers) });
+  }
+
+  /** the model a new agent under this profile starts on: the profile's when it may run here, else the default */
+  modelFor(profile: ProfileRecord): { provider: string; modelId: string } | null {
+    const own = profile.defaults.model;
+    return own && !modelRefusal(own.provider, own.modelId) ? own : this.defaultModel();
+  }
+
+  /** pi's tool allowlist for this agent, or undefined for pi's own */
+  private toolsFor(record: AgentRecord, profile: ProfileRecord): string[] | undefined {
+    const own = record.hosted ? readHostSpec(dirsFor(this.config.stateDir, record).root).tools : undefined;
+    if (!profile.graphWorker) return own;
+    const both = own?.filter((t) => WORKER_TOOLS.includes(t));
+    return both?.length ? both : WORKER_TOOLS;
   }
 
   /** instance-wide directory shared by every agent VM at /tools */
@@ -461,6 +495,9 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
     // a graph worker's reach is fixed by its profile: read-only connections, no internet
     if (current && this.profiles.resolve(current.profileId).graphWorker && (patch.mcpServers !== undefined || patch.gondolin !== undefined || patch.providers !== undefined)) {
       throw new Error("a graph worker's connections and network are set by its profile");
+    }
+    if (current?.hosted && (patch.mcpServers !== undefined || patch.gondolin !== undefined || patch.providers !== undefined)) {
+      throw new Error("this agent's connections and network are set by the service that made it");
     }
     const record = this.store.patch(id, patch);
     const profile = this.profiles.resolve(record.profileId);
@@ -486,6 +523,7 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
     await this.stop(id);
     const record = this.store.delete(id);
     if (!record) throw new Error(`no such agent: ${id}`);
+    if (record.hosted) removeHostSpec(dirsFor(this.config.stateDir, record).root);
     if (purge) {
       if (this.onOpenShell) {
         // the sandbox holds the agent's workspace and sessions on this runtime
@@ -526,9 +564,9 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
           record,
           dirs,
           resolveKey: (providerId) => this.registry.resolveKey(providerId),
-          // the graph token is the agent's own (its profile's positions)
-          resolveSecret: (env) => (env === "GWARESTRIN_GRAPH_TOKEN" ? graphTokenFor(record, profile) : secretForEnv(env)),
-          ...(profile.graphWorker ? { tools: WORKER_TOOLS } : {}),
+          // the graph token is the agent's own (its profile's positions); a hosted agent has only its service's
+          resolveSecret: (env) => (record.hosted ? hostedSecrets(readHostSpec(dirs.root))[env] : env === "GWARESTRIN_GRAPH_TOKEN" ? graphTokenFor(record, profile) : secretForEnv(env)),
+          tools: this.toolsFor(record, profile),
         });
         proc = new PiProcess({ transport: launch.transport });
       } catch (err) {
@@ -628,9 +666,10 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
     if (record.enabledModels?.length) {
       args.push("--models", record.enabledModels.join(","));
     }
-    // a graph worker: reading files and MCP only (see WORKER_TOOLS); without
-    // the sandbox, reading files would read the host's: MCP only then
-    if (this.profiles.resolve(record.profileId).graphWorker) args.push("--tools", (record.gondolin.enabled === false ? ["mcp"] : WORKER_TOOLS).join(","));
+    // an allowlist (see WORKER_TOOLS, host-spec.ts); without the sandbox,
+    // reading files would read the host's: MCP only then
+    const tools = this.toolsFor(record, this.profiles.resolve(record.profileId));
+    if (tools) args.push("--tools", (record.gondolin.enabled === false ? ["mcp"] : tools).join(","));
 
     return new PiProcess({
       cliPath: this.cliPath(),

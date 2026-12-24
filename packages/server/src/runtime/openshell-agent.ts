@@ -55,7 +55,7 @@ export interface LaunchInputs {
   resolveKey: (providerId: string) => string | undefined;
   /** real value behind an MCP bearerTokenEnv name */
   resolveSecret: (envName: string) => string | undefined;
-  /** pi's tool allowlist (a graph worker's), unset = pi's own */
+  /** pi's tool allowlist, unset = pi's own */
   tools?: string[] | undefined;
 }
 
@@ -152,7 +152,9 @@ export class OpenShellAgentLauncher {
       def.url = await this.sandboxUrl(def.url);
       const token = def.auth === "bearer" && def.bearerTokenEnv ? inp.resolveSecret(def.bearerTokenEnv) : undefined;
       if (def.bearerTokenEnv && token) {
-        const profile = mcpProfile({ name: server, url: def.url }, def.bearerTokenEnv);
+        // a profile is shared by the agents using that server and holds one env name and one URL: an agent another
+        // service made may name a server like one of the workspace's, so its profile is told apart
+        const profile = mcpProfile({ name: record.hosted ? `hosted-${server}-${agentSuffix(def.url)}` : server, url: def.url }, def.bearerTokenEnv);
         // per agent: the graph token carries this agent's positions
         const name = agentProviderNameFor(this.deps.instance, server, record.id);
         await providers.ensureProfile(profile);

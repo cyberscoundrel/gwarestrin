@@ -47,16 +47,13 @@
     return () => clearInterval(t);
   });
   /**
-   * The Graph worker profile's rail: the master and the handlers (stopped
-   * workers waiting on the operator, to open and answer), not the workers
-   * themselves (they're in the Graph worker panel); a worker opened from
-   * there stays listed while selected.
+   * Agents another service runs here come and go by the dozen: the rail lists those running, the selected one and the
+   * ten newest, newest first, after the people's own.
    */
-  function workerShown(members: import("../lib/stores.svelte.js").AgentListItem[]): import("../lib/stores.svelte.js").AgentListItem[] {
-    const rank = (a: (typeof members)[number]) => (a.graphRole?.kind === "master" ? 0 : a.graphRole?.kind === "handler" ? 1 : a.graphRole?.kind === "connector" ? 2 : 3);
-    return members
-      .filter((a) => a.graphRole?.kind !== "worker" || a.id === store.selectedId)
-      .sort((a, b) => rank(a) - rank(b) || b.createdAt.localeCompare(a.createdAt));
+  function shown(members: import("../lib/stores.svelte.js").AgentListItem[]): import("../lib/stores.svelte.js").AgentListItem[] {
+    const hosted = members.filter((a) => a.hosted).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    if (!hosted.length) return members;
+    return [...members.filter((a) => !a.hosted), ...hosted.filter((a, i) => i < 10 || a.id === store.selectedId || (a.status !== "stopped" && a.status !== "error"))];
   }
   // admins manage the organization's workspaces (the instance holds the ops credential)
   let canManageWorkspaces = $state(false);
@@ -137,7 +134,7 @@
   <div class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-2 pt-1 pb-4">
     {#each groupedProfiles as profile (profile.id)}
       {@const all = store.agentsInProfile(profile.id)}
-      {@const members = profile.graphWorker ? workerShown(all) : all}
+      {@const members = shown(all)}
       {@const isCollapsed = collapsed[profile.id] ?? false}
       <section class="flex flex-col gap-0.5">
         <div class="group flex items-center gap-1 pr-1">
@@ -212,9 +209,7 @@
             {/each}
           </ul>
           {#if all.length > members.length}
-            <button class="ml-5 cursor-pointer px-2 py-1 text-left text-xs text-faint hover:text-fg" onclick={() => (showWorker = true)}>
-              {all.length - members.length} worker threads: see Graph worker
-            </button>
+            <span class="ml-5 px-2 py-1 text-xs text-faint">{all.length - members.length} older agents run by another service</span>
           {/if}
         {/if}
       </section>

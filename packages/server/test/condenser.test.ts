@@ -112,8 +112,6 @@ describe("the chat agent's standing instructions", () => {
     expect(text).toMatch(/graph-rag_find_shareable/);
     expect(text).toMatch(/Saving things that end/);
     expect(text).toMatch(/Asking for what the person can't see/);
-    // a graph role's instructions are untouched by this
-    expect(buildStandingInstructions({ graph: true, connections: [], graphRole: "worker" })).not.toMatch(/On record: what reaches/);
     // and without the graph there is no record to speak of
     expect(buildStandingInstructions({ graph: false, connections: [{ name: "mssql" }] })).not.toMatch(/On record/);
   });
