@@ -47,6 +47,9 @@ const CARRY_ON = {
   analyst: `${CUT}graph-rag_class_signals shows the tree as it stands now, with the changes you already made; make none twice.`,
 };
 
+/** a filing turn that ended normally with nothing written is told this once; ending so again, it is done with nothing made */
+export const WROTE_NOTHING = `Your turn ended and you have written nothing to the graph: the note is linked to nothing. If you stopped partway, carry on with your task from where you were. If there is truly nothing to link, end your turn with your short report saying why.`;
+
 /** agents' names on the host: readable in its list, unique */
 const tidy = (s, n) => String(s ?? "").replace(/\s+/g, " ").trim().slice(0, n);
 export const threadName = (title, job) => `graph · ${tidy(title, 48)} · ${job.slice(0, 4)}`;
@@ -105,7 +108,7 @@ export function createRunner({ host, graph, mcpUrl, log = realLog, outageWaitMs 
     scripting: false,
   });
 
-  /** the Graph worker profile on the host: by the id the host pushed with its settings, else by its name */
+  /** the host's profile the graph worker's settings name: by its id, else by its name */
   function profileOf(state) {
     const s = graph.settings();
     return (s.profile_id && state.profiles.find((p) => p.id === s.profile_id)) || (s.profile && state.profiles.find((p) => p.name === s.profile)) || null;
@@ -121,7 +124,7 @@ export function createRunner({ host, graph, mcpUrl, log = realLog, outageWaitMs 
       return { error: words(e) };
     }
     const profile = profileOf(state);
-    if (!profile) return { error: "no profile on the agent host holds the Graph worker role" };
+    if (!profile) return { error: "no agent profile is chosen for the graph worker, or the agent host no longer has it (the graph pages, Graph worker)" };
     // before anything is started here: what a restart left running is nobody's
     recovery ??= recover().catch((e) => {
       recovery = null;
@@ -260,7 +263,12 @@ export function createRunner({ host, graph, mcpUrl, log = realLog, outageWaitMs 
         await graph.threadAgent(t.job, id, brief?.homes ?? null);
       }
       log.info(`thread ${short} (${t.name}): agent ${id.slice(0, 8)}, ${t.resumed ? "resumed" : "brief"} of ${message.length} characters sent`);
-      const turn = await workTurn(id, message, { timeoutMs: t.minutes * 60_000 });
+      const until = Date.now() + t.minutes * 60_000;
+      let turn = await workTurn(id, message, { timeoutMs: t.minutes * 60_000 });
+      if (turn.reason === "done" && t.files && !(await graph.threadWrote(t.job))) {
+        log.info(`thread ${short} (${t.name}) ended with nothing written: told once to carry on`);
+        turn = await workTurn(id, WROTE_NOTHING, { timeoutMs: Math.max(60_000, until - Date.now()) });
+      }
       if (turn.reason === "no_capacity") return await release("the agent host is full");
       if (turn.reason === "done") {
         await finish({ status: "done", summary: turn.text });
@@ -563,6 +571,12 @@ export function createRunner({ host, graph, mcpUrl, log = realLog, outageWaitMs 
     startExploration,
     startAnalysis,
     analysisBlocker,
+    /** the host's profiles and models, for the admin's choice */
+    async hostState() {
+      if (!host.configured()) return { on: false, profiles: [], models: [] };
+      const s = await host.state();
+      return { on: true, maxAgents: s.maxAgents, running: s.running, profiles: s.profiles ?? [], models: s.models ?? [] };
+    },
     /** what runs now, for the admin's status */
     state: () => ({ on: host.configured(), problem, active: active.size, discovering: run.discovering, exploring: run.exploring, analyzing: run.analyzing, passing: run.passing, last_pass: lastPassResult }),
   };

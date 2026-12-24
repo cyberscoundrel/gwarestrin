@@ -7,6 +7,7 @@ import { passFinish, passSections, pendingSections } from "./connections.js";
 import { exploreJobs, runState, setExploreStatus, setRunStatus, startTreeRun } from "./exploration.js";
 import { createRunner, setLiveRunner } from "./runner.js";
 import { entriesByUser } from "./scope.js";
+import { collectWrites } from "./job-writes.js";
 import { claimThreads, finishThread, releaseThread, rootTenantUser, threadAgent, threadBrief, worker } from "./worker-pool.js";
 
 const CUT_SHORT = "graph-rag restarted while it ran";
@@ -22,6 +23,8 @@ export const graphSide = {
   finishThread,
   threadAgent,
   threadBrief,
+  /** has this filing job written anything (over all its tries; what was refused is nothing) */
+  threadWrote: async (job) => (await collectWrites(job)).some((w) => w.kind !== "refused"),
   threadState: async (job) => (await adbQuery("SELECT status, updated_at FROM Job WHERE id = :id AND kind = 'review'", { id: job }))[0] ?? null,
   /** filing threads pending or running */
   filing: async () => ({ waiting: Number((await adbQuery("SELECT count(*) AS n FROM Job WHERE kind = 'review' AND status IN ['pending', 'running']"))[0]?.n ?? 0) }),

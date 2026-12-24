@@ -16,9 +16,9 @@
 import { watchFile } from "node:fs";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { DOC_STORE, GRADER_MODEL, log, loops, PORT, POSITION_MAP_PATH, PRUNE_SINK, SWEEP_INTERVAL_MS, TOKEN_MAP_PATH } from "./context.js";
+import { DOC_STORE, GRADER_MODEL, log, loops, PAGES_DIR, PAGES_PORT, PAGES_PROXY_SECRET, PAGES_PROXY_SECRET_FILE, PLACEMENTS_IMPORT, PORT, POSITION_MAP_PATH, PRUNE_SINK, SWEEP_INTERVAL_MS, TOKEN_MAP_PATH } from "./context.js";
 import { adbCommand, ensureIndex, ENTITY_LABEL, FACETS, knownIndexes } from "./db.js";
-import { loadPositionMap, loadTokenMap, positionMap, requireCap, SCOPED, scopeOf } from "./scope.js";
+import { actAs, loadPositionMap, loadTokenMap, personNamed, positionMap, requireCap, SCOPED, scopeOf } from "./scope.js";
 import { aboutThing, queryGraph, schemaGraph, searchGraph } from "./search.js";
 import { ensureReadMarkSchema, entryAudience, recordReads, regradeTick } from "./floor.js";
 import { approvePending, backfillIdentity, decideWrite, ensurePendingSchema, executeGraph, listPending, queueWrite, rejectPending, setHome } from "./write.js";
@@ -27,6 +27,9 @@ import { docStore, ensureDocumentSchema, readDocument, sweepOrphanDocuments } fr
 import { ensureWorkerSchema, expireLeases, wakeIdleWaiting, worker, workerModel, workerTick } from "./worker-pool.js";
 import { registerSourceTools, registerWorkerTools } from "./worker-tools.js";
 import { registerNoteTools } from "./note-tools.js";
+import { guidanceFor } from "./chat-guidance.js";
+import { createPages, proxySecret } from "./pages.js";
+import { ensurePlacementSchema, importPlacements, loadPlacements } from "./placements.js";
 import { jobContext, liveEnv } from "./filing.js";
 import { watchWorkerReads } from "./write-guard.js";
 import { statements as modelStatements } from "./model/schema.js";
@@ -69,6 +72,18 @@ const facetDoc = Object.entries(FACETS)
 /** a reader that sees nothing: a worker whose audience can't be resolved (homeFilter reads an empty set as no rows) */
 const NOTHING = Object.freeze({ homes: new Set(), root: false });
 
+/** tools that change nothing, marked so (readOnlyHint): whoever runs an agent can hold it to those */
+const READ_ONLY = new Set(["query_graph", "search_graph", "schema_graph", "about_thing", "open_node", "read_document", "find_shareable", "list_grants", "note_result", "list_classes", "read_dependencies", "read_history", "read_note", "list_notes", "search_notes", "resolve_name", "find_rows", "describe_source"]);
+function markReads(server) {
+  const register = server.tool.bind(server);
+  server.tool = (name, ...rest) => {
+    const tool = register(name, ...rest);
+    if (READ_ONLY.has(name)) tool.annotations = { ...tool.annotations, readOnlyHint: true };
+    return tool;
+  };
+  return server;
+}
+
 export function createServer(identity) {
   const caps = identity.caps;
   const scope = scopeOf(identity);
@@ -93,7 +108,8 @@ export function createServer(identity) {
     ? `\nEach entity has a home position; you only see entities homed at your positions or below them.`
     : "";
   // a discovery run is held to read tools, the class tree and instances (discovery.js, R11)
-  const server = gateDiscoveryTools(new McpServer({ name: "graph-rag", version: "0.3.0" }), identity, { isDiscoveryEntry: async (rid) => Boolean(await discoveryRunOf(rid)) });
+  const guidance = guidanceFor(identity, { scoped: SCOPED });
+  const server = gateDiscoveryTools(markReads(new McpServer({ name: "graph-rag", version: "0.3.0" }, guidance ? { instructions: guidance } : {})), identity, { isDiscoveryEntry: async (rid) => Boolean(await discoveryRunOf(rid)) });
   // what a filing worker is shown, remembered for the guard on what it writes (write-guard.js)
   if (SCOPED && role === "worker") watchWorkerReads(server, identity, async (id) => ({ env: await liveEnv(), ctx: await jobContext(id) }));
   // each identity is only shown the tools its capabilities allow (the
@@ -415,6 +431,10 @@ async function boot() {
   if (SCOPED) log.info(`semantic grading: ${GRADER_MODEL && policy.gradingEnabled ? `on (${GRADER_MODEL}, confidence ${policy.gradingConfidence})` : "off"}`);
   if (SCOPED) await ensureReadMarkSchema();
   if (SCOPED) {
+    await ensurePlacementSchema();
+    await loadPlacements();
+    if (PLACEMENTS_IMPORT) await importPlacements(PLACEMENTS_IMPORT);
+    setInterval(() => void loadPlacements(), 60_000);
     await ensureGrantSchema();
     await refreshGrants();
     await ensureDocumentSchema();
@@ -441,6 +461,10 @@ async function boot() {
     });
   setInterval(sweep, Number(SWEEP_INTERVAL_MS));
   app.listen(Number(PORT), () => console.log(`[graph-rag] listening on :${PORT}`));
+  if (PAGES_PORT) {
+    const secret = () => proxySecret(PAGES_PROXY_SECRET_FILE, PAGES_PROXY_SECRET);
+    createPages({ api: app, actAs, personNamed, secret, dir: PAGES_DIR }).listen(Number(PAGES_PORT), () => log.info(`the graph pages are on :${PAGES_PORT}/graph/${secret() ? "" : ", closed: no proxy secret"}`));
+  }
 }
 
 boot().catch((e) => {

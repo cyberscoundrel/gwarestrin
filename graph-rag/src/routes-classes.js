@@ -14,7 +14,7 @@
  */
 import { z } from "zod";
 import { EVERYONE, homeName } from "./positions.js";
-import { positionMap, resolveIdentity, scopeOf } from "./scope.js";
+import { identityOf, positionMap, scopeOf } from "./scope.js";
 import { canEditPolicy } from "./org-policy.js";
 import { allClasses, correctClass, createClass, createPartTask, discoveryPartOf, examinedTables, instanceCounts, partScope, recordExamined, runOf, startRun, treeIndex, updateClass, visibleClasses, visibleEvidence } from "./classes.js";
 import { recordReads } from "./floor.js";
@@ -325,7 +325,7 @@ that exist, and asks you for any class it needs.`,
 /** ---- HTTP ---- */
 const httpError = (res, e) => res.status(Number(e?.status) || 500).json({ error: String(e?.message ?? e).slice(0, 300), ...(e?.field ? { field: e.field } : {}) });
 const reader = (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return void res.status(401).json({ error: "unauthenticated" });
   return identity;
 };

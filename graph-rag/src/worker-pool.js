@@ -225,6 +225,8 @@ export async function claimThreads(limit, groups) {
       minutes: Number(payload.minutes) || worker.pool.threadMinutes,
       message,
       ...(payload.resume ? { resumed: true } : {}),
+      // files a record (not a survey or another task): it is expected to write
+      ...(payload.record ? { files: true } : {}),
     });
   }
   return { threads: out };
@@ -640,7 +642,7 @@ export async function workerTick() {
   }
 }
 
-/** the graph worker: settings (pushed from the admin's Graph worker profile) and its backlog; root only */
+/** the graph worker: settings (the admin's, from its page) and its backlog; root only */
 export async function workerStatus() {
   const counts = await adbQuery("SELECT status, count(*) AS n FROM Job WHERE kind <> 'review' GROUP BY status").catch(() => []);
   const threads = await adbQuery("SELECT status, count(*) AS n FROM Job WHERE kind = 'review' GROUP BY status").catch(() => []);

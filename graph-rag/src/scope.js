@@ -4,7 +4,9 @@
  */
 import { readFileSync } from "node:fs";
 import { defaultHome, effectiveHome, EVERYONE, heldPositions, homeName, ROOT_NAME, parsePositionMap, visibleHomes, writableHomes } from "./positions.js";
+import { ASSERTION_PREFIX, resolveAssertion } from "./assertion.js";
 import { PREFIX as AGENT_TOKEN_PREFIX, resolveAgentToken } from "./delegation.js";
+import { placementOf, profileSeen } from "./placements.js";
 import { entityPredicate, grantedView } from "./grants.js";
 import { GRAPH_RAG_OPEN_MODE, POSITION_MAP_PATH, TOKEN_MAP_PATH } from "./context.js";
 import { esc, RID_RE } from "./db.js";
@@ -156,8 +158,18 @@ export function resolveIdentity(authorization) {
   if (!token) return null;
   // an agent's own token: the tenant placed it at its profile's positions
   if (token.startsWith(AGENT_TOKEN_PREFIX)) return resolveAgentToken(token, (u) => entriesByUser.get(u), positionMap);
+  // a workspace's agent, signed by the workspace: where it stands is graph-rag's own (placements.js)
+  if (token.startsWith(ASSERTION_PREFIX)) {
+    const agent = resolveAssertion(token, (u) => entriesByUser.get(u), positionMap, placementOf);
+    if (agent) void profileSeen(personOf(agent.user), agent.profile).catch(() => {});
+    return agent;
+  }
   const entry = tokenMap.get(token);
-  if (!entry) return null;
+  return entry ? identityOfEntry(entry) : null;
+}
+
+/** what a token-map entry gives its holder: a person */
+function identityOfEntry(entry) {
   return {
     user: entry.user ?? "unknown",
     caps: {
@@ -170,6 +182,15 @@ export function resolveIdentity(authorization) {
     positions: Array.isArray(entry.positions) ? entry.positions.filter((p) => typeof p === "string") : [],
   };
 }
+
+/** the person of this name, as their own token would give it; null = nobody here */
+export const personNamed = (name) => (entriesByUser.has(name) ? identityOfEntry(entriesByUser.get(name)) : null);
+
+/** requests that came through the graph pages (pages.js), with the signed-in person: set there and nowhere else */
+const signedInAs = new WeakMap();
+export const actAs = (req, person) => void signedInAs.set(req, person);
+/** who an API request is from: the pages' signed-in person, else its Authorization header */
+export const identityOf = (req) => signedInAs.get(req) ?? resolveIdentity(req.headers.authorization);
 
 export function requireCap(caps, cap) {
   if (cap === "read" && caps.read !== true) throw new Error("requires read capability");

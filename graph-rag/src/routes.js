@@ -8,7 +8,7 @@ import { firstJob, poolSettings, surveyBrief } from "./pool.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { EMBED_MODEL, GRADER_MODEL, LITELLM_API_KEY, LITELLM_BASE_URL, log } from "./context.js";
 import { adbCommand, adbQuery, ENTITY_LABEL, knownIndexes, likeTerm, RID_RE } from "./db.js";
-import { homeFilter, homeLabel, peopleView, personOf, positionMap, resolveIdentity, SCOPED, scopeOf } from "./scope.js";
+import { homeFilter, homeLabel, identityOf, isPerson, peopleView, personOf, positionMap, positionName, resolveIdentity, SCOPED, scopeOf } from "./scope.js";
 import { approvePending, decideProposal, listPending, rejectPending } from "./write.js";
 import { confirmProposal, declineProposal, grantAccess, listGrants, proposalStatus, ownProposals, revokeGrant } from "./sharing.js";
 import { resultFor } from "./job-writes.js";
@@ -17,6 +17,8 @@ import { liveRunner } from "./runner.js";
 import { pruneExpired, prunePreview } from "./pruning.js";
 import { canEditPolicy, policy, policyDefaults, policyMeta, savePolicy } from "./org-policy.js";
 import { tighteningRunning } from "./tightening.js";
+import { withinReach } from "./assertion.js";
+import { placementsOf, setPlacement } from "./placements.js";
 import { createServer } from "./server.js";
 import { registerClassRoutes } from "./routes-classes.js";
 import { withDiscoveryRole } from "./classes.js";
@@ -29,7 +31,7 @@ app.use(express.json({ limit: "2mb" }));
 // worker is the delegating admin's whole view, and a worker sees only its audience (R11). Its tools (/mcp) are
 // scoped to that audience (server.js readScope); the workspace drives the pool with its own token, never a worker's.
 app.use("/api", (req, res, next) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (identity?.role?.kind === "worker") return res.status(403).json({ error: "a graph worker reads only through its tools, which see only its audience" });
   next();
 });
@@ -60,12 +62,13 @@ app.get("/mcp", (_req, res) => res.status(405).json({ error: "POST only (statele
 app.get("/health", (_req, res) => res.json({ ok: true, facets_indexed: [...knownIndexes] }));
 registerClassRoutes(app);
 // the log of source writes, for the root (source-log.js)
-registerLogRoutes(app, { resolveIdentity, isRoot: (identity) => canEditPolicy(identity, scopeOf(identity)) });
+registerLogRoutes(app, { identityOf, isRoot: (identity) => canEditPolicy(identity, scopeOf(identity)) });
 
 /** write-approval queue HTTP (for review UIs); approve-capability required */
 function queueIdentity(req) {
-  const identity = resolveIdentity(req.headers.authorization);
-  if (!identity || identity.caps.approve !== true) return null;
+  const identity = identityOf(req);
+  // approving is a person's act: no agent's credential does it, whatever its role
+  if (!identity || identity.agent || identity.role || identity.caps.approve !== true) return null;
   return identity;
 }
 app.get("/api/queue", (req, res) => {
@@ -98,7 +101,7 @@ app.post("/api/queue/:id/reject", (req, res) => {
  * everything below): what a tenant may place its agents at.
  */
 app.get("/api/positions", (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   if (!SCOPED) return res.json({ scoped: false, holds: [], positions: [] });
   if (!positionMap) return res.status(503).json({ error: "position map not loaded" });
@@ -113,8 +116,51 @@ app.get("/api/positions", (req, res) => {
   res.json({ scoped: true, root: positionMap.root, everyone: { id: EVERYONE, name: "Everyone" }, holds: held, positions, tree, people: peopleView(personOf(identity.user)), canGrantStanding: reach === null && !identity.agent && policy.standingGrants === "root" });
 });
 
+/** who is asking, and what of the graph's pages is theirs */
+app.get("/api/me", (req, res) => {
+  const identity = identityOf(req);
+  if (!identity) return res.status(401).json({ error: "unauthenticated" });
+  const scope = scopeOf(identity);
+  res.json({
+    user: identity.user,
+    person: isPerson(identity),
+    scoped: SCOPED,
+    approve: Boolean(queueIdentity(req)),
+    write: identity.caps.write,
+    root: canEditPolicy(identity, scope),
+    positions: (scope.held ?? []).map((id) => ({ id, name: positionName(id) })),
+  });
+});
+
+/** a person's own act on their own agents: never an agent's, and nobody else's */
+function personOnly(req, res) {
+  const identity = identityOf(req);
+  if (!identity) return void res.status(401).json({ error: "unauthenticated" });
+  if (!isPerson(identity)) return void res.status(403).json({ error: "a person places their own agents, never an agent" });
+  if (!SCOPED || !positionMap) return void res.status(409).json({ error: "the knowledge graph isn't divided into positions" });
+  return identity;
+}
+const placementView = (identity, r) => {
+  const inReach = new Set(withinReach(positionMap, identity.positions, r.positions ?? []));
+  return { profile: r.profile, label: r.label, placed: r.placed, positions: (r.positions ?? []).map((id) => ({ id, name: positionName(id), reachable: inReach.has(id) })), seen_at: r.seen_at, updated_at: r.updated_at };
+};
+/** where this person's agents stand, by agent profile (placements.js) */
+app.get("/api/placements", (req, res) => {
+  const identity = personOnly(req, res);
+  if (identity) res.json({ profiles: placementsOf(identity.user).map((r) => placementView(identity, r)) });
+});
+app.put("/api/placements/:profile", (req, res) => {
+  const identity = personOnly(req, res);
+  if (!identity) return;
+  const b = req.body ?? {};
+  if (b.positions !== undefined && !(Array.isArray(b.positions) && b.positions.length <= 50 && b.positions.every((p) => typeof p === "string"))) return res.status(400).json({ error: "positions is a list of position ids (empty: where you stand)" });
+  const beyond = b.positions?.filter((p) => !withinReach(positionMap, identity.positions, [p]).length) ?? [];
+  if (beyond.length) return res.status(400).json({ error: "you can only place your agents at positions you reach: yours and those below" });
+  void setPlacement(identity.user, req.params.profile, { positions: b.positions, label: b.label }).then((r) => res.json(placementView(identity, r)), (e) => httpError(res, e));
+});
+
 app.get("/api/policy", (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   const scope = scopeOf(identity);
   void Promise.all([
@@ -141,7 +187,7 @@ app.get("/api/policy", (req, res) => {
 });
 
 app.get("/api/worker", (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   if (!canEditPolicy(identity, scopeOf(identity))) return res.status(403).json({ error: "only the organization's root sees the graph worker" });
   void workerStatus().then((r) => res.json({ ...r, runner: liveRunner().state() }), (e) => httpError(res, e));
@@ -149,7 +195,7 @@ app.get("/api/worker", (req, res) => {
 const passSetting = (c) => (c && typeof c === "object" ? { enabled: c.enabled !== false, ...(Number.isInteger(c.everyMinutes) && c.everyMinutes >= 1 ? { everyMinutes: c.everyMinutes } : {}) } : null);
 const levelMap = (m, pick) => Object.fromEntries(Object.entries(m && typeof m === "object" ? m : {}).filter(([l]) => ["1", "2", "3"].includes(l)).map(([l, v]) => [l, pick(v)]).filter(([, v]) => v !== null));
 app.put("/api/worker", (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   if (!canEditPolicy(identity, scopeOf(identity))) return res.status(403).json({ error: "only the organization's root sets the graph worker" });
   const b = req.body ?? {};
@@ -180,9 +226,14 @@ app.put("/api/worker", (req, res) => {
     return workerStatus();
   })().then((r) => res.json(r), (e) => httpError(res, e));
 });
-/** the models graph-rag reaches through litellm (what a Graph worker profile can pick) */
+/** the agent host as it is now: its profiles (one of them is the graph worker's) and the models its agents may run on */
+app.get("/api/worker/host", (req, res) => {
+  if (!rootOnly(req, res)) return;
+  void liveRunner().hostState().then((r) => res.json(r), (e) => httpError(res, e));
+});
+/** the models graph-rag reaches through litellm (for its own calls) */
 app.get("/api/worker/models", (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   if (!canEditPolicy(identity, scopeOf(identity))) return res.status(403).json({ error: "only the organization's root sets the graph worker" });
   void fetch(`${LITELLM_BASE_URL.replace(/\/+$/, "")}/models`, { headers: { authorization: `Bearer ${LITELLM_API_KEY}` }, signal: AbortSignal.timeout(10_000) })
@@ -195,7 +246,7 @@ app.get("/api/worker/models", (req, res) => {
  * stay for the tests and evals that drive threads themselves, with no agent host configured.
  */
 const rootOnly = (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return void res.status(401).json({ error: "unauthenticated" });
   if (!canEditPolicy(identity, scopeOf(identity))) return void res.status(403).json({ error: "only the organization's root runs graph worker threads" });
   return identity;
@@ -273,7 +324,7 @@ app.post("/api/worker/proposals/:id", (req, res) => {
 
 /** R16: a person with authority for the class undoes a Filed write (source-log.js undoFiled); never an agent */
 app.post("/api/filing/entries/:id/undo", (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   if (identity.role || identity.agent || /\/agent:/.test(String(identity.user))) return res.status(403).json({ error: "a person with authority for the class undoes a write, never an agent" });
   void logEnv().then((env) => undoFiled(req.params.id, identity.user, env)).then((r) => res.json(r), (e) => (e?.refused ? res.status(409).json({ error: String(e.message) }) : httpError(res, e)));
@@ -281,7 +332,7 @@ app.post("/api/filing/entries/:id/undo", (req, res) => {
 
 /** queue the entries saved before the worker existed (newest first; demand still goes first) */
 app.post("/api/worker/backfill", (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   if (!canEditPolicy(identity, scopeOf(identity))) return res.status(403).json({ error: "only the organization's root runs a backfill" });
   void (async () => {
@@ -301,7 +352,7 @@ app.post("/api/worker/backfill", (req, res) => {
  * through, not one it was told about. It reads one identity row per source and writes nothing.
  */
 app.get("/api/sources/guard", (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   if (!canEditPolicy(identity, scopeOf(identity))) return res.status(403).json({ error: "only the organization's root sees the sources' guard" });
   void (async () => {
@@ -326,7 +377,7 @@ app.get("/api/sources/guard", (req, res) => {
 });
 
 app.get("/api/pruned", (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   if (!canEditPolicy(identity, scopeOf(identity))) return res.status(403).json({ error: "only the organization's root sees what was pruned" });
   void adbQuery("SELECT name, home, kind, valid_until, pruned_at, sink, kept FROM PruneRecord ORDER BY pruned_at DESC LIMIT 100")
@@ -335,13 +386,13 @@ app.get("/api/pruned", (req, res) => {
 });
 /** prune what's due now instead of at the next sweep (the root only) */
 app.post("/api/pruned/run", (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   if (!canEditPolicy(identity, scopeOf(identity))) return res.status(403).json({ error: "only the organization's root prunes" });
   void pruneExpired(500).then(async (r) => res.json({ ...r, preview: await prunePreview() }), (e) => httpError(res, e));
 });
 app.put("/api/policy", (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   if (!canEditPolicy(identity, scopeOf(identity))) return res.status(403).json({ error: "only the organization's root can change these settings" });
   void savePolicy(req.body, identity).then(
@@ -352,7 +403,7 @@ app.put("/api/policy", (req, res) => {
 
 /** ---- grants + owned-entity search over HTTP (the people-facing UI) ---- */
 function httpScope(req, res) {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) {
     res.status(401).json({ error: "unauthenticated" });
     return null;

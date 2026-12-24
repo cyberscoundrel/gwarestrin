@@ -215,9 +215,9 @@ export async function ensureSourceLogSchema(db = realDb) {
 }
 
 /** the log over HTTP, for the root (routes.js) */
-export function registerLogRoutes(app, { resolveIdentity, isRoot }) {
+export function registerLogRoutes(app, { identityOf, isRoot }) {
   app.get("/api/filing/log", async (req, res) => {
-    const identity = resolveIdentity(req.headers.authorization);
+    const identity = identityOf(req);
     if (!identity || !isRoot(identity)) return res.status(403).json({ error: "the filing log is the admin's" });
     try {
       res.json(await filingLog({ record: req.query.record || undefined, outcome: req.query.outcome || undefined, worker: req.query.worker || undefined }, await logEnv()));

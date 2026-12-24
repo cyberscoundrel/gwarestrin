@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { resolveAgentToken } from "../src/delegation.js";
-import { createRunner, liveRunner, passSettings, threadName, visitMessage } from "../src/runner.js";
+import { createRunner, liveRunner, passSettings, threadName, visitMessage, WROTE_NOTHING } from "../src/runner.js";
 
 const KEY = "k".repeat(40);
 const map = { root: "org", positions: { org: { parent: null } } };
@@ -165,7 +165,7 @@ test("room: the pool's size and the host's agents, people's included; nothing is
   const r = make(fakeHost(), noProfile);
   await r.tick();
   assert.equal(noProfile.of("claim").length, 0);
-  assert.match(r.state().problem, /no profile/);
+  assert.match(r.state().problem, /no agent profile is chosen/);
   assert.equal(liveRunner().on(), false, "without a host configured the service's own runner is off");
   assert.deepEqual(await liveRunner().tick(), { started: 0 });
 });
@@ -271,4 +271,21 @@ test("after a restart its own agents still running are stopped once, and nobody 
   assert.deepEqual(host.stops, ["mine"]);
   assert.equal(graph.of("recover").length, 1);
   assert.deepEqual(host.removed, ["done"]);
+});
+
+test("a filing turn that ends normally with nothing written is told once to carry on; writing nothing again, it is done", async () => {
+  const run = async (wrote, threads) => {
+    const host = fakeHost();
+    const graph = Object.assign(fakeGraph({ threads }), { asked: 0, threadWrote: async () => (graph.asked++, wrote(host.turns.length)) });
+    await make(host, graph).tick();
+    await until(() => graph.of("finish").length === 1);
+    return { host, graph };
+  };
+  const twice = await run(() => false, [thread(1, { files: true })]);
+  assert.deepEqual(twice.host.turns.map((t) => t.message), ["A record to file.", WROTE_NOTHING]);
+  assert.equal(twice.host.turns[0].id, twice.host.turns[1].id, "in the same conversation");
+  assert.deepEqual(twice.graph.of("finish")[0], [J(1), { status: "done", summary: "Filed." }]);
+  assert.equal((await run(() => true, [thread(1, { files: true })])).host.turns.length, 1, "it wrote: its turn stands");
+  const task = await run(() => false, [thread(1)]);
+  assert.deepEqual([task.host.turns.length, task.graph.asked], [1, 0], "a survey isn't a record to file");
 });

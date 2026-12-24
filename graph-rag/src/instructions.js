@@ -77,7 +77,7 @@ export function buildInstructions(kind, guidance = "") {
     kind === "worker"
       ? "- The knowledge graph (graph-rag): as your brief says you read it (the top of the organization, or the people who see your sections)."
       : "- The knowledge graph (graph-rag): the whole organization's, in full.";
-  return [`Your sources\n\n${source}`, TEXT[kind], ...(String(guidance ?? "").trim() ? [`The organization's guidance for graph work (from the Graph worker profile)\n\n${String(guidance).trim()}`] : [])].join("\n\n");
+  return [`Your sources\n\n${source}`, TEXT[kind], ...(String(guidance ?? "").trim() ? [`The organization's guidance for graph work (from its admin)\n\n${String(guidance).trim()}`] : [])].join("\n\n");
 }
 
 /** the role part of an agent token's payload; each role's own fields are checked where the token is resolved */
