@@ -149,6 +149,7 @@ describe("agent host: an agent's setup", () => {
     expect((await call("POST", "/agents", body({ model: { provider: "mock", modelId: "big" } }))).body.agent.model).toEqual({ provider: "mock", modelId: "big" });
     expect((await call("POST", "/agents", body())).status).toBe(409);
     const other = { id: "0f8fad5b-0000-4000-8000-000000000002" };
+    expect((await call("POST", "/agents", body(other))).body.error).toBe("that name is taken");
     expect((await call("POST", "/agents", body({ ...other, profileId: "nope" }))).status).toBe(400);
     expect((await call("POST", "/agents", body({ ...other, mcpServers: { l: { url: "http://l/mcp", headers: { Authorization: "Basic abc" } } } }))).status).toBe(400);
     expect((await call("POST", "/agents", body({ ...other, mcpServers: { l: { url: "file:///etc/passwd" } } }))).status).toBe(400);

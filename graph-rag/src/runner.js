@@ -136,16 +136,22 @@ export function createRunner({ host, graph, mcpUrl, log = realLog, outageWaitMs 
   }
 
   async function makeAgent(role, { name, profile, model, labels = {}, id = randomUUID() }) {
-    const input = { id, name, profileId: profile.id, labels: { service: SERVICE, role: role.kind, ...labels }, ...specFor(role, id) };
-    try {
-      await host.create({ ...input, ...(model ? { model } : {}) });
-    } catch (e) {
-      // the level's model may not run there (any more): the profile's own then
-      if (!model || e.status !== 400) throw e;
-      log.warn(`${name}: ${model.provider}/${model.modelId} was refused (${words(e)}): the profile's model instead`);
-      await host.create(input);
+    const input = { id, name, profileId: profile.id, ...(model ? { model } : {}), labels: { service: SERVICE, role: role.kind, ...labels }, ...specFor(role, id) };
+    for (;;) {
+      try {
+        await host.create(input);
+        return id;
+      } catch (e) {
+        if (e.status === 409 && input.name === name) {
+          // names are unique there: an earlier try's agent, or one from before, has this one
+          input.name = `${name} · ${id.slice(0, 4)}`;
+        } else if (e.status === 400 && input.model) {
+          // the level's model may not run there (any more): the profile's own then
+          log.warn(`${name}: ${model.provider}/${model.modelId} was refused (${words(e)}): the profile's model instead`);
+          delete input.model;
+        } else throw e;
+      }
     }
-    return id;
   }
 
   const giveBack = async (id) => {

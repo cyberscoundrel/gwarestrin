@@ -109,6 +109,7 @@ export async function registerAgentHostRoutes(app: FastifyInstance, manager: Age
     if (bad) return reply.code(400).send({ error: bad });
     if (!manager.profiles.get(profileId)) return reply.code(400).send({ error: "no such profile" });
     if (id && manager.store.get(id)) return reply.code(409).send({ error: "that id is taken" });
+    if (manager.store.list().some((a) => a.name === name)) return reply.code(409).send({ error: "that name is taken" });
     try {
       const record = await manager.createHostedAgent({ ...(id ? { id } : {}), name, profileId, ...(model ? { model } : {}), allowedHosts: allowedHosts ?? [], labels: labels ?? {}, spec });
       return reply.code(201).send({ agent: view(record) });

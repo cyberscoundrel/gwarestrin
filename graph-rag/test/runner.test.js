@@ -26,6 +26,7 @@ function fakeHost({ end = () => ({ text: "Filed.", reason: "done", detail: null 
     list: async () => [...agents.values()],
     get: async (id) => agents.get(id) ?? null,
     async create(spec) {
+      if ([...agents.values()].some((a) => a.name === spec.name)) throw Object.assign(new Error("that name is taken"), { status: 409 });
       if (spec.model && refuseModel) throw Object.assign(new Error("not allowed"), { status: 400 });
       agents.set(spec.id, { id: spec.id, name: spec.name, labels: spec.labels, model: spec.model ?? { provider: "litellm", modelId: "flash" }, createdAt: new Date().toISOString(), running: false, busy: false, idleMs: null, spec });
     },
@@ -117,6 +118,16 @@ test("a resumed thread wakes its own agent with a fresh setup; one whose convers
   assert.equal(host.turns.find((t) => t.id === "old").message, "Your question was answered.");
   assert.match(host.turns.find((t) => t.id !== "old").message, /^THE BRIEF AGAIN[\s\S]*Your question was answered\.$/);
   assert.deepEqual(graph.of("agent").at(-1)[2], ["floor"], "the brief it is shown again counts as its read");
+});
+
+test("a name somebody's agent already has gets the new agent's id after it (names are unique on the host)", async () => {
+  const host = fakeHost();
+  await host.create({ id: "before", name: "Graph connecting pass", labels: {} });
+  const graph = fakeGraph({ notes: [{ note: "#71:1", text: "n" }] });
+  await make(host, graph, { quietMs: -1 }).tick();
+  await until(() => graph.of("passFinish").length === 1);
+  const made = [...host.agents.values()][1];
+  assert.equal(made.name, `Graph connecting pass · ${made.id.slice(0, 4)}`);
 });
 
 test("how a turn ended decides the job: an outage and a failure go back differently; a lost host or a full one spends no try", async () => {
