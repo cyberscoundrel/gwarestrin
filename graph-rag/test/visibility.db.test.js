@@ -146,6 +146,8 @@ t("the top sees the link between the two notes, and the whole result", async () 
   assert.ok(hood.connections.some((c) => c.id === ids.toTop));
   assert.ok(hood.nodes.some((n) => n.id === ids.top));
   const writes = JSON.parse((await db.adbQuery("SELECT result FROM Job WHERE id = :id", { id: jobs.mine }))[0].result).writes;
+  const between = await W.resultFor([{ kind: "relationship", a: ids.mine, b: ids.early, words: "follows" }], s, undefined, [ids.mine]);
+  assert.deepEqual(between.relationships, [{ a: "this note", how: "follows", b: 'the note "early note"' }]);
   const all = await W.resultFor(writes, s);
   assert.ok(all.earlier_notes_linked.some((n) => n.id === ids.top));
   assert.ok(all.linked_to.some((x) => x.name === "Quillfeather"));

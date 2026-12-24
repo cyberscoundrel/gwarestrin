@@ -294,7 +294,7 @@ export async function noteResult({ reference }, identity, scope) {
   const sections = await adbQuery(`SELECT @rid AS rid, _ungraded FROM ${ENTITY_LABEL} WHERE _kind = 'section' AND _doc_id = :d`, { d: id });
   const jobs = await adbQuery("SELECT status, result FROM Job WHERE kind = 'review' AND (job_key IN :keys OR job_key LIKE :file) LIMIT 500", { keys: sections.map((s) => `review:${String(s.rid)}`), file: `file:${id}:%` });
   const results = jobs.map((j) => (j.result ? JSON.parse(j.result) : null)).filter(Boolean);
-  const created = await resultFor(results.flatMap((r) => r.writes ?? []), scope);
+  const created = await resultFor(results.flatMap((r) => r.writes ?? []), scope, undefined, sections.map((s) => String(s.rid)));
   // the worker's own words were checked for people at the note's position and for whoever wrote it, not for a lower agent
   const reads = !positionMap || scope.homes === null || canSee(positionMap, scope.held ?? [], doc._record_position);
   const report = reads ? results.map((r) => r.report).filter(Boolean).join("\n") : "";

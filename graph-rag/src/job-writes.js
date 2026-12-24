@@ -45,9 +45,9 @@ async function classNames(scope) {
 /**
  * Jobs' writes as one reader sees them: { instances_created, linked_to, relationships, earlier_notes_linked,
  * earlier_notes_changed }, each only where the reader sees both ends (and the relationship itself), in names as they
- * are now. The guard's refusals are internal and never part of it.
+ * are now; `own`: the filed note's sections ("this note"). The guard's refusals are internal and never part of it.
  */
-export async function resultFor(writes, scope, db = realDb) {
+export async function resultFor(writes, scope, db = realDb, own = []) {
   const rid = (x) => (RID_RE.test(String(x ?? "")) ? String(x) : null);
   const ids = [...new Set(writes.flatMap((w) => [rid(w.a), rid(w.b)]).filter(Boolean))];
   const seen = await visibleRids(ids, scope, db);
@@ -63,6 +63,8 @@ export async function resultFor(writes, scope, db = realDb) {
     return r._kind === "class" ? r._class_name : r.label ?? r.name;
   };
   const kind = (id) => ({ section: "note", thing: "instance", class: "class" })[rows.get(id)?._kind] ?? "entry";
+  const mine = new Set(own.map(String));
+  const end = (id) => (kind(id) !== "note" ? label(id) : mine.has(id) ? "this note" : `the note "${label(id)}"`);
   const out = { instances_created: [], classes_added: [], linked_to: [], relationships: [], earlier_notes_linked: [], earlier_notes_changed: [] };
   const had = new Set();
   const add = (list, item) => {
@@ -77,7 +79,7 @@ export async function resultFor(writes, scope, db = realDb) {
     if (w.kind === "instance") add("instances_created", { id: a, name: label(a), ...(cls ? { class: cls } : {}) });
     else if (w.kind === "class" && cls) add("classes_added", { id: a, name: label(a), class: cls });
     else if (w.kind === "link") add("linked_to", { ...(kind(b) === "class" ? {} : { id: b }), name: label(b), kind: kind(b) });
-    else if (w.kind === "relationship") add("relationships", { a: a && kind(a) === "note" ? "this note" : label(a), how: w.words, b: b && kind(b) === "note" ? "this note" : label(b), ...(w.dependency && w.dependency !== "none" ? { dependency: w.dependency } : {}) });
+    else if (w.kind === "relationship") add("relationships", { a: end(a), how: w.words, b: end(b), ...(w.dependency && w.dependency !== "none" ? { dependency: w.dependency } : {}) });
     else if (w.kind === "note_link") add("earlier_notes_linked", { id: b, title: label(b), how: w.words });
     else if (w.kind === "note_changed") add("earlier_notes_changed", { id: b, title: label(b) });
   }
