@@ -414,5 +414,5 @@ from inside gwnext with the proxy's secret read from its file, standing in for t
 - Discovery and exploration were not started from the page; confirming a share, saving policy and worker settings, undoing a pass
   and moving a class home were not tried on it.
 - Alice's and bob's own instances were restarted with the stack but not driven.
-- `PLACEMENTS_IMPORT` was shown by tests and the export by its output; the two were not run together on gwnext.
+- The placement import was run on gwnext once (`import.txt`): Floor desk came in, the placement already set by hand stayed.
 - `docs/RUNBOOK.md` still describes the old panels, token and engines.
