@@ -145,3 +145,138 @@ Evidence in the worktree's `.gwnext/logs/dcp1/` (gitignored).
   1 connection added. `graph-rag-2.log`.
 - Not tried live: a resumed thread, models and limits per level, a model outage, the instance restarting during a turn, a full
   workspace. Unit tests cover them.
+
+# Stage 2: no questions or cards, one way to put a note on the graph
+
+Built and tested on gwnext only; nothing deployed. Where this section and stage 1's text above differ, this one holds.
+
+## The owner's words it implements
+
+- 2026-12-23: "there should no longer be special functionality for questions or cards for that matter, a calling agent should be able to know it can call a worker to put a note on the graph if information it needs is not available in the graph or in external data sources if it asks the user if it should ask others, and other instances on that graph will pick up on that note at some later time that is a different mechanism to polish later". How other instances pick a note up was not designed or built.
+- 2026-12: "all that matters on immediate ingestion is that the new or existing node gets relationships to the proper classes and instances that exist in the current structure ... and then respond with what was created to the caller".
+- 2026-12-14: "Linking workers should run admin for full link".
+- 2026-12-10: "the workers should not write to data sources"; "you want the graph to be as interconnected as possible".
+- 2026-12-23: the instance application must end with no functionality that depends on the graph service, "like cards and data structures specifically for the graph rag mcp".
+
+## For the owner
+
+1. **The build on port 3000 (c7f7163) has a leak that this branch fixes.** `open_node` on an instance returned the first line
+   (up to 180 characters) of up to five notes about it, whatever the reader's position. Fixed in 758d7b8. Seen in the code
+   and by a test here; not tried against the running application.
+2. **A thing first named in a higher note stays hidden from people below, even when they name it themselves.** On gwnext the
+   admin's note made the instance "Ferrowick mill"; bob's own notes about that mill are linked to it, but bob sees neither
+   the instance nor those links, and `about_thing "Ferrowick mill"` tells him nothing is known (search does find his notes).
+   One chat agent answered that nothing was known about the mill for this reason. `LINKS_WIDEN=on` makes such a thing
+   visible to the lower note's readers; it is off, because it also shows them that thing's name as the higher note wrote it.
+3. **Confirming a share an agent proposed.** The chat card is gone, so the person says yes or no under Shared access
+   ("Proposed by your agents"). Nothing about who may confirm changed. This is one more panel in the instance that knows the
+   graph (stage 3).
+4. **The worker's own words often don't reach the caller.** They are returned only when the worker read nothing the note's
+   readers can't see. So a person below the top often isn't told what was unclear; the admin sees it on the job.
+5. **An empty turn counts as done.** One thread of the last five ended in the middle ("Let me read the relevant earlier
+   notes.") and wrote nothing. By the definition of done below it is done, and the caller is told nothing was created.
+   Telling such a turn once to carry on would catch it. Not built.
+
+## Lead's defaults (the lead's choices, not the owner's words)
+
+- A worker that can't tell which record a piece means files the note anyway, links what it is sure of, and says what is
+  unclear in its report. It asks nobody.
+- `file_note` returns at once with a reference; `note_result` gives the result later.
+- In place of the on-record switch, the chat instructions tell the agent to record only what the person asks it to keep or
+  agrees to when asked.
+- A thread is done when its turn ends normally; its result is collected from its writes.
+- A link is seen by exactly those who see both its ends; the leak protection sits on what a worker writes.
+
+## The new tools (graph-rag, for chat agents)
+
+- `file_note {note, title?, valid_until?}` returns `{reference, status, title, seen_from, note}`. The note lands at the
+  writer's own position. Queued writers go through the approval queue as before. The same words from the same person are the
+  same note.
+- `note_result {reference}` returns `{reference, title, seen_from, status, instances_created, classes_added, linked_to,
+  relationships, earlier_notes_linked, earlier_notes_changed, worker_said?, note?}`, only the lists that hold something, and
+  only what the asker sees now. Only for the person who recorded the note and their agents.
+
+## Done, and the result
+
+`finishThread`: a normal end is done; a failure is tried again and has failed after three. Each write function records what it
+wrote (`JobWrite`), and the job keeps the list (`Job.result`). `keep_piece`, `hold_piece`, `give_account`, `request` and
+`state_dependency` are gone. Builder's choice: a thread stopped for repeating one call tries again with a new agent, because
+its three tries went on in one conversation and all looped.
+
+## Links and the write guard (workers graph-rag starts; chat agents keep their rule)
+
+- A link's home comes from its two ends. A relationship between two instances is also hidden from whoever can't see the note
+  that states it (builder's choice: its words are that note's). This is narrower than "exactly those who see both ends".
+- `update_note` is refused only when a reader of the earlier note can't see this one, or by the guard.
+- `write-guard.js` (was `question-guard.js`) refuses text that carries names, numbers, codes, dates or titles the worker found
+  above the readers. It matches values, not meaning: a paraphrase passes, in a relationship's words for example.
+- Found live and fixed: the worker's words told bob the title and subject of a hidden note. The check on who may see a note
+  had raised his note to the top, and the title was ordinary words. Hence point 4 above.
+- Not guarded, as before: the words of the connecting pass. Its links are homed by their ends.
+- As before: a relationship replaced from a higher note disappears for lower readers; moving an instance to a deeper class
+  can narrow who sees its class; an agent placed low still reads everything its own person wrote; `schema_graph` tells
+  anyone the total number of records per type.
+
+## Removed
+
+- graph-rag: `needs`, `requests`, `record-state`, `record-tools`, `orchestrator`, `master-tools`, `question-guard`; the tools
+  `request_access`, `held_questions`, `answer_held_question`, `record_document`, `record_file`, `upsert_entities`,
+  `ingest_document`; the worker tools named above; `/api/requests*`, `/api/filing/held*`, `/api/worker/questions*`,
+  `/api/worker/signals*`, `/api/worker/handlers*`, `/api/thread-record`.
+- Instance: `record-gate.ts`, `condenser.ts`, the on-record parts of `manager.ts`, `store.ts`, `ws/connection.ts`,
+  `openshell-agent.ts` and `files.ts` (an upload is no longer recorded by itself), `/api/agents/:id/record`, the proxies for
+  requests, held questions, worker questions and handlers, `RecordToggle`, `request-card`, `share-card`, "Asked of you",
+  "Questions about your records", their count in the rail, the questions, orchestrator and "sort first" parts of the Graph
+  worker panel, `ThreadRecordState`, `SetThreadRecordInput`, `WsThreadRecord`.
+
+Choosing the position a conversation was recorded under went with the switch: a note is at the writer's own position.
+
+## What a deploy to a live database leaves behind
+
+Nothing is deleted. Unread from then on: `need` entries and their NEAR/ALSO edges, `WorkerQuestion`, `WorkerRequest`,
+`ThreadRecord`, `Signal`, `WorkBatch` rows, `threads` in `agents.json`, `on-record.md` files, the orchestrator's pool settings.
+
+- Open questions and requests are never answered. Shares already given for a request stay until their end date.
+- Threads waiting on a question become done within about ten minutes. `FilingEntry` stays readable (log and undo).
+- Old `FilingRead` rows count as lost memory: a thread going on from before may write only the note's own names and numbers.
+- Links homed too high by earlier workers stay hidden; nothing re-homes them.
+- graph-rag, the app and the agent image must go together: the chat instructions name the new tools.
+
+Tried on gwnext: the build started on stage 1's data with a `need`, a `WorkerQuestion`, a `WorkerRequest`, a `ThreadRecord` and
+a waiting job planted; the job became done, and a search didn't show the `need`.
+
+## What in `packages/` still knows about the graph (stage 3)
+
+Server: `http/knowledge.ts` (positions, grants and proposed shares, policy, worker settings, survey, proposals, passes, classes
+and homes, pruned, entities), `http/graph-queue.ts`, `http/agents.ts`, `agents/instructions/chat.ts`, `standing-instructions.ts`,
+`graph-token.ts`, `profiles.ts`, `scaffold.ts`, `manager.ts`, `analyze/engines.ts` and `lexical.ts`, `runtime/openshell-agent.ts`,
+`index.ts`; `shared/src/api-types.ts` (`graphWorker`); the `graph-context` extension; web: `GrantsPanel`, `GraphQueuePanel`,
+`GraphWorkerPanel`, `OrgSettingsPanel`, `ProfileEditor`, `AgentRail`, `AgentHeader`, `NewChat`, `ContextPanel`, `lib/api.ts`.
+
+## Tests
+
+graph-rag 402 pass, 0 fail, 31 skipped (471/0/23 before); the skipped ones need a database and were run on one: visibility 8,
+connections 13, analysis 5, all pass. `class-homes.db` fails 4 of 5, the same 4 as at fe51ea8; not touched. Server 171 (189),
+web 5 (7), provisioner 6; type checks clean. Gone with their code: `needs`, `ingest-tool`, `question-guard`, `record-gate`,
+`condenser`, `held-questions`. New: `note-tools`, `write-guard`, `visibility.db`, `chat-instructions`.
+
+## Proof on gwnext (GLM 5.3 flash, emptied graph, invented notes), `.gwnext/logs/dcp2/`
+
+1. Two positions: `p1-*.txt`. Bob's token gets no trace of the admin's note or its figure, before or after the connecting pass.
+   The admin sees both notes joined through the mill; **no worker made a direct link between the two notes**.
+2. Asking others: `p2-*.txt`. The agent looked, asked, filed the question on a yes, and later listed what was created. Bob's and
+   alice's tokens find it by search. Their own chat agents were not driven: reaching their instances was not permitted to the
+   builder, so the chat agents ran on the admin's instance under a profile placed at the Production floor.
+3. Five notes: three sets. The first ended 5 of 5 done and showed the leak above; the second 4 of 5 (one looped); the third, after
+   both fixes, 5 of 5 done, one of them empty (`p3.txt`, `p3-results.txt`, `p3-writes-per-note.txt`). The guard refused nothing
+   live; its refusals are shown by tests only. `bob-sweep.txt`: 65 calls as bob; the one hit is the result stored by the first
+   set, before the fix.
+4. No switch: `p4-no-switch.txt`; asked to keep it: `p4-asked.txt`; not asked: `p4-not-asked.txt` (it offered, and recorded nothing).
+
+Proposing, listing and declining a share: `share.txt`. The confirm button and the panels were not opened in a browser.
+
+## Left over
+
+`graph-rag/src/MAP.md`, `graph-rag/e2e`, `graph-rag/eval`, `scripts/embed-probe.mjs`, `scripts/make-records.mjs` and a comment in
+`docker-compose.yml` still name removed tools. The e2e scenarios for the condenser and records can't run against this build.
+The required search finds one line in `packages/`: the English word "held" in `web/UX-AUDIT.md`.
