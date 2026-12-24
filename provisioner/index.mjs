@@ -23,7 +23,7 @@
 //   OPENSHELL_*                      OpenShell tenancy (see openshell.mjs);
 //                                    OPENSHELL_TENANTS run on that runtime
 
-import { appendFileSync, chmodSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { appendFileSync, chmodSync, chownSync, readFileSync, statSync, writeFileSync, existsSync } from "node:fs";
 import * as openshell from "./openshell.mjs";
 import { applySettingsUpdate, defaultSettings, normalizeSettings } from "./instance-settings.mjs";
 import { graphCredential, graphPagesRoutes } from "./graph-pages.mjs";
@@ -306,7 +306,11 @@ function pagesSecret() {
     log("graph pages: proxy secret issued");
   }
   const secret = readFileSync(PAGES_SECRET_FILE, "utf8").trim();
-  writePrivate(`${GRAPH_CONFIG_DIR}/pages-proxy-secret`, secret + "\n");
+  const copy = `${GRAPH_CONFIG_DIR}/pages-proxy-secret`;
+  writePrivate(copy, secret + "\n");
+  // graph-rag runs as the owner of its config directory, and only it reads this
+  const owner = statSync(GRAPH_CONFIG_DIR);
+  chownSync(copy, owner.uid, owner.gid);
   return secret;
 }
 const PAGES_SECRET = pagesSecret();
@@ -626,7 +630,6 @@ async function reconcile() {
   writeIfChanged(`${INSTANCES_DIR}/.provisioner-state.json`, JSON.stringify(state, null, 1));
 
   // what the admin's dashboard shows
-  const positionName = (id) => tree.names?.get(id) ?? id;
   workspaces = [...known].sort().map((name) => {
     const rec = state.tenants[name] ?? {};
     const c = containers.get(name);
@@ -637,7 +640,6 @@ async function reconcile() {
       runtime: c?.runtime ?? (onOpenShell(name) ? "openshell" : "local"),
       container: c?.state ?? "missing",
       managedBy: c?.compose ? "docker-compose" : "provisioner",
-      positions: positionsFor(name, rec.tier ?? "user").map(positionName),
     };
   });
 }

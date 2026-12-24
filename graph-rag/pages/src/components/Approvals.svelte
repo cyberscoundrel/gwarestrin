@@ -1,14 +1,11 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { Check, CircleCheck, Inbox, TriangleAlert, X } from "lucide";
-  import Dialog from "./Dialog.svelte";
   import PanelHeader from "./PanelHeader.svelte";
   import EmptyState from "./EmptyState.svelte";
   import SkeletonRows from "./SkeletonRows.svelte";
   import Icon from "./Icon.svelte";
   import { api } from "../lib/api.js";
-
-  let { onclose }: { onclose: () => void } = $props();
 
   interface Pending {
     /** the queue's own id (what approve/reject take; not the record id) */
@@ -92,7 +89,6 @@
   let open = $state(new Set<string>());
   const toggle = (id: string) => (open = open.has(id) ? new Set([...open].filter((x) => x !== id)) : new Set([...open, id]));
 
-  let enabled = $state(true);
   let pending = $state<Pending[]>([]);
   let busy = $state(false);
   let error = $state<string | null>(null);
@@ -112,10 +108,7 @@
   async function refresh(): Promise<void> {
     error = null;
     try {
-      const r = await fetch("/api/graph-queue");
-      if (!r.ok) throw new Error(`couldn't load approvals (${r.status})`);
-      const j = await r.json();
-      enabled = j.enabled !== false;
+      const j = await api.queue();
       pending = (j.pending ?? []).map((p: Record<string, unknown>) => ({
         id: String(p.id ?? ""),
         kind: String(p.kind ?? "command"),
@@ -137,15 +130,7 @@
     busy = true;
     error = null;
     try {
-      const r = await fetch(`/api/graph-queue/${kind}`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ id }),
-      });
-      if (!r.ok) {
-        const body = (await r.json().catch(() => ({}))) as { error?: string };
-        throw new Error(body.error ?? `${kind} failed (${r.status})`);
-      }
+      await api.decideQueued(id, kind === "approve");
       await refresh();
     } catch (e) {
       error = e instanceof Error ? e.message : String(e);
@@ -161,25 +146,22 @@
   });
 </script>
 
-<Dialog {onclose} labelledby="graph-queue-title" width="44rem">
+<div>
   <PanelHeader
     id="graph-queue-title"
     title="Approvals"
     subtitle="Changes agents want to write to the knowledge graph. Nothing is written until someone approves."
     icon={Inbox}
-    {onclose}
   />
 
-  <div class="min-h-0 flex-1 overflow-y-auto">
+  <div>
     {#if error}
       <div class="mx-5 mt-4 flex items-start gap-2 rounded-md border border-err/30 bg-err-soft px-3 py-2 text-xs text-err" role="alert">
         <Icon icon={TriangleAlert} size={14} class="mt-px" />
         {error}
       </div>
     {/if}
-    {#if !enabled}
-      <EmptyState icon={Inbox} title="Approvals aren't set up" hint="This workspace has no review step for knowledge-graph writes." />
-    {:else if !loaded && !error}
+    {#if !loaded && !error}
       <SkeletonRows rows={3} />
     {:else if pending.length === 0 && !error}
       <EmptyState icon={CircleCheck} title="All caught up" hint="Nothing is waiting for approval. New requests appear here as agents make them." />
@@ -224,4 +206,4 @@
       </ul>
     {/if}
   </div>
-</Dialog>
+</div>

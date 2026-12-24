@@ -633,7 +633,7 @@ export function peopleInstances(map, people) {
 /**
  * The AI agents as instances under agent (R1).
  * NEEDS A RULING (which AI agents): smallest choice, the plan's: one instance for the orchestrator and one per
- * agent profile graph-rag knows of, the Graph worker profile its workers, handlers and liaison run from; not
+ * agent profile graph-rag knows of, the profile its workers, handlers and liaison run from; not
  * one per thread, since threads don't last.
  */
 export const AI_AGENTS = [

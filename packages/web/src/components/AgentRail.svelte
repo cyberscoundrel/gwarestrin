@@ -1,14 +1,10 @@
 <script lang="ts">
-  import { Building2, ChevronRight, Cpu, Network, Inbox, Pencil, Plus, Share2, ShieldCheck, UserPlus, X } from "lucide";
+  import { Building2, ChevronRight, Cpu, Pencil, Plus, UserPlus, X } from "lucide";
   import { store } from "../lib/stores.svelte.js";
   import { modelDisplayName } from "../lib/format.js";
   import DeleteAgentModal from "./DeleteAgentModal.svelte";
-  import GraphQueuePanel from "./GraphQueuePanel.svelte";
-  import GrantsPanel from "./GrantsPanel.svelte";
-  import OrgSettingsPanel from "./OrgSettingsPanel.svelte";
   import WorkspacesPanel from "./WorkspacesPanel.svelte";
   import ModelsPanel from "./ModelsPanel.svelte";
-  import GraphWorkerPanel from "./GraphWorkerPanel.svelte";
   import { api } from "../lib/api.js";
   import Icon from "./Icon.svelte";
 
@@ -26,25 +22,8 @@
   } = $props();
 
   let deleteTarget = $state<{ id: string; name: string } | null>(null);
-  let showReview = $state(false);
-  let showGrants = $state(false);
-  let showSettings = $state(false);
   let showWorkspaces = $state(false);
   let showModels = $state(false);
-  let showWorker = $state(false);
-  // what the graph worker's threads wait on the admin for (proposals)
-  let workerWaiting = $state<number | null>(null);
-  $effect(() => {
-    if (showWorker || !store.profiles.some((p) => p.graphWorker)) return;
-    const count = () =>
-      void api
-        .graphWorker()
-        .then((w) => (workerWaiting = w ? (w.open_proposals ?? 0) : null))
-        .catch(() => (workerWaiting = null));
-    count();
-    const t = setInterval(count, 60_000);
-    return () => clearInterval(t);
-  });
   /**
    * Agents another service runs here come and go by the dozen: the rail lists those running, the selected one and the
    * ten newest, newest first, after the people's own.
@@ -61,27 +40,6 @@
       .workspaces()
       .then((w) => (canManageWorkspaces = w.enabled !== false))
       .catch(() => (canManageWorkspaces = false));
-  });
-  // shares this person's agents proposed, waiting for their yes or no (Shared access)
-  let toConfirm = $state(0);
-  $effect(() => {
-    if (showGrants) return; // recounted when the panel closes
-    const count = () =>
-      void api
-        .shareProposals()
-        .then((r) => (toConfirm = r.proposals.filter((p) => p.status === "waiting" || (p.status === "pending" && !/waiting for review/.test(p.note ?? ""))).length))
-        .catch(() => (toConfirm = 0));
-    count();
-    const t = setInterval(count, 60_000);
-    return () => clearInterval(t);
-  });
-  // only the organization's root edits its settings; nobody else sees the entry
-  let canEditSettings = $state(false);
-  $effect(() => {
-    void api
-      .policy()
-      .then((p) => (canEditSettings = p.canEdit))
-      .catch(() => (canEditSettings = false));
   });
   let collapsed = $state<Record<string, boolean>>({});
 
@@ -225,32 +183,6 @@
       <Icon icon={UserPlus} size={14} />
       New agent profile
     </button>
-    <button class={ghost} onclick={() => (showReview = true)}>
-      <Icon icon={Inbox} size={14} />
-      Approvals
-    </button>
-    <button class={ghost} onclick={() => (showGrants = true)}>
-      <Icon icon={Share2} size={14} />
-      Shared access
-      {#if toConfirm > 0}
-        <span class="tabular ml-auto rounded-full bg-signal-soft px-1.5 text-2xs font-medium text-signal" aria-label="{toConfirm} to confirm">{toConfirm}</span>
-      {/if}
-    </button>
-    {#if canEditSettings && workerWaiting !== null}
-      <button class={ghost} onclick={() => (showWorker = true)}>
-        <Icon icon={Network} size={14} />
-        Graph worker
-        {#if workerWaiting > 0}
-          <span class="tabular ml-auto rounded-full bg-warn-soft px-1.5 text-2xs font-medium text-warn" aria-label="{workerWaiting} waiting on you">{workerWaiting}</span>
-        {/if}
-      </button>
-    {/if}
-    {#if canEditSettings}
-      <button class={ghost} onclick={() => (showSettings = true)}>
-        <Icon icon={ShieldCheck} size={14} />
-        Organization settings
-      </button>
-    {/if}
     {#if canManageWorkspaces}
       <button class={ghost} onclick={() => (showWorkspaces = true)}>
         <Icon icon={Building2} size={14} />
@@ -264,25 +196,8 @@
   </div>
 </nav>
 
-{#if showReview}
-  <GraphQueuePanel onclose={() => (showReview = false)} />
-{/if}
-{#if showGrants}
-  <GrantsPanel onclose={() => (showGrants = false)} />
-{/if}
-{#if showSettings}
-  <OrgSettingsPanel onclose={() => (showSettings = false)} />
-{/if}
 {#if showWorkspaces}
   <WorkspacesPanel onclose={() => (showWorkspaces = false)} />
-{/if}
-{#if showWorker}
-  <GraphWorkerPanel
-    onclose={() => {
-      showWorker = false;
-      void store.refreshAgents();
-    }}
-  />
 {/if}
 {#if showModels}
   <ModelsPanel

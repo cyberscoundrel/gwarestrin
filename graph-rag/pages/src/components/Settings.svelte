@@ -2,13 +2,10 @@
   import { onMount, type Snippet } from "svelte";
   import { History, ShieldCheck, TriangleAlert } from "lucide";
   import { api, type AuthorityMap, type OrgPolicy, type PolicyView, type PositionsView, type PrunedEntry } from "../lib/api.js";
-  import Dialog from "./Dialog.svelte";
   import Icon from "./Icon.svelte";
   import PanelHeader from "./PanelHeader.svelte";
   import SkeletonRows from "./SkeletonRows.svelte";
   import Switch from "./Switch.svelte";
-
-  let { onclose }: { onclose: () => void } = $props();
 
   let view = $state<PolicyView | null>(null);
   let draft = $state<OrgPolicy | null>(null);
@@ -454,16 +451,15 @@
   {/if}
 {/snippet}
 
-<Dialog {onclose} labelledby="org-settings-title" width="48rem" dismissible={!saving}>
+<div>
   <PanelHeader
     id="org-settings-title"
-    title="Organization settings"
+    title="Settings"
     subtitle="How the knowledge graph decides who sees what. Applies to everyone in the organization."
     icon={ShieldCheck}
-    {onclose}
   />
 
-  <div class="min-h-0 flex-1 overflow-y-auto">
+  <div>
     {#if loadError}
       <div class="mx-5 mt-4 flex items-start gap-2 rounded-md border border-err/30 bg-err-soft px-3 py-2 text-xs text-err" role="alert">
         <Icon icon={TriangleAlert} size={14} class="mt-px" />
@@ -495,8 +491,7 @@
       {/if}
       <span class="ml-auto"></span>
       <button class="btn btn-ghost btn-sm" disabled={saving || isDefault} onclick={resetToDefaults}>Use defaults</button>
-      <button class="btn btn-ghost" disabled={saving} onclick={onclose}>Close</button>
       <button class="btn btn-primary" disabled={saving || !dirty} onclick={() => void save()}>{saving ? "Saving…" : "Save"}</button>
     </footer>
   {/if}
-</Dialog>
+</div>

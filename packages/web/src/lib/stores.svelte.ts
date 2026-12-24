@@ -16,7 +16,6 @@ export interface AgentListItem {
   /** sandbox network allow-list from the agent record (egress fact for the trust strip) */
   allowedHosts?: string[] | undefined;
   createdAt: string;
-  /** a graph worker thread or the liaison (made by the worker pool) */
   /** made and driven by another service, not by a person */
   hosted?: import("@gwarestrin/shared").HostedAgent | undefined;
   unread: number;

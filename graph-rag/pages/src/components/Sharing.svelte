@@ -2,15 +2,12 @@
   import { onMount } from "svelte";
   import { ArrowRight, CalendarClock, CircleCheck, Plus, Search, Share2, TriangleAlert, User, X } from "lucide";
   import { api, type GrantView, type PositionsView, type ShareProposal } from "../lib/api.js";
-  import Dialog from "./Dialog.svelte";
   import Dropdown from "./Dropdown.svelte";
   import EmptyState from "./EmptyState.svelte";
   import Icon from "./Icon.svelte";
   import PanelHeader from "./PanelHeader.svelte";
   import SkeletonRows from "./SkeletonRows.svelte";
   import Switch from "./Switch.svelte";
-
-  let { onclose }: { onclose: () => void } = $props();
 
   // the organization's limits (Organization settings); defaults until loaded
   let maxDays = $state(90);
@@ -407,7 +404,7 @@
   </div>
 {/snippet}
 
-<Dialog {onclose} labelledby="grants-title" width="44rem" dismissible={!saving}>
+<div>
   <PanelHeader
     id="grants-title"
     title={view === "new" ? "Share access" : "Shared access"}
@@ -415,7 +412,6 @@
       ? "Show part of the knowledge graph to a person or a position that normally can't see it."
       : "Exceptions to who sees what in the knowledge graph. Every share is recorded and ends on its date unless revoked sooner."}
     icon={Share2}
-    {onclose}
   >
     {#snippet actions()}
       {#if view === "list" && tree?.scoped}
@@ -424,7 +420,7 @@
     {/snippet}
   </PanelHeader>
 
-  <div class="min-h-0 flex-1 overflow-y-auto">
+  <div>
     {#if error}
       <div class="mx-5 mt-4 flex items-start gap-2 rounded-md border border-err/30 bg-err-soft px-3 py-2 text-xs text-err" role="alert">
         <Icon icon={TriangleAlert} size={14} class="mt-px" />
@@ -452,4 +448,4 @@
       <button class="btn btn-primary" disabled={saving} onclick={() => void share()}>{saving ? "Sharing…" : "Share"}</button>
     </footer>
   {/if}
-</Dialog>
+</div>

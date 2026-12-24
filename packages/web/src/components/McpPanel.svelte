@@ -2,7 +2,7 @@
   import { onMount } from "svelte";
   import { api, mcpApi, type McpServerDef } from "../lib/api.js";
   import { store } from "../lib/stores.svelte.js";
-  import { Lock, Pencil, Plus, Trash2, TriangleAlert, Wrench } from "lucide";
+  import { ExternalLink, Lock, Pencil, Plus, Trash2, TriangleAlert, Wrench } from "lucide";
   import Icon from "./Icon.svelte";
   import PanelHeader from "./PanelHeader.svelte";
   import EmptyState from "./EmptyState.svelte";
@@ -16,6 +16,8 @@
   const record = $derived(store.agents.find((a) => a.id === agentId));
 
   let registry = $state<Record<string, McpServerDef>>({});
+  /** the connections' own pages for people */
+  let pages = $state<Record<string, string>>({});
   /** false until the first registry load settles (avoids an "empty" flash) */
   let loaded = $state(false);
   let error = $state<string | null>(null);
@@ -34,11 +36,12 @@
   let formUrl = $state("");
   let formBearerEnv = $state("");
   let formDescription = $state("");
+  let formPage = $state("");
 
   async function refresh(): Promise<void> {
     error = null;
     try {
-      registry = await mcpApi.list();
+      ({ servers: registry, pages } = await mcpApi.view());
       loaded = true;
       probes = await mcpApi.status();
     } catch (e) {
@@ -105,6 +108,7 @@
     formUrl = def?.url ?? "";
     formBearerEnv = def?.bearerTokenEnv ?? "";
     formDescription = def?.description ?? "";
+    formPage = def?.page ?? "";
   }
 
   async function save(): Promise<void> {
@@ -113,22 +117,27 @@
       error = "Give the connection a name.";
       return;
     }
-    const def: McpServerDef = {};
+    // what the form doesn't show stays as it was, for the same transport
+    const old = editing ? registry[editing] : undefined;
+    const { command: _c, args: _a, url: _u, bearerTokenEnv: _b, description: _d, page: _p, ...rest } = old && Boolean(old.url) === (formTransport === "http") ? $state.snapshot(old) : ({} as McpServerDef);
+    const def: McpServerDef = { ...rest };
     if (formTransport === "stdio") {
       def.command = formCommand.trim();
       const args = formArgs.trim().split(/\s+/).filter(Boolean);
       if (args.length) def.args = args;
     } else {
       def.url = formUrl.trim();
-      def.auth = "bearer";
+      if (!old) def.auth = "bearer";
       if (formBearerEnv.trim()) def.bearerTokenEnv = formBearerEnv.trim();
     }
     if (formDescription.trim()) def.description = formDescription.trim();
+    if (formPage.trim()) def.page = formPage.trim();
     busy = true;
     error = null;
     try {
-      registry = await mcpApi.put(name, def);
+      await mcpApi.put(name, def);
       editing = null;
+      ({ servers: registry, pages } = await mcpApi.view());
     } catch (e) {
       error = e instanceof Error ? e.message : String(e);
     } finally {
@@ -179,6 +188,11 @@
         {def.description ?? summarize(def)}
       </span>
     </div>
+    {#if pages[name]}
+      <a class="inline-flex shrink-0 items-center gap-1 text-xs text-dim transition-colors hover:text-fg" href={pages[name]} target="_blank" rel="noopener noreferrer" aria-label="open {name}'s page">
+        Open page <Icon icon={ExternalLink} size={12} />
+      </a>
+    {/if}
     <Switch
       checked={isEnabled(name)}
       disabled={busy || !record || (!allowed && !isEnabled(name))}
@@ -324,6 +338,11 @@
               <div class="field">
                 <label class="field-label" for="mcp-desc">Description</label>
                 <input id="mcp-desc" class="input" placeholder="What it gives agents access to" bind:value={formDescription} />
+              </div>
+              <div class="field">
+                <label class="field-label" for="mcp-page">Page address</label>
+                <input id="mcp-page" class="input input-mono" placeholder="https://… (optional)" bind:value={formPage} />
+                <span class="field-hint">The server's own page for people, shown here as a link.</span>
               </div>
               <div class="flex justify-end gap-2">
                 <button type="button" class="btn btn-ghost btn-sm" onclick={() => (editing = null)}>Cancel</button>
