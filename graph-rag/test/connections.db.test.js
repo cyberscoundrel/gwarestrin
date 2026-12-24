@@ -8,6 +8,17 @@ import { randomUUID } from "node:crypto";
 const ON = process.env.GR_TEST_ARCADEDB === "1";
 const t = ON ? test : test.skip;
 
+/** the November rule (a worker reads as its note's readers), behind WORKER_AUDIENCE=writer: what these tests were written for */
+const asWriter = (name, fn) =>
+  t(name, async () => {
+    process.env.WORKER_AUDIENCE = "writer";
+    try {
+      await fn();
+    } finally {
+      delete process.env.WORKER_AUDIENCE;
+    }
+  });
+
 let db, C, scope, env, positions, ids = {};
 const FLOOR = () => ({ homes: positions.visibleHomes(scope.positionMap, ["floor"]), granted: null });
 const OPS = () => ({ homes: positions.visibleHomes(scope.positionMap, ["ops"]), granted: null });
@@ -26,6 +37,7 @@ before(async () => {
   for (const [p, ty] of Object.entries({ _home: "STRING", _kind: "STRING", _homes: "LIST", _doc_id: "STRING", name: "STRING", text_identity: "STRING", _valid_until: "STRING", _written_by: "STRING", label: "STRING", _keys: "LIST", _norm: "STRING" })) await db.adbCommand(`CREATE PROPERTY Entity.${p} IF NOT EXISTS ${ty}`);
   for (const s of statements()) await db.adbCommand(s);
   await db.adbCommand("CREATE DOCUMENT TYPE Job IF NOT EXISTS");
+  await (await import("../src/filing.js")).ensureFilingSchema();
   C = await import("../src/connections.js");
   const v = async (sql, params) => rid(await db.adbCommand(`CREATE VERTEX Entity SET ${sql}`, "sql", params));
   const cls = async (name, home, parent) => {
@@ -60,7 +72,7 @@ before(async () => {
   await db.adbCommand("INSERT INTO Job SET id = :id, kind = 'review', status = 'done', payload = :p", "sql", { id: ids.jobDone, p: JSON.stringify({ record: "doc-1", sections: [ids.e1, ids.e2, ids.e3, ids.e4], home: "org" }) });
 });
 
-t("relate_section with a class: an ABOUT edge to the class with the note's own words", async () => {
+asWriter("relate_section with a class: an ABOUT edge to the class with the note's own words", async () => {
   const r = await C.linkSectionToClass({ section: ids.sA1, class: "machines", words: "the big lathes" }, worker(ids.jobA, ids.sA1), env);
   assert.equal(r.class, "machines");
   const e = await db.adbQuery(`SELECT words FROM ABOUT WHERE @out = ${ids.sA1} AND @in = ${ids.machines}`);
@@ -68,7 +80,7 @@ t("relate_section with a class: an ABOUT edge to the class with the note's own w
   await assert.rejects(C.linkSectionToClass({ section: ids.sA1, class: "customers" }, worker(ids.jobA, ids.sA1), env), /no class customers that you can see/);
 });
 
-t("relate: words on one edge, a dependency beside it, homed at the note; class to class and a note's dependency refused", async () => {
+asWriter("relate: words on one edge, a dependency beside it, homed at the note; class to class and a note's dependency refused", async () => {
   const w = worker(ids.jobA, ids.sA1);
   const r = await C.relate({ section: ids.sA1, a: ids.diep, b: ids.cnc2, how: "runs", dependency: "none" }, w, env);
   ids.rel1 = r.relationship;
@@ -84,7 +96,7 @@ t("relate: words on one edge, a dependency beside it, homed at the note; class t
   await assert.rejects(C.relate({ section: ids.sA1, a: ids.diep, b: ids.cnc2, how: "runs again", dependency: "none" }, w, env), /already related in this note/);
 });
 
-t("search_notes and read_note: only what the audience sees, never this record's own", async () => {
+asWriter("search_notes and read_note: only what the audience sees, never this record's own", async () => {
   const w = worker(ids.jobA, ids.sA1);
   const s = await C.workerSearchNotes({ text: "CNC bearing" }, w, env);
   const found = s.notes.map((n) => n.note);
@@ -98,7 +110,7 @@ t("search_notes and read_note: only what the audience sees, never this record's 
   assert.ok(!n.connections.some((c) => c.a === ids.e3 || c.b === ids.e3));
 });
 
-t("search_notes matches the whole text of a note, a word past character 400 included, and keeps the filter", async () => {
+asWriter("search_notes matches the whole text of a note, a word past character 400 included, and keeps the filter", async () => {
   const long = "The coolant on CNC 5 was checked. " + "Nothing else of note happened on the shift that day. ".repeat(10) + "Then the zirconfloat gasket split.";
   assert.ok(long.indexOf("zirconfloat") > 400);
   const preview = long.slice(0, 399) + "…";
@@ -109,7 +121,7 @@ t("search_notes matches the whole text of a note, a word past character 400 incl
   assert.match(r.text, /zirconfloat gasket split/, "read in full");
 });
 
-t("list_notes: the notes on an instance the audience sees, newest first", async () => {
+asWriter("list_notes: the notes on an instance the audience sees, newest first", async () => {
   const l = await C.workerListNotes({ instance: ids.cnc2 }, worker(ids.jobA, ids.sA1), env);
   const notes = l.notes.map((n) => n.note);
   assert.ok(notes.includes(ids.e1) && notes.includes(ids.e2) && !notes.includes(ids.e3));

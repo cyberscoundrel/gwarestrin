@@ -331,7 +331,7 @@ export async function nodeConnections(rid, scope, db = realDb) {
   const others = [...new Set(es.flatMap((e) => [e.out, e.in]))];
   const seen = await visibleRids(others, scope, db);
   const shown = es.filter((e) => seen.has(e.out) && seen.has(e.in));
-  const rows = await nodeRows(others, db);
+  const rows = await nodeRows([...seen], db); // only what the reader sees: open_node shows these as recent notes
   const cls = classIndex(await classesNow());
   const label = labeller(rows, cls);
   return { edges: shown, connections: shown.map((e) => shownConnection(e, label, cls)), rows };
