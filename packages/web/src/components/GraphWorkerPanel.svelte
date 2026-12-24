@@ -1,23 +1,17 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { Network, TriangleAlert } from "lucide";
-  import { api, type ClassHomeChange, type ClassLine, type HomeChoice, type DependencyHealth, type GraphWorkerView, type LoopHealth, type PoolSettings, type WorkerHandler, type WorkerProposal, type WorkerQuestion } from "../lib/api.js";
+  import { api, type ClassHomeChange, type ClassLine, type HomeChoice, type DependencyHealth, type GraphWorkerView, type LoopHealth, type PoolSettings, type WorkerProposal } from "../lib/api.js";
   import { store } from "../lib/stores.svelte.js";
   import Dialog from "./Dialog.svelte";
   import Icon from "./Icon.svelte";
   import PanelHeader from "./PanelHeader.svelte";
   import SkeletonRows from "./SkeletonRows.svelte";
-  import Switch from "./Switch.svelte";
 
   let { onclose }: { onclose: () => void } = $props();
 
   let status = $state<GraphWorkerView | null>(null);
-  // the filing log by outcome (graph-rag workerStatus `filing`, R2); not in GraphWorkerView yet, so read as an extension
-  const filingStatus = $derived(status as (GraphWorkerView & { filing?: Record<string, number>; open_requests?: number; open_held_questions?: number }) | null);
-  const filing = $derived(filingStatus?.filing ?? null);
-  let questions = $state<WorkerQuestion[]>([]);
   let proposals = $state<WorkerProposal[]>([]);
-  let handlers = $state<WorkerHandler[]>([]);
   // the connecting pass (December): what each pass added
   let passes = $state<Awaited<ReturnType<typeof api.connectPasses>>>([]);
   const passAdded = $derived(passes.filter((p) => p.status !== "undone").reduce((n, p) => n + (p.added ?? 0), 0));
@@ -25,8 +19,6 @@
   let draft = $state<PoolSettings | null>(null);
   let saving = $state(false);
   let saveMsg = $state("");
-  // per question group (keyed by the question text): the answer being written
-  let answers = $state<Record<string, string>>({});
   let reasons = $state<Record<string, string>>({});
   let busy = $state<string | null>(null);
   // a survey of a connection: a task thread maps it, seeds its records, relates them
@@ -89,7 +81,7 @@
       }
       status = w;
       draft = w.pool ? { ...w.pool } : null;
-      [questions, proposals, handlers, passes] = await Promise.all([api.workerQuestions(), api.workerProposals(), api.workerHandlers().catch(() => []), api.connectPasses().catch(() => [])]);
+      [proposals, passes] = await Promise.all([api.workerProposals(), api.connectPasses().catch(() => [])]);
       await loadTree();
     } catch (e) {
       loadError = e instanceof Error ? e.message : String(e);
@@ -106,7 +98,7 @@
       const w = await api.graphWorker();
       // the saved settings stay what the form compares against until the admin saves
       if (w) status = { ...w, ...(status?.pool ? { pool: status.pool } : {}) };
-      [questions, proposals, handlers, passes] = await Promise.all([api.workerQuestions(), api.workerProposals(), api.workerHandlers().catch(() => []), api.connectPasses().catch(() => [])]);
+      [proposals, passes] = await Promise.all([api.workerProposals(), api.connectPasses().catch(() => [])]);
       await loadTree();
     } catch {
       /* the next refresh tries again */
@@ -126,7 +118,7 @@
     try {
       status = await api.savePool(draft);
       draft = status.pool ? { ...status.pool } : draft;
-      saveMsg = draft.poolSize ? "Saved. Threads start within seconds when entries are waiting." : "Saved. No threads run: entries only get the one-call linking.";
+      saveMsg = draft.poolSize ? "Saved. Threads start within seconds when entries are waiting." : "Saved. No threads run: notes are kept but not filed.";
     } catch (e) {
       saveMsg = e instanceof Error ? e.message : String(e);
     } finally {
@@ -134,33 +126,6 @@
     }
   }
 
-  // several threads asking the same thing are answered once
-  const groups = $derived.by(() => {
-    const m = new Map<string, WorkerQuestion[]>();
-    for (const q of questions) {
-      const key = q.question.trim().toLowerCase();
-      m.set(key, [...(m.get(key) ?? []), q]);
-    }
-    return [...m.entries()].map(([key, qs]) => ({ key, qs }));
-  });
-
-  async function answer(key: string, qs: WorkerQuestion[], text: string, dismiss = false): Promise<void> {
-    busy = key;
-    actionError = "";
-    try {
-      await api.answerWorkerQuestions(
-        qs.map((q) => q.id),
-        text,
-        dismiss,
-      );
-      delete answers[key];
-      await refresh();
-    } catch (e) {
-      actionError = e instanceof Error ? e.message : String(e);
-    } finally {
-      busy = null;
-    }
-  }
   async function decide(p: WorkerProposal, approve: boolean): Promise<void> {
     busy = p.id;
     actionError = "";
@@ -197,7 +162,7 @@
   };
 </script>
 
-{#snippet num(label: string, key: "poolSize" | "dailyThreads" | "threadMinutes" | "keepDays" | "batchSize" | "batchMinutes" | "maxHandlers", min: number, max: number, hint: string)}
+{#snippet num(label: string, key: "poolSize" | "dailyThreads" | "threadMinutes" | "keepDays", min: number, max: number, hint: string)}
   {#if draft}
     <div class="field">
       <label class="field-label" for="gw-{key}">{label}</label>
@@ -211,7 +176,7 @@
   <PanelHeader
     id="gw-title"
     title="Graph worker"
-    subtitle="Agent threads keep the graph linked and current, one entry each. They read everything, make small changes themselves, and stop to ask you about large ones."
+    subtitle="Agent threads keep the graph linked and current, one entry each. They read everything, and report what they wrote."
     icon={Network}
     {onclose}
   />
@@ -228,8 +193,8 @@
       <div class="grid gap-6 p-5">
         <p class="m-0 text-xs text-faint">
           {status.profile ? `From the ${status.profile} profile` : "No profile runs the graph worker: mark one in its profile's Graph worker section"} ·
-          {status.threads?.running ?? 0} working · {status.threads?.waiting ?? 0} waiting on you · {status.threads?.pending ?? 0} queued ·
-          {status.threads?.today ?? 0}{status.pool ? ` of ${status.pool.dailyThreads}` : ""} started today · {status.things} things known{#if filing}<br />Filing log: {filing.filed ?? 0} filed · {filing.proposed ?? 0} proposed · {filing.held ?? 0} held · {filing.kept ?? 0} kept · {filingStatus?.open_requests ?? 0} requests waiting on the orchestrator · {filingStatus?.open_held_questions ?? 0} questions waiting on whoever put records on record{/if}<br />Connecting pass: {passes.length ? `${passAdded} connections added in ${passes.filter((p) => p.status !== "undone").length} pass(es)${passes[0]?.status === "open" ? " · one running now" : ""}; last ${passes[0]?.finished_at ? `finished ${passes[0].finished_at.slice(0, 16).replace("T", " ")}, added ${passes[0].added ?? 0}` : "not finished yet"}` : "no pass yet"} (switch it in the Graph worker profile)
+          {status.threads?.running ?? 0} working · {status.threads?.pending ?? 0} queued ·
+          {status.threads?.today ?? 0}{status.pool ? ` of ${status.pool.dailyThreads}` : ""} started today · {status.things} things known<br />Connecting pass: {passes.length ? `${passAdded} connections added in ${passes.filter((p) => p.status !== "undone").length} pass(es)${passes[0]?.status === "open" ? " · one running now" : ""}; last ${passes[0]?.finished_at ? `finished ${passes[0].finished_at.slice(0, 16).replace("T", " ")}, added ${passes[0].added ?? 0}` : "not finished yet"}` : "no pass yet"} (switch it in the Graph worker profile)
         </p>
 
         {#if outages.length || failingLoops.length || status.awaiting_grading}
@@ -246,51 +211,10 @@
           </section>
         {/if}
 
-        {#if status.master?.on}
-          <section class="grid gap-2">
-            {#if status.master.halted}
-              <p class="m-0 rounded-md border border-warn/30 bg-warn-soft px-3 py-2 text-xs text-warn" role="status">
-                Halted: {status.master.handlers} stopped workers wait on you (at most {status.master.maxHandlers}). No new batch starts until some are settled.
-              </p>
-            {/if}
-            <span class="text-xs text-faint">
-              Orchestrator on · {status.master.intake} sections waiting for the next batch · {status.master.signals} signals for the orchestrator · {status.master.handlers} handlers waiting on you
-            </span>
-            {#each handlers.filter((h) => h.status !== "done") as h (h.id)}
-              <div class="flex flex-wrap items-center gap-2 rounded-lg border border-edge2 bg-panel p-3">
-                <span class="min-w-0 flex-1 text-sm text-fg">{h.title}<span class="block text-xs text-faint">{h.description.slice(0, 220)}</span></span>
-                {#if h.agent_id}<button class="btn btn-primary btn-sm" onclick={() => open(h.agent_id)}>Open</button>{:else}<span class="text-2xs text-faint">starting…</span>{/if}
-              </div>
-            {/each}
-          </section>
-        {/if}
-
-        {#if groups.length || proposals.length}
+        {#if proposals.length}
           <section class="grid gap-3">
             <h4 class="m-0 text-xs font-medium text-dim">Waiting on you</h4>
             {#if actionError}<span class="text-xs text-err" role="alert">{actionError}</span>{/if}
-            {#each groups as g (g.key)}
-              {@const q = g.qs[0]!}
-              <div class="grid gap-2 rounded-lg border border-edge2 bg-panel p-3">
-                <span class="text-sm text-fg">{q.question}</span>
-                <span class="text-xs text-faint">
-                  {g.qs.length === 1 ? `About "${q.entry_name ?? "an entry"}"` : `${g.qs.length} threads ask this: ${g.qs.map((x) => `"${x.entry_name ?? "an entry"}"`).join(", ")}`}{q.why ? ` · ${q.why}` : ""}
-                </span>
-                {#if q.options.length}
-                  <div class="flex flex-wrap gap-1.5">
-                    {#each q.options as o (o)}
-                      <button class="btn btn-ghost btn-sm" disabled={busy !== null} onclick={() => void answer(g.key, g.qs, o)}>{o}</button>
-                    {/each}
-                  </div>
-                {/if}
-                <div class="flex flex-wrap items-center gap-2">
-                  <input class="input min-w-48 flex-1 text-xs" maxlength="2000" placeholder="Your answer" aria-label="answer" bind:value={answers[g.key]} />
-                  <button class="btn btn-primary btn-sm" disabled={busy !== null || !(answers[g.key] ?? "").trim()} onclick={() => void answer(g.key, g.qs, answers[g.key] ?? "")}>Answer</button>
-                  <button class="btn btn-ghost btn-sm" disabled={busy !== null} onclick={() => void answer(g.key, g.qs, "", true)}>Dismiss</button>
-                  {#if g.qs.length === 1 && q.agent_id}<button class="btn btn-ghost btn-sm" onclick={() => open(q.agent_id)}>Open thread</button>{/if}
-                </div>
-              </div>
-            {/each}
             {#each proposals as p (p.id)}
               <div class="grid gap-2 rounded-lg border border-edge2 bg-panel p-3">
                 <span class="text-sm text-fg">{describe(p)}</span>
@@ -311,18 +235,11 @@
           <section class="grid gap-4">
             <h4 class="m-0 text-xs font-medium text-dim">Threads</h4>
             <div class="grid gap-4 sm:grid-cols-2">
-              {@render num("Threads at once", "poolSize", 0, 64, "0 = no threads: entries only get the one-call linking. Each thread counts toward the workspace's agent limit.")}
+              {@render num("Threads at once", "poolSize", 0, 64, "0 = no threads: notes are kept but not filed. Each thread counts toward the workspace's agent limit.")}
               {@render num("Threads per day", "dailyThreads", 1, 5000, "Started or resumed. When it's used up, entries wait for tomorrow.")}
               {@render num("Minutes per thread", "threadMinutes", 5, 120, "A thread still working after this is stopped and retried.")}
               {@render num("Keep finished threads (days)", "keepDays", 1, 90, "Then the conversation is deleted. What it changed stays.")}
             </div>
-            <label class="flex items-start gap-3">
-              <Switch checked={draft.sortFirst} label="sort entries first" onchange={(v) => draft && (draft.sortFirst = v)} />
-              <span class="grid gap-0.5">
-                <span class="text-sm text-fg">Sort entries first</span>
-                <span class="text-xs text-faint">One model call per entry links the plain ones and sends only the ones that need judgement to a thread. Off: every entry gets a thread (more thorough, many more model calls).</span>
-              </span>
-            </label>
             <span class="text-xs text-faint">Threads use the Graph worker profile's model, which must be a labeled model. They can't run commands or reach the internet, and other connections are read-only for them.</span>
             <div class="flex items-center gap-3">
               {#if saveMsg}<span class="text-xs text-dim" role="status">{saveMsg}</span>{/if}

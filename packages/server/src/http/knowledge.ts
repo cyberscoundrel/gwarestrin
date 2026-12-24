@@ -86,7 +86,7 @@ export async function registerKnowledgeRoutes(app: FastifyInstance, manager: Age
   };
 
   app.get("/api/positions", async (_req, reply) => {
-    if (!target()) return reply.send({ scoped: false, held: [], positions: [], tree: [] });
+    if (!target()) return reply.send({ scoped: false, holds: [], positions: [], tree: [] });
     return proxy(reply, "/api/positions");
   });
   app.get("/api/grants", async (_req, reply) => proxy(reply, "/api/grants"));
@@ -95,7 +95,8 @@ export async function registerKnowledgeRoutes(app: FastifyInstance, manager: Age
     const { id } = req.params as { id: string };
     return proxy(reply, `/api/grants/${encodeURIComponent(id)}/revoke`, { method: "POST", body: {} });
   });
-  // a share one of this person's agents proposed (the chat's confirmation card)
+  // the shares this person's agents proposed: each waits for the person's own yes or no (Shared access)
+  app.get("/api/grants/proposals", async (_req, reply) => proxy(reply, "/api/grants/proposals"));
   app.get("/api/grants/proposals/:id", async (req, reply) => {
     const { id } = req.params as { id: string };
     return proxy(reply, `/api/grants/proposals/${encodeURIComponent(id)}`);
@@ -108,27 +109,6 @@ export async function registerKnowledgeRoutes(app: FastifyInstance, manager: Age
     const { id } = req.params as { id: string };
     return proxy(reply, `/api/grants/proposals/${encodeURIComponent(id)}/decline`, { method: "POST", body: {} });
   });
-  // requests for access: the asker's card, and the owners' side in Shared access
-  app.get("/api/requests", async (_req, reply) => proxy(reply, "/api/requests"));
-  app.get("/api/requests/:id", async (req, reply) => {
-    const { id } = req.params as { id: string };
-    return proxy(reply, `/api/requests/${encodeURIComponent(id)}`);
-  });
-  for (const action of ["confirm", "withdraw", "answer", "dismiss"] as const) {
-    app.post(`/api/requests/:id/${action}`, async (req, reply) => {
-      const { id } = req.params as { id: string };
-      return proxy(reply, `/api/requests/${encodeURIComponent(id)}/${action}`, { method: "POST", body: action === "answer" ? (req.body ?? {}) : {} });
-    });
-  }
-  // the questions filing workers hold for this person about what they put on record (graph-rag returns only theirs),
-  // and the person's answer: the question closes and its worker files the piece again
-  app.get("/api/filing/held", async (_req, reply) => proxy(reply, "/api/filing/held"));
-  app.post("/api/filing/held/:id/answer", async (req, reply) => {
-    const { id } = req.params as { id: string };
-    const answer = (req.body as { answer?: unknown } | undefined)?.answer;
-    if (typeof answer !== "string" || !answer.trim() || answer.length > 2000) return reply.code(400).send({ error: "answer: text, at most 2000 characters" });
-    return proxy(reply, `/api/filing/held/${encodeURIComponent(id)}/answer`, { method: "POST", body: { answer } });
-  });
   // the organization's data-scoping policy (graph-rag lets only a root person change it)
   app.get("/api/policy", async (_req, reply) => proxy(reply, "/api/policy"));
   app.put("/api/policy", async (req, reply) => proxy(reply, "/api/policy", { method: "PUT", body: req.body ?? {} }));
@@ -140,13 +120,7 @@ export async function registerKnowledgeRoutes(app: FastifyInstance, manager: Age
   app.put("/api/graph-worker/pool", async (req, reply) => proxy(reply, "/api/worker", { method: "PUT", body: { pool: req.body ?? {} } }));
   // the connecting pass (December): its passes with what each added
   app.get("/api/graph-worker/connect-passes", async (_req, reply) => proxy(reply, "/api/connect-passes"));
-  app.get("/api/graph-worker/handlers", async (_req, reply) => proxy(reply, "/api/worker/handlers"));
   app.post("/api/graph-worker/survey", async (req, reply) => proxy(reply, "/api/worker/survey", { method: "POST", body: req.body ?? {} }));
-  app.get("/api/graph-worker/questions", async (req, reply) => {
-    const status = (req.query as { status?: string }).status;
-    return proxy(reply, `/api/worker/questions${status ? `?status=${encodeURIComponent(status)}` : ""}`);
-  });
-  app.post("/api/graph-worker/questions/answer", async (req, reply) => proxy(reply, "/api/worker/questions/answer", { method: "POST", body: req.body ?? {} }));
   app.get("/api/graph-worker/proposals", async (_req, reply) => proxy(reply, "/api/worker/proposals"));
   app.post("/api/graph-worker/proposals/:id", async (req, reply) => {
     const { id } = req.params as { id: string };

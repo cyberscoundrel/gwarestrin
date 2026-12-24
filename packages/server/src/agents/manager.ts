@@ -3,7 +3,7 @@ import { instanceSettings, mcpAllowed, modelRefusal } from "../instance/settings
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import type { AgentRecord, AgentRuntimeSummary, CreateAgentInput, HostedAgent, PatchAgentInput, ProfileRecord, SetThreadRecordInput, ThreadRecordState } from "@gwarestrin/shared";
+import type { AgentRecord, AgentRuntimeSummary, CreateAgentInput, HostedAgent, PatchAgentInput, ProfileRecord } from "@gwarestrin/shared";
 import type { ServerConfig } from "../config.js";
 import type { McpRegistryStore } from "../mcp/registry-store.js";
 import type { ProviderRegistry } from "../providers/registry.js";
@@ -19,8 +19,6 @@ import { OpenShellAgentLauncher } from "../runtime/openshell-agent.js";
 import { OpenShellProviders, OpenShellRuntime, connectOpenShell } from "../runtime/openshell.js";
 import { openShellIdentity } from "../runtime/openshell-identity.js";
 import { lastReply, lastTurn } from "./last-reply.js";
-import { condensedFromEvent, gatePushOf, RECORD_FILE, recordContext, switchRecord, threadIdOf, writeRecordContext } from "./condenser.js";
-import { pushThreadRecord } from "./record-gate.js";
 import { AgentStore } from "./store.js";
 import { DEFAULT_PROFILE_ID, ProfileStore } from "./profiles.js";
 
@@ -47,8 +45,6 @@ export interface ManagerEvents {
   agentState: [state: AgentRuntimeSummary];
   agentEvent: [data: { agentId: string; event: Record<string, unknown> & { type: string } }];
   agentUiRequest: [data: { agentId: string; request: Record<string, unknown> & { type: string } }];
-  /** the current conversation's on/off-record state changed (or a document was condensed from it) */
-  threadRecord: [data: { agentId: string; record: ThreadRecordState }];
 }
 
 export class AgentManager extends EventEmitter<ManagerEvents> {
@@ -76,10 +72,6 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
   private starting = new WeakSet<RpcAgent>();
   private extensionsRoot: string;
   private launcher: Promise<OpenShellAgentLauncher> | undefined;
-  /** agents whose record state is waiting for a retry to reach graph-rag */
-  private gateRetries = new Set<string>();
-  /** per agent: the latest thread-change push, and whether it failed */
-  private gatePush = new Map<string, Promise<boolean>>();
 
   constructor(config: ServerConfig, registry: ProviderRegistry, store: AgentStore, mcpRegistry?: McpRegistryStore, profiles?: ProfileStore) {
     super();
@@ -215,102 +207,6 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
 
   listSummaries(): AgentRuntimeSummary[] {
     return this.store.list().map((r) => this.running.get(r.id)?.summary() ?? { id: r.id, status: r.status });
-  }
-
-  // ---- on record (docs/ORGANIZATION-MODEL.md; agents/condenser.ts) ----
-
-  /** the agent's current conversation's record state (off by default) */
-  threadRecord(id: string): ThreadRecordState {
-    return this.store.threadRecord(id, threadIdOf(this.store.get(id)?.sessionFile));
-  }
-
-  /**
-   * The person switches the current conversation on or off record. On
-   * record: from now, under their position, for their reason; the agent sees
-   * it in its context from its next turn (on-record.md, read by graph-context
-   * every turn) with the confirmed classes in front of it. Off again: stops
-   * further recording, and graph-rag refuses the agent's writes from then
-   * on; what was recorded stays. graph-rag is told first (record-gate.ts): a
-   * switch it didn't hear of fails, so the person isn't told it happened.
-   */
-  async setOnRecord(id: string, input: SetThreadRecordInput & { by: string; position?: string | null }): Promise<ThreadRecordState> {
-    const record = this.store.get(id);
-    if (!record) throw new Error(`no such agent: ${id}`);
-    if (record.hosted) throw new Error("this conversation is not a person's: it has no record");
-    if (!this.running.has(id)) throw new Error("start the agent first: a conversation is on record while it runs");
-    const thread = threadIdOf(record.sessionFile);
-    if (!thread) throw new Error("this agent has no conversation yet");
-    const next = switchRecord(this.store.threadRecord(id, thread), input);
-    await this.pushRecordGate(id, next);
-    this.store.setThreadRecord(id, next);
-    await this.syncRecordContext(id, next);
-    this.emit("threadRecord", { agentId: id, record: next });
-    return next;
-  }
-
-  /** the record state the agent reads at every turn, on the host and (on OpenShell) in its sandbox */
-  private async syncRecordContext(id: string, state: ThreadRecordState): Promise<void> {
-    const record = this.store.get(id);
-    if (!record) return;
-    const text = recordContext(state);
-    await writeRecordContext(dirsFor(this.config.stateDir, record).home, text);
-    if (this.onOpenShell && this.running.has(id)) {
-      await (await this.openShellLauncher()).writeHomeFile(id, RECORD_FILE, text).catch((err) => log.warn(`agent ${record.name}: record state not written into its sandbox: ${err instanceof Error ? err.message : String(err)}`));
-    }
-  }
-
-  /** the conversation changed (a new session, a fork, a start): its own record state applies */
-  private async threadChanged(id: string): Promise<void> {
-    if (this.store.get(id)?.hosted) return; // not a person's conversation: it has no record
-    const state = this.threadRecord(id);
-    this.syncRecordGate(id);
-    await this.syncRecordContext(id, state).catch((err) => log.warn(`record state for ${id} not written: ${err instanceof Error ? err.message : String(err)}`));
-    this.emit("threadRecord", { agentId: id, record: state });
-  }
-
-  /** the instance's graph URL and token (its own: the agents only hold delegated ones) */
-  private instanceGraph(): { url: string | undefined; token: string | undefined } {
-    const values = getInstanceMetadata()?.values as Record<string, { token?: unknown }> | undefined;
-    return { url: this.mcpServerUrl("graph-rag") ?? process.env.GWARESTRIN_GRAPH_MCP_URL, token: typeof values?.graph?.token === "string" ? values.graph.token : undefined };
-  }
-
-  /** tell graph-rag this agent's current thread and whether it is on record; throws when it can't be told */
-  private async pushRecordGate(id: string, state: ThreadRecordState): Promise<void> {
-    const { url, token } = this.instanceGraph();
-    if (url) await pushThreadRecord(url, token, gatePushOf(id, state)); // with the position it is on record under (R11.5)
-  }
-
-  /**
-   * The same for a thread change, which nothing waits on: a failed push is
-   * retried until it lands, always with the state as it then is, so a thread
-   * that went off record doesn't stay open behind a hiccup.
-   */
-  private syncRecordGate(id: string): void {
-    if (this.gateRetries.has(id)) return;
-    const push = this.pushRecordGate(id, this.threadRecord(id)).then(
-      () => true,
-      (err) => {
-        log.warn(`record gate for ${id} not updated, retrying: ${err instanceof Error ? err.message : String(err)}`);
-        this.gateRetries.add(id);
-        setTimeout(() => {
-          this.gateRetries.delete(id);
-          if (this.store.get(id)) this.syncRecordGate(id);
-        }, 15_000).unref();
-        return false;
-      },
-    );
-    this.gatePush.set(id, push);
-  }
-
-  /**
-   * Why a turn can't start yet, or null. A new thread starts off record while graph-rag may still hold the last
-   * thread's "on": a turn waits for the push, and is refused when graph-rag couldn't be told, since until it is the
-   * off-record thread's writes would be let through. An on-record thread is not held up (its failure only refuses).
-   */
-  async recordGateRefusal(id: string): Promise<string | null> {
-    const pushed = await this.gatePush.get(id);
-    if (pushed === false && !this.threadRecord(id).on) return "the knowledge graph couldn't be told this conversation is off record yet, so nothing can be sent for now; try again in a moment";
-    return null;
   }
 
   /**
@@ -582,24 +478,10 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
     if (this.onOpenShell) agent.noteVm("running");
     agent.on("event", (event) => {
       this.emit("agentEvent", { agentId: id, event });
-      // a document condensed from the conversation (the agent's ingest call): counted on its thread
-      const condensed = condensedFromEvent(event);
-      if (condensed) {
-        const thread = threadIdOf(this.store.get(id)?.sessionFile);
-        const state = this.store.threadRecord(id, thread);
-        if (thread && state.ever) {
-          const next = { ...state, documents: state.documents + 1, condensed_at: new Date().toISOString() };
-          this.store.setThreadRecord(id, next);
-          void this.syncRecordContext(id, next).catch(() => {});
-          this.emit("threadRecord", { agentId: id, record: next });
-        }
-      }
     });
     agent.on("sessionFile", (file) => {
-      const changed = threadIdOf(file) !== threadIdOf(this.store.get(id)?.sessionFile);
       this.store.setSessionFile(id, file);
       log.info(`agent ${record.name} session file -> ${path.basename(file)}`);
-      if (changed) void this.threadChanged(id);
     });
     agent.on("uiRequest", (request) => {
       // gondolin-vm reports lifecycle via setStatus("gondolin", ...)
@@ -624,8 +506,6 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
       if (data?.sessionFile) this.store.setSessionFile(id, data.sessionFile);
       this.starting.delete(agent);
       this.store.setStatus(id, "running");
-      // the conversation's record state, for this thread (a stale file from another thread never lingers)
-      void this.threadChanged(id);
       log.info(`agent ${record.name} (${id}) running pid=${proc.pid}`);
       return agent.summary();
     } catch (err) {

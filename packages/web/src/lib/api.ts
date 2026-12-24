@@ -1,4 +1,4 @@
-import type { AgentRecord, AgentRuntimeSummary, ModelLabel, ModelView, ProfileRecord, ProviderView, SetThreadRecordInput, ThreadRecordState } from "@gwarestrin/shared";
+import type { AgentRecord, AgentRuntimeSummary, ModelLabel, ModelView, ProfileRecord, ProviderView } from "@gwarestrin/shared";
 
 async function json<T>(res: Response): Promise<T> {
   if (!res.ok) {
@@ -23,7 +23,7 @@ export interface PositionsView {
   scoped: boolean;
   root?: string;
   /** positions the user holds */
-  held: string[];
+  holds: string[];
   /** positions the user reaches (theirs and below) */
   positions: PositionView[];
   /** the home everyone in the organization sees (not a position) */
@@ -71,14 +71,12 @@ export interface GraphWorkerView {
   pool?: PoolSettings;
   /** threads by status, and how many started today */
   threads?: Record<string, number> & { today?: number };
-  open_questions?: number;
   open_proposals?: number;
-  master?: MasterStatus | null;
   /** model routes and the decision API: one that's out pauses the work that needs it */
   dependencies?: Record<string, DependencyHealth>;
   /** graph-rag's background loops: one that keeps failing shows here */
   loops?: Record<string, LoopHealth>;
-  /** entries written while the grader was out, held one level up until it grades them */
+  /** entries written while the grader was out, kept one level up until it grades them */
   awaiting_grading?: number;
 }
 export type DependencyHealth = { ok: true; at?: string | null } | { ok: false; since: string; reason: string; retry_at: string };
@@ -118,46 +116,9 @@ export interface ClassHomeChange {
 
 export interface PoolSettings {
   poolSize: number;
-  sortFirst: boolean;
   dailyThreads: number;
   threadMinutes: number;
   keepDays: number;
-  /** a long-running master thread plans batches and starts the workers */
-  master: boolean;
-  batchSize: number;
-  batchMinutes: number;
-  /** stopped workers waiting on the operator, at most (past it the queue halts) */
-  maxHandlers: number;
-}
-export interface MasterStatus {
-  on: boolean;
-  halted: boolean;
-  handlers: number;
-  maxHandlers: number;
-  intake: number;
-  signals: number;
-}
-export interface WorkerHandler {
-  id: string;
-  for_job: string;
-  title: string;
-  description: string;
-  status: "pending" | "running" | "waiting" | "done";
-  agent_id: string | null;
-  decision: string;
-  created_at: string;
-  updated_at: string;
-}
-export interface WorkerQuestion {
-  id: string;
-  job_id: string;
-  entry_name: string | null;
-  question: string;
-  options: string[];
-  why: string;
-  status: string;
-  agent_id: string | null;
-  created_at: string;
 }
 export interface WorkerProposal {
   id: string;
@@ -269,32 +230,17 @@ export interface NewGrant {
   until?: string;
 }
 
-/** a request for access routed to this person: someone asked; these entries of theirs match */
-/** a question a filing worker holds for this person about something they put on record (graph-rag filing.js) */
-export interface HeldQuestion {
+/** a share one of this person's agents proposed; it takes effect only on the person's yes */
+export interface ShareProposal {
   id: string;
-  question: string;
-  /** the record's title and the piece the question is about, when known */
-  record?: string;
-  piece?: string;
-  asked_at: string;
-}
-
-export interface IncomingRequest {
-  id: string;
-  question: string;
-  /** how many times it was asked (repeats join the open request) */
-  asked: number;
-  asker: string;
-  /** linked questions from several people come as one item: every asker, every question */
-  askers: string[];
-  questions: string[];
-  ids: string[];
-  status: "open" | "shared" | "dismissed" | "expired";
-  /** score: how close the entry is to the question (the closest is pre-picked) */
-  entries: Array<{ key: string; name: string; home: string; shared: boolean; score?: number }>;
-  /** nothing of theirs matches: the question was posted for their position, to add the answer */
-  posted: boolean;
+  /** waiting / confirmed: the note's own write isn't approved yet */
+  status: "waiting" | "confirmed" | "pending" | "executing" | "approved" | "rejected" | "failed";
+  note?: string;
+  /** the organization's longest share */
+  max_days?: number;
+  target: string;
+  to: string;
+  reason: string;
   expires_at: string | null;
 }
 
@@ -356,18 +302,6 @@ export const api = {
       throw new Error(body.error ?? `delete failed: ${res.status}`);
     }
   },
-  /** the current conversation's on/off-record state */
-  async threadRecord(id: string): Promise<ThreadRecordState> {
-    const r = await json<{ record: ThreadRecordState }>(await fetch(`/api/agents/${id}/record`));
-    return r.record;
-  },
-  /** the person switches the current conversation on or off record */
-  async setThreadRecord(id: string, input: SetThreadRecordInput): Promise<ThreadRecordState> {
-    const r = await json<{ record: ThreadRecordState }>(
-      await fetch(`/api/agents/${id}/record`, { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(input) }),
-    );
-    return r.record;
-  },
   async startAgent(id: string): Promise<AgentRuntimeSummary> {
     const r = await json<{ runtime: AgentRuntimeSummary }>(await fetch(`/api/agents/${id}/start`, { method: "POST" }));
     return r.runtime;
@@ -425,32 +359,17 @@ export const api = {
   async grants(): Promise<{ grants: GrantView[]; canGrantStanding: boolean }> {
     return json(await fetch("/api/grants"));
   },
-  async incomingRequests(): Promise<{ requests: IncomingRequest[] }> {
-    return json(await fetch("/api/requests"));
+  async shareProposals(): Promise<{ proposals: ShareProposal[] }> {
+    return json(await fetch("/api/grants/proposals"));
   },
-  async answerRequest(id: string, entries: string[], until?: string): Promise<{ request: IncomingRequest; results: Array<{ name: string; granted?: boolean; proposed?: boolean; error?: string }> }> {
+  async decideShareProposal(id: string, yes: boolean, until?: string): Promise<ShareProposal> {
     return json(
-      await fetch(`/api/requests/${encodeURIComponent(id)}/answer`, {
+      await fetch(`/api/grants/proposals/${encodeURIComponent(id)}/${yes ? "confirm" : "decline"}`, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ entries, ...(until ? { until } : {}) }),
+        body: JSON.stringify(yes && until ? { until } : {}),
       }),
     );
-  },
-  async heldQuestions(): Promise<{ questions: HeldQuestion[] }> {
-    return json(await fetch("/api/filing/held"));
-  },
-  async answerHeld(id: string, answer: string): Promise<{ answered: string; worker?: string }> {
-    return json(
-      await fetch(`/api/filing/held/${encodeURIComponent(id)}/answer`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ answer }),
-      }),
-    );
-  },
-  async dismissRequest(id: string): Promise<void> {
-    await json(await fetch(`/api/requests/${encodeURIComponent(id)}/dismiss`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" }));
   },
   async createGrant(input: NewGrant): Promise<GrantResult> {
     return json(
@@ -499,21 +418,12 @@ export const api = {
   async setClassHome(cls: string, home: string, reason?: string): Promise<{ homes_moved: Array<{ class: string; from: string; to: string }>; following?: string }> {
     return json(await fetch(`/api/graph-worker/classes/${encodeURIComponent(cls)}/home`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ home, ...(reason ? { reason } : {}) }) }));
   },
-  async workerHandlers(): Promise<WorkerHandler[]> {
-    return (await json<{ handlers: WorkerHandler[] }>(await fetch("/api/graph-worker/handlers"))).handlers;
-  },
   /** the connecting pass's passes, newest first, with how many connections each added (empty when none or not the root) */
   async connectPasses(): Promise<Array<{ id: string; status: string; started_at: string | null; finished_at: string | null; added: number | null }>> {
     const r = await fetch("/api/graph-worker/connect-passes");
     if (!r.ok) return [];
     const b = (await r.json()) as { passes?: Array<{ id: string; status: string; started_at: string | null; finished_at: string | null; added: number | null }> } | Array<never>;
     return Array.isArray(b) ? b : (b.passes ?? []);
-  },
-  async workerQuestions(): Promise<WorkerQuestion[]> {
-    return (await json<{ questions: WorkerQuestion[] }>(await fetch("/api/graph-worker/questions"))).questions;
-  },
-  async answerWorkerQuestions(ids: string[], answer: string, dismiss = false): Promise<{ answered: number }> {
-    return json(await fetch("/api/graph-worker/questions/answer", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ids, answer, dismiss }) }));
   },
   async workerProposals(): Promise<WorkerProposal[]> {
     return (await json<{ proposals: WorkerProposal[] }>(await fetch("/api/graph-worker/proposals"))).proposals;

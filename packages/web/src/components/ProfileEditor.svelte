@@ -120,10 +120,10 @@
       const key = p.parent && ids.has(p.parent) ? p.parent : null;
       byParent.set(key, [...(byParent.get(key) ?? []), p]);
     }
-    const rows: Array<{ id: string; name: string; description?: string; depth: number; held: boolean }> = [];
+    const rows: Array<{ id: string; name: string; description?: string; depth: number; own: boolean }> = [];
     const walk = (parent: string | null, depth: number) => {
       for (const p of [...(byParent.get(parent) ?? [])].sort((a, b) => a.name.localeCompare(b.name))) {
-        rows.push({ id: p.id, name: p.name, ...(p.description ? { description: p.description } : {}), depth, held: tree!.held.includes(p.id) });
+        rows.push({ id: p.id, name: p.name, ...(p.description ? { description: p.description } : {}), depth, own: tree!.holds.includes(p.id) });
         walk(p.id, depth + 1);
       }
     };
@@ -474,7 +474,7 @@
               <div class="grid min-w-0 flex-1">
                 <span class="flex items-center gap-1.5 text-sm {on ? 'text-fg' : 'text-dim'}">
                   {p.name}
-                  {#if p.held}<span class="text-2xs text-faint">You</span>{/if}
+                  {#if p.own}<span class="text-2xs text-faint">You</span>{/if}
                 </span>
                 {#if p.description}<span class="truncate text-xs text-faint" title={p.description}>{p.description}</span>{/if}
               </div>

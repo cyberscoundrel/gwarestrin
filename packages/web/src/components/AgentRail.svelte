@@ -32,15 +32,14 @@
   let showWorkspaces = $state(false);
   let showModels = $state(false);
   let showWorker = $state(false);
-  // what the graph worker's threads wait on the admin for (questions, proposals)
+  // what the graph worker's threads wait on the admin for (proposals)
   let workerWaiting = $state<number | null>(null);
   $effect(() => {
     if (showWorker || !store.profiles.some((p) => p.graphWorker)) return;
     const count = () =>
       void api
         .graphWorker()
-        // with a master: the handlers waiting on the operator; otherwise the questions and proposals
-        .then((w) => (workerWaiting = w ? (w.master?.on ? w.master.handlers : (w.open_questions ?? 0) + (w.open_proposals ?? 0)) : null))
+        .then((w) => (workerWaiting = w ? (w.open_proposals ?? 0) : null))
         .catch(() => (workerWaiting = null));
     count();
     const t = setInterval(count, 60_000);
@@ -63,19 +62,15 @@
       .then((w) => (canManageWorkspaces = w.enabled !== false))
       .catch(() => (canManageWorkspaces = false));
   });
-  // requests for access waiting on this person (Shared access › Asked of you)
-  let askedOfYou = $state(0);
+  // shares this person's agents proposed, waiting for their yes or no (Shared access)
+  let toConfirm = $state(0);
   $effect(() => {
     if (showGrants) return; // recounted when the panel closes
     const count = () =>
       void api
-        .incomingRequests()
-        .then(async (r) => {
-          // and the questions filing workers hold for this person about their records (Shared access › Asked of you)
-          const held = await api.heldQuestions().then((h) => h.questions.length).catch(() => 0);
-          askedOfYou = r.requests.filter((x) => x.status === "open").length + held;
-        })
-        .catch(() => (askedOfYou = 0));
+        .shareProposals()
+        .then((r) => (toConfirm = r.proposals.filter((p) => p.status === "waiting" || (p.status === "pending" && !/waiting for review/.test(p.note ?? ""))).length))
+        .catch(() => (toConfirm = 0));
     count();
     const t = setInterval(count, 60_000);
     return () => clearInterval(t);
@@ -237,8 +232,8 @@
     <button class={ghost} onclick={() => (showGrants = true)}>
       <Icon icon={Share2} size={14} />
       Shared access
-      {#if askedOfYou > 0}
-        <span class="tabular ml-auto rounded-full bg-signal-soft px-1.5 text-2xs font-medium text-signal" aria-label="{askedOfYou} asked of you">{askedOfYou}</span>
+      {#if toConfirm > 0}
+        <span class="tabular ml-auto rounded-full bg-signal-soft px-1.5 text-2xs font-medium text-signal" aria-label="{toConfirm} to confirm">{toConfirm}</span>
       {/if}
     </button>
     {#if canEditSettings && workerWaiting !== null}

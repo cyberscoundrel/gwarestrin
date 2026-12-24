@@ -288,7 +288,7 @@ this email said", "share the line 2 plan with the floor", "show bob the Toro sch
 4. Propose with grant_access: the entries, that position or person and a one-sentence reason in
    the person's words; leave "until" out unless they said how long (the organization's default
    applies).
-5. Tell them the share is waiting for their confirmation under Approvals. Nothing is shared until
+5. Tell them the share is waiting for their confirmation under Shared access. Nothing is shared until
    they confirm.`,
     { query: z.string().min(1), k: z.number().int().min(1).max(32).optional() },
     async (args) => {
@@ -304,7 +304,7 @@ a whole subtree (a position and everything below it). Name the recipient with "t
 its holders and those above it see the data) or "person" (one person and their agents only). Give a
 reason; "until" ("14d" or an ISO date) is optional,
 the organization's default length applies without it, and its maximum always does. People share what they own at once; agents propose and
-the person confirms (under Approvals). Data you only see through a grant can't be granted
+the person confirms (under Shared access). Data you only see through a grant can't be granted
 onward. To find what to share, use find_shareable.`,
     {
       entities: z.array(z.object({ name: z.string().min(1), home: z.string().optional() })).min(1).max(32).optional(),

@@ -184,3 +184,20 @@ t("how a thread ends: nothing written is done with the worker's words; a failure
   assert.deepEqual([r.status, r.worker_said], ["filed", "The note names nothing the graph could link."]);
   assert.match(r.note, /Nothing you can see was created/);
 });
+
+t("a share an agent proposed is listed for the person it works for, and for nobody else", async () => {
+  const S = await import("../src/sharing.js");
+  const at = new Date().toISOString();
+  const grant = { kind: "entity", target: ids.mine, target_name: "mine note 1", target_home: "floor", origin: "floor", to: "ops", reason: "the belt", expires_at: null };
+  const put = (id, by, status, g = grant) => db.adbCommand("INSERT INTO PendingWrite SET id = :id, kind = 'grant', payload = :p, language = 'grant', requested_by = :who, created_at = :at, status = :s", "sql", { id, p: JSON.stringify(g), who: by, at, s: status });
+  const [open, decided, others, person, above] = Array.from({ length: 5 }, () => randomUUID());
+  await put(open, "bob/agent:one", "pending");
+  await put(decided, "bob/agent:one", "approved");
+  await put(others, "alice/agent:two", "pending");
+  await put(person, "bob", "pending");
+  await put(above, "bob/agent:one", "pending", { ...grant, target: ids.top, target_name: "top note 1", target_home: "org" });
+  const list = async (user, home, agent) => (await S.ownProposals({ user, ...(agent ? { agent } : {}), positions: [home] }, reader(user, home))).map((p) => p.id);
+  assert.deepEqual(await list("bob", "floor"), [open]);
+  assert.deepEqual(await list("alice", "ops"), [others]);
+  assert.deepEqual(await list("bob", "floor", "one"), [], "an agent can't list them, as it can't confirm them");
+});

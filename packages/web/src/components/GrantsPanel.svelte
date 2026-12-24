@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { ArrowRight, CalendarClock, CircleCheck, Plus, Search, Share2, TriangleAlert, User, X } from "lucide";
-  import { api, type GrantView, type HeldQuestion, type IncomingRequest, type PositionsView } from "../lib/api.js";
+  import { api, type GrantView, type PositionsView, type ShareProposal } from "../lib/api.js";
   import Dialog from "./Dialog.svelte";
   import Dropdown from "./Dropdown.svelte";
   import EmptyState from "./EmptyState.svelte";
@@ -18,13 +18,9 @@
 
   let tree = $state<PositionsView | null>(null);
   let grants = $state<GrantView[]>([]);
-  // requests for access routed to this person: entries picked to share, end date
-  let requests = $state<IncomingRequest[]>([]);
-  let reqPicked = $state<Record<string, string[]>>({});
-  let reqUntil = $state<Record<string, string>>({});
-  // questions filing workers hold for this person about what they put on record, and the answers being written
-  let held = $state<HeldQuestion[]>([]);
-  let heldAnswer = $state<Record<string, string>>({});
+  // shares this person's agents proposed: nothing is shared until the person says yes here
+  let proposals = $state<ShareProposal[]>([]);
+  let proposalUntil = $state<Record<string, string>>({});
   let loaded = $state(false);
   let error = $state("");
   let notice = $state("");
@@ -48,7 +44,9 @@
   let saving = $state(false);
 
   function dateIn(days: number): string {
-    const d = new Date(Date.now() + days * 86_400_000);
+    return dayOf(new Date(Date.now() + days * 86_400_000));
+  }
+  function dayOf(d: Date): string {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   }
 
@@ -58,15 +56,8 @@
       tree = await api.positions();
       if (tree.scoped) {
         grants = (await api.grants()).grants;
-        requests = (await api.incomingRequests().catch(() => ({ requests: [] }))).requests;
-        held = (await api.heldQuestions().catch(() => ({ questions: [] }))).questions;
-        for (const r of requests) {
-          // only the closest match starts picked: looser ones are shown, for the owner to add
-          const open = r.entries.filter((e) => !e.shared);
-          const best = open.reduce<(typeof open)[number] | null>((b, e) => ((e.score ?? 0) > (b?.score ?? -1) ? e : b), null);
-          reqPicked[r.id] ??= best ? [best.key] : [];
-          reqUntil[r.id] ??= dateIn(defaultDays);
-        }
+        proposals = (await api.shareProposals()).proposals;
+        for (const p of proposals) proposalUntil[p.id] ??= p.expires_at ? dayOf(new Date(p.expires_at)) : dateIn(defaultDays);
       }
       const p = await api.policy().catch(() => null);
       if (p) {
@@ -187,70 +178,21 @@
     }
   }
 
-  const openRequests = $derived(requests.filter((r) => r.status === "open"));
-  /** "bob", "bob and alice", "bob, alice and carol": everyone a linked question came from */
-  function who(r: IncomingRequest): string {
-    const a = r.askers?.length ? r.askers : [r.asker];
-    return a.length <= 1 ? a[0] ?? "" : `${a.slice(0, -1).join(", ")} and ${a.at(-1)}`;
-  }
-  const handledRequests = $derived(requests.filter((r) => r.status !== "open").slice(0, 5));
-  function toggleReq(id: string, key: string, on: boolean) {
-    const cur = reqPicked[id] ?? [];
-    reqPicked[id] = on ? [...new Set([...cur, key])] : cur.filter((k) => k !== key);
-  }
-
-  async function answer(r: IncomingRequest): Promise<void> {
-    const keys = reqPicked[r.id] ?? [];
-    if (keys.length === 0) {
-      error = "Pick at least one entry to share, or choose Not this time.";
-      return;
-    }
-    busyId = r.id;
+  async function decide(p: ShareProposal, yes: boolean): Promise<void> {
+    busyId = p.id;
     error = "";
     try {
-      const u = reqUntil[r.id];
-      const out = await api.answerRequest(r.id, keys, u ? new Date(`${u}T23:59:59`).toISOString() : undefined);
-      const failed = out.results.filter((x) => x.error);
-      const queued = out.results.filter((x) => x.proposed).length;
-      notice = failed.length
-        ? `Shared ${out.results.length - failed.length} of ${out.results.length} with ${who(r)}. ${failed.map((x) => `${x.name}: ${x.error}`).join("; ")}`
-        : queued
-          ? `Sent for approval: ${who(r)} gets access once an approver signs off.`
-          : `Shared with ${who(r)}${u ? ` until ${when(new Date(`${u}T23:59:59`).toISOString()).replace("Until ", "")}` : ""}.`;
-      await refresh();
-    } catch (e) {
-      error = e instanceof Error ? e.message : String(e);
-    } finally {
-      busyId = null;
-    }
-  }
-
-  async function answerHeld(q: HeldQuestion): Promise<void> {
-    const text = (heldAnswer[q.id] ?? "").trim();
-    if (!text) {
-      error = "Write your answer first.";
-      return;
-    }
-    busyId = q.id;
-    error = "";
-    try {
-      await api.answerHeld(q.id, text);
-      notice = `Answered. The worker files ${q.record ? `“${q.record}”` : "that piece"} again with your answer.`;
-      delete heldAnswer[q.id];
-      await refresh();
-    } catch (e) {
-      error = e instanceof Error ? e.message : String(e);
-    } finally {
-      busyId = null;
-    }
-  }
-
-  async function dismiss(r: IncomingRequest): Promise<void> {
-    busyId = r.id;
-    error = "";
-    try {
-      await api.dismissRequest(r.id);
-      notice = `Not shared. ${who(r)} isn't told who was asked or that anyone declined.`;
+      const day = proposalUntil[p.id];
+      // sent only when the person changed it: the end of the chosen day, in their time zone
+      const changed = yes && day && (!p.expires_at || day !== dayOf(new Date(p.expires_at)));
+      const r = await api.decideShareProposal(p.id, yes, changed ? new Date(`${day}T23:59:59`).toISOString() : undefined);
+      notice = !yes
+        ? `${p.target} was not shared.`
+        : r.status === "approved"
+          ? `Shared ${p.target} with ${p.to}.`
+          : r.status === "confirmed"
+            ? `${p.target} will be shared with ${p.to} once the note itself is approved.`
+            : `You said yes. Sharing ${p.target} with ${p.to} now waits for an approver.`;
       await refresh();
     } catch (e) {
       error = e instanceof Error ? e.message : String(e);
@@ -303,104 +245,45 @@
   </li>
 {/snippet}
 
-{#snippet requestRow(r: IncomingRequest)}
-  {@const picked = reqPicked[r.id] ?? []}
-  <li class="animate-enter grid gap-3 rounded-lg border border-edge2 bg-panel p-4">
-    <div class="grid gap-1.5">
-      <span class="text-sm text-fg"><span class="font-medium">{who(r)}</span> asked{r.asked > r.askers.length ? ` (${r.asked} times)` : ""}</span>
-      {#each r.questions as q, i (i)}
-        <p class="m-0 border-l-2 border-edge2 pl-2.5 text-sm leading-relaxed text-dim">{q}</p>
-      {/each}
+{#snippet proposalRow(p: ShareProposal)}
+  {@const review = p.status === "pending" && /waiting for review/.test(p.note ?? "")}
+  <li class="animate-enter grid gap-2 rounded-lg border border-edge2 bg-panel p-4">
+    <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-fg">
+      <span class="min-w-0 truncate">{p.target}</span>
+      <Icon icon={ArrowRight} size={13} class="shrink-0 text-faint" />
+      <span class="min-w-0 truncate">{p.to}</span>
     </div>
-    {#if r.posted}
-      <p class="m-0 text-xs leading-relaxed text-dim">
-        Nothing in the knowledge graph answers this yet. If you know, tell your agent so it's saved: {who(r)} is told if they can see it, or you're asked here whether to share it with them.
-      </p>
-      <div class="flex">
-        <span class="ml-auto"></span>
-        <button class="btn btn-ghost btn-sm" disabled={busyId === r.id} onclick={() => void dismiss(r)}>Not for me</button>
-      </div>
-    {:else}
-    <div class="grid gap-1.5">
-      <span class="text-xs text-faint">Your entries that match</span>
-      <ul class="m-0 grid list-none gap-1 p-0" aria-label="entries matching the question">
-        {#each r.entries as e (e.key)}
-          {@const on = picked.includes(e.key)}
-          <li class="flex items-center gap-3 rounded-md border px-3 py-2 {on ? 'border-edge2 bg-panel2' : 'border-edge bg-bg'}">
-            {#if e.shared}
-              <Icon icon={CircleCheck} size={14} class="text-ok" label="already shared" />
-            {:else}
-              <Switch checked={on} label="share {e.name} with {who(r)}" onchange={(v) => toggleReq(r.id, e.key, v)} />
-            {/if}
-            <span class="min-w-0 flex-1 truncate text-sm {on || e.shared ? 'text-fg' : 'text-dim'}">{e.name}</span>
-            <span class="shrink-0 text-2xs text-faint">{e.shared ? "shared" : e.home}</span>
-          </li>
-        {/each}
-      </ul>
-    </div>
+    <p class="m-0 text-xs leading-relaxed text-dim">{p.reason}</p>
     <div class="flex flex-wrap items-center gap-2">
-      <label class="flex items-center gap-2 text-xs text-dim">
-        Until
-        <input type="date" class="input w-auto py-1 text-xs" bind:value={reqUntil[r.id]} min={dateIn(1)} max={dateIn(maxDays)} disabled={busyId === r.id} />
-      </label>
+      {#if review}
+        <span class="text-xs text-dim">You said yes. It waits for an approver.</span>
+      {:else if p.status === "confirmed"}
+        <span class="text-xs text-dim">You said yes. It is shared once the note itself is approved.</span>
+      {:else}
+        <label class="flex items-center gap-2 text-xs text-dim">
+          Until
+          <input type="date" class="input w-auto py-1 text-xs" bind:value={proposalUntil[p.id]} min={dateIn(1)} max={dateIn(p.max_days ?? maxDays)} disabled={busyId === p.id} />
+        </label>
+      {/if}
       <span class="ml-auto"></span>
-      <button class="btn btn-ghost btn-sm" disabled={busyId === r.id} onclick={() => void dismiss(r)}>Not this time</button>
-      <button class="btn btn-primary btn-sm" disabled={busyId === r.id || picked.length === 0} onclick={() => void answer(r)}>
-        {busyId === r.id ? "Sharing…" : `Share with ${who(r)}`}
-      </button>
+      <button class="btn btn-ghost btn-sm" disabled={busyId === p.id} onclick={() => void decide(p, false)}>Don't share</button>
+      {#if !review && p.status !== "confirmed"}
+        <button class="btn btn-primary btn-sm" disabled={busyId === p.id} onclick={() => void decide(p, true)}>Share</button>
+      {/if}
     </div>
-    <span class="text-2xs text-faint">Only {who(r)} and their agents will see what you share. {r.askers?.length > 1 ? "They aren't" : `${who(r)} isn't`} told who was asked, or if you say no.</span>
-    {/if}
-  </li>
-{/snippet}
-
-{#snippet heldRow(q: HeldQuestion)}
-  <li class="animate-enter grid gap-3 rounded-lg border border-edge2 bg-panel p-4">
-    <div class="grid gap-1.5">
-      <span class="text-sm text-fg">About <span class="font-medium">{q.record ?? "something you put on record"}</span></span>
-      {#if q.piece}<span class="text-xs text-faint">{q.piece}</span>{/if}
-      <p class="m-0 border-l-2 border-edge2 pl-2.5 text-sm leading-relaxed text-dim">{q.question}</p>
-    </div>
-    <textarea class="input min-h-14 resize-y text-sm" aria-label="your answer to: {q.question}" bind:value={heldAnswer[q.id]} disabled={busyId === q.id} placeholder="Your answer, in your own words"></textarea>
-    <div class="flex">
-      <span class="ml-auto"></span>
-      <button class="btn btn-primary btn-sm" disabled={busyId === q.id || !(heldAnswer[q.id] ?? "").trim()} onclick={() => void answerHeld(q)}>
-        {busyId === q.id ? "Answering…" : "Answer"}
-      </button>
-    </div>
-    <span class="text-2xs text-faint">A worker filing your record couldn't settle this without you. Your agent can take the answer too.</span>
   </li>
 {/snippet}
 
 {#snippet listView()}
-  {#if held.length}
-    <section class="grid gap-3 px-5 pt-5">
-      <h4 class="m-0 text-xs font-medium text-dim">Questions about your records</h4>
-      <ul class="m-0 grid list-none gap-3 p-0">
-        {#each held as q (q.id)}{@render heldRow(q)}{/each}
-      </ul>
-    </section>
-  {/if}
   {#if !tree?.scoped}
     <EmptyState icon={Share2} title="Nothing to share yet" hint="This workspace's knowledge graph isn't divided into positions, so everyone already sees all of it." />
   {:else}
-    {#if openRequests.length || handledRequests.length}
+    {#if proposals.length}
       <section class="grid gap-3 px-5 pt-5">
-        <h4 class="m-0 text-xs font-medium text-dim">Asked of you</h4>
-        {#if openRequests.length}
-          <ul class="m-0 grid list-none gap-3 p-0">
-            {#each openRequests as r (r.id)}{@render requestRow(r)}{/each}
-          </ul>
-        {:else}
-          <p class="m-0 text-xs text-faint">Nothing waiting for you.</p>
-        {/if}
-        {#each handledRequests as r (r.id)}
-          {@const sharedNames = r.entries.filter((e) => e.shared).map((e) => e.name)}
-          <span class="text-xs text-faint">
-            {who(r)} asked “{r.question}” ·
-            {r.status === "shared" ? `shared ${sharedNames.join(", ")}` : r.status === "dismissed" ? "not shared" : "ended"}
-          </span>
-        {/each}
+        <h4 class="m-0 text-xs font-medium text-dim">Proposed by your agents</h4>
+        <ul class="m-0 grid list-none gap-3 p-0">
+          {#each proposals as p (p.id)}{@render proposalRow(p)}{/each}
+        </ul>
       </section>
     {/if}
     <section class="grid gap-3 px-5 pt-5">

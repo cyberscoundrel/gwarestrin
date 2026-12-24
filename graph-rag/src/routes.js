@@ -10,7 +10,7 @@ import { EMBED_MODEL, GRADER_MODEL, LITELLM_API_KEY, LITELLM_BASE_URL, log } fro
 import { adbCommand, adbQuery, ENTITY_LABEL, knownIndexes, likeTerm, RID_RE } from "./db.js";
 import { homeFilter, homeLabel, peopleView, personOf, positionMap, resolveIdentity, SCOPED, scopeOf } from "./scope.js";
 import { approvePending, decideProposal, listPending, rejectPending } from "./write.js";
-import { confirmProposal, declineProposal, grantAccess, listGrants, proposalStatus, revokeGrant } from "./sharing.js";
+import { confirmProposal, declineProposal, grantAccess, listGrants, proposalStatus, ownProposals, revokeGrant } from "./sharing.js";
 import { resultFor } from "./job-writes.js";
 import { claimThreads, createTask, enqueue, finishThread, JOB_ID_RE, listProposals, releaseThread, setWorker, threadAgent, worker, workerModel, workerStatus } from "./worker-pool.js";
 import { liveRunner } from "./runner.js";
@@ -100,7 +100,7 @@ app.post("/api/queue/:id/reject", (req, res) => {
 app.get("/api/positions", (req, res) => {
   const identity = resolveIdentity(req.headers.authorization);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
-  if (!SCOPED) return res.json({ scoped: false, held: [], positions: [] });
+  if (!SCOPED) return res.json({ scoped: false, holds: [], positions: [] });
   if (!positionMap) return res.status(503).json({ error: "position map not loaded" });
   const held = heldPositions(positionMap, identity.positions);
   const reach = visibleHomes(positionMap, held);
@@ -110,7 +110,7 @@ app.get("/api/positions", (req, res) => {
   // the whole tree's names: grants may go to positions outside the caller's
   // reach (that is their point); this says nothing about anyone's data
   const tree = Object.entries(positionMap.positions).map(([id, p]) => ({ id, name: homeName(positionMap, id), parent: p.parent }));
-  res.json({ scoped: true, root: positionMap.root, everyone: { id: EVERYONE, name: "Everyone" }, held, positions, tree, people: peopleView(personOf(identity.user)), canGrantStanding: reach === null && !identity.agent && policy.standingGrants === "root" });
+  res.json({ scoped: true, root: positionMap.root, everyone: { id: EVERYONE, name: "Everyone" }, holds: held, positions, tree, people: peopleView(personOf(identity.user)), canGrantStanding: reach === null && !identity.agent && policy.standingGrants === "root" });
 });
 
 app.get("/api/policy", (req, res) => {
@@ -389,7 +389,11 @@ app.post("/api/grants/:id/revoke", (req, res) => {
   const ctx = httpScope(req, res);
   if (ctx) void revokeGrant({ id: req.params.id }, ctx.identity, ctx.scope).then((r) => res.json(r), (e) => httpError(res, e));
 });
-/** shares proposed by this person's agents: status, confirm, decline */
+/** shares proposed by this person's agents: the list, one's status, confirm, decline */
+app.get("/api/grants/proposals", (req, res) => {
+  const ctx = httpScope(req, res);
+  if (ctx) void ownProposals(ctx.identity, ctx.scope).then((proposals) => res.json({ proposals }), (e) => httpError(res, e));
+});
 app.get("/api/grants/proposals/:id", (req, res) => {
   const ctx = httpScope(req, res);
   if (ctx) void proposalStatus(req.params.id, ctx.identity, ctx.scope).then((r) => res.json(r), (e) => httpError(res, e));

@@ -351,6 +351,13 @@ export async function proposalStatus(id, identity, scope) {
   return proposalView(rec, g);
 }
 
+/** the shares this person's own agents proposed and nobody has decided yet, newest first (the person's list to say yes or no to) */
+export async function ownProposals(identity, scope) {
+  if (identity.agent) return [];
+  const rows = await adbQuery("SELECT FROM PendingWrite WHERE kind = 'grant' AND status IN ['pending', 'waiting', 'confirmed'] AND requested_by LIKE :mine ORDER BY created_at DESC LIMIT 200", { mine: `${identity.user}/agent:%` });
+  return rows.map((rec) => [rec, ownProposal(identity, scope, rec)]).filter(([, g]) => g).map(([rec, g]) => proposalView(rec, g));
+}
+
 /** the person confirms (optionally with another end date or recipient) */
 export async function confirmProposal(id, { until, to, person } = {}, identity, scope) {
   if (!PENDING_ID_RE.test(id)) throw new Error("invalid id");

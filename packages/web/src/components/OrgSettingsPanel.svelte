@@ -307,7 +307,7 @@
         />
         <span class="w-10 text-right font-mono text-xs text-dim">{Math.round(draft.gradingConfidence * 100)}%</span>
       </div>
-      <span class="field-hint">Below this, a new entry is held one level up and someone is asked to review it.</span>
+      <span class="field-hint">Below this, a new entry is kept one level up and someone is asked to review it.</span>
     </div>
     <div class="field">
       <label class="field-label" for="os-topics">Restricted topics</label>
@@ -346,7 +346,7 @@
         <button type="button" class="btn btn-ghost btn-sm" disabled={!tree?.scoped} onclick={addRule}>Add rule</button>
       </div>
       <span class="field-hint">
-        A rule names the position whose people may have a worker file what they put on record into the source systems, for a class (orders, hires, maintenance) or one of its columns (price, pay). A piece is filed when the person who put it on record holds that position or one above it; otherwise, or when no rule names its class, it is proposed for a person with that authority. The map decides nothing about who sees what.
+        A rule names the position with authority over a class (orders, hires, maintenance) or one of its columns (price, pay) in the source systems. Workers write nothing there; the rules decide who may approve or undo an earlier change. The map decides nothing about who sees what.
       </span>
     </div>
   {/if}

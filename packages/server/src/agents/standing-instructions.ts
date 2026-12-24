@@ -10,7 +10,7 @@
 import { buildChatInstructions } from "./instructions/chat.js";
 import type { SourceInfo } from "./instructions/types.js";
 
-export { RECORD_INSTRUCTIONS, SHARING_INSTRUCTIONS, buildChatInstructions } from "./instructions/chat.js";
+export { NOTE_INSTRUCTIONS, SHARING_INSTRUCTIONS, buildChatInstructions } from "./instructions/chat.js";
 export type { SourceInfo } from "./instructions/types.js";
 
 /** a chat agent's standing instructions: its sources in order, its profile, the knowledge-graph procedures */

@@ -10,7 +10,6 @@ import {
   type WsError,
   type WsEvent,
   type WsServerMessage,
-  type WsThreadRecord,
   type WsUiRequest,
 } from "@gwarestrin/shared";
 import type { AgentManager } from "../agents/manager.js";
@@ -70,29 +69,22 @@ export class WsConnection {
       this.send({ v: 1, agentId: state.id, kind: "agent_state", state } satisfies WsAgentState);
     };
 
-    const onRecord = ({ agentId, record }: { agentId: string; record: import("@gwarestrin/shared").ThreadRecordState }) => {
-      this.send({ v: 1, agentId, kind: "thread_record", record } satisfies WsThreadRecord);
-    };
-
     const m = this.manager;
     m.on("agentEvent", onEvent);
     m.on("agentUiRequest", onUiRequest);
     m.on("agentState", onState);
-    m.on("threadRecord", onRecord);
     this.offManager = [
       () => m.off("agentEvent", onEvent),
       () => m.off("agentUiRequest", onUiRequest),
       () => m.off("agentState", onState),
-      () => m.off("threadRecord", onRecord),
     ];
 
     this.socket.on("message", (raw: unknown) => this.onMessage(raw));
     this.socket.on("close", () => this.cleanup());
     this.socket.on("error", () => this.cleanup());
 
-    // initial snapshot of all agents, and of each one's current conversation's record state
+    // initial snapshot of all agents
     for (const s of this.manager.listSummaries()) onState(s);
-    for (const r of this.manager.store.list()) onRecord({ agentId: r.id, record: this.manager.threadRecord(r.id) });
   }
 
   private onMessage(raw: unknown): void {
@@ -147,14 +139,6 @@ export class WsConnection {
     }
     if (type === "set_model") {
       const refused = typeof provider === "string" && typeof modelId === "string" ? modelRefusal(provider, modelId) : "set_model needs a provider and a modelId";
-      if (refused) {
-        this.sendError(agentId, refused);
-        return;
-      }
-    }
-    // a new off-record thread doesn't get a turn while graph-rag still holds the last thread's "on"
-    if (type === "prompt" || type === "steer" || type === "follow_up") {
-      const refused = await this.manager.recordGateRefusal(agentId);
       if (refused) {
         this.sendError(agentId, refused);
         return;
