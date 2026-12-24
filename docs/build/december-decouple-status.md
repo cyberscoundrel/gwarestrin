@@ -416,3 +416,27 @@ from inside gwnext with the proxy's secret read from its file, standing in for t
 - Alice's and bob's own instances were restarted with the stack but not driven.
 - The placement import was run on gwnext once (`import.txt`): Floor desk came in, the placement already set by hand stayed.
 - `docs/RUNBOOK.md` still describes the old panels, token and engines.
+
+# Check of the graph pages in a browser (after stage 3), `.gwnext/logs/dcp4/`
+
+Everything below was clicked through the pages in the headless browser on gwnext, with the same stand-in for the sign-in as
+stage 3; pictures in `shots/`, all looked at. No real sign-in through authentik was made.
+
+- Worked: worker and thread settings, a policy change and back, a placement, approving and rejecting a note, a share proposed by
+  alice's chat agent and confirmed by her (bob then finds the note), one declined, a class's home moved and moved back (bob loses
+  and regains it), the "Open page" link, and a chat turn each on alice's and bob's own instances.
+- Fixed: the button that undoes a connecting pass never showed; layout faults; the pages' type check.
+- Discovery: the first run failed (the model repeated one call), the second ended, with 7 classes explored. Exploring one class
+  again failed once the same way (Vendor) and worked once (Equipment).
+
+For the owner, not changed:
+
+- Approvals doesn't show a waiting note's text, only its title, also not under "Show details".
+- A share an agent proposed also stands in Approvals before its person has said yes, and an approver can approve it there (read in
+  the code: `write.js`, `sharing.js`; not tried).
+- Moving a class up takes its explored notes along; moving it back down leaves them up (14 of 14 here).
+- Sharing one note makes two entries to confirm, the note and its section.
+- Exploring put 9 "move to everyone" requests in Approvals.
+- A connecting pass can't be started from the page; it runs by itself. One class can be explored alone only after a first exploration.
+- Settings, "Class map": the text on the left says a worker files into the sources, the one on the right that workers write nothing there.
+- The reason a class's exploration failed shows only on hover. Recent threads show raw markdown.
