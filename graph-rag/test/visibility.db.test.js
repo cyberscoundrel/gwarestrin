@@ -171,7 +171,13 @@ t("only the person who wrote a note, and their agents, gets its result; an agent
 });
 
 t("how a thread ends: nothing written is done with the worker's words; a failure is tried again, then failed with what it made", async () => {
+  await db.adbCommand("UPDATE Job SET agent_id = 'a-1' WHERE id = :id", "sql", { id: jobs.early });
   await P.finishThread(jobs.early, { status: "failed", summary: "the turn ran out of time" });
+  const agent = async () => (await db.adbQuery("SELECT agent_id FROM Job WHERE id = :id", { id: jobs.early }))[0].agent_id ?? null;
+  assert.equal(await agent(), "a-1", "the next try goes on in the same conversation");
+  await P.finishThread(jobs.early, { status: "failed", summary: "stopped in a loop", fresh: true });
+  assert.equal(await agent(), null, "after a loop it doesn't");
+  await db.adbCommand("UPDATE Job SET attempts = 1 WHERE id = :id", "sql", { id: jobs.early });
   const at = async () => (await db.adbQuery("SELECT status, attempts, result FROM Job WHERE id = :id", { id: jobs.early }))[0];
   assert.deepEqual([(await at()).status, (await at()).result ?? null], ["pending", null]);
   await db.adbCommand("UPDATE Job SET status = 'running', attempts = 2 WHERE id = :id", "sql", { id: jobs.early });

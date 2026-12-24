@@ -151,6 +151,7 @@ test("a worker in a loop is told how to call and carries on, three times at most
   assert.equal(host.turns.length, 4);
   assert.match(host.turns[1].message, /same call .*keep_piece.*20 times in a row[\s\S]*names the tool it calls in "tool"/);
   assert.equal(graph.of("finish")[0][1].status, "failed");
+  assert.equal(graph.of("finish")[0][1].fresh, true, "the next try starts a new conversation");
 });
 
 test("room: the pool's size and the host's agents, people's included; nothing is claimed without room, profile or host", async () => {

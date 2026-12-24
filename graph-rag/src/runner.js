@@ -266,11 +266,12 @@ export function createRunner({ host, graph, mcpUrl, log = realLog, outageWaitMs 
         await finish({ status: "done", summary: turn.text });
         log.info(`thread ${short} (${t.name}) finished`);
       } else {
-        // it hasn't done its work: it goes back for another try, in the same conversation. The model's connection, or
-        // the host's, is not the work's fault: that is waited out without spending a try
+        // it hasn't done its work: it goes back for another try, in the same conversation, except after a loop: a
+        // conversation full of the same bad call brings it on again, so that try gets a new agent. The model's
+        // connection, or the host's, is not the work's fault: that is waited out without spending a try
         log.warn(`thread ${short} (${t.name}): ${turn.detail ?? turn.reason}`);
         if (turn.reason === "lost") return await release(turn.detail);
-        await finish({ status: "failed", summary: report(turn), ...(turn.reason === "model_unavailable" ? { outage: turn.detail } : {}) });
+        await finish({ status: "failed", summary: report(turn), ...(turn.reason === "model_unavailable" ? { outage: turn.detail } : {}), ...(turn.reason === "repeated_call" ? { fresh: true } : {}) });
       }
     } catch (e) {
       log.warn(`thread ${short} (${t.name}) failed: ${words(e)}`);

@@ -406,9 +406,10 @@ async function jobResult(jobId, summary) {
 
 /**
  * A thread's turn ended. Normally: it is done, whatever it wrote (nothing at all is a result too, with the worker's last
- * words as the reason). It failed when the agent failed, ran out of time or lost its model: it goes again, three tries.
+ * words as the reason). It failed when the agent failed, ran out of time or lost its model: it goes again, three tries,
+ * with a new agent when `fresh`.
  */
-export async function finishThread(jobId, { status, summary, outage }) {
+export async function finishThread(jobId, { status, summary, outage, fresh }) {
   if (!JOB_ID_RE.test(String(jobId))) throw Object.assign(new Error("invalid job"), { status: 400 });
   const job = (await adbQuery("SELECT payload, attempts FROM Job WHERE id = :id AND kind = 'review'", { id: jobId }))[0];
   if (!job) throw Object.assign(new Error("no such thread"), { status: 404 });
@@ -448,7 +449,7 @@ export async function finishThread(jobId, { status, summary, outage }) {
   const next = failed ? (attempts >= 3 ? "failed" : "pending") : queued ? "pending" : open ? "waiting" : "done";
   // what it made, also when it failed for good: what was written stands
   const result = payload.record && (next === "done" || next === "failed") ? JSON.stringify(await jobResult(jobId, failed ? "" : summary)) : null;
-  await adbCommand("UPDATE Job SET status = :s, attempts = :a, summary = :sum, payload = :p, run_after = :ra, updated_at = :now, result = :res WHERE id = :id", "sql", {
+  await adbCommand(`UPDATE Job SET status = :s, attempts = :a, summary = :sum, payload = :p, run_after = :ra, updated_at = :now, result = :res${failed && fresh ? ", agent_id = null" : ""} WHERE id = :id`, "sql", {
     s: next,
     res: result,
     a: attempts,
