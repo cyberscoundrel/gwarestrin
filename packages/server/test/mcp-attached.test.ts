@@ -86,7 +86,7 @@ describe("what an agent is given", () => {
 
     const text = await readFile(path.join(dirs.home, STANDING_INSTRUCTIONS_FILE), "utf8");
     expect(text).toContain("Search with search before you answer.");
-    expect(text).toContain('{"tool": "notes_search", "args": {...}}');
+    expect(text).toContain('{"tool": "notes_some_tool", "args": {...}}');
     expect(text.indexOf("Plan maintenance.")).toBeLessThan(text.indexOf("Search with search"));
     // asked as this agent, so the server can fit them to it
     expect(notes.auth.every((x) => x?.startsWith("Bearer gwas1."))).toBe(true);

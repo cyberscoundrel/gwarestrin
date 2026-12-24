@@ -15,6 +15,7 @@
   let editing = $state<string | null>(null);
   let mode = $state<"mine" | "pick">("mine");
   let picked = $state<string[]>([]);
+  let label = $state("");
   let saving = $state(false);
 
   async function load(): Promise<void> {
@@ -47,6 +48,7 @@
   function edit(p: Placement): void {
     editing = p.profile;
     mode = p.placed ? "pick" : "mine";
+    label = p.label ?? "";
     picked = p.positions.filter((x) => x.reachable).map((x) => x.id);
   }
   const set = (id: string, on: boolean) => (picked = on ? [...new Set([...picked, id])] : picked.filter((x) => x !== id));
@@ -56,7 +58,7 @@
     saving = true;
     error = "";
     try {
-      await api.place(profile, mode === "pick" ? $state.snapshot(picked) : []);
+      await api.place(profile, mode === "pick" ? $state.snapshot(picked) : [], label);
       editing = null;
       await load();
     } catch (e) {
@@ -88,6 +90,11 @@
             {#if editing !== p.profile}<button class="btn btn-ghost btn-sm ml-auto" onclick={() => edit(p)}>Change</button>{/if}
           </div>
           {#if editing === p.profile}
+            <div class="field">
+              <label class="field-label" for="pl-label">Name</label>
+              <input id="pl-label" class="input" maxlength="120" bind:value={label} placeholder="What you call this profile" />
+              <span class="field-hint">Only for this page. The profile's id is <span class="font-mono">{p.profile}</span>{p.seen_at ? `, last used ${new Date(p.seen_at).toLocaleString()}` : ""}.</span>
+            </div>
             <div class="segmented w-fit" role="group" aria-label="where {p.label ?? p.profile}'s agents work">
               <button type="button" aria-pressed={mode === "mine"} onclick={() => (mode = "mine")}>Where I stand</button>
               <button type="button" aria-pressed={mode === "pick"} onclick={() => (mode = "pick")}>Specific positions</button>

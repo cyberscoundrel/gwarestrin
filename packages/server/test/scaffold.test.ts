@@ -73,7 +73,7 @@ describe("standing instructions", () => {
     const text = buildStandingInstructions({ connections: [{ name: "erp", description: "orders" }, { name: "notes", instructions: "Search first." }] });
     expect(text).toMatch(/1\. notes: see what it says about itself below\n2\. erp: orders/);
     expect(text.split("Search first.")).toHaveLength(2);
-    expect(text).toContain('"notes_search"');
+    expect(text).toContain('"notes_some_tool"');
     expect(buildStandingInstructions({ connections: [] })).toBe("");
   });
 

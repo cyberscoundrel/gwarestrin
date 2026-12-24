@@ -22,7 +22,7 @@ const indent = (text: string) => text.split("\n").map((l) => `   ${l}`).join("\n
 
 /** how a server's own names for its tools are called here (pi's MCP adapter) */
 const callingNote = (name: string) =>
-  `What ${name} says about using it. It names its tools plainly; call them through the mcp tool with the connection's name in front, for example its tool "search" as {"tool": "${name}_search", "args": {...}}.`;
+  `What ${name} says about using it. It names its tools plainly; call them through the mcp tool with the connection's name in front: a tool it calls some_tool is {"tool": "${name}_some_tool", "args": {...}}.`;
 
 export function buildStandingInstructions({ connections, profileInstructions }: { connections: SourceInfo[]; profileInstructions?: string | undefined }): string {
   const parts: string[] = [];

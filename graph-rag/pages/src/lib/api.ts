@@ -331,7 +331,7 @@ export const api = {
   // positions, and where the person's agents stand
   positions: () => get<PositionsView>("positions"),
   placements: async () => (await get<{ profiles: Placement[] }>("placements")).profiles,
-  place: (profile: string, positions: string[]) => put<Placement>(`placements/${seg(profile)}`, { positions }),
+  place: (profile: string, positions: string[], label: string) => put<Placement>(`placements/${seg(profile)}`, { positions, label }),
   // policy and pruning
   policy: () => get<PolicyView>("policy"),
   savePolicy: (changes: Partial<OrgPolicy>) => put<{ policy: OrgPolicy }>("policy", changes),

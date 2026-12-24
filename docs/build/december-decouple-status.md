@@ -280,3 +280,139 @@ Proposing, listing and declining a share: `share.txt`. The confirm button and th
 `graph-rag/src/MAP.md`, `graph-rag/e2e`, `graph-rag/eval`, `scripts/embed-probe.mjs`, `scripts/make-records.mjs` and a comment in
 `docker-compose.yml` still name removed tools. The e2e scenarios for the condenser and records can't run against this build.
 The required search finds one line in `packages/`: the English word "held" in `web/UX-AUDIT.md`.
+
+# Stage 3: the instance knows nothing of the graph; the graph service has its own pages
+
+Branch `claude/dec-app`, on top of 95cefc8. Built and tested on gwnext only; nothing deployed.
+
+## The owner's words it implements
+
+"there is as little to no functionality in the instance application that is dependent on the graph rag service mcp, like cards
+and data structures specifically for the graph rag mcp, the two should be decoupled completely on the instance application side,
+the graph rag service depends on being able to run agents on the instance itself for the graph rag service to do agentic work on
+the graph, and that dependency of the graph rag service on the instance app should remain".
+
+## Lead's defaults (the lead's choices, not the owner's words)
+
+- The graph's screens are pages graph-rag serves itself; approving, confirming a share and changing policy stay a person's acts.
+- The four generic hooks below, and placements and pool settings kept by graph-rag.
+- A filing turn that ends normally with nothing written is told once to carry on; after a second one it is done, nothing created.
+
+Builder's choices inside them: the pages have a port of their own (8001) that needs a secret only the proxy sends; a person's
+own page names their profiles; the two old probes in `packages/server/scripts` (`neo4j-probe`, `final-probe`) moved to
+`graph-rag/e2e/old/`; "positions" left the Workspaces panel and the provisioner's list for it.
+
+## The generic hooks in the instance
+
+1. **Page link.** A server entry may declare `page` (http(s) or a path; `${instance.name}` is filled in). The Tools drawer shows
+   it as "Open page" in a new tab, and the entry's form edits it. Nothing else in the instance points at the graph pages.
+2. **Server instructions.** `mcp/attached.ts` asks each attached server for the `instructions` of its initialize result, with the
+   agent's own credential, when the agent starts (8 s, 12,000 characters at most; a server that doesn't answer is left out).
+   `agents/standing-instructions.ts` and the `standing-instructions` extension put them in the agent's instructions. graph-rag
+   serves its chat guidance from `src/chat-guidance.js`, fitted to who asks.
+3. **Credential and assertion.** An entry names a `credential`; the instance metadata holds it (`values.credentials.<name>`) as
+   `{url, token}` (the person's bearer) or `{url, signingKey}`. With a key the instance signs
+   `gwas1.{sub, agent, profile, iat}` per agent. It goes only to the origin it was issued for. The instance no longer holds the
+   person's graph token.
+4. **Briefing.** The two graph engines became one that uses the read-only tools of the agent's own connections.
+
+graph-rag (`src/assertion.js`): the assertion must be signed with that person's key and name that person; an agent is never a
+person, so approvals, policy, placements, worker settings and starting runs are refused, as are raw queries. Its positions are
+the placement of its profile, cut to what the person reaches now; a placement that can't be read places it nowhere. A workspace's
+key can't produce a role. Role tokens for graph-rag's own agents are unchanged.
+
+## Where each screen is now
+
+A person opens their workspace's host at `/graph/` (or an agent's Tools drawer, "Open page").
+
+| Was in the web app | Now (`graph-rag/pages`) | Who sees it |
+|---|---|---|
+| Approvals | `/graph/#approvals` | people with the approve capability |
+| Shared access, proposed shares | `/graph/#sharing` | everyone with read |
+| Knowledge access in the profile editor | `/graph/#agents` "Where agents work" | everyone with read, own profiles only |
+| Graph worker, class tree and homes, survey; discovery, exploration, class analysis, recent threads (removed in stage 1) | `/graph/#worker` | the root |
+| Graph worker section of the profile editor (profile, models, limits, connecting pass) | `/graph/#worker`, Settings | the root |
+| Organization settings | `/graph/#settings` | the root |
+
+Lost: the web app's badges for waiting shares and proposals, and "Open thread" links to the worker's agents. A profile is on
+"Where agents work" only after one of its agents has used the graph, under its id until the person names it.
+
+## How graph-rag knows the person, and the proxy configuration a deploy needs
+
+Port 8001 answers only a request with the proxy secret (`X-Gw-Pages-Proxy`, compared in constant time, exactly one) and exactly
+one `X-authentik-username`, which must be a tenant in the token map. Changes also need the page's own header, JSON and the same
+origin. Port 8000 (agents, instances) ignores both headers and serves no pages. Without a secret the pages stay closed.
+
+- Traefik: the provisioner writes `traefik/dynamic/graph-pages.yml` (0600, gitignored, holds the secret): per workspace host a
+  router `Host(<name>.gw.home) && PathPrefix(/graph)`, priority 90, middlewares `gw-forward-auth` then `gw-graph-pages` (sets the
+  secret header), service `http://graph-rag:8001`. Traefik watches the directory; it must be on graph-rag's network (it is).
+- Secret: `instances/.graph-pages-secret`, issued by the provisioner once, copied to `graph-rag-config/pages-proxy-secret`.
+- Never publish 8001. The live files were not touched.
+- A person whose authentik username isn't their tenant's name can't use the pages.
+
+## What `packages/` still says about "graph" (whole list, case-insensitive; no build output, no node_modules)
+
+- `web/DESIGN.md:1`, `web/src/app.css:5`, `:188`, `web/src/lib/tool-renderers.ts:2`: "Graphite", the name of the design.
+- `web/UX-AUDIT.md:10`, `:40`, `:43`, `:44`, `:65`, `:67`, `:82`, `:95`, `:101`, `:102`: the dated audit of the old screens
+  (the graph review queue, the briefing's old wording); a record, no code. `:187`: "Graphite".
+- File name `web/ux-audit/09-graph-review-payload-scroll.png`: a picture of that audit.
+
+`packages/server`, `packages/shared` and `packages/pi-extensions`: none. Outside `packages/`, the compose labels name the
+credential "graph" and the page; a managed entry's description in the instance's registry comes from them.
+
+## Tests
+
+graph-rag 419 pass, 0 fail, 31 skipped (402 before); the database ones run on a throwaway database: visibility 8, connections 13,
+analysis 5, class-homes 5 (with `CONNECTION_HOMES`), all pass. Server 169 (171: four graph test files went with their code, new ones
+for credentials, attached servers and the engine). Web 5 (5). Provisioner 9 (6). Type checks clean for server, web and the pages.
+
+## Proof on gwnext (GLM 5.3 flash, invented notes), `.gwnext/logs/dcp3/`
+
+There was no sign-in with a password. Through traefik only refusals were tried. Everything done "as a person" was sent to port 8001
+from inside gwnext with the proxy's secret read from its file, standing in for the proxy after a sign-in.
+
+1. The door: `pages-door.txt`. Through traefik without a session, also with a forged name or secret: 302 to the sign-in. On 8001
+   without the secret: 401. A forged name on 8000: 401. An unknown name: 403. Alice on the root's routes: 403.
+2. Guidance and filing: `standing-instructions.txt`, `chat-file.txt`, `note-A-result.txt`. The chat agent filed with `file_note`;
+   a worker filed it in about a minute.
+3. Approval: `approve.txt`, `alice-file.txt`, `note-alice-result.txt`. Alice's note (put in with her token, not by her chat agent)
+   waited; an agent credential of the admin got 403 on 8000 and 401 on 8001, alice 403, the admin on the page route 200; then filed.
+4. Placement: `placement-sales.txt`, `placement-checks.txt`. Placed at Sales, the profile's agent no longer finds bob's Production
+   floor note; an unplaced profile's agent does. In `placement-after.txt` and `placement-quellmore.txt` the placed agent still
+   answers, correctly: people always read what they wrote (existing rule in `scope.js`, so a placement doesn't hide a person's own
+   notes from their agents), and Production floor lies under Operations.
+5. Class analysis from the page route: `analysis.txt`, done in 100 s, four changes.
+6. Without graph-rag (container stopped, app restarted): `without-graph.txt`. The app starts, a chat agent answers from SQL, the web
+   app loads: 42 requests, none failed, none to a graph route. The managed registry entry was still there.
+7. Headless browser (the repo's `ux-test` image, `ux-tests/graph-pages-test.mjs`): `browser-admin.txt`. All five pages load, no
+   failed request or console error; one change saved through the page. Pictures in `shots/`, not looked at by eye.
+
+## What a deploy needs, all three stages together
+
+1. Before the new app starts: `scripts/export-placements.mjs` on each workspace's `profiles.json`, its output saved as
+   `graph-rag-config/profile-placements.import.json`. The new app drops profile positions when it next saves; **without the import,
+   agents of a placed profile see everything their person sees.**
+2. Rebuild and start together: provisioner, graph-rag (now builds the pages too), the app, the agent image.
+3. Check that `traefik/dynamic/graph-pages.yml` appeared and `/graph/` asks for a sign-in.
+4. Open Graph worker on the page: check the profile, models, limits and connecting pass, and save. This replaces stage 1's step 3
+   (re-saving the profile). The profile is an ordinary one now: nothing on the instance holds its agents to fewer tools; graph-rag
+   asks for that when it makes them.
+5. By hand: delete the old worker, orchestrator, handler and liaison agents. Rows left in the database are as in stage 2's list.
+6. Later, when no older app is on the host: drop `gwarestrin.mcp.auth` and `bearer-env` from graph-rag's labels.
+
+## Scripts that can no longer run (found by searching for removed tools and routes, not by running them)
+
+- `graph-rag/e2e`: `run.mjs` and the scenarios `classes`, `condenser`, `december`, `filing`, `harness`, `record`, `rehoming`;
+  `fake-condenser.mjs`, `adapter-check.mts`, `old/*`.
+- `graph-rag/eval`: `driver/*` (drives the old orchestrator) and what runs through it (`pipeline`, `discovery*`, `recovery-*`,
+  `signals-r*`), `records.mjs`, `collect.mjs`, `leaks.mjs`, `replay-r16.mjs`. Reports over saved results may still work.
+- `ux-tests`: `probe-graph.mjs`, `queue-e2e-test.mjs`, `review-panel-test.mjs`, `profile-ui-test.mjs`.
+
+## Not done, not verified, for the owner
+
+- No real sign-in through authentik to `/graph/`, and no person looked at the pages.
+- Discovery and exploration were not started from the page; confirming a share, saving policy and worker settings, undoing a pass
+  and moving a class home were not tried on it.
+- Alice's and bob's own instances were restarted with the stack but not driven.
+- `PLACEMENTS_IMPORT` was shown by tests and the export by its output; the two were not run together on gwnext.
+- `docs/RUNBOOK.md` still describes the old panels, token and engines.
