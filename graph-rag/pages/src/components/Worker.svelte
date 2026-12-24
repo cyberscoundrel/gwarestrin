@@ -13,6 +13,8 @@
   let passes = $state<ConnectPass[]>([]);
   let threads = $state<WorkerThread[]>([]);
   const passAdded = $derived(passes.filter((p) => p.status !== "undone").reduce((n, p) => n + (p.added ?? 0), 0));
+  // the newest pass that added something and still stands
+  const undoable = $derived(passes.find((p) => p.status === "finished" && p.added));
   let loadError = $state("");
   let draft = $state<PoolSettings | null>(null);
   let saving = $state(false);
@@ -101,12 +103,12 @@
     }
   }
 
-  async function undoPass(id: string): Promise<void> {
-    if (!confirm("Take out every connection this pass added?")) return;
+  async function undoPass(p: ConnectPass): Promise<void> {
+    if (!confirm(`Take out the ${p.added === 1 ? "connection" : `${p.added} connections`} the pass of ${when(p.finished_at ?? p.started_at ?? "")} added?`)) return;
     busy = "pass";
     actionError = "";
     try {
-      await api.undoPass(id);
+      await api.undoPass(p.id);
       await refresh();
     } catch (e) {
       actionError = e instanceof Error ? e.message : String(e);
@@ -260,8 +262,8 @@
         <p class="m-0 text-xs text-faint">
           {status.profile ? `${status.enabled ? "On" : "Off"}, under the ${status.profile} profile` : "No agent profile chosen yet: pick one below"} ·
           {status.threads?.running ?? 0} working · {status.threads?.pending ?? 0} queued ·
-          {status.threads?.today ?? 0}{status.pool ? ` of ${status.pool.dailyThreads}` : ""} started today · {status.things} things known<br />Connecting pass: {passes.length ? `${passAdded} connections added in ${passes.filter((p) => p.status !== "undone").length} pass(es)${passes[0]?.status === "open" ? " · one running now" : ""}; last ${passes[0]?.finished_at ? `finished ${passes[0].finished_at.slice(0, 16).replace("T", " ")}, added ${passes[0].added ?? 0}` : "not finished yet"}` : "no pass yet"}
-          {#if passes.some((p) => p.status === "done" && p.added)}<button class="btn btn-ghost btn-sm" disabled={busy !== null} onclick={() => void undoPass(passes.find((p) => p.status === "done" && p.added)!.id)}>Undo the last pass</button>{/if}
+          {status.threads?.today ?? 0}{status.pool ? ` of ${status.pool.dailyThreads}` : ""} started today · {status.things} things known<br />Connecting pass: {passes.length ? `${passAdded} connections added in ${passes.filter((p) => p.status !== "undone").length} pass${passes.filter((p) => p.status !== "undone").length === 1 ? "" : "es"}${passes[0]?.status === "open" ? " · one running now" : ""}; last ${passes[0]?.finished_at ? `finished ${when(passes[0].finished_at)}, added ${passes[0].added ?? 0}${passes[0].status === "undone" ? " (undone)" : ""}` : "not finished yet"}` : "no pass yet"}
+          {#if undoable}<button class="btn btn-ghost btn-sm" disabled={busy !== null} onclick={() => undoable && void undoPass(undoable)}>{undoable === passes[0] ? "Undo the last pass" : `Undo the pass of ${when(undoable.finished_at ?? "")}`}</button>{/if}
           {#if actionError && !proposals.length}<span class="text-err" role="alert">{actionError}</span>{/if}
         </p>
 
@@ -339,7 +341,7 @@
               </div>
               {#if discovery.summary}<details class="text-faint"><summary class="cursor-pointer">The discovery agent's answer</summary><p class="m-0 mt-1 whitespace-pre-wrap">{discovery.summary}</p></details>{/if}
               {#if discovery.explore?.length}
-                <table class="mt-1 w-full text-left">
+                <table class="mt-1 w-full text-left [&_td]:pr-3 [&_th]:pr-3">
                   <thead><tr class="text-faint"><th class="font-normal">Class</th><th class="font-normal">Exploration</th><th class="font-normal">Instances</th><th class="font-normal">Notes</th><th></th></tr></thead>
                   <tbody>
                     {#each discovery.explore as j (j.class)}
@@ -364,7 +366,7 @@
                   <li style="padding-left: {c.depth * 1.25}rem" class={c.mirror ? "text-faint" : "text-fg"} title={c.description ?? ""}>
                     {c.name}{#if c.again}<span class="text-faint"> (also under another parent)</span>{:else}<span class="text-faint">{c.instances ? ` · ${c.instances} instance${c.instances === 1 ? "" : "s"}` : ""}{c.record_table ? ` · ${c.record_table}` : ""}{c.record_table && !c.rows_are_nodes ? " (stays in the source)" : ""}{c.mirror ? " · a position" : ""}{c.home ? ` · seen by ${c.home}` : ""}{c.home_set_by === "person" ? " (set by a person)" : c.home_set_by === "outline" ? " (from the outline)" : ""}</span>
                       {#if !c.fixed && homes.length}
-                        <select class="input ml-2 py-0 text-xs" aria-label="who sees {c.name}" value={homeDraft[c.key ?? c.name] ?? c.home_id ?? ""} onchange={(e) => (homeDraft[c.key ?? c.name] = (e.currentTarget as HTMLSelectElement).value)}>
+                        <select class="input ml-2 h-6 w-auto py-0 text-xs" aria-label="who sees {c.name}" value={homeDraft[c.key ?? c.name] ?? c.home_id ?? ""} onchange={(e) => (homeDraft[c.key ?? c.name] = (e.currentTarget as HTMLSelectElement).value)}>
                           {#each homes as h (h.id)}<option value={h.id}>{h.name}</option>{/each}
                         </select>
                         {#if homeDraft[c.key ?? c.name] && homeDraft[c.key ?? c.name] !== c.home_id}<button class="btn btn-ghost btn-sm" disabled={busy !== null} onclick={() => void setHome(c)}>{busy === "home" ? "Moving…" : "Set"}</button>{/if}
@@ -402,14 +404,14 @@
                 <span class="text-dim">{analysis.filed ?? 0} filed notes · {analysis.changes?.length ?? 0} change{analysis.changes?.length === 1 ? "" : "s"}</span>
                 {#if analysis.started_at}<span class="text-faint">{when(analysis.started_at)}</span>{/if}
                 {#if (analysis.runs?.length ?? 0) > 1}
-                  <select class="input text-xs" aria-label="analysis run" value={analysis.run} onchange={(e) => { analysisRun = (e.currentTarget as HTMLSelectElement).value; void loadAnalysis(); }}>
+                  <select class="input h-6 w-auto py-0 text-xs" aria-label="analysis run" value={analysis.run} onchange={(e) => { analysisRun = (e.currentTarget as HTMLSelectElement).value; void loadAnalysis(); }}>
                     {#each analysis.runs ?? [] as r (r.run)}<option value={r.run}>{r.run} ({r.status ?? "?"})</option>{/each}
                   </select>
                 {/if}
               </div>
               {#if analysis.summary}<details class="text-faint"><summary class="cursor-pointer">The analysis agent's answer</summary><p class="m-0 mt-1 whitespace-pre-wrap">{analysis.summary}</p></details>{/if}
               {#if analysis.changes?.length}
-                <table class="mt-1 w-full text-left" aria-label="class analysis changes">
+                <table class="mt-1 w-full text-left [&_td]:pr-3 [&_th]:pr-3" aria-label="class analysis changes">
                   <thead><tr class="text-faint"><th class="font-normal">#</th><th class="font-normal">Change</th><th class="font-normal">What</th><th class="font-normal">From</th><th class="font-normal">To</th><th class="font-normal">Why</th></tr></thead>
                   <tbody>
                     {#each analysis.changes as c (c.seq)}

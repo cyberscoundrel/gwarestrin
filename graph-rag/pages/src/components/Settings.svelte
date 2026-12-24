@@ -485,7 +485,7 @@
       {#if error}
         <span class="flex min-w-0 items-center gap-1.5 text-xs text-err" role="alert"><Icon icon={TriangleAlert} size={13} /> <span class="truncate">{error}</span></span>
       {:else if saved && !dirty}
-        <span class="flex items-center gap-1.5 text-xs text-dim"><Icon icon={History} size={13} /> {saved}</span>
+        <span class="flex items-center gap-1.5 text-xs text-dim" role="status"><Icon icon={History} size={13} /> {saved}</span>
       {:else if dirty}
         <span class="flex items-center gap-1.5 text-xs text-dim"><span class="h-1.5 w-1.5 rounded-full bg-warn" aria-hidden="true"></span> Unsaved changes</span>
       {/if}
