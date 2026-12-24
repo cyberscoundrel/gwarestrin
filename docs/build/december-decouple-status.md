@@ -1,6 +1,6 @@
 # Decoupling the instance application from graph-rag: status
 
-Branch `claude/dec-app`, stage 1 of 3. Built and tested on gwnext only; nothing deployed.
+Branch `claude/dec-app`, stage 1 of 3: done. Built and tested on gwnext only; nothing deployed.
 
 The owner's direction: "there is as little to no functionality in the instance application that is dependent on the graph
 rag service mcp ... the two should be decoupled completely on the instance application side, the graph rag service depends
@@ -117,3 +117,31 @@ worker pool settings, questions, proposals, handlers, survey, passes, class tree
 (`profiles.ts`, `http/agents.ts`, `scaffold.ts`, `manager.ts`, shared `api-types.ts`), `GWARESTRIN_GRAPH_TOKEN`, the
 `graph-context` extension; web: `GraphWorkerPanel`, `GraphQueuePanel`, `GrantsPanel`, `RecordToggle`, `OrgSettingsPanel`,
 `ProfileEditor`, `ContextPanel`, `AgentHeader`, `NewChat`, `tool-renderers.ts`, `api.ts`.
+
+## Tests
+
+graph-rag 471 pass, 0 fail, 23 skipped (450/0/23 before); server 189 pass (214 before); web 7; provisioner 6; type checks clean.
+Vitest sometimes also reports one unhandled `write EPIPE` from a helper in `test/openshell-fs.test.ts`; it did before too.
+
+- Server, removed with the code they tested: `graph-pool`, `connect-pass`, `discovery-routes`, `worker-instructions`; the role
+  parts of `graph-token`, `graph-worker-tools` and `condenser`. Added: `agent-host.test.ts`. What they checked of the pool,
+  instructions and tokens is now in graph-rag's `runner`, `agent-host` and `instructions` tests.
+- graph-rag, rewritten: the brief's sources and wording (`pool.test.js`) and two refusal texts (`filing.test.js`), because the
+  first message no longer names the orchestrator or source writes. Added: a brief carries a section's whole current text.
+
+## Proof on gwnext (2026-12-23 evening host time, GLM 5.3 flash, empty graph, invented note)
+
+Evidence in the worktree's `.gwnext/logs/dcp1/` (gitignored).
+
+- **Filing**: alice (not an admin) put a 955-character note on record; admin approved it; graph-rag started agent `ca3c073a`
+  on the admin's instance, sent a brief of 3479 characters with the whole note (its preview is 400), and the thread ended
+  done: 7 instances, 6 relationships, 7 pieces Kept. `brief-sent.txt`, `session-ca3c073a.jsonl`, `graph-rag-1.log`.
+- **Class analysis** `an-20261224010217-xa2s`: done, two classes added. `analysis.json`.
+- **Discovery** `run-20261224010900-k8mq`: done, 15 classes; exploration of 17 classes, 16 done, one ("Finished Part") failed:
+  the model repeated one call and was stopped after three nudges. `discovery.json`.
+- **Restart**: graph-rag restarted during a second try at that class: its agent was stopped on the instance and the class
+  marked failed with the reason. It was not explored again.
+- **Connecting pass**: failed at first (an agent from before held its name; fixed), then ran by itself, 1 note visited,
+  1 connection added. `graph-rag-2.log`.
+- Not tried live: a resumed thread, models and limits per level, a model outage, the instance restarting during a turn, a full
+  workspace. Unit tests cover them.
