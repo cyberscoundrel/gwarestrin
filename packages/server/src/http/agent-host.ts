@@ -93,11 +93,12 @@ export async function registerAgentHostRoutes(app: FastifyInstance, manager: Age
   };
   const NOT_FOUND = { error: "no such agent" };
 
-  /** the workspace's room, and its profiles with the model a new agent under each starts on */
+  /** the workspace's room, its profiles with the model a new agent under each starts on, and the models agents may run on */
   app.get(PREFIX, { preHandler: guard }, async () => ({
     maxAgents: maxAgents(),
     running: manager.runningCount(),
     profiles: manager.profiles.list().map((p) => ({ id: p.id, name: p.name, model: manager.modelFor(p) })),
+    models: manager.runnableModels(),
   }));
 
   app.get(`${PREFIX}/agents`, { preHandler: guard }, async () => ({ agents: manager.store.list().filter((r) => r.hosted).map(view) }));

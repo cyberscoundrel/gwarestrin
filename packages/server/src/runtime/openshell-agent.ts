@@ -106,7 +106,7 @@ export class OpenShellAgentLauncher {
   }
 
   /**
-   * Compose service names (litellm, graph-rag, …) only resolve on the
+   * Compose service names (litellm, dab, …) only resolve on the
    * server's networks, not inside a sandbox: rewrite a URL's host to the IP
    * the server sees when it is a private address. Public hosts stay as-is.
    */
@@ -155,7 +155,7 @@ export class OpenShellAgentLauncher {
         // a profile is shared by the agents using that server and holds one env name and one URL: an agent another
         // service made may name a server like one of the workspace's, so its profile is told apart
         const profile = mcpProfile({ name: record.hosted ? `hosted-${server}-${agentSuffix(def.url)}` : server, url: def.url }, def.bearerTokenEnv);
-        // per agent: the graph token carries this agent's positions
+        // per agent: a credential may name the agent it was made for
         const name = agentProviderNameFor(this.deps.instance, server, record.id);
         await providers.ensureProfile(profile);
         await providers.ensureProvider(name, profile.id!, { [def.bearerTokenEnv]: token });
@@ -217,7 +217,7 @@ export class OpenShellAgentLauncher {
       "-e",
       `${ext}/provider-bridge/index.js`,
       "-e",
-      `${ext}/graph-context/index.ts`,
+      `${ext}/standing-instructions/index.ts`,
     ];
     if (record.mcpServers.length > 0) argv.push("-e", this.guest.mcpAdapterDir);
     // a session file from the local runtime is a host path: only resume sandbox sessions
@@ -267,7 +267,7 @@ export class OpenShellAgentLauncher {
       .then((names) => names.filter((n) => n.endsWith(`-${agentSuffix(agentId)}`)))
       .catch(() => [] as string[]);
     await this.deps.runtime.deleteSandbox(agentId);
-    // this agent's own credentials (its graph token) go with it
+    // this agent's own credentials go with it
     for (const name of own) {
       await this.deps.providers.deleteProvider(name).catch((err) => log.warn(`provider ${name} not deleted: ${err instanceof Error ? err.message : String(err)}`));
     }
@@ -316,17 +316,17 @@ export class OpenShellAgentLauncher {
       }
     }
     // drop this instance's providers the agent should no longer have (e.g. the
-    // shared instance graph token from before per-agent tokens)
+    // shared MCP credential from before per-agent ones)
     try {
       const prefix = instanceProviderPrefix(this.deps.instance);
       const stale = (await this.attached(sandbox)).filter((n) => n.startsWith(prefix) && !providerNames.includes(n));
       for (const name of stale) {
         await this.deps.sandbox.detachProvider(sandbox, name, scope);
         log.info(`detached ${name} from ${sandbox}`);
-        // a shared MCP credential from before per-agent ones (the user-level
-        // graph token) is retired: if the gateway refuses (still attached
-        // elsewhere) a later start removes it; if it doesn't, agents still on
-        // it lose graph access until their next start gives them their own
+        // a shared MCP credential from before per-agent ones is retired: if
+        // the gateway refuses (still attached elsewhere) a later start removes
+        // it; if it doesn't, agents still on it lose that server until their
+        // next start gives them their own
         if (/-mcp-[a-z0-9-]+$/.test(name) && !/-[0-9a-f]{8}$/.test(name)) {
           await this.deps.providers.deleteProvider(name).then(
             () => log.info(`deleted shared provider ${name}`),

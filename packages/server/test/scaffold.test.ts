@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import type { AgentRecord } from "@gwarestrin/shared";
 import { ProviderRegistry } from "../src/providers/registry.js";
 import { agentConfigPath, dirsFor, piEnvFor, scaffoldAgent, STANDING_INSTRUCTIONS_FILE } from "../src/agents/scaffold.js";
+import { buildStandingInstructions } from "../src/agents/standing-instructions.js";
 import { McpRegistryStore } from "../src/mcp/registry-store.js";
 import { formatEntities, keyTables } from "../src/agents/connection-digest.js";
 
@@ -58,24 +59,22 @@ describe("scaffoldAgent", () => {
 });
 
 describe("standing instructions", () => {
-  it("every agent learns its sources first, in order; the graph procedures only with the graph", async () => {
+  it("an agent learns its sources first, then its profile; a server that can't be asked is no failure", async () => {
     const mcp = new McpRegistryStore(stateDir);
     await mcp.load();
-    await mcp.put("graph-rag", { url: "http://graph-rag:8000/mcp" });
-    await mcp.put("mssql", { url: "http://127.0.0.1:9/mcp" }); // unreachable: no table summary, no failure
-    const withGraph = await scaffoldAgent(stateDir, agent({ id: "a-graph", mcpServers: ["graph-rag", "mssql"] }), registry, stateDir, mcp, {
-      profileInstructions: "You help the shop floor plan maintenance.",
-    });
-    const text = await readFile(path.join(withGraph.home, STANDING_INSTRUCTIONS_FILE), "utf8");
-    expect(text.startsWith("Your sources")).toBe(true);
-    expect(text).toMatch(/1\. The knowledge graph[\s\S]*2\. mssql[\s\S]*3\. Asking/);
+    await mcp.put("mssql", { url: "http://127.0.0.1:9/mcp" }); // unreachable: no table summary, no instructions
+    const dirs = await scaffoldAgent(stateDir, agent({ id: "a-sql", mcpServers: ["mssql"] }), registry, stateDir, mcp, { profileInstructions: "You help the shop floor plan maintenance." });
+    const text = await readFile(path.join(dirs.home, STANDING_INSTRUCTIONS_FILE), "utf8");
+    expect(text).toMatch(/^Your sources[\s\S]*1\. mssql[\s\S]*You help the shop floor plan maintenance\.$/m);
     expect(text).toContain("Never read a whole table to search it");
-    expect(text).toContain("You help the shop floor plan maintenance.");
-    expect(text).toContain("graph-rag_find_shareable");
-    const without = await scaffoldAgent(stateDir, agent({ id: "a-sql", mcpServers: ["mssql"] }), registry, stateDir, mcp);
-    const sql = await readFile(path.join(without.home, STANDING_INSTRUCTIONS_FILE), "utf8");
-    expect(sql).toContain("1. mssql");
-    expect(sql).not.toContain("graph-rag_");
+  });
+
+  it("servers that say how to use them come first, and their words are added once each", () => {
+    const text = buildStandingInstructions({ connections: [{ name: "erp", description: "orders" }, { name: "notes", instructions: "Search first." }] });
+    expect(text).toMatch(/1\. notes: see what it says about itself below\n2\. erp: orders/);
+    expect(text.split("Search first.")).toHaveLength(2);
+    expect(text).toContain('"notes_search"');
+    expect(buildStandingInstructions({ connections: [] })).toBe("");
   });
 
   it("a database's tables become a short map", () => {

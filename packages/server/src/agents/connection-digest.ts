@@ -7,24 +7,14 @@
  * from one row's column names (never its values: DAB declares no fields).
  * Fetched once and cached for an hour; failures leave it out.
  */
+import type { AttachedServer } from "../mcp/attached.js";
+import { clientFor } from "../mcp/attached.js";
 import { scoped } from "../util/log.js";
 
 const log = scoped("connection-digest");
 const TTL_MS = 3_600_000;
 const cache = new Map<string, { at: number; digest: string | null }>();
 
-/** one MCP JSON-RPC call over streamable HTTP (handles an SSE-framed reply) */
-async function rpc(url: string, headers: Record<string, string>, session: string | null, id: number, method: string, params: unknown) {
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...headers, ...(session ? { "mcp-session-id": session } : {}) },
-    body: JSON.stringify({ jsonrpc: "2.0", id, method, params }),
-    signal: AbortSignal.timeout(8_000),
-  });
-  const text = await res.text();
-  const line = text.split("\n").find((l) => l.startsWith("data:"));
-  return { session: res.headers.get("mcp-session-id") ?? session, body: JSON.parse(line ? line.slice(5) : text) as { result?: { content?: Array<{ text?: string }>; tools?: Array<{ name: string }> } } };
-}
 
 /** table names from a describe_entities answer */
 export function entityNames(text: string): string[] {
@@ -88,20 +78,18 @@ export function formatEntities(text: string, max = 40): string | null {
   return lines.length ? lines.join("\n") + (entities.length > max ? `\n- … and ${entities.length - max} more` : "") : null;
 }
 
-export async function connectionDigest(name: string, def: { url?: string | undefined; headers?: Record<string, string> | undefined }, description?: string): Promise<string | null> {
-  if (!def.url) return null;
+export async function connectionDigest(server: AttachedServer, description?: string): Promise<string | null> {
+  const { name } = server;
+  if (!server.def.url) return null;
   const key = `${name}|${description ?? ""}`;
   const hit = cache.get(key);
   if (hit && Date.now() - hit.at < TTL_MS) return hit.digest;
   let digest: string | null = null;
   try {
-    const headers = def.headers ?? {};
-    const init = await rpc(def.url, headers, null, 1, "initialize", { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "gwarestrin", version: "1" } });
-    const tools = await rpc(def.url, headers, init.session, 2, "tools/list", {});
-    const toolNames = (tools.body.result?.tools ?? []).map((t) => t.name);
+    const client = clientFor(server, 8_000);
+    const toolNames = (await client.listTools()).map((t) => t.name);
     if (toolNames.includes("describe_entities")) {
-      const r = await rpc(def.url, headers, init.session, 3, "tools/call", { name: "describe_entities", arguments: { nameOnly: true } });
-      const text = r.body.result?.content?.[0]?.text ?? "";
+      const text = await client.callTool("describe_entities", { nameOnly: true });
       const names = entityNames(text);
       const lines: string[] = [];
       // a server that does describe its fields: use that
@@ -111,9 +99,9 @@ export async function connectionDigest(name: string, def: { url?: string | undef
         const prefix = names.every((n) => n.startsWith("dbo_")) ? "dbo_" : "";
         lines.push(`Tables (${names.length}${prefix ? `, all named ${prefix}…` : ""}): ${names.map((n) => n.slice(prefix.length)).join(", ")}`);
         if (toolNames.includes("read_records")) {
-          for (const [i, t] of keyTables(description, names).entries()) {
-            const row = await rpc(def.url, headers, init.session, 10 + i, "tools/call", { name: "read_records", arguments: { entity: t, first: 1 } }).catch(() => null);
-            const cols = Object.keys(((JSON.parse(row?.body.result?.content?.[0]?.text ?? "{}") as { result?: { value?: Array<Record<string, unknown>> } }).result?.value ?? [])[0] ?? {});
+          for (const t of keyTables(description, names)) {
+            const row = await client.callTool("read_records", { entity: t, first: 1 }).catch(() => "{}");
+            const cols = Object.keys(((JSON.parse(row || "{}") as { result?: { value?: Array<Record<string, unknown>> } }).result?.value ?? [])[0] ?? {});
             if (cols.length) lines.push(`${t} columns: ${cols.slice(0, 25).join(", ")}${cols.length > 25 ? ", …" : ""}`);
           }
         }

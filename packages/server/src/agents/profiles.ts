@@ -19,6 +19,21 @@ function defaultProfile(): ProfileRecord {
   };
 }
 
+/** a stored profile as this version knows it: what earlier versions kept beside these fields is dropped */
+function known(p: ProfileRecord): ProfileRecord {
+  return {
+    id: p.id,
+    name: p.name,
+    ...(p.description ? { description: p.description } : {}),
+    defaults: p.defaults ?? {},
+    mcpServers: p.mcpServers ?? "all",
+    // there is one engine now, whatever the stored one was called
+    ...(p.contextEngine ? { contextEngine: { ...p.contextEngine, type: "tools" as const } } : {}),
+    ...(p.sharedTools !== undefined ? { sharedTools: p.sharedTools } : {}),
+    ...(p.instructions ? { instructions: p.instructions } : {}),
+  };
+}
+
 /**
  * Instance-level agent profiles, persisted to <stateDir>/profiles.json.
  * Host/JSON-authored (seeded with the default profile on first boot) and
@@ -38,7 +53,7 @@ export class ProfileStore {
     try {
       const raw = await readFile(this.file, "utf8");
       const parsed = JSON.parse(raw) as { profiles?: ProfileRecord[] };
-      for (const p of parsed.profiles ?? []) this.profiles.set(p.id, p);
+      for (const p of parsed.profiles ?? []) this.profiles.set(p.id, known(p));
       log.info(`loaded ${this.profiles.size} profile(s)`);
     } catch (err) {
       if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
@@ -82,13 +97,7 @@ export class ProfileStore {
       mcpServers: input.mcpServers,
       ...(input.contextEngine !== undefined ? { contextEngine: input.contextEngine } : existing?.contextEngine ? { contextEngine: existing.contextEngine } : {}),
       ...(input.sharedTools !== undefined ? { sharedTools: input.sharedTools } : existing?.sharedTools !== undefined ? { sharedTools: existing.sharedTools } : {}),
-      ...(input.positions !== undefined
-        ? input.positions.length > 0
-          ? { positions: [...new Set(input.positions)] }
-          : {}
-        : existing?.positions
-          ? { positions: existing.positions }
-          : {}),
+
       ...(input.instructions !== undefined
         ? input.instructions.trim()
           ? { instructions: input.instructions.trim() }
@@ -96,39 +105,12 @@ export class ProfileStore {
         : existing?.instructions
           ? { instructions: existing.instructions }
           : {}),
-      ...(input.graphWorker !== undefined
-        ? input.graphWorker
-          ? {
-              graphWorker: {
-                model: input.graphWorker.model,
-                ...(input.graphWorker.levelModels && Object.keys(input.graphWorker.levelModels).length ? { levelModels: input.graphWorker.levelModels } : {}),
-                ...(input.graphWorker.levelLimits && Object.keys(input.graphWorker.levelLimits).length ? { levelLimits: input.graphWorker.levelLimits } : {}),
-                ...(input.graphWorker.connectPass ? { connectPass: input.graphWorker.connectPass } : {}),
-              },
-            }
-          : {}
-        : existing?.graphWorker
-          ? { graphWorker: existing.graphWorker }
-          : {}),
     };
-    // one graph worker profile: taking it over clears it elsewhere
-    if (record.graphWorker) {
-      for (const [pid, p] of this.profiles) {
-        if (pid !== recordId && p.graphWorker) {
-          const { graphWorker: _gw, ...rest } = p;
-          this.profiles.set(pid, rest);
-        }
-      }
-    }
     this.profiles.set(recordId, record);
     void this.persist();
     return record;
   }
 
-  /** the profile that configures the graph worker, if any */
-  graphWorker(): ProfileRecord | undefined {
-    return this.list().find((p) => p.graphWorker);
-  }
 
   remove(id: string): ProfileRecord | undefined {
     if (id === DEFAULT_PROFILE_ID) throw new Error("the default profile cannot be deleted");

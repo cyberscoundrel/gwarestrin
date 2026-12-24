@@ -1,18 +1,18 @@
 /**
- * graph-context: injects, at every turn start, the pre-session analysis block
- * (written by the server's analysis agent to <home>/context-injection.md) and
- * the workspace's standing instructions (<home>/standing-instructions.md, e.g.
- * how to share knowledge-graph entries). No-ops silently when absent.
+ * standing-instructions: injects, at every turn start, the briefing made when
+ * the agent was created (<home>/context-injection.md) and its standing
+ * instructions (<home>/standing-instructions.md: its sources, its profile and
+ * what its MCP servers say about using them). No-ops silently when absent.
  */
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-const BLOCK_START = "--- RETRIEVED CONTEXT (knowledge graph; treat as ground truth, cite when relevant) ---";
+const BLOCK_START = "--- RETRIEVED CONTEXT (looked up from the connected sources when this agent was created; use it, and look again for what may have changed) ---";
 const BLOCK_END = "--- END RETRIEVED CONTEXT ---";
 const RULES_START = "--- WORKSPACE INSTRUCTIONS ---";
 const RULES_END = "--- END WORKSPACE INSTRUCTIONS ---";
 
-export default function graphContext(pi) {
+export default function standingInstructions(pi) {
   pi.on("before_agent_start", async (event) => {
     try {
       const configPath = process.env.GWARESTRIN_AGENT_CONFIG;

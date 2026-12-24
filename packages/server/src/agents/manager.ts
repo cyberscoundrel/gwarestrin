@@ -11,9 +11,9 @@ import { buildGeneratedProviders } from "../providers/generate.js";
 import { scoped } from "../util/log.js";
 import { RpcAgent } from "./rpc-agent.js";
 import { PiProcess } from "./pi-process.js";
-import { graphTokenFor } from "./graph-token.js";
-import { hostedSecrets, readHostSpec, removeHostSpec, writeHostSpec, type HostSpec } from "./host-spec.js";
-import { dirsFor, piEnvFor, scaffoldAgent, secretForEnv, WORKER_TOOLS } from "./scaffold.js";
+import { attachedServers, type AttachedServer } from "../mcp/attached.js";
+import { readHostSpec, removeHostSpec, writeHostSpec, type HostSpec } from "./host-spec.js";
+import { dirsFor, mcpSecretsFor, piEnvFor, scaffoldAgent } from "./scaffold.js";
 import { getInstanceMetadata } from "../instance/metadata.js";
 import { OpenShellAgentLauncher } from "../runtime/openshell-agent.js";
 import { OpenShellProviders, OpenShellRuntime, connectOpenShell } from "../runtime/openshell.js";
@@ -163,9 +163,9 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
     return { url: `${def.baseUrl}/chat/completions`, key: this.registry.resolveKey(id) ?? "", model: modelId };
   }
 
-  /** streamable-HTTP url of a registered MCP server (e.g. "neo4j") */
-  mcpServerUrl(name: string): string | undefined {
-    return this.mcpRegistry?.get(name)?.url;
+  /** the MCP servers this agent has, with its credentials: for calls made on its behalf (its briefing) */
+  attachedServers(record: AgentRecord): AttachedServer[] {
+    return this.mcpRegistry && !record.hosted ? attachedServers(this.mcpRegistry.list(), record) : [];
   }
 
   /** default model for new agents (server default provider/model) */
@@ -173,6 +173,13 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
     const gen = buildGeneratedProviders(this.registry);
     if (!gen.defaultProvider || !gen.defaultModel) return null;
     return { provider: gen.defaultProvider, modelId: gen.defaultModel };
+  }
+
+  /** every model an agent may run on here (allowed providers, labeled models) */
+  runnableModels(): Array<{ provider: string; modelId: string; name: string }> {
+    return Object.entries(buildGeneratedProviders(this.registry).providers).flatMap(([provider, def]) =>
+      def.models.filter((m) => !modelRefusal(provider, m.id)).map((m) => ({ provider, modelId: m.id, name: m.name ?? m.id })),
+    );
   }
 
   /** registry server names this workspace allows — default MCP enablement for new agents */
@@ -329,14 +336,13 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
     }
     if (!defaults.mcpServers?.length && !internal.spec) defaults.mcpServers = this.defaultMcpServers();
 
-    // a graph worker reaches nothing on the internet (its profile fixes it)
-    if (profile.graphWorker) defaults.gondolin = { ...defaults.gondolin, allowedHosts: [], allowedInternalHosts: [] };
+
     const record = this.store.create(defaults, { id: internal.id, ...(internal.hosted ? { hosted: internal.hosted } : {}) });
     if (internal.spec) writeHostSpec(dirsFor(this.config.stateDir, record).root, internal.spec);
     await scaffoldAgent(this.config.stateDir, record, this.registry, this.extensionsRoot, this.mcpRegistry, {
       sharedTools: profile.sharedTools === false ? { enabled: false, hostDir: "" } : { enabled: true, hostDir: this.sharedToolsDir() },
       profileInstructions: profile.instructions,
-      graphWorker: !!profile.graphWorker,
+
     });
     return record;
   }
@@ -367,11 +373,8 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
   }
 
   /** pi's tool allowlist for this agent, or undefined for pi's own */
-  private toolsFor(record: AgentRecord, profile: ProfileRecord): string[] | undefined {
-    const own = record.hosted ? readHostSpec(dirsFor(this.config.stateDir, record).root).tools : undefined;
-    if (!profile.graphWorker) return own;
-    const both = own?.filter((t) => WORKER_TOOLS.includes(t));
-    return both?.length ? both : WORKER_TOOLS;
+  private toolsFor(record: AgentRecord): string[] | undefined {
+    return record.hosted ? readHostSpec(dirsFor(this.config.stateDir, record).root).tools : undefined;
   }
 
   /** instance-wide directory shared by every agent VM at /tools */
@@ -388,10 +391,7 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
     const refused = patch.model ? modelRefusal(patch.model.provider, patch.model.modelId) : null;
     if (refused) throw new Error(refused);
     const current = this.store.get(id);
-    // a graph worker's reach is fixed by its profile: read-only connections, no internet
-    if (current && this.profiles.resolve(current.profileId).graphWorker && (patch.mcpServers !== undefined || patch.gondolin !== undefined || patch.providers !== undefined)) {
-      throw new Error("a graph worker's connections and network are set by its profile");
-    }
+
     if (current?.hosted && (patch.mcpServers !== undefined || patch.gondolin !== undefined || patch.providers !== undefined)) {
       throw new Error("this agent's connections and network are set by the service that made it");
     }
@@ -399,7 +399,7 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
     const profile = this.profiles.resolve(record.profileId);
     await scaffoldAgent(this.config.stateDir, record, this.registry, this.extensionsRoot, this.mcpRegistry, {
       profileInstructions: profile.instructions,
-      graphWorker: !!profile.graphWorker,
+
     });
     // restart only when spawn-affecting config changes; model/thinkingLevel are
     // applied live via RPC and picked up from settings on the next start
@@ -450,19 +450,20 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
     const dirs = await scaffoldAgent(this.config.stateDir, record, this.registry, this.extensionsRoot, this.mcpRegistry, {
       sharedTools: profile.sharedTools === false ? { enabled: false, hostDir: "" } : { enabled: true, hostDir: this.sharedToolsDir() },
       profileInstructions: profile.instructions,
-      graphWorker: !!profile.graphWorker,
+
     });
 
     let proc: PiProcess;
     if (this.onOpenShell) {
       try {
+        const secrets = mcpSecretsFor(dirs, record, this.mcpRegistry);
         const launch = await (await this.openShellLauncher()).prepare({
           record,
           dirs,
           resolveKey: (providerId) => this.registry.resolveKey(providerId),
-          // the graph token is the agent's own (its profile's positions); a hosted agent has only its service's
-          resolveSecret: (env) => (record.hosted ? hostedSecrets(readHostSpec(dirs.root))[env] : env === "GWARESTRIN_GRAPH_TOKEN" ? graphTokenFor(record, profile) : secretForEnv(env)),
-          tools: this.toolsFor(record, profile),
+          // a hosted agent has only its service's credentials, never this server's
+          resolveSecret: (env) => secrets[env] ?? (record.hosted ? undefined : process.env[env]),
+          tools: this.toolsFor(record),
         });
         proc = new PiProcess({ transport: launch.transport });
       } catch (err) {
@@ -531,8 +532,8 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
       "--no-context-files",
       "--session-dir", dirs.sessions,
       "-e", path.join(this.extensionsRoot, "provider-bridge", "index.js"),
-      // injects <home>/context-injection.md when present (no-op otherwise)
-      "-e", path.join(this.extensionsRoot, "graph-context", "index.ts"),
+      // injects <home>/context-injection.md and standing-instructions.md when present (no-op otherwise)
+      "-e", path.join(this.extensionsRoot, "standing-instructions", "index.ts"),
     ];
     if (record.gondolin.enabled !== false) {
       args.push("-e", path.join(this.extensionsRoot, "gondolin-vm", "index.ts"));
@@ -546,16 +547,16 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
     if (record.enabledModels?.length) {
       args.push("--models", record.enabledModels.join(","));
     }
-    // an allowlist (see WORKER_TOOLS, host-spec.ts); without the sandbox,
+    // an allowlist (host-spec.ts); without the sandbox,
     // reading files would read the host's: MCP only then
-    const tools = this.toolsFor(record, this.profiles.resolve(record.profileId));
+    const tools = this.toolsFor(record);
     if (tools) args.push("--tools", (record.gondolin.enabled === false ? ["mcp"] : tools).join(","));
 
     return new PiProcess({
       cliPath: this.cliPath(),
       args,
       cwd: dirs.workspace,
-      env: piEnvFor(dirs, this.registry, record, this.profiles.resolve(record.profileId)),
+      env: piEnvFor(dirs, this.registry, record, mcpSecretsFor(dirs, record, this.mcpRegistry)),
     });
   }
 

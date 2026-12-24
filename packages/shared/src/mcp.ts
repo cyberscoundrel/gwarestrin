@@ -16,14 +16,18 @@ export const mcpServerDefSchema = Type.Object(
     url: Type.Optional(Type.String({ minLength: 1 })),
     headers: Type.Optional(Type.Record(Type.String(), Type.String())),
     auth: Type.Optional(Type.Union([Type.Literal("oauth"), Type.Literal("bearer"), Type.Literal(false)])),
+    /**
+     * the workspace credential this server takes (instance metadata values.credentials.<name>): the person's own
+     * bearer token, or a key this workspace signs an assertion of the asking agent with (server mcp/credentials.ts)
+     */
+    credential: Type.Optional(Type.String({ pattern: "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$" })),
     /** env var name holding the bearer token (resolved in the pi child env) */
     bearerTokenEnv: Type.Optional(Type.String()),
     // gwarestrin metadata (stripped when generating .mcp.json)
     description: Type.Optional(Type.String()),
-    /**
-     * the tools that only read, for agents that may only read here (graph
-     * workers); unset = the server's own read-only hints, or known ones
-     */
+    /** the server's own page for people: http(s), or a path on this host; ${instance.name} and the like are filled in */
+    page: Type.Optional(Type.String({ pattern: "^(https?://|/(?!/))", maxLength: 500 })),
+    /** the tools that only read, for the briefing step, which only reads; unset = the server's own read-only hints */
     readTools: Type.Optional(Type.Array(Type.String({ minLength: 1, maxLength: 120 }), { maxItems: 64 })),
     /** adapter-native per-server kill switch */
     disabled: Type.Optional(Type.Boolean()),
@@ -40,17 +44,21 @@ export function validateMcpServerDef(def: McpServerDef): string | null {
   const hasUrl = typeof def.url === "string" && def.url.length > 0;
   if (hasCommand === hasUrl) return "exactly one of command (stdio) or url (http) is required";
   if (hasCommand && def.headers) return "headers only apply to url transport";
+  if (hasCommand && def.credential) return "credential only applies to url transport";
   if (hasUrl && (def.args || def.env || def.cwd)) return "args/env/cwd only apply to command transport";
   return null;
 }
 
+/** an entry as the MCP adapter takes it */
+export type McpAdapterDef = Omit<McpServerDef, "description" | "readTools" | "credential" | "page">;
+
 /** subset of the registry for one agent, with gwarestrin-only keys stripped */
-export function mcpSubset(registry: McpRegistry, names: string[]): Record<string, Omit<McpServerDef, "description" | "readTools">> {
-  const out: Record<string, Omit<McpServerDef, "description" | "readTools">> = {};
+export function mcpSubset(registry: McpRegistry, names: string[]): Record<string, McpAdapterDef> {
+  const out: Record<string, McpAdapterDef> = {};
   for (const name of names) {
     const def = registry[name];
     if (!def) continue; // unknown names ignored (e.g. after registry delete)
-    const { description: _meta, readTools: _read, ...adapterDef } = def;
+    const { description: _meta, readTools: _read, credential: _credential, page: _page, ...adapterDef } = def;
     out[name] = adapterDef;
   }
   return out;

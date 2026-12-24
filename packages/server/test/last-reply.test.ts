@@ -3,7 +3,7 @@ import { lastReply, lastTurn } from "../src/agents/last-reply.js";
 
 const user = (text: string) => ({ role: "user", content: [{ type: "text", text }] });
 const said = (text: string, extra = {}) => ({ role: "assistant", content: [{ type: "text", text }], stopReason: "stop", ...extra });
-const tool = () => ({ role: "assistant", content: [{ type: "toolCall", id: "t1", name: "graph-rag_search_graph", arguments: {} }], stopReason: "toolUse" });
+const tool = () => ({ role: "assistant", content: [{ type: "toolCall", id: "t1", name: "notes_search", arguments: {} }], stopReason: "toolUse" });
 const result = () => ({ role: "toolResult", content: [{ type: "text", text: "rows" }] });
 
 describe("lastReply", () => {

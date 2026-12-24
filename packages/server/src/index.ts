@@ -8,8 +8,7 @@ import { loadConfig } from "./config.js";
 import { registerAgentRoutes } from "./http/agents.js";
 import { ProfileStore } from "./agents/profiles.js";
 import { registerFileRoutes } from "./http/files.js";
-import { registerGraphQueueRoutes } from "./http/graph-queue.js";
-import { registerKnowledgeRoutes } from "./http/knowledge.js";
+
 import { registerInstanceRoutes } from "./http/instances.js";
 import { registerAgentHostRoutes } from "./http/agent-host.js";
 import { instanceSettings } from "./instance/settings.js";
@@ -58,8 +57,7 @@ async function main(): Promise<void> {
   await registerProviderRoutes(app, config, registry);
   await registerAgentRoutes(app, config, manager);
   await registerFileRoutes(app, config, manager);
-  await registerGraphQueueRoutes(app);
-  await registerKnowledgeRoutes(app, manager);
+
   // agents other services run on this workspace (only with a service token in the instance metadata)
   const hostedTurns = await registerAgentHostRoutes(app, manager, () => instanceSettings().maxAgents ?? config.maxAgents);
   await registerInstanceRoutes(app, registry);

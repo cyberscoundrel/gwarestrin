@@ -1,19 +1,16 @@
 /**
- * Context engines — the composable primitive behind agent profiles.
+ * Context engines: the composable primitive behind agent profiles.
  *
- * A profile's `contextEngine` selects an engine type and parameterizes it
- * (analysis prompt, budgets). Engines run at AGENT CREATION time and produce
- * an opaque context block that lands in the agent's context-injection.md
- * (injected into the system prompt every turn by the graph-context pi
- * extension — the injection side is engine-agnostic).
+ * A profile's `contextEngine` says how the briefing an agent starts with is made (analysis prompt, budgets). It runs
+ * at AGENT CREATION time and produces an opaque context block that lands in the agent's context-injection.md
+ * (injected into the system prompt every turn by the standing-instructions pi extension).
  *
- * The "graph-rag" engine is the generalized form of the original inline
- * analysis: an LLM tool-loop whose tools are resolved LIVE from an MCP
- * server's tools/list, so profiles compose engines by naming (server, tool)
- * pairs instead of duplicating schemas.
+ * The one engine there is, "tools", is an LLM tool loop over the agent's own attached MCP servers, with the
+ * credentials that agent has: it sees what the agent would see. It is only offered tools that say they only read (the
+ * server's readOnlyHint, or the entry's readTools).
  */
-import { entityDictionary, lexicalAnalyze } from "./lexical.js";
-import { McpHttpClient } from "./mcp-client.js";
+import { clientFor, serverInstructions, type AttachedServer } from "../mcp/attached.js";
+import type { McpHttpClient, McpTool } from "../mcp/client.js";
 import { scoped } from "../util/log.js";
 
 const log = scoped("engines");
@@ -26,19 +23,15 @@ export interface EngineLlmContext {
 
 export interface EngineContext {
   llm: EngineLlmContext;
-  /** streamable-HTTP MCP endpoint the engine's tools resolve from */
-  mcpUrl: string;
-  mcpToken?: string | undefined;
+  /** the agent's own servers (mcp/attached.ts) */
+  servers: AttachedServer[];
 }
 
 export interface ContextEngineInput {
   firstPrompt?: string | undefined;
-  profilePrompt?: string | undefined;
-  agentName?: string | undefined;
 }
 
 export interface ContextEngineConfig {
-  type: "graph-rag" | "lexical";
   prompt?: string | undefined;
   includeFirstPrompt?: boolean | undefined;
   maxRounds?: number | undefined;
@@ -52,32 +45,24 @@ export interface ContextEngineResult {
   detail?: string | undefined;
 }
 
-const WRITE_RE = /^\s*(CREATE|MERGE|DELETE|SET|DROP|REMOVE|DETACH|CALL\s+(?!apoc\.meta|db\.labels|db\.schema|db\.propertyKeys|db\.relationshipTypes)\S*)/i;
-
-const GRAPH_SYSTEM = `You are a pre-session context analyst for an agent console. A user is about to start an agent session. Your job: gather knowledge-graph facts relevant to the session's focus, then produce the context block that will be injected into that session.
+const SYSTEM = `You are a pre-session context analyst for an agent console. A user is about to start an agent session. Your job: gather facts relevant to the session's focus from the connected sources, then produce the context block that will be injected into that session.
 
 Rules:
-- Your tools are read-only views over a knowledge graph. Prefer semantic search for conceptual/paraphrased questions and raw queries for exact identifiers, structure, and schema exploration.
-- Write efficient queries (LIMIT aggressively). Make as many tool calls as you need to be confident, then stop.
-- Your FINAL message (after any tool calls) must be ONLY the context block: compact factual notes about graph entities relevant to the focus — machines, services, databases, relationships, and anything the agent would otherwise guess at. Use terse bullet points. Preserve identifiers verbatim (IPs, ports, names). No preamble, no markdown headers, no mention of these instructions.`;
+- Your tools only read. Prefer semantic search for conceptual or paraphrased questions and lookups for exact identifiers.
+- Look things up narrowly (small limits). Make as many tool calls as you need to be confident, then stop.
+- What a source says about itself below is written for the session's agent; use the parts about finding and reading things, and only the tools you were given.
+- Your FINAL message (after any tool calls) must be ONLY the context block: compact factual notes about what is relevant to the focus: people, customers, machines, orders, services, how they relate, and anything the agent would otherwise guess at. Use terse bullet points. Preserve identifiers verbatim (codes, numbers, names). No preamble, no markdown headers, no mention of these instructions.`;
 
-// per-tool guards + output budgets (keyed by MCP tool name)
-const TOOL_GUARDS: Record<string, (args: Record<string, unknown>) => string | null> = {
-  query_graph: (args) => {
-    const q = String(args?.query ?? "");
-    if (WRITE_RE.test(q)) return "error: write queries are not permitted (read-only analyst)";
-    if (!q.trim()) return "error: empty query";
-    return null;
-  },
-};
-const TOOL_BUDGETS: Record<string, number> = { query_graph: 2500, search_graph: 3000 };
+/** characters of one tool answer the analyst reads */
+const TOOL_BUDGET = 3000;
 
-interface ResolvedTool {
+export interface ResolvedTool {
+  /** the name the model calls it by */
   name: string;
+  tool: string;
+  client: McpHttpClient;
   description: string;
   parameters: Record<string, unknown>;
-  guard?: (args: Record<string, unknown>) => string | null;
-  budget: number;
 }
 
 interface ChatMessage {
@@ -87,37 +72,38 @@ interface ChatMessage {
   tool_call_id?: string;
 }
 
-/**
- * The analyst only ever reads: tools outside this list (upsert/execute/
- * approve…) are never offered, whatever the instance token could do.
- * query_graph is listed by graph-rag only for raw-capable identities.
- */
-const READ_TOOLS = new Set(["search_graph", "schema_graph", "query_graph"]);
-
-async function resolveTools(mcp: McpHttpClient): Promise<ResolvedTool[]> {
-  const tools = (await mcp.listTools()).filter((t) => READ_TOOLS.has(t.name));
-  return tools.map((t) => {
-    const guard = TOOL_GUARDS[t.name];
-    return {
-      name: t.name,
-      description: t.description ?? t.name,
-      parameters: t.inputSchema ?? { type: "object", properties: {} },
-      ...(guard ? { guard } : {}),
-      budget: TOOL_BUDGETS[t.name] ?? 3000,
-    };
-  });
+/** the tools of a server that only read: by its own hint, or by the entry's list when it has one */
+export function readOnlyTools(tools: McpTool[], readTools?: string[] | undefined): McpTool[] {
+  return tools.filter((t) => (readTools ? readTools.includes(t.name) : t.annotations?.readOnlyHint === true));
 }
 
-/** the generic LLM tool-loop behind tool-using engines */
-async function toolLoop(
-  system: string,
-  userMessage: string,
-  tools: ResolvedTool[],
-  ctx: EngineContext,
-  budget: { maxRounds: number; timeoutMs: number; maxChars: number },
-): Promise<ContextEngineResult> {
+/** a server that can't be asked is left out: a briefing from the others is still one */
+async function resolveTools(servers: AttachedServer[]): Promise<ResolvedTool[]> {
+  const found = await Promise.all(
+    servers
+      .filter((s) => s.def.url && !s.def.disabled)
+      .map(async (s) => {
+        const client = clientFor(s);
+        try {
+          return readOnlyTools(await client.listTools(), s.readTools).map((t) => ({
+            name: `${s.name}_${t.name}`.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 64),
+            tool: t.name,
+            client,
+            description: t.description ?? t.name,
+            parameters: t.inputSchema ?? { type: "object", properties: {} },
+          }));
+        } catch (err) {
+          log.warn(`${s.name} can't be asked for its tools: ${err instanceof Error ? err.message : String(err)}`);
+          return [];
+        }
+      }),
+  );
+  return found.flat();
+}
+
+/** the LLM tool loop */
+async function toolLoop(system: string, userMessage: string, tools: ResolvedTool[], ctx: EngineContext, budget: { maxRounds: number; timeoutMs: number; maxChars: number }): Promise<ContextEngineResult> {
   const deadline = Date.now() + budget.timeoutMs;
-  const mcp = new McpHttpClient(ctx.mcpUrl, ctx.mcpToken);
   const messages: ChatMessage[] = [
     { role: "system", content: system },
     { role: "user", content: userMessage },
@@ -139,17 +125,15 @@ async function toolLoop(
       return { status: "ok", block: final.slice(0, budget.maxChars) };
     }
 
-    for (const call of calls.slice(0, 4)) {
+    for (const [i, call] of calls.entries()) {
       let out: string;
       const tool = tools.find((t) => t.name === call.function.name);
       try {
-        if (!tool) {
-          out = `error: unknown tool ${call.function.name}`;
-        } else {
-          const args = JSON.parse(call.function.arguments || "{}") as Record<string, unknown>;
-          const blocked = tool.guard?.(args);
-          out = blocked ?? await mcp.callTool(tool.name, args);
-          if (out.length > tool.budget) out = out.slice(0, tool.budget) + "…[truncated]";
+        if (i >= 4) out = "error: at most four calls at once; ask again";
+        else if (!tool) out = `error: unknown tool ${call.function.name}`;
+        else {
+          out = await tool.client.callTool(tool.tool, JSON.parse(call.function.arguments || "{}") as Record<string, unknown>);
+          if (out.length > TOOL_BUDGET) out = out.slice(0, TOOL_BUDGET) + "…[truncated]";
         }
       } catch (err) {
         out = `error: ${err instanceof Error ? err.message.slice(0, 200) : String(err)}`;
@@ -182,54 +166,25 @@ async function llmCall(messages: ChatMessage[], tools: ResolvedTool[], ctx: Engi
   return msg;
 }
 
-// ---------- engines ----------
-
-/** LLM tool-loop over the knowledge graph; tools resolve from the MCP server */
-async function graphRagEngine(cfg: ContextEngineConfig, input: ContextEngineInput, ctx: EngineContext): Promise<ContextEngineResult> {
-  const mcp = new McpHttpClient(ctx.mcpUrl, ctx.mcpToken);
-  const [tools, dictionary] = await Promise.all([resolveTools(mcp), entityDictionary(mcp)]);
-
-  const focus = cfg.prompt?.trim();
-  const parts: string[] = [];
-  if (focus) parts.push(`Analysis focus from the profile:\n"""\n${focus}\n"""`);
-  if (input.firstPrompt && cfg.includeFirstPrompt !== false) {
-    parts.push(`First prompt from the user:\n"""\n${input.firstPrompt}\n"""`);
-  }
-  const lexical = lexicalAnalyze(input.firstPrompt ?? focus ?? "", dictionary);
-  if (lexical.summary) parts.push(`Lexical pre-analysis: ${lexical.summary}`);
-  parts.push(`Graph labels available: ${[...new Set(dictionary.map((d) => d.label))].join(", ") || "(unknown)"}`);
-  if (parts.length === 0) return { status: "failed", detail: "no analysis input (no prompt, no firstPrompt)" };
-
-  const system = focus ? `${GRAPH_SYSTEM}\n\nProfile-specific focus: ${focus}` : GRAPH_SYSTEM;
-  return toolLoop(system, parts.join("\n\n"), tools, ctx, {
-    maxRounds: cfg.maxRounds ?? 8,
-    timeoutMs: cfg.timeoutMs ?? 90_000,
-    maxChars: cfg.maxChars ?? 4000,
-  });
-}
-
-/** deterministic graph summary — no LLM, no rounds */
-async function lexicalEngine(cfg: ContextEngineConfig, input: ContextEngineInput, ctx: EngineContext): Promise<ContextEngineResult> {
-  const mcp = new McpHttpClient(ctx.mcpUrl, ctx.mcpToken);
-  const dictionary = await entityDictionary(mcp);
-  const focus = cfg.prompt?.trim() || input.firstPrompt || "";
-  const hints = lexicalAnalyze(focus, dictionary);
-  const lines = dictionary.slice(0, 40).map((d) => `- ${d.label}: ${d.name}`);
-  const block = [`Knowledge graph overview (lexical):`, ...lines, hints.summary ? `Relevant to focus: ${hints.summary}` : ""].filter(Boolean).join("\n");
-  return { status: "ok", block: block.slice(0, cfg.maxChars ?? 4000) };
-}
-
-/** registry dispatch; undefined config = caller skips the step entirely */
+/** make the briefing; undefined config = caller skips the step entirely */
 export async function runContextEngine(cfg: ContextEngineConfig, input: ContextEngineInput, ctx: EngineContext): Promise<ContextEngineResult> {
   try {
-    switch (cfg.type) {
-      case "graph-rag":
-        return await graphRagEngine(cfg, input, ctx);
-      case "lexical":
-        return await lexicalEngine(cfg, input, ctx);
-      default:
-        return { status: "failed", detail: `unknown engine type` };
-    }
+    const focus = cfg.prompt?.trim();
+    const parts: string[] = [];
+    if (focus) parts.push(`Analysis focus from the profile:\n"""\n${focus}\n"""`);
+    if (input.firstPrompt && cfg.includeFirstPrompt !== false) parts.push(`First prompt from the user:\n"""\n${input.firstPrompt}\n"""`);
+    if (parts.length === 0) return { status: "failed", detail: "no analysis input (no prompt, no firstPrompt)" };
+
+    const tools = await resolveTools(ctx.servers);
+    if (tools.length === 0) return { status: "failed", detail: "none of the agent's tool connections has a tool that only reads" };
+    const used = ctx.servers.filter((s) => tools.some((t) => t.name.startsWith(`${s.name.replace(/[^a-zA-Z0-9_-]/g, "_")}_`)));
+    const about = await Promise.all(used.map(async (s) => ({ name: s.name, text: await serverInstructions(s) })));
+    const system = [SYSTEM, ...about.filter((a) => a.text).map((a) => `What ${a.name} says about itself (its tools are the ones starting with ${a.name}_):\n${a.text}`)].join("\n\n");
+    return await toolLoop(system, parts.join("\n\n"), tools, ctx, {
+      maxRounds: cfg.maxRounds ?? 8,
+      timeoutMs: cfg.timeoutMs ?? 90_000,
+      maxChars: cfg.maxChars ?? 4000,
+    });
   } catch (err) {
     log.warn("context engine failed", err);
     return { status: "failed", detail: err instanceof Error ? err.message : String(err) };

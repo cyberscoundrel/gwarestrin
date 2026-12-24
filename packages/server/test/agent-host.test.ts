@@ -6,7 +6,7 @@ import Fastify from "fastify";
 import { afterEach, describe, expect, it } from "vitest";
 import { badAuthorization, hostedMcpConfig, hostedSecrets, readHostSpec } from "../src/agents/host-spec.js";
 import { AgentManager } from "../src/agents/manager.js";
-import { dirsFor, piEnvFor, STANDING_INSTRUCTIONS_FILE } from "../src/agents/scaffold.js";
+import { dirsFor, mcpSecretsFor, piEnvFor, STANDING_INSTRUCTIONS_FILE } from "../src/agents/scaffold.js";
 import { AgentStore } from "../src/agents/store.js";
 import { isModelOutage, reasonOf } from "../src/agents/turns.js";
 import type { ServerConfig } from "../src/config.js";
@@ -140,9 +140,9 @@ describe("agent host: an agent's setup", () => {
     expect(mcp).not.toContain(SECRET);
     expect(JSON.parse(mcp)).toEqual({ mcpServers: { ledger: { url: "http://ledger:9000/mcp", headers: { "X-Kind": "report" }, auth: "bearer", bearerTokenEnv: "HOSTED_MCP_LEDGER_TOKEN" } }, settings: { scriptMode: false } });
     expect((await stat(path.join(dirs.root, "host-spec.json"))).mode & 0o777).toBe(0o600);
-    const env = piEnvFor(dirs, registry, record);
+    const env = piEnvFor(dirs, registry, record, mcpSecretsFor(dirs, record));
     expect(env.HOSTED_MCP_LEDGER_TOKEN).toBe(SECRET);
-    expect(env.GWARESTRIN_GRAPH_TOKEN).toBeUndefined();
+    expect(Object.keys(env).filter((k) => /MCP/.test(k))).toEqual(["HOSTED_MCP_LEDGER_TOKEN"]);
   });
   it("the caller's model is used; an unknown profile, a taken id, a bad server or an extra field is refused", async () => {
     const { call } = await host();

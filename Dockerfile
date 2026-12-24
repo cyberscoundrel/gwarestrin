@@ -27,7 +27,7 @@ COPY packages/server packages/server
 COPY packages/web packages/web
 COPY packages/pi-extensions/provider-bridge packages/pi-extensions/provider-bridge
 COPY packages/pi-extensions/gondolin-vm/*.ts packages/pi-extensions/gondolin-vm/
-COPY packages/pi-extensions/graph-context packages/pi-extensions/graph-context
+COPY packages/pi-extensions/standing-instructions packages/pi-extensions/standing-instructions
 RUN npm run build
 
 # prune to production dependencies for the runtime stage
@@ -46,7 +46,7 @@ RUN apt-get update \
   && npm install -g --omit=dev @earendil-works/pi-coding-agent@0.84.2 pi-mcp-adapter@2.27.0 \
   && npm cache clean --force
 COPY packages/pi-extensions/provider-bridge/index.js /usr/local/lib/gwarestrin/pi-extensions/provider-bridge/index.js
-COPY packages/pi-extensions/graph-context/index.ts /usr/local/lib/gwarestrin/pi-extensions/graph-context/index.ts
+COPY packages/pi-extensions/standing-instructions/index.ts /usr/local/lib/gwarestrin/pi-extensions/standing-instructions/index.ts
 RUN chmod -R a+rX /usr/local/lib/gwarestrin /usr/local/lib/node_modules
 ENV PI_OFFLINE=1 \
     PI_SKIP_VERSION_CHECK=1

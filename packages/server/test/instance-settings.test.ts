@@ -14,7 +14,7 @@ import { buildGeneratedProviders } from "../src/providers/generate.js";
 import { ProviderRegistry } from "../src/providers/registry.js";
 
 // one metadata document for the file: this workspace may use only the local
-// provider and only the graph tool connection, two agents at a time
+// provider and only the notes tool connection, two agents at a time
 let stateDir: string;
 let registry: ProviderRegistry;
 let mcp: McpRegistryStore;
@@ -28,7 +28,7 @@ beforeAll(async () => {
       version: 1,
       instance: { name: "alice" },
       values: { ops: { token: "ops-secret", url: "http://provisioner:8081" } },
-      settings: { maxAgents: 2, mcp: ["graph-rag"], providers: ["local"] },
+      settings: { maxAgents: 2, mcp: ["notes"], providers: ["local"] },
     }),
   );
   startInstanceMetadata({ metadataPath: md, stateDir });
@@ -48,7 +48,7 @@ beforeAll(async () => {
   await registry.load(providersFile);
   mcp = new McpRegistryStore(stateDir);
   await mcp.load();
-  await mcp.put("graph-rag", { url: "http://graph-rag:8000/mcp" });
+  await mcp.put("notes", { url: "http://notes:8000/mcp" });
   await mcp.put("mssql", { url: "http://dab:5000/mcp" });
 });
 
@@ -58,7 +58,7 @@ const agent = (over: Partial<AgentRecord> = {}): AgentRecord => ({
   createdAt: "",
   status: "stopped",
   model: { provider: "local", modelId: "qwen" },
-  mcpServers: ["graph-rag", "mssql"],
+  mcpServers: ["notes", "mssql"],
   gondolin: { allowedHosts: [], secrets: {} },
   ...over,
 });
@@ -66,8 +66,8 @@ const agent = (over: Partial<AgentRecord> = {}): AgentRecord => ({
 describe("instance settings", () => {
   it("are read from the metadata", () => {
     expect(getInstanceMetadata()?.settings?.maxAgents).toBe(2);
-    expect(instanceSettings()).toEqual({ maxAgents: 2, mcp: ["graph-rag"], providers: ["local"] });
-    expect(mcpAllowed("graph-rag")).toBe(true);
+    expect(instanceSettings()).toEqual({ maxAgents: 2, mcp: ["notes"], providers: ["local"] });
+    expect(mcpAllowed("notes")).toBe(true);
     expect(mcpAllowed("mssql")).toBe(false);
     expect(providerAllowed("cloud")).toBe(false);
   });
@@ -75,7 +75,7 @@ describe("instance settings", () => {
   it("agents get only allowed tool connections and providers, and no keys for the others", async () => {
     const dirs = await scaffoldAgent(stateDir, agent(), registry, stateDir, mcp);
     const servers = Object.keys(JSON.parse(await readFile(path.join(dirs.workspace, ".mcp.json"), "utf8")).mcpServers);
-    expect(servers).toEqual(["graph-rag"]);
+    expect(servers).toEqual(["notes"]);
     const gen = buildGeneratedProviders(registry);
     expect(Object.keys(gen.providers)).toEqual(["local"]);
     expect(gen.defaultProvider).toBe("local");
@@ -91,7 +91,7 @@ describe("instance settings", () => {
     await expect(manager.createAgent({ name: "x", model: { provider: "cloud", modelId: "big" }, gondolin: { enabled: false } })).rejects.toThrow(/isn't allowed/);
     const fallback = await manager.createAgent({ name: "y", gondolin: { enabled: false } });
     expect(fallback.model?.provider).toBe("local");
-    expect(fallback.mcpServers).toEqual(["graph-rag"]);
+    expect(fallback.mcpServers).toEqual(["notes"]);
     // as if the workspace's allowed providers changed after the agent was made
     store.get(fallback.id)!.model = { provider: "cloud", modelId: "big" };
     await expect(manager.start(fallback.id)).rejects.toThrow(/isn't allowed in this workspace/);

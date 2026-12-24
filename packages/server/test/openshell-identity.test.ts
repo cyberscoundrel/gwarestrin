@@ -7,7 +7,7 @@ import { openShellIdentity } from "../src/runtime/openshell-identity.js";
 const md = (openshell?: Record<string, unknown>): InstanceMetadata => ({
   version: 1,
   instance: { name: "alice" },
-  values: { graph: { token: "g" }, ...(openshell ? { openshell } : {}) },
+  values: { mail: { token: "g" }, ...(openshell ? { openshell } : {}) },
 });
 
 describe("openShellIdentity", () => {

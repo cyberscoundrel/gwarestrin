@@ -1,34 +1,43 @@
 /**
- * Minimal MCP streamable-HTTP client — just enough for the analysis agent's
- * single read tool. Handles: initialize (+ optional Mcp-Session-Id header),
- * notifications/initialized, tools/call.
+ * Minimal MCP streamable-HTTP client: just enough to read a server's own
+ * instructions and for the briefing's reads. Handles: initialize (+ optional
+ * Mcp-Session-Id header), notifications/initialized, tools/list, tools/call.
  *
  * Streamable-HTTP servers answer SSE-framed responses on a stream that may
  * stay open — never await full body completion; parse messages incrementally
  * and resolve on the first payload matching the request id.
  */
+export interface McpTool {
+  name: string;
+  description?: string;
+  inputSchema?: Record<string, unknown>;
+  annotations?: { readOnlyHint?: boolean };
+}
+
 export class McpHttpClient {
   private sessionId: string | null = null;
+  private serverText: string | undefined;
   private nextId = 1;
   private initialized = false;
 
   constructor(
     private url: string,
-    private bearerToken?: string | undefined,
+    private opts: { bearer?: string | undefined; headers?: Record<string, string> | undefined; timeoutMs?: number | undefined } = {},
   ) {}
 
   private async post(body: Record<string, unknown>, expectMessage = true): Promise<Record<string, unknown> | null> {
     const headers: Record<string, string> = {
+      ...this.opts.headers,
       "content-type": "application/json",
       accept: "application/json, text/event-stream",
     };
-    if (this.bearerToken) headers.authorization = `Bearer ${this.bearerToken}`;
+    if (this.opts.bearer) headers.authorization = `Bearer ${this.opts.bearer}`;
     if (this.sessionId) headers["mcp-session-id"] = this.sessionId;
     const res = await fetch(this.url, {
       method: "POST",
       headers,
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(30_000),
+      signal: AbortSignal.timeout(this.opts.timeoutMs ?? 30_000),
     });
     const sid = res.headers.get("mcp-session-id");
     if (sid) this.sessionId = sid;
@@ -88,15 +97,23 @@ export class McpHttpClient {
       params: {
         protocolVersion: "2025-06-18",
         capabilities: {},
-        clientInfo: { name: "gwarestrin-analyzer", version: "0.1.0" },
+        clientInfo: { name: "gwarestrin", version: "0.1.0" },
       },
     });
     if (!res || "error" in res) throw new Error(`initialize failed: ${JSON.stringify(res)}`);
+    const text = (res as { result?: { instructions?: unknown } }).result?.instructions;
+    this.serverText = typeof text === "string" ? text : undefined;
     await this.post({ jsonrpc: "2.0", method: "notifications/initialized" }, false);
     this.initialized = true;
   }
 
-  async listTools(): Promise<Array<{ name: string; description?: string; inputSchema?: Record<string, unknown> }>> {
+  /** what the server says about using it, if anything */
+  async instructions(): Promise<string | undefined> {
+    if (!this.initialized) await this.initialize();
+    return this.serverText;
+  }
+
+  async listTools(): Promise<McpTool[]> {
     if (!this.initialized) await this.initialize();
     const res = await this.post({
       jsonrpc: "2.0",
@@ -105,8 +122,7 @@ export class McpHttpClient {
       params: {},
     });
     if (!res || "error" in res) throw new Error(`tools/list failed: ${JSON.stringify(res).slice(0, 200)}`);
-    const tools = (res as { result?: { tools?: Array<{ name: string; description?: string; inputSchema?: Record<string, unknown> }> } }).result?.tools ?? [];
-    return tools;
+    return (res as { result?: { tools?: McpTool[] } }).result?.tools ?? [];
   }
 
   async callTool(name: string, args: Record<string, unknown>): Promise<string> {

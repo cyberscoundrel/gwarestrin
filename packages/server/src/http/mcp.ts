@@ -1,15 +1,27 @@
 import type { FastifyInstance } from "fastify";
+import { getInstanceMetadata, substituteInstanceValue } from "../instance/metadata.js";
 import { mcpAllowed } from "../instance/settings.js";
 import { mcpServerDefSchema, type McpServerDef } from "@gwarestrin/shared";
 import { Value } from "typebox/value";
 import type { McpRegistryStore } from "../mcp/registry-store.js";
+
+/** each server's own page for people, its ${...} filled in; one that can't be filled in, or isn't a web address, is left out */
+export function pagesOf(servers: Record<string, McpServerDef>): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [name, def] of Object.entries(servers)) {
+    if (!def.page) continue;
+    const { value, ok } = substituteInstanceValue(def.page, getInstanceMetadata());
+    if (ok && /^(https?:\/\/|\/(?!\/))/.test(value)) out[name] = value;
+  }
+  return out;
+}
 
 const nameRe = /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$/;
 
 export async function registerMcpRoutes(app: FastifyInstance, registry: McpRegistryStore): Promise<void> {
   // only the tool connections this workspace allows (instance settings)
   const allowedList = () => Object.fromEntries(Object.entries(registry.list()).filter(([name]) => mcpAllowed(name)));
-  app.get("/api/mcp", async () => ({ servers: allowedList() }));
+  app.get("/api/mcp", async () => ({ servers: allowedList(), pages: pagesOf(allowedList()) }));
 
   // liveness probe per registry server: any HTTP response (even 4xx) means
   // the endpoint is up; network/timeout errors mean it is not. stdio servers

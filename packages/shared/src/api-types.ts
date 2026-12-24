@@ -63,7 +63,7 @@ export interface CreateAgentInput {
   mcpServers?: string[];
   gondolin?: Partial<GondolinConfig>;
   /**
-   * chat-first creation: run pre-session graph analysis on this prompt,
+   * chat-first creation: run the profile's briefing on this prompt,
    * inject the result as standing context, start the agent, and let the UI
    * send it as the agent's first message
    */
@@ -89,8 +89,8 @@ export interface ProfileDefaults {
 }
 
 export interface ProfileContextEngine {
-  /** "graph-rag": LLM tool-loop over the knowledge-graph MCP; "lexical": deterministic graph summary */
-  type: "graph-rag" | "lexical";
+  /** "tools": an LLM looks things up with the agent's own tool connections (tools that only read) */
+  type: "tools";
   /** profile-authored analysis prompt; runs even without a user firstPrompt */
   prompt?: string | undefined;
   /** fold the user's firstPrompt into the analysis input (default: true when present) */
@@ -112,21 +112,9 @@ export interface ProfileRecord {
   contextEngine?: ProfileContextEngine | undefined;
   /** mount the instance-shared /tools directory into agent VMs (default true) */
   sharedTools?: boolean | undefined;
-  /**
-   * knowledge-graph positions agents under this profile work at (position
-   * ids). Empty/omitted = where the instance's user stands. Positions outside
-   * the user's reach are ignored by the graph (see docs/DATA-SCOPING.md).
-   */
-  positions?: string[] | undefined;
+
   /** what agents under this profile are for and how to work: added to their standing instructions */
   instructions?: string | undefined;
-  /**
-   * this profile configures the graph worker (the background job that links
-   * statements to the things they're about): its model (a model name graph-rag
-   * reaches through litellm) and, from `instructions`, its guidance. One
-   * profile at most, on the organization's admin instance.
-   */
-  graphWorker?: GraphWorkerSettings | undefined;
 }
 
 export interface UpsertProfileInput {
@@ -136,32 +124,5 @@ export interface UpsertProfileInput {
   mcpServers: string[] | "all";
   contextEngine?: ProfileContextEngine | undefined;
   sharedTools?: boolean | undefined;
-  positions?: string[] | undefined;
   instructions?: string | undefined;
-  /** null clears it */
-  graphWorker?: GraphWorkerSettings | null | undefined;
-}
-
-
-/**
- * The Graph worker profile's graph-work settings: the one-call linking model
- * (a model graph-rag reaches through litellm), and a labeled model per level
- * of work (1 a quick check, 2 an investigation, 3 a broad or structural
- * matter). A level without one uses the profile's own model.
- */
-export interface GraphWorkerSettings {
-  model: string;
-  levelModels?: Record<string, { provider: string; modelId: string }> | undefined;
-  /**
-   * At most this many threads of a level at once. Levels on the same model
-   * share the lowest of their limits: a model on the organization's own
-   * hardware serves a few requests at a time, and more queue until they time
-   * out. No limit = only the pool's size.
-   */
-  levelLimits?: Record<string, number> | undefined;
-  /**
-   * The connecting pass (December): after filing has gone quiet, one agent visit per note filed since the last
-   * pass, adding connections only. On unless switched off; at most once per everyMinutes (default 60).
-   */
-  connectPass?: { enabled: boolean; everyMinutes?: number | undefined } | undefined;
 }
