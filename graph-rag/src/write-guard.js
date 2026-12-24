@@ -14,7 +14,8 @@
  * read, because a thread can go on in another process with its old reads still in its conversation. When nothing can say
  * what was read, every name and number that is not the note's own is refused.
  *
- * Its limit: it matches values, not meaning. A paraphrase, or a date written another way, passes.
+ * Its limit: it matches values, not meaning. A paraphrase, or a date written another way, passes. So the worker's report,
+ * its only free text to the caller, is kept back whenever it was shown anything they can't see (readAbove).
  *
  * The thresholds are the builder's choices.
  */
@@ -211,6 +212,8 @@ async function addNodes(env, ctx, m, text, names = []) {
     for (const v of [r.label, r._kind === "thing" ? r.name : null, ...(r._alias_norms ?? [])]) addValue(it, v, { name: true });
     for (const k of r._keys ?? []) addValue(it, parseKey(k)?.row_key ?? null);
     for (const v of [r.heading, r._doc_title, r._kind === "thing" ? null : r.name, r.text_identity, r._text_full, r._text_now]) if (v) addProse(it, v);
+    // a hidden note's title is a name for it, even in ordinary words ("Mill replacement")
+    if (r._kind !== "thing") for (const v of [r.heading, r._doc_title ?? r.name]) if (v && words(v).length <= PHRASE_WORDS_MAX) addValue(it, v);
     put(m, it, r._kind === "thing" ? [r._home, ...(r._homes ?? [])] : [r._home], r._written_by ?? null);
     // a key held for the readers of its table only
     for (const k of r._held_keys ?? []) {
@@ -258,17 +261,6 @@ export function watchWorkerReads(server, identity, contextOf) {
 
 /** ---- the check ---- */
 
-/** words that count candidates, tell them apart, or say what a system holds (or doesn't) of them; "the record" alone is the note */
-const HINTS = [
-  /\b(two|three|four|five|several|multiple|both|more than one|another|duplicates?|\d+) (?:\p{L}+ ){0,2}(records?|entries|rows|people|persons?|employees?|ones|of them|with|named|called|by that name)\b/iu,
-  /\b(there (are|is)|we have|i (see|find|found)) (two|three|four|five|several|multiple|more than one|another)\b/i,
-  /\bwhich (one )?of (the|these|those|them)\b/i,
-  /\bthe (active|inactive|former|terminated|retired|other|older|newer|one (who|that|with|currently))\b/i,
-  /\b(inactive|terminated|no longer (active|employed|with))\b/i,
-  /\bour (?:\p{L}+ ){0,2}(records?|systems?|books|database|tables?|files?|roster|payroll|directory)\b/iu,
-  /\bthe (?:\p{L}+ ){0,2}(records|systems?|books|database|tables?|roster|payroll|directory)\b/iu,
-];
-
 const ownWords = (own) => ({ text: ` ${norm(own)} `, words: new Set(words(own)), d: new Set([...numbersIn(own), ...moneyIn(own), ...datesIn(own)]), raw: String(own).toLowerCase() });
 
 /** what of `text` matches the hidden items and is in neither the note's own words nor what the writer sees: [{ kind, value }] */
@@ -293,23 +285,6 @@ export function matches(text, own, hidden, seen, seenAlone = () => false) {
     for (const d of it.d ?? []) if (td.has(d) && !o.d.has(d) && !vis.d.has(d) && !seenAlone(d)) hit(/-/.test(d) ? "date" : "number", d);
   }
   return [...out.values()];
-}
-
-/**
- * The hint a value can't show: the question counts or tells apart candidates for a name of the note, or says what a system
- * holds of it ("not yet set in the employee system"), the worker saw a hidden record by that name, and the writer sees
- * fewer than two. A hint in the note's own words is the writer's.
- */
-export function hintIn(text, own, hidden, seen) {
-  const said = HINTS.map((re) => re.exec(text)?.[0]).filter((h) => h && !String(own).toLowerCase().includes(h.toLowerCase()));
-  if (!said.length) return null;
-  const o = ownWords(own).words;
-  const about = words(text).map((w) => (o.has(w) ? w : w.replace(/s$/, ""))).filter((w) => o.has(w) && w.length >= WORD_MIN && !COMMON.has(w));
-  for (const w of new Set(about)) {
-    const by = (items) => items.filter((it) => (it.n ?? []).includes(w)).length;
-    if (by(hidden) && by(seen) < 2) return { kind: "hint", value: w };
-  }
-  return null;
 }
 
 /** the note's own words: its sections, and its title when those who read the text see it too */
@@ -350,10 +325,10 @@ function notOwn(text, own) {
 
 /**
  * What of a worker's text one of its readers can't see: [{ kind, value }], empty when it may be written. `own`: more
- * words those readers have already (an earlier note's text as it was). `hints`: also what tells hidden records apart.
+ * words those readers have already (an earlier note's text as it was).
  * Throws when the check can't run: nothing is written unchecked.
  */
-export async function hiddenIn(env, ctx, text, { readers = readersOf(ctx), own = "", hints = false } = {}) {
+export async function hiddenIn(env, ctx, text, { readers = readersOf(ctx), own = "" } = {}) {
   if (!guarded(env, ctx, readers) || !String(text ?? "").trim()) return [];
   const mine = `${await ownText(env, ctx, readers)}\n${own}`;
   const m = await memoryOf(env, ctx);
@@ -366,10 +341,19 @@ export async function hiddenIn(env, ctx, text, { readers = readersOf(ctx), own =
     for (const it of items) (readerSees(env.positions, reader, it) ? seen : hidden).push(it);
     const hits = matches(text, mine, hidden, seen);
     const known = hits.length ? await readerKnows(env, reader, hits.filter((f) => /^[\p{L}\p{N} ]+$/u.test(f.value)).map((f) => f.value)) : new Set();
-    const hint = hints ? hintIn(text, mine, hidden, seen) : null;
-    for (const f of [...hits.filter((x) => !known.has(x.value)), ...(hint ? [hint] : [])]) found.set(`${f.kind}|${f.value}`, f);
+    for (const f of hits.filter((x) => !known.has(x.value))) found.set(`${f.kind}|${f.value}`, f);
   }
   return [...found.values()];
+}
+
+/**
+ * Was the worker shown anything one of these readers can't see? Its free words to them (the report) are kept back then:
+ * the match above knows values, not meaning, and a report says what the worker found.
+ */
+export async function readAbove(env, ctx, readers = readersOf(ctx)) {
+  if (!guarded(env, ctx, readers)) return false;
+  const m = await memoryOf(env, ctx);
+  return m.lost || [...m.items.values()].some((it) => readers.some((reader) => !readerSees(env.positions, reader, it)));
 }
 
 const counted = (found) => Object.entries(found.reduce((n, f) => ({ ...n, [f.kind]: (n[f.kind] ?? 0) + 1 }), {})).map(([k, n]) => `${n} ${k}${n > 1 ? "s" : ""}`).join(", ");

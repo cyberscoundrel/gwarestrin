@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { findText } from "../src/filing.js";
 import { parsePositionMap } from "../src/positions.js";
-import { guardText, hiddenIn, hintIn, matches, openMemory, watchWorkerReads } from "../src/write-guard.js";
+import { guardText, matches, openMemory, readAbove, watchWorkerReads } from "../src/write-guard.js";
 
 const map = parsePositionMap(JSON.parse(readFileSync(new URL("./fixtures/positions.json", import.meta.url), "utf8")));
 const NOTE = "Diep is back on CNC 5 from Monday. Her lifting limit is cleared.";
@@ -92,15 +92,25 @@ test("the earlier text of a note being changed counts as its own words", async (
   await h.write("Diep Nguyen is off CNC 5.", { own: "Diep Nguyen is on CNC 5." });
 });
 
-test("the closing words: a hint that tells hidden records apart keeps them back; a plain sentence passes", async () => {
+test("the closing words are kept back once the worker was shown anything the note's readers can't see, whatever they say", async () => {
   const h = await setup();
+  assert.equal(await readAbove(h.env, h.ctx), false, "nothing read yet");
   await h.readPeople();
-  const said = async (t) => (await hiddenIn(h.env, h.ctx, t, { hints: true })).length;
-  assert.ok(await said("I couldn't tell which Diep it is: there are two people called Diep."));
-  assert.ok(await said("Diep's pay rate is not yet set in the employee system."));
-  assert.equal(await said("I couldn't tell who Diep is from the note."), 0);
-  const seen = [{ p: ["hyster forklift"], n: ["hyster"] }];
-  assert.equal(hintIn("We have two forklifts on record, a Hyster and a Toyota. Which one?", "the forklift has a fraying chain", [{ n: ["diep"] }], seen), null);
+  assert.equal(await readAbove(h.env, h.ctx), true);
+  const lost = await setup({ opened: false });
+  assert.equal(await readAbove(lost.env, lost.ctx), true, "nothing says what it read");
+  const top = await setup({ position: "org", home: "org" });
+  await top.readPeople();
+  assert.equal(await readAbove(top.env, top.ctx), false, "at the top there is nothing above");
+});
+
+test("a hidden note's title in ordinary words is a name for it", async () => {
+  const h = await setup({ nodes: [{ rid: "#71:8", _kind: "section", _home: "org", _doc_id: "doc-8", _doc_title: "Mill replacement plan", text_identity: "We buy another one." }] });
+  const tools = {};
+  watchWorkerReads({ tool: (name, ...rest) => (tools[name] = rest.at(-1)) }, identity, async () => ({ env: h.env, ctx: h.ctx })).tool("read_note", "d", {}, async () => ({ content: [{ type: "text", text: '{"id":"#71:8"}' }] }));
+  await tools.read_note({});
+  await assert.rejects(h.write("bears on the mill replacement plan"), /Not written/);
+  await h.write("bears on the mill");
 });
 
 test("what matching can't catch, on record: a paraphrase", async () => {

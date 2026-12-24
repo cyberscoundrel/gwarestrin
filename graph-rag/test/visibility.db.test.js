@@ -99,8 +99,8 @@ t("after reading a higher note, the worker's links stand where their ends are, a
   assert.equal(after._home, "floor", "the note stays at its home");
 });
 
-t("the job's end: done, with what was written; words that carry a hidden value are kept from the writer", async () => {
-  await P.finishThread(jobs.mine, { status: "done", summary: "Linked it. I couldn't tell whether Quillfeather is the buyer." });
+t("the job's end: done, with what was written; the worker read above the writer, so its closing words are kept back, even without a hidden value", async () => {
+  await P.finishThread(jobs.mine, { status: "done", summary: "Linked it, and to the earlier note on replacing the mill: it is to be sold off." });
   const job = (await db.adbQuery("SELECT status, result FROM Job WHERE id = :id", { id: jobs.mine }))[0];
   assert.equal(job.status, "done");
   const { writes, report } = JSON.parse(job.result);

@@ -20,7 +20,7 @@ import { briefSource } from "./model/sources.js";
 import { ensureFilingSchema, jobContext, liveEnv } from "./filing.js";
 import { collectWrites } from "./job-writes.js";
 import { ensureSourceLogSchema, logEnv, settleProposals } from "./source-log.js";
-import { hiddenIn, openMemory } from "./write-guard.js";
+import { hiddenIn, openMemory, readAbove } from "./write-guard.js";
 import { entriesByUser, positionMap, SCOPED } from "./scope.js";
 import { describeEntry } from "./data-entry.js";
 import { sectionText } from "./connections.js";
@@ -393,15 +393,15 @@ const MAX_OUTAGE_DEFERRALS = 6;
 
 /**
  * What a filing job made, kept on the job: its writes over all its tries (job-writes.js), and the worker's own closing
- * words, only when nobody who reads the note would learn from them what they can't see (write-guard.js). When the words
+ * words, only when it was shown nothing the note's readers can't see (write-guard.js readAbove). When the words
  * can't be checked they aren't kept for the caller; the admin still has them (the job's summary).
  */
 async function jobResult(jobId, summary) {
   const env = await liveEnv();
   const ctx = await jobContext({ role: { job: jobId } });
   const said = String(summary ?? "").trim().slice(0, 2000);
-  const hidden = ctx && said ? await hiddenIn(env, ctx, said, { hints: true }).catch(() => [{}]) : [{}];
-  return { writes: await collectWrites(jobId), report: said && !hidden.length ? said : null };
+  const keep = ctx && said ? await readAbove(env, ctx).then(async (above) => !above && !(await hiddenIn(env, ctx, said)).length).catch(() => false) : false;
+  return { writes: await collectWrites(jobId), report: keep ? said : null };
 }
 
 /**
