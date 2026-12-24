@@ -22,6 +22,7 @@ import { addDependency, readDependencies, relateInstance } from "./instances.js"
 import { connectionHome, discoveryBrief, discoveryPartBrief, loadHistory, newTables, readHistory } from "./discovery.js";
 import { homeChoices, treeReport } from "./model/classes.js";
 import { exploreJobs, exploreNote, runState, setExploreStatus, setRunStatus, startTreeRun, treeList } from "./exploration.js";
+import { liveRunner } from "./runner.js";
 import { addSubclass, analysisState, mergeClasses, moveClass, moveInstance, renameClass, setAnalysisStatus, signalsText, startAnalysisRun } from "./analysis.js";
 
 const text = (v) => ({ content: [{ type: "text", text: JSON.stringify(v) }] });
@@ -337,6 +338,11 @@ const admin = (req, res) => {
 };
 
 export function registerClassRoutes(app) {
+  /** what the runner is at now */
+  const hereNow = () => {
+    const { discovering, exploring, analyzing } = liveRunner().state();
+    return { discovering, exploring, analyzing };
+  };
   /** the tree a caller sees */
   app.get("/api/classes", (req, res) => {
     const identity = reader(req, res);
@@ -371,8 +377,10 @@ export function registerClassRoutes(app) {
     const identity = admin(req, res);
     if (!identity) return;
     const b = req.body ?? {};
-    // December: the people's outline (may be empty) and the one discovery agent's brief; the app's pool runs it
+    // December: the people's outline (may be empty); one discovery agent builds the tree (runner.js), then exploration.
+    // With no agent host the run is only recorded, and its brief answered for the caller to run (the evals)
     if (typeof b.outline === "string") {
+      if (liveRunner().on()) return void liveRunner().startDiscovery(identity.user, b.outline).then((r) => res.status(r.status).json(r.body), (e) => httpError(res, e));
       void startTreeRun(identity.user, b.outline).then((r) => res.json(r), (e) => httpError(res, e));
       return;
     }
@@ -390,40 +398,43 @@ export function registerClassRoutes(app) {
   app.get("/api/classes/discovery", (req, res) => {
     if (!admin(req, res)) return;
     const run = typeof req.query.run === "string" && req.query.run ? req.query.run : null;
-    void runState(run).then((r) => res.json(r), (e) => httpError(res, e));
+    void runState(run).then((r) => res.json({ ...r, here: hereNow() }), (e) => httpError(res, e));
   });
-  /** December: the app reports the discovery agent's status { status: running | done | failed, summary? } */
+  /** December: who runs a run itself (an eval) reports the discovery agent's status { status: running | done | failed, summary? } */
   app.post("/api/classes/discovery/:run/status", (req, res) => {
     if (!admin(req, res)) return;
     void setRunStatus(String(req.params.run), req.body ?? {}).then((r) => res.json(r), (e) => httpError(res, e));
   });
-  /** December: the exploration jobs of a run (one per class, made once), each with its brief; those not done */
+  /** December: explore a run's classes, those not done or the ones named. With no agent host: the jobs with their briefs */
   app.post("/api/classes/discovery/:run/explore", (req, res) => {
     if (!admin(req, res)) return;
     const only = Array.isArray(req.body?.classes) ? req.body.classes.filter((x) => typeof x === "string").slice(0, 200) : null;
+    if (liveRunner().on()) return void liveRunner().startExploration(String(req.params.run), only).then((r) => res.status(r.status).json(r.body), (e) => httpError(res, e));
     void exploreJobs(String(req.params.run), { only }).then((r) => res.json(r), (e) => httpError(res, e));
   });
-  /** December: the app reports one class's exploration { status, summary? } */
+  /** December: who runs a run itself reports one class's exploration { status, summary? } */
   app.post("/api/classes/discovery/:run/explore/:cls", (req, res) => {
     if (!admin(req, res)) return;
     void setExploreStatus(String(req.params.run), String(req.params.cls), req.body ?? {}).then((r) => res.json(r), (e) => httpError(res, e));
   });
   /**
    * December: start a class analysis run { run, empty, filed, brief? }. With no filed note the run is done at once and
-   * says why (empty: true, no brief); otherwise the app's pool runs the analysis agent on the brief.
+   * says why (empty: true, no brief); otherwise one analysis agent runs on the brief (runner.js; no agent host: the
+   * brief is answered for the caller to run).
    */
   app.post("/api/classes/analysis", (req, res) => {
     const identity = admin(req, res);
     if (!identity) return;
+    if (liveRunner().on()) return void liveRunner().startAnalysis(identity.user).then((r) => res.status(r.status).json(r.body), (e) => httpError(res, e));
     void startAnalysisRun(identity.user).then((r) => res.json(r), (e) => httpError(res, e));
   });
   /** December: the latest analysis run (or ?run=), its changes (what, from, to, why) and the earlier runs */
   app.get("/api/classes/analysis", (req, res) => {
     if (!admin(req, res)) return;
     const run = typeof req.query.run === "string" && req.query.run ? req.query.run : null;
-    void analysisState(run).then((r) => res.json(r), (e) => httpError(res, e));
+    void (async () => ({ ...(await analysisState(run)), here: hereNow(), ...(liveRunner().on() ? { blocked: await liveRunner().analysisBlocker() } : {}) }))().then((r) => res.json(r), (e) => httpError(res, e));
   });
-  /** December: the app reports the analysis agent's status { status, summary? } */
+  /** December: who runs a run itself reports the analysis agent's status { status, summary? } */
   app.post("/api/classes/analysis/:run/status", (req, res) => {
     if (!admin(req, res)) return;
     void setAnalysisStatus(String(req.params.run), req.body ?? {}).then((r) => res.json(r), (e) => httpError(res, e));

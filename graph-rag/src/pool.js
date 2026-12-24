@@ -91,17 +91,18 @@ export function taskBrief({ brief, dropped = {}, dependencies = [], refile = [],
       : [`Your audience: ${brief.audience}. You see what people there see, and nothing above it.`]),
   ];
   // each section by its short id (what the tools take as section), the record id beside it
-  for (const s of brief.sections) lines.push("----------", `section ${s.section ?? s.rid}${s.section ? ` (${s.rid})` : ""}${s.heading ? `: ${s.heading}` : ""}`, String(s.text ?? "").slice(0, 4000));
+  for (const s of brief.sections) lines.push("----------", `section ${s.section ?? s.rid}${s.section ? ` (${s.rid})` : ""}${s.heading ? `: ${s.heading}` : ""}`, String(s.text ?? ""));
   lines.push("----------", `Classes (${brief.classes.length}${dropped.classes ? `; ${dropped.classes} more above your audience` : ""}): key, parents, its table, whether its rows become nodes`);
   for (const c of brief.classes) lines.push(`- ${c.key}${c.parents?.length ? ` < ${c.parents.join(", ")}` : ""}${c.record_table ? `, table ${c.record_table}${c.rows_are_nodes ? ", rows are nodes" : ", rows stay in the source"}` : ""}${c.above_writer ? ", above the writer" : ""}${c.description ? `: ${String(c.description).slice(0, 200)}` : ""}`);
-  if (!brief.classes.length) lines.push("- none yet beyond the four roots (agent, commitment, event, resource): request one when a piece needs it");
+  if (!brief.classes.length) lines.push("- none yet beyond the four roots (agent, commitment, event, resource): put a new instance under the root it is a kind of");
   lines.push(`Instances your sections relate to (${brief.instances.length}):`);
   for (const i of brief.instances) lines.push(`- ${i.rid} ${i.label ?? ""}${i.classes?.length ? ` (${i.classes.join(", ")})` : ""}${i.keys?.length ? `, ${i.keys.join(", ")}` : ""}`);
   if (!brief.instances.length) lines.push("- none yet");
   for (const d of dependencies) lines.push(`- ${d.from} depends on ${d.to}${d.note ? `: ${d.note}` : ""}`);
-  lines.push("Sources, and how each is committed to:");
-  for (const s of brief.sources) lines.push(`- ${s.system}: ${s.commits ? `takes updates ${s.tables ? `on ${s.tables.join(", ")} only` : "on any table it grants"}${s.adds?.length ? `, and new rows on ${s.adds.join(", ")} (key ${s.system}:<table>:new; the source makes the key)` : ""}; a piece for another table is Proposed` : "read-only: a clear piece for it is Proposed"}${s.description ? `. ${s.description}` : ""}`);
-  if (!brief.sources.length) lines.push("- none connected: a piece no system holds is Kept");
+  // the workers write to no data source (the user); what a source takes from people's approvals is not their business
+  lines.push("The organization's systems, which you read through graph-rag and never write to:");
+  for (const s of brief.sources) lines.push(`- ${s.system}${s.description ? `: ${s.description}` : ""}`);
+  if (!brief.sources.length) lines.push("- none connected");
   if (refile.length) {
     lines.push("Pieces to file again, now that a fitting class or source may exist (give refiles: <entry> when you file each):");
     for (const p of refile) lines.push(`- entry ${p.entry} (${p.outcome}, section ${p.section}): ${p.piece}`);
@@ -109,10 +110,11 @@ export function taskBrief({ brief, dropped = {}, dependencies = [], refile = [],
   lines.push(
     "----------",
     ...(why ? [`Why it's here: ${why}`] : []),
-    `File the record piece by piece: one filing-log entry per piece, the split is yours. Name a section by its id above (${brief.sections.map((s) => s.section ?? s.rid).join(", ")}), never by its text.`,
-    "Resolve names against the source (graph-rag_resolve_name; graph-rag_find_rows to search a table by words or column values). You never write to a data source. For each piece a source should hold: graph-rag_hold_piece, with your question; graph-rag_keep_piece when no system holds it. Relate sections to the lasting individuals they are about (graph-rag_create_instance, graph-rag_relate_section), keep a transactional row's key on the section (graph-rag_section_key), and state dependencies the record gives (graph-rag_state_dependency).",
-    "Decide low-stakes matters yourself. When no class fits a piece, or the source conflicts with the record, request it of the orchestrator (graph-rag_request) and don't file that piece. Keep requests few.",
-    "Finish with your account (graph-rag_give_account): each entry you wrote and what you did. Then a short report.",
+    // the job in one paragraph, the same as the standing instructions (instructions.js WORKER_INSTRUCTIONS) say it
+    `File this note into the graph as your instructions say. Name a section by its id above (${brief.sections.map((s) => s.section ?? s.rid).join(", ")}), never by its text.`,
+    "Connect it generously: link each section to every instance, class and earlier note it bears on (graph-rag_resolve_name and graph-rag_search_graph to find what is there, graph-rag_relate_section to link, graph-rag_create_instance for a named thing the graph lacks, graph-rag_add_class, graph-rag_search_notes and graph-rag_link_note for earlier notes), state the relationships it states or plainly implies (graph-rag_relate), and change what it makes out of date (graph-rag_update_note, graph-rag_replace_relationship).",
+    "Then the filing log: every piece of the record ends as Kept (graph-rag_keep_piece, with the instances it is about) or Held (graph-rag_hold_piece, with a question for whoever put it on record); the split into pieces is yours. You write to no data source.",
+    "Finish with your account (graph-rag_give_account): each entry you wrote and what you did. Then one short sentence.",
   );
   return lines.join("\n");
 }

@@ -199,6 +199,10 @@ services:
       GRADER_MODEL: grader
       # the graph worker's model calls a day
       WORKER_DAILY_CALLS: ${WORKER_DAILY_CALLS:-300}
+      # the instance that runs graph-rag's own agents (its agent-host API), with the service token the provisioner
+      # writes. AGENT_HOST_URL set empty in .env: graph-rag starts no agents and its queue waits.
+      AGENT_HOST_URL: ${AGENT_HOST_URL-http://gwarestrin:3000}
+      AGENT_HOST_TOKEN_FILE: /app/config/agent-host-token
       # a Jev-style decision model for the typed check per section (R4; empty key = none yet).
       # Entry text goes to the decision model's host: keep it local for real data.
       DECISION_API_KEY: ${OPENROUTER_API_KEY:-}

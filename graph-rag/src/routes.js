@@ -13,7 +13,8 @@ import { homeFilter, homeLabel, peopleView, personOf, positionMap, resolveIdenti
 import { approvePending, listPending, rejectPending } from "./write.js";
 import { confirmProposal, declineProposal, grantAccess, listGrants, proposalStatus, revokeGrant } from "./sharing.js";
 import { answerRequest, askerRequest, ASSERTIONS, confirmRequest, dismissRequest, incomingRequests, withdrawRequest } from "./requests.js";
-import { answerQuestions, claimThreads, createTask, enqueue, finishThread, JOB_ID_RE, listProposals, listQuestions, setWorker, threadAgent, worker, workerModel, workerStatus } from "./worker-pool.js";
+import { answerQuestions, claimThreads, createTask, enqueue, finishThread, JOB_ID_RE, listProposals, listQuestions, releaseThread, setWorker, threadAgent, withoutMaster, worker, workerModel, workerStatus } from "./worker-pool.js";
+import { liveRunner } from "./runner.js";
 import { decideProposal, masterStatus } from "./master-tools.js";
 import { pruneExpired, prunePreview } from "./pruning.js";
 import { canEditPolicy, policy, policyDefaults, policyMeta, savePolicy } from "./org-policy.js";
@@ -159,8 +160,10 @@ app.get("/api/worker", (req, res) => {
   const identity = resolveIdentity(req.headers.authorization);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   if (!canEditPolicy(identity, scopeOf(identity))) return res.status(403).json({ error: "only the organization's root sees the graph worker" });
-  void workerStatus().then((r) => res.json(r), (e) => httpError(res, e));
+  void workerStatus().then((r) => res.json({ ...r, runner: liveRunner().state() }), (e) => httpError(res, e));
 });
+const passSetting = (c) => (c && typeof c === "object" ? { enabled: c.enabled !== false, ...(Number.isInteger(c.everyMinutes) && c.everyMinutes >= 1 ? { everyMinutes: c.everyMinutes } : {}) } : null);
+const levelMap = (m, pick) => Object.fromEntries(Object.entries(m && typeof m === "object" ? m : {}).filter(([l]) => ["1", "2", "3"].includes(l)).map(([l, v]) => [l, pick(v)]).filter(([, v]) => v !== null));
 app.put("/api/worker", (req, res) => {
   const identity = resolveIdentity(req.headers.authorization);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
@@ -171,10 +174,15 @@ app.put("/api/worker", (req, res) => {
     model: typeof b.model === "string" ? b.model.slice(0, 300) : worker.model,
     instructions: typeof b.instructions === "string" ? b.instructions.slice(0, 4000) : worker.instructions,
     profile: typeof b.profile === "string" ? b.profile.slice(0, 120) : b.profile === null ? null : worker.profile,
+    // the profile on the agent host its agents are made under, the connecting pass, and a model and limit per level
+    profile_id: typeof b.profile_id === "string" ? b.profile_id.slice(0, 128) : b.profile_id === null ? null : (worker.profile_id ?? null),
+    connect_pass: b.connect_pass === undefined ? (worker.connect_pass ?? null) : passSetting(b.connect_pass),
+    level_models: b.level_models === undefined ? (worker.level_models ?? {}) : levelMap(b.level_models, (m) => (typeof m?.provider === "string" && typeof m?.modelId === "string" ? { provider: m.provider, modelId: m.modelId } : null)),
+    level_limits: b.level_limits === undefined ? (worker.level_limits ?? {}) : levelMap(b.level_limits, (n) => (Number.isInteger(n) && n >= 1 ? n : null)),
     pool: worker.pool,
   };
   try {
-    if (b.pool !== undefined) next.pool = poolSettings(b.pool, worker.pool);
+    if (b.pool !== undefined) next.pool = withoutMaster(poolSettings(b.pool, worker.pool));
   } catch (e) {
     return res.status(400).json({ error: e.message });
   }
@@ -198,7 +206,10 @@ app.get("/api/worker/models", (req, res) => {
     .then((j) => res.json({ models: (j.data ?? []).map((m) => m.id).filter((id) => typeof id === "string" && !/embed/i.test(id)).sort() }))
     .catch((e) => httpError(res, e));
 });
-/** the worker pool's endpoints: the admin's workspace runs the threads; root only */
+/**
+ * The worker pool's endpoints, root only. graph-rag runs its own threads (runner.js); claim, agent, release and finish
+ * stay for the tests and evals that drive threads themselves, with no agent host configured.
+ */
 const rootOnly = (req, res) => {
   const identity = resolveIdentity(req.headers.authorization);
   if (!identity) return void res.status(401).json({ error: "unauthenticated" });
@@ -217,12 +228,7 @@ app.post("/api/worker/threads/:id/agent", (req, res) => {
 app.post("/api/worker/threads/:id/release", (req, res) => {
   if (!rootOnly(req, res)) return;
   if (!JOB_ID_RE.test(String(req.params.id))) return res.status(400).json({ error: "invalid job" });
-  const now = new Date();
-  void adbCommand("UPDATE Job SET status = 'pending', lease_until = null, run_after = :ra, updated_at = :now WHERE id = :id AND kind = 'review' AND status = 'running'", "sql", {
-    ra: new Date(now.getTime() + 60_000).toISOString(),
-    now: now.toISOString(),
-    id: req.params.id,
-  }).then((r) => res.json({ released: Number(r?.[0]?.count ?? 0) === 1 }), (e) => httpError(res, e));
+  void releaseThread(req.params.id).then((r) => res.json(r), (e) => httpError(res, e));
 });
 app.post("/api/worker/threads/:id/finish", (req, res) => {
   if (!rootOnly(req, res)) return;

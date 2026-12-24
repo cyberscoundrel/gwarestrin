@@ -200,7 +200,7 @@ export async function relateInstance(args, scope, actor, opts = {}) {
     const any = (await adbQuery(`SELECT ${NODE} FROM ${ENTITY_LABEL} WHERE _kind = 'thing' AND _keys CONTAINS :k ORDER BY @rid LIMIT 1`, { k: key }))[0];
     if (any && !seesNode(scope, any)) {
       // NEEDS A RULING (a row's node above the writer): smallest choice, refuse without naming it; the source row is the writer's to read anyway
-      throw bad("key", `${key} is held where you can't see it: ask the orchestrator`);
+      throw bad("key", `${key} is held where you can't see it: hold the piece with your question, or keep it`);
     }
     node = any ? { ...any, rid: String(any.rid) } : null;
   } else if (args.name) {

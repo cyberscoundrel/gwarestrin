@@ -37,6 +37,12 @@ export const {
   DECISION_MODEL = "~typesafe/jev-latest",
   WORKER_TIMEOUT_MS = "120000",
   WORKER_DAILY_CALLS = "300",
+  // the instance that runs graph-rag's agents (agent-host.js): its base URL and the service token's file (or the token
+  // itself). No URL = graph-rag starts no agents. AGENT_GRAPH_MCP_URL: this service as those agents reach it.
+  AGENT_HOST_URL = "",
+  AGENT_HOST_TOKEN_FILE = "",
+  AGENT_HOST_TOKEN = "",
+  AGENT_GRAPH_MCP_URL = "http://graph-rag:8000/mcp",
   // policy defaults (MAX_GRANT_DAYS, DEFAULT_SHARE_DAYS, STANDING_GRANTS,
   // PEOPLE_SHARE_DIRECTLY, GRADING_ENABLED, GRADING_CONFIDENCE,
   // DERIVED_WINDOW_HOURS) are read by policy.js

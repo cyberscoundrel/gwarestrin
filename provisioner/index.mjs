@@ -274,6 +274,21 @@ function opsToken() {
 }
 const OPS_TOKEN = opsToken();
 
+// what services run their agents on the admin's workspace with (its agent-host API): one token, in that workspace's
+// metadata and in a file graph-rag reads. The service's file is written from the kept one at every start.
+const AGENT_HOST_TOKEN_FILE = `${INSTANCES_DIR}/.agent-host-token`;
+function agentHostToken() {
+  if (!existsSync(AGENT_HOST_TOKEN_FILE)) {
+    writeFileSync(AGENT_HOST_TOKEN_FILE, randomToken() + randomToken() + "\n", { mode: 0o600 });
+    chmodSync(AGENT_HOST_TOKEN_FILE, 0o600);
+    log("agent host: token issued");
+  }
+  const token = readFileSync(AGENT_HOST_TOKEN_FILE, "utf8").trim();
+  writeIfChanged(`${GRAPH_CONFIG_DIR}/agent-host-token`, token + "\n");
+  return token;
+}
+const AGENT_HOST_TOKEN = agentHostToken();
+
 // ---------- tokens + metadata + routes ----------
 
 function tierCaps(tier) {
@@ -341,6 +356,8 @@ function ensureMetadata(name, tier, { token, delegationKey }, oshValues) {
       ...(oshValues ? { openshell: oshValues } : {}),
       // admins manage the organization's workspaces (never substituted into agent config)
       ...(tier === "admin" ? { ops: { token: OPS_TOKEN, url: `http://provisioner:${OPS_PORT}` } } : {}),
+      // services run their agents on the admin's workspace, and on no other (never substituted into agent config)
+      ...(tier === "admin" ? { agentHost: { token: AGENT_HOST_TOKEN } } : {}),
     },
     // what this workspace may do (the admin's settings), enforced by its server
     settings: settingsFor(name),

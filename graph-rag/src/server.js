@@ -41,6 +41,7 @@ import { app } from "./routes.js";
 import { registerClassTools } from "./routes-classes.js";
 import { gateDiscoveryTools } from "./discovery.js";
 import { discoveryRunOf } from "./classes.js";
+import { startRunner } from "./runner-live.js";
 import { openNode, passConnect, passFinish, passSections, readNote, searchNotes } from "./connections.js";
 
 /** the connecting pass's calls: it sees as the root (the orchestrator's sight) and writes only its own connections */
@@ -544,6 +545,8 @@ async function boot() {
     setInterval(() => void loops.run("re-homing", settleTightening), 10_000);
     await ensureMasterSchema();
     setInterval(() => void loops.run("batches", batchTick), 30_000);
+    const { url } = startRunner(loops);
+    log.info(url ? `agents run on ${url}` : "AGENT_HOST_URL is not set: graph-rag starts no agents, its queue waits");
     log.info(`graph worker: ${worker.enabled && workerModel() ? `on (${workerModel()}${worker.profile ? `, from profile ${worker.profile}` : ""})` : "off"}`);
     if (!docStore) log.warn(`DOC_STORE=${DOC_STORE} isn't a known store: documents can't be ingested`);
     await expireRequests();

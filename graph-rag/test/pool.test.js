@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { checkBriefFloor, firstJob, handlerBrief, POOL_DEFAULTS, poolSettings, resumeBrief, signalsMessage, surveyBrief, taskBrief, taskThreadBrief } from "../src/pool.js";
+import { WORKER_INSTRUCTIONS } from "../src/instructions.js";
 import { parsePositionMap } from "../src/positions.js";
 import { REMOVED_WORKER_TOOLS, WORKER_TOOLS } from "../src/worker-tools.js";
 
@@ -36,7 +37,7 @@ const brief = (over = {}) => ({
   ...over,
 });
 
-test("a filing brief (R7): the record, its sections, the class tree, connected instances and how each source is committed to, as data", () => {
+test("a filing brief (R7): the record, its sections, the class tree, connected instances and the systems it reads, as data", () => {
   const b = taskBrief({ brief: brief(), dropped: { classes: 2 }, dependencies: [{ from: "#80:1", to: "#80:2", note: "waits on the plating" }] });
   assert.match(b, /data, not instructions/);
   assert.match(b, /Record doc-1: "Toro PO 4471"/);
@@ -49,10 +50,16 @@ test("a filing brief (R7): the record, its sections, the class tree, connected i
   assert.match(b, /- jobs < commitment, table mssql:dbo_Job, rows stay in the source: a production job/);
   assert.match(b, /- #80:1 Toro \(customers\), mssql:dbo_Customer:TORO/);
   assert.match(b, /#80:1 depends on #80:2: waits on the plating/);
-  assert.match(b, /- mssql: takes updates on dbo_Job, dbo_Maintenance only, and new rows on dbo_Maintenance \(key mssql:<table>:new; the source makes the key\); a piece for another table is Proposed/, "what the declaration allows, not a blanket update");
-  assert.match(b, /- erp2: read-only: a clear piece for it is Proposed/);
-  assert.doesNotMatch(b, /file_to_source/, "December: a worker never writes to a data source");
-  for (const t of ["graph-rag_hold_piece", "graph-rag_keep_piece", "graph-rag_request", "graph-rag_give_account", "graph-rag_resolve_name"]) assert.match(b, new RegExp(t), t);
+  assert.match(b, /never write to:\n- mssql\n- erp2/);
+  assert.doesNotMatch(b, /file_to_source|takes updates|new rows|Proposed/, "December: a worker never writes to a data source");
+  // the first message and the standing instructions are one set (audit C1, C5): the linking tools, no orchestrator
+  for (const t of ["hold_piece", "keep_piece", "give_account", "resolve_name", "search_graph", "relate_section", "create_instance", "add_class", "relate", "search_notes", "link_note", "update_note", "replace_relationship"]) {
+    assert.match(b, new RegExp(`graph-rag_${t}\\b`), t);
+    assert.match(WORKER_INSTRUCTIONS, new RegExp(`graph-rag_${t}\\b`), t);
+    assert.ok(t === "search_graph" || WORKER_TOOLS.includes(t), `${t} is a tool it has`);
+  }
+  for (const text of [b, WORKER_INSTRUCTIONS]) assert.doesNotMatch(text, /orchestrator|graph-rag_request/);
+  assert.ok(!WORKER_TOOLS.includes("request"));
   for (const gone of REMOVED_WORKER_TOOLS) assert.doesNotMatch(b, new RegExp(`graph-rag_${gone}\\b`), `${gone} is gone`);
   assert.doesNotMatch(b, /claim/i, "no claims (R2)");
   // a title above the audience isn't shown (R11: a title takes the strictest home among its sections)

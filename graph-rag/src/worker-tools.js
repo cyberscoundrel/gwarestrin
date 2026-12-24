@@ -11,6 +11,7 @@
  * The filing stream owns this module.
  */
 import { z } from "zod";
+import { worker } from "./worker-pool.js";
 import { createInstance, describeSourceFor, findText, giveAccount, holdPiece, jobContext, keepPiece, liveEnv, relateSection, requestOrchestrator, resolveName, sectionKey, stateDependency } from "./filing.js";
 import { REQUEST_KINDS } from "./model/filing.js";
 import { resolveEntryRef, resolveSectionRef, shortSectionId } from "./model/brief.js";
@@ -176,7 +177,8 @@ your reading.`,
     { section: sectionId, from: z.string().min(3).max(300), to: z.string().min(3).max(300), stated_as: z.enum(["record", "agent"]), note: z.string().max(600).optional(), valid_from: z.string().max(40).optional(), valid_until: z.string().max(40).optional() },
     run(stateDependency, "write", "required"),
   );
-  server.tool(
+  // only with an orchestrator to answer it: December runs none (worker-pool.js withoutMaster)
+  if (worker.pool.master) server.tool(
     "request",
     `Ask the orchestrator instead of resolving something that isn't low stakes: kind "class" when no
 existing class fits a piece (say what the piece is and which parents you'd suggest), "conflict" for a
@@ -189,7 +191,7 @@ that piece yourself: carry on with the others; you're resumed with the answer.`,
     "give_account",
     `Your account of what you did: for each filing-log entry you wrote (by its handle, e1, e2 …, or its id), what you did in a
 sentence. Every entry needs one before you're done (a filed piece has the one you gave with it; give it
-again to correct it); the orchestrator checks it against the source itself.`,
+again to correct it).`,
     { pieces: z.array(z.object({ entry: z.string().max(2000).describe("the entry's handle (e1, e2 …) or id, as your filing tools gave it"), said: z.string().min(3).max(2000) })).max(100), summary: z.string().max(2000).optional() },
     async (args) => {
       need("write");
@@ -200,7 +202,7 @@ again to correct it); the orchestrator checks it against the source itself.`,
 }
 
 /** for tests and the integrator: the tools a worker has now, and the ones earlier designs had */
-export const WORKER_TOOLS = ["resolve_name", "find_rows", "describe_source", "hold_piece", "keep_piece", "create_instance", "relate_section", "section_key", "state_dependency", "request", "give_account", "add_class", "relate", "replace_relationship", "search_notes", "read_note", "list_notes", "link_note", "update_note"];
+export const WORKER_TOOLS = ["resolve_name", "find_rows", "describe_source", "hold_piece", "keep_piece", "create_instance", "relate_section", "section_key", "state_dependency", "give_account", "add_class", "relate", "replace_relationship", "search_notes", "read_note", "list_notes", "link_note", "update_note"];
 export const REMOVED_WORKER_TOOLS = [
   // December: "the workers should not write to data sources"
   "file_to_source",

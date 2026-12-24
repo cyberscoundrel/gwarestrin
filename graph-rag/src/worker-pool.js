@@ -21,11 +21,12 @@ import { accountGiven, ensureFilingSchema, kickBack, liveEnv, settleProposals } 
 import { entriesByUser, positionMap, SCOPED } from "./scope.js";
 import { emitSignal, MASTER, masterStatus, openItems } from "./master-tools.js";
 import { describeEntry } from "./data-entry.js";
+import { sectionText } from "./connections.js";
 
 /** ---- the graph worker: a job queue and loop ---- */
 
 // the worker's settings come from the admin's "Graph worker" profile (PUT /api/worker)
-export let worker = { enabled: true, model: "", instructions: "", profile: null, pool: { ...POOL_DEFAULTS }, updated_by: null, updated_at: null };
+export let worker = { enabled: true, model: "", instructions: "", profile: null, profile_id: null, connect_pass: null, level_models: {}, level_limits: {}, pool: { ...POOL_DEFAULTS }, updated_by: null, updated_at: null };
 // only a model someone chose: falling back to the grader's would spend its quota on every write
 export const workerModel = () => worker.model || WORKER_MODEL;
 const workerUsage = { day: "", calls: 0 }; // model calls today (WORKER_DAILY_CALLS caps them)
@@ -65,12 +66,20 @@ export async function ensureWorkerSchema() {
     const row = (await adbQuery("SELECT FROM OrgPolicy WHERE scope = 'worker' LIMIT 1"))[0];
     if (row) {
       const saved = JSON.parse(row.json);
-      worker = { ...worker, ...saved, pool: poolSettings(saved.pool ?? {}, POOL_DEFAULTS), updated_by: row.updated_by ?? null, updated_at: row.updated_at ?? null };
+      worker = { ...worker, ...saved, pool: withoutMaster(poolSettings(saved.pool ?? {}, POOL_DEFAULTS)), updated_by: row.updated_by ?? null, updated_at: row.updated_at ?? null };
     }
   } catch {
     /* defaults */
   }
+  // notes that waited for the orchestrator's next batch get a thread of their own: no orchestrator runs any more
+  await adbCommand("UPDATE Job SET kind = 'review' WHERE kind = 'intake' AND status = 'pending'").catch(() => {});
 }
+
+/**
+ * December runs no orchestrator (nor handlers, nor a liaison): the switch stays off whatever is stored or sent. Its
+ * code is still here, unreachable, for a later removal (docs/build/december-decouple-status.md).
+ */
+export const withoutMaster = (pool) => ({ ...pool, master: false });
 
 /** queue a job once: a pending one with the same key is reused (and raised in priority) */
 export async function enqueue(kind, payload, { key, priority = 0 } = {}) {
@@ -224,6 +233,7 @@ export async function claimThreads(limit, groups) {
       ...(payload.level ? { level: payload.level } : {}),
       minutes: Number(payload.minutes) || worker.pool.threadMinutes,
       message,
+      ...(payload.resume ? { resumed: true } : {}),
     });
   }
   return { threads: out };
@@ -271,13 +281,12 @@ export async function composeFilingBrief(payload, { db = { adbQuery }, positions
   // WORKER_AUDIENCE=writer. The note's home stays `home`: the brief names it as the writer's, and marks what's above it.
   const reader = workerReader(home, positions);
   const rids = payload.sections;
-  const rows = await db.adbQuery(`SELECT @rid AS rid, name, heading, text_identity, _home, _doc_id FROM [${rids.join(",")}] WHERE _kind = 'section'`);
+  const rows = await db.adbQuery(`SELECT @rid AS rid, name, heading, text_identity, _text_now, _text_full, _section, _home, _doc_id FROM [${rids.join(",")}] WHERE _kind = 'section'`);
   // in the job's own order, each with the short id a worker names it by (s1, s2 ...), the record id beside it
   const order = (rid) => rids.map(String).indexOf(String(rid));
-  const sections = rows
-    .filter((r) => r._doc_id === payload.record)
-    .sort((a, b) => order(a.rid) - order(b.rid))
-    .map((r) => ({ section: shortSectionId(order(r.rid)), rid: String(r.rid), heading: r.heading ?? null, text: String(r.text_identity ?? "").slice(0, 4000), home: effectiveHome(positions, r._home) }));
+  const own = rows.filter((r) => r._doc_id === payload.record).sort((a, b) => order(a.rid) - order(b.rid));
+  // each section's whole text as it stands (text_identity is a short preview made for the embedding)
+  const sections = await Promise.all(own.map(async (r) => ({ section: shortSectionId(order(r.rid)), rid: String(r.rid), heading: r.heading ?? null, text: await sectionText(r), home: effectiveHome(positions, r._home) })));
   if (!sections.length) throw new Error("the record's sections are gone");
   const doc = (await db.adbQuery(`SELECT name, _home, description, _recorded_at FROM ${ENTITY_LABEL} WHERE _kind = 'document' AND _doc_id = :d LIMIT 1`, { d: payload.record }))[0];
   // the title takes the strictest home among the sections (R11): the document's own home
@@ -355,17 +364,41 @@ export function labelFor(sections) {
 }
 
 /** a thread's agent (recorded when the workspace makes it); the brief it was sent counts as its read */
-export async function threadAgent(jobId, agentId) {
+export async function threadAgent(jobId, agentId, homes = null) {
   if (!JOB_ID_RE.test(String(jobId)) || typeof agentId !== "string" || !/^[\w-]{1,80}$/.test(agentId)) throw Object.assign(new Error("invalid job or agent"), { status: 400 });
   await adbCommand("UPDATE Job SET agent_id = :a, updated_at = :now WHERE id = :id AND kind = 'review'", "sql", { a: agentId, now: new Date().toISOString(), id: jobId });
   const job = (await adbQuery("SELECT payload FROM Job WHERE id = :id AND kind = 'review'", { id: jobId }).catch(() => []))[0];
   const payload = JSON.parse(job?.payload || "{}");
+  if (homes?.length) recordBriefRead(agentId, homes);
   if (Array.isArray(payload.brief_homes) && payload.brief_homes.length) {
     recordBriefRead(agentId, payload.brief_homes);
     delete payload.brief_homes;
     await adbCommand("UPDATE Job SET payload = :p WHERE id = :id", "sql", { p: JSON.stringify(payload), id: jobId }).catch(() => {});
   }
   return { ok: true };
+}
+
+/**
+ * The brief a thread was last sent, with its floor: for a resumed thread whose conversation is gone (deleted after
+ * keepDays, or made before the agent host), whose new agent has to be shown it again. null: none was logged.
+ */
+export async function threadBrief(jobId) {
+  const row = (await adbQuery("SELECT brief FROM BriefLog WHERE worker = :id ORDER BY at DESC LIMIT 1", { id: jobId }).catch(() => []))[0];
+  if (!row) return null;
+  try {
+    const b = JSON.parse(row.brief);
+    return typeof b.message === "string" ? { message: b.message, homes: checkBriefFloor(positionMap, b.sections ?? b.brief?.sections) } : null;
+  } catch {
+    return null;
+  }
+}
+
+/** a claimed thread that couldn't start yet (no room, its model at its limit): pending again in a minute, its tries kept */
+export async function releaseThread(jobId, waitMs = 60_000) {
+  if (!JOB_ID_RE.test(String(jobId))) throw Object.assign(new Error("invalid job"), { status: 400 });
+  const now = Date.now();
+  const r = await adbCommand("UPDATE Job SET status = 'pending', lease_until = null, run_after = :ra, updated_at = :now WHERE id = :id AND kind = 'review' AND status = 'running'", "sql", { ra: new Date(now + waitMs).toISOString(), now: new Date(now).toISOString(), id: jobId });
+  return { released: Number(r?.[0]?.count ?? 0) === 1 };
 }
 
 /** the thread ended its turn: done, or waiting on its open questions */

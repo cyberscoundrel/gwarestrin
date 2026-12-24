@@ -328,8 +328,8 @@ test("a worker files only its own sections under classes its audience sees, and 
   const h = setup();
   await assert.rejects(fileToSource(piece({ section: "#99:1" }), identity, h.env), /no section #99:1 in your brief/);
   // orders is homed at Operations: above a floor worker's audience
-  await assert.rejects(fileToSource(piece({ class: "orders" }), identity, h.env), /no class orders you can file under[\s\S]*request one/);
-  await assert.rejects(fileToSource(piece({ class: "forklift_bookings" }), identity, h.env), /request one/);
+  await assert.rejects(fileToSource(piece({ class: "orders" }), identity, h.env), /no class orders you can file under[\s\S]*nearest class/);
+  await assert.rejects(fileToSource(piece({ class: "forklift_bookings" }), identity, h.env), /nearest class/);
   assert.equal(h.store.entries_.length, 0);
 });
 
@@ -1297,6 +1297,18 @@ test("a link does not widen who sees the linked thing (the coordinator's default
   process.env.LINKS_WIDEN = "on";
   await relateSection({ section: "#71:3", instance: "#80:9" }, identity, h.env);
   assert.equal(widened("#80:9"), 1, "LINKS_WIDEN=on widens");
+});
+
+test("a brief carries each section's whole text as it stands now, not the preview made for the embedding", async () => {
+  const long = `Swapped the blade on the saw. ${"The old one goes back for resharpening. ".repeat(300)}THE-VERY-END`;
+  const base = graphDb({ docHome: "floor" });
+  const withText = (over) => ({ ...base, adbQuery: async (sql, p) => (/FROM \[#71/.test(sql) ? (await base.adbQuery(sql, p)).map((r) => ({ ...r, text_identity: long.slice(0, 400), ...over })) : base.adbQuery(sql, p)) });
+  const textOf = async (over) => taskBrief(await composeFilingBrief({ record: "doc-1", home: "floor", sections: ["#71:3"] }, { db: withText(over), positions: map, sources: {}, entries: async () => [] }));
+  assert.ok(long.length > 8000);
+  assert.ok((await textOf({ _text_full: long })).includes(long), "the whole text, past the old cuts at 400 and 4000 characters");
+  const updated = await textOf({ _text_full: long, _text_now: "The blade stays on the saw." });
+  assert.match(updated, /The blade stays on the saw\./, "an updated note's current text");
+  assert.doesNotMatch(updated, /THE-VERY-END/);
 });
 
 test("the brief of a worker reading as the top: audience the top, the note's home named as the writer's, classes above the writer marked, and the question rule", async () => {

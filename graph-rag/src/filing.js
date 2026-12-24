@@ -262,10 +262,10 @@ async function assertTableReadable(env, ctx, table, as = audienceOf(env, ctx)) {
   const t = String(table ?? "").trim();
   const [system] = t.split(":");
   const conn = await env.connectionHome(system);
-  if (conn !== undefined && !audienceSees(env, ctx, conn, as)) throw refuse(`${t} is read through a connection above your audience: hold the piece, or request it of the orchestrator`);
+  if (conn !== undefined && !audienceSees(env, ctx, conn, as)) throw refuse(`${t} is read through a connection above your audience: hold the piece, or keep it`);
   const classes = await env.classesForTable(t);
-  if (!classes.length && conn === undefined) throw refuse(`no class you can see records ${t}: request one (graph-rag_request, kind "class")`);
-  if (classes.some((c) => !audienceSees(env, ctx, c.home, as))) throw refuse(`${t} is above your audience: hold the piece, or request it of the orchestrator`);
+  if (!classes.length && conn === undefined) throw refuse(`no class you can see records ${t}: keep the piece (graph-rag_keep_piece)`);
+  if (classes.some((c) => !audienceSees(env, ctx, c.home, as))) throw refuse(`${t} is above your audience: hold the piece, or keep it`);
 }
 
 /** could the note's writer (its home, not the worker's audience) read this table: the same rule as assertTableReadable */
@@ -285,8 +285,8 @@ async function workerRead(env, ctx, key) {
 /** a class this worker may file under: it exists, is in use, and its audience can see it. No worker makes or changes a class (R5, R7) */
 async function visibleClass(env, ctx, name) {
   const cls = await env.classes.get(name);
-  if (!cls || !audienceSees(env, ctx, cls.home)) throw refuse(`no class ${classKey(name)} you can file under: when no class fits, request one (graph-rag_request, kind "class"), and don't file the piece yourself`);
-  if (cls.status === "retired") throw refuse(`${cls.key} is retired: request a class (graph-rag_request, kind "class")`);
+  if (!cls || !audienceSees(env, ctx, cls.home)) throw refuse(`no class ${classKey(name)} you can file under: use the nearest class there is, or keep the piece without one`);
+  if (cls.status === "retired") throw refuse(`${cls.key} is retired: use another class`);
   return cls;
 }
 
@@ -601,7 +601,7 @@ export async function fileToSource(args, identity, env) {
   if (!piece) throw refuse("piece: say what this piece of the record is, in a sentence");
   // R10: a worker resolving a piece to storage reports what it did; the account comes with the write it asks for
   const said = String(args.said ?? "").trim();
-  if (!said) throw refuse("said: your account of what this piece writes, in a sentence (the orchestrator checks it against the source)");
+  if (!said) throw refuse("said: your account of what this piece writes, in a sentence");
   const account = { said, at: env.now() };
   const cls = await visibleClass(env, ctx, args.class);
   const aim = targetOf(args.key);
@@ -744,7 +744,7 @@ export async function keepPiece(args, identity, env) {
   if (!instances.length) throw refuse("instances: a Kept piece is linked to the instances it is about (R2): relate it to one you see, or make the lasting individual first (graph-rag_create_instance)");
   for (const rid of instances) await relate(env, ctx, section, rid);
   const entry = await appendEntry(env, { outcome: KEPT, record: ctx.record, section, home: ctx.home, piece, class: null, instances, target: null, recorder: ctx.recorder?.person ?? "unknown", worker: ctx.job, refiled_from: await refiledFrom(env, ctx, args.refiles) });
-  return { outcome: KEPT, entry: entry.id, note: "Kept: the document is the source. Nothing Kept is deleted; the orchestrator re-files it when a fitting class or source appears." };
+  return { outcome: KEPT, entry: entry.id, note: "Kept: the document is the source. Nothing Kept is deleted." };
 }
 
 /** ---- requests of the orchestrator (R10: few, and only for what isn't low stakes) ---- */
