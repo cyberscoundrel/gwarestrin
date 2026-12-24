@@ -170,10 +170,9 @@ services:
       - backend
     restart: unless-stopped
 
-  # graph-rag MCP sidecar — facet-indexed vector retrieval over neo4j
-  # (search_graph / upsert_entities / embed_backfill). Embeds via the litellm
-  # gateway; facet texts are model-authored at upsert time; a periodic sweep
-  # backfills the deterministic identity facet for raw-cypher writes.
+  # graph-rag: the organization's knowledge graph (ArcadeDB) as an MCP server
+  # (search_graph, open_node, file_note, ...) with pages of its own for people,
+  # running its own agents on the admin's workspace. Embeds via the litellm gateway.
   graph-rag:
     build:
       context: ./graph-rag
@@ -203,6 +202,13 @@ services:
       # writes. AGENT_HOST_URL set empty in .env: graph-rag starts no agents and its queue waits.
       AGENT_HOST_URL: ${AGENT_HOST_URL-http://gwarestrin:3000}
       AGENT_HOST_TOKEN_FILE: /app/config/agent-host-token
+      # graph-rag's own pages (approvals, shares, placements, the worker, policy) for signed-in people: a port of
+      # their own that only the edge proxy talks to, proving itself with the secret the provisioner writes for both
+      # (traefik/dynamic/graph-pages.yml). Never publish this port.
+      PAGES_PORT: "8001"
+      PAGES_PROXY_SECRET_FILE: /app/config/pages-proxy-secret
+      # once: where profiles' agents were placed while workspaces kept that (scripts/export-placements.mjs)
+      PLACEMENTS_IMPORT: /app/config/profile-placements.import.json
       # a Jev-style decision model for the typed check per section (R4; empty key = none yet).
       # Entry text goes to the decision model's host: keep it local for real data.
       DECISION_API_KEY: ${OPENROUTER_API_KEY:-}
@@ -240,8 +246,12 @@ services:
       gwarestrin.mcp.port: "8000"
       gwarestrin.mcp.path: "/mcp"
       gwarestrin.mcp.description: "facet-indexed vector retrieval + graph MCP"
-      # agents authenticate with the instance's graph token (from instance
-      # metadata, injected by the server as GWARESTRIN_GRAPH_TOKEN)
+      # which of the workspace's credentials (instance metadata values.credentials) this server takes, and the page
+      # people open for it (each workspace fills in its own name)
+      gwarestrin.mcp.credential: "graph"
+      gwarestrin.mcp.page: "http://$${instance.name}.gw.home/graph/"
+      # read only by app builds from before 2026-12-23, which list every container on this host (the demo stack's):
+      # drop these two when none is left
       gwarestrin.mcp.auth: "bearer"
       gwarestrin.mcp.bearer-env: "GWARESTRIN_GRAPH_TOKEN"
     networks:

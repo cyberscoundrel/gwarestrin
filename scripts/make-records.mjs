@@ -16,7 +16,7 @@
 //        prints the labels as the Markdown table docs/build/integrate.md carries (generated, so they can't drift)
 //
 //   node scripts/make-records.mjs seed <run-dir>/records.json --url http://host:8000 --tokens tokens.json
-//        [--tool record_document] [--only marker-1,ux-m01] [--dry-run] [--harness]
+//        [--tool file_note] [--only marker-1,ux-m01] [--dry-run] [--harness]
 //        posts every record, in order, as its person (tokens.json: { user: token } or graph-rag's token map).
 //        --url is required and has no default: this never finds an instance on its own, and it is never run
 //        against the development instance or the demo. Batches go one at a time: after each batch it waits
@@ -104,7 +104,7 @@ if (args._[0] === "generate") {
   const url = args.url.replace(/\/$/, "");
   const raw = JSON.parse(readFileSync(args.tokens, "utf8"));
   const tokenOf = (user) => (Array.isArray(raw.tokens) ? raw.tokens.find((t) => t.user === user)?.token : raw[user]);
-  const tool = typeof args.tool === "string" ? args.tool : "record_document";
+  const tool = typeof args.tool === "string" ? args.tool : "file_note";
   const only = typeof args.only === "string" ? new Set(args.only.split(",")) : null;
   const { records } = JSON.parse(readFileSync(file, "utf8"));
   let id = 1;
@@ -179,7 +179,8 @@ if (args._[0] === "generate") {
       console.log(`would send ${rec.note} as ${rec.person}: ${rec.document.title}`);
       continue;
     }
-    const r = await call(token, tool, { document: rec.document });
+    // file_note takes one text: a record's sections go in as its paragraphs, at the writer's own position
+    const r = await call(token, tool, { title: rec.document.title, note: rec.document.sections.map((s) => s.text).join("\n\n") });
     sent++;
     console.log(`${r.error ? "FAILED" : "sent"} ${rec.note} as ${rec.person}${r.error ? `: ${r.error}` : ""}`);
   }

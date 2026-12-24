@@ -22,6 +22,8 @@ services:
     environment:
       CONNECTION_HOMES: '{"mssql":"everyone"}'
       DAB_READ_HOME: everyone
+    labels:
+      gwarestrin.mcp.page: "http://$${instance.name}.gw.home:8082/graph/"
   gw-alice:
     image: gwnext-app:local
     environment:

@@ -26,6 +26,7 @@
 import { appendFileSync, chmodSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import * as openshell from "./openshell.mjs";
 import { applySettingsUpdate, defaultSettings, normalizeSettings } from "./instance-settings.mjs";
+import { graphCredential, graphPagesRoutes } from "./graph-pages.mjs";
 import { startOpsServer } from "./ops.mjs";
 import { applyLabelUpdate, normalizeLabels } from "./model-labels.mjs";
 
@@ -98,6 +99,12 @@ const writeIfChanged = (p, content) => {
   if (existsSync(p) && readFileSync(p, "utf8") === content) return false;
   writeFileSync(p, content);
   return true;
+};
+/** as writeIfChanged, readable by its owner only */
+const writePrivate = (p, content) => {
+  if (!existsSync(p)) writeFileSync(p, "", { mode: 0o600 });
+  chmodSync(p, 0o600);
+  return writeIfChanged(p, content);
 };
 const randomToken = () => [...crypto.getRandomValues(new Uint8Array(24))].map((b) => b.toString(16).padStart(2, "0")).join("");
 
@@ -289,6 +296,21 @@ function agentHostToken() {
 }
 const AGENT_HOST_TOKEN = agentHostToken();
 
+// what the edge proxy proves itself to graph-rag's pages with (graph-pages.mjs): kept here, in a file graph-rag
+// reads and in the proxy's own route file; no workspace ever gets it
+const PAGES_SECRET_FILE = `${INSTANCES_DIR}/.graph-pages-secret`;
+function pagesSecret() {
+  if (!existsSync(PAGES_SECRET_FILE)) {
+    writeFileSync(PAGES_SECRET_FILE, randomToken() + randomToken() + "\n", { mode: 0o600 });
+    chmodSync(PAGES_SECRET_FILE, 0o600);
+    log("graph pages: proxy secret issued");
+  }
+  const secret = readFileSync(PAGES_SECRET_FILE, "utf8").trim();
+  writePrivate(`${GRAPH_CONFIG_DIR}/pages-proxy-secret`, secret + "\n");
+  return secret;
+}
+const PAGES_SECRET = pagesSecret();
+
 // ---------- tokens + metadata + routes ----------
 
 function tierCaps(tier) {
@@ -320,14 +342,16 @@ function ensureToken(name, tier, positions) {
       log(`token: positions for ${name} -> ${positions.length} position(s)`);
     }
   }
-  // the tenant signs its agents' graph tokens with this (graph-rag checks it)
-  if (typeof entry.delegationKey !== "string" || entry.delegationKey.length < 64) {
-    entry.delegationKey = randomToken() + randomToken();
+  // graph-rag signs its own hosted agents' tokens with the delegation key; the workspace gets another key, which
+  // signs only which of its agents is asking (graph-rag/src/assertion.js) and can place an agent nowhere
+  for (const key of ["delegationKey", "signingKey"]) {
+    if (typeof entry[key] === "string" && entry[key].length >= 64) continue;
+    entry[key] = randomToken() + randomToken();
     changed = true;
-    log(`token: delegation key issued for ${name}`);
+    log(`token: ${key} issued for ${name}`);
   }
   if (changed) writeIfChanged(p, JSON.stringify(map, null, 1));
-  return { token: entry.token, delegationKey: entry.delegationKey };
+  return { signingKey: entry.signingKey };
 }
 
 function lockToken(name) {
@@ -343,16 +367,16 @@ function lockToken(name) {
   }
 }
 
-function ensureMetadata(name, tier, { token, delegationKey }, oshValues) {
+function ensureMetadata(name, tier, { signingKey }, oshValues) {
   const doc = {
     version: 1,
     instance: { name, displayName: `${name} instance` },
     owner: { id: name, displayName: name },
     // openshell: the instance's gateway identity (never substituted into agent config)
-    // graph.delegationKey: signs this instance's agent tokens (never substituted
-    // into agent config, like openshell: the instance's own credentials)
+    // credentials: what this workspace's MCP servers take from it, by name (never substituted into agent config,
+    // like openshell: the instance's own credentials); graph-rag's label names the "graph" one
     values: {
-      graph: { token, delegationKey },
+      credentials: { graph: graphCredential(signingKey) },
       ...(oshValues ? { openshell: oshValues } : {}),
       // admins manage the organization's workspaces (never substituted into agent config)
       ...(tier === "admin" ? { ops: { token: OPS_TOKEN, url: `http://provisioner:${OPS_PORT}` } } : {}),
@@ -368,9 +392,6 @@ function ensureMetadata(name, tier, { token, delegationKey }, oshValues) {
     // deploy doesn't stop every agent before anyone could label a model)
     ...(existsSync(MODELS_FILE) ? { models: modelLabels() } : {}),
   };
-  if (tier === "admin") {
-    doc.presentation = { queue: { label: "Graph review", url: "http://graph-rag:8000/api/queue", tokenRef: "values.graph.token" } };
-  }
   writeIfChanged(`${INSTANCES_DIR}/${name}.json`, JSON.stringify(doc, null, 1) + "\n");
 }
 
@@ -532,6 +553,7 @@ function ensureRoutes(known, containers) {
   }
   const content = `# Tenant routers — MANAGED by the provisioner. Edits are overwritten.\nhttp:\n  routers:\n${routers.join("\n")}\n  services:\n${services.join("\n")}\n`;
   writeIfChanged(`${TRAEFIK_DIR}/tenants.yml`, content);
+  writePrivate(`${TRAEFIK_DIR}/graph-pages.yml`, graphPagesRoutes(known, { domain: DOMAIN, secret: PAGES_SECRET }));
 }
 
 // ---------- reconcile loop ----------
