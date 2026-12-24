@@ -47,10 +47,10 @@ test("a connection reads a how b, with its words", () => {
 });
 
 test("a new connection is homed at the strictest of its homes (higher is stricter)", () => {
-  assert.equal(connectionHome(["floor", "ops"], null, positions), "ops");
-  assert.equal(connectionHome(["floor"], null, positions), "floor");
-  assert.equal(connectionHome(["floor", null], null, positions), "floor", "an instance end gives no home: it is checked when read");
-  assert.equal(connectionHome([], null, positions), "org");
+  assert.equal(connectionHome(["floor", "ops"], positions), "ops");
+  assert.equal(connectionHome(["floor"], positions), "floor");
+  assert.equal(connectionHome(["floor", null], positions), "floor", "an instance end gives no home: it is checked when read");
+  assert.equal(connectionHome([], positions), "org");
 });
 
 test("a connection's home is checked by the reader's homes; an ABOUT edge goes with its ends", () => {
@@ -71,13 +71,12 @@ test("a class's ancestors, through several parents", () => {
   assert.deepEqual([...ancestorsOf(classes, "c")].sort(), ["a", "b", "x"]);
 });
 
-test("the worker's tools: the December calls, and no source write", async () => {
-  const { registerWorkerTools, WORKER_TOOLS, REMOVED_WORKER_TOOLS } = await import("../src/worker-tools.js");
+test("the worker's tools: the December calls, no source write and nobody to ask", async () => {
+  const { registerWorkerTools, WORKER_TOOLS } = await import("../src/worker-tools.js");
   const tools = new Map();
   registerWorkerTools({ tool: (name, _d, schema) => tools.set(name, schema) }, { identity: { user: "w", role: { kind: "worker", job: "j" } }, need: () => {} });
   for (const t of ["relate_section", "add_class", "relate", "replace_relationship", "search_notes", "read_note", "list_notes", "link_note", "update_note"]) assert.ok(tools.has(t), t);
-  assert.ok(!tools.has("file_to_source"), "the workers should not write to data sources");
-  assert.ok(REMOVED_WORKER_TOOLS.includes("file_to_source") && !WORKER_TOOLS.includes("file_to_source"));
+  for (const gone of ["file_to_source", "hold_piece", "keep_piece", "give_account", "request", "raise_question", "state_dependency", "upsert_entities"]) assert.ok(!tools.has(gone), gone);
   assert.deepEqual([...tools.keys()].sort(), [...WORKER_TOOLS].sort());
   assert.ok("class" in tools.get("relate_section") && "words" in tools.get("relate_section"));
   const src = readFileSync(new URL("../src/worker-tools.js", import.meta.url), "utf8");

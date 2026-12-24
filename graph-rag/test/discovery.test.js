@@ -114,7 +114,7 @@ test("the discovery brief names no class beyond the seeded ones, and says the ru
 test("a discovery part's worker gets only tools that read as its part's home: not the graph's search, which reads as a record's audience (review C-B5)", () => {
   const server = discovery.gateDiscoveryTools(fakeServer(), { role: { kind: "worker", entry: "#9:1", job: "j", discovery: true, run: "r1" } });
   for (const name of ["search_graph", "read_document", "about_thing", "list_classes", "relate_instance", "read_history", "request", "create_class", "start_discovery_worker"]) server.tool(name, {}, async () => "ok");
-  assert.deepEqual([...server.tools.keys()].sort(), ["list_classes", "read_history", "relate_instance", "request"]);
+  assert.deepEqual([...server.tools.keys()].sort(), ["list_classes", "read_history", "relate_instance"]);
 });
 
 test("I-59: discovery reads a source through graph-rag alone: describe_source and find_rows, for the run and its parts", async () => {

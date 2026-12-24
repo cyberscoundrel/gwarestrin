@@ -73,11 +73,10 @@ test("graph worker roles: only the organization's admin can give them; anyone el
   assert.deepEqual(w.positions, ["org"], "its positions are the admin's; its reads are narrowed to its entry's audience (server.js)");
   assert.equal(w.caps.write, "direct", "it writes directly, and proposes what it judges large");
   assert.equal(w.caps.approve, false);
-  assert.equal(w.caps.raw, true, "raw commands, always as proposals (write.js); no raw reads (server.js lists no query_graph for a worker)");
+  assert.equal(w.caps.raw, false, "a worker reads and writes through its own tools only");
   const l = resolveAgentToken(signAgentToken("a".repeat(64), { u: "admin", a: "l1", p: [], r: "liaison", iat: 1 }), entryFor, map);
   assert.deepEqual(l.role, { kind: "liaison" });
-  assert.equal(l.caps.write, "deny");
-  assert.equal(l.caps.approve, true);
+  assert.deepEqual([l.caps.write, l.caps.approve], ["deny", false], "a role of an earlier version only reads");
   // alice isn't the root: her claim gives an ordinary agent
   const a = resolveAgentToken(signAgentToken(KEY, { u: "alice", a: "a1", p: [], r: "worker", j: job, e: "#12:3", iat: 1 }), entryFor, map);
   assert.equal(a.role, undefined);
@@ -97,10 +96,9 @@ test("the master and handler roles: the admin's only; read, never write", () => 
   assert.equal(m.caps.write, "deny");
   assert.deepEqual(m.positions, ["org"]);
   const h = resolveAgentToken(signAgentToken("a".repeat(64), { u: "admin", a: "h1", p: [], r: "handler", j: job, iat: 1 }), entryFor, map);
-  assert.deepEqual(h.role, { kind: "handler", job });
-  assert.equal(h.caps.write, "deny");
+  assert.deepEqual(h.role, { kind: "handler" });
+  assert.deepEqual([h.caps.write, h.caps.approve], ["deny", false]);
   assert.equal(resolveAgentToken(signAgentToken(KEY, { u: "alice", a: "a1", p: [], r: "master", iat: 1 }), entryFor, map).role, undefined);
-  assert.equal(resolveAgentToken(signAgentToken("a".repeat(64), { u: "admin", a: "h1", p: [], r: "handler", j: "nope", iat: 1 }), entryFor, map).role, undefined);
 });
 
 test("a discovery run's claim marks the admin's master and worker tokens, and nobody else's (R11)", () => {

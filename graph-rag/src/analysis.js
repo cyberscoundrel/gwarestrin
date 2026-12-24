@@ -345,13 +345,13 @@ export async function mergeClasses({ class: name, into, reason }, actor) {
     counts.note_links++;
   }
   // relationships with the class (never class to class: one to the target itself stays on the retired class)
-  const RCOLS = "how, dependency, home, by_kind, stated_by, source, rests_on, pass, at";
+  const RCOLS = "how, dependency, home, by_kind, stated_by, source, rests_on, pass, at, seen_with";
   for (const e of await adbQuery(`SELECT @rid AS rid, @out AS a, @in AS b, ${RCOLS} FROM RELATES_TO WHERE (@out = ${cur.rid} OR @in = ${cur.rid}) AND replaced_by IS NULL`).catch(() => [])) {
     const a = String(e.a) === cur.rid ? target.rid : String(e.a);
     const b = String(e.b) === cur.rid ? target.rid : String(e.b);
     if (a === b || a === String(e.b) && b === String(e.a)) continue;
-    await adbCommand(`CREATE EDGE RELATES_TO FROM ${a} TO ${b} SET how = :how, dependency = :dependency, home = :home, by_kind = :by_kind, stated_by = :stated_by, source = :source, rests_on = :rests_on, pass = :pass, at = :at`, "sql", {
-      how: e.how ?? null, dependency: e.dependency ?? null, home: e.home ?? null, by_kind: e.by_kind ?? null, stated_by: e.stated_by ?? null, source: e.source ?? null, rests_on: e.rests_on ?? [], pass: e.pass ?? null, at: e.at ?? now(),
+    await adbCommand(`CREATE EDGE RELATES_TO FROM ${a} TO ${b} SET how = :how, dependency = :dependency, home = :home, by_kind = :by_kind, stated_by = :stated_by, source = :source, rests_on = :rests_on, pass = :pass, at = :at, seen_with = :seen`, "sql", {
+      how: e.how ?? null, dependency: e.dependency ?? null, home: e.home ?? null, by_kind: e.by_kind ?? null, stated_by: e.stated_by ?? null, source: e.source ?? null, rests_on: e.rests_on ?? [], pass: e.pass ?? null, at: e.at ?? now(), seen: e.seen_with ?? null,
     });
     await adbCommand(`DELETE FROM RELATES_TO WHERE @rid = ${String(e.rid)}`, "sql");
     counts.relationships++;

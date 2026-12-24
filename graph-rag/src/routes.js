@@ -1,41 +1,30 @@
 /**
- * HTTP: the MCP endpoint and the JSON API behind the people-facing UI (queue, positions, policy, worker, grants,
- * requests, entities).
+ * HTTP: the MCP endpoint and the JSON API behind the people-facing UI (queue, positions, policy, worker, grants, entities).
  */
 import express from "express";
 import { EVERYONE, heldPositions, homeName, visibleHomes } from "./positions.js";
-import { liveClause } from "./extent.js";
-import { firstJob, handlerBrief, signalsMessage, poolSettings, surveyBrief } from "./pool.js";
+import { ENTRIES, liveClause } from "./extent.js";
+import { firstJob, poolSettings, surveyBrief } from "./pool.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { EMBED_MODEL, GRADER_MODEL, LITELLM_API_KEY, LITELLM_BASE_URL, log } from "./context.js";
 import { adbCommand, adbQuery, ENTITY_LABEL, knownIndexes, likeTerm, RID_RE } from "./db.js";
 import { homeFilter, homeLabel, peopleView, personOf, positionMap, resolveIdentity, SCOPED, scopeOf } from "./scope.js";
-import { approvePending, listPending, rejectPending } from "./write.js";
+import { approvePending, decideProposal, listPending, rejectPending } from "./write.js";
 import { confirmProposal, declineProposal, grantAccess, listGrants, proposalStatus, revokeGrant } from "./sharing.js";
-import { answerRequest, askerRequest, ASSERTIONS, confirmRequest, dismissRequest, incomingRequests, withdrawRequest } from "./requests.js";
-import { answerQuestions, claimThreads, createTask, enqueue, finishThread, JOB_ID_RE, listProposals, listQuestions, releaseThread, setWorker, threadAgent, withoutMaster, worker, workerModel, workerStatus } from "./worker-pool.js";
+import { resultFor } from "./job-writes.js";
+import { claimThreads, createTask, enqueue, finishThread, JOB_ID_RE, listProposals, releaseThread, setWorker, threadAgent, worker, workerModel, workerStatus } from "./worker-pool.js";
 import { liveRunner } from "./runner.js";
-import { decideProposal, masterStatus } from "./master-tools.js";
 import { pruneExpired, prunePreview } from "./pruning.js";
 import { canEditPolicy, policy, policyDefaults, policyMeta, savePolicy } from "./org-policy.js";
 import { tighteningRunning } from "./tightening.js";
 import { createServer } from "./server.js";
-import { isOffRecord, OFF_RECORD_REFUSAL } from "./record-state.js";
 import { registerClassRoutes } from "./routes-classes.js";
 import { withDiscoveryRole } from "./classes.js";
-import { registerFilingRoutes } from "./filing.js";
+import { logEnv, registerLogRoutes, undoFiled } from "./source-log.js";
 
 /** ---- http ---- */
 export const app = express();
 app.use(express.json({ limit: "2mb" }));
-// an off-record chat agent's token changes nothing over HTTP, whichever route is added here (/mcp is decided per tool)
-app.use((req, res, next) => {
-  if (req.method === "GET" || req.method === "HEAD" || req.path === "/mcp") return next();
-  const identity = resolveIdentity(req.headers.authorization);
-  if (identity && isOffRecord(identity)) return res.status(403).json({ error: OFF_RECORD_REFUSAL });
-  next();
-});
-
 // a graph worker's token reads nothing over HTTP: every /api route resolves an identity's own scope, which for a
 // worker is the delegating admin's whole view, and a worker sees only its audience (R11). Its tools (/mcp) are
 // scoped to that audience (server.js readScope); the workspace drives the pool with its own token, never a worker's.
@@ -58,11 +47,6 @@ app.post("/mcp", async (req, res) => {
   res.on("close", () => transport.close());
   try {
     await withDiscoveryRole(identity); // a discovery part's worker is held to its run's tools (classes.js)
-    // a filing worker is offered refiles only when it has something to re-file (filing.js refileOffered, I-41)
-    if (identity.role?.kind === "worker" && !identity.role.discovery) {
-      const { liveEnv, refileOffered } = await import("./filing.js");
-      identity.refiling = await refileOffered(identity, await liveEnv()).catch(() => false);
-    }
     await createServer(identity).connect(transport);
     await transport.handleRequest(req, res, req.body);
   } catch (err) {
@@ -75,8 +59,8 @@ app.post("/mcp", async (req, res) => {
 app.get("/mcp", (_req, res) => res.status(405).json({ error: "POST only (stateless)" }));
 app.get("/health", (_req, res) => res.json({ ok: true, facets_indexed: [...knownIndexes] }));
 registerClassRoutes(app);
-// a person's held questions and their answers, and the filing log for the root (filing.js)
-registerFilingRoutes(app, { resolveIdentity, personOf, isRoot: (identity) => canEditPolicy(identity, scopeOf(identity)) });
+// the log of source writes, for the root (source-log.js)
+registerLogRoutes(app, { resolveIdentity, isRoot: (identity) => canEditPolicy(identity, scopeOf(identity)) });
 
 /** write-approval queue HTTP (for review UIs); approve-capability required */
 function queueIdentity(req) {
@@ -182,7 +166,7 @@ app.put("/api/worker", (req, res) => {
     pool: worker.pool,
   };
   try {
-    if (b.pool !== undefined) next.pool = withoutMaster(poolSettings(b.pool, worker.pool));
+    if (b.pool !== undefined) next.pool = poolSettings(b.pool, worker.pool);
   } catch (e) {
     return res.status(400).json({ error: e.message });
   }
@@ -234,82 +218,11 @@ app.post("/api/worker/threads/:id/finish", (req, res) => {
   if (!rootOnly(req, res)) return;
   void finishThread(req.params.id, req.body ?? {}).then((r) => res.json(r), (e) => httpError(res, e));
 });
-/** R15's floor: every open kick-back whose signal the master was given (delivered) is Kept as it stands */
-async function floorDeliveredKickbacks() {
-  const { floorUnsettled, liveEnv } = await import("./filing.js");
-  const env = await liveEnv();
-  const open = await env.store.requests({ status: "open", raised_by: "graph-rag" }).catch(() => []);
-  const seen = [];
-  for (const r of open) {
-    const sig = (await adbQuery("SELECT status FROM Signal WHERE kind = 'request' AND data LIKE :d LIMIT 1", { d: `%${r.id}%` }).catch(() => []))[0];
-    if (sig?.status === "delivered") seen.push(r.id);
-  }
-  return seen.length ? floorUnsettled(seen, env) : [];
-}
-/** the master's inbox: new signals (the workspace delivers them to the master thread) */
-app.get("/api/worker/signals", (req, res) => {
-  if (!rootOnly(req, res)) return;
-  void (async () => {
-    // R15: the master asks for signals only once its last turn has ended (graph-pool.ts masterTurn; the eval driver
-    // likewise), so a kick-back whose signal was delivered and is still open was left open by that turn: Kept now
-    const floored = await floorDeliveredKickbacks();
-    const rows = await adbQuery("SELECT id, kind, job_id, batch_id, data, created_at FROM Signal WHERE status = 'new' ORDER BY created_at ASC LIMIT 50");
-    const signals = rows.map((r) => ({ ...r, data: JSON.parse(r.data || "{}") }));
-    // each request by the handle the orchestrator answers it with (r1, r2 ...: the order requests were raised)
-    if (signals.some((x) => x.kind === "request")) {
-      const { liveEnv, requestHandle, requestList } = await import("./filing.js");
-      const order = (await requestList(await liveEnv())).map((r) => r.id);
-      for (const x of signals) if (x.kind === "request" && order.includes(x.data?.request)) x.data.handle = requestHandle(order.indexOf(x.data.request));
-    }
-    const status = await masterStatus();
-    return { signals, status, message: signals.length ? signalsMessage(signals, status) : "", ...(floored.length ? { kept_by_graph_rag: floored } : {}) };
-  })().then((r) => res.json(r), (e) => httpError(res, e));
-});
-app.post("/api/worker/signals/ack", (req, res) => {
-  if (!rootOnly(req, res)) return;
-  const ids = (Array.isArray(req.body?.ids) ? req.body.ids : []).filter((i) => JOB_ID_RE.test(String(i))).slice(0, 100);
-  void (async () => {
-    for (const id of ids) await adbCommand("UPDATE Signal SET status = 'delivered' WHERE id = :id", "sql", { id });
-    return { acked: ids.length };
-  })().then((r) => res.json(r), (e) => httpError(res, e));
-});
-/** handlers to start (not limited by the pool: they wait on the operator) */
-app.post("/api/worker/handlers/claim", (req, res) => {
-  if (!rootOnly(req, res)) return;
-  void (async () => {
-    const rows = await adbQuery("SELECT id, payload FROM Job WHERE kind = 'handler' AND status = 'pending' ORDER BY created_at ASC LIMIT 10");
-    const out = [];
-    for (const r of rows) {
-      const ok = await adbCommand("UPDATE Job SET status = 'running', updated_at = :now WHERE id = :id AND status = 'pending'", "sql", { now: new Date().toISOString(), id: r.id });
-      if (Number(ok?.[0]?.count ?? 0) !== 1) continue;
-      const p = JSON.parse(r.payload || "{}");
-      out.push({ job: r.id, worker: p.for_job, title: p.title ?? "a stopped worker", message: handlerBrief({ worker: { job: p.for_job, title: p.title ?? "" }, description: p.description }) });
-    }
-    return { handlers: out };
-  })().then((r) => res.json(r), (e) => httpError(res, e));
-});
-/** a handler's thread asked the operator: it waits (it stays in the rail) */
-app.post("/api/worker/handlers/:id/waiting", (req, res) => {
-  if (!rootOnly(req, res)) return;
-  void adbCommand("UPDATE Job SET status = 'waiting', agent_id = :a, updated_at = :now WHERE id = :id AND kind = 'handler' AND status IN ['running', 'pending']", "sql", {
-    a: typeof req.body?.agent_id === "string" ? req.body.agent_id.slice(0, 80) : null,
-    now: new Date().toISOString(),
-    id: req.params.id,
-  }).then(() => res.json({ ok: true }), (e) => httpError(res, e));
-});
-app.get("/api/worker/handlers", (req, res) => {
-  if (!rootOnly(req, res)) return;
-  void (async () => {
-    const rows = await adbQuery("SELECT id, payload, status, agent_id, summary, created_at, updated_at FROM Job WHERE kind = 'handler' ORDER BY created_at DESC LIMIT 100");
-    return { handlers: rows.map((r) => ({ id: r.id, ...JSON.parse(r.payload || "{}"), status: r.status, agent_id: r.agent_id ?? null, decision: r.summary ?? "", created_at: r.created_at, updated_at: r.updated_at })) };
-  })().then((r) => res.json(r), (e) => httpError(res, e));
-});
-
 /** recent threads: which entry, how it went, its agent (for the audit view and clean-up) */
 app.get("/api/worker/threads", (req, res) => {
   if (!rootOnly(req, res)) return;
   void (async () => {
-    const rows = await adbQuery("SELECT id, payload, status, agent_id, summary, error, attempts, changes, created_at, updated_at, claimed_at FROM Job WHERE kind = 'review' ORDER BY updated_at DESC LIMIT 200");
+    const rows = await adbQuery("SELECT id, payload, status, agent_id, summary, error, attempts, changes, result, created_at, updated_at, claimed_at FROM Job WHERE kind = 'review' ORDER BY updated_at DESC LIMIT 200");
     const out = [];
     for (const r of rows) {
       const p = JSON.parse(r.payload || "{}");
@@ -322,8 +235,9 @@ app.get("/api/worker/threads", (req, res) => {
         status: r.status,
         agent_id: r.agent_id ?? null,
         summary: r.summary ?? "",
-        // what it changed without asking (the audit trail for the small things)
         changes: JSON.parse(r.changes || "[]"),
+        // what it made in the graph, and how often the guard on its words refused one (job-writes.js)
+        ...(r.result ? await (async (w) => ({ made: await resultFor(w, { homes: null, root: true }), refused: w.filter((x) => x.kind === "refused") }))(JSON.parse(r.result).writes ?? []) : {}),
         error: r.error ?? null,
         attempts: Number(r.attempts ?? 0),
         created_at: r.created_at,
@@ -347,19 +261,6 @@ app.post("/api/worker/survey", (req, res) => {
     (e) => httpError(res, e),
   );
 });
-app.get("/api/worker/questions", (req, res) => {
-  if (!rootOnly(req, res)) return;
-  const status = ["open", "answered", "dismissed"].includes(String(req.query.status)) ? String(req.query.status) : "open";
-  void listQuestions(status).then((questions) => res.json({ questions }), (e) => httpError(res, e));
-});
-app.post("/api/worker/questions/answer", (req, res) => {
-  const identity = rootOnly(req, res);
-  if (!identity) return;
-  const b = req.body ?? {};
-  const ids = Array.isArray(b.ids) ? b.ids.slice(0, 100) : [];
-  if (!b.dismiss && !(typeof b.answer === "string" && b.answer.trim())) return res.status(400).json({ error: "an answer, or dismiss" });
-  void answerQuestions(ids, { answer: b.answer ?? "", dismiss: b.dismiss === true }, identity.user).then((r) => res.json(r), (e) => httpError(res, e));
-});
 app.get("/api/worker/proposals", (req, res) => {
   if (!rootOnly(req, res)) return;
   void listProposals().then((proposals) => res.json({ proposals }), (e) => httpError(res, e));
@@ -370,15 +271,12 @@ app.post("/api/worker/proposals/:id", (req, res) => {
   void decideProposal(req.params.id, req.body?.approve === true, typeof req.body?.reason === "string" ? req.body.reason.slice(0, 1000) : "", identity).then((r) => res.json(r), (e) => httpError(res, e));
 });
 
-/** R16: a person with authority for the class undoes a Filed write (filing.js undoFiled); never an agent */
+/** R16: a person with authority for the class undoes a Filed write (source-log.js undoFiled); never an agent */
 app.post("/api/filing/entries/:id/undo", (req, res) => {
   const identity = resolveIdentity(req.headers.authorization);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   if (identity.role || identity.agent || /\/agent:/.test(String(identity.user))) return res.status(403).json({ error: "a person with authority for the class undoes a write, never an agent" });
-  void (async () => {
-    const { liveEnv, undoFiled } = await import("./filing.js");
-    return undoFiled(req.params.id, identity.user, await liveEnv());
-  })().then((r) => res.json(r), (e) => (e?.refused ? res.status(409).json({ error: String(e.message) }) : httpError(res, e)));
+  void logEnv().then((env) => undoFiled(req.params.id, identity.user, env)).then((r) => res.json(r), (e) => (e?.refused ? res.status(409).json({ error: String(e.message) }) : httpError(res, e)));
 });
 
 /** queue the entries saved before the worker existed (newest first; demand still goes first) */
@@ -389,7 +287,7 @@ app.post("/api/worker/backfill", (req, res) => {
   void (async () => {
     const kind = firstJob(worker.pool);
     if (!kind) return { queued: 0, note: "the pool has no threads" };
-    const rows = await adbQuery(`SELECT @rid AS rid FROM ${ENTITY_LABEL} WHERE _reviewed_at IS NULL AND embed_identity IS NOT NULL${ASSERTIONS}${liveClause()} ORDER BY updated_at DESC LIMIT 500`);
+    const rows = await adbQuery(`SELECT @rid AS rid FROM ${ENTITY_LABEL} WHERE _reviewed_at IS NULL AND embed_identity IS NOT NULL AND _kind = 'section'${liveClause()} ORDER BY updated_at DESC LIMIT 500`);
     for (const r of rows) await enqueue(kind, { rid: String(r.rid) }, { key: `${kind}:${r.rid}` });
     return { queued: rows.length };
   })().then((r) => res.json(r), (e) => httpError(res, e));
@@ -491,7 +389,7 @@ app.post("/api/grants/:id/revoke", (req, res) => {
   const ctx = httpScope(req, res);
   if (ctx) void revokeGrant({ id: req.params.id }, ctx.identity, ctx.scope).then((r) => res.json(r), (e) => httpError(res, e));
 });
-/** shares proposed by this person's agents: status, confirm, decline (the chat card) */
+/** shares proposed by this person's agents: status, confirm, decline */
 app.get("/api/grants/proposals/:id", (req, res) => {
   const ctx = httpScope(req, res);
   if (ctx) void proposalStatus(req.params.id, ctx.identity, ctx.scope).then((r) => res.json(r), (e) => httpError(res, e));
@@ -512,39 +410,6 @@ app.post("/api/grants/proposals/:id/decline", (req, res) => {
   if (ctx) void declineProposal(req.params.id, ctx.identity, ctx.scope).then((r) => res.json(r), (e) => httpError(res, e));
 });
 
-/** access requests: the asker's card (their own) and the owners' side (routed to them) */
-app.get("/api/requests", (req, res) => {
-  const ctx = httpScope(req, res);
-  if (ctx) void incomingRequests(ctx.identity).then((r) => res.json(r), (e) => httpError(res, e));
-});
-app.get("/api/requests/:id", (req, res) => {
-  const ctx = httpScope(req, res);
-  if (ctx) void askerRequest(req.params.id, ctx.identity).then((r) => res.json(r), (e) => httpError(res, e));
-});
-app.post("/api/requests/:id/confirm", (req, res) => {
-  const ctx = httpScope(req, res);
-  if (ctx) void confirmRequest(req.params.id, ctx.identity, ctx.scope).then((r) => res.json(r), (e) => httpError(res, e));
-});
-app.post("/api/requests/:id/withdraw", (req, res) => {
-  const ctx = httpScope(req, res);
-  if (ctx) void withdrawRequest(req.params.id, ctx.identity).then((r) => res.json(r), (e) => httpError(res, e));
-});
-app.post("/api/requests/:id/answer", (req, res) => {
-  const ctx = httpScope(req, res);
-  if (!ctx) return;
-  if (ctx.identity.caps.write === "deny") return res.status(403).json({ error: "graph writes are denied for this identity" });
-  const b = req.body ?? {};
-  const args = {
-    entries: Array.isArray(b.entries) ? b.entries.slice(0, 32).map(String) : [],
-    ...(typeof b.until === "string" && b.until ? { until: b.until } : {}),
-  };
-  void answerRequest(req.params.id, args, ctx.identity, ctx.scope).then((r) => res.json(r), (e) => httpError(res, e));
-});
-app.post("/api/requests/:id/dismiss", (req, res) => {
-  const ctx = httpScope(req, res);
-  if (ctx) void dismissRequest(req.params.id, ctx.identity).then((r) => res.json(r), (e) => httpError(res, e));
-});
-
 /** entities the caller owns (by home), for picking what to grant */
 app.get("/api/entities", (req, res) => {
   const ctx = httpScope(req, res);
@@ -552,7 +417,7 @@ app.get("/api/entities", (req, res) => {
   const q = String(req.query.q ?? "").trim().slice(0, 80);
   // case-insensitive: people type "thinkcentre" for "ThinkCentre"
   const match = q ? ` AND (name ILIKE '%${likeTerm(q)}%' OR text_identity ILIKE '%${likeTerm(q)}%')` : "";
-  void adbQuery(`SELECT name, _home FROM ${ENTITY_LABEL} WHERE name IS NOT NULL${match}${homeFilter(ctx.scope, { own: true })}${liveClause()}${ASSERTIONS} ORDER BY name LIMIT 25`).then(
+  void adbQuery(`SELECT name, _home FROM ${ENTITY_LABEL} WHERE name IS NOT NULL${match}${homeFilter(ctx.scope, { own: true })}${liveClause()}${ENTRIES} ORDER BY name LIMIT 25`).then(
     (rows) => res.json({ entities: rows.map((r) => ({ name: r.name, home: homeLabel(r._home) })) }),
     (e) => httpError(res, e),
   );

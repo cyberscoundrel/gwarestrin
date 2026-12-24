@@ -9,7 +9,8 @@
  *
  * So by default a filing worker reads as the top of the organization: every class, instance and note, every table of
  * the shop's systems, whatever the writer's position. What does not change: the note stays where it is (its home is its
- * writer's position, and the check may only raise it), and every write keeps the floor of what its writer read (R11.13).
+ * writer's position, and the check may only raise it). What the worker writes is homed by its ends, not by what it read,
+ * and a guard on its words keeps what the note's readers can't see out of them (connections.js, write-guard.js).
  *
  * The switch: WORKER_AUDIENCE=writer (graph-rag's environment) gives the November behaviour back, workers at the
  * writer's audience. Read at each call, so a test or a restart flips it.

@@ -3,7 +3,7 @@
  *
  * Each node facet (identity, location, state, temporal, relations, + any
  * custom name) gets an LSM_VECTOR index over `n.embed_<facet>`; facet texts
- * are authored by the calling model via upsert_entities. search_graph embeds
+ * are written with the entry. search_graph embeds
  * the query and fans out over facet indexes, merging nearest-per-node.
  * A periodic sweep backfills the deterministic identity facet for nodes that
  * were written via raw queries (model-authored facets are never synthesized).
@@ -14,26 +14,22 @@
  * which pi-mcp-adapter cannot send).
  */
 import { watchFile } from "node:fs";
-import { parseValidUntil } from "./extent.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { DOC_STORE, GRADER_MODEL, log, loops, PORT, POSITION_MAP_PATH, PRUNE_SINK, SWEEP_INTERVAL_MS, TOKEN_MAP_PATH } from "./context.js";
 import { adbCommand, ensureIndex, ENTITY_LABEL, FACETS, knownIndexes } from "./db.js";
-import { loadPositionMap, loadTokenMap, personOf, positionMap, requireCap, resolveWriteHome, SCOPED, scopeOf, writerOf } from "./scope.js";
+import { loadPositionMap, loadTokenMap, positionMap, requireCap, SCOPED, scopeOf } from "./scope.js";
 import { aboutThing, queryGraph, schemaGraph, searchGraph } from "./search.js";
-import { derivedFloor, ensureReadMarkSchema, entryAudience, recordReads, regradeTick } from "./floor.js";
-import { approvePending, backfillIdentity, decideWrite, ensurePendingSchema, executeGraph, listPending, queueWrite, rejectPending, setHome, upsertEntities } from "./write.js";
+import { ensureReadMarkSchema, entryAudience, recordReads, regradeTick } from "./floor.js";
+import { approvePending, backfillIdentity, decideWrite, ensurePendingSchema, executeGraph, listPending, queueWrite, rejectPending, setHome } from "./write.js";
 import { ensureGrantSchema, findShareable, grantAccess, listGrants, refreshGrants, revokeGrant } from "./sharing.js";
-import { ensureNeedSchema, expireRequests, requestAccess } from "./requests.js";
-import { docStore, ensureDocumentSchema, readDocument, requestIngest, sweepOrphanDocuments } from "./ingest.js";
-import { ensureWorkerSchema, expireLeases, PROPOSED_NOTE, wakeIdleWaiting, worker, workerModel, workerTick } from "./worker-pool.js";
-import { registerWorkerTools, workerUpsert } from "./worker-tools.js";
-import { registerRecordTools } from "./record-tools.js";
-import { jobContext, liveEnv, registerHeldTools } from "./filing.js";
-import { watchWorkerReads } from "./question-guard.js";
-import { gateOffRecordTools, isOffRecord, loadThreadRecords, OFF_RECORD_REFUSAL, registerThreadRecordRoute } from "./record-state.js";
+import { docStore, ensureDocumentSchema, readDocument, sweepOrphanDocuments } from "./ingest.js";
+import { ensureWorkerSchema, expireLeases, wakeIdleWaiting, worker, workerModel, workerTick } from "./worker-pool.js";
+import { registerSourceTools, registerWorkerTools } from "./worker-tools.js";
+import { registerNoteTools } from "./note-tools.js";
+import { jobContext, liveEnv } from "./filing.js";
+import { watchWorkerReads } from "./write-guard.js";
 import { statements as modelStatements } from "./model/schema.js";
-import { batchTick, ensureMasterSchema, registerHandlerTools, registerLiaisonTools, registerMasterTools } from "./master-tools.js";
 import { ensurePruneSchema, pruneExpired, pruneSink } from "./pruning.js";
 import { ensurePolicySchema, loadPolicy, policy } from "./org-policy.js";
 import { settleTightening } from "./tightening.js";
@@ -79,20 +75,17 @@ export function createServer(identity) {
   // the graph worker's agents (see delegation.js): their own tools, not the sharing and review ones
   const role = identity.role?.kind;
   // a worker reads only what its entry's people see (R11: one worker per home, "each seeing only its
-  // audience"), resolved once per request. There is no way past it: the orchestrator (master) is the one
-  // that sees everything. An audience that can't be resolved reads nothing, never the delegator's whole view.
+  // audience"), resolved once per request. There is no way past it: only the class tree's agents
+  // (master) see everything. An audience that can't be resolved reads nothing, never the delegator's whole view.
   let audience;
   const readScope = async () => {
     if (role !== "worker") return scope;
     audience ??= entryAudience(identity.role);
     return (await audience) ?? (SCOPED ? NOTHING : scope);
   };
-  // listed whether or not the thread is on record: the agent's client keeps the list it fetched when it connected.
-  // An off-record chat agent is refused at the call (gateOffRecordTools, record-state.js), and again by need("write").
   const writable = caps.write !== "deny";
   const need = (cap) => {
     requireCap(caps, cap);
-    if (cap === "write" && isOffRecord(identity)) throw new Error(OFF_RECORD_REFUSAL);
     // raw queries bypass the home filter: only for the root of the tree
     if (cap === "raw" && !scope.root) throw new Error("raw graph queries require the root position");
   };
@@ -100,14 +93,14 @@ export function createServer(identity) {
     ? `\nEach entity has a home position; you only see entities homed at your positions or below them.`
     : "";
   // a discovery run is held to read tools, the class tree and instances (discovery.js, R11)
-  const server = gateDiscoveryTools(gateOffRecordTools(new McpServer({ name: "graph-rag", version: "0.3.0" }), identity), identity, { isDiscoveryEntry: async (rid) => Boolean(await discoveryRunOf(rid)) });
-  // what a filing worker is shown, remembered for the guard on its questions to the note's writer (question-guard.js)
+  const server = gateDiscoveryTools(new McpServer({ name: "graph-rag", version: "0.3.0" }), identity, { isDiscoveryEntry: async (rid) => Boolean(await discoveryRunOf(rid)) });
+  // what a filing worker is shown, remembered for the guard on what it writes (write-guard.js)
   if (SCOPED && role === "worker") watchWorkerReads(server, identity, async (id) => ({ env: await liveEnv(), ctx: await jobContext(id) }));
   // each identity is only shown the tools its capabilities allow (the
   // handlers check again: listing is not the boundary)
 
   // raw Cypher/SQL bypasses every read filter: only listed for raw identities, and never for a worker,
-  // which sees only its audience (R11). A worker's raw commands (execute_graph) are always proposals.
+  // which sees only its audience (R11).
   if (caps.raw === true && scope.root && role !== "worker") server.tool(
     "query_graph",
     `Run a READ-ONLY query against the knowledge graph (openCypher or SQL). Use for exact identifiers, structure, and schema exploration. Returns JSON rows.`,
@@ -127,7 +120,7 @@ export function createServer(identity) {
     "search_graph",
     `Semantic (embedding) search over per-facet vector indexes of the knowledge graph. Facets:
 ${facetDoc}
-Custom facets created via upsert_entities are also searchable. With the results comes their
+With the results comes their
 neighbourhood: everything within two connections of the first five, each connection with its words and each note
 with its current text; it says plainly when it was cut at max_nodes. Use for conceptual or
 paraphrased questions; temporal_filter (property + after/before ISO datetimes) narrows by
@@ -173,67 +166,12 @@ It searches what the people who see your entry see, and nothing more.`
     },
   );
 
-  if (writable) server.tool(
-    "upsert_entities",
-    `Create or update graph entities with per-facet semantic indexes. For each entity provide
-facet texts — a concise natural-language sentence per facet capturing that aspect (facet
-list below). Provide only facets you have information for. Unknown facet names are allowed
-and indexed lazily. Include datetime facts BOTH as properties (for temporal_filter) and
-inside facet texts. Facets say what the entry is about, never where it lives or who can see
-it (a position, "admins only", "an Operations note"): that is its home, kept apart, and it can change.
-Things that stop mattering on a date (a visit, an event, this week's schedule, a temporary state)
-get valid_until: an ISO date or e.g. "7d"; after it they drop out of searches and are later
-removed. Leave it out for what lasts (where things are, how things are done, decisions); grading
-fills it in when the content clearly ends, and "lasting" keeps an entry from ever expiring. To
-change an existing entry's end date, upsert it again with valid_until.${SCOPED ? `
-Entities land at your position by default; \`home\` may name one of your positions or one above it
-(restricting who sees them), never one below or beside yours.${role === "worker" ? ` An entry that already exists is
-updated where it lives: leave \`home\` out for it (set_home moves an entry).` : ""}` : ""}
-${facetDoc}`,
-    {
-      ...(SCOPED ? { home: z.string().optional() } : {}),
-      entities: z
-        .array(
-          z.object({
-            name: z.string().min(1),
-            labels: z.array(z.string()).optional(),
-            properties: z.record(z.union([z.string(), z.number(), z.boolean()])).optional(),
-            facets: z.record(z.string()).optional(),
-            valid_until: z.string().optional(),
-          }),
-        )
-        .max(64),
-      ...(role === "worker" ? { reason: z.string().max(600).optional(), propose: z.boolean().optional() } : {}),
-    },
-    async (args) => {
-      need("write");
-      if (role === "worker") return { content: [{ type: "text", text: JSON.stringify(await workerUpsert(args, identity, scope)) }] };
-      const home = resolveWriteHome(scope, args.home);
-      // end dates resolve now ("7d" from today), not when a queued write is approved
-      const now = Date.now();
-      const entities = args.entities.map((e) => {
-        const v = parseValidUntil(e.valid_until, now);
-        return v === undefined ? e : { ...e, valid_until: v.valid_until ?? "lasting" };
-      });
-      // fixed at request time: what the requester read, not the approver
-      // the one write-or-propose rule for graph writes (write.js decideWrite): the derived floor and the identity's queuing
-      const d = decideWrite(identity, { kind: "upsert" }, { origin: home });
-      const write = { entities, home, floor: d.floor ?? derivedFloor(identity, home), written_at: new Date(now).toISOString(), ...writerOf(identity) };
-      if (d.action !== "direct") {
-        const pending = await queueWrite({ kind: "upsert", payload: JSON.stringify(write), user: identity.user, home: d.home ?? home });
-        return { content: [{ type: "text", text: JSON.stringify({ ...pending, ...(d.reason ? { reason: d.reason } : {}) }) }] };
-      }
-      return { content: [{ type: "text", text: JSON.stringify(await upsertEntities(write)) }] };
-    },
-  );
-
-  if (caps.raw === true && scope.root) server.tool(
+  if (caps.raw === true && scope.root && role !== "worker") server.tool(
     "execute_graph",
     "Execute a WRITE command against the knowledge graph (openCypher or SQL): ONE statement per call (no ';'-separated statements). Depending on your identity capabilities this executes immediately or is queued for review.",
     {
       command: z.string().min(1),
       language: z.enum(["cypher", "sql"]).optional(),
-      ...(role === "worker" ? { reason: z.string().max(600).optional(), propose: z.boolean().optional() } : {}),
     },
     async (args) => {
       need("write");
@@ -256,7 +194,7 @@ ${facetDoc}`,
     },
   );
 
-  if (SCOPED && writable) server.tool(
+  if (SCOPED && writable && role !== "worker") server.tool(
     "set_home",
     `Move entities to another home position. Moving one up (to a position above its home) restricts
 who sees it and applies directly; moving it anywhere else widens who sees it and is queued for a
@@ -265,34 +203,11 @@ homes you can see).`,
     {
       entities: z.array(z.object({ name: z.string().min(1), home: z.string().optional() })).min(1).max(32),
       to: z.string().min(1),
-      ...(role === "worker" ? { reason: z.string().max(600).optional(), propose: z.boolean().optional() } : {}),
     },
     async (args) => {
       need("write");
-      // a worker finds (and so moves) only what its audience sees: a name above it is "no visible entity", as for anyone
       const r = await setHome(args, identity, await readScope());
-      if (role === "worker" && r.results.some((x) => x.queued)) r.note = PROPOSED_NOTE;
       return { content: [{ type: "text", text: JSON.stringify(r) }] };
-    },
-  );
-
-  if (SCOPED && writable && !role) server.tool(
-    "ingest_document",
-    `Add a long document (a manual, a meeting transcript, a report) to the knowledge graph. Give
-its full text, a short title and a one-sentence description. The text is kept in the document
-store; the graph gets the document's entry and one searchable section per page or so, each filed
-where it belongs (a sensitive part may be filed higher than the rest). valid_until works as in
-upsert_entities. Re-ingesting the same title replaces the document.`,
-    {
-      title: z.string().min(3).max(200),
-      description: z.string().min(3).max(500),
-      text: z.string().min(20),
-      ...(SCOPED ? { home: z.string().optional() } : {}),
-      valid_until: z.string().optional(),
-    },
-    async (args) => {
-      need("write");
-      return { content: [{ type: "text", text: JSON.stringify(await requestIngest(args, identity, scope)) }] };
     },
   );
 
@@ -331,22 +246,14 @@ a class with its parents and description.${role === "worker" ? " It shows what y
   // ---- a graph worker thread's own tools (one queue entry: its entry) ----
   if (SCOPED && role === "worker") registerWorkerTools(server, { identity, scope, need });
 
-  // ---- a person's chat agent puts a condensed section of an on-record thread on record (record-tools.js) ----
-  if (SCOPED && writable && !role) registerRecordTools(server, { identity, scope, need });
-  // the questions filing workers hold for this person (R2): their own chat agent lists and answers them (filing.js)
-  if (SCOPED && !role) registerHeldTools(server, { identity, need, personOf });
+  // ---- a person's chat agent puts a note on the graph, and hears what came of it (note-tools.js) ----
+  if (SCOPED && writable && !role) registerNoteTools(server, { identity, scope, need });
 
   // ---- the class tree, instances and dependency, by role (routes-classes.js) ----
   if (SCOPED) registerClassTools(server, { identity, scope, need, readScope });
 
-  // ---- the master's tools: start workers, settle stops, hand the rest to the operator ----
-  if (SCOPED && role === "master") registerMasterTools(server, { identity });
-
-  // ---- a handler's tools: one stopped worker, settled with the operator ----
-  if (SCOPED && role === "handler") registerHandlerTools(server, { identity });
-
-  // ---- the liaison's tools: workers' questions and proposals, for the admin ----
-  if (SCOPED && role === "liaison") registerLiaisonTools(server, { identity });
+  // ---- the source tables, for the agents that build and fill the class tree ----
+  if (SCOPED && role === "master") registerSourceTools(server, { identity });
 
   if (SCOPED) server.tool(
     "read_document",
@@ -373,8 +280,7 @@ positions and the people things can be shared with.
 When the person asks you to let a position or a person know about something ("let Sales know what
 this email said", "share the line 2 plan with the floor", "show bob the Toro schedule"):
 1. Work out what "this" is from the conversation. If it isn't in the knowledge graph yet (e.g. text
-   pasted into the chat), it gets there only through the record: on record, record it and use its title;
-   off record nothing can be written, so say so and offer the person the switch.
+   pasted into the chat), offer to keep it as a note first (file_note), and share that note.
 2. Otherwise call find_shareable with a short description and pick the matching entries; mention
    related entries only if the person seems to want them too.
 3. Match who they named: a team or role to one of the returned positions ("to"), one named person
@@ -382,8 +288,8 @@ this email said", "share the line 2 plan with the floor", "show bob the Toro sch
 4. Propose with grant_access: the entries, that position or person and a one-sentence reason in
    the person's words; leave "until" out unless they said how long (the organization's default
    applies).
-5. Tell them the share is waiting for their confirmation in the chat (and, if the entry's save was
-   queued, for that approval too). Nothing is shared until they confirm.`,
+5. Tell them the share is waiting for their confirmation under Approvals. Nothing is shared until
+   they confirm.`,
     { query: z.string().min(1), k: z.number().int().min(1).max(32).optional() },
     async (args) => {
       need("read");
@@ -398,7 +304,7 @@ a whole subtree (a position and everything below it). Name the recipient with "t
 its holders and those above it see the data) or "person" (one person and their agents only). Give a
 reason; "until" ("14d" or an ISO date) is optional,
 the organization's default length applies without it, and its maximum always does. People share what they own at once; agents propose and
-the person confirms (a card in their chat). Data you only see through a grant can't be granted
+the person confirms (under Approvals). Data you only see through a grant can't be granted
 onward. To find what to share, use find_shareable.`,
     {
       entities: z.array(z.object({ name: z.string().min(1), home: z.string().optional() })).min(1).max(32).optional(),
@@ -411,28 +317,6 @@ onward. To find what to share, use find_shareable.`,
     async (args) => {
       need("write");
       return { content: [{ type: "text", text: JSON.stringify(await grantAccess(args, identity, scope)) }] };
-    },
-  );
-
-  if (SCOPED && !role) server.tool(
-    "request_access",
-    `Ask for information the person can't see. When the knowledge graph doesn't answer their
-question (search_graph finds nothing that answers it), offer to ask; if they agree, call this
-with their question in their own words. graph-rag checks the whole graph, including parts the
-person can't see, and quietly asks the people who own anything that matches; an owner may then
-share it with them. If nothing matches yet, the question is posted for the people most likely to
-know, and anything saved later that answers it is offered to them. The person confirms the request
-on a card in the chat first, since it carries their question and name to others. Off record it is
-refused, like every write: say so and offer the person the switch.
-
-You never learn whether anything matched, who was asked, or whether anyone said no: never say
-that the information exists or that someone has it. Say the request is waiting for their
-confirmation; once confirmed, if someone shares an answer it shows up in their searches (and on
-the card), and you can search again.`,
-    { question: z.string().min(3).max(500) },
-    async (args) => {
-      need("read");
-      return { content: [{ type: "text", text: JSON.stringify(await requestAccess(args, identity, scope)) }] };
     },
   );
 
@@ -509,7 +393,7 @@ async function boot() {
   // declared, or SQL WHERE can't see it (see upsertEntities)
   await adbCommand(`CREATE PROPERTY ${ENTITY_LABEL}._home IF NOT EXISTS STRING`).catch(() => {});
   await adbCommand(`CREATE INDEX IF NOT EXISTS ON ${ENTITY_LABEL} (_home) NOTUNIQUE`).catch(() => {});
-  for (const prop of ["_origin", "_grade", "_valid_until", "_valid_by", "_ungraded", "_placed_by", "_placed_at", "_written_by"]) await adbCommand(`CREATE PROPERTY ${ENTITY_LABEL}.${prop} IF NOT EXISTS STRING`).catch(() => {});
+  for (const prop of ["_origin", "_grade", "_valid_until", "_valid_by", "_ungraded", "_placed_by", "_placed_at", "_written_by", "_kind"]) await adbCommand(`CREATE PROPERTY ${ENTITY_LABEL}.${prop} IF NOT EXISTS STRING`).catch(() => {});
   await adbCommand(`CREATE INDEX IF NOT EXISTS ON ${ENTITY_LABEL} (name, _origin) NOTUNIQUE`).catch(() => {});
   // the organization model's types (model/schema.js): classes on Entity, SUBCLASS_OF, INSTANCE_OF, DEPENDS_ON,
   // ABOUT, the filing log and workers' requests, and the on-record marker; idempotent DDL, run at every start
@@ -533,7 +417,6 @@ async function boot() {
   if (SCOPED) {
     await ensureGrantSchema();
     await refreshGrants();
-    await ensureNeedSchema();
     await ensureDocumentSchema();
     await ensureWorkerSchema();
     setInterval(() => void loops.run("worker jobs", workerTick), 5_000);
@@ -543,19 +426,13 @@ async function boot() {
     // a rule change still being worked through: at boot it is what a restart left
     void loops.run("re-homing", settleTightening);
     setInterval(() => void loops.run("re-homing", settleTightening), 10_000);
-    await ensureMasterSchema();
-    setInterval(() => void loops.run("batches", batchTick), 30_000);
     const { url } = startRunner(loops);
     log.info(url ? `agents run on ${url}` : "AGENT_HOST_URL is not set: graph-rag starts no agents, its queue waits");
     log.info(`graph worker: ${worker.enabled && workerModel() ? `on (${workerModel()}${worker.profile ? `, from profile ${worker.profile}` : ""})` : "off"}`);
     if (!docStore) log.warn(`DOC_STORE=${DOC_STORE} isn't a known store: documents can't be ingested`);
-    await expireRequests();
-    setInterval(() => void refreshGrants().then(expireRequests), 60_000);
+    setInterval(() => void refreshGrants(), 60_000);
   }
   await ensurePendingSchema();
-  // the on/off-record gate (record-state.js): before the first request, so a restart can't open a thread that was off
-  await loadThreadRecords();
-  registerThreadRecordRoute(app);
   console.log(`[graph-rag] indexes ready: ${[...knownIndexes].join(", ")}`);
   const sweep = () =>
     loops.run("sweep", async () => {

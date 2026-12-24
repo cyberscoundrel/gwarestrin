@@ -1,6 +1,6 @@
 /**
- * The graph worker's job queue and the pool of threads (see pool.js): claiming, finishing and resuming threads,
- * their questions and proposals, the change log, and the worker's settings and status.
+ * The graph worker's job queue and the pool of threads (see pool.js): claiming and finishing threads, what each made,
+ * the proposals earlier versions left, the change log, and the worker's settings and status.
  *
  * A thread's unit of work is a record's sections at one home (R11: a record whose sections have different homes
  * is split by home, one worker per home). Its brief holds nothing its sections' people can't see (R7), and is a
@@ -17,9 +17,11 @@ import { recordReads } from "./floor.js";
 import { workerReader } from "./worker-audience.js";
 import { assertBrief, scopeBrief, shortSectionId } from "./model/brief.js";
 import { briefSource } from "./model/sources.js";
-import { accountGiven, ensureFilingSchema, kickBack, liveEnv, settleProposals } from "./filing.js";
+import { ensureFilingSchema, jobContext, liveEnv } from "./filing.js";
+import { collectWrites } from "./job-writes.js";
+import { ensureSourceLogSchema, logEnv, settleProposals } from "./source-log.js";
+import { hiddenIn, openMemory } from "./write-guard.js";
 import { entriesByUser, positionMap, SCOPED } from "./scope.js";
-import { emitSignal, MASTER, masterStatus, openItems } from "./master-tools.js";
 import { describeEntry } from "./data-entry.js";
 import { sectionText } from "./connections.js";
 
@@ -48,38 +50,27 @@ export async function ensureWorkerSchema() {
   for (const prop of ["_norm"]) await adbCommand(`CREATE PROPERTY ${ENTITY_LABEL}.${prop} IF NOT EXISTS STRING`).catch(() => {});
   for (const prop of ["_homes", "_alias_norms", "_keys"]) await adbCommand(`CREATE PROPERTY ${ENTITY_LABEL}.${prop} IF NOT EXISTS LIST`).catch(() => {});
   await adbCommand(`CREATE INDEX IF NOT EXISTS ON ${ENTITY_LABEL} (_norm) NOTUNIQUE`).catch(() => {});
-  for (const prop of ["agent_id", "summary", "lease_until", "claimed_at", "changes"]) await adbCommand(`CREATE PROPERTY Job.${prop} IF NOT EXISTS STRING`).catch(() => {});
+  for (const prop of ["agent_id", "summary", "lease_until", "claimed_at", "changes", "result"]) await adbCommand(`CREATE PROPERTY Job.${prop} IF NOT EXISTS STRING`).catch(() => {});
   await adbCommand(`CREATE PROPERTY ${ENTITY_LABEL}._reviewed_at IF NOT EXISTS STRING`).catch(() => {});
-  await adbCommand("CREATE DOCUMENT TYPE WorkerQuestion IF NOT EXISTS").catch(() => {});
-  for (const prop of ["id", "job_id", "entry", "entry_name", "question", "options", "why", "asked_by", "status", "answer", "answered_by", "created_at", "answered_at"]) {
-    await adbCommand(`CREATE PROPERTY WorkerQuestion.${prop} IF NOT EXISTS STRING`).catch(() => {});
-  }
-  await adbCommand("CREATE INDEX IF NOT EXISTS ON WorkerQuestion (job_id) NOTUNIQUE").catch(() => {});
   await adbCommand("CREATE EDGE TYPE RELATES IF NOT EXISTS").catch(() => {});
   for (const prop of ["rel", "evidence", "job", "at"]) await adbCommand(`CREATE PROPERTY RELATES.${prop} IF NOT EXISTS STRING`).catch(() => {});
   await adbCommand(`CREATE PROPERTY ${ENTITY_LABEL}._task_by IF NOT EXISTS STRING`).catch(() => {});
-  // a Held piece's question names whoever put the record on record, and its entry (filing.js)
   await ensureFilingSchema();
+  await ensureSourceLogSchema();
   // a crash mid-job leaves it running: it runs again (threads keep their lease: their workspace may still run them)
   await adbCommand("UPDATE Job SET status = 'pending' WHERE status = 'running' AND kind <> 'review'").catch(() => {});
   try {
     const row = (await adbQuery("SELECT FROM OrgPolicy WHERE scope = 'worker' LIMIT 1"))[0];
     if (row) {
       const saved = JSON.parse(row.json);
-      worker = { ...worker, ...saved, pool: withoutMaster(poolSettings(saved.pool ?? {}, POOL_DEFAULTS)), updated_by: row.updated_by ?? null, updated_at: row.updated_at ?? null };
+      worker = { ...worker, ...saved, pool: poolSettings(saved.pool ?? {}, POOL_DEFAULTS), updated_by: row.updated_by ?? null, updated_at: row.updated_at ?? null };
     }
   } catch {
     /* defaults */
   }
-  // notes that waited for the orchestrator's next batch get a thread of their own: no orchestrator runs any more
+  // notes that an earlier version left for its orchestrator's next batch get a thread of their own
   await adbCommand("UPDATE Job SET kind = 'review' WHERE kind = 'intake' AND status = 'pending'").catch(() => {});
 }
-
-/**
- * December runs no orchestrator (nor handlers, nor a liaison): the switch stays off whatever is stored or sent. Its
- * code is still here, unreachable, for a later removal (docs/build/december-decouple-status.md).
- */
-export const withoutMaster = (pool) => ({ ...pool, master: false });
 
 /** queue a job once: a pending one with the same key is reused (and raised in priority) */
 export async function enqueue(kind, payload, { key, priority = 0 } = {}) {
@@ -150,8 +141,7 @@ function levelRoom(groups) {
 /**
  * The admin's workspace claims up to `limit` threads to run: due review jobs, highest priority first,
  * within the day's budget. Each comes with its brief (a first start: its sections and their record,
- * checked against the floor) or its resume message (an answered question, a decided
- * proposal) and the thread's agent if it has one. A brief that would carry anything above the worker's
+ * checked against the floor) or its resume message (a decided proposal) and the thread's agent if it has one. A brief that would carry anything above the worker's
  * floor is refused here, and the job fails with the reason: no worker ever sees it.
  */
 export async function claimThreads(limit, groups) {
@@ -209,11 +199,12 @@ export async function claimThreads(limit, groups) {
         // every brief is logged before it goes out (the integrator's leak gate scans BriefLog); one that can't be logged isn't sent
         // the message is computed here so the log holds exactly what the worker receives, `why` included
         message = taskBrief({ ...composed, why: payload.why });
+        // what the worker is shown from here on is remembered, for the guard on what it writes (write-guard.js)
+        await openMemory({ adbQuery, adbCommand }, job.id);
         await logBrief({ record: setup.payload.record, worker: job.id, composed, why: payload.why ?? null, message });
       } catch (e) {
         // the brief would show the worker something its sections' people can't see: refused here, never sent
         await adbCommand("UPDATE Job SET status = 'failed', summary = :s, error = :s, updated_at = :now WHERE id = :id", "sql", { s: `brief refused: ${String(e.message).slice(0, 600)}`, now: now.toISOString(), id: job.id });
-        if (payload.parent === MASTER) await emitSignal("stopped", { job_id: job.id, data: { title: payload.label ?? "a worker", reason: "its brief was refused", error: String(e.message).slice(0, 600) } });
         log.warn(`thread ${String(job.id).slice(0, 8)}: brief refused: ${String(e.message).slice(0, 160)}`);
         continue;
       }
@@ -243,7 +234,7 @@ export async function claimThreads(limit, groups) {
  * A review job becomes a filing job: one record, its sections at one home (R11: split by home, one worker per home).
  * A job queued for one section (no orchestrator: write.js queues one per section) takes in the record's other
  * sections at that home that no filing job holds yet, and one whose section another job already holds is done.
- * Gates: nothing off record reaches a worker (R11), and a section the check hasn't answered waits (NEEDS A RULING
+ * Gates: only a person's note reaches a worker (R11), and a section the check hasn't answered waits (NEEDS A RULING
  * F11: its home may still drop, and the worker would have read above it). Returns { payload } or { skip, why }.
  */
 export async function filingJob(jobId, payload, db = { adbQuery, adbCommand }, positions = positionMap) {
@@ -271,11 +262,11 @@ export async function filingJob(jobId, payload, db = { adbQuery, adbCommand }, p
 
 /**
  * The brief a filing worker starts with (R7): the record's sections at its home, the record (its title only if its
- * audience sees it: R11), the class tree, the instances its sections relate to with the dependencies between them,
- * how each source is committed to, and any Kept or Held pieces it re-files. Gathered here, then scoped to the
+ * audience sees it: R11), the class tree, the instances its sections relate to with the dependencies between them, and
+ * the organization's systems. Gathered here, then scoped to the
  * audience and checked (model/brief.js scopeBrief, assertBrief): a brief holding anything above it is refused.
  */
-export async function composeFilingBrief(payload, { db = { adbQuery }, positions = positionMap, sources, entries } = {}) {
+export async function composeFilingBrief(payload, { db = { adbQuery }, positions = positionMap, sources } = {}) {
   const home = payload.home;
   // December (worker-audience.js): the worker reads as the top by default (the user's ruling), as the note's home with
   // WORKER_AUDIENCE=writer. The note's home stays `home`: the brief names it as the writer's, and marks what's above it.
@@ -326,16 +317,12 @@ export async function composeFilingBrief(payload, { db = { adbQuery }, positions
   // both ends seen, and the link's own home seen (none: the root)
   const dependencies = deps.filter((d) => kept.has(String(d.src)) && kept.has(String(d.dst)) && linkSeen(d.home)).map((d) => ({ from: String(d.src), to: String(d.dst), stated_as: d.stated_as ?? null, note: d.note ?? null }));
   assertBrief(brief, positions);
-  // the Kept or Held pieces it re-files (R11): only this record's, at this home
-  const byId = entries ?? (async (id) => (await import("./filing.js")).arcadeStore().entries({ id }));
-  const toRefile = [];
-  for (const id of Array.isArray(payload.refile) ? payload.refile : []) for (const e of await byId(id)) if (e.record === payload.record && e.home === home) toRefile.push({ entry: e.id, outcome: e.outcome, piece: e.piece, section: order(e.section) >= 0 ? shortSectionId(order(e.section)) : e.section });
-  return { brief, dropped, dependencies, refile: toRefile };
+  return { brief, dropped, dependencies };
 }
 
 /**
  * One BriefLog row per brief sent (model/schema.js BriefLog, the integrator's: a document, outside the graph):
- * { id, record, audience, worker (the job), brief (JSON: the scoped brief, the dependencies and pieces to re-file that
+ * { id, record, audience, worker (the job), brief (JSON: the scoped brief, the dependencies that
  * go out with it, the `why` it carries, and the message as sent), dropped (JSON: what scopeBrief left out, counted),
  * at }. Throws when the row can't be written: the caller refuses the brief.
  */
@@ -345,7 +332,7 @@ export async function logBrief({ record, worker: job, composed, why = null, mess
     record: String(record),
     audience: String(composed.brief.audience),
     worker: String(job),
-    brief: JSON.stringify({ ...composed.brief, dependencies: composed.dependencies ?? [], refile: composed.refile ?? [], why, message }),
+    brief: JSON.stringify({ ...composed.brief, dependencies: composed.dependencies ?? [], why, message }),
     dropped: JSON.stringify(composed.dropped ?? {}),
     at: new Date().toISOString(),
   };
@@ -401,20 +388,32 @@ export async function releaseThread(jobId, waitMs = 60_000) {
   return { released: Number(r?.[0]?.count ?? 0) === 1 };
 }
 
-/** the thread ended its turn: done, or waiting on its open questions */
 /** a thread whose turn died on the model connection waits it out this many times before it counts as a failure */
 const MAX_OUTAGE_DEFERRALS = 6;
 
+/**
+ * What a filing job made, kept on the job: its writes over all its tries (job-writes.js), and the worker's own closing
+ * words, only when nobody who reads the note would learn from them what they can't see (write-guard.js). When the words
+ * can't be checked they aren't kept for the caller; the admin still has them (the job's summary).
+ */
+async function jobResult(jobId, summary) {
+  const env = await liveEnv();
+  const ctx = await jobContext({ role: { job: jobId } });
+  const said = String(summary ?? "").trim().slice(0, 2000);
+  const hidden = ctx && said ? await hiddenIn(env, ctx, said, { hints: true }).catch(() => [{}]) : [{}];
+  return { writes: await collectWrites(jobId), report: said && !hidden.length ? said : null };
+}
+
+/**
+ * A thread's turn ended. Normally: it is done, whatever it wrote (nothing at all is a result too, with the worker's last
+ * words as the reason). It failed when the agent failed, ran out of time or lost its model: it goes again, three tries.
+ */
 export async function finishThread(jobId, { status, summary, outage }) {
   if (!JOB_ID_RE.test(String(jobId))) throw Object.assign(new Error("invalid job"), { status: 400 });
   const job = (await adbQuery("SELECT payload, attempts FROM Job WHERE id = :id AND kind = 'review'", { id: jobId }))[0];
   if (!job) throw Object.assign(new Error("no such thread"), { status: 404 });
-  // open questions to the admin, undecided proposals, and requests the orchestrator hasn't answered: it waits.
-  // (A Held piece's question to the recorder is an outcome on record, not a wait: R2.)
-  const open =
-    Number((await adbQuery("SELECT count(*) AS n FROM WorkerQuestion WHERE job_id = :id AND status = 'open' AND asked_of IS NULL", { id: jobId }).catch(() => []))[0]?.n ?? 0) +
-    Number((await adbQuery("SELECT count(*) AS n FROM PendingWrite WHERE job_id = :id AND status = 'pending'", { id: jobId }).catch(() => []))[0]?.n ?? 0) +
-    Number((await adbQuery("SELECT count(*) AS n FROM WorkerRequest WHERE worker = :id AND status = 'open'", { id: jobId }).catch(() => []))[0]?.n ?? 0);
+  // a proposal of an earlier version nobody has decided: the thread waits for it
+  const open = Number((await adbQuery("SELECT count(*) AS n FROM PendingWrite WHERE job_id = :id AND status = 'pending'", { id: jobId }).catch(() => []))[0]?.n ?? 0);
   const now = new Date().toISOString();
   const payload = JSON.parse(job.payload || "{}");
   const model = `model:${workerModel()}`;
@@ -442,24 +441,16 @@ export async function finishThread(jobId, { status, summary, outage }) {
     delete payload.outages;
   }
   delete payload.resume;
-  // answers or decisions that came while it ran: it goes again with the first
+  // decisions that came while it ran: it goes again with the first
   const queued = !failed && Array.isArray(payload.next_resume) && payload.next_resume.length ? payload.next_resume.shift() : null;
   if (queued) payload.resume = queued;
   if (Array.isArray(payload.next_resume) && !payload.next_resume.length) delete payload.next_resume;
-  // a filing worker is done only once it has given its account of every entry it wrote (R10): asked for it once,
-  // and a thread that still gives none fails (what it filed stays in the log)
-  let account = null;
-  if (!failed && !queued && !open && payload.record && !(await accountGiven(jobId, payload, await liveEnv()))) {
-    account = payload.account_asked ? "missing" : "ask";
-    if (account === "ask") {
-      payload.account_asked = true;
-      payload.resume = { account: true };
-    }
-  }
-  if (account === "missing") summary = `${summary ?? ""}\n\n(no account given: the thread ends without one)`.trim();
-  const next = failed ? (attempts >= 3 ? "failed" : "pending") : queued || account === "ask" ? "pending" : account === "missing" ? "failed" : open ? "waiting" : "done";
-  await adbCommand("UPDATE Job SET status = :s, attempts = :a, summary = :sum, payload = :p, run_after = :ra, updated_at = :now WHERE id = :id", "sql", {
+  const next = failed ? (attempts >= 3 ? "failed" : "pending") : queued ? "pending" : open ? "waiting" : "done";
+  // what it made, also when it failed for good: what was written stands
+  const result = payload.record && (next === "done" || next === "failed") ? JSON.stringify(await jobResult(jobId, failed ? "" : summary)) : null;
+  await adbCommand("UPDATE Job SET status = :s, attempts = :a, summary = :sum, payload = :p, run_after = :ra, updated_at = :now, result = :res WHERE id = :id", "sql", {
     s: next,
+    res: result,
     a: attempts,
     sum: String(summary ?? "").slice(0, 4000),
     p: JSON.stringify(payload),
@@ -469,29 +460,16 @@ export async function finishThread(jobId, { status, summary, outage }) {
   });
   const sections = [...new Set([payload.rid, ...(Array.isArray(payload.sections) ? payload.sections : [])].filter((r) => RID_RE.test(String(r))))];
   if (next === "done") for (const r of sections) await adbCommand(`UPDATE ${r} SET _reviewed_at = :now`, "sql", { now }).catch(() => {});
-  // the master hears how its worker ended: done, or stopped (waiting on a decision, or failed for good)
-  if (payload.parent === MASTER && (next === "done" || next === "waiting" || next === "failed")) {
-    const title = payload.label ?? payload.task?.title ?? "a worker";
-    // a filing worker's outcomes, counted: the orchestrator checks its account against the source (R10)
-    const outcomes = payload.record ? await outcomeCounts(jobId) : null;
-    if (next === "done") await emitSignal("done", { job_id: jobId, data: { title, summary: String(summary ?? "").slice(0, 2000), ...(outcomes ? { outcomes, check: true } : {}) } });
-    else await emitSignal("stopped", { job_id: jobId, data: { title, reason: next === "failed" ? (account === "missing" ? "it gave no account of what it did" : "it failed three times") : "it's waiting on a decision", ...(outcomes ? { outcomes } : {}), ...(next === "failed" ? { error: String(summary ?? "").slice(0, 600) } : { ...(await openItems(jobId)), summary: String(summary ?? "").slice(0, 1200) }) } });
-  }
-  // R15: a filing worker that ended (done, or failed for good) with sections it left without an entry: graph-rag sends
-  // each back to the orchestrator itself, with the worker's last reply
-  if (payload.record && (next === "done" || next === "failed")) await kickBack(jobId, payload, summary, await liveEnv()).catch((e) => log.warn(`thread ${String(jobId).slice(0, 8)}: no kick-back: ${String(e?.message ?? e).slice(0, 160)}`));
   // a task's report stays on its task entry (what the survey found, for the admin and later tasks)
   if (payload.task && RID_RE.test(String(payload.rid)) && summary) await adbCommand(`UPDATE ${payload.rid} SET text_state = :sum`, "sql", { sum: String(summary).slice(0, 6000) }).catch(() => {});
   return { status: next };
 }
 
 /**
- * Wake a thread that waited: it resumes with this message. `reopen` (a Held question its recorder answered, R2): a
- * thread that was closed or failed meanwhile is woken too, since the answer is what its piece waited for and nobody
- * else would file it. Returns what became of it: "resumed", "queued" (it resumes once its running turn ends),
- * "missing", or "not resumed (<status>)".
+ * Wake a thread that waited on a proposal: it resumes with the decision. Returns what became of it: "resumed", "queued"
+ * (it resumes once its running turn ends), "missing", or "not resumed (<status>)".
  */
-export async function resumeThread(jobId, resume, { reopen = false } = {}, db = { adbQuery, adbCommand }) {
+export async function resumeThread(jobId, resume, db = { adbQuery, adbCommand }) {
   const job = (await db.adbQuery("SELECT payload, status FROM Job WHERE id = :id AND kind = 'review'", { id: jobId }))[0];
   if (!job) return "missing";
   if (job.status === "running" || job.status === "pending") {
@@ -501,53 +479,16 @@ export async function resumeThread(jobId, resume, { reopen = false } = {}, db = 
     await db.adbCommand("UPDATE Job SET payload = :p WHERE id = :id", "sql", { p: JSON.stringify(p), id: jobId });
     return "queued";
   }
-  const from = reopen ? ["waiting", "done", "closed", "failed"] : ["waiting", "done"];
-  if (!from.includes(job.status)) return `not resumed (${job.status})`;
+  if (!["waiting", "done"].includes(job.status)) return `not resumed (${job.status})`;
   const payload = { ...JSON.parse(job.payload || "{}"), resume };
-  const [done] = await db.adbCommand(`UPDATE Job SET status = 'pending', payload = :p, priority = 8, run_after = :now, updated_at = :now WHERE id = :id AND status IN [${from.map((s) => `'${s}'`).join(", ")}]`, "sql", {
+  const [done] = await db.adbCommand(`UPDATE Job SET status = 'pending', payload = :p, priority = 8, run_after = :now, updated_at = :now WHERE id = :id AND status IN ['waiting', 'done']`, "sql", {
     p: JSON.stringify(payload),
     now: new Date().toISOString(),
     id: jobId,
   });
-  // another resume took the thread between the read and this write (two answers sent at once): this one is queued behind it
-  if (done && Number(done.count) === 0) return resumeThread(jobId, resume, { reopen }, db);
+  // another resume took the thread between the read and this write (two decisions at once): this one is queued behind it
+  if (done && Number(done.count) === 0) return resumeThread(jobId, resume, db);
   return "resumed";
-}
-
-export async function listQuestions(status = "open") {
-  const rows = await adbQuery("SELECT id, job_id, entry_name, question, options, why, status, answer, answered_by, created_at, answered_at FROM WorkerQuestion WHERE status = :s AND asked_of IS NULL ORDER BY created_at ASC LIMIT 200", { s: status }).catch(() => []);
-  const agents = new Map();
-  for (const r of rows) {
-    if (!agents.has(r.job_id)) agents.set(r.job_id, (await adbQuery("SELECT agent_id FROM Job WHERE id = :id", { id: r.job_id }).catch(() => []))[0]?.agent_id ?? null);
-  }
-  return rows.map((r) => ({ ...r, options: JSON.parse(r.options || "[]"), agent_id: agents.get(r.job_id) }));
-}
-
-/** answer (or dismiss) questions; each one's thread resumes with the answer */
-export async function answerQuestions(ids, { answer, dismiss = false, quiet = false }, by) {
-  const done = [];
-  for (const id of ids) {
-    if (!PENDING_ID_RE.test(String(id))) continue;
-    const q = (await adbQuery("SELECT FROM WorkerQuestion WHERE id = :id AND status = 'open' AND asked_of IS NULL", { id }))[0];
-    if (!q) continue;
-    const now = new Date().toISOString();
-    await adbCommand("UPDATE WorkerQuestion SET status = :s, answer = :a, answered_by = :u, answered_at = :now WHERE id = :id", "sql", {
-      s: dismiss ? "dismissed" : "answered",
-      a: String(answer ?? "").slice(0, 2000),
-      u: by,
-      now,
-      id,
-    });
-    const left = Number((await adbQuery("SELECT count(*) AS n FROM WorkerQuestion WHERE job_id = :id AND status = 'open' AND asked_of IS NULL", { id: q.job_id }))[0]?.n ?? 0);
-    if (dismiss) {
-      // nothing to resume with: the thread is done once nothing else waits
-      if (!left) await adbCommand("UPDATE Job SET status = 'done', updated_at = :now WHERE id = :id AND status = 'waiting'", "sql", { now, id: q.job_id });
-    } else if (!quiet) {
-      await resumeThread(q.job_id, { question: q.question, answer, answered_by: by });
-    }
-    done.push(id);
-  }
-  return { answered: done.length, ids: done };
 }
 
 /**
@@ -590,17 +531,12 @@ export async function listProposals() {
   return out;
 }
 
-/**
- * A thread with a question or proposal waiting is stopped until the admin
- * decides: graph-rag refuses its further changes (the model may not stop by
- * itself). Reading still works; the turn should end.
- */
+/** a thread with an undecided proposal is stopped until the admin decides: its further changes are refused, reading still works */
 export async function assertNotWaiting(identity) {
   const job = identity.role?.kind === "worker" ? identity.role.job : null;
   if (!job) return;
-  const q = Number((await adbQuery("SELECT count(*) AS n FROM WorkerQuestion WHERE job_id = :id AND status = 'open' AND asked_of IS NULL", { id: job }).catch(() => []))[0]?.n ?? 0);
   const p = Number((await adbQuery("SELECT count(*) AS n FROM PendingWrite WHERE job_id = :id AND status = 'pending'", { id: job }).catch(() => []))[0]?.n ?? 0);
-  if (q || p) throw new Error(`You're waiting on the admin (${q ? "your question" : "your proposal"}): nothing more changes until they decide. End your turn now with a short report; you're resumed in this conversation with their answer.`);
+  if (p) throw new Error("You're waiting on the admin (your proposal): nothing more changes until they decide. End your turn now with a short report; you're resumed in this conversation with their answer.");
 }
 
 /** what a proposal tells the thread: it stops here */
@@ -649,24 +585,19 @@ export async function expireLeases() {
   await adbCommand("UPDATE Job SET status = 'pending', attempts = attempts + 1, error = 'the thread stopped reporting', updated_at = :now WHERE kind = 'review' AND status = 'running' AND lease_until < :now", "sql", { now });
 }
 
-/** a thread left waiting with nothing open (its proposals were handled some other way) carries on */
+/**
+ * Threads left waiting on something nobody will settle (a question, a request or a proposal of an earlier version) are
+ * done with what they made; one that still has an undecided proposal waits for it. No agent is started for either.
+ */
 export async function wakeIdleWaiting() {
   const cutoff = new Date(Date.now() - 10 * 60_000).toISOString();
   const rows = await adbQuery("SELECT id FROM Job WHERE kind = 'review' AND status = 'waiting' AND updated_at < :c LIMIT 50", { c: cutoff });
   for (const r of rows) {
-    const q = Number((await adbQuery("SELECT count(*) AS n FROM WorkerQuestion WHERE job_id = :id AND status = 'open' AND asked_of IS NULL", { id: r.id }))[0]?.n ?? 0);
     const p = Number((await adbQuery("SELECT count(*) AS n FROM PendingWrite WHERE job_id = :id AND status = 'pending'", { id: r.id }))[0]?.n ?? 0);
-    const w = Number((await adbQuery("SELECT count(*) AS n FROM WorkerRequest WHERE worker = :id AND status = 'open'", { id: r.id }).catch(() => []))[0]?.n ?? 0);
-    if (!q && !p && !w) await resumeThread(r.id, { proposal: "your last proposal", decision: "handled", reason: "nothing of yours is waiting any more: check what's in place now and finish." });
+    if (!p) await adbCommand("UPDATE Job SET status = 'done', updated_at = :now WHERE id = :id AND status = 'waiting'", "sql", { now: new Date().toISOString(), id: r.id });
   }
-  // a Proposed piece a person has approved since becomes Filed in the log (filing.js)
-  await settleProposals(await liveEnv()).catch((e) => log.warn(`settling approved proposals: ${String(e?.message ?? e).slice(0, 160)}`));
-}
-
-/** how a filing job's pieces ended, by outcome */
-async function outcomeCounts(jobId) {
-  const rows = await adbQuery("SELECT outcome, count(*) AS n FROM FilingEntry WHERE worker = :w GROUP BY outcome", { w: jobId }).catch(() => []);
-  return Object.fromEntries(rows.map((r) => [r.outcome, Number(r.n)]));
+  // a source write a person has approved since is settled in its log (source-log.js)
+  await settleProposals(await logEnv()).catch((e) => log.warn(`settling approved proposals: ${String(e?.message ?? e).slice(0, 160)}`));
 }
 
 /** a few jobs per tick, highest priority first; failures back off and give up after a few tries */
@@ -712,26 +643,16 @@ export async function workerTick() {
 export async function workerStatus() {
   const counts = await adbQuery("SELECT status, count(*) AS n FROM Job WHERE kind <> 'review' GROUP BY status").catch(() => []);
   const threads = await adbQuery("SELECT status, count(*) AS n FROM Job WHERE kind = 'review' GROUP BY status").catch(() => []);
-  const questions = await adbQuery("SELECT count(*) AS n FROM WorkerQuestion WHERE status = 'open' AND asked_of IS NULL").catch(() => []);
   const proposals = await adbQuery("SELECT count(*) AS n FROM PendingWrite WHERE status = 'pending' AND job_id IS NOT NULL").catch(() => []);
   const things = await adbQuery(`SELECT count(*) AS n FROM ${ENTITY_LABEL} WHERE _kind = 'thing'`).catch(() => []);
   const failed = await adbQuery("SELECT kind, error, updated_at FROM Job WHERE status = 'failed' ORDER BY updated_at DESC LIMIT 5").catch(() => []);
-  const filed = await adbQuery("SELECT outcome, count(*) AS n FROM FilingEntry GROUP BY outcome").catch(() => []);
-  const requests = await adbQuery("SELECT count(*) AS n FROM WorkerRequest WHERE status = 'open'").catch(() => []);
-  const held = await adbQuery("SELECT count(*) AS n FROM WorkerQuestion WHERE status = 'open' AND asked_of IS NOT NULL").catch(() => []);
   return {
     ...worker,
     model: workerModel() || null,
     threads: { ...Object.fromEntries(threads.map((c) => [c.status, Number(c.n)])), today: await threadsToday() },
-    master: await masterStatus().catch(() => null),
-    open_questions: Number(questions[0]?.n ?? 0),
     open_proposals: Number(proposals[0]?.n ?? 0),
     jobs: Object.fromEntries(counts.map((c) => [c.status, Number(c.n)])),
     things: Number(things[0]?.n ?? 0),
-    // the filing log by outcome (R2), requests waiting on the orchestrator (R10), Held questions waiting on recorders
-    filing: Object.fromEntries(filed.map((f) => [f.outcome, Number(f.n)])),
-    open_requests: Number(requests[0]?.n ?? 0),
-    open_held_questions: Number(held[0]?.n ?? 0),
     today: { calls: workerUsage.day === new Date().toISOString().slice(0, 10) ? workerUsage.calls : 0, budget: Number(WORKER_DAILY_CALLS) },
     recent_failures: failed,
     // what's out (its work waits) and which background loops keep failing

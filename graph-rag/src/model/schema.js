@@ -11,8 +11,7 @@
 //   ABOUT (edge)           section -> instance or class: sections relate to instances, and to kinds (December)
 //   RELATES_TO (edge)      any two of instance, class, section, with a few words on how (December, "One edge with words")
 //   ConnectPass (document) a connecting pass: what it listed from and how many connections it added (December)
-//   FilingEntry (document) the filing log (filing.js); outside the graph: no edges, no graph read (R9)
-//   WorkerRequest (document) a worker's request of the orchestrator (filing.js, R10)
+//   FilingEntry (document) the log of source writes (source-log.js); outside the graph: no edges, no graph read (R9)
 //   BriefLog (document)    every brief as sent to a worker, for the leak gate (docs/build/integrate.md, 2.6)
 //   DiscoveryRun (document) a discovery run and the tables it examined (classes.js, R9)
 //   ExploreJob (document) December: one class's exploration in a discovery run (exploration.js)
@@ -111,7 +110,7 @@ export const TYPES = {
     from: ["Entity"],
     to: ["Entity"],
     // relation: the RELATES_TO it was stated with; replaced_by: the relationship that replaced it (history, never current)
-    properties: { stated_as: "STRING", stated_by: "STRING", source: "STRING", note: "STRING", stated_at: "STRING", valid_from: "STRING", valid_until: "STRING", home: "STRING", relation: "STRING", replaced_by: "STRING", replaced_at: "STRING" },
+    properties: { stated_as: "STRING", stated_by: "STRING", source: "STRING", note: "STRING", stated_at: "STRING", valid_from: "STRING", valid_until: "STRING", home: "STRING", relation: "STRING", replaced_by: "STRING", replaced_at: "STRING", seen_with: "STRING" },
     indexes: [],
   },
   ABOUT: {
@@ -137,6 +136,7 @@ export const TYPES = {
       rests_on: "LIST", // a pass connection: the sections it rests on
       pass: "STRING",
       at: "STRING",
+      seen_with: "STRING", // the note a filing worker's relationship is seen with (connections.js seenEdges)
       replaced_by: "STRING",
       replaced_in: "STRING",
       replaced_at: "STRING",
@@ -227,29 +227,6 @@ export const TYPES = {
     doc: "December: one change the class analysis made to the class tree, with the agent's reason in its own words (analysis.js)",
     properties: { id: "STRING", run: "STRING", seq: "INTEGER", kind: "STRING", what: "STRING", from_text: "STRING", to_text: "STRING", reason: "STRING", detail: "STRING", by_agent: "STRING", at: "STRING" },
     indexes: [{ properties: ["id"], unique: true }, { properties: ["run"], unique: false }],
-  },
-  WorkerRequest: {
-    kind: "document",
-    doc: "a worker's request of the orchestrator (filing.js normalizeRequest)",
-    properties: {
-      id: "STRING",
-      kind: "STRING",
-      record: "STRING",
-      section: "STRING",
-      home: "STRING",
-      worker: "STRING",
-      question: "STRING",
-      suggestion: "STRING",
-      status: "STRING",
-      answer: "STRING",
-      answered_by: "STRING",
-      raised_by: "STRING",
-      at: "STRING",
-    },
-    indexes: [
-      { properties: ["id"], unique: true },
-      { properties: ["status"], unique: false },
-    ],
   },
 };
 

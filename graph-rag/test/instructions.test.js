@@ -34,8 +34,10 @@ test("standing instructions: the source, the role, then the organization's guida
   assert.throws(() => buildInstructions("master"), /no such role/);
 });
 
-test("the filing worker's text defers to its brief for what it reads as, and words a held question from what the writer sees", () => {
+test("the filing worker's text defers to its brief for what it reads as, keeps what it found above the note out of its words, and asks nobody", () => {
   assert.match(WORKER_INSTRUCTIONS, /Your brief says what you read as/);
-  assert.match(WORKER_INSTRUCTIONS, /word the question from the note and from what they see, never with a figure, a name or a row you found only above them/);
+  assert.match(WORKER_INSTRUCTIONS, /Never put a figure, a name or a row you found only above them into/);
+  assert.match(WORKER_INSTRUCTIONS, /link what you are sure of, leave the rest, and carry on\. You ask nobody/);
+  assert.match(WORKER_INSTRUCTIONS, /End your turn with a short report in plain words/);
   assert.match(CONNECTOR_INSTRUCTIONS, /You cannot change, file or remove anything/);
 });

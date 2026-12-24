@@ -36,11 +36,10 @@ test("sections: the brief names each section by its short id with the record id 
     instances: [],
     sources: [],
   };
-  const b = taskBrief({ brief, refile: [{ entry: "e-1", outcome: "kept", section: "s2", piece: "the bearing" }] });
+  const b = taskBrief({ brief });
   assert.match(b, /section s1 \(#1:4104\): Customer credit\nToro's credit is on hold\./);
   assert.match(b, /section s2 \(#1:4105\)\nCNC 2 has/);
   assert.match(b, /Name a section by its id above \(s1, s2\), never by its text/);
-  assert.match(b, /entry e-1 \(kept, section s2\)/, "a piece to re-file names its section the same way");
 });
 
 test("record_table: a bare table name is the one declared source that has it; otherwise refused with the form and the sources", async () => {
@@ -54,15 +53,6 @@ test("record_table: a bare table name is the one declared source that has it; ot
   await assert.rejects(qualifyTable("dbo_Job", opts()), /several sources: name it as system:table, one of mssql:dbo_Job, erp:dbo_Job/);
   await assert.rejects(qualifyTable("dbo_Nope", opts(["mssql"])), /not system:table: dbo_Nope\. Name the table with its source, as system:table \(for example mssql:dbo_Nope; declared sources: mssql\)/);
   await assert.rejects(qualifyTable("dbo_Job", { sources: {}, entitiesOf: async () => [] }), /no source is declared/);
-});
-
-test("handles: an entry by e1, 1 or its id among the worker's own; one entry takes any value; another's id or a handle past the list never", async () => {
-  const { resolveEntryRef } = await import("../src/model/brief.js");
-  const a = "11111111-1111-4111-8111-111111111111";
-  const b = "22222222-2222-4222-8222-222222222222";
-  const other = "33333333-3333-4333-8333-333333333333";
-  for (const [v, want] of [["e1", a], ["E2", b], ["2", b], [a, a], [b, b], ["e3", null], ["0", null], [other, null], ["section_s1", null], ["mssql:dbo_Job:4471", null], ["", null]]) assert.equal(resolveEntryRef(v, [a, b]), want, String(v));
-  for (const [v, want] of [["section_s1", a], ["the forklift entry", a], ["", a], ["e1", a], ["e2", null], [other, null]]) assert.equal(resolveEntryRef(v, [a]), want, `one entry: ${v}`);
 });
 
 test("class map: the record_table the model set; else its one table in evidence, if the source has it; never written on the class", async () => {

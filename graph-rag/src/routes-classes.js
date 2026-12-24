@@ -60,7 +60,7 @@ const endArg = z.union([z.string().min(1).max(200), z.object({ instance: z.strin
  *   a discovery part's worker           relate_instance, add_dependency, read_history, new_tables,
  *   (the token's discovery claim)       record_examined, all read as the part's home (R11.6)
  *
- * A filing worker gets no instance or dependency tool here: filing's create_instance and state_dependency are
+ * A filing worker gets no instance or dependency tool here: filing's create_instance and relate are
  * its tools, and they call relateInstance and addDependency (instances.js), the one implementation.
  */
 export function registerClassTools(server, { identity, scope, need, readScope = async () => scope }) {

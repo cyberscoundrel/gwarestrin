@@ -11,7 +11,10 @@ import { entriesByUser, homeFilter, ownsHome, peopleView, personOf, personScope,
 import { searchGraph } from "./search.js";
 import { recordReads } from "./floor.js";
 import { decideWrite, queueWrite } from "./write.js";
-import { ASSERTIONS, QUESTION_GRANTOR } from "./requests.js";
+import { ENTRIES } from "./extent.js";
+
+/** who granted a share made for a question, in earlier versions: such a share showed the question, and is not listed */
+const QUESTION_GRANTOR = "graph-rag: question";
 import { expiryRules, policy } from "./org-policy.js";
 
 /** ---- grants (see grants.js) ---- */
@@ -120,7 +123,7 @@ export async function grantAccess({ entities, subtree: subtreeRef, to, person, r
     for (const ref of entities) {
       const from = ref.home === undefined ? undefined : positionId(ref.home);
       const rows = await adbQuery(
-        `SELECT @rid AS rid, name, _home, _origin, _kind, _doc_id FROM ${ENTITY_LABEL} WHERE name = :name${homeFilter(scope, { own: true })}${ASSERTIONS}`,
+        `SELECT @rid AS rid, name, _home, _origin, _kind, _doc_id FROM ${ENTITY_LABEL} WHERE name = :name${homeFilter(scope, { own: true })}${ENTRIES}`,
         { name: ref.name },
       );
       const hits = rows.filter((r) => from === undefined || effectiveHome(positionMap, r._home) === from);

@@ -21,14 +21,11 @@
 //            directly, and proposes (then waits) what it judges a large
 //            change. Raw writes and widening who sees something are always
 //            proposals.
-//   liaison  relays workers' questions and proposals to the admin: answers
-//            questions and decides workers' proposals, writes nothing itself.
-//   master   the long-running coordinator: reads everything, plans batches,
-//            starts workers and handlers, settles what it can of a stopped
-//            worker; changes the graph only through workers.
-//   handler  settles one stopped worker with the operator (j: its handler
-//            job): answers its questions and decides its proposals on the
-//            operator's word; writes nothing itself.
+//   master   the agents that build and fill the class tree (with a d claim,
+//            below): read everything, change only what their phase may.
+//   connector the connecting pass.
+// handler and liaison were roles of an earlier version: a token that still
+// claims one reads, and does nothing else.
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 /**
@@ -99,7 +96,7 @@ export function resolveAgentToken(token, entryFor, map, now = Date.now()) {
       key: `${entry.user}/agent:${payload.a}`,
       agent: payload.a,
       role: { kind: "worker", job: payload.j, entry: payload.e, ...discoveryClaim(payload) },
-      caps: { read: true, write: "direct", approve: false, raw: entry.caps?.raw === true },
+      caps: { read: true, write: "direct", approve: false, raw: false },
       positions: tenantPositions,
     };
   }
@@ -124,23 +121,13 @@ export function resolveAgentToken(token, entryFor, map, now = Date.now()) {
       positions: tenantPositions,
     };
   }
-  if (rootTenant && payload.r === "handler" && typeof payload.j === "string" && /^[0-9a-f-]{36}$/i.test(payload.j)) {
+  if (rootTenant && (payload.r === "handler" || payload.r === "liaison")) {
     return {
-      user: `${entry.user}/handler:${payload.a.slice(0, 8)}`,
+      user: `${entry.user}/${payload.r}:${payload.a.slice(0, 8)}`,
       key: `${entry.user}/agent:${payload.a}`,
       agent: payload.a,
-      role: { kind: "handler", job: payload.j },
-      caps: { read: true, write: "deny", approve: true, raw: false },
-      positions: tenantPositions,
-    };
-  }
-  if (rootTenant && payload.r === "liaison") {
-    return {
-      user: `${entry.user}/liaison:${payload.a.slice(0, 8)}`,
-      key: `${entry.user}/agent:${payload.a}`,
-      agent: payload.a,
-      role: { kind: "liaison" },
-      caps: { read: true, write: "deny", approve: true, raw: false },
+      role: { kind: payload.r },
+      caps: { read: true, write: "deny", approve: false, raw: false },
       positions: tenantPositions,
     };
   }

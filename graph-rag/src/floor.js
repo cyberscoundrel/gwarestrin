@@ -174,16 +174,6 @@ export function checkReady() {
 }
 
 /**
- * The language-model grader is gone (R4: the language-model fallback goes), and with it the end dates it
- * judged. Kept for requests.js, which asked it how long a question matters: it now always gives no answer,
- * so a question lasts as long as it is open. (The integrator can drop that call.)
- * NEEDS A RULING (record 10): no typed question judges end dates; a writer's own valid_until still stands.
- */
-export async function gradeBatch(_origin, entities) {
-  return entities.map(() => undefined);
-}
-
-/**
  * Where each entity of a scoped write lands. `origin` is the writer's resolved position (provenance: a
  * section starts at the position of the person who put it on record, R11.5); an existing entity is (name,
  * origin). Each one is checked once (check.js), and the check only restricts (R4); `floor` (what the writer

@@ -4,19 +4,21 @@
  * returns, opening a node, and the connecting pass's calls. graph-rag runs no agent and makes no model call here
  * (an updated note's identity embedding is the one call, as every write makes).
  *
- * Who sees what is the November build's: nodes are checked with scope.js homeFilter (the same SQL filter the other
- * reads use), a connection is shown only when both its ends are seen and its own home is seen, and a new connection
- * is homed at the strictest of its class and section ends and the sections it rests on, floored by what its writer
- * read (R11.13). Instance ends are checked when read (an instance is seen wherever a section about it is).
+ * Who sees what: nodes are checked with scope.js homeFilter (the same SQL filter the other reads use). A connection is
+ * shown only to a reader who sees both its ends. One a filing worker wrote carries the note that states it (`seen_with`)
+ * and is shown to whoever sees that note too: what the worker read does not count, so a link between two things the
+ * note's writer sees is the writer's to see (seenEdges). Every other connection (the connecting pass's, an
+ * exploration's, one written before) is shown where its own home is seen, the strictest of its ends and its evidence.
  */
 import { randomUUID } from "node:crypto";
 import { adbCommand as realCommand, adbQuery as realQuery, ENTITY_LABEL, RID_RE } from "./db.js";
 import { homeFilter, positionMap } from "./scope.js";
 import { liveClause } from "./extent.js";
-import { effectiveHome, visibleHomes } from "./positions.js";
+import { isActive, subtree } from "./grants.js";
+import { effectiveHome, heldPositions, visibleHomes } from "./positions.js";
 import { strictestHome } from "./model/classes.js";
-import { derivedFloor } from "./floor.js";
 import { workerAudienceMode, workerReader } from "./worker-audience.js";
+import { guardText, readerSees } from "./write-guard.js";
 
 const realDb = { adbQuery: realQuery, adbCommand: realCommand };
 export const refuse = (msg) => Object.assign(new Error(msg), { refused: true });
@@ -155,6 +157,20 @@ export function edgeHomeSeen(e, scope) {
   return scope.homes.has(at) || Boolean(scope.granted?.homes?.has(at));
 }
 
+/**
+ * Of these connections, the ones the reader sees by what states them (its ends are the caller's to check). One with
+ * `seen_with`: whoever sees the note that states it, wherever its home was put (a note is seen by its writer and by
+ * whom it is shared with, too). When that note is gone, and for every other connection, by its own home.
+ */
+export async function seenEdges(edges, scope, db = realDb) {
+  if (!scope || scope.homes === null || !positionMap) return edges;
+  const notes = [...new Set(edges.map((e) => e.seen_with).filter((r) => RID_RE.test(String(r ?? ""))).map(String))];
+  const [there, seen] = notes.length
+    ? await Promise.all(["", homeFilter(scope)].map(async (f) => new Set((await db.adbQuery(`SELECT @rid AS rid FROM [${notes.join(",")}] WHERE _kind = 'section'${f}`).catch(() => [])).map((r) => String(r.rid)))))
+    : [new Set(), new Set()];
+  return edges.filter((e) => (there.has(String(e.seen_with)) ? seen.has(String(e.seen_with)) : edgeHomeSeen(e, scope)));
+}
+
 const edgeOut = (r) => ({ ...r, id: String(r["@rid"] ?? r.rid), type: r["@type"] ?? r.type, out: String(r["@out"] ?? r.out), in: String(r["@in"] ?? r.in) });
 
 /** the current walk connections touching these nodes, each once */
@@ -266,7 +282,7 @@ export async function neighbourhood(seeds, scope, { maxNodes = DEFAULT_MAX_NODES
   const edges = new Map();
   let frontier = start;
   for (let d = 1; d <= depth && frontier.length && dist.size < WALK_HARD_CAP; d++) {
-    const es = (await edgesOf(frontier, db)).filter((e) => edgeHomeSeen(e, scope));
+    const es = await seenEdges(await edgesOf(frontier, db), scope, db);
     const others = [...new Set(es.flatMap((e) => [e.out, e.in]).filter((r) => !dist.has(r)))];
     const seen = await visibleRids(others, scope, db);
     const next = [];
@@ -275,7 +291,7 @@ export async function neighbourhood(seeds, scope, { maxNodes = DEFAULT_MAX_NODES
     frontier = next;
   }
   // the connections among the last ring too
-  if (frontier.length) for (const e of (await edgesOf(frontier, db)).filter((x) => edgeHomeSeen(x, scope))) if (dist.has(e.out) && dist.has(e.in)) edges.set(e.id, e);
+  if (frontier.length) for (const e of await seenEdges(await edgesOf(frontier, db), scope, db)) if (dist.has(e.out) && dist.has(e.in)) edges.set(e.id, e);
   const { kept, left } = cut(dist, max);
   const keep = new Set(kept);
   const rows = await nodeRows(kept, db);
@@ -311,7 +327,7 @@ export async function resolveNode(ref, scope, db = realDb) {
 
 /** the current connections of one node the reader sees, with ids and words */
 export async function nodeConnections(rid, scope, db = realDb) {
-  const es = (await edgesOf([rid], db)).filter((e) => edgeHomeSeen(e, scope));
+  const es = await seenEdges(await edgesOf([rid], db), scope, db);
   const others = [...new Set(es.flatMap((e) => [e.out, e.in]))];
   const seen = await visibleRids(others, scope, db);
   const shown = es.filter((e) => seen.has(e.out) && seen.has(e.in));
@@ -350,13 +366,11 @@ export async function openNode({ node }, scope, { db = realDb, readHomes = null 
 
 /* ------------------------------------------------------------------ writing connections */
 
-/** the home of a new connection: the strictest of the homes given, floored by what the writer read (R11.13) */
-export function connectionHome(homes, identity = null, positions = positionMap) {
+/** the home of a new connection: the strictest of the homes given (its ends, and what states it) */
+export function connectionHome(homes, positions = positionMap) {
   const hs = homes.filter(Boolean);
   if (!positions) return hs[0] ?? null;
-  let h = strictestHome(positions, hs.length ? hs : [positions.root]);
-  if (identity) h = strictestHome(positions, [h, derivedFloor(identity, h) ?? h]);
-  return h;
+  return strictestHome(positions, hs.length ? hs : [positions.root]);
 }
 
 /** is there a current RELATES_TO between these two, either way */
@@ -367,22 +381,22 @@ export async function connected(a, b, db = realDb) {
 
 /**
  * One RELATES_TO from a to b with its words, and with a dependency one DEPENDS_ON (dependent -> what it depends on)
- * that names it. Returns the new edge's id.
+ * that names it. `seenWith`: the note it is seen with (seenEdges). Returns the new edge's id.
  */
-export async function createRelation({ a, b, how, dependency = "none", by, statedBy, source = null, restsOn = [], pass = null, home }, db = realDb) {
+export async function createRelation({ a, b, how, dependency = "none", by, statedBy, source = null, restsOn = [], pass = null, home, seenWith = null }, db = realDb) {
   const at = new Date().toISOString();
   const r = await db.adbCommand(
-    `CREATE EDGE RELATES_TO FROM ${a} TO ${b} SET how = :how, dependency = :dependency, home = :home, by_kind = :bykind, stated_by = :who, source = :source, rests_on = :rests, pass = :pass, at = :at`,
+    `CREATE EDGE RELATES_TO FROM ${a} TO ${b} SET how = :how, dependency = :dependency, home = :home, by_kind = :bykind, stated_by = :who, source = :source, rests_on = :rests, pass = :pass, at = :at, seen_with = :seen`,
     "sql",
-    { how, dependency, home, bykind: by, who: statedBy ?? null, source, rests: restsOn, pass, at },
+    { how, dependency, home, bykind: by, who: statedBy ?? null, source, rests: restsOn, pass, at, seen: seenWith },
   );
   const id = String(r?.[0]?.["@rid"] ?? "");
   if (dependency !== "none") {
     const [from, to] = dependency === "a depends on b" ? [a, b] : [b, a];
     await db.adbCommand(
-      `CREATE EDGE DEPENDS_ON FROM ${from} TO ${to} SET stated_as = 'agent', stated_by = :who, source = :source, note = :how, stated_at = :at, home = :home, relation = :rel`,
+      `CREATE EDGE DEPENDS_ON FROM ${from} TO ${to} SET stated_as = 'agent', stated_by = :who, source = :source, note = :how, stated_at = :at, home = :home, relation = :rel, seen_with = :seen`,
       "sql",
-      { who: statedBy ?? null, source, how, at, home, rel: id },
+      { who: statedBy ?? null, source, how, at, home, rel: id, seen: seenWith },
     );
   }
   return id;
@@ -431,9 +445,11 @@ export async function linkSectionToClass(args, identity, env) {
   const c = await resolveNode(args.class, scope, env.db);
   if (!c || c._kind !== "class") throw refuse(`no class ${String(args.class ?? "").slice(0, 60)} that you can see: list_classes shows them`);
   const words = String(args.words ?? "").trim().replace(/\s+/g, " ").slice(0, HOW_MAX) || null;
+  await guardText(env, ctx, [words, args.role].filter(Boolean).join(" "), "the link's words");
   const had = await env.db.adbQuery(`SELECT @rid AS rid FROM ABOUT WHERE @out = ${section} AND @in = ${c.rid}`).catch(() => []);
   if (had.length) await env.db.adbCommand(`UPDATE ${had[0].rid} SET words = :w`, "sql", { w: words });
   else await env.db.adbCommand(`CREATE EDGE ABOUT FROM ${section} TO ${c.rid} SET role = :role, words = :w, at = :at`, "sql", { role: String(args.role ?? "about").slice(0, 40), w: words, at: new Date().toISOString() });
+  if (!had.length) await env.wrote?.(ctx, { kind: "link", a: section, b: c.rid, words });
   return { section, class: c.class?.name ?? c._class_name, ...(words ? { words } : {}), linked: true };
 }
 
@@ -456,10 +472,16 @@ export async function addClass(args, identity, env) {
   const { relateInstance } = await import("./instances.js");
   await relateInstance({ class: c.key, instance: inst.rid, source: section }, scope, { user: identity.user, agent: true, run: null, identity }, { home: ctx.home });
   for (const l of above) await env.db.adbCommand(`DELETE FROM ${l.rid}`);
-  const { aboutOnce } = await import("./instances.js");
-  await aboutOnce(section, inst.rid, "about");
+  await env.wrote?.(ctx, { kind: "class", a: inst.rid, words: c.key });
+  await linkOnce(ctx, env, section, inst.rid);
   const classes = [...has.filter((l) => !above.includes(l)).map((l) => l.cls.name), c.name];
   return { instance: inst.rid, classes, ...(above.length ? { moved_down_from: above.map((l) => l.cls.name) } : {}) };
+}
+
+/** the note is about this instance too, once */
+async function linkOnce(ctx, env, section, instance) {
+  const { aboutOnce } = await import("./instances.js");
+  if (await aboutOnce(section, instance, "about")) await env.wrote?.(ctx, { kind: "link", a: section, b: instance });
 }
 
 /** relate: a relationship between any two of instance, class and this note, with words and an optional dependency */
@@ -475,10 +497,12 @@ export async function relate(args, identity, env, { replacing = null } = {}) {
   if (dependency !== "none" && (A._kind === "section" || B._kind === "section")) throw refuse('a note does not depend on anything: give "dependency": "none", or relate the two instances or classes');
   const dup = await env.db.adbQuery(`SELECT @rid AS rid, replaced_by FROM RELATES_TO WHERE source = :s AND ((@out = ${A.rid} AND @in = ${B.rid}) OR (@out = ${B.rid} AND @in = ${A.rid}))`, { s: section }).catch(() => []);
   if (dup.some((d) => isCurrent(d) && String(d.rid) !== replacing)) throw refuse(`${args.a} and ${args.b} are already related in this note`);
+  await guardText(env, ctx, how, 'the relationship\'s words ("how")');
   const sectionHome = (await nodeRows([section], env.db))[0]?._home ?? ctx.home;
-  const home = connectionHome([sectionHome, homeOfEnd(A), homeOfEnd(B)], identity, env.positions);
-  const id = await createRelation({ a: A.rid, b: B.rid, how, dependency, by: "worker", statedBy: identity.user, source: section, home }, env.db);
-  for (const e of [A, B]) if (e._kind === "thing") await (await import("./instances.js")).aboutOnce(section, e.rid, "about");
+  const home = connectionHome([sectionHome, homeOfEnd(A), homeOfEnd(B)], env.positions);
+  const id = await createRelation({ a: A.rid, b: B.rid, how, dependency, by: "worker", statedBy: identity.user, source: section, home, seenWith: section }, env.db);
+  await env.wrote?.(ctx, { kind: "relationship", edge: id, a: A.rid, b: B.rid, words: how, dependency });
+  for (const e of [A, B]) if (e._kind === "thing") await linkOnce(ctx, env, section, e.rid);
   return { relationship: id, a: A.class?.name ?? A.rid, b: B.class?.name ?? B.rid, how, dependency };
 }
 
@@ -488,14 +512,15 @@ export async function replaceRelationship(args, identity, env) {
   const section = ownSection(ctx, args.section);
   const id = String(args.relationship ?? "").trim();
   if (!RID_RE.test(id)) throw refuse('give "relationship": its id (#45:0) as open_node shows it');
-  const old = (await env.db.adbQuery(`SELECT @rid AS rid, @out AS o, @in AS i, home, replaced_by FROM RELATES_TO WHERE @rid = ${id}`).catch(() => []))[0];
+  const old = (await env.db.adbQuery(`SELECT @rid AS rid, @out AS o, @in AS i, home, seen_with, replaced_by FROM RELATES_TO WHERE @rid = ${id}`).catch(() => []))[0];
   const seen = old ? await visibleRids([String(old.o), String(old.i)], scope, env.db) : new Set();
-  if (!old || seen.size < 2 || !edgeHomeSeen({ type: "RELATES_TO", home: old.home }, scope)) throw refuse(`no relationship ${id} that you can see`);
+  if (!old || seen.size < 2 || !(await seenEdges([{ ...old, type: "RELATES_TO" }], scope, env.db)).length) throw refuse(`no relationship ${id} that you can see`);
   if (old.replaced_by) throw refuse(`${id} was already replaced by ${old.replaced_by}`);
   const r = await relate(args, identity, env, { replacing: id });
   const at = new Date().toISOString();
   await env.db.adbCommand(`UPDATE ${id} SET replaced_by = :newrel, replaced_in = :s, replaced_at = :at`, "sql", { newrel: r.relationship, s: section, at });
   await env.db.adbCommand(`UPDATE DEPENDS_ON SET replaced_by = :newrel, replaced_at = :at WHERE relation = :old`, "sql", { newrel: r.relationship, at, old: id });
+  await env.wrote?.(ctx, { kind: "replaced", edge: r.relationship, b: id });
   return { replaced: id, by: r.relationship };
 }
 
@@ -559,15 +584,39 @@ export async function linkNote(args, identity, env) {
   const n = await earlierNote(args.note, ctx, scope, env.db);
   const how = cleanHow(args.how);
   if (await connected(section, n.rid, env.db)) throw refuse(`this note is already linked to ${n.rid}`);
-  const sectionHome = (await nodeRows([section], env.db))[0]?._home ?? ctx.home;
-  const id = await createRelation({ a: section, b: n.rid, how, by: "worker", statedBy: identity.user, source: section, home: connectionHome([sectionHome, n._home], identity, env.positions) }, env.db);
+  await guardText(env, ctx, how, 'the link\'s words ("how")');
+  const id = await noteRelation(ctx, env, identity, section, n, how);
   return { relationship: id, to: n.rid };
+}
+
+/** the relationship from this note to an earlier one, seen by whoever sees both notes */
+async function noteRelation(ctx, env, identity, section, n, how) {
+  const sectionHome = (await nodeRows([section], env.db))[0]?._home ?? ctx.home;
+  const id = await createRelation({ a: section, b: n.rid, how, by: "worker", statedBy: identity.user, source: section, home: connectionHome([sectionHome, n._home], env.positions), seenWith: section }, env.db);
+  await env.wrote?.(ctx, { kind: "note_link", edge: id, a: section, b: n.rid, words: how });
+  return id;
+}
+
+/** who reads an earlier note: people at its home, whoever wrote it, and whoever a share shows it but not a note at `mine` */
+async function noteReaders(n, mine, positions) {
+  const { entriesByUser } = await import("./scope.js");
+  const { grantCache } = await import("./sharing.js");
+  const home = effectiveHome(positions, n._home);
+  const shares = grantCache.filter((g) => {
+    if (!isActive(g)) return false;
+    if (g.kind === "entity") return String(g.target) === n.rid;
+    const homes = subtree(positions, g.target);
+    return homes.has(home) && !homes.has(mine);
+  });
+  const personAt = (person) => ({ positions: heldPositions(positions, entriesByUser.get(person)?.positions), person });
+  return [{ positions: [home] }, ...(n._written_by ? [personAt(n._written_by)] : []), ...shares.map((g) => (g.to_user ? personAt(g.to_user) : { positions: [g.to] }))];
 }
 
 /**
  * update_note: an earlier note's text changes in place. The previous version is kept behind it with this note's id,
- * and this note is linked to it ("changes"). Refused when the earlier note is seen more widely than this note: its
- * new text would carry this note's content to people who cannot see this note (R11.13).
+ * and this note is linked to it ("changes"). It stays at its home. Refused when someone who reads the earlier note can't
+ * see this one: its new text would carry this note's content to them (R11.13). What the worker read elsewhere refuses
+ * nothing by itself; its words are checked for it (write-guard.js), against the note as it was and this one.
  */
 export async function updateNote(args, identity, env) {
   const { ctx, scope } = await workerJob(identity, env);
@@ -580,10 +629,11 @@ export async function updateNote(args, identity, env) {
   if (text === before.trim()) throw refuse("that is the note's text already");
   const positions = env.positions;
   if (positions) {
-    const mine = (await nodeRows([section], env.db))[0]?._home ?? ctx.home;
-    const floor = connectionHome([mine], identity, positions);
-    const theirs = effectiveHome(positions, n._home);
-    if (strictestHome(positions, [theirs, floor]) !== theirs) throw refuse(`${n.rid} is seen more widely than this note, so it can't carry this note's words: link to it with link_note and say how instead`);
+    const own = (await nodeRows([section], env.db))[0];
+    const mine = effectiveHome(positions, own?._home ?? ctx.home);
+    const readers = await noteReaders(n, mine, positions);
+    if (readers.some((r) => !readerSees(positions, r, { h: [mine], by: own?._written_by }))) throw refuse(`${n.rid} is seen more widely than this note, so it can't carry this note's words: link to it with link_note and say how instead`);
+    await guardText(env, ctx, text, "the note's new text", { readers, own: before });
   }
   const at = new Date().toISOString();
   const history = [...historyOf(n), { text: before, changed_by: section, changed_by_record: ctx.record, at }];
@@ -596,11 +646,8 @@ export async function updateNote(args, identity, env) {
     vec = null; // the sweep embeds it later
   }
   await env.db.adbCommand(`UPDATE ${n.rid} SET _text_now = :t, _history = :h, _changed_at = :at, text_identity = :p, embed_identity = :v`, "sql", { t: text, h: JSON.stringify(history), at, p: preview(text), v: vec });
-  let linked = null;
-  if (!(await connected(section, n.rid, env.db))) {
-    const sectionHome = (await nodeRows([section], env.db))[0]?._home ?? ctx.home;
-    linked = await createRelation({ a: section, b: n.rid, how: "changes", by: "worker", statedBy: identity.user, source: section, home: connectionHome([sectionHome, n._home], identity, positions) }, env.db);
-  }
+  await env.wrote?.(ctx, { kind: "note_changed", a: section, b: n.rid });
+  const linked = (await connected(section, n.rid, env.db)) ? null : await noteRelation(ctx, env, identity, section, n, "changes");
   return { note: n.rid, text, previous_kept: true, versions: history.length + 1, ...(linked ? { linked } : {}) };
 }
 

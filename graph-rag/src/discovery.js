@@ -114,19 +114,16 @@ export const DISCOVERY_TOOLS = new Set([
   "relate_instance",
   "add_dependency",
   "record_examined",
-  // workers for parts of it (R11), and their questions
+  // workers for parts of it (R11)
   "start_discovery_worker",
-  "worker_status",
-  "answer_worker",
 ]);
 
 /**
  * What a worker on a part of a discovery run may use: only tools that read as its part's home (R11.6, one worker
- * per evidence home; routes-classes.js scopes them), instances, and its requests of the orchestrator (filing's
- * `request`, kind "class"). The graph's own search tools read as a worker's record's audience, which a part
+ * per evidence home; routes-classes.js scopes them), and instances. The graph's own search tools read as a worker's record's audience, which a part
  * has none of, so a part doesn't get them.
  */
-export const DISCOVERY_PART_TOOLS = new Set(["list_classes", "read_dependencies", "read_history", "new_tables", "relate_instance", "add_dependency", "record_examined", "request", "raise_question", "describe_source", "find_rows"]);
+export const DISCOVERY_PART_TOOLS = new Set(["list_classes", "read_dependencies", "read_history", "new_tables", "relate_instance", "add_dependency", "record_examined", "describe_source", "find_rows"]);
 
 /**
  * December: the one discovery agent (token claim k "tree") reads the sources and builds the class tree; it seeds no
