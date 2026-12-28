@@ -21,6 +21,7 @@ import { withinReach } from "./assertion.js";
 import { placementsOf, setPlacement } from "./placements.js";
 import { createServer } from "./server.js";
 import { registerClassRoutes } from "./routes-classes.js";
+import { registerExplorerRoutes } from "./explorer.js";
 import { withDiscoveryRole } from "./classes.js";
 import { logEnv, registerLogRoutes, undoFiled } from "./source-log.js";
 
@@ -61,6 +62,7 @@ app.post("/mcp", async (req, res) => {
 app.get("/mcp", (_req, res) => res.status(405).json({ error: "POST only (stateless)" }));
 app.get("/health", (_req, res) => res.json({ ok: true, facets_indexed: [...knownIndexes] }));
 registerClassRoutes(app);
+registerExplorerRoutes(app);
 // the log of source writes, for the root (source-log.js)
 registerLogRoutes(app, { identityOf, isRoot: (identity) => canEditPolicy(identity, scopeOf(identity)) });
 

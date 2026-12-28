@@ -15,6 +15,6 @@ Every module says what it does in its first lines; this is the way in. The share
 | Classes, discovery, analysis | `classes.js`, `discovery.js`, `exploration.js`, `analysis.js`, `tightening.js` |
 | Where an entry is seen from | `placement.js`, `floor.js`, `check.js`, `decisions.js`, `grading.js`, `policy.js`, `org-policy.js` |
 | Sharing | `grants.js`, `sharing.js` |
-| Reads and writes of the graph | `search.js`, `write.js`, `rawcount.js`, `db.js`, `models.js` |
+| Reads and writes of the graph | `explorer.js` (the Explore page), `search.js`, `write.js`, `rawcount.js`, `db.js`, `models.js` |
 | Source systems | `sources.js`, `data-entry.js`, `source-log.js` |
 | Upkeep | `prune.js`, `pruning.js`, `health.js`, `context.js` (configuration) |

@@ -23,7 +23,7 @@ export const PAGE_HEADER = "x-graph-page";
 const ONE = "[^/]+";
 /** what a page may ask for, by method (paths under /graph) */
 const ROUTES = {
-  GET: ["me", "queue", "positions", "placements", "policy", "pruned", "grants", "grants/proposals", "entities", "worker", "worker/host", "worker/models", "worker/threads", "worker/proposals", "connect-passes", "classes/tree", "classes/discovery", "classes/analysis"],
+  GET: ["me", "queue", "positions", "placements", "policy", "pruned", "grants", "grants/proposals", "entities", "worker", "worker/host", "worker/models", "worker/threads", "worker/proposals", "connect-passes", "classes/tree", "classes/discovery", "classes/analysis", "explore/classes", "explore/search", "explore/open", "explore/expand"],
   POST: [`queue/${ONE}/approve`, `queue/${ONE}/reject`, "grants", `grants/${ONE}/revoke`, `grants/proposals/${ONE}/confirm`, `grants/proposals/${ONE}/decline`, "pruned/run", "worker/survey", `worker/proposals/${ONE}`, `connect-passes/${ONE}/undo`, "classes/discovery", `classes/discovery/${ONE}/explore`, "classes/analysis", `classes/${ONE}/corrections`],
   PUT: [`placements/${ONE}`, "policy", "worker"],
 };

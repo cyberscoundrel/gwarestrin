@@ -250,7 +250,7 @@ export async function schemaGraph() {
 }
 
 /** the names an instance holds for restricted readers ("home<TAB>value") this caller may see */
-const heldSeenBy = (list, scope) => (list ?? []).filter((e) => !scope?.homes || scope.homes.has(String(e).split("\t")[0])).map((e) => String(e).split("\t").slice(1).join("\t"));
+export const heldSeenBy = (list, scope) => (list ?? []).filter((e) => !scope?.homes || scope.homes.has(String(e).split("\t")[0])).map((e) => String(e).split("\t").slice(1).join("\t"));
 
 /** what we know about an instance: the sections about it the caller can see */
 export async function aboutThing({ name }, identity, scope) {
