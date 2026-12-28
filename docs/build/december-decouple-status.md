@@ -440,3 +440,35 @@ For the owner, not changed:
 - A connecting pass can't be started from the page; it runs by itself. One class can be explored alone only after a first exploration.
 - Settings, "Class map": the text on the left says a worker files into the sources, the one on the right that workers write nothing there.
 - The reason a class's exploration failed shows only on hover. Recent threads show raw markdown.
+
+# The explorer: a picture of the graph on the graph pages
+
+The owner asked: "i need some way to explore the graph visually and intuitively some kind of visualizer that can be traversed".
+Page "Explore" (`/graph/#explore`), for every signed-in person with read access. Nothing was added to `packages/`; nothing deployed.
+
+**Lead's default** (the design): a picture to drag, zoom and pan; ways in by search, the class list and a direct link
+(`#explore/12:3`); click to read, double-click to add connections; the side panel; always the person's own view; read-only.
+Builder's choices inside it: it opens on the classes; an expand adds up to 6 of each kind and one picture holds 300; "Fold" takes
+off what was added from a thing; people without Approvals now land on Explore, as their first tab.
+
+**Library:** Cytoscape.js 3.35.1 with its fcose layout 2.2.0 (MIT, pinned, bundled by the pages' build). It is a drawing, interaction
+and layout library in one, made for this kind of picture. Its own `cose` layout was tried first and put names over each other.
+
+**Reads** (`graph-rag/src/explorer.js`, GET, a signed-in person only, agents refused): `explore/classes`, `search`, `open`, `expand`.
+They use the rules of `open_node` and the neighbourhood: `homeFilter` and end dates for records, `visibleClasses`, `seenEdges` for
+relationships, a membership's own home. Counts are taken after that. What a person may not see answers as what isn't there.
+Stricter than the agents' tools: a note's document title only for who sees the document; memberships counted by their own home
+(`open_node`'s count of a class's instances leaves that out; not changed here).
+
+**Tests:** graph-rag 421 pass, 38 skipped; explorer on a throwaway database 7 of 7 (`test/explorer.db.test.js`).
+
+**Proof on gwnext** (its graph of 159 records, no new notes), `.gwnext/logs/explore1/`; script `ux-tests/explorer-test.mjs`, pictures looked at:
+
+- admin, alice, bob: search, class, two expands, a note's panel, the link reloaded, back, fold, take off. First picture 0.16 to 0.32 s, an expand 0.05 to 0.09 s.
+- `sweep-bob.txt`, `sweep-alice.txt`: every record asked for as each of them. Bob is shown 92 of 159. From above the Production floor
+  only three notes with their documents: two he wrote and one alice shared with him (the existing rules).
+
+**Not done, not verified:** no sign-in through authentik; search is by words, not by meaning; a picture near 300 things was not
+looked at; the picture itself has no keyboard control (the panel lists the same connections).
+
+**A deploy needs** only the graph-rag image rebuilt and restarted. No new setting, secret, port or database change.

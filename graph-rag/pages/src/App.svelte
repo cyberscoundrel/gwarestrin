@@ -3,6 +3,7 @@
   import { TriangleAlert } from "lucide";
   import { api, type Me } from "./lib/api.js";
   import Approvals from "./components/Approvals.svelte";
+  import Explorer from "./components/Explorer.svelte";
   import Icon from "./components/Icon.svelte";
   import Placements from "./components/Placements.svelte";
   import Settings from "./components/Settings.svelte";
@@ -19,6 +20,7 @@
     me
       ? [
           ...(me.approve ? [{ id: "approvals", label: "Approvals" }] : []),
+          { id: "explore", label: "Explore" },
           { id: "sharing", label: "Shared access" },
           { id: "agents", label: "Where agents work" },
           ...(me.root ? [{ id: "worker", label: "Graph worker" }, { id: "settings", label: "Settings" }] : []),
@@ -26,12 +28,13 @@
       : [],
   );
   let hash = $state(location.hash.slice(1));
-  const tab = $derived(tabs.find((t) => t.id === hash)?.id ?? tabs[0]?.id);
+  // "explore/12:3" is the Explore page with one thing open
+  const tab = $derived(tabs.find((t) => t.id === hash.split("/")[0])?.id ?? tabs[0]?.id);
 </script>
 
 <svelte:window onhashchange={() => (hash = location.hash.slice(1))} />
 
-<div class="mx-auto grid w-full max-w-4xl gap-4 px-4 py-6">
+<div class="mx-auto grid w-full gap-4 px-4 {tab === 'explore' ? 'max-w-[1800px] py-4' : 'max-w-4xl py-6'}">
   <header class="flex flex-wrap items-baseline gap-x-3">
     <h1 class="m-0 text-lg font-medium text-fg">Knowledge graph</h1>
     {#if me}<span class="ml-auto text-xs text-faint">{me.user}{me.positions.length ? ` · ${me.positions.map((p) => p.name).join(", ")}` : ""}</span>{/if}
@@ -47,7 +50,7 @@
       {/each}
     </nav>
     <main class="rounded-xl border border-edge bg-panel">
-      {#if tab === "approvals"}<Approvals />{:else if tab === "sharing"}<Sharing />{:else if tab === "agents"}<Placements />{:else if tab === "worker"}<Worker />{:else if tab === "settings"}<Settings />{/if}
+      {#if tab === "explore"}<Explorer {me} open={hash.split("/")[1] ?? ""} />{:else if tab === "approvals"}<Approvals />{:else if tab === "sharing"}<Sharing />{:else if tab === "agents"}<Placements />{:else if tab === "worker"}<Worker />{:else if tab === "settings"}<Settings />{/if}
     </main>
   {/if}
 </div>

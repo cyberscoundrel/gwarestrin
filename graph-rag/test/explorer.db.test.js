@@ -123,6 +123,8 @@ t("a note: its text, day and where it sits; its document only when that is seen 
   assert.equal((await X.openThing({ id: id("part2") }, BOB())).thing.title, "Note of 2026-12-03");
   const top = await X.openThing({ id: id("part2") }, ADMIN());
   assert.deepEqual([top.thing.title, labels(group(top, "document"))], ["Board papers", ["Board papers"]]);
+  await db.adbCommand(`UPDATE ${ids.low} SET text_identity = :x`, "sql", { x: "low note 1 — @cat: v; @rid: #1:2; _home: floor; heading: " });
+  assert.equal(group(await X.openThing({ id: id("mill") }, BOB()), "notes").items[0].thing.line, "The Ferrowick mill has a new belt.", "never the preview the sweep writes");
   const own = (await X.openThing({ id: id("own") }, BOB())).thing;
   assert.equal(own.via, "writer", "the standing rule: a person reads what they wrote");
 });

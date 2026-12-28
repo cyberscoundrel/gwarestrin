@@ -15,6 +15,58 @@ const post = <T>(path: string, body?: unknown) => call<T>("POST", path, body);
 const put = <T>(path: string, body: unknown) => call<T>("PUT", path, body);
 const seg = encodeURIComponent;
 
+/** the explorer (graph-rag/src/explorer.js): always the signed-in person's own view */
+export type Kind = "class" | "thing" | "note" | "document";
+export interface Thing {
+  id: string;
+  kind: Kind;
+  label: string;
+  /** a note: the day it was filed and how it starts */
+  day?: string;
+  line?: string;
+  /** a class: how many of its things the person sees */
+  things?: number;
+}
+export interface ClassThing extends Thing {
+  parents: string[];
+  things: number;
+}
+export interface Link {
+  id: string;
+  from: string;
+  to: string;
+  kind: "member" | "subclass" | "part" | "about" | "relation";
+  words: string;
+  /** which end depends on the other */
+  needs?: "from" | "to";
+}
+export type GroupKey = "above" | "below" | "classes" | "members" | "things" | "notes" | "document";
+export interface OpenedThing extends Thing {
+  title?: string;
+  text?: string;
+  /** a note or document: the position it sits at, and why the person sees it when that isn't theirs */
+  home?: string;
+  via?: "writer" | "grant";
+  description?: string | null;
+  also_called?: string[];
+  stands_for?: string[];
+}
+export interface Opened {
+  thing: OpenedThing;
+  groups: Array<{ key: GroupKey; total: number; items: Array<{ thing: Thing; links: Link[] }> }>;
+  links: Link[];
+}
+export interface Expanded {
+  thing: Thing;
+  added: Thing[];
+  groups: Array<{ key: GroupKey; total: number; left: number }>;
+  links: Link[];
+  full?: boolean;
+}
+export interface Found {
+  groups: Array<{ kind: Kind; total: number; items: Thing[] }>;
+}
+
 export interface Me {
   user: string;
   person: boolean;
@@ -325,6 +377,11 @@ export interface WorkerThread {
 
 export const api = {
   me: () => get<Me>("me"),
+  // the explorer; `on`: what is in the picture
+  exploreClasses: () => get<{ classes: ClassThing[]; links: Link[] }>("explore/classes"),
+  exploreSearch: async (q: string) => (await get<Found>(`explore/search?q=${seg(q)}`)).groups,
+  exploreOpen: (id: string, on: string[]) => get<Opened>(`explore/open?id=${seg(id)}&on=${on.join(",")}`),
+  exploreExpand: (id: string, on: string[], group?: GroupKey) => get<Expanded>(`explore/expand?id=${seg(id)}&on=${on.join(",")}${group ? `&group=${group}` : ""}`),
   // approvals
   queue: () => get<{ pending: Array<Record<string, unknown>> }>("queue"),
   decideQueued: (id: string, yes: boolean) => post<unknown>(`queue/${seg(id)}/${yes ? "approve" : "reject"}`),

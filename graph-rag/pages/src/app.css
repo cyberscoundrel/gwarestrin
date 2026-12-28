@@ -32,10 +32,23 @@
   --gw-shadow-overlay: 0 8px 24px -8px #1b1c1e29, 0 0 0 1px #1b1c1e0a;
   --gw-scrim: #1b1c1e47;
   --gw-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.75L6 7.75l3-3' fill='none' stroke='%235f6167' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  /* the explorer's kinds (each has a shape of its own too) */
+  --gw-kind-class: #0b6f64;
+  --gw-kind-thing: #2f6db5;
+  --gw-kind-note: #c47a12;
+  --gw-kind-document: #6d5a9c;
+  --gw-kind-on: #ffffff;
+  --gw-kind-line: #a9a69d;
   color-scheme: light;
 }
 
 :root.dark {
+  --gw-kind-class: #2dd4bf;
+  --gw-kind-thing: #6ea8ec;
+  --gw-kind-note: #e0a546;
+  --gw-kind-document: #b3a1e6;
+  --gw-kind-on: #0f1012;
+  --gw-kind-line: #55585f;
   --gw-canvas: #0f1012;
   --gw-raised: #151619;
   --gw-overlay: #1a1c1f;

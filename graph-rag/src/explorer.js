@@ -24,7 +24,7 @@ export const MAX_ON = 300;
 const SEARCH_EACH = 8;
 const CHUNK = 400;
 const KINDS = { section: "note", thing: "thing", class: "class", document: "document" };
-const FIELDS = "@rid AS rid, _kind, _home, label, name, heading, text_identity, _doc_id, _doc_title, _filed_at, _written_by, _explored";
+const FIELDS = "@rid AS rid, _kind, _home, label, name, heading, _text_now.left(300) AS now, _text_full.left(300) AS full, text_identity.left(300) AS preview, _doc_id, _doc_title, _filed_at, _written_by, _explored";
 
 const bad = (msg, status = 400) => Object.assign(new Error(msg), { status });
 const NOTHING_HERE = "There is nothing here that you can see.";
@@ -70,6 +70,9 @@ const docsOfRows = (rows, r) => documentsOf([...rows.values()].filter((x) => x._
 
 const dayOf = (row) => (row._filed_at ? String(row._filed_at).slice(0, 10) : null);
 
+/** how a note starts. The sweep that embeds what has no embedding writes a record's own fields as its preview: not a note's words */
+const startOf = (row) => firstLine(null, row.now ?? row.full ?? (/@rid: #/.test(row.preview ?? "") ? "" : row.preview), 160);
+
 /** a record as the picture and the lists show it */
 function shown(row, r, docs) {
   const base = { id: out(row.rid), kind: KINDS[row._kind] };
@@ -77,7 +80,7 @@ function shown(row, r, docs) {
   if (row._kind === "section") {
     const day = dayOf(row);
     const title = docs.get(row._doc_id)?.name;
-    return { ...base, label: row.heading ? `Note: ${row.heading}` : title ?? (day ? `Note of ${day}` : "Note"), ...(day ? { day } : {}), line: firstLine(null, row.text_identity, 160) };
+    return { ...base, label: row.heading ? `Note: ${row.heading}` : title ?? (day ? `Note of ${day}` : "Note"), ...(day ? { day } : {}), line: startOf(row) };
   }
   return { ...base, label: String(row.label ?? row.name ?? "Unnamed") };
 }
