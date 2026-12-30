@@ -92,11 +92,11 @@ function fakeDb() {
         const e = s.resolved.find((x) => x.rid === p.r);
         return e ? [{ o: e.out }] : [];
       }
-      if (/^SELECT @rid AS rid, _oracle_name AS oracle FROM \[/.test(sql)) {
+      if (/^SELECT @rid AS rid, _oracle_name AS oracle FROM Entity WHERE @rid IN \[/.test(sql)) {
         const rids = sql.match(/\[([^\]]+)\]/)[1].split(",");
         return rids.map((r) => ({ rid: r, oracle: s.byRid[r] }));
       }
-      if (/^SELECT @rid AS rid, _oracle_name AS name, _hints_worked AS worked, _hints_missed AS missed FROM \[/.test(sql)) {
+      if (/^SELECT @rid AS rid, _oracle_name AS name, _hints_worked AS worked, _hints_missed AS missed FROM Entity WHERE @rid IN \[/.test(sql)) {
         const rids = sql.match(/\[([^\]]+)\]/)[1].split(",");
         return rids.map((r) => { const x = s.oracles.get(s.byRid[r]); return { rid: r, name: s.byRid[r], worked: x?.w ?? 0, missed: x?.m ?? 0 }; });
       }

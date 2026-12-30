@@ -70,7 +70,7 @@ export async function sourcesOfClass(db, classRid) {
     `SELECT @rid AS rid, @in AS oracle_rid, collection, views, declared_by, at, via FROM (SELECT expand(outE('SOURCED_FROM')) FROM ${rid(classRid)})`,
     {},
   );
-  const names = rows.length ? await q(db, `SELECT @rid AS rid, _oracle_name AS oracle FROM [${rows.map((r) => rid(r.oracle_rid)).join(",")}]`, {}) : [];
+  const names = rows.length ? await q(db, `SELECT @rid AS rid, _oracle_name AS oracle FROM Entity WHERE @rid IN [${rows.map((r) => rid(r.oracle_rid)).join(",")}]`, {}) : [];
   const nameOf = new Map(names.map((n) => [String(n.rid), n.oracle]));
   return rows.map((r) => ({ ...r, rid: String(r.rid), oracle: nameOf.get(String(r.oracle_rid)) ?? null, inherited: false }));
 }
@@ -178,7 +178,7 @@ export async function oracleEdgesOf(db, instanceRid) {
   const likely = await q(db, `SELECT @rid AS rid, @in AS oracle_rid, score, pathway, failed_views, made_by, at FROM (SELECT expand(outE('LIKELY_IN')) FROM ${inst})`, {});
   const resolved = await q(db, `SELECT @rid AS rid, @in AS oracle_rid, identity, collection, handle, quality, view, receipts, resolved_by, resolved_at FROM (SELECT expand(outE('RESOLVED_IN')) FROM ${inst})`, {});
   const orids = [...likely, ...resolved].map((r) => rid(r.oracle_rid));
-  const names = orids.length ? await q(db, `SELECT @rid AS rid, _oracle_name AS name FROM [${[...new Set(orids)].join(",")}]`, {}) : [];
+  const names = orids.length ? await q(db, `SELECT @rid AS rid, _oracle_name AS name FROM Entity WHERE @rid IN [${[...new Set(orids)].join(",")}]`, {}) : [];
   const nameOf = new Map(names.map((n) => [String(n.rid), n.name]));
   return [
     ...likely.map((r) => ({ ...r, rid: String(r.rid), oracle: nameOf.get(String(r.oracle_rid)) ?? null, state: "likely", failed_views: asArray(r.failed_views) })),
@@ -206,7 +206,7 @@ export async function oraclePayloadFor(db, rids) {
     resolved.push(...(await q(db, `SELECT @out AS holder, @in AS oracle_rid, identity, collection, handle, quality, view, receipts, resolved_by, resolved_at FROM (SELECT expand(outE('RESOLVED_IN')) FROM ${r})`, {})));
   }
   const orids = [...likely, ...resolved].map((r) => rid(r.oracle_rid));
-  const names = orids.length ? await q(db, `SELECT @rid AS rid, _oracle_name AS name, _hints_worked AS worked, _hints_missed AS missed FROM [${[...new Set(orids)].join(",")}]`, {}) : [];
+  const names = orids.length ? await q(db, `SELECT @rid AS rid, _oracle_name AS name, _hints_worked AS worked, _hints_missed AS missed FROM Entity WHERE @rid IN [${[...new Set(orids)].join(",")}]`, {}) : [];
   const oracleOf = new Map(names.map((n) => [String(n.rid), n]));
   for (const r of likely) {
     const misses = asArray(r.failed_views);
