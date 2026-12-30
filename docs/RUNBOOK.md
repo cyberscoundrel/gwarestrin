@@ -404,6 +404,19 @@ UI: sidebar shows profiles with their agents nested (profile name opens the
 editor in the main area); the create dialog has a profile selector with MCP
 chips and only shows the analyzing spinner for engine profiles.
 
+## 3i-3. The oracle layer (data source nodes + typed edges)
+
+Merged 2026-12-30 from `claude/oracle-signals` (the Organization Model build + the December eval harness; verified pre-merge: graph-rag 398/398 + selftests in `npm test`, server vitest 189/189, e2e replay 69/69). Then built on top:
+
+- **Oracles** = Entity vertices `_kind = 'oracle'` standing for a data source; declared by the environment at boot from the source declarations (`seedOraclesFromSources`, provenance "environment"; mutate capability only when the source takes writes) and by agents via `declare_oracle`/`declare_source` (any worker, the master, a person at the console; never a chat agent/handler/liaison — R5's shape).
+- **Typed edges** over oracle vertices: `SOURCED_FROM` (class → oracle: collection + typed views enumerate/lookup/search/reconcile, replaced per (class, oracle)), `LIKELY_IN` (instance → oracle: "probably there", carries tried-and-empty reads as `failed_views` = the durable hint-miss record), `RESOLVED_IN` (instance → oracle: identity `system:collection:handle` via model/schema parseKey, the call-as-ran `view`, quality exact|superset, receipts). One identity, one node: `resolveIn` returns a twin pointer, never a second node.
+- **No scope policing** (owner ruling): a hint that misses is recorded (`source_miss` tool → failed_views + track dent) and returned as feedback; oracle `track = { hints_worked, hints_missed }` ranks what agents see. No source-side write guard: gating lives in the agent-facing interface layer.
+- **Reconcile**: `rerunView` re-runs a stored view and grades exact / superset / gone (gone = hint-miss on the oracle).
+- **ArcadeDB gotchas learned live**: `:by` collides with the BY keyword (use `:who`/`:by_user`); `AS by` in a SELECT alias fails the same way; bound LIST params work in both CREATE VERTEX SET and UPDATE (production precedent `_keys = :keys`); boot seeding is fail-soft — a seed error logs and skips, never takes the service down.
+- Code: `graph-rag/src/model/oracle.js` (pure), `graph-rag/src/oracles.js` (store, db-first), `graph-rag/src/oracle-tools.js` (MCP tools + boot seed); tests `test/model-oracle.test.js`, `test/oracles.test.js`, `test/oracle-tools.test.js` (suite 415/415 + selftests).
+- Connector registry: `model/sources.js SOURCE_VIA = ["dab-mcp", "mcp-generic", "http-rest"]` — dab-mcp is the transport that speaks today; the others accept declarations (R2) pending adapters.
+- The homelab host carried 114 unpushed commits on its deploy checkout (the December app line: gwnext test stack, december.md tool tables, December graph tools, provisioner changes). Preserved as branch **`host/december-line`** @ 31efcb3 on the host — NOT yet reconciled with main; that reconciliation is its own pass (it touches graph-rag/src areas the oracle-signals merge also changed).
+
 ## 3j. Mac → homelab access (WARP-to-WARP) troubleshooting
 
 Path: Mac WARP client → Cloudflare → homelab WARP client (`100.96.0.10`,
