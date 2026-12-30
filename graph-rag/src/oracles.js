@@ -5,7 +5,7 @@
 // resolving to a held identity is pointed at the holder, the way the harness merged later-into-earlier.
 // Receipts for writes whose node is not yet known park on the oracle and attach when one resolves.
 import { RID_RE } from "./db.js";
-import { normalizeOracle, normalizeSourcedFrom, normalizeLikelyIn, normalizeResolvedIn, normalizeFailedView, normalizeReceipt } from "./model/oracle.js";
+import { normalizeOracle, normalizeSourcedFrom, normalizeLikelyIn, normalizeResolvedIn, normalizeFailedView, normalizeReceipt, oracleLineOf } from "./model/oracle.js";
 
 const json = (v) => JSON.stringify(v ?? null);
 const rid = (r) => {
@@ -183,6 +183,37 @@ const asArray = (v) => (Array.isArray(v) ? v : typeof v === "string" ? JSON.pars
 export async function allOracles(db) {
   const rows = await q(db, `SELECT @rid AS rid, name, _oracle_name AS oracle, _description AS description, _capabilities AS capabilities, _conventions AS conventions, _declared_by AS declared_by, _declared_at AS declared_at, _via AS via, _hints_worked AS hints_worked, _hints_missed AS hints_missed FROM Entity WHERE _kind = 'oracle' ORDER BY _oracle_name`);
   return rows.map((r) => ({ ...r, rid: String(r.rid), capabilities: asArray(r.capabilities), conventions: asArray(r.conventions) }));
+}
+
+/** the per-node oracle payload for a reply: edges rendered worker-facing, with the oracle's track record
+// joined in. Map(rid -> [ { line, state, oracle, ... } ]) — search.js and filing.js read it per node. */
+export async function oraclePayloadFor(db, rids) {
+  const want = [...new Set((rids ?? []).map((r) => String(r ?? "")))].filter((r) => RID_RE.test(r));
+  const out = new Map(want.map((r) => [r, []]));
+  if (!want.length) return out;
+  const list = `[${want.join(",")}]`;
+  const likely = await q(db, `SELECT out AS holder, in._oracle_name AS oracle, in._hints_worked AS worked, in._hints_missed AS missed, score, pathway, failed_views FROM LIKELY_IN WHERE out IN ${list}`, {});
+  const resolved = await q(db, `SELECT out AS holder, in._oracle_name AS oracle, in._hints_worked AS worked, in._hints_missed AS missed, identity, collection, handle, quality, view, receipts, resolved_by, resolved_at FROM RESOLVED_IN WHERE out IN ${list}`, {});
+  for (const r of likely) {
+    const misses = asArray(r.failed_views);
+    out.get(String(r.holder))?.push({
+      line: oracleLineOf({ state: "likely", oracle: r.oracle }),
+      state: "likely", oracle: r.oracle, ...(r.score ?? null) !== null ? { score: r.score } : {}, pathway: r.pathway ?? null,
+      misses,
+      track: { worked: Number(r.worked ?? 0), missed: Number(r.missed ?? 0) },
+    });
+  }
+  for (const r of resolved) {
+    const view = typeof r.view === "string" ? JSON.parse(r.view || "null") : r.view ?? null;
+    const receipts = asArray(r.receipts);
+    out.get(String(r.holder))?.push({
+      line: oracleLineOf({ state: "resolved", oracle: r.oracle, collection: r.collection, handle: r.handle }),
+      state: "resolved", oracle: r.oracle, identity: r.identity, collection: r.collection, handle: r.handle, quality: r.quality ?? null,
+      view, receipts: receipts.length, last_receipt: receipts.at(-1) ?? null,
+      track: { worked: Number(r.worked ?? 0), missed: Number(r.missed ?? 0) },
+    });
+  }
+  return out;
 }
 
 /** the reply payload's oracle header: description, interface and conventions of every oracle named */

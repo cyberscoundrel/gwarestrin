@@ -24,6 +24,7 @@
  */
 import { randomUUID } from "node:crypto";
 import { adbCommand as realCommand, adbQuery as realQuery, ENTITY_LABEL, RID_RE } from "./db.js";
+import { oraclePayloadFor } from "./oracles.js";
 import { canSee, EVERYONE, visibleHomes } from "./positions.js";
 import { classKey } from "./model/classes.js";
 import { parseKey, parseTable } from "./model/schema.js";
@@ -969,7 +970,8 @@ export async function createInstance(args, identity, env) {
   if (key) await rowExists(env, ctx, key);
   const r = await env.instances.relate({ class: args.class, ...(key ? { key } : {}), name: label }, workerScope(env, ctx), workerActor(identity), { home: ctx.home });
   await relate(env, ctx, section, r.instance);
-  return { instance: r.instance, created: r.created, class: r.class, note: r.created ? "Made, and the section relates to it." : "An instance already held this; the section now relates to it." };
+  const oracles = (await oraclePayloadFor(env.db, [r.instance])).get(String(r.instance)) ?? [];
+  return { instance: r.instance, created: r.created, class: r.class, oracles, note: r.created ? "Made, and the section relates to it." : "An instance already held this; the section now relates to it." };
 }
 
 /** relate a section to an instance its audience sees (low stakes: R11) */

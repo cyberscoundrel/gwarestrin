@@ -38,7 +38,7 @@ function fakeDb() {
         const e = s.likely.find((x) => x.rid === p.r);
         return e ? [{ failed_views: JSON.stringify(e.failed_views) }] : [];
       }
-      if (sql.startsWith("SELECT out AS holder")) {
+      if (sql.startsWith("SELECT out AS holder, @rid AS erid FROM RESOLVED_IN WHERE identity = :id")) {
         const e = s.resolved.find((x) => x.identity === p.id && x.out !== p.i);
         return e ? [{ holder: e.out, erid: e.rid }] : [];
       }
@@ -59,6 +59,12 @@ function fakeDb() {
       }
       if (sql.startsWith("SELECT @rid AS rid, in._oracle_name AS oracle, score")) {
         return s.likely.filter((x) => x.out === p.i).map((x) => ({ rid: x.rid, oracle: s.byRid[x.in], score: x.score, pathway: x.pathway, failed_views: JSON.stringify(x.failed_views), state: "likely" }));
+      }
+      if (sql.startsWith("SELECT out AS holder, in._oracle_name AS oracle, in._hints_worked AS worked, in._hints_missed AS missed, score") || sql.startsWith("SELECT out AS holder, in._oracle_name AS oracle, in._hints_worked AS worked, in._hints_missed AS missed, identity")) {
+        const rids = (sql.match(/IN \[(#\d+:\d+(?:,#\d+:\d+)*)\]/) ?? [])[1]?.split(",") ?? [];
+        const resolvedArm = sql.includes(", identity");
+        const rows = (resolvedArm ? s.resolved : s.likely).filter((x) => rids.includes(x.out));
+        return rows.map((x) => ({ holder: x.out, oracle: s.byRid[x.in], worked: s.oracles.get(s.byRid[x.in])?.w ?? 0, missed: s.oracles.get(s.byRid[x.in])?.m ?? 0, ...(resolvedArm ? { identity: x.identity, collection: x.collection, handle: x.handle, quality: x.quality, view: JSON.stringify(x.view), receipts: JSON.stringify(x.receipts) } : { score: x.score, pathway: x.pathway, failed_views: JSON.stringify(x.failed_views) }) }));
       }
       if (sql.startsWith("SELECT @rid AS rid, in._oracle_name AS oracle, identity")) {
         return s.resolved.filter((x) => x.out === p.i).map((x) => ({ rid: x.rid, oracle: s.byRid[x.in], identity: x.identity, collection: x.collection, handle: x.handle, quality: x.quality, view: JSON.stringify(x.view), receipts: JSON.stringify(x.receipts), state: "resolved" }));
@@ -228,4 +234,26 @@ test("describeOracles returns the reply header for the named set only", async ()
   await store.declareOracle(db, { oracle: "trade", description: "Customers and orders.", capabilities: ["lookup"] }, { user: "seed" });
   const got = await store.describeOracles(db, ["production", "trade", "missing", "production"]);
   assert.deepEqual(got.map((x) => x.name), ["production", "trade"]);
+});
+
+test("oraclePayloadFor: the reply payload joins edges with the oracle's track, per node", async () => {
+  const { db, s } = fakeDb();
+  await store.declareOracle(db, ORACLE, { user: "seed" });
+  await store.likelyIn(db, { instance: INST, oracle: "production", score: 0.6, pathway: "flag" }, { user: "w1" });
+  await store.recordHintMiss(db, { instance: INST, oracle: "production", operation: "production_read_records", arguments: { entity: "dbo_Job", filter: "Job eq 9999" } }, { user: "w1" });
+  await store.resolveIn(db, { instance: "#40:11", oracle: "production", collection: "dbo_Job", handle: "4471", view: VIEW, quality: "exact" }, { user: "w2" });
+  await store.attachReceipt(db, { identity: "production:dbo_Job:4471", kind: "updated", data: { Status: "Hold" }, by: "w2", interface: "production_update_record" }, { user: "w2" });
+  const payload = await store.oraclePayloadFor(db, [INST, "#40:11", "#40:99"]);
+  const likely = payload.get(INST);
+  assert.equal(likely.length, 1);
+  assert.equal(likely[0].line, "likely in production");
+  assert.equal(likely[0].misses.length, 1);
+  assert.deepEqual(likely[0].track, { worked: 1, missed: 1 }, "the track is the oracle's live standing (the resolve on the sibling bumped it)");
+  const resolved = payload.get("#40:11");
+  assert.equal(resolved[0].line, "stands for production dbo_Job 4471");
+  assert.equal(resolved[0].quality, "exact");
+  assert.equal(resolved[0].receipts, 1);
+  assert.deepEqual(resolved[0].last_receipt.data, { Status: "Hold" });
+  assert.deepEqual(resolved[0].view.arguments, { entity: "dbo_Job" });
+  assert.deepEqual(payload.get("#40:99"), []);
 });

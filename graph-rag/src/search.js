@@ -7,6 +7,7 @@ import { isExpired, liveClause } from "./extent.js";
 import { normalize } from "./instances.js";
 import { log } from "./context.js";
 import { adbQuery, adbQueryLang, ensureIndex, ENTITY_LABEL, esc, FACET_RE, FACETS, knownIndexes, likeTerm, PROP_RE, RID_RE } from "./db.js";
+import { oraclePayloadFor } from "./oracles.js";
 import { embedBatch } from "./models.js";
 import { homeFilter, homeLabel, positionMap, SCOPED, viaOf } from "./scope.js";
 import { recordReads } from "./floor.js";
@@ -148,6 +149,12 @@ export async function searchGraph({ query, facets, k = 8, temporal_filter, inclu
 
   let results = [...byRid.values()].sort((a, b) => b.score - a.score);
 
+  const oracleByRid = await oraclePayloadFor({ adbQuery }, results.map((r) => r.rid).filter((r) => RID_RE.test(String(r))));
+  for (const r of results) {
+    const oracles = oracleByRid.get(String(r.rid));
+    if (oracles?.length) r.oracles = oracles.map((x) => x.line);
+  }
+
   // lexical fallback when embeddings are unavailable or the index is empty —
   // never when a temporal_filter is set (lexical matching can't honor it)
   if (!vectorWorked && !temporal_filter) {
@@ -275,6 +282,7 @@ export async function aboutThing({ name }, identity, scope) {
           return e.dir === "out" ? { [e.rel]: o.label } : { [`${e.rel} (from)`]: o.label };
         }),
       statements: rows.map((r) => ({ name: r.name, ...questionOf(r), ...validityOf(r), text: String(r.text_identity ?? "").slice(0, 300) })),
+      oracles: (await oraclePayloadFor({ adbQuery }, [String(t.rid)])).get(String(t.rid)) ?? [],
     });
   }
   recordReads(identity, read);
