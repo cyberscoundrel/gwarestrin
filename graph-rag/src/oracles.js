@@ -38,7 +38,7 @@ export async function declareOracle(db, args, actor = {}) {
   }
   await c(db, 
     `CREATE VERTEX Entity SET name = :name, label = :name, _kind = 'oracle', _oracle_name = :name, _description = :d, _capabilities = :caps, _conventions = :conv, _declared_by = :who, _declared_at = :at, _via = :via, _hints_worked = 0, _hints_missed = 0`,
-    { name: o.name, d: o.description, caps: o.capabilities, conv: o.conventions, by, at, via: o.provenance.via },
+    { name: o.name, d: o.description, caps: o.capabilities, conv: o.conventions, who: by, at, via: o.provenance.via },
   );
   return { oracle: o.name, rid: await oracleRid(db, o.name), declared: true };
 }
