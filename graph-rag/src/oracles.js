@@ -226,7 +226,7 @@ export async function oraclePayloadFor(db, rids) {
       line: oracleLineOf({ state: "resolved", oracle: orc?.name, collection: r.collection, handle: r.handle }),
       state: "resolved", oracle: orc?.name ?? null, identity: r.identity, collection: r.collection, handle: r.handle, quality: r.quality ?? null,
       view, receipts: receipts.length, last_receipt: receipts.at(-1) ?? null,
-      track: { worked: Number(r.worked ?? 0), missed: Number(r.missed ?? 0) },
+      track: { worked: Number(orc?.worked ?? 0), missed: Number(orc?.missed ?? 0) },
     });
   }
   return out;
