@@ -45,7 +45,7 @@ export async function declareOracle(db, args, actor = {}) {
 
 export async function oracleNamed(db, name) {
   const r = (await q(db, `SELECT @rid AS rid, name, _description AS description, _capabilities AS capabilities, _conventions AS conventions, _declared_by AS declared_by, _declared_at AS declared_at, _via AS via, _hints_worked AS hints_worked, _hints_missed AS hints_missed FROM Entity WHERE _kind = 'oracle' AND _oracle_name = :name LIMIT 1`, { name: String(name ?? "").toLowerCase() }))[0];
-  return r ? { ...r, rid: String(r.rid) } : null;
+  return r ? { ...r, rid: String(r.rid), capabilities: asArray(r.capabilities), conventions: asArray(r.conventions) } : null;
 }
 
 /** the class's declaration: replace any prior SOURCED_FROM to the same oracle, create the typed edge */
@@ -182,7 +182,7 @@ const asArray = (v) => (Array.isArray(v) ? v : typeof v === "string" ? JSON.pars
 /** every oracle, the describe tool's no-names case */
 export async function allOracles(db) {
   const rows = await q(db, `SELECT @rid AS rid, name, _oracle_name AS oracle, _description AS description, _capabilities AS capabilities, _conventions AS conventions, _declared_by AS declared_by, _declared_at AS declared_at, _via AS via, _hints_worked AS hints_worked, _hints_missed AS hints_missed FROM Entity WHERE _kind = 'oracle' ORDER BY _oracle_name`);
-  return rows.map((r) => ({ ...r, rid: String(r.rid) }));
+  return rows.map((r) => ({ ...r, rid: String(r.rid), capabilities: asArray(r.capabilities), conventions: asArray(r.conventions) }));
 }
 
 /** the reply payload's oracle header: description, interface and conventions of every oracle named */

@@ -23,8 +23,12 @@ export async function seedOraclesFromSources(odb = db, load = loadSources) {
   for (const [system, d] of Object.entries(decls ?? {})) {
     const caps = ["enumerate", "lookup", "fetch"];
     if (d?.commit?.via !== "none") caps.push("mutate");
-    const r = await oracles.declareOracle(odb, { oracle: system, description: d?.description || `Data source "${system}", declared by the environment (${d?.read?.via ?? "unknown adapter"}).`, capabilities: caps, conventions: [], provenance: { declared_by: "environment", via: d?.read?.via ?? null } }, { user: "environment" });
-    if (r.declared) n++;
+    try {
+      const r = await oracles.declareOracle(odb, { oracle: system, description: d?.description || `Data source "${system}", declared by the environment (${d?.read?.via ?? "unknown adapter"}).`, capabilities: caps, conventions: [], provenance: { declared_by: "environment", via: d?.read?.via ?? null } }, { user: "environment" });
+      if (r.declared) n++;
+    } catch (e) {
+      console.warn(`[graph-rag] oracle seed skipped for ${system}: ${String(e?.message ?? e).slice(0, 200)}`);
+    }
   }
   return n;
 }
