@@ -27,8 +27,11 @@
 // Normalized, `tables` stays the list of names and `shapes` holds each table's shape by name.
 import { clip, nonEmpty, ShapeError } from "./text.js";
 
-/** how a source is reached: Data API builder's MCP endpoint today */
-export const SOURCE_VIA = ["dab-mcp"];
+/** how a source is reached: the adapter registry. dab-mcp (Data API builder's MCP endpoint) is the one
+// adapters speak today; mcp-generic (any MCP server as the interface) and http-rest accept declarations now,
+// their transports landing with the oracle tools. R2: "Information is committed to its relevant source by
+// whatever means that source takes." */
+export const SOURCE_VIA = ["dab-mcp", "mcp-generic", "http-rest"];
 export const COMMIT_ACTIONS = ["create", "update", "delete"];
 const DEFAULT_ACTIONS = ["create", "update"];
 const SYSTEM_RE = /^[a-z0-9_-]{1,40}$/i;

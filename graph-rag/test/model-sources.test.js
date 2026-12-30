@@ -53,3 +53,12 @@ test("a commit side names the server and database its guard expects; a brief nev
   assert.throws(() => normalizeSource({ ...sql, commit: { ...sql.commit, guard: { database: "x" } } }), /commit.guard.server/);
   assert.ok(!JSON.stringify(briefSource(s)).includes("gwsynth"), "the guard's names stay out of briefs");
 });
+
+test("the connector registry accepts mcp-generic and http-rest declarations; policy is transport-blind (R2)", async () => {
+  const mcp = normalizeSource({ system: "shop-rest", read: { via: "mcp-generic", url: "http://mcp:9000" }, commit: { via: "none" } });
+  assert.equal(mcp.read.via, "mcp-generic");
+  const rest = normalizeSource({ system: "files", read: { via: "http-rest", url: "http://files:8080" }, commit: { via: "none" } });
+  assert.equal(rest.read.via, "http-rest");
+  assert.equal(writable(mcp, "anything", "update"), false, "commit: none writes nothing");
+  assert.throws(() => normalizeSource({ system: "x", read: { via: "carrier-pigeon", url: "http://x" } }), /SOURCE_VIA|must be one of/);
+});

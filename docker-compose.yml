@@ -559,10 +559,7 @@ networks:
 volumes:
   graph-rag-documents:
   gwarestrin-state:
-  gondolin-cache:
   arcadedb-data:
   gwarestrin-state-alice:
-  gondolin-cache-alice:
   gwarestrin-state-bob:
-  gondolin-cache-bob:
   authentik-pg:

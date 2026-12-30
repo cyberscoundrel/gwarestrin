@@ -38,6 +38,7 @@ import { ensurePolicySchema, loadPolicy, policy } from "./org-policy.js";
 import { settleTightening } from "./tightening.js";
 import { app } from "./routes.js";
 import { registerClassTools } from "./routes-classes.js";
+import { registerOracleTools, seedOraclesFromSources } from "./oracle-tools.js";
 import { gateDiscoveryTools } from "./discovery.js";
 import { discoveryRunOf } from "./classes.js";
 import { startRunner } from "./runner-live.js";
@@ -271,6 +272,18 @@ a class with its parents and description.${role === "worker" ? " It shows what y
   // ---- the source tables, for the agents that build and fill the class tree ----
   if (SCOPED && role === "master") registerSourceTools(server, { identity });
 
+  // ---- the oracle tools: declare, flag, resolve, miss (oracle-tools.js) ----
+  if (SCOPED) registerOracleTools(server, { identity, scope, need });
+
+  // ---- the master's tools: start workers, settle stops, hand the rest to the operator ----
+  if (SCOPED && role === "master") registerMasterTools(server, { identity });
+
+  // ---- a handler's tools: one stopped worker, settled with the operator ----
+  if (SCOPED && role === "handler") registerHandlerTools(server, { identity });
+
+  // ---- the liaison's tools: workers' questions and proposals, for the admin ----
+  if (SCOPED && role === "liaison") registerLiaisonTools(server, { identity });
+
   if (SCOPED) server.tool(
     "read_document",
     `Read a document from the knowledge graph. Search results with kind "section" are parts of a
@@ -446,6 +459,10 @@ async function boot() {
     // a rule change still being worked through: at boot it is what a restart left
     void loops.run("re-homing", settleTightening);
     setInterval(() => void loops.run("re-homing", settleTightening), 10_000);
+    await ensureMasterSchema();
+    const seeded = await seedOraclesFromSources();
+    if (seeded) log.info(`oracles: ${seeded} data source${seeded === 1 ? "" : "s"} declared by the environment`);
+    setInterval(() => void loops.run("batches", batchTick), 30_000);
     const { url } = startRunner(loops);
     log.info(url ? `agents run on ${url}` : "AGENT_HOST_URL is not set: graph-rag starts no agents, its queue waits");
     log.info(`graph worker: ${worker.enabled && workerModel() ? `on (${workerModel()}${worker.profile ? `, from profile ${worker.profile}` : ""})` : "off"}`);

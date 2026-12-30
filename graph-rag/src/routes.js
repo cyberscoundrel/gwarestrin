@@ -253,6 +253,21 @@ const rootOnly = (req, res) => {
   if (!canEditPolicy(identity, scopeOf(identity))) return void res.status(403).json({ error: "only the organization's root runs graph worker threads" });
   return identity;
 };
+/** the oracle endpoints: the operator's view of the declared data sources; root only */
+app.get("/api/oracles", (req, res) => {
+  if (!rootOnly(req, res)) return;
+  void import("./oracles.js").then((o) => o.allOracles({ adbQuery, adbCommand })).then(
+    (list) => res.json({ oracles: list }),
+    (e) => httpError(res, e),
+  );
+});
+app.post("/api/oracles/rescan", (req, res) => {
+  if (!rootOnly(req, res)) return;
+  void import("./oracle-tools.js").then((t) => t.seedOraclesFromSources()).then(
+    (n) => res.json({ declared: n }),
+    (e) => httpError(res, e),
+  );
+});
 app.post("/api/worker/threads/claim", (req, res) => {
   if (!rootOnly(req, res)) return;
   void claimThreads(req.body?.limit, req.body?.groups).then((r) => res.json(r), (e) => httpError(res, e));

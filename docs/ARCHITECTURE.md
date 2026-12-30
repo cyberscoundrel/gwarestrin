@@ -1,4 +1,14 @@
-# gwarestrin ARCHITECTURE
+# ground chat ARCHITECTURE
+
+> **Status note (2026-12-30):** this document still describes the pre-overhaul
+> runtime (gondolin microvms as the default). The live architecture is: OpenShell
+> gateway microVMs by default (openshell/compose.yml, per-tenant workspaces via
+> authentik OIDC; gondolin kept as an opt-in fallback via `GWARESTRIN_RUNTIME`),
+> the litellm gateway routing grader/embeddings/models (OpenRouter-backed),
+> ArcadeDB (not Neo4j) under graph-rag, authentik + traefik forward-auth in
+> front of everything, per-user tenant instances from the provisioner, agent
+> **profiles** governing MCP/context-engine/shared-/tools, and the knowledge
+> graph's oracle layer (RUNBOOK §3i-3). RUNBOOK is the current source of truth.
 
 ## Processes
 
@@ -12,7 +22,9 @@ gwarestrin server (Fastify, Node 22, single container)
    ├─ AgentManager      spawn/stop/restart, cap GWARESTRIN_MAX_AGENTS (4)
    │     └─ pi --mode rpc (child per agent, LF-only JSONL stdio, id-correlated)
    │           ├─ -e provider-bridge   registerProvider() per generated catalogue entry
-   │           ├─ -e gondolin-vm       read/write/edit/bash → QEMU microvm (if enabled)
+   │           ├─ -e gondolin-vm       read/write/edit/bash → QEMU microvm (fallback runtime)
+           ├─ -e openshell-*       OpenShell sandbox relay (default runtime)
+           ├─ -e graph-context     per-turn knowledge-graph injection (profile engine)
    │           └─ -e pi-mcp-adapter    if agent.mcpServers non-empty (reads .mcp.json)
    ├─ WS bridge         whitelisted RPC passthrough (bash blocked), event fan-out,
    │                    extension_ui_request ↔ ui_response relay
@@ -25,7 +37,8 @@ gwarestrin server (Fastify, Node 22, single container)
 - **LLM**: pi child → provider endpoint directly. Keys enter the child only as
   env vars injected at spawn (from server env); never written to disk, never in
   the VM, never in API responses.
-- **Tools**: inside the agent's gondolin microvm. `/workspace` is a RealFS
+- **Tools**: inside the agent's OpenShell sandbox workspace (gondolin microvm
+  on the fallback runtime). `/workspace` is a RealFS
   mount of `agents/<id>/workspace` — the same directory the files API serves,
   so no sync step exists. Egress via gondolin HTTP hooks: per-agent
   `allowedHosts` + `secrets` (header injection by host, values invisible to

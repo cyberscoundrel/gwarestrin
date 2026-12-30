@@ -12,6 +12,7 @@
  * over fakes that hand it facts, never answers.
  */
 import { adbCommand as realCommand, adbQuery as realQuery, ENTITY_LABEL, RID_RE } from "./db.js";
+import { oraclePayloadFor } from "./oracles.js";
 import { canSee, EVERYONE, visibleHomes } from "./positions.js";
 import { strictestHome } from "./model/classes.js";
 import { parseKey } from "./model/schema.js";
@@ -261,7 +262,8 @@ export async function createInstance(args, identity, env) {
   if (r.created) await env.wrote?.(ctx, { kind: "instance", a: r.instance, words: r.class });
   else if (r.related) await env.wrote?.(ctx, { kind: "class", a: r.instance, words: r.class });
   await relate(env, ctx, section, r.instance, "about", { widen: r.created });
-  return { instance: r.instance, created: r.created, class: r.class, note: r.created ? "Made, and the section relates to it." : "An instance already held this; the section now relates to it." };
+  const oracles = (await oraclePayloadFor(env.db, [r.instance])).get(String(r.instance)) ?? [];
+  return { instance: r.instance, created: r.created, class: r.class, oracles, note: r.created ? "Made, and the section relates to it." : "An instance already held this; the section now relates to it." };
 }
 
 /** relate a section to an instance (low stakes: R11) */
