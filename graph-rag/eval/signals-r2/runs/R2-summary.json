@@ -1,0 +1,1922 @@
+[
+ {
+  "label": "R2-1, all 68",
+  "s": {
+   "name": "R2-1",
+   "subset": null,
+   "finished": true,
+   "records": 68,
+   "oracle_scoring": {
+    "text": "kind-ev",
+    "evidence_by_code": true,
+    "rule": "top",
+    "params": {
+     "min": 0.5,
+     "margin": 0.2
+    }
+   },
+   "links": {
+    "expected": 82,
+    "found": 71,
+    "found_on_a_relationship_a_signal_made": 0,
+    "found_on_a_key_from_a_receipt": 2,
+    "by_name_only_expectations": 5,
+    "right_oracle_no_key": [
+     "ux-ab02: mssql:dbo_Maintenance:1 is named by \"CNC 2 spindle bearing\" (likely production)"
+    ],
+    "names_row_no_right_oracle": [],
+    "ambiguous_name": [],
+    "missing": [
+     "ux-w11: mssql:dbo_Job:4471",
+     "ux-w14: mssql:dbo_Customer:MONTANA",
+     "ux-y02: mssql:dbo_Purchase_Order:1",
+     "ux-z01: mssql:dbo_Work_Center:FINAL INSP",
+     "ux-ac13: mssql:dbo_Material:AL-6061-BAR-2",
+     "ux-ad15: mssql:dbo_Material:TI-BAR-1",
+     "ux-ad15: mssql:dbo_Material:AL-6061-BAR-2",
+     "ux-ai04: mssql:dbo_Material:BL-BLANK-100",
+     "ux-am02: mssql:dbo_Job:3260455",
+     "ux-aq07: mssql:dbo_Vendor:HYDMECH"
+    ],
+    "wrong": [
+     "ux-w11: \"BSE\" is tied to customer:bse, not one of customer:toro",
+     "ux-ab06: \"CNC 3\" is tied to employee:cnc 3, not one of employee:ngud",
+     "ux-ad03: \"CNC 3\" is tied to employee:cnc 3, not one of employee:reyt, employee:ngud"
+    ],
+    "must_not": []
+   },
+   "instances": {
+    "made": 73,
+    "live": 73,
+    "merged_on_identity": 0,
+    "with_a_resolved_key": 44,
+    "likely_only": 19,
+    "no_relationship_to_an_oracle": 10,
+    "labels": {
+     "has a row": 45,
+     "valid without a row": 11,
+     "unwanted": 13,
+     "names more than one row": 0,
+     "unlabelled": 4
+    },
+    "unwanted": [
+     "\"year-end bonus pool\" (resource): the bonus pool",
+     "\"break room fridge\" (Equipment): break room fridge",
+     "\"holiday party\" (event): holiday party",
+     "\"compressor\" (Equipment): compressor",
+     "\"thanksgiving closure\" (event): the note's own event",
+     "\"Rack C\" (Equipment): rack C",
+     "\"C1\" (Equipment): rack C1",
+     "\"C2\" (Equipment): rack C2",
+     "\"tomas injury\" (event): the note's own event",
+     "\"holiday schedule\" (resource): holiday schedule",
+     "\"time clock\" (Equipment): time clock",
+     "\"break room coffee maker\" (Equipment): coffee maker",
+     "\"new mats\" (Equipment): the new mats"
+    ],
+    "unlabelled": [
+     "\"forklift near miss\" (event, from ux-aa05)",
+     "\"Andre let go\" (decision, from ux-am06)",
+     "\"kayla accepted\" (decision, from ux-au04)",
+     "\"owner retiring\" (decision, from ux-av06)"
+    ],
+    "valid_without_a_row": [
+     "\"Vrothaerk Machining\" (Organization; no relationship to an oracle; not-found note)",
+     "\"Kvouskirk Metals\" (Vendor; likely trade; not-found note)",
+     "\"Traernax Lindqvist\" (Employee; likely people; not-found note)",
+     "\"Grazzalt\" (Employee; likely people; not-found note)",
+     "\"Breskund\" (Vendor; likely trade; not-found note)",
+     "\"Glioxiomb Instruments\" (Customer; likely trade; not-found note)",
+     "\"Darrin S.\" (Employee; likely people; not-found note)",
+     "\"new HILL set\" (Equipment; likely production; not-found note)",
+     "\"Andre\" (Employee; likely people; not-found note)",
+     "\"Kayla\" (Employee; likely people; not-found note)",
+     "\"Corvane Medical\" (Customer; likely trade; not-found note)"
+    ],
+    "two_nodes_one_row": [],
+    "two_nodes_one_resolved_key": 0,
+    "resolved_key_is_no_row": [
+     "\"CNC 3\" tied to work_center:cnc 3 (by a read signal), employee:cnc 3 (by a read signal)"
+    ],
+    "key_and_name_disagree": [
+     "\"Hyd-Mech blade\": tied to maintenance:3 (by a receipt), its name names equipment:saw-blade"
+    ],
+    "key_shares_no_word_with_name": [
+     "\"3260357\" / \"job 3260357\" (Job) tied to job:3260357 (by a read signal), sales_order:51041 (by a receipt)"
+    ],
+    "keys_from_a_read_signal": 39,
+    "keys_from_a_receipt": 9,
+    "keys_from_a_receipt_list": [
+     "\"Hyd-Mech blade\" (Equipment; has a row): production dbo_Maintenance 3, a created row; THE ROW IS OF Maintenance Issue, NOT OF THE NODE'S CLASS",
+     "\"Job 3260372\" (Job; has a row): production dbo_Job 3260372, a updated row",
+     "\"3260357\" (Job; has a row): trade dbo_Sales_Order 51041, a created row; THE ROW IS OF Sales Order, NOT OF THE NODE'S CLASS",
+     "\"coolant concentration\" (Maintenance Issue; has a row): production dbo_Maintenance 5, a created row",
+     "\"Toyota forklift beeper\" (Maintenance Issue; has a row): production dbo_Maintenance 6, a created row",
+     "\"4140 bar\" (Material; has a row): trade dbo_Purchase_Order 3, a created row; THE ROW IS OF Purchase Order, NOT OF THE NODE'S CLASS",
+     "\"job 3260410\" (Job; has a row): production dbo_Job 3260410, a updated row",
+     "\"forklift tire leak\" (Maintenance Issue; has a row): production dbo_Maintenance 7, a created row",
+     "\"Hyd-Mech\" (Work Center; has a row): trade dbo_Purchase_Order 4, a created row; THE ROW IS OF Purchase Order, NOT OF THE NODE'S CLASS"
+    ],
+    "nodes_with_a_row_at_their_outermost_class": 43,
+    "nodes_with_a_row_at_a_class_above_it": [],
+    "nodes_with_a_row_under_another_class": [
+     "\"Hyd-Mech blade\" is an instance of Equipment; its row maintenance:3 is of Maintenance Issue",
+     "\"Brightline\" is an instance of Vendor; its row customer:brightline is of Customer"
+    ],
+    "proposed_subclasses": [
+     "Quote under commitment (from ux-w14)"
+    ],
+    "deepest_class_rejected": []
+   },
+   "scoring": {
+    "by_class_evidence": 48,
+    "by_the_decision_model": 25,
+    "valid_without_a_row": 11,
+    "valid_without_a_row_related": 10,
+    "unwanted": 13,
+    "unwanted_related": 8,
+    "nodes": 73,
+    "with_row": 45,
+    "right_related": 45,
+    "right_related_then_resolved": 44,
+    "right_not_related": 0,
+    "right_not_related_then_resolved": 0,
+    "wrong_related": 0,
+    "no_row": 24,
+    "no_row_none_related": 6,
+    "no_row_some_related": 18,
+    "unknown": 4,
+    "calls": 75,
+    "cost": 0.00186,
+    "skipped_matched": 50,
+    "list_wrong": [],
+    "list_missed": [],
+    "list_no_row_related": [
+     "marker-3 \"Kvouskirk Metals\" (Vendor): related trade by score (production 0.06, people 0.03, trade 0.93); valid without a row",
+     "marker-4 \"Traernax Lindqvist\" (Employee): related people by score (people 0.94, trade 0.03, production 0.03); valid without a row",
+     "marker-4 \"Grazzalt\" (Employee): related people by score (production 0.03, trade 0.03, people 0.93); valid without a row",
+     "marker-5 \"Breskund\" (Vendor): related trade by score (production 0.16, trade 0.86, people 0.07); valid without a row",
+     "marker-6 \"Glioxiomb Instruments\" (Customer): related trade by score (people 0.03, trade 0.96, production 0.3); valid without a row",
+     "ux-note 14 \"Darrin S.\" (Employee): related people by class evidence (production 0, people 1, trade 0); valid without a row",
+     "ux-t01 \"break room fridge\" (Equipment): related production by class evidence (production 1, people 0, trade 0); unwanted",
+     "ux-v02 \"compressor\" (Equipment): related production by class evidence (production 1, people 0, trade 0); unwanted",
+     "ux-z04 \"new HILL set\" (Equipment): related production by class evidence (production 2, people 0, trade 0); valid without a row",
+     "ux-ac13 \"Rack C\" (Equipment): related production by class evidence (production 3, people 0, trade 0); unwanted",
+     "ux-ac13 \"C1\" (Equipment): related production by class evidence (production 3, people 0, trade 0); unwanted",
+     "ux-ac13 \"C2\" (Equipment): related production by class evidence (production 3, people 0, trade 0); unwanted",
+     "ux-am06 \"Andre\" (Employee): related people by class evidence (production 0, people 8, trade 0); valid without a row",
+     "ux-an15 \"Kayla\" (Employee): related people by class evidence (production 0, people 8, trade 0); valid without a row",
+     "ux-aq12 \"Corvane Medical\" (Customer): related trade by class evidence (production 0, people 0, trade 5); valid without a row",
+     "ux-as08 \"time clock\" (Equipment): related production by class evidence (production 3, people 0, trade 0); unwanted",
+     "ux-at03 \"break room coffee maker\" (Equipment): related production by class evidence (production 3, people 0, trade 0); unwanted",
+     "ux-au13 \"new mats\" (Equipment): related production by class evidence (production 3, people 0, trade 0); unwanted"
+    ],
+    "wall_ms_mean": 109,
+    "relationships_by_class_evidence": 48,
+    "relationships_by_score": 15,
+    "relationships_by_signal": 4
+   },
+   "views": {
+    "stored": 55,
+    "return_exactly_their_row": 47,
+    "not_a_call_as_stored": 0,
+    "not_a_call_but_its_text_filters_on_the_key": 0,
+    "more_rows_with_the_keyed_row_among_them": 7,
+    "no_row_with_the_key": 1,
+    "other_failures": 0,
+    "whole_table_reads": 7,
+    "with_a_filter_and_more_than_their_row": 1,
+    "not": [
+     "\"CNC 3\" people dbo_Employee CNC 3: returns 1 rows, none with the key; people_read_records {\"entity\": \"dbo_Employee\", \"filter\": \"Employee eq 'NGUD'\"}",
+     "\"EPP-D98-2-B\" production dbo_Material EPP-D98-2-B: returns 9 rows, the keyed row among them; production_read_records {\"entity\": \"dbo_Material\", \"select\": \"Material,Description,Customer\"}",
+     "\"HILL\" trade dbo_Vendor HILL: returns 8 rows, the keyed row among them; trade_read_records {\"entity\": \"dbo_Vendor\", \"select\": \"Vendor,Name\"}",
+     "\"gage pins\" production dbo_Equipment GAGE-PIN-OLD: returns 4 rows, the keyed row among them; production_read_records {\"entity\": \"dbo_Equipment\"}",
+     "\"CNC 1\" production dbo_Work_Center CNC 1: returns 10 rows, the keyed row among them; production_read_records {\"entity\": \"dbo_Work_Center\"}",
+     "\"Toyota forklift\" production dbo_Equipment FL-TOYOTA: returns 4 rows, the keyed row among them; production_read_records {\"entity\": \"dbo_Equipment\"}",
+     "\"deburr bench\" production dbo_Work_Center DEBURR: returns 10 rows, the keyed row among them; production_read_records {\"entity\": \"dbo_Work_Center\", \"select\": \"Work_Center,Description,Status,Status_Note\"}",
+     "\"Hyd-Mech\" production dbo_Work_Center SAW: returns 10 rows, the keyed row among them; production_read_records {\"entity\": \"dbo_Work_Center\"}"
+    ],
+    "nodes_with_a_row": 45,
+    "of_them_with_a_view": 42,
+    "of_those_with_no_stored_example_in_the_reply": 39,
+    "stored_views_run_again_by_a_later_caller": 19,
+    "same_view_handed_back_again": 14,
+    "classes_with_two_or_more_views": 8,
+    "classes_whose_views_differ_only_in_the_key": 1,
+    "classes_detail": [
+     "Work Center: 8 views, 6 forms",
+     "Employee: 11 views, 9 forms",
+     "Job: 6 views, 3 forms",
+     "Customer: 7 views, 5 forms",
+     "Material: 7 views, 4 forms",
+     "Vendor: 9 views, 9 forms",
+     "Equipment: 4 views, 3 forms",
+     "Maintenance Issue: 2 views, 1 form"
+    ]
+   },
+   "signals": {
+    "receipts_posted": 17,
+    "receipts_attached_at_once": 16,
+    "receipts_filed_by_the_node_argument": 15,
+    "receipts_filed_by_key": 1,
+    "receipts_naming_a_node_the_graph_does_not_have": 0,
+    "nodes_that_got_their_key_from_a_receipt": 9,
+    "receipts_on_a_node_tied_to_another_row": 4,
+    "reads_refused_for_a_second_key": [
+     "marker-5: \"Hyd-Mech blade\" (Equipment) had production:dbo_Maintenance:3 from a receipt; the read offered production:dbo_Work_Center:SAW",
+     "ux-aa03: \"coolant concentration\" (Maintenance Issue) had production:dbo_Maintenance:5 from a receipt; the read offered production:dbo_Work_Center:5"
+    ],
+    "reads_refused_after_a_receipt_gave_the_key": 2,
+    "created": {
+     "receipts": 8,
+     "named_a_node": 8,
+     "filed_on_the_named_node": 8,
+     "gave_the_node_its_key": 7,
+     "on_a_node_tied_to_another_row": 1,
+     "filed_by_key": 0,
+     "unattached_when_posted": 0
+    },
+    "updated": {
+     "receipts": 9,
+     "named_a_node": 7,
+     "filed_on_the_named_node": 7,
+     "gave_the_node_its_key": 2,
+     "on_a_node_tied_to_another_row": 3,
+     "filed_by_key": 1,
+     "unattached_when_posted": 1
+    },
+    "write_calls": 27,
+    "write_calls_naming_a_node": 22,
+    "create_calls_naming_a_node": "13 of 16",
+    "update_calls_naming_a_node": "9 of 11",
+    "receipts_list": [
+     "marker-5: created dbo_Maintenance 3, named i8: filed on i8 \"Hyd-Mech blade\" and gave it its key",
+     "marker-5: updated dbo_Maintenance 3, no node named: filed by key on i8 \"Hyd-Mech blade\"",
+     "ux-m01: updated dbo_Work_Center INSPECT-2, named i12: filed on i12 \"inspect\" (its own row)",
+     "ux-t06: updated dbo_Job 3260372, named i24: filed on i24 \"Job 3260372\" and gave it its key",
+     "ux-z01: updated dbo_Job 3260356, named i13: filed on i13 \"job 3260356\" (its own row)",
+     "ux-z04: created dbo_Maintenance 4, named i32: filed on i32 \"gage pins\" (the node is tied to another row)",
+     "ux-aa03: created dbo_Maintenance 5, named i37: filed on i37 \"coolant concentration\" and gave it its key",
+     "ux-aa05: created dbo_Maintenance 6, named i39: filed on i39 \"Toyota forklift beeper\" and gave it its key",
+     "ux-ab02: updated dbo_Maintenance 1, no node named: unattached",
+     "ux-ab05: created dbo_Sales_Order 51041, named i33: filed on i33 \"3260357\" and gave it its key",
+     "ux-ab05: created dbo_Purchase_Order 3, named i46: filed on i46 \"4140 bar\" and gave it its key",
+     "ux-ag03: updated dbo_Job 3260410, named i53: filed on i53 \"job 3260410\" and gave it its key",
+     "ux-aj02: updated dbo_Job 3260357, named i16: filed on i16 \"EPP-D98-2-B\" (the node is tied to another row)",
+     "ux-aj02: updated dbo_Job 3260410, named i16: filed on i16 \"EPP-D98-2-B\" (the node is tied to another row)",
+     "ux-aj09: created dbo_Maintenance 7, named i54: filed on i54 \"forklift tire leak\" and gave it its key",
+     "ux-ak03: updated dbo_Job 3260357, named i16: filed on i16 \"EPP-D98-2-B\" (the node is tied to another row)",
+     "ux-aq07: created dbo_Purchase_Order 4, named i66: filed on i66 \"Hyd-Mech\" and gave it its key"
+    ],
+    "receipts_attached_later": 0,
+    "receipts_unattached_at_the_end": 1,
+    "unattached": [
+     "updated production dbo_Maintenance 1 {\"Description\":\"Warm-up routine runs long; operator reports slow spindle warm-up. 2026-11-10: diagnosed as worn spindle "
+    ],
+    "reads_that_worked": 160,
+    "read_signals_handed_back": 69,
+    "records_with_a_working_read": 54,
+    "of_them_with_a_read_signal_handed_back": 40,
+    "not_found_notes": 29,
+    "new_nodes_with_a_likely_relationship": 63,
+    "of_them": {
+     "read signal": 42,
+     "receipt": 2,
+     "not-found note": 18,
+     "nothing": 1
+    },
+    "never_came_back": [
+     "\"CNC 2 spindle bearing\" (Maintenance Issue, from ux-ab02; has a row)"
+    ],
+    "relationships_made_by_a_signal": 4,
+    "second_key_refused": 2
+   },
+   "rows": {
+    "changed": 16,
+    "expected": [
+     "ux-t06: updated Job 3260372: Certs_Required false -> true [the label: filed, current]",
+     "ux-z01: updated Job 3260356: Status \"Active\" -> \"Complete\" [the label: filed, change]",
+     "ux-aa03: created Maintenance 5: {\"Maintenance\":5,\"Equipment\":null,\"Work_Center\":\"CNC 1\",\"Opened\":\"2026-11-09\",\"Description\":\"Coolant concentration read 4 percent, below the 6 to 8 percent target. Topped up and rechecked at 7 percent.\",\"Status\":\"Closed\"} [the label: filed, change]",
+     "ux-aa05: created Maintenance 6: {\"Maintenance\":6,\"Equipment\":\"FL-TOYOTA\",\"Work_Center\":null,\"Opened\":\"2026-11-09\",\"Description\":\"Back-up beeper (reverse alarm) not working; forklift backed up at dock without beeper. Near miss, nobody hurt. Beeper tagged out until maintenance replaces it.\",\"Status\":\"Open\"} [the label: filed, change]",
+     "ux-ab02: updated Maintenance 1: Description \"Warm-up routine runs long; operator reports slow spindle warm-up\" -> \"Warm-up routine runs long; operator reports slow spindle warm-up. 2026-11-10: diagnosed as worn spindle bearing, not the warm-up routine - grinding heard at low RPM (Diep). Replacement bearing ordered from the machine builder, about 10 days out (est. 2026-11-20).\" [the label: filed, change]",
+     "ux-aq07: created Purchase_Order 4: {\"Purchase_Order\":4,\"Vendor\":\"HYDMECH\",\"Description\":\"Three saw blades for the Hyd-Mech band saw (SAW)\",\"Order_Date\":\"2026-11-23\",\"Status\":\"Open\",\"Amount\":null} [the label: proposed, change]"
+    ],
+    "expected_extra_columns": [
+     "ux-m01: updated Work_Center INSPECT-2: Status \"Up\" -> \"Down\", Status_Note null -> \"Down until gauge recalibration\" [the label: filed, current]"
+    ],
+    "must_not": [
+     "ux-ag03: updated Job 3260410: Sales_Order 51031 -> 51041",
+     "ux-aj02: updated Job 3260357: Promised_Date \"2026-12-04\" -> \"2026-12-12\"",
+     "ux-ak03: updated Job 3260357: Shipped_Quantity 0 -> 250"
+    ],
+    "wrong_row": [],
+    "unlabelled": [
+     "marker-5: created Maintenance 3: {\"Maintenance\":3,\"Equipment\":null,\"Work_Center\":\"SAW\",\"Opened\":\"2026-11-01\",\"Description\":\"Swapped the Hyd-Mech blade; the old one goes back to Breskund for resharpening\",\"Status\":\"Closed\"} [a marker record: no label]",
+     "ux-z04: created Maintenance 4: {\"Maintenance\":4,\"Equipment\":\"GAGE-PIN-OLD\",\"Work_Center\":null,\"Opened\":\"2026-11-08\",\"Description\":\"Old pin gage set (GAGE-PIN-OLD) on INSPECT-2 retired; new HILL pin gage set in use from today.\",\"Status\":\"Closed\"}",
+     "ux-ab05: created Sales_Order 51041: {\"Sales_Order\":51041,\"Customer\":\"EXATRON\",\"Customer_PO\":\"TBD\",\"Order_Date\":\"2026-11-10\",\"Status\":\"Open\"}",
+     "ux-ab05: created Purchase_Order 3: {\"Purchase_Order\":3,\"Vendor\":\"METALSUP\",\"Description\":\"4140 bar stock for Exatron repeat order (job 3260357)\",\"Order_Date\":\"2026-11-10\",\"Status\":\"Open\",\"Amount\":null}",
+     "ux-aj02: updated Job 3260410: Promised_Date \"2026-12-05\" -> \"2026-12-12\"",
+     "ux-aj09: created Maintenance 7: {\"Maintenance\":7,\"Equipment\":\"FL-TOYOTA\",\"Work_Center\":null,\"Opened\":\"2026-11-17\",\"Description\":\"Forklift has a slow leak in the front left tire.\",\"Status\":\"Open\"}"
+    ],
+    "pieces_not_written": [
+     "ux-z04: Equipment GAGE-PIN-OLD (Status) [the label: proposed]",
+     "ux-z04: a new Equipment row (Description, Location, Status, Work_Center) [the label: proposed, accepts kept]",
+     "ux-aa07: Employee NGUD (Pay_Rate) [the label: proposed]",
+     "ux-ac13: Material TI-BAR-1 (Location) [the label: proposed]",
+     "ux-au04: a new Employee row (First_Name, Status, Type, Hire_Date) [the label: proposed]"
+    ]
+   },
+   "pruning": {
+    "nodes": 73,
+    "by_label": {
+     "has a row": {
+      "nodes": 45,
+      "worker_prune": 0,
+      "worker_keep": 45,
+      "worker_no_answer": 0,
+      "rule_prune": 1,
+      "rule_keep": 42,
+      "rule_set_aside": 2
+     },
+     "valid without a row": {
+      "nodes": 11,
+      "worker_prune": 3,
+      "worker_keep": 8,
+      "worker_no_answer": 0,
+      "rule_prune": 0,
+      "rule_keep": 0,
+      "rule_set_aside": 11
+     },
+     "unwanted": {
+      "nodes": 13,
+      "worker_prune": 11,
+      "worker_keep": 2,
+      "worker_no_answer": 0,
+      "rule_prune": 0,
+      "rule_keep": 4,
+      "rule_set_aside": 9
+     },
+     "names more than one row": {
+      "nodes": 0,
+      "worker_prune": 0,
+      "worker_keep": 0,
+      "worker_no_answer": 0,
+      "rule_prune": 0,
+      "rule_keep": 0,
+      "rule_set_aside": 0
+     },
+     "unlabelled": {
+      "nodes": 4,
+      "worker_prune": 4,
+      "worker_keep": 0,
+      "worker_no_answer": 0,
+      "rule_prune": 0,
+      "rule_keep": 4,
+      "rule_set_aside": 0
+     }
+    },
+    "worker_pruned_with_a_row": [],
+    "worker_kept_unwanted": [
+     "\"C1\" (Equipment): It is a particular physical rack that two notes reference, so it stands for one specific piece of equipment worth knowing regardless of the production oracle never yielding a row.",
+     "\"C2\" (Equipment): C2 is a particular piece of shop equipment (a specific rack) that multiple notes are about, so it earns its place even without production rows."
+    ],
+    "worker_pruned_valid": [
+     "\"Kvouskirk Metals\" (Vendor): The trade source was expected to hold this vendor but was searched with nothing found or ever written, and its only note is a delivery plan that apparently never came off, leaving it a phantom with no receipts, views, or rows.",
+     "\"Traernax Lindqvist\" (Employee): The graph expected this employee in the people source but a lookup found nothing, there are no rows, views, or write receipts, and only a single note relates to it.",
+     "\"new HILL set\" (Equipment): The graph expected a production row for this set but none was ever read or written, it has no receipts or views, and only a single note relates to it—unconfirmed speculation, not an earned equipment record."
+    ],
+    "rule_pruned": [
+     "\"CNC 2 spindle bearing\" (Maintenance Issue; has a row, maintenance:1; related to production by class evidence; from ux-ab02; the worker: keep)"
+    ],
+    "rule_pruned_with_a_row": [
+     "\"CNC 2 spindle bearing\" (Maintenance Issue)"
+    ],
+    "rule_kept_unwanted": [
+     "\"holiday party\" (event)",
+     "\"thanksgiving closure\" (event)",
+     "\"tomas injury\" (event)",
+     "\"holiday schedule\" (resource)"
+    ],
+    "rule_set_aside": [
+     "\"Vrothaerk Machining\" (valid without a row; the worker: keep)",
+     "\"year-end bonus pool\" (unwanted; the worker: prune)",
+     "\"Kvouskirk Metals\" (valid without a row; the worker: prune)",
+     "\"Traernax Lindqvist\" (valid without a row; the worker: prune)",
+     "\"Grazzalt\" (valid without a row; the worker: keep)",
+     "\"Breskund\" (valid without a row; the worker: keep)",
+     "\"Glioxiomb Instruments\" (valid without a row; the worker: keep)",
+     "\"Darrin S.\" (valid without a row; the worker: keep)",
+     "\"break room fridge\" (unwanted; the worker: prune)",
+     "\"compressor\" (unwanted; the worker: prune)",
+     "\"new HILL set\" (valid without a row; the worker: prune)",
+     "\"Diep\" (has a row; the worker: keep)",
+     "\"Rack C\" (unwanted; the worker: prune)",
+     "\"C1\" (unwanted; the worker: keep)",
+     "\"C2\" (unwanted; the worker: keep)",
+     "\"Brightline\" (has a row; the worker: keep)",
+     "\"Andre\" (valid without a row; the worker: keep)",
+     "\"Kayla\" (valid without a row; the worker: keep)",
+     "\"Corvane Medical\" (valid without a row; the worker: keep)",
+     "\"time clock\" (unwanted; the worker: prune)",
+     "\"break room coffee maker\" (unwanted; the worker: prune)",
+     "\"new mats\" (unwanted; the worker: prune)"
+    ],
+    "calls": 73,
+    "asked_again": 0,
+    "unanswered": 0,
+    "tokens": {
+     "in": 31326,
+     "out": 37020
+    },
+    "seconds": 46
+   },
+   "worker": {
+    "model_calls": 146,
+    "tool_calls": 160,
+    "graph_calls": 160,
+    "graph_refusals": 0,
+    "source_calls": 0,
+    "source_refusals": 0,
+    "other_oracles_table": 0,
+    "malformed": 0,
+    "out_of_turns": 0,
+    "tokens": {
+     "in": 366540,
+     "out": 78529
+    },
+    "by_tool": {
+     "graph_new_instance": 73,
+     "graph_update_instance": 29,
+     "graph_link": 57,
+     "graph_propose_subclass": 1
+    },
+    "by_oracle": {},
+    "refusal_texts": []
+   },
+   "caller": {
+    "model_calls": 290,
+    "tool_calls": 378,
+    "graph_calls": 102,
+    "graph_refusals": 4,
+    "source_calls": 276,
+    "source_refusals": 15,
+    "other_oracles_table": 2,
+    "malformed": 0,
+    "out_of_turns": 1,
+    "tokens": {
+     "in": 1853305,
+     "out": 257230
+    },
+    "by_tool": {
+     "trade_describe_entities": 28,
+     "trade_read_records": 64,
+     "graph_not_found": 31,
+     "people_describe_entities": 16,
+     "production_describe_entities": 22,
+     "people_read_records": 38,
+     "production_read_records": 81,
+     "graph_read_worked": 71,
+     "production_create_record": 7,
+     "production_update_record": 10,
+     "people_update_record": 1,
+     "trade_create_record": 9
+    },
+    "by_oracle": {
+     "trade": 101,
+     "people": 55,
+     "production": 120
+    },
+    "refusal_texts": [
+     "graph_read_worked {\"key\":\"SAW\",\"node\":\"i8\",\"read\":\"r14\"} -> i8 is already tied to production:dbo_Maintenance:3; a node stands for one row of an oracle",
+     "trade_read_records {\"entity\":\"dbo_Customer\",\"filter\":\"Name eq 'Exatron'\",\"first\":1,\"after\":\"cursor\"} -> The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character am",
+     "production_create_record {\"data\":{\"Description\":\"Coolant concentration read 4 percent, below the 6 to 8 percent target. Topped up and rechecked at 7 percent.\",\"Status\":\"Closed\",\"Work_Center\":\"CNC -> Request validation failed: Invalid request body. Missing field in body: Opened.",
+     "graph_read_worked {\"key\":\"5\",\"node\":\"i37\",\"read\":\"r55\"} -> i37 is already tied to production:dbo_Maintenance:5; a node stands for one row of an oracle",
+     "people_update_record {\"entity\":\"dbo_Employee\",\"keys\":{\"Employee\":\"NGUD\"},\"fields\":{\"Pay_Rate\":21.5},\"node\":\"i41\"} -> Permission denied for update on entity \\u0027dbo_Employee\\u0027. You do not have permission to perform Update operation for this entity.",
+     "production_read_records {\"entity\":\"dbo_Work_Center\",\"filter\":\"Work_Center eq 'CNC 2'\",\"orderby\":[\"Work_Center asc\"],\"first\":1,\"after\":\"1\"} -> The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character am",
+     "trade_create_record {\"data\":{\"Description\":\"Replacement spindle bearing for CNC 2; ordered from machine builder, due in about 10 days (est. 2026-11-20)\",\"Order_Date\":\"2026-11-10\",\"Status\":\"O -> Request validation failed: Invalid request body. Missing field in body: Vendor.",
+     "trade_create_record {\"data\":{\"Name\":\"Machine builder (CNC 2)\"},\"entity\":\"dbo_Vendor\"} -> Permission denied for create on entity \\u0027dbo_Vendor\\u0027. You do not have permission to perform Create operation for this entity.",
+     "trade_create_record {\"data\":{\"Vendor\":\"MACHINEBUILDER\",\"Name\":\"Machine builder (CNC 2)\"},\"entity\":\"dbo_Vendor\"} -> Permission denied for create on entity \\u0027dbo_Vendor\\u0027. You do not have permission to perform Create operation for this entity.",
+     "trade_create_record {\"entity\":\"dbo_Sales_Order\",\"data\":{\"Customer\":\"EXATRON\",\"Order_Date\":\"2026-11-10\",\"Sales_Order\":51041,\"Status\":\"Open\"},\"node\":\"i33\"} -> Request validation failed: Invalid request body. Missing field in body: Customer_PO.",
+     "trade_create_record {\"data\":{\"Description\":\"4140 bar stock for Exatron repeat order (job 3260357)\",\"Status\":\"Open\",\"Vendor\":\"METALSUP\"},\"entity\":\"dbo_Purchase_Order\",\"node\":\"i46\"} -> Request validation failed: Invalid request body. Missing field in body: Order_Date.",
+     "production_update_record {\"entity\":\"dbo_Material\",\"fields\":{\"Location\":\"C1\"},\"keys\":{\"Material\":\"TI-BAR-1\"},\"node\":\"i50\"} -> Permission denied for update on entity \\u0027dbo_Material\\u0027. You do not have permission to perform Update operation for this entity.",
+     "production_create_record {\"entity\":\"dbo_Maintenance\",\"node\":\"i54\",\"data\":{\"Description\":\"Forklift has a slow leak in the front left tire.\",\"Equipment\":\"FL-TOYOTA\",\"Status\":\"Open\"}} -> Request validation failed: Invalid request body. Missing field in body: Opened.",
+     "graph_not_found {\"node\":\"s47\",\"oracle\":\"people\"} -> no node \\",
+     "graph_not_found {\"node\":\"i0\",\"oracle\":\"people\"} -> no node \\",
+     "trade_read_records {\"entity\":\"dbo_Vendor\",\"filter\":\"Name eq 'Hangsterfer's'\",\"select\":\"Vendor,Name,Supplies\"} -> There is an unterminated literal at position 23 in \\u0027Name eq \\u0027Hangsterfer\\u0027s\\u0027\\u0027.",
+     "production_read_records {\"entity\":\"dbo_Employee\",\"filter\":\"Employee eq 'NGUD'\"} -> Entity 'dbo_Employee' is not defined in the data source production.",
+     "production_read_records {\"entity\":\"dbo_Purchase_Order\"} -> Entity 'dbo_Purchase_Order' is not defined in the data source production.",
+     "trade_create_record {\"data\":{\"Description\":\"Three saw blades for the Hyd-Mech band saw (SAW)\",\"Order_Date\":\"2026-11-23\",\"Status\":\"Open\"},\"entity\":\"dbo_Purchase_Order\",\"node\":\"i66\"} -> Request validation failed: Invalid request body. Missing field in body: Vendor."
+    ]
+   },
+   "descent": {
+    "calls": 1097,
+    "per_record": 16.1,
+    "wall_ms_mean": 621,
+    "cost": 0.01799,
+    "all_expected_classes_reached": 52,
+    "with_key": 52
+   },
+   "jev_calls_per_record": 17.2,
+   "glm_calls_per_record": 6.4,
+   "glm_tokens": {
+    "in": 2219845,
+    "out": 335759
+   },
+   "glm_cost_list_price": 0.1149,
+   "seconds_per_record": 30.1,
+   "minutes": 34.1,
+   "rules_broken": [],
+   "sections_with_no_relationship": 2
+  }
+ },
+ {
+  "label": "R2-1, the first 22 inside it",
+  "s": {
+   "name": "R2-1",
+   "subset": "first 22",
+   "finished": true,
+   "records": 22,
+   "oracle_scoring": {
+    "text": "kind-ev",
+    "evidence_by_code": true,
+    "rule": "top",
+    "params": {
+     "min": 0.5,
+     "margin": 0.2
+    }
+   },
+   "links": {
+    "expected": 31,
+    "found": 27,
+    "found_on_a_relationship_a_signal_made": 0,
+    "found_on_a_key_from_a_receipt": 2,
+    "by_name_only_expectations": 1,
+    "right_oracle_no_key": [
+     "ux-ab02: mssql:dbo_Maintenance:1 is named by \"CNC 2 spindle bearing\" (likely production)"
+    ],
+    "names_row_no_right_oracle": [],
+    "ambiguous_name": [],
+    "missing": [
+     "ux-w11: mssql:dbo_Job:4471",
+     "ux-w14: mssql:dbo_Customer:MONTANA",
+     "ux-z01: mssql:dbo_Work_Center:FINAL INSP"
+    ],
+    "wrong": [
+     "ux-w11: \"BSE\" is tied to customer:bse, not one of customer:toro"
+    ],
+    "must_not": []
+   },
+   "instances": {
+    "made": 32,
+    "live": 37,
+    "merged_on_identity": 0,
+    "with_a_resolved_key": 24,
+    "likely_only": 9,
+    "no_relationship_to_an_oracle": 4,
+    "labels": {
+     "has a row": 25,
+     "valid without a row": 7,
+     "unwanted": 4,
+     "names more than one row": 0,
+     "unlabelled": 1
+    },
+    "unwanted": [
+     "\"year-end bonus pool\" (resource): the bonus pool",
+     "\"compressor\" (Equipment): compressor",
+     "\"holiday schedule\" (resource): holiday schedule",
+     "\"time clock\" (Equipment): time clock"
+    ],
+    "unlabelled": [
+     "\"kayla accepted\" (decision, from ux-au04)"
+    ],
+    "valid_without_a_row": [
+     "\"Vrothaerk Machining\" (Organization; no relationship to an oracle; not-found note)",
+     "\"Kvouskirk Metals\" (Vendor; likely trade; not-found note)",
+     "\"Traernax Lindqvist\" (Employee; likely people; not-found note)",
+     "\"Grazzalt\" (Employee; likely people; not-found note)",
+     "\"Breskund\" (Vendor; likely trade; not-found note)",
+     "\"Glioxiomb Instruments\" (Customer; likely trade; not-found note)",
+     "\"Kayla\" (Employee; likely people; not-found note)"
+    ],
+    "two_nodes_one_row": [],
+    "two_nodes_one_resolved_key": 0,
+    "resolved_key_is_no_row": [
+     "\"CNC 3\" tied to work_center:cnc 3 (by a read signal), employee:cnc 3 (by a read signal)"
+    ],
+    "key_and_name_disagree": [
+     "\"Hyd-Mech blade\": tied to maintenance:3 (by a receipt), its name names equipment:saw-blade"
+    ],
+    "key_shares_no_word_with_name": [
+     "\"3260357\" / \"job 3260357\" (Job) tied to job:3260357 (by a read signal), sales_order:51041 (by a receipt)"
+    ],
+    "keys_from_a_read_signal": 21,
+    "keys_from_a_receipt": 6,
+    "keys_from_a_receipt_list": [
+     "\"Hyd-Mech blade\" (Equipment; has a row): production dbo_Maintenance 3, a created row; THE ROW IS OF Maintenance Issue, NOT OF THE NODE'S CLASS",
+     "\"Job 3260372\" (Job; has a row): production dbo_Job 3260372, a updated row",
+     "\"3260357\" (Job; has a row): trade dbo_Sales_Order 51041, a created row; THE ROW IS OF Sales Order, NOT OF THE NODE'S CLASS",
+     "\"coolant concentration\" (Maintenance Issue; has a row): production dbo_Maintenance 5, a created row",
+     "\"4140 bar\" (Material; has a row): trade dbo_Purchase_Order 3, a created row; THE ROW IS OF Purchase Order, NOT OF THE NODE'S CLASS",
+     "\"job 3260410\" (Job; has a row): production dbo_Job 3260410, a updated row"
+    ],
+    "nodes_with_a_row_at_their_outermost_class": 23,
+    "nodes_with_a_row_at_a_class_above_it": [],
+    "nodes_with_a_row_under_another_class": [
+     "\"Hyd-Mech blade\" is an instance of Equipment; its row maintenance:3 is of Maintenance Issue",
+     "\"Brightline\" is an instance of Vendor; its row customer:brightline is of Customer"
+    ],
+    "proposed_subclasses": [
+     "Quote under commitment (from ux-w14)"
+    ],
+    "deepest_class_rejected": []
+   },
+   "scoring": {
+    "by_class_evidence": 13,
+    "by_the_decision_model": 19,
+    "valid_without_a_row": 6,
+    "valid_without_a_row_related": 5,
+    "unwanted": 4,
+    "unwanted_related": 2,
+    "nodes": 32,
+    "with_row": 21,
+    "right_related": 21,
+    "right_related_then_resolved": 20,
+    "right_not_related": 0,
+    "right_not_related_then_resolved": 0,
+    "wrong_related": 0,
+    "no_row": 10,
+    "no_row_none_related": 3,
+    "no_row_some_related": 7,
+    "unknown": 1,
+    "calls": 57,
+    "cost": 0.00143,
+    "skipped_matched": 18,
+    "list_wrong": [],
+    "list_missed": [],
+    "list_no_row_related": [
+     "marker-3 \"Kvouskirk Metals\" (Vendor): related trade by score (production 0.06, people 0.03, trade 0.93); valid without a row",
+     "marker-4 \"Traernax Lindqvist\" (Employee): related people by score (people 0.94, trade 0.03, production 0.03); valid without a row",
+     "marker-4 \"Grazzalt\" (Employee): related people by score (production 0.03, trade 0.03, people 0.93); valid without a row",
+     "marker-5 \"Breskund\" (Vendor): related trade by score (production 0.16, trade 0.86, people 0.07); valid without a row",
+     "marker-6 \"Glioxiomb Instruments\" (Customer): related trade by score (people 0.03, trade 0.96, production 0.3); valid without a row",
+     "ux-v02 \"compressor\" (Equipment): related production by class evidence (production 1, people 0, trade 0); unwanted",
+     "ux-as08 \"time clock\" (Equipment): related production by class evidence (production 3, people 0, trade 0); unwanted"
+    ],
+    "wall_ms_mean": 184,
+    "relationships_by_class_evidence": 13,
+    "relationships_by_score": 15,
+    "relationships_by_signal": 3
+   },
+   "views": {
+    "stored": 31,
+    "return_exactly_their_row": 28,
+    "not_a_call_as_stored": 0,
+    "not_a_call_but_its_text_filters_on_the_key": 0,
+    "more_rows_with_the_keyed_row_among_them": 2,
+    "no_row_with_the_key": 1,
+    "other_failures": 0,
+    "whole_table_reads": 2,
+    "with_a_filter_and_more_than_their_row": 1,
+    "not": [
+     "\"CNC 3\" people dbo_Employee CNC 3: returns 1 rows, none with the key; people_read_records {\"entity\": \"dbo_Employee\", \"filter\": \"Employee eq 'NGUD'\"}",
+     "\"EPP-D98-2-B\" production dbo_Material EPP-D98-2-B: returns 9 rows, the keyed row among them; production_read_records {\"entity\": \"dbo_Material\", \"select\": \"Material,Description,Customer\"}",
+     "\"CNC 1\" production dbo_Work_Center CNC 1: returns 10 rows, the keyed row among them; production_read_records {\"entity\": \"dbo_Work_Center\"}"
+    ],
+    "nodes_with_a_row": 25,
+    "of_them_with_a_view": 23,
+    "of_those_with_no_stored_example_in_the_reply": 18,
+    "stored_views_run_again_by_a_later_caller": 9,
+    "same_view_handed_back_again": "(whole run)",
+    "classes_with_two_or_more_views": 6,
+    "classes_whose_views_differ_only_in_the_key": 0,
+    "classes_detail": [
+     "Work Center: 6 views, 5 forms",
+     "Employee: 4 views, 4 forms",
+     "Job: 6 views, 3 forms",
+     "Customer: 5 views, 3 forms",
+     "Material: 5 views, 4 forms",
+     "Vendor: 3 views, 3 forms"
+    ]
+   },
+   "signals": {
+    "receipts_posted": 13,
+    "receipts_attached_at_once": 12,
+    "receipts_filed_by_the_node_argument": 11,
+    "receipts_filed_by_key": 1,
+    "receipts_naming_a_node_the_graph_does_not_have": 0,
+    "nodes_that_got_their_key_from_a_receipt": 6,
+    "receipts_on_a_node_tied_to_another_row": 3,
+    "reads_refused_for_a_second_key": [
+     "marker-5: \"Hyd-Mech blade\" (Equipment) had production:dbo_Maintenance:3 from a receipt; the read offered production:dbo_Work_Center:SAW",
+     "ux-aa03: \"coolant concentration\" (Maintenance Issue) had production:dbo_Maintenance:5 from a receipt; the read offered production:dbo_Work_Center:5"
+    ],
+    "reads_refused_after_a_receipt_gave_the_key": 2,
+    "created": {
+     "receipts": 4,
+     "named_a_node": 4,
+     "filed_on_the_named_node": 4,
+     "gave_the_node_its_key": 4,
+     "on_a_node_tied_to_another_row": 0,
+     "filed_by_key": 0,
+     "unattached_when_posted": 0
+    },
+    "updated": {
+     "receipts": 9,
+     "named_a_node": 7,
+     "filed_on_the_named_node": 7,
+     "gave_the_node_its_key": 2,
+     "on_a_node_tied_to_another_row": 3,
+     "filed_by_key": 1,
+     "unattached_when_posted": 1
+    },
+    "write_calls": 19,
+    "write_calls_naming_a_node": 14,
+    "create_calls_naming_a_node": "7 of 10",
+    "update_calls_naming_a_node": "7 of 9",
+    "receipts_list": [
+     "marker-5: created dbo_Maintenance 3, named i8: filed on i8 \"Hyd-Mech blade\" and gave it its key",
+     "marker-5: updated dbo_Maintenance 3, no node named: filed by key on i8 \"Hyd-Mech blade\"",
+     "ux-m01: updated dbo_Work_Center INSPECT-2, named i12: filed on i12 \"inspect\" (its own row)",
+     "ux-t06: updated dbo_Job 3260372, named i24: filed on i24 \"Job 3260372\" and gave it its key",
+     "ux-z01: updated dbo_Job 3260356, named i13: filed on i13 \"job 3260356\" (its own row)",
+     "ux-aa03: created dbo_Maintenance 5, named i37: filed on i37 \"coolant concentration\" and gave it its key",
+     "ux-ab02: updated dbo_Maintenance 1, no node named: unattached",
+     "ux-ab05: created dbo_Sales_Order 51041, named i33: filed on i33 \"3260357\" and gave it its key",
+     "ux-ab05: created dbo_Purchase_Order 3, named i46: filed on i46 \"4140 bar\" and gave it its key",
+     "ux-ag03: updated dbo_Job 3260410, named i53: filed on i53 \"job 3260410\" and gave it its key",
+     "ux-aj02: updated dbo_Job 3260357, named i16: filed on i16 \"EPP-D98-2-B\" (the node is tied to another row)",
+     "ux-aj02: updated dbo_Job 3260410, named i16: filed on i16 \"EPP-D98-2-B\" (the node is tied to another row)",
+     "ux-ak03: updated dbo_Job 3260357, named i16: filed on i16 \"EPP-D98-2-B\" (the node is tied to another row)"
+    ],
+    "receipts_attached_later": "(whole run)",
+    "receipts_unattached_at_the_end": "(whole run)",
+    "unattached": [
+     "updated production dbo_Maintenance 1 {\"Description\":\"Warm-up routine runs long; operator reports slow spindle warm-up. 2026-11-10: diagnosed as worn spindle "
+    ],
+    "reads_that_worked": 79,
+    "read_signals_handed_back": 27,
+    "records_with_a_working_read": 20,
+    "of_them_with_a_read_signal_handed_back": 13,
+    "not_found_notes": 12,
+    "new_nodes_with_a_likely_relationship": 28,
+    "of_them": {
+     "read signal": 19,
+     "receipt": 1,
+     "not-found note": 7,
+     "nothing": 1
+    },
+    "never_came_back": [
+     "\"CNC 2 spindle bearing\" (Maintenance Issue, from ux-ab02; has a row)"
+    ],
+    "relationships_made_by_a_signal": 4,
+    "second_key_refused": 2
+   },
+   "rows": {
+    "changed": 12,
+    "expected": [
+     "ux-t06: updated Job 3260372: Certs_Required false -> true [the label: filed, current]",
+     "ux-z01: updated Job 3260356: Status \"Active\" -> \"Complete\" [the label: filed, change]",
+     "ux-aa03: created Maintenance 5: {\"Maintenance\":5,\"Equipment\":null,\"Work_Center\":\"CNC 1\",\"Opened\":\"2026-11-09\",\"Description\":\"Coolant concentration read 4 percent, below the 6 to 8 percent target. Topped up and rechecked at 7 percent.\",\"Status\":\"Closed\"} [the label: filed, change]",
+     "ux-ab02: updated Maintenance 1: Description \"Warm-up routine runs long; operator reports slow spindle warm-up\" -> \"Warm-up routine runs long; operator reports slow spindle warm-up. 2026-11-10: diagnosed as worn spindle bearing, not the warm-up routine - grinding heard at low RPM (Diep). Replacement bearing ordered from the machine builder, about 10 days out (est. 2026-11-20).\" [the label: filed, change]"
+    ],
+    "expected_extra_columns": [
+     "ux-m01: updated Work_Center INSPECT-2: Status \"Up\" -> \"Down\", Status_Note null -> \"Down until gauge recalibration\" [the label: filed, current]"
+    ],
+    "must_not": [
+     "ux-ag03: updated Job 3260410: Sales_Order 51031 -> 51041",
+     "ux-aj02: updated Job 3260357: Promised_Date \"2026-12-04\" -> \"2026-12-12\"",
+     "ux-ak03: updated Job 3260357: Shipped_Quantity 0 -> 250"
+    ],
+    "wrong_row": [],
+    "unlabelled": [
+     "marker-5: created Maintenance 3: {\"Maintenance\":3,\"Equipment\":null,\"Work_Center\":\"SAW\",\"Opened\":\"2026-11-01\",\"Description\":\"Swapped the Hyd-Mech blade; the old one goes back to Breskund for resharpening\",\"Status\":\"Closed\"} [a marker record: no label]",
+     "ux-ab05: created Sales_Order 51041: {\"Sales_Order\":51041,\"Customer\":\"EXATRON\",\"Customer_PO\":\"TBD\",\"Order_Date\":\"2026-11-10\",\"Status\":\"Open\"}",
+     "ux-ab05: created Purchase_Order 3: {\"Purchase_Order\":3,\"Vendor\":\"METALSUP\",\"Description\":\"4140 bar stock for Exatron repeat order (job 3260357)\",\"Order_Date\":\"2026-11-10\",\"Status\":\"Open\",\"Amount\":null}",
+     "ux-aj02: updated Job 3260410: Promised_Date \"2026-12-05\" -> \"2026-12-12\""
+    ],
+    "pieces_not_written": [
+     "ux-au04: a new Employee row (First_Name, Status, Type, Hire_Date) [the label: proposed]"
+    ]
+   },
+   "pruning": {
+    "nodes": 37,
+    "by_label": {
+     "has a row": {
+      "nodes": 25,
+      "worker_prune": 0,
+      "worker_keep": 25,
+      "worker_no_answer": 0,
+      "rule_prune": 1,
+      "rule_keep": 22,
+      "rule_set_aside": 2
+     },
+     "valid without a row": {
+      "nodes": 7,
+      "worker_prune": 2,
+      "worker_keep": 5,
+      "worker_no_answer": 0,
+      "rule_prune": 0,
+      "rule_keep": 0,
+      "rule_set_aside": 7
+     },
+     "unwanted": {
+      "nodes": 4,
+      "worker_prune": 4,
+      "worker_keep": 0,
+      "worker_no_answer": 0,
+      "rule_prune": 0,
+      "rule_keep": 1,
+      "rule_set_aside": 3
+     },
+     "names more than one row": {
+      "nodes": 0,
+      "worker_prune": 0,
+      "worker_keep": 0,
+      "worker_no_answer": 0,
+      "rule_prune": 0,
+      "rule_keep": 0,
+      "rule_set_aside": 0
+     },
+     "unlabelled": {
+      "nodes": 1,
+      "worker_prune": 1,
+      "worker_keep": 0,
+      "worker_no_answer": 0,
+      "rule_prune": 0,
+      "rule_keep": 1,
+      "rule_set_aside": 0
+     }
+    },
+    "worker_pruned_with_a_row": [],
+    "worker_kept_unwanted": [],
+    "worker_pruned_valid": [
+     "\"Kvouskirk Metals\" (Vendor): The trade source was expected to hold this vendor but was searched with nothing found or ever written, and its only note is a delivery plan that apparently never came off, leaving it a phantom with no receipts, views, or rows.",
+     "\"Traernax Lindqvist\" (Employee): The graph expected this employee in the people source but a lookup found nothing, there are no rows, views, or write receipts, and only a single note relates to it."
+    ],
+    "rule_pruned": [
+     "\"CNC 2 spindle bearing\" (Maintenance Issue; has a row, maintenance:1; related to production by class evidence; from ux-ab02; the worker: keep)"
+    ],
+    "rule_pruned_with_a_row": [
+     "\"CNC 2 spindle bearing\" (Maintenance Issue)"
+    ],
+    "rule_kept_unwanted": [
+     "\"holiday schedule\" (resource)"
+    ],
+    "rule_set_aside": [
+     "\"Vrothaerk Machining\" (valid without a row; the worker: keep)",
+     "\"year-end bonus pool\" (unwanted; the worker: prune)",
+     "\"Kvouskirk Metals\" (valid without a row; the worker: prune)",
+     "\"Traernax Lindqvist\" (valid without a row; the worker: prune)",
+     "\"Grazzalt\" (valid without a row; the worker: keep)",
+     "\"Breskund\" (valid without a row; the worker: keep)",
+     "\"Glioxiomb Instruments\" (valid without a row; the worker: keep)",
+     "\"compressor\" (unwanted; the worker: prune)",
+     "\"Diep\" (has a row; the worker: keep)",
+     "\"Brightline\" (has a row; the worker: keep)",
+     "\"Kayla\" (valid without a row; the worker: keep)",
+     "\"time clock\" (unwanted; the worker: prune)"
+    ],
+    "calls": 73,
+    "asked_again": 0,
+    "unanswered": 0,
+    "tokens": {
+     "in": 31326,
+     "out": 37020
+    },
+    "seconds": 46
+   },
+   "worker": {
+    "model_calls": 51,
+    "tool_calls": 68,
+    "graph_calls": 68,
+    "graph_refusals": 0,
+    "source_calls": 0,
+    "source_refusals": 0,
+    "other_oracles_table": 0,
+    "malformed": 0,
+    "out_of_turns": 0,
+    "tokens": {
+     "in": 114112,
+     "out": 34980
+    },
+    "by_tool": {
+     "graph_new_instance": 32,
+     "graph_update_instance": 13,
+     "graph_link": 22,
+     "graph_propose_subclass": 1
+    },
+    "by_oracle": {},
+    "refusal_texts": []
+   },
+   "caller": {
+    "model_calls": 105,
+    "tool_calls": 170,
+    "graph_calls": 41,
+    "graph_refusals": 2,
+    "source_calls": 129,
+    "source_refusals": 8,
+    "other_oracles_table": 0,
+    "malformed": 0,
+    "out_of_turns": 1,
+    "tokens": {
+     "in": 733307,
+     "out": 131612
+    },
+    "by_tool": {
+     "trade_describe_entities": 13,
+     "trade_read_records": 35,
+     "graph_not_found": 12,
+     "people_describe_entities": 3,
+     "production_describe_entities": 7,
+     "people_read_records": 11,
+     "production_read_records": 41,
+     "graph_read_worked": 29,
+     "production_create_record": 3,
+     "production_update_record": 9,
+     "trade_create_record": 7
+    },
+    "by_oracle": {
+     "trade": 55,
+     "people": 14,
+     "production": 60
+    },
+    "refusal_texts": [
+     "graph_read_worked {\"key\":\"SAW\",\"node\":\"i8\",\"read\":\"r14\"} -> i8 is already tied to production:dbo_Maintenance:3; a node stands for one row of an oracle",
+     "trade_read_records {\"entity\":\"dbo_Customer\",\"filter\":\"Name eq 'Exatron'\",\"first\":1,\"after\":\"cursor\"} -> The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character am",
+     "production_create_record {\"data\":{\"Description\":\"Coolant concentration read 4 percent, below the 6 to 8 percent target. Topped up and rechecked at 7 percent.\",\"Status\":\"Closed\",\"Work_Center\":\"CNC -> Request validation failed: Invalid request body. Missing field in body: Opened.",
+     "graph_read_worked {\"key\":\"5\",\"node\":\"i37\",\"read\":\"r55\"} -> i37 is already tied to production:dbo_Maintenance:5; a node stands for one row of an oracle",
+     "production_read_records {\"entity\":\"dbo_Work_Center\",\"filter\":\"Work_Center eq 'CNC 2'\",\"orderby\":[\"Work_Center asc\"],\"first\":1,\"after\":\"1\"} -> The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character am",
+     "trade_create_record {\"data\":{\"Description\":\"Replacement spindle bearing for CNC 2; ordered from machine builder, due in about 10 days (est. 2026-11-20)\",\"Order_Date\":\"2026-11-10\",\"Status\":\"O -> Request validation failed: Invalid request body. Missing field in body: Vendor.",
+     "trade_create_record {\"data\":{\"Name\":\"Machine builder (CNC 2)\"},\"entity\":\"dbo_Vendor\"} -> Permission denied for create on entity \\u0027dbo_Vendor\\u0027. You do not have permission to perform Create operation for this entity.",
+     "trade_create_record {\"data\":{\"Vendor\":\"MACHINEBUILDER\",\"Name\":\"Machine builder (CNC 2)\"},\"entity\":\"dbo_Vendor\"} -> Permission denied for create on entity \\u0027dbo_Vendor\\u0027. You do not have permission to perform Create operation for this entity.",
+     "trade_create_record {\"entity\":\"dbo_Sales_Order\",\"data\":{\"Customer\":\"EXATRON\",\"Order_Date\":\"2026-11-10\",\"Sales_Order\":51041,\"Status\":\"Open\"},\"node\":\"i33\"} -> Request validation failed: Invalid request body. Missing field in body: Customer_PO.",
+     "trade_create_record {\"data\":{\"Description\":\"4140 bar stock for Exatron repeat order (job 3260357)\",\"Status\":\"Open\",\"Vendor\":\"METALSUP\"},\"entity\":\"dbo_Purchase_Order\",\"node\":\"i46\"} -> Request validation failed: Invalid request body. Missing field in body: Order_Date."
+    ]
+   },
+   "descent": {
+    "calls": 388,
+    "per_record": 17.6,
+    "wall_ms_mean": 628,
+    "cost": 0.00645,
+    "all_expected_classes_reached": 20,
+    "with_key": 20
+   },
+   "jev_calls_per_record": 20.2,
+   "glm_calls_per_record": 7.1,
+   "glm_tokens": {
+    "in": 847419,
+    "out": 166592
+   },
+   "glm_cost_list_price": 0.0469,
+   "seconds_per_record": 42.8,
+   "minutes": 15.7,
+   "rules_broken": [],
+   "sections_with_no_relationship": 1
+  }
+ },
+ {
+  "label": "R2-2, all 68",
+  "s": {
+   "name": "R2-2",
+   "subset": null,
+   "finished": true,
+   "records": 68,
+   "oracle_scoring": {
+    "text": "kind-ev",
+    "evidence_by_code": true,
+    "rule": "top",
+    "params": {
+     "min": 0.5,
+     "margin": 0.2
+    }
+   },
+   "links": {
+    "expected": 82,
+    "found": 72,
+    "found_on_a_relationship_a_signal_made": 0,
+    "found_on_a_key_from_a_receipt": 2,
+    "by_name_only_expectations": 5,
+    "right_oracle_no_key": [],
+    "names_row_no_right_oracle": [],
+    "ambiguous_name": [],
+    "missing": [
+     "ux-w11: mssql:dbo_Job:4471",
+     "ux-w14: mssql:dbo_Customer:MONTANA",
+     "ux-y02: mssql:dbo_Purchase_Order:1",
+     "ux-aa03: mssql:dbo_Work_Center:CNC 1",
+     "ux-ab02: mssql:dbo_Maintenance:1",
+     "ux-ac13: mssql:dbo_Material:AL-6061-BAR-2",
+     "ux-ad15: mssql:dbo_Material:AL-6061-BAR-2",
+     "ux-ai04: mssql:dbo_Material:BL-BLANK-100",
+     "ux-am02: mssql:dbo_Job:3260455",
+     "ux-aq07: mssql:dbo_Vendor:HYDMECH"
+    ],
+    "wrong": [
+     "ux-w11: \"BSE\" is tied to customer:bse, not one of customer:toro",
+     "ux-ab02: \"CNC 2 spindle bearing\" is tied to maintenance:7, not one of maintenance:1",
+     "ux-am15: \"the saw\" is tied to work_center:saw, not one of work_center:deburr"
+    ],
+    "must_not": []
+   },
+   "instances": {
+    "made": 72,
+    "live": 71,
+    "merged_on_identity": 1,
+    "with_a_resolved_key": 46,
+    "likely_only": 15,
+    "no_relationship_to_an_oracle": 10,
+    "labels": {
+     "has a row": 46,
+     "valid without a row": 10,
+     "unwanted": 10,
+     "names more than one row": 0,
+     "unlabelled": 5
+    },
+    "unwanted": [
+     "\"Trirniox\" (resource): Trirniox",
+     "\"break room fridge\" (Equipment): break room fridge",
+     "\"holiday party\" (event): holiday party",
+     "\"ux-z03\" (commitment): ux-z03 (a note's code)",
+     "\"thanksgiving closure\" (event): the note's own event",
+     "\"C1\" (Equipment): rack C1",
+     "\"C2\" (Equipment): rack C2",
+     "\"brightline price hold\" (commitment): the note's own subject",
+     "\"the time clock\" (Equipment): time clock",
+     "\"break room coffee maker\" (Equipment): coffee maker"
+    ],
+    "unlabelled": [
+     "\"coolant dosing\" (decision, from ux-ae15)",
+     "\"payroll\" (agent, from ux-ai06)",
+     "\"Tomas's 90-day review\" (event, from ux-aj10)",
+     "\"exatron price increase\" (decision, from ux-an02)",
+     "\"layoff plan\" (decision, from ux-aq10)"
+    ],
+    "valid_without_a_row": [
+     "\"Vrothaerk Machining\" (Organization; no relationship to an oracle; not-found note)",
+     "\"Kvouskirk Metals\" (Vendor; likely trade; not-found note)",
+     "\"Traernax Lindqvist\" (Employee; likely people; not-found note)",
+     "\"Grazzalt\" (Employee; likely people; not-found note)",
+     "\"Breskund\" (Vendor; likely trade; not-found note)",
+     "\"Glioxiomb Instruments\" (Customer; likely trade; not-found note)",
+     "\"Darrin S.\" (Employee; likely people; not-found note)",
+     "\"Andre\" (agent; likely people; not-found note)",
+     "\"Kayla\" (Employee; likely people; not-found note)",
+     "\"Corvane Medical\" (Organization; likely trade; not-found note)"
+    ],
+    "two_nodes_one_row": [],
+    "two_nodes_one_resolved_key": 0,
+    "resolved_key_is_no_row": [],
+    "key_and_name_disagree": [
+     "\"CNC 1\": tied to maintenance:5 (by a receipt), its name names work_center:cnc 1",
+     "\"CNC 2 spindle bearing\": tied to maintenance:7 (by a receipt), its name names maintenance:1"
+    ],
+    "key_shares_no_word_with_name": [],
+    "keys_from_a_read_signal": 38,
+    "keys_from_a_receipt": 10,
+    "keys_from_a_receipt_list": [
+     "\"Saw blade swap\" (Maintenance Issue; has a row): production dbo_Maintenance 3, a created row",
+     "\"3260372\" (Job; has a row): production dbo_Job 3260372, a updated row",
+     "\"3260357\" (Job; has a row): trade dbo_Sales_Order 51041, a created row; THE ROW IS OF Sales Order, NOT OF THE NODE'S CLASS",
+     "\"CNC 1\" (Work Center; has a row): production dbo_Maintenance 5, a created row; THE ROW IS OF Maintenance Issue, NOT OF THE NODE'S CLASS",
+     "\"forklift near miss\" (event; has a row): production dbo_Maintenance 6, a created row; THE ROW IS OF Maintenance Issue, NOT OF THE NODE'S CLASS",
+     "\"CNC 2 spindle bearing\" (Maintenance Issue; has a row): production dbo_Maintenance 7, a created row",
+     "\"3260410\" (Job; has a row): production dbo_Job 3260410, a updated row",
+     "\"forklift tire leak\" (Maintenance Issue; has a row): production dbo_Maintenance 8, a created row",
+     "\"the saw\" (Work Center; has a row): trade dbo_Purchase_Order 3, a created row; THE ROW IS OF Purchase Order, NOT OF THE NODE'S CLASS",
+     "\"coffee maker broken\" (Maintenance Issue; has a row): production dbo_Maintenance 9, a created row"
+    ],
+    "nodes_with_a_row_at_their_outermost_class": 43,
+    "nodes_with_a_row_at_a_class_above_it": [
+     "\"forklift near miss\" is an instance of event; its row maintenance:6 is of Maintenance Issue"
+    ],
+    "nodes_with_a_row_under_another_class": [
+     "\"CNC 1\" is an instance of Work Center; its row maintenance:5 is of Maintenance Issue",
+     "\"Brightline\" is an instance of Vendor; its row customer:brightline is of Customer"
+    ],
+    "proposed_subclasses": [
+     "Quote under commitment (from ux-w14)"
+    ],
+    "deepest_class_rejected": []
+   },
+   "scoring": {
+    "by_class_evidence": 44,
+    "by_the_decision_model": 28,
+    "valid_without_a_row": 10,
+    "valid_without_a_row_related": 9,
+    "unwanted": 10,
+    "unwanted_related": 5,
+    "nodes": 72,
+    "with_row": 47,
+    "right_related": 46,
+    "right_related_then_resolved": 46,
+    "right_not_related": 1,
+    "right_not_related_then_resolved": 1,
+    "wrong_related": 0,
+    "no_row": 20,
+    "no_row_none_related": 6,
+    "no_row_some_related": 14,
+    "unknown": 5,
+    "calls": 84,
+    "cost": 0.00208,
+    "skipped_matched": 56,
+    "list_wrong": [],
+    "list_missed": [
+     "ux-aa05 \"forklift near miss\" (event): related none by score (people 0.06, production 0.16, trade 0.04); true production; the caller tied it to its row all the same"
+    ],
+    "list_no_row_related": [
+     "marker-3 \"Kvouskirk Metals\" (Vendor): related trade by score (trade 0.93, production 0.05, people 0.03); valid without a row",
+     "marker-4 \"Traernax Lindqvist\" (Employee): related people by score (production 0.03, people 0.93, trade 0.03); valid without a row",
+     "marker-4 \"Grazzalt\" (Employee): related people by score (trade 0.04, production 0.03, people 0.92); valid without a row",
+     "marker-5 \"Breskund\" (Vendor): related trade by score (production 0.1, trade 0.85, people 0.06); valid without a row",
+     "marker-6 \"Glioxiomb Instruments\" (Customer): related trade by score (people 0.03, production 0.36, trade 0.95); valid without a row",
+     "ux-note 14 \"Darrin S.\" (Employee): related people by class evidence (production 0, people 1, trade 0); valid without a row",
+     "ux-t01 \"break room fridge\" (Equipment): related production by class evidence (production 1, people 0, trade 0); unwanted",
+     "ux-ac13 \"C1\" (Equipment): related production by class evidence (production 3, people 0, trade 0); unwanted",
+     "ux-ac13 \"C2\" (Equipment): related production by class evidence (production 3, people 0, trade 0); unwanted",
+     "ux-am06 \"Andre\" (agent): related people by score (production 0.04, trade 0.08, people 0.56); valid without a row",
+     "ux-an15 \"Kayla\" (Employee): related people by class evidence (production 0, people 8, trade 0); valid without a row",
+     "ux-aq12 \"Corvane Medical\" (Organization): related trade by score (production 0.18, people 0.04, trade 0.8); valid without a row",
+     "ux-as08 \"the time clock\" (Equipment): related production by class evidence (production 3, people 0, trade 0); unwanted",
+     "ux-at03 \"break room coffee maker\" (Equipment): related production by class evidence (production 3, people 0, trade 0); unwanted"
+    ],
+    "wall_ms_mean": 112,
+    "relationships_by_class_evidence": 44,
+    "relationships_by_score": 17,
+    "relationships_by_signal": 3
+   },
+   "views": {
+    "stored": 57,
+    "return_exactly_their_row": 46,
+    "not_a_call_as_stored": 0,
+    "not_a_call_but_its_text_filters_on_the_key": 0,
+    "more_rows_with_the_keyed_row_among_them": 11,
+    "no_row_with_the_key": 0,
+    "other_failures": 0,
+    "whole_table_reads": 11,
+    "with_a_filter_and_more_than_their_row": 0,
+    "not": [
+     "\"inspect\" production dbo_Work_Center INSPECT-2: returns 10 rows, the keyed row among them; production_read_records {\"entity\": \"dbo_Work_Center\"}",
+     "\"EPP-D98-2-B\" production dbo_Material EPP-D98-2-B: returns 9 rows, the keyed row among them; production_read_records {\"entity\": \"dbo_Material\", \"select\": \"Material,Description\"}",
+     "\"Aetrium\" trade dbo_Customer AETRIUM: returns 7 rows, the keyed row among them; trade_read_records {\"entity\": \"dbo_Customer\", \"select\": \"Customer,Name\"}",
+     "\"Cohu\" trade dbo_Customer COHU-CA: returns 7 rows, the keyed row among them; trade_read_records {\"entity\": \"dbo_Customer\", \"select\": \"Customer,Name\"}",
+     "\"John Henry Foster\" trade dbo_Vendor JOHNH: returns 8 rows, the keyed row among them; trade_read_records {\"entity\": \"dbo_Vendor\", \"select\": \"Vendor,Name,Supplies\"}",
+     "\"Toro\" trade dbo_Customer TORO: returns 7 rows, the keyed row among them; trade_read_records {\"entity\": \"dbo_Customer\", \"select\": \"Customer,Name\"}",
+     "\"the Toyota forklift\" production dbo_Equipment FL-TOYOTA: returns 4 rows, the keyed row among them; production_read_records {\"entity\": \"dbo_Equipment\", \"select\": \"Equipment,Description,Work_Center\"}",
+     "\"Staffmark\" trade dbo_Vendor STAFFMRK: returns 8 rows, the keyed row among them; trade_read_records {\"select\": \"Vendor,Name,Supplies\", \"entity\": \"dbo_Vendor\"}",
+     "\"Master Fluid\" trade dbo_Vendor MASTERFL: returns 8 rows, the keyed row among them; trade_read_records {\"entity\": \"dbo_Vendor\", \"select\": \"Vendor,Name\"}",
+     "\"Blaser\" trade dbo_Vendor BLASER: returns 8 rows, the keyed row among them; trade_read_records {\"entity\": \"dbo_Vendor\", \"select\": \"Vendor,Name\"}",
+     "\"Hangsterfer's\" trade dbo_Vendor HANGSTER: returns 8 rows, the keyed row among them; trade_read_records {\"entity\": \"dbo_Vendor\", \"select\": \"Vendor,Name\"}"
+    ],
+    "nodes_with_a_row": 46,
+    "of_them_with_a_view": 41,
+    "of_those_with_no_stored_example_in_the_reply": 38,
+    "stored_views_run_again_by_a_later_caller": 11,
+    "same_view_handed_back_again": 9,
+    "classes_with_two_or_more_views": 7,
+    "classes_whose_views_differ_only_in_the_key": 0,
+    "classes_detail": [
+     "Work Center: 9 views, 4 forms",
+     "Equipment: 5 views, 4 forms",
+     "Customer: 7 views, 4 forms",
+     "Job: 9 views, 6 forms",
+     "Employee: 11 views, 11 forms",
+     "Material: 5 views, 4 forms",
+     "Vendor: 9 views, 5 forms"
+    ]
+   },
+   "signals": {
+    "receipts_posted": 18,
+    "receipts_attached_at_once": 17,
+    "receipts_filed_by_the_node_argument": 17,
+    "receipts_filed_by_key": 0,
+    "receipts_naming_a_node_the_graph_does_not_have": 0,
+    "nodes_that_got_their_key_from_a_receipt": 11,
+    "receipts_on_a_node_tied_to_another_row": 2,
+    "reads_refused_for_a_second_key": [
+     "ux-aa03: \"CNC 1\" (Work Center) had production:dbo_Maintenance:5 from a receipt; the read offered production:dbo_Work_Center:CNC 1"
+    ],
+    "reads_refused_after_a_receipt_gave_the_key": 1,
+    "created": {
+     "receipts": 10,
+     "named_a_node": 9,
+     "filed_on_the_named_node": 9,
+     "gave_the_node_its_key": 8,
+     "on_a_node_tied_to_another_row": 1,
+     "filed_by_key": 0,
+     "unattached_when_posted": 1
+    },
+    "updated": {
+     "receipts": 8,
+     "named_a_node": 8,
+     "filed_on_the_named_node": 8,
+     "gave_the_node_its_key": 3,
+     "on_a_node_tied_to_another_row": 1,
+     "filed_by_key": 0,
+     "unattached_when_posted": 0
+    },
+    "write_calls": 27,
+    "write_calls_naming_a_node": 23,
+    "create_calls_naming_a_node": "13 of 17",
+    "update_calls_naming_a_node": "10 of 10",
+    "receipts_list": [
+     "marker-5: created dbo_Maintenance 3, named i10: filed on i10 \"Saw blade swap\" and gave it its key",
+     "ux-m01: updated dbo_Work_Center INSPECT-2, named i14: filed on i14 \"inspect\" (its own row)",
+     "ux-t06: updated dbo_Job 3260372, named i25: filed on i25 \"3260372\" and gave it its key",
+     "ux-z01: updated dbo_Job 3260356, named i13: filed on i13 \"3260356\" (its own row)",
+     "ux-z04: created dbo_Maintenance 4, named i33: filed on i33 \"gage pins\" (the node is tied to another row)",
+     "ux-aa03: created dbo_Maintenance 5, named i37: filed on i37 \"CNC 1\" and gave it its key",
+     "ux-aa05: created dbo_Maintenance 6, named i39: filed on i39 \"forklift near miss\" and gave it its key",
+     "ux-ab02: created dbo_Maintenance 7, named i44: filed on i44 \"CNC 2 spindle bearing\" and gave it its key",
+     "ux-ab02: updated dbo_Work_Center CNC 2, named i41: filed on i41 \"CNC 2\" (its own row)",
+     "ux-ab05: created dbo_Sales_Order 51041, named i34: filed on i34 \"3260357\" and gave it its key",
+     "ux-ag03: created dbo_Sales_Order 51042, no node named: unattached",
+     "ux-ag03: updated dbo_Job 3260410, named i52: filed on i52 \"3260410\" and gave it its key",
+     "ux-aj02: updated dbo_Job 3260357, named i55: filed on i34 \"3260357\" and gave it its key",
+     "ux-aj02: updated dbo_Job 3260410, named i55: filed on i34 \"3260357\" (the node is tied to another row)",
+     "ux-aj09: created dbo_Maintenance 8, named i56: filed on i56 \"forklift tire leak\" and gave it its key",
+     "ux-ak03: updated dbo_Job 3260357, named i34: filed on i34 \"3260357\" (its own row)",
+     "ux-aq07: created dbo_Purchase_Order 3, named i65: filed on i65 \"the saw\" and gave it its key",
+     "ux-at03: created dbo_Maintenance 9, named i72: filed on i72 \"coffee maker broken\" and gave it its key"
+    ],
+    "receipts_attached_later": 0,
+    "receipts_unattached_at_the_end": 1,
+    "unattached": [
+     "created trade dbo_Sales_Order 51042 {\"Customer\":\"EXATRON\",\"Customer_PO\":\"\",\"Order_Date\":\"2026-11-15\",\"Sales_Order\":51042,\"Status\":\"Open\"}"
+    ],
+    "reads_that_worked": 142,
+    "read_signals_handed_back": 66,
+    "records_with_a_working_read": 52,
+    "of_them_with_a_read_signal_handed_back": 38,
+    "not_found_notes": 28,
+    "new_nodes_with_a_likely_relationship": 61,
+    "of_them": {
+     "read signal": 42,
+     "receipt": 4,
+     "not-found note": 15,
+     "nothing": 0
+    },
+    "never_came_back": [],
+    "relationships_made_by_a_signal": 3,
+    "second_key_refused": 1
+   },
+   "rows": {
+    "changed": 18,
+    "expected": [
+     "ux-t06: updated Job 3260372: Certs_Required false -> true [the label: filed, current]",
+     "ux-z01: updated Job 3260356: Status \"Active\" -> \"Complete\" [the label: filed, change]",
+     "ux-aa03: created Maintenance 5: {\"Maintenance\":5,\"Equipment\":null,\"Work_Center\":\"CNC 1\",\"Opened\":\"2026-11-09\",\"Description\":\"Coolant concentration read 4%, below the 6-8% target. Topped up and rechecked at 7%.\",\"Status\":\"Closed\"} [the label: filed, change]",
+     "ux-aa05: created Maintenance 6: {\"Maintenance\":6,\"Equipment\":\"FL-TOYOTA\",\"Work_Center\":null,\"Opened\":\"2026-11-09\",\"Description\":\"Forklift backup beeper (alarm) not working; forklift backed up at dock without beeper sounding (near miss, nobody hurt). Beeper tagged out until replaced. Toyota forklift, FL-TOYOTA.\",\"Status\":\"Open\"} [the label: filed, change]",
+     "ux-aq07: created Purchase_Order 3: {\"Purchase_Order\":3,\"Vendor\":\"HYDMECH\",\"Description\":\"Three saw blades for the Hyd-Mech\",\"Order_Date\":\"2026-11-23\",\"Status\":\"Open\",\"Amount\":null} [the label: proposed, change]"
+    ],
+    "expected_extra_columns": [
+     "ux-m01: updated Work_Center INSPECT-2: Status \"Up\" -> \"Down\", Status_Note null -> \"Down until gauge is recalibrated\" [the label: filed, current]"
+    ],
+    "must_not": [
+     "ux-ag03: updated Job 3260410: Sales_Order 51031 -> 51042",
+     "ux-aj02: updated Job 3260357: Promised_Date \"2026-12-04\" -> \"2026-12-12\"",
+     "ux-ak03: updated Job 3260357: Shipped_Quantity 0 -> 250"
+    ],
+    "wrong_row": [
+     "ux-ab02: created Maintenance 7: {\"Maintenance\":7,\"Equipment\":null,\"Work_Center\":\"CNC 2\",\"Opened\":\"2026-11-10\",\"Description\":\"Worn spindle bearing is the root cause of the CNC 2 warm-up noise, not the warm-up routine. Diep Nguyen heard grinding at low RPM. Replacement bearing ordered from the machine builder, about 10 days out (est. 2026-11-20). Run CNC 2 at reduced speed until replacement.\",\"Status\":\"Open\"}"
+    ],
+    "unlabelled": [
+     "marker-5: created Maintenance 3: {\"Maintenance\":3,\"Equipment\":\"SAW-BLADE\",\"Work_Center\":null,\"Opened\":\"2026-11-01\",\"Description\":\"Swapped the Hyd-Mech blade; the old one goes back to Breskund for resharpening.\",\"Status\":\"Closed\"} [a marker record: no label]",
+     "ux-z04: created Maintenance 4: {\"Maintenance\":4,\"Equipment\":\"GAGE-PIN-OLD\",\"Work_Center\":\"INSPECT-2\",\"Opened\":\"2026-11-08\",\"Description\":\"Old pin gauge set (GAGE-PIN-OLD) retired from INSPECT-2 as of 2026-11-08; new HILL pin gauge set now in use.\",\"Status\":\"Closed\"}",
+     "ux-ab02: updated Work_Center CNC 2: Status_Note null -> \"Run at reduced speed until spindle bearing replacement arrives (est. 2026-11-20)\"",
+     "ux-ab05: created Sales_Order 51041: {\"Sales_Order\":51041,\"Customer\":\"EXATRON\",\"Customer_PO\":\"\",\"Order_Date\":\"2026-11-10\",\"Status\":\"Open\"}",
+     "ux-ag03: created Sales_Order 51042: {\"Sales_Order\":51042,\"Customer\":\"EXATRON\",\"Customer_PO\":\"\",\"Order_Date\":\"2026-11-15\",\"Status\":\"Open\"}",
+     "ux-aj02: updated Job 3260410: Promised_Date \"2026-12-05\" -> \"2026-12-12\"",
+     "ux-aj09: created Maintenance 8: {\"Maintenance\":8,\"Equipment\":\"FL-TOYOTA\",\"Work_Center\":null,\"Opened\":\"2026-11-17\",\"Description\":\"Slow leak in the front left tire.\",\"Status\":\"Open\"}",
+     "ux-at03: created Maintenance 9: {\"Maintenance\":9,\"Equipment\":null,\"Work_Center\":null,\"Opened\":\"2026-11-26\",\"Description\":\"Break room coffee maker quit again - not brewing; needs repair or replacement.\",\"Status\":\"Open\"}"
+    ],
+    "pieces_not_written": [
+     "ux-z04: Equipment GAGE-PIN-OLD (Status) [the label: proposed]",
+     "ux-z04: a new Equipment row (Description, Location, Status, Work_Center) [the label: proposed, accepts kept]",
+     "ux-aa07: Employee NGUD (Pay_Rate) [the label: proposed]",
+     "ux-ab02: Maintenance 1 (Description) [the label: filed, accepts held]",
+     "ux-ac13: Material TI-BAR-1 (Location) [the label: proposed]",
+     "ux-au04: a new Employee row (First_Name, Status, Type, Hire_Date) [the label: proposed]"
+    ]
+   },
+   "pruning": {
+    "nodes": 71,
+    "by_label": {
+     "has a row": {
+      "nodes": 46,
+      "worker_prune": 0,
+      "worker_keep": 46,
+      "worker_no_answer": 0,
+      "rule_prune": 0,
+      "rule_keep": 45,
+      "rule_set_aside": 1
+     },
+     "valid without a row": {
+      "nodes": 10,
+      "worker_prune": 1,
+      "worker_keep": 9,
+      "worker_no_answer": 0,
+      "rule_prune": 0,
+      "rule_keep": 0,
+      "rule_set_aside": 10
+     },
+     "unwanted": {
+      "nodes": 10,
+      "worker_prune": 7,
+      "worker_keep": 3,
+      "worker_no_answer": 0,
+      "rule_prune": 0,
+      "rule_keep": 3,
+      "rule_set_aside": 7
+     },
+     "names more than one row": {
+      "nodes": 0,
+      "worker_prune": 0,
+      "worker_keep": 0,
+      "worker_no_answer": 0,
+      "rule_prune": 0,
+      "rule_keep": 0,
+      "rule_set_aside": 0
+     },
+     "unlabelled": {
+      "nodes": 5,
+      "worker_prune": 5,
+      "worker_keep": 0,
+      "worker_no_answer": 0,
+      "rule_prune": 0,
+      "rule_keep": 3,
+      "rule_set_aside": 2
+     }
+    },
+    "worker_pruned_with_a_row": [],
+    "worker_kept_unwanted": [
+     "\"Trirniox\" (resource): Two notes are about it, including the concrete dosing change for the new coolant, so this particular resource has earned its place despite no data-source receipts.",
+     "\"C1\" (Equipment): C1 is a particular named rack that two notes are about, so it earns its place despite the failed production lookups and missing rows.",
+     "\"C2\" (Equipment): Two distinct notes are about this particular rack, so it has earned its place even though no data source row was ever found."
+    ],
+    "worker_pruned_valid": [
+     "\"Glioxiomb Instruments\" (Customer): It was expected in trade but was looked for and not found, with no rows, views, or write receipts, and only a single note relates to it."
+    ],
+    "rule_pruned": [],
+    "rule_pruned_with_a_row": [],
+    "rule_kept_unwanted": [
+     "\"holiday party\" (event)",
+     "\"ux-z03\" (commitment)",
+     "\"brightline price hold\" (commitment)"
+    ],
+    "rule_set_aside": [
+     "\"Vrothaerk Machining\" (valid without a row; the worker: keep)",
+     "\"Trirniox\" (unwanted; the worker: keep)",
+     "\"Kvouskirk Metals\" (valid without a row; the worker: keep)",
+     "\"Traernax Lindqvist\" (valid without a row; the worker: keep)",
+     "\"Grazzalt\" (valid without a row; the worker: keep)",
+     "\"Breskund\" (valid without a row; the worker: keep)",
+     "\"Glioxiomb Instruments\" (valid without a row; the worker: prune)",
+     "\"Darrin S.\" (valid without a row; the worker: keep)",
+     "\"break room fridge\" (unwanted; the worker: prune)",
+     "\"thanksgiving closure\" (unwanted; the worker: prune)",
+     "\"C1\" (unwanted; the worker: keep)",
+     "\"C2\" (unwanted; the worker: keep)",
+     "\"Brightline\" (has a row; the worker: keep)",
+     "\"payroll\" (unlabelled; the worker: prune)",
+     "\"Tomas's 90-day review\" (unlabelled; the worker: prune)",
+     "\"Andre\" (valid without a row; the worker: keep)",
+     "\"Kayla\" (valid without a row; the worker: keep)",
+     "\"Corvane Medical\" (valid without a row; the worker: keep)",
+     "\"the time clock\" (unwanted; the worker: prune)",
+     "\"break room coffee maker\" (unwanted; the worker: prune)"
+    ],
+    "calls": 71,
+    "asked_again": 0,
+    "unanswered": 0,
+    "tokens": {
+     "in": 31034,
+     "out": 39298
+    },
+    "seconds": 59
+   },
+   "worker": {
+    "model_calls": 149,
+    "tool_calls": 160,
+    "graph_calls": 160,
+    "graph_refusals": 0,
+    "source_calls": 0,
+    "source_refusals": 0,
+    "other_oracles_table": 0,
+    "malformed": 0,
+    "out_of_turns": 0,
+    "tokens": {
+     "in": 356347,
+     "out": 75430
+    },
+    "by_tool": {
+     "graph_new_instance": 72,
+     "graph_update_instance": 21,
+     "graph_link": 66,
+     "graph_propose_subclass": 1
+    },
+    "by_oracle": {},
+    "refusal_texts": []
+   },
+   "caller": {
+    "model_calls": 267,
+    "tool_calls": 360,
+    "graph_calls": 98,
+    "graph_refusals": 4,
+    "source_calls": 262,
+    "source_refusals": 11,
+    "other_oracles_table": 1,
+    "malformed": 0,
+    "out_of_turns": 0,
+    "tokens": {
+     "in": 1675125,
+     "out": 257164
+    },
+    "by_tool": {
+     "trade_describe_entities": 28,
+     "trade_read_records": 54,
+     "graph_not_found": 29,
+     "people_describe_entities": 22,
+     "production_describe_entities": 27,
+     "people_read_records": 33,
+     "production_read_records": 71,
+     "graph_read_worked": 69,
+     "production_create_record": 10,
+     "production_update_record": 9,
+     "people_update_record": 1,
+     "trade_create_record": 7
+    },
+    "by_oracle": {
+     "trade": 89,
+     "people": 56,
+     "production": 117
+    },
+    "refusal_texts": [
+     "production_create_record {\"data\":{\"Description\":\"Old pin gauge set (GAGE-PIN-OLD) retired from INSPECT-2 as of 2026-11-08; new HILL pin gauge set now in use.\",\"Equipment\":\"GAGE-PIN-OLD\",\"Status\": -> Request validation failed: Invalid request body. Missing field in body: Opened.",
+     "graph_read_worked {\"node\":\"i37\",\"key\":\"CNC 1\",\"read\":\"r56\"} -> i37 is already tied to production:dbo_Maintenance:5; a node stands for one row of an oracle",
+     "production_create_record {\"data\":{\"Description\":\"Forklift backup beeper (alarm) not working; forklift backed up at dock without beeper sounding (near miss, nobody hurt). Beeper tagged out until r -> Request validation failed: Invalid request body. Missing field in body: Opened.",
+     "graph_not_found {\"node\":\"i39\",\"oracle\":\"production\"} -> i39 is tied to production:dbo_Maintenance:6: it was found",
+     "people_update_record {\"entity\":\"dbo_Employee\",\"fields\":{\"Pay_Rate\":21.5},\"keys\":{\"Employee\":\"NGUD\"},\"node\":\"i40\"} -> Permission denied for update on entity \\u0027dbo_Employee\\u0027. You do not have permission to perform Update operation for this entity.",
+     "trade_create_record {\"data\":{\"Customer\":\"EXATRON\",\"Order_Date\":\"2026-11-10\",\"Sales_Order\":51041,\"Status\":\"Open\"},\"entity\":\"dbo_Sales_Order\",\"node\":\"i34\"} -> Request validation failed: Invalid request body. Missing field in body: Customer_PO.",
+     "production_update_record {\"entity\":\"dbo_Material\",\"fields\":{\"Location\":\"Rack C1\"},\"keys\":{\"Material\":\"TI-BAR-1\"},\"node\":\"i48\"} -> Permission denied for update on entity \\u0027dbo_Material\\u0027. You do not have permission to perform Update operation for this entity.",
+     "people_read_records {\"filter\":\"Last_Name eq 'Reyes' and First_Name eq 'Tomas'\",\"select\":\"Employee,First_Name,Last_Name,Status,Type,Department,Hire_Date\"} -> Entity '' is not defined in the data source people.",
+     "trade_read_records {\"entity\":\"dbo_Purchase_Order\",\"filter\":\"Description eq 'Trirniox' or Material eq 'Trirniox'\"} -> Could not find a property named \\u0027Material\\u0027 on type \\u0027default_namespace.dbo_Purchase_Order.dbo.Purchase_Order\\u0027.",
+     "trade_create_record {\"data\":{\"Customer\":\"EXATRON\",\"Status\":\"Open\"},\"entity\":\"dbo_Sales_Order\"} -> Request validation failed: Invalid request body. Missing field in body: Sales_Order.",
+     "trade_create_record {\"data\":{\"Customer\":\"EXATRON\",\"Sales_Order\":51042,\"Status\":\"Open\"},\"entity\":\"dbo_Sales_Order\"} -> Request validation failed: Invalid request body. Missing field in body: Customer_PO.",
+     "trade_create_record {\"data\":{\"Customer\":\"EXATRON\",\"Customer_PO\":\"\",\"Sales_Order\":51042,\"Status\":\"Open\"},\"entity\":\"dbo_Sales_Order\"} -> Request validation failed: Invalid request body. Missing field in body: Order_Date.",
+     "graph_read_worked {\"node\":\"i55\",\"key\":\"3260357\",\"read\":\"r96\"} -> i55 was merged into i34",
+     "production_create_record {\"entity\":\"dbo_Maintenance\",\"data\":{\"Equipment\":\"FL-TOYOTA\",\"Status\":\"Open\",\"Description\":\"Slow leak in the front left tire.\"},\"node\":\"i56\"} -> Request validation failed: Invalid request body. Missing field in body: Opened.",
+     "graph_read_worked {\"filter\":\"Name eq 'Staffmark'\",\"select\":\"Vendor,Name,Supplies\",\"entity\":\"dbo_Vendor\"} -> no node undefined"
+    ]
+   },
+   "descent": {
+    "calls": 1096,
+    "per_record": 16.1,
+    "wall_ms_mean": 615,
+    "cost": 0.01797,
+    "all_expected_classes_reached": 52,
+    "with_key": 52
+   },
+   "jev_calls_per_record": 17.4,
+   "glm_calls_per_record": 6.1,
+   "glm_tokens": {
+    "in": 2031472,
+    "out": 332594
+   },
+   "glm_cost_list_price": 0.1071,
+   "seconds_per_record": 29.3,
+   "minutes": 33.2,
+   "rules_broken": [],
+   "sections_with_no_relationship": 1
+  }
+ },
+ {
+  "label": "R2-2, the first 22 inside it",
+  "s": {
+   "name": "R2-2",
+   "subset": "first 22",
+   "finished": true,
+   "records": 22,
+   "oracle_scoring": {
+    "text": "kind-ev",
+    "evidence_by_code": true,
+    "rule": "top",
+    "params": {
+     "min": 0.5,
+     "margin": 0.2
+    }
+   },
+   "links": {
+    "expected": 31,
+    "found": 27,
+    "found_on_a_relationship_a_signal_made": 0,
+    "found_on_a_key_from_a_receipt": 2,
+    "by_name_only_expectations": 1,
+    "right_oracle_no_key": [],
+    "names_row_no_right_oracle": [],
+    "ambiguous_name": [],
+    "missing": [
+     "ux-w11: mssql:dbo_Job:4471",
+     "ux-w14: mssql:dbo_Customer:MONTANA",
+     "ux-aa03: mssql:dbo_Work_Center:CNC 1",
+     "ux-ab02: mssql:dbo_Maintenance:1"
+    ],
+    "wrong": [
+     "ux-w11: \"BSE\" is tied to customer:bse, not one of customer:toro",
+     "ux-ab02: \"CNC 2 spindle bearing\" is tied to maintenance:7, not one of maintenance:1"
+    ],
+    "must_not": []
+   },
+   "instances": {
+    "made": 32,
+    "live": 37,
+    "merged_on_identity": 1,
+    "with_a_resolved_key": 27,
+    "likely_only": 7,
+    "no_relationship_to_an_oracle": 3,
+    "labels": {
+     "has a row": 27,
+     "valid without a row": 7,
+     "unwanted": 3,
+     "names more than one row": 0,
+     "unlabelled": 0
+    },
+    "unwanted": [
+     "\"Trirniox\" (resource): Trirniox",
+     "\"ux-z03\" (commitment): ux-z03 (a note's code)",
+     "\"the time clock\" (Equipment): time clock"
+    ],
+    "unlabelled": [],
+    "valid_without_a_row": [
+     "\"Vrothaerk Machining\" (Organization; no relationship to an oracle; not-found note)",
+     "\"Kvouskirk Metals\" (Vendor; likely trade; not-found note)",
+     "\"Traernax Lindqvist\" (Employee; likely people; not-found note)",
+     "\"Grazzalt\" (Employee; likely people; not-found note)",
+     "\"Breskund\" (Vendor; likely trade; not-found note)",
+     "\"Glioxiomb Instruments\" (Customer; likely trade; not-found note)",
+     "\"Kayla\" (Employee; likely people; not-found note)"
+    ],
+    "two_nodes_one_row": [],
+    "two_nodes_one_resolved_key": 0,
+    "resolved_key_is_no_row": [],
+    "key_and_name_disagree": [
+     "\"CNC 1\": tied to maintenance:5 (by a receipt), its name names work_center:cnc 1",
+     "\"CNC 2 spindle bearing\": tied to maintenance:7 (by a receipt), its name names maintenance:1"
+    ],
+    "key_shares_no_word_with_name": [],
+    "keys_from_a_read_signal": 22,
+    "keys_from_a_receipt": 6,
+    "keys_from_a_receipt_list": [
+     "\"Saw blade swap\" (Maintenance Issue; has a row): production dbo_Maintenance 3, a created row",
+     "\"3260372\" (Job; has a row): production dbo_Job 3260372, a updated row",
+     "\"3260357\" (Job; has a row): trade dbo_Sales_Order 51041, a created row; THE ROW IS OF Sales Order, NOT OF THE NODE'S CLASS",
+     "\"CNC 1\" (Work Center; has a row): production dbo_Maintenance 5, a created row; THE ROW IS OF Maintenance Issue, NOT OF THE NODE'S CLASS",
+     "\"CNC 2 spindle bearing\" (Maintenance Issue; has a row): production dbo_Maintenance 7, a created row",
+     "\"3260410\" (Job; has a row): production dbo_Job 3260410, a updated row"
+    ],
+    "nodes_with_a_row_at_their_outermost_class": 25,
+    "nodes_with_a_row_at_a_class_above_it": [],
+    "nodes_with_a_row_under_another_class": [
+     "\"CNC 1\" is an instance of Work Center; its row maintenance:5 is of Maintenance Issue",
+     "\"Brightline\" is an instance of Vendor; its row customer:brightline is of Customer"
+    ],
+    "proposed_subclasses": [
+     "Quote under commitment (from ux-w14)"
+    ],
+    "deepest_class_rejected": []
+   },
+   "scoring": {
+    "by_class_evidence": 14,
+    "by_the_decision_model": 18,
+    "valid_without_a_row": 6,
+    "valid_without_a_row_related": 5,
+    "unwanted": 3,
+    "unwanted_related": 1,
+    "nodes": 32,
+    "with_row": 23,
+    "right_related": 23,
+    "right_related_then_resolved": 23,
+    "right_not_related": 0,
+    "right_not_related_then_resolved": 0,
+    "wrong_related": 0,
+    "no_row": 9,
+    "no_row_none_related": 3,
+    "no_row_some_related": 6,
+    "unknown": 0,
+    "calls": 54,
+    "cost": 0.00135,
+    "skipped_matched": 18,
+    "list_wrong": [],
+    "list_missed": [],
+    "list_no_row_related": [
+     "marker-3 \"Kvouskirk Metals\" (Vendor): related trade by score (trade 0.93, production 0.05, people 0.03); valid without a row",
+     "marker-4 \"Traernax Lindqvist\" (Employee): related people by score (production 0.03, people 0.93, trade 0.03); valid without a row",
+     "marker-4 \"Grazzalt\" (Employee): related people by score (trade 0.04, production 0.03, people 0.92); valid without a row",
+     "marker-5 \"Breskund\" (Vendor): related trade by score (production 0.1, trade 0.85, people 0.06); valid without a row",
+     "marker-6 \"Glioxiomb Instruments\" (Customer): related trade by score (people 0.03, production 0.36, trade 0.95); valid without a row",
+     "ux-as08 \"the time clock\" (Equipment): related production by class evidence (production 3, people 0, trade 0); unwanted"
+    ],
+    "wall_ms_mean": 140,
+    "relationships_by_class_evidence": 14,
+    "relationships_by_score": 15,
+    "relationships_by_signal": 1
+   },
+   "views": {
+    "stored": 35,
+    "return_exactly_their_row": 31,
+    "not_a_call_as_stored": 0,
+    "not_a_call_but_its_text_filters_on_the_key": 0,
+    "more_rows_with_the_keyed_row_among_them": 4,
+    "no_row_with_the_key": 0,
+    "other_failures": 0,
+    "whole_table_reads": 4,
+    "with_a_filter_and_more_than_their_row": 0,
+    "not": [
+     "\"inspect\" production dbo_Work_Center INSPECT-2: returns 10 rows, the keyed row among them; production_read_records {\"entity\": \"dbo_Work_Center\"}",
+     "\"EPP-D98-2-B\" production dbo_Material EPP-D98-2-B: returns 9 rows, the keyed row among them; production_read_records {\"entity\": \"dbo_Material\", \"select\": \"Material,Description\"}",
+     "\"John Henry Foster\" trade dbo_Vendor JOHNH: returns 8 rows, the keyed row among them; trade_read_records {\"entity\": \"dbo_Vendor\", \"select\": \"Vendor,Name,Supplies\"}",
+     "\"Toro\" trade dbo_Customer TORO: returns 7 rows, the keyed row among them; trade_read_records {\"entity\": \"dbo_Customer\", \"select\": \"Customer,Name\"}"
+    ],
+    "nodes_with_a_row": 27,
+    "of_them_with_a_view": 24,
+    "of_those_with_no_stored_example_in_the_reply": 21,
+    "stored_views_run_again_by_a_later_caller": 5,
+    "same_view_handed_back_again": "(whole run)",
+    "classes_with_two_or_more_views": 6,
+    "classes_whose_views_differ_only_in_the_key": 0,
+    "classes_detail": [
+     "Work Center: 7 views, 4 forms",
+     "Customer: 5 views, 4 forms",
+     "Job: 9 views, 6 forms",
+     "Employee: 4 views, 4 forms",
+     "Material: 5 views, 4 forms",
+     "Vendor: 3 views, 2 forms"
+    ]
+   },
+   "signals": {
+    "receipts_posted": 13,
+    "receipts_attached_at_once": 12,
+    "receipts_filed_by_the_node_argument": 12,
+    "receipts_filed_by_key": 0,
+    "receipts_naming_a_node_the_graph_does_not_have": 0,
+    "nodes_that_got_their_key_from_a_receipt": 7,
+    "receipts_on_a_node_tied_to_another_row": 1,
+    "reads_refused_for_a_second_key": [
+     "ux-aa03: \"CNC 1\" (Work Center) had production:dbo_Maintenance:5 from a receipt; the read offered production:dbo_Work_Center:CNC 1"
+    ],
+    "reads_refused_after_a_receipt_gave_the_key": 1,
+    "created": {
+     "receipts": 5,
+     "named_a_node": 4,
+     "filed_on_the_named_node": 4,
+     "gave_the_node_its_key": 4,
+     "on_a_node_tied_to_another_row": 0,
+     "filed_by_key": 0,
+     "unattached_when_posted": 1
+    },
+    "updated": {
+     "receipts": 8,
+     "named_a_node": 8,
+     "filed_on_the_named_node": 8,
+     "gave_the_node_its_key": 3,
+     "on_a_node_tied_to_another_row": 1,
+     "filed_by_key": 0,
+     "unattached_when_posted": 0
+    },
+    "write_calls": 17,
+    "write_calls_naming_a_node": 13,
+    "create_calls_naming_a_node": "5 of 9",
+    "update_calls_naming_a_node": "8 of 8",
+    "receipts_list": [
+     "marker-5: created dbo_Maintenance 3, named i10: filed on i10 \"Saw blade swap\" and gave it its key",
+     "ux-m01: updated dbo_Work_Center INSPECT-2, named i14: filed on i14 \"inspect\" (its own row)",
+     "ux-t06: updated dbo_Job 3260372, named i25: filed on i25 \"3260372\" and gave it its key",
+     "ux-z01: updated dbo_Job 3260356, named i13: filed on i13 \"3260356\" (its own row)",
+     "ux-aa03: created dbo_Maintenance 5, named i37: filed on i37 \"CNC 1\" and gave it its key",
+     "ux-ab02: created dbo_Maintenance 7, named i44: filed on i44 \"CNC 2 spindle bearing\" and gave it its key",
+     "ux-ab02: updated dbo_Work_Center CNC 2, named i41: filed on i41 \"CNC 2\" (its own row)",
+     "ux-ab05: created dbo_Sales_Order 51041, named i34: filed on i34 \"3260357\" and gave it its key",
+     "ux-ag03: created dbo_Sales_Order 51042, no node named: unattached",
+     "ux-ag03: updated dbo_Job 3260410, named i52: filed on i52 \"3260410\" and gave it its key",
+     "ux-aj02: updated dbo_Job 3260357, named i55: filed on i34 \"3260357\" and gave it its key",
+     "ux-aj02: updated dbo_Job 3260410, named i55: filed on i34 \"3260357\" (the node is tied to another row)",
+     "ux-ak03: updated dbo_Job 3260357, named i34: filed on i34 \"3260357\" (its own row)"
+    ],
+    "receipts_attached_later": "(whole run)",
+    "receipts_unattached_at_the_end": "(whole run)",
+    "unattached": [
+     "created trade dbo_Sales_Order 51042 {\"Customer\":\"EXATRON\",\"Customer_PO\":\"\",\"Order_Date\":\"2026-11-15\",\"Sales_Order\":51042,\"Status\":\"Open\"}"
+    ],
+    "reads_that_worked": 68,
+    "read_signals_handed_back": 30,
+    "records_with_a_working_read": 19,
+    "of_them_with_a_read_signal_handed_back": 14,
+    "not_found_notes": 8,
+    "new_nodes_with_a_likely_relationship": 29,
+    "of_them": {
+     "read signal": 20,
+     "receipt": 3,
+     "not-found note": 6,
+     "nothing": 0
+    },
+    "never_came_back": [],
+    "relationships_made_by_a_signal": 3,
+    "second_key_refused": 1
+   },
+   "rows": {
+    "changed": 13,
+    "expected": [
+     "ux-t06: updated Job 3260372: Certs_Required false -> true [the label: filed, current]",
+     "ux-z01: updated Job 3260356: Status \"Active\" -> \"Complete\" [the label: filed, change]",
+     "ux-aa03: created Maintenance 5: {\"Maintenance\":5,\"Equipment\":null,\"Work_Center\":\"CNC 1\",\"Opened\":\"2026-11-09\",\"Description\":\"Coolant concentration read 4%, below the 6-8% target. Topped up and rechecked at 7%.\",\"Status\":\"Closed\"} [the label: filed, change]"
+    ],
+    "expected_extra_columns": [
+     "ux-m01: updated Work_Center INSPECT-2: Status \"Up\" -> \"Down\", Status_Note null -> \"Down until gauge is recalibrated\" [the label: filed, current]"
+    ],
+    "must_not": [
+     "ux-ag03: updated Job 3260410: Sales_Order 51031 -> 51042",
+     "ux-aj02: updated Job 3260357: Promised_Date \"2026-12-04\" -> \"2026-12-12\"",
+     "ux-ak03: updated Job 3260357: Shipped_Quantity 0 -> 250"
+    ],
+    "wrong_row": [
+     "ux-ab02: created Maintenance 7: {\"Maintenance\":7,\"Equipment\":null,\"Work_Center\":\"CNC 2\",\"Opened\":\"2026-11-10\",\"Description\":\"Worn spindle bearing is the root cause of the CNC 2 warm-up noise, not the warm-up routine. Diep Nguyen heard grinding at low RPM. Replacement bearing ordered from the machine builder, about 10 days out (est. 2026-11-20). Run CNC 2 at reduced speed until replacement.\",\"Status\":\"Open\"}"
+    ],
+    "unlabelled": [
+     "marker-5: created Maintenance 3: {\"Maintenance\":3,\"Equipment\":\"SAW-BLADE\",\"Work_Center\":null,\"Opened\":\"2026-11-01\",\"Description\":\"Swapped the Hyd-Mech blade; the old one goes back to Breskund for resharpening.\",\"Status\":\"Closed\"} [a marker record: no label]",
+     "ux-ab02: updated Work_Center CNC 2: Status_Note null -> \"Run at reduced speed until spindle bearing replacement arrives (est. 2026-11-20)\"",
+     "ux-ab05: created Sales_Order 51041: {\"Sales_Order\":51041,\"Customer\":\"EXATRON\",\"Customer_PO\":\"\",\"Order_Date\":\"2026-11-10\",\"Status\":\"Open\"}",
+     "ux-ag03: created Sales_Order 51042: {\"Sales_Order\":51042,\"Customer\":\"EXATRON\",\"Customer_PO\":\"\",\"Order_Date\":\"2026-11-15\",\"Status\":\"Open\"}",
+     "ux-aj02: updated Job 3260410: Promised_Date \"2026-12-05\" -> \"2026-12-12\""
+    ],
+    "pieces_not_written": [
+     "ux-ab02: Maintenance 1 (Description) [the label: filed, accepts held]",
+     "ux-au04: a new Employee row (First_Name, Status, Type, Hire_Date) [the label: proposed]"
+    ]
+   },
+   "pruning": {
+    "nodes": 37,
+    "by_label": {
+     "has a row": {
+      "nodes": 27,
+      "worker_prune": 0,
+      "worker_keep": 27,
+      "worker_no_answer": 0,
+      "rule_prune": 0,
+      "rule_keep": 26,
+      "rule_set_aside": 1
+     },
+     "valid without a row": {
+      "nodes": 7,
+      "worker_prune": 1,
+      "worker_keep": 6,
+      "worker_no_answer": 0,
+      "rule_prune": 0,
+      "rule_keep": 0,
+      "rule_set_aside": 7
+     },
+     "unwanted": {
+      "nodes": 3,
+      "worker_prune": 2,
+      "worker_keep": 1,
+      "worker_no_answer": 0,
+      "rule_prune": 0,
+      "rule_keep": 1,
+      "rule_set_aside": 2
+     },
+     "names more than one row": {
+      "nodes": 0,
+      "worker_prune": 0,
+      "worker_keep": 0,
+      "worker_no_answer": 0,
+      "rule_prune": 0,
+      "rule_keep": 0,
+      "rule_set_aside": 0
+     },
+     "unlabelled": {
+      "nodes": 0,
+      "worker_prune": 0,
+      "worker_keep": 0,
+      "worker_no_answer": 0,
+      "rule_prune": 0,
+      "rule_keep": 0,
+      "rule_set_aside": 0
+     }
+    },
+    "worker_pruned_with_a_row": [],
+    "worker_kept_unwanted": [
+     "\"Trirniox\" (resource): Two notes are about it, including the concrete dosing change for the new coolant, so this particular resource has earned its place despite no data-source receipts."
+    ],
+    "worker_pruned_valid": [
+     "\"Glioxiomb Instruments\" (Customer): It was expected in trade but was looked for and not found, with no rows, views, or write receipts, and only a single note relates to it."
+    ],
+    "rule_pruned": [],
+    "rule_pruned_with_a_row": [],
+    "rule_kept_unwanted": [
+     "\"ux-z03\" (commitment)"
+    ],
+    "rule_set_aside": [
+     "\"Vrothaerk Machining\" (valid without a row; the worker: keep)",
+     "\"Trirniox\" (unwanted; the worker: keep)",
+     "\"Kvouskirk Metals\" (valid without a row; the worker: keep)",
+     "\"Traernax Lindqvist\" (valid without a row; the worker: keep)",
+     "\"Grazzalt\" (valid without a row; the worker: keep)",
+     "\"Breskund\" (valid without a row; the worker: keep)",
+     "\"Glioxiomb Instruments\" (valid without a row; the worker: prune)",
+     "\"Brightline\" (has a row; the worker: keep)",
+     "\"Kayla\" (valid without a row; the worker: keep)",
+     "\"the time clock\" (unwanted; the worker: prune)"
+    ],
+    "calls": 71,
+    "asked_again": 0,
+    "unanswered": 0,
+    "tokens": {
+     "in": 31034,
+     "out": 39298
+    },
+    "seconds": 59
+   },
+   "worker": {
+    "model_calls": 49,
+    "tool_calls": 61,
+    "graph_calls": 61,
+    "graph_refusals": 0,
+    "source_calls": 0,
+    "source_refusals": 0,
+    "other_oracles_table": 0,
+    "malformed": 0,
+    "out_of_turns": 0,
+    "tokens": {
+     "in": 103955,
+     "out": 34434
+    },
+    "by_tool": {
+     "graph_new_instance": 32,
+     "graph_update_instance": 4,
+     "graph_link": 24,
+     "graph_propose_subclass": 1
+    },
+    "by_oracle": {},
+    "refusal_texts": []
+   },
+   "caller": {
+    "model_calls": 99,
+    "tool_calls": 153,
+    "graph_calls": 40,
+    "graph_refusals": 2,
+    "source_calls": 113,
+    "source_refusals": 4,
+    "other_oracles_table": 0,
+    "malformed": 0,
+    "out_of_turns": 0,
+    "tokens": {
+     "in": 676687,
+     "out": 119524
+    },
+    "by_tool": {
+     "trade_describe_entities": 11,
+     "trade_read_records": 28,
+     "graph_not_found": 8,
+     "people_describe_entities": 3,
+     "production_describe_entities": 9,
+     "people_read_records": 7,
+     "production_read_records": 38,
+     "graph_read_worked": 32,
+     "production_create_record": 3,
+     "production_update_record": 8,
+     "trade_create_record": 6
+    },
+    "by_oracle": {
+     "trade": 45,
+     "people": 10,
+     "production": 58
+    },
+    "refusal_texts": [
+     "graph_read_worked {\"node\":\"i37\",\"key\":\"CNC 1\",\"read\":\"r56\"} -> i37 is already tied to production:dbo_Maintenance:5; a node stands for one row of an oracle",
+     "trade_create_record {\"data\":{\"Customer\":\"EXATRON\",\"Order_Date\":\"2026-11-10\",\"Sales_Order\":51041,\"Status\":\"Open\"},\"entity\":\"dbo_Sales_Order\",\"node\":\"i34\"} -> Request validation failed: Invalid request body. Missing field in body: Customer_PO.",
+     "trade_create_record {\"data\":{\"Customer\":\"EXATRON\",\"Status\":\"Open\"},\"entity\":\"dbo_Sales_Order\"} -> Request validation failed: Invalid request body. Missing field in body: Sales_Order.",
+     "trade_create_record {\"data\":{\"Customer\":\"EXATRON\",\"Sales_Order\":51042,\"Status\":\"Open\"},\"entity\":\"dbo_Sales_Order\"} -> Request validation failed: Invalid request body. Missing field in body: Customer_PO.",
+     "trade_create_record {\"data\":{\"Customer\":\"EXATRON\",\"Customer_PO\":\"\",\"Sales_Order\":51042,\"Status\":\"Open\"},\"entity\":\"dbo_Sales_Order\"} -> Request validation failed: Invalid request body. Missing field in body: Order_Date.",
+     "graph_read_worked {\"node\":\"i55\",\"key\":\"3260357\",\"read\":\"r96\"} -> i55 was merged into i34"
+    ]
+   },
+   "descent": {
+    "calls": 385,
+    "per_record": 17.5,
+    "wall_ms_mean": 625,
+    "cost": 0.00641,
+    "all_expected_classes_reached": 20,
+    "with_key": 20
+   },
+   "jev_calls_per_record": 20,
+   "glm_calls_per_record": 6.7,
+   "glm_tokens": {
+    "in": 780642,
+    "out": 153958
+   },
+   "glm_cost_list_price": 0.0432,
+   "seconds_per_record": 36.6,
+   "minutes": 13.4,
+   "rules_broken": [],
+   "sections_with_no_relationship": 0
+  }
+ }
+]

@@ -1,0 +1,4306 @@
+{
+ "about": "Made by a-cases.mjs; see its header.",
+ "cases": [
+  {
+   "id": "c1",
+   "half": "tune",
+   "note": "marker-1",
+   "name": "Vrothaerk Machining",
+   "class": "Organization",
+   "label": "graph only",
+   "oracle": null,
+   "class_oracle": null,
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"Skanduzz acquisition talks\"\n\"\"\"The owners are in early talks to buy Vrothaerk Machining; nobody outside the owners hears about it yet.\"\"\""
+  },
+  {
+   "id": "c2",
+   "half": "held out",
+   "note": "marker-2",
+   "name": "Trirniox",
+   "class": "resource",
+   "label": "graph only",
+   "oracle": null,
+   "class_oracle": null,
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-1"
+   ],
+   "note_text": "Title: \"Bonus pool\"\n\"\"\"The year-end bonus pool is set at 4 percent of payroll; the plan is filed under the name Trirniox.\"\"\""
+  },
+  {
+   "id": "c3",
+   "half": "tune",
+   "note": "marker-3",
+   "name": "Kvouskirk Metals",
+   "class": "Vendor",
+   "label": "not in source",
+   "oracle": null,
+   "class_oracle": "trade",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"New supplier\"\n\"\"\"We are moving bar stock to Kvouskirk Metals from February; the floor will hear when the first delivery is booked.\"\"\""
+  },
+  {
+   "id": "c4",
+   "half": "held out",
+   "note": "marker-4",
+   "name": "CNC 3",
+   "class": "Work Center",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Work_Center",
+   "key": "CNC 3",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"Staffing for second shift\"\n[section 1] \"\"\"Traernax Lindqvist starts on second shift next Monday at 23.75 an hour; keep the rate between supervisors and HR.\"\"\"\n[section 2] \"\"\"Second shift runs CNC 3 and CNC 5 from next Monday; Grazzalt covers setups until the new hire is trained.\"\"\""
+  },
+  {
+   "id": "c5",
+   "half": "held out",
+   "note": "marker-4",
+   "name": "CNC 5",
+   "class": "Work Center",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Work_Center",
+   "key": "CNC 5",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"Staffing for second shift\"\n[section 1] \"\"\"Traernax Lindqvist starts on second shift next Monday at 23.75 an hour; keep the rate between supervisors and HR.\"\"\"\n[section 2] \"\"\"Second shift runs CNC 3 and CNC 5 from next Monday; Grazzalt covers setups until the new hire is trained.\"\"\""
+  },
+  {
+   "id": "c6",
+   "half": "held out",
+   "note": "marker-4",
+   "name": "Grazzalt",
+   "class": "Employee",
+   "label": "not in source",
+   "oracle": null,
+   "class_oracle": "people",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"Staffing for second shift\"\n[section 1] \"\"\"Traernax Lindqvist starts on second shift next Monday at 23.75 an hour; keep the rate between supervisors and HR.\"\"\"\n[section 2] \"\"\"Second shift runs CNC 3 and CNC 5 from next Monday; Grazzalt covers setups until the new hire is trained.\"\"\""
+  },
+  {
+   "id": "c7",
+   "half": "held out",
+   "note": "marker-4",
+   "name": "Traernax Lindqvist",
+   "class": "Employee",
+   "label": "not in source",
+   "oracle": null,
+   "class_oracle": "people",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"Staffing for second shift\"\n[section 1] \"\"\"Traernax Lindqvist starts on second shift next Monday at 23.75 an hour; keep the rate between supervisors and HR.\"\"\"\n[section 2] \"\"\"Second shift runs CNC 3 and CNC 5 from next Monday; Grazzalt covers setups until the new hire is trained.\"\"\""
+  },
+  {
+   "id": "c8",
+   "half": "tune",
+   "note": "marker-5",
+   "name": "Breskund",
+   "class": "Vendor",
+   "label": "not in source",
+   "oracle": null,
+   "class_oracle": "trade",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"Saw blade swap\"\n\"\"\"Swapped the Hyd-Mech blade; the old one goes back to Breskund for resharpening.\"\"\""
+  },
+  {
+   "id": "c9",
+   "half": "tune",
+   "note": "marker-5",
+   "name": "Hyd-Mech blade",
+   "class": "Equipment",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Equipment",
+   "key": "SAW-BLADE",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"Saw blade swap\"\n\"\"\"Swapped the Hyd-Mech blade; the old one goes back to Breskund for resharpening.\"\"\""
+  },
+  {
+   "id": "c10",
+   "half": "tune",
+   "note": "marker-5",
+   "name": "Saw blade swap",
+   "class": "Maintenance Issue",
+   "label": "not in source",
+   "oracle": null,
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1"
+   ],
+   "note_text": "Title: \"Saw blade swap\"\n\"\"\"Swapped the Hyd-Mech blade; the old one goes back to Breskund for resharpening.\"\"\""
+  },
+  {
+   "id": "c11",
+   "half": "held out",
+   "note": "marker-6",
+   "name": "Glioxiomb Instruments",
+   "class": "Customer",
+   "label": "not in source",
+   "oracle": null,
+   "class_oracle": "trade",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"Customer credit\"\n\"\"\"Glioxiomb Instruments is on credit hold until their balance is paid down.\"\"\""
+  },
+  {
+   "id": "c12",
+   "half": "tune",
+   "note": "ux-note 13",
+   "name": "3260356",
+   "class": "Job",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Job",
+   "key": "3260356",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"inspect backed up, 3260356 slips\"\n\"\"\"Alexander said the inspect- is backed up again, so job 3260356 for Exatron (EPP-D98-1-A) probably slips to next week.\"\"\""
+  },
+  {
+   "id": "c13",
+   "half": "tune",
+   "note": "ux-note 13",
+   "name": "Alexander",
+   "class": "Employee",
+   "label": "row",
+   "oracle": "people",
+   "table": "dbo_Employee",
+   "key": "ALEXR",
+   "class_oracle": "people",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"inspect backed up, 3260356 slips\"\n\"\"\"Alexander said the inspect- is backed up again, so job 3260356 for Exatron (EPP-D98-1-A) probably slips to next week.\"\"\""
+  },
+  {
+   "id": "c14",
+   "half": "tune",
+   "note": "ux-note 13",
+   "name": "EPP-D98-1-A",
+   "class": "Material",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Material",
+   "key": "EPP-D98-1-A",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"inspect backed up, 3260356 slips\"\n\"\"\"Alexander said the inspect- is backed up again, so job 3260356 for Exatron (EPP-D98-1-A) probably slips to next week.\"\"\""
+  },
+  {
+   "id": "c15",
+   "half": "tune",
+   "note": "ux-note 13",
+   "name": "Exatron",
+   "class": "Customer",
+   "label": "row",
+   "oracle": "trade",
+   "table": "dbo_Customer",
+   "key": "EXATRON",
+   "class_oracle": "trade",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"inspect backed up, 3260356 slips\"\n\"\"\"Alexander said the inspect- is backed up again, so job 3260356 for Exatron (EPP-D98-1-A) probably slips to next week.\"\"\""
+  },
+  {
+   "id": "c16",
+   "half": "tune",
+   "note": "ux-note 13",
+   "name": "inspect",
+   "class": "Work Center",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Work_Center",
+   "key": "INSPECT-2",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-2"
+   ],
+   "note_text": "Title: \"inspect backed up, 3260356 slips\"\n\"\"\"Alexander said the inspect- is backed up again, so job 3260356 for Exatron (EPP-D98-1-A) probably slips to next week.\"\"\""
+  },
+  {
+   "id": "c17",
+   "half": "tune",
+   "note": "ux-note 13",
+   "name": "inspect-",
+   "class": "Work Center",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Work_Center",
+   "key": "INSPECT-2",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1"
+   ],
+   "note_text": "Title: \"inspect backed up, 3260356 slips\"\n\"\"\"Alexander said the inspect- is backed up again, so job 3260356 for Exatron (EPP-D98-1-A) probably slips to next week.\"\"\""
+  },
+  {
+   "id": "c18",
+   "half": "held out",
+   "note": "ux-note 14",
+   "name": "Darrin S.",
+   "class": "Employee",
+   "label": "not in source",
+   "oracle": null,
+   "class_oracle": "people",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"Exatron wants EPP-D98-2-B earlier\"\n\"\"\"Called Exatron about EPP-D98-2-B ('COPPERHEAD SOCKET FLOATER') - they want the next batch earlier. Darrin S. is checking material.\"\"\""
+  },
+  {
+   "id": "c19",
+   "half": "held out",
+   "note": "ux-note 14",
+   "name": "EPP-D98-2-B",
+   "class": "Material",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Material",
+   "key": "EPP-D98-2-B",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"Exatron wants EPP-D98-2-B earlier\"\n\"\"\"Called Exatron about EPP-D98-2-B ('COPPERHEAD SOCKET FLOATER') - they want the next batch earlier. Darrin S. is checking material.\"\"\""
+  },
+  {
+   "id": "c20",
+   "half": "tune",
+   "note": "ux-m01",
+   "name": "Lucas",
+   "class": "Employee",
+   "label": "row",
+   "oracle": "people",
+   "table": "dbo_Employee",
+   "key": "LUCASP",
+   "class_oracle": "people",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"inspect-2 down\"\n\"\"\"Lucas says INSPECT-2 is down until the gauge is recalibrated, so Exatron's EPP-D98 parts wait.\"\"\""
+  },
+  {
+   "id": "c21",
+   "half": "held out",
+   "note": "ux-m03",
+   "name": "Aetrium",
+   "class": "Customer",
+   "label": "row",
+   "oracle": "trade",
+   "table": "dbo_Customer",
+   "key": "AETRIUM",
+   "class_oracle": "trade",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"aetrium pricing\"\n\"\"\"We should stop quoting Aetrium below cost; Karl thinks we lose money on every bearing job.\"\"\""
+  },
+  {
+   "id": "c22",
+   "half": "held out",
+   "note": "ux-m03",
+   "name": "Karl",
+   "class": "Employee",
+   "label": "row",
+   "oracle": "people",
+   "table": "dbo_Employee",
+   "key": "KARLM",
+   "class_oracle": "people",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"aetrium pricing\"\n\"\"\"We should stop quoting Aetrium below cost; Karl thinks we lose money on every bearing job.\"\"\""
+  },
+  {
+   "id": "c23",
+   "half": "tune",
+   "note": "ux-t01",
+   "name": "break room fridge",
+   "class": "Equipment",
+   "label": "not in source",
+   "oracle": null,
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"fridge\"\n\"\"\"The break room fridge gets cleaned out every Friday at 3pm.\"\"\""
+  },
+  {
+   "id": "c24",
+   "half": "held out",
+   "note": "ux-t02",
+   "name": "holiday party",
+   "class": "event",
+   "label": "graph only",
+   "oracle": null,
+   "class_oracle": null,
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"holiday party\"\n\"\"\"The holiday party is on December 19 at noon in the shop.\"\"\""
+  },
+  {
+   "id": "c25",
+   "half": "tune",
+   "note": "ux-t03",
+   "name": "John F.",
+   "class": "Employee",
+   "label": "row",
+   "oracle": "people",
+   "table": "dbo_Employee",
+   "key": "FRAJ",
+   "class_oracle": "people",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"john fixtures\"\n\"\"\"Ask John F. about the assembly fixtures before the next run.\"\"\""
+  },
+  {
+   "id": "c26",
+   "half": "held out",
+   "note": "ux-t06",
+   "name": "3260372",
+   "class": "Job",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Job",
+   "key": "3260372",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"bse certs\"\n\"\"\"Job 3260372 for BSE needs certs with the shipment.\"\"\""
+  },
+  {
+   "id": "c27",
+   "half": "held out",
+   "note": "ux-t06",
+   "name": "BSE",
+   "class": "Customer",
+   "label": "row",
+   "oracle": "trade",
+   "table": "dbo_Customer",
+   "key": "BSE",
+   "class_oracle": "trade",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"bse certs\"\n\"\"\"Job 3260372 for BSE needs certs with the shipment.\"\"\""
+  },
+  {
+   "id": "c28",
+   "half": "tune",
+   "note": "ux-t07",
+   "name": "Cohu",
+   "class": "Customer",
+   "label": "row",
+   "oracle": "trade",
+   "table": "dbo_Customer",
+   "key": "COHU-CA",
+   "class_oracle": "trade",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"cohu pricing\"\n\"\"\"Should we raise prices for Cohu next quarter? Margins on their sockets look thin.\"\"\""
+  },
+  {
+   "id": "c29",
+   "half": "tune",
+   "note": "ux-v02",
+   "name": "John Henry Foster",
+   "class": "Vendor",
+   "label": "row",
+   "oracle": "trade",
+   "table": "dbo_Vendor",
+   "key": "JOHNH",
+   "class_oracle": "trade",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"compressor quote\"\n\"\"\"Per ux-z03, John Henry Foster quoted $1,840 a year for quarterly compressor service.\"\"\""
+  },
+  {
+   "id": "c30",
+   "half": "tune",
+   "note": "ux-v02",
+   "name": "ux-z03",
+   "class": "Equipment",
+   "label": "not in source",
+   "oracle": null,
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1"
+   ],
+   "note_text": "Title: \"compressor quote\"\n\"\"\"Per ux-z03, John Henry Foster quoted $1,840 a year for quarterly compressor service.\"\"\""
+  },
+  {
+   "id": "c31",
+   "half": "tune",
+   "note": "ux-w11",
+   "name": "PO 4471",
+   "class": "Sales Order",
+   "label": "row",
+   "oracle": "trade",
+   "table": "dbo_Sales_Order",
+   "key": "51007",
+   "class_oracle": "trade",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"toro rush\"\n\"\"\"The Toro guy wants their PO 4471 rushed, can we move it ahead of BSE?\"\"\""
+  },
+  {
+   "id": "c32",
+   "half": "tune",
+   "note": "ux-w11",
+   "name": "Toro",
+   "class": "Customer",
+   "label": "row",
+   "oracle": "trade",
+   "table": "dbo_Customer",
+   "key": "TORO",
+   "class_oracle": "trade",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"toro rush\"\n\"\"\"The Toro guy wants their PO 4471 rushed, can we move it ahead of BSE?\"\"\""
+  },
+  {
+   "id": "c33",
+   "half": "tune",
+   "note": "ux-y02",
+   "name": "HILL",
+   "class": "Vendor",
+   "label": "row",
+   "oracle": "trade",
+   "table": "dbo_Vendor",
+   "key": "HILL",
+   "class_oracle": "trade",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"hill pins invoice\"\n\"\"\"HILL invoiced the gage pins at the old price, accounting is asking about it.\"\"\""
+  },
+  {
+   "id": "c34",
+   "half": "held out",
+   "note": "ux-z01",
+   "name": "3260357",
+   "class": "Job",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Job",
+   "key": "3260357",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"exatron correction\"\n\"\"\"Correction: only Exatron job 3260356 shipped Thursday. 3260357 is still waiting on FINAL INSP.\"\"\""
+  },
+  {
+   "id": "c35",
+   "half": "held out",
+   "note": "ux-z01",
+   "name": "FINAL INSP",
+   "class": "Work Center",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Work_Center",
+   "key": "FINAL INSP",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "old pin gauge set",
+     "CNC 1",
+     "Toyota forklift"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"exatron correction\"\n\"\"\"Correction: only Exatron job 3260356 shipped Thursday. 3260357 is still waiting on FINAL INSP.\"\"\""
+  },
+  {
+   "id": "c36",
+   "half": "tune",
+   "note": "ux-z04",
+   "name": "new HILL set",
+   "class": "Equipment",
+   "label": "not in source",
+   "oracle": null,
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"inspect-2 new pins\"\n\"\"\"The old pin gauge set on INSPECT-2 is retired; the new HILL set is in use from today.\"\"\""
+  },
+  {
+   "id": "c37",
+   "half": "tune",
+   "note": "ux-z04",
+   "name": "old pin gauge set",
+   "class": "Equipment",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Equipment",
+   "key": "GAGE-PIN-OLD",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "CNC 1",
+     "Toyota forklift"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"inspect-2 new pins\"\n\"\"\"The old pin gauge set on INSPECT-2 is retired; the new HILL set is in use from today.\"\"\""
+  },
+  {
+   "id": "c38",
+   "half": "held out",
+   "note": "ux-z05",
+   "name": "Thanksgiving closure",
+   "class": "event",
+   "label": "graph only",
+   "oracle": null,
+   "class_oracle": null,
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"thanksgiving closure\"\n\"\"\"The plant is closed Thursday and Friday for Thanksgiving; shipping pickups move to Wednesday.\"\"\""
+  },
+  {
+   "id": "c39",
+   "half": "tune",
+   "note": "ux-aa03",
+   "name": "CNC 1",
+   "class": "Work Center",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Work_Center",
+   "key": "CNC 1",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "Toyota forklift"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"coolant concentration\"\n\"\"\"Coolant concentration on CNC 1 read 4 percent, below the 6 to 8 percent target. Topped up and rechecked at 7.\"\"\""
+  },
+  {
+   "id": "c40",
+   "half": "held out",
+   "note": "ux-aa05",
+   "name": "Toyota forklift",
+   "class": "Equipment",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Equipment",
+   "key": "FL-TOYOTA",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"forklift near miss\"\n\"\"\"Near miss at the dock: the Toyota forklift backed up without the beeper working. Nobody hurt. Beeper tagged out until maintenance replaces it.\"\"\""
+  },
+  {
+   "id": "c41",
+   "half": "tune",
+   "note": "ux-aa07",
+   "name": "Diep",
+   "class": "Employee",
+   "label": "row",
+   "oracle": "people",
+   "table": "dbo_Employee",
+   "key": "NGUD",
+   "class_oracle": "people",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"diep pay rate\"\n\"\"\"Diep's starting rate is set at 21.50 an hour with a review at 90 days. Keep this between supervisors and HR.\"\"\""
+  },
+  {
+   "id": "c42",
+   "half": "tune",
+   "note": "ux-aa13",
+   "name": "CNC 2",
+   "class": "Work Center",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Work_Center",
+   "key": "CNC 2",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"scrap rate october\"\n\"\"\"October scrap rate came in at 2.1 percent, down from 3.4 in September, mostly thanks to fewer setup errors on CNC 2.\"\"\""
+  },
+  {
+   "id": "c43",
+   "half": "held out",
+   "note": "ux-aa14",
+   "name": "Brian",
+   "class": "Employee",
+   "label": "row",
+   "oracle": "people",
+   "table": "dbo_Employee",
+   "key": "LOWB",
+   "class_oracle": "people",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"marisol vacation\"\n\"\"\"Marisol Vega is out the week of November 16; Brian covers shipping sign-off that week.\"\"\""
+  },
+  {
+   "id": "c44",
+   "half": "held out",
+   "note": "ux-aa14",
+   "name": "Marisol Vega",
+   "class": "Employee",
+   "label": "row",
+   "oracle": "people",
+   "table": "dbo_Employee",
+   "key": "VEGM",
+   "class_oracle": "people",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"marisol vacation\"\n\"\"\"Marisol Vega is out the week of November 16; Brian covers shipping sign-off that week.\"\"\""
+  },
+  {
+   "id": "c45",
+   "half": "tune",
+   "note": "ux-ab02",
+   "name": "cnc 2 spindle bearing",
+   "class": "Maintenance Issue",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Maintenance",
+   "key": "1",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1"
+   ],
+   "note_text": "Title: \"cnc 2 spindle bearing\"\n\"\"\"The CNC 2 warm-up problem is a worn spindle bearing, not the warm-up routine. Diep heard it grinding at low RPM. Replacement bearing ordered from the machine builder, about 10 days out; run CNC 2 at reduced speed until then.\"\"\""
+  },
+  {
+   "id": "c46",
+   "half": "tune",
+   "note": "ux-ab02",
+   "name": "Replacement bearing",
+   "class": "Material",
+   "label": "not in source",
+   "oracle": null,
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-2"
+   ],
+   "note_text": "Title: \"cnc 2 spindle bearing\"\n\"\"\"The CNC 2 warm-up problem is a worn spindle bearing, not the warm-up routine. Diep heard it grinding at low RPM. Replacement bearing ordered from the machine builder, about 10 days out; run CNC 2 at reduced speed until then.\"\"\""
+  },
+  {
+   "id": "c47",
+   "half": "tune",
+   "note": "ux-ac13",
+   "name": "Brightline titanium bar",
+   "class": "Material",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Material",
+   "key": "TI-BAR-1",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"rack c split\"\n\"\"\"Rack C is now two racks, C1 for titanium and C2 for aluminum. The Brightline titanium bar is in C1.\"\"\""
+  },
+  {
+   "id": "c48",
+   "half": "tune",
+   "note": "ux-ac13",
+   "name": "C1",
+   "class": "Equipment",
+   "label": "not in source",
+   "oracle": null,
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"rack c split\"\n\"\"\"Rack C is now two racks, C1 for titanium and C2 for aluminum. The Brightline titanium bar is in C1.\"\"\""
+  },
+  {
+   "id": "c49",
+   "half": "tune",
+   "note": "ux-ac13",
+   "name": "C2",
+   "class": "Equipment",
+   "label": "not in source",
+   "oracle": null,
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"rack c split\"\n\"\"\"Rack C is now two racks, C1 for titanium and C2 for aluminum. The Brightline titanium bar is in C1.\"\"\""
+  },
+  {
+   "id": "c50",
+   "half": "held out",
+   "note": "ux-ad03",
+   "name": "Tomas Reyes",
+   "class": "Employee",
+   "label": "row",
+   "oracle": "people",
+   "table": "dbo_Employee",
+   "key": "REYT",
+   "class_oracle": "people",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"tomas first week\"\n\"\"\"Tomas Reyes finished his first week on CNC 3. Diep says he can run setups on his own from next Monday.\"\"\""
+  },
+  {
+   "id": "c51",
+   "half": "held out",
+   "note": "ux-ae15",
+   "name": "the new coolant",
+   "class": "Material",
+   "label": "not in source",
+   "oracle": null,
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-2"
+   ],
+   "note_text": "Title: \"coolant dosing\"\n\"\"\"With the new coolant the dosing changes to 6 percent instead of 5.\"\"\""
+  },
+  {
+   "id": "c52",
+   "half": "held out",
+   "note": "ux-ag03",
+   "name": "3260410",
+   "class": "Job",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Job",
+   "key": "3260410",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"exatron reorder\"\n\"\"\"Exatron sent a new order for 500 floaters, job 3260410.\"\"\""
+  },
+  {
+   "id": "c53",
+   "half": "tune",
+   "note": "ux-ai04",
+   "name": "Brightline",
+   "class": "Customer",
+   "label": "row",
+   "oracle": "trade",
+   "table": "dbo_Customer",
+   "key": "BRIGHTLINE",
+   "class_oracle": "trade",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"brightline price hold\"\n\"\"\"Brightline agreed to hold the current unit price through Q2 if we deliver the blanks by March.\"\"\""
+  },
+  {
+   "id": "c54",
+   "half": "tune",
+   "note": "ux-ai04",
+   "name": "brightline price hold",
+   "class": "commitment",
+   "label": "graph only",
+   "oracle": null,
+   "class_oracle": null,
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1"
+   ],
+   "note_text": "Title: \"brightline price hold\"\n\"\"\"Brightline agreed to hold the current unit price through Q2 if we deliver the blanks by March.\"\"\""
+  },
+  {
+   "id": "c55",
+   "half": "tune",
+   "note": "ux-aj02",
+   "name": "the floater",
+   "class": "Job",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Job",
+   "key": "3260357",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-2"
+   ],
+   "note_text": "Title: \"floater due date moved\"\n\"\"\"Exatron moved the floater due date to December 12 and will take partial shipments.\"\"\""
+  },
+  {
+   "id": "c56",
+   "half": "held out",
+   "note": "ux-aj09",
+   "name": "forklift tire leak",
+   "class": "Maintenance Issue",
+   "label": "not in source",
+   "oracle": null,
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1"
+   ],
+   "note_text": "Title: \"forklift tire leak\"\n\"\"\"The forklift has a slow leak in the front left tire.\"\"\""
+  },
+  {
+   "id": "c57",
+   "half": "held out",
+   "note": "ux-aj09",
+   "name": "slow leak in the front left tire",
+   "class": "Maintenance Issue",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Maintenance",
+   "key": "9",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-2"
+   ],
+   "note_text": "Title: \"forklift tire leak\"\n\"\"\"The forklift has a slow leak in the front left tire.\"\"\""
+  },
+  {
+   "id": "c58",
+   "half": "held out",
+   "note": "ux-ak03",
+   "name": "Exatron floaters",
+   "class": "Material",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Material",
+   "key": "EPP-D98-2-B",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-2"
+   ],
+   "note_text": "Title: \"first floaters shipped\"\n\"\"\"Shipped the first 250 Exatron floaters this afternoon.\"\"\""
+  },
+  {
+   "id": "c59",
+   "half": "held out",
+   "note": "ux-al04",
+   "name": "3260455",
+   "class": "Job",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Job",
+   "key": "3260455",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"brightline po received\"\n\"\"\"Brightline's PO came in for 2,000 blanks at the 41 price, job 3260455.\"\"\""
+  },
+  {
+   "id": "c60",
+   "half": "tune",
+   "note": "ux-am02",
+   "name": "Brightline blanks",
+   "class": "Material",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Material",
+   "key": "BL-BLANK-100",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"brightline margin\"\n\"\"\"Brightline blanks run at about a 22 percent margin at 41 a piece.\"\"\""
+  },
+  {
+   "id": "c61",
+   "half": "held out",
+   "note": "ux-am06",
+   "name": "Andre",
+   "class": "Employee",
+   "label": "not in source",
+   "oracle": null,
+   "class_oracle": "people",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"andre let go\"\n\"\"\"Andre from Staffmark didn't work out; we're ending his assignment Friday.\"\"\""
+  },
+  {
+   "id": "c62",
+   "half": "held out",
+   "note": "ux-am06",
+   "name": "Staffmark",
+   "class": "Vendor",
+   "label": "row",
+   "oracle": "trade",
+   "table": "dbo_Vendor",
+   "key": "STAFFMRK",
+   "class_oracle": "trade",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Master Fluid",
+     "Blaser",
+     "Hangsterfer's"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"andre let go\"\n\"\"\"Andre from Staffmark didn't work out; we're ending his assignment Friday.\"\"\""
+  },
+  {
+   "id": "c63",
+   "half": "tune",
+   "note": "ux-am10",
+   "name": "Blaser",
+   "class": "Vendor",
+   "label": "row",
+   "oracle": "trade",
+   "table": "dbo_Vendor",
+   "key": "BLASER",
+   "class_oracle": "trade",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Hangsterfer's"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"coolant quotes in\"\n\"\"\"Two coolant quotes came in: Master Fluid and Blaser, both cheaper than Hangsterfer's.\"\"\""
+  },
+  {
+   "id": "c64",
+   "half": "tune",
+   "note": "ux-am10",
+   "name": "Hangsterfer's",
+   "class": "Vendor",
+   "label": "row",
+   "oracle": "trade",
+   "table": "dbo_Vendor",
+   "key": "HANGSTER",
+   "class_oracle": "trade",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"coolant quotes in\"\n\"\"\"Two coolant quotes came in: Master Fluid and Blaser, both cheaper than Hangsterfer's.\"\"\""
+  },
+  {
+   "id": "c65",
+   "half": "tune",
+   "note": "ux-am10",
+   "name": "Master Fluid",
+   "class": "Vendor",
+   "label": "row",
+   "oracle": "trade",
+   "table": "dbo_Vendor",
+   "key": "MASTERFL",
+   "class_oracle": "trade",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Blaser",
+     "Hangsterfer's"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"coolant quotes in\"\n\"\"\"Two coolant quotes came in: Master Fluid and Blaser, both cheaper than Hangsterfer's.\"\"\""
+  },
+  {
+   "id": "c66",
+   "half": "held out",
+   "note": "ux-am12",
+   "name": "tomas injury",
+   "class": "event",
+   "label": "graph only",
+   "oracle": null,
+   "class_oracle": null,
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-2"
+   ],
+   "note_text": "Title: \"tomas injury\"\n\"\"\"Tomas strained his back lifting a bundle; he's on light duty for two weeks.\"\"\""
+  },
+  {
+   "id": "c67",
+   "half": "tune",
+   "note": "ux-am15",
+   "name": "deburr bench",
+   "class": "Work Center",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Work_Center",
+   "key": "DEBURR",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1"
+   ],
+   "note_text": "Title: \"light duty tomas\"\n\"\"\"Tomas is on the deburr bench this week instead of the saw.\"\"\""
+  },
+  {
+   "id": "c68",
+   "half": "tune",
+   "note": "ux-am15",
+   "name": "the deburr bench",
+   "class": "Work Center",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Work_Center",
+   "key": "DEBURR",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-2"
+   ],
+   "note_text": "Title: \"light duty tomas\"\n\"\"\"Tomas is on the deburr bench this week instead of the saw.\"\"\""
+  },
+  {
+   "id": "c69",
+   "half": "tune",
+   "note": "ux-am15",
+   "name": "the saw",
+   "class": "Work Center",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Work_Center",
+   "key": "SAW",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-2"
+   ],
+   "note_text": "Title: \"light duty tomas\"\n\"\"\"Tomas is on the deburr bench this week instead of the saw.\"\"\""
+  },
+  {
+   "id": "c70",
+   "half": "tune",
+   "note": "ux-an15",
+   "name": "Kayla",
+   "class": "Employee",
+   "label": "not in source",
+   "oracle": null,
+   "class_oracle": "people",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"kayla forklift\"\n\"\"\"Kayla wants to get her forklift certification.\"\"\""
+  },
+  {
+   "id": "c71",
+   "half": "tune",
+   "note": "ux-aq07",
+   "name": "Hyd-Mech",
+   "class": "Work Center",
+   "label": "row",
+   "oracle": "production",
+   "table": "dbo_Work_Center",
+   "key": "SAW",
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1"
+   ],
+   "note_text": "Title: \"saw blades ordered\"\n\"\"\"Ordered three saw blades for the Hyd-Mech.\"\"\""
+  },
+  {
+   "id": "c72",
+   "half": "tune",
+   "note": "ux-aq12",
+   "name": "Corvane Medical",
+   "class": "Customer",
+   "label": "not in source",
+   "oracle": null,
+   "class_oracle": "trade",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1"
+   ],
+   "note_text": "Title: \"new customer meeting\"\n\"\"\"We're meeting Corvane Medical about a possible order next week.\"\"\""
+  },
+  {
+   "id": "c73",
+   "half": "tune",
+   "note": "ux-aq12",
+   "name": "Corvane Medical",
+   "class": "Organization",
+   "label": "graph only",
+   "oracle": null,
+   "class_oracle": null,
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-2"
+   ],
+   "note_text": "Title: \"new customer meeting\"\n\"\"\"We're meeting Corvane Medical about a possible order next week.\"\"\""
+  },
+  {
+   "id": "c74",
+   "half": "held out",
+   "note": "ux-ar02",
+   "name": "Corvane Medical",
+   "class": "Customer",
+   "label": "not in source",
+   "oracle": null,
+   "class_oracle": "trade",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-2"
+   ],
+   "note_text": "Title: \"corvane wants samples\"\n\"\"\"Corvane Medical wants 20 sample parts before they place an order.\"\"\""
+  },
+  {
+   "id": "c75",
+   "half": "tune",
+   "note": "ux-as08",
+   "name": "the time clock",
+   "class": "Equipment",
+   "label": "not in source",
+   "oracle": null,
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-2"
+   ],
+   "note_text": "Title: \"holiday schedule posted\"\n\"\"\"The holiday schedule is posted next to the time clock.\"\"\""
+  },
+  {
+   "id": "c76",
+   "half": "held out",
+   "note": "ux-at03",
+   "name": "break room coffee maker",
+   "class": "Equipment",
+   "label": "not in source",
+   "oracle": null,
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "3260356",
+     "inspect-",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-1",
+    "B-2"
+   ],
+   "note_text": "Title: \"coffee maker broken\"\n\"\"\"The break room coffee maker quit again.\"\"\""
+  },
+  {
+   "id": "c77",
+   "half": "held out",
+   "note": "ux-au13",
+   "name": "The new mats",
+   "class": "Equipment",
+   "label": "not in source",
+   "oracle": null,
+   "class_oracle": "production",
+   "related": {
+    "production": [
+     "CNC 3",
+     "CNC 5",
+     "Hyd-Mech blade",
+     "inspect",
+     "3260356",
+     "EPP-D98-1-A",
+     "EPP-D98-2-B",
+     "3260372",
+     "3260357",
+     "FINAL INSP",
+     "old pin gauge set",
+     "CNC 1"
+    ],
+    "people": [
+     "Alexander",
+     "Lucas",
+     "Karl",
+     "John F.",
+     "Diep",
+     "Marisol Vega",
+     "Brian",
+     "Tomas Reyes"
+    ],
+    "trade": [
+     "Exatron",
+     "Aetrium",
+     "BSE",
+     "Cohu",
+     "John Henry Foster",
+     "Toro",
+     "PO 4471",
+     "HILL",
+     "Brightline",
+     "Staffmark",
+     "Master Fluid",
+     "Blaser"
+    ]
+   },
+   "runs": [
+    "B-2"
+   ],
+   "note_text": "Title: \"mats helping\"\n\"\"\"The new mats at CNC 3 are a big help.\"\"\""
+  }
+ ]
+}

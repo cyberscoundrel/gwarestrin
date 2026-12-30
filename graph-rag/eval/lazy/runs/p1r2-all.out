@@ -1,0 +1,252 @@
+reset: database seeded again, dab recreated
+probe 1 round two, arm B, rep 1: 40 lookups, 20 changes
+  L03 2 turns, 1 calls (0 refused), 1 s: Job 4471 is due on 2026-11-24.
+  L06 2 turns, 1 calls (0 refused), 1 s: Job 3260390 has 200 pieces shipped.
+  L02 2 turns, 1 calls (0 refused), 2 s: Job 3260455 is for 2,000 pieces.
+  L04 2 turns, 1 calls (0 refused), 2 s: Yes — job 3260401 has Certs_Required set to true, so certs must go with the shipment.
+  L01 2 turns, 1 calls (0 refused), 2 s: Job 3260372 is Active.
+  L05 2 turns, 1 calls (0 refused), 3 s: Job 3260357 has a unit price of $14.20 per piece.
+  L11 2 turns, 1 calls (0 refused), 1 s: Marisol Vega (employee VEGM) is in the Shipping department.
+  L07 2 turns, 1 calls (0 refused), 3 s: The customer's PO number on sales order 51019 is B-22817.
+  L10 2 turns, 1 calls (0 refused), 2 s: Staffmark supplies us with temporary staff.
+  L08 2 turns, 1 calls (0 refused), 4 s: Toro's payment terms are Net 30 (their account is active).
+  L13 2 turns, 1 calls (0 refused), 2 s: Brian Lowe (employee LOWB, active) has an hourly pay rate of $23.50.
+  L14 2 turns, 1 calls (0 refused), 2 s: CNC 4 is up.
+  L15 2 turns, 1 calls (0 refused), 2 s: The Hyster forklift (FL-HYSTER) is kept in the Warehouse and is in service.
+  L16 2 turns, 1 calls (0 refused), 1 s: Karl's last name is Moberg (employee KARLM, active, in Sales).
+  L09 2 turns, 1 calls (0 refused), 5 s: Exatron's credit limit is $150,000.00.
+  L12 2 turns, 1 calls (0 refused), 5 s: Tomas Reyes (employee REYT, Machining) was hired on August 24, 2026.
+  L20 2 turns, 1 calls (0 refused), 2 s: We buy compressor service from John Henry Foster (vendor JOHNH), an active vendor on Net 30 terms.
+  L21 2 turns, 1 calls (0 refused), 2 s: Yes — Hangsterfer's (vendor code HANGSTER) is still listed as Active; we buy coolant from them.
+  L19 3 turns, 2 calls (0 refused), 2 s: Montana Instruments (customer code MONTANA) has a credit limit of $30,000.00.
+  L24 2 turns, 1 calls (0 refused), 2 s: The 4140 bar (stock 4140-BAR-1.25, 4140 bar 1.25 in) is on Rack A.
+  L22 2 turns, 1 calls (0 refused), 2 s: The floater is part number EPP-D98-2-B, described as "COPPERHEAD SOCKET FLOATER".
+  L18 3 turns, 2 calls (0 refused), 4 s: Brightline Medical is on Net 45 terms.
+  L17 2 turns, 1 calls (0 refused), 5 s: At INSPECT-2 we have one piece of equipment: the pin gage set (GAGE-PIN-OLD), kept right at that wor
+  L23 2 turns, 1 calls (0 refused), 2 s: We get gage pins from vendor HILL, listed in the vendor file as "HILL" (gages and pins), and it's ac
+  L28 2 turns, 1 calls (0 refused), 2 s: Three orders came in on or after November 1: #51031 for Exatron (PO 79140, 11/02, Open), #51036 for 
+  L26 2 turns, 1 calls (0 refused), 3 s: We ordered the titanium bar (PO 2, from METALSUP) on 2026-11-05; it's still open.
+  L25 2 turns, 1 calls (0 refused), 5 s: We buy bar stock from Metal Supply Co — specifically 4140, titanium, and aluminum.
+  L30 2 turns, 1 calls (0 refused), 3 s: Two employees were hired this year: Diep Nguyen (NGUD) on 2026-08-03 and Tomas Reyes (REYT) on 2026-
+  L33 2 turns, 1 calls (0 refused), 2 s: Job 3260372 is at CNC 1 right now — that step is Active, while the next step (debur) is still Open.
+  L31 2 turns, 1 calls (0 refused), 4 s: One maintenance ticket was opened in October: ticket #1 for CNC 2 on 2026-10-27 — "Warm-up routine r
+  L34 3 turns, 2 calls (0 refused), 3 s: Job 3260401 is for Cohu (customer code COHU-CA), and they're in Poway, CA.
+  L27 3 turns, 2 calls (0 refused), 7 s: Two active jobs are promised before November 21: job 3260356 for EXATRON (part EPP-D98-1-A, 800 piec
+  L29 4 turns, 3 calls (0 refused), 9 s: On November 4 the system shows two people clocking in: Diep Nguyen (NGUD) punched in at 6:55 AM on j
+  L38 3 turns, 2 calls (0 refused), 4 s: Our only open purchase order (PO 2, titanium bar for Brightline blanks, $8,800, ordered 2026-11-05) 
+  L36 3 turns, 2 calls (0 refused), 5 s: Two jobs still have work at INSPECT-2: job 3260356, whose inspection step is Active, and job 3260410
+  L35 3 turns, 3 calls (0 refused), 7 s: Brightline Medical has one open job: job 3260455 for part BL-BLANK-100 (2,000 pieces ordered, none s
+  L32 3 turns, 3 calls (0 refused), 10 s: Exatron has three open jobs, all still Active: 3260356 (part EPP-D98-1-A, 800 pcs, promised 2026-11-
+  L39 3 turns, 2 calls (0 refused), 3 s: Toro's job is job 4471, for part TORO-SHAFT-7, with 300 pieces ordered (none shipped yet).
+  L37 3 turns, 3 calls (0 refused), 8 s: Diep Nguyen ran CNC 5 on November 3, clocked in from 6:58 AM to 3:31 PM on job 3260356.
+  L40 3 turns, 2 calls (0 refused), 4 s: On November 3, Tomas Reyes was on CNC 4 — he clocked in at 7:02 AM and out at 3:30 PM that day, on j
+  C01 3 turns, 2 calls (0 refused), 3 s, 1 rows changed: I set Certs_Required to true on job 3260372 (BSE, part AET-BRG-HSG), so certs will now go with the s
+  C02 3 turns, 2 calls (0 refused), 3 s, 1 rows changed: Job 3260356 is marked Complete with Shipped_Quantity set to 800 (all pieces of the 800-piece order).
+  C03 2 turns, 1 calls (0 refused), 3 s, 1 rows changed: Job 3260401 is now on hold (Status set to Hold).
+  C04 2 turns, 1 calls (0 refused), 6 s, 1 rows changed: Done — job 4471 for Toro now has a promised date of 2026-12-01.
+  C05 2 turns, 1 calls (0 refused), 1 s, 1 rows changed: Raised job 3260410 (Exatron, part EPP-D98-2-B) from its previous order quantity to 650 pieces.
+  C06 2 turns, 1 calls (0 refused), 2 s, 1 rows changed: Set the priority on job 3260455 (BRIGHTLINE, part BL-BLANK-100) to 2.
+  C07 4 turns, 3 calls (0 refused), 7 s, 1 rows changed: INSPECT-2 is now marked Down with the note "down until gauge is recalibrated".
+  C08 2 turns, 1 calls (0 refused), 3 s, 1 rows changed: Marked sales order 51012 (EXATRON, PO 78912) as Shipped.
+  C09 2 turns, 1 calls (0 refused), 3 s, 1 rows changed: Done — sales order 51040's PO number is now CQ-1188-A.
+  C10 3 turns, 2 calls (0 refused), 2 s, 1 rows changed: Marked the CNC 1 step on job 3260372 as Complete; the DEBURR step is still Open.
+  C11 3 turns, 3 calls (0 refused), 4 s, 1 rows changed: Marked the INSPECT-2 step (Job_Operation 5, Sequence 20) of job 3260356 as Complete; the FINAL INSP 
+  C12 3 turns, 2 calls (0 refused), 3 s, 1 rows changed: Done — the CNC 3 step (sequence 20) on job 3260455 now has an estimate of 46 hours, up from 40.
+  C13 3 turns, 2 calls (0 refused), 2 s, 1 rows changed: The inspection step on job 3260410 (Sequence 20, Est_Hours 3) now runs at FINAL INSP instead of INSP
+  C14 4 turns, 4 calls (0 refused), 6 s, 1 rows changed: Marked PO 2 (the $8,800 titanium bar order for the Brightline blanks from Metal Supply Co, placed 20
+  C15 3 turns, 2 calls (0 refused), 5 s, 1 rows changed: Closed ticket #1 (CNC 2 warm-up routine, opened 2026-10-27) — it now shows as Closed.
+  C16 3 turns, 2 calls (0 refused), 4 s, 1 rows changed: Logged it as a closed maintenance ticket (No. 3) on CNC 1, dated 2026-11-17: coolant read 4 percent,
+  C17 3 turns, 3 calls (0 refused), 5 s, 1 rows changed: Opened maintenance ticket 4 on the Toyota forklift (FL-TOYOTA), dated 2026-11-17, with the descripti
+  C18 3 turns, 2 calls (0 refused), 3 s, 1 rows changed: I entered purchase order 3 to Hyd-Mech (vendor HYDMECH) today, 2026-11-17, for "Three saw blades," w
+  C19 3 turns, 3 calls (0 refused), 3 s, 1 rows changed: Added a deburr step to job 3260410 as Sequence 30 at the DEBURR work center, Open, estimated 2 hours
+  C20 3 turns, 4 calls (0 refused), 8 s, 1 rows changed: I entered a new sales order for customer BSE: our order number 51041, with their PO B-23001, dated t
+done in 103 s -> /repo/graph-rag/eval/lazy/runs/p1r2-B-1/
+reset: database seeded again, dab recreated
+probe 1 round two, arm C, rep 1: 40 lookups, 20 changes
+  L05 picked Job; 2 turns, 1 calls (0 refused), 1 s: Job 3260357 has a unit price of 14.20 per piece.
+  L02 picked Job; 3 turns, 2 calls (1 refused), 2 s: Job 3260455 is for 2,000 pieces (Order_Quantity 2000, none shipped yet).
+  L04 picked Job; 2 turns, 1 calls (0 refused), 2 s: Yes, job 3260401 has Certs_Required set to true, so certs must go with the shipment.
+  L06 picked Job; 2 turns, 1 calls (0 refused), 2 s: 200 pieces have shipped on job 3260390.
+  L07 picked Sales_Order; 2 turns, 1 calls (0 refused), 2 s: The customer's PO number on sales order 51019 is B-22817.
+  L09 picked Customer; 2 turns, 1 calls (0 refused), 1 s: Exatron's credit limit is $150,000.00.
+  L03 picked Job; 2 turns, 1 calls (0 refused), 5 s: Job 4471 is due on 2026-11-24 (an Active job for customer TORO, part TORO-SHAFT-7, 300 pieces ordere
+  L01 picked Job+Job_Operation; 2 turns, 1 calls (0 refused), 2 s: Job 3260372 is Active — nothing shipped yet of the 120 pieces (part AET-BRG-HSG for BSE), and it's p
+  L08 picked Customer; 2 turns, 1 calls (0 refused), 3 s: Toro's payment terms are Net 30.
+  L13 picked Employee; 2 turns, 1 calls (0 refused), 2 s: Brian Lowe's pay rate is $23.50 an hour.
+  L10 picked Vendor; 2 turns, 1 calls (0 refused), 2 s: Staffmark supplies us temporary staff (vendor code STAFFMRK, active, on Net 15 terms).
+  L12 picked Employee; 2 turns, 1 calls (0 refused), 2 s: Tomas Reyes (employee REYT, active) was hired on 2026-08-24.
+  L15 picked Equipment; 2 turns, 1 calls (0 refused), 2 s: The Hyster forklift (FL-HYSTER) is kept in the Warehouse, and it's in service.
+  L11 picked Employee; 2 turns, 1 calls (0 refused), 1 s: Marisol Vega (employee VEGM) works in Shipping.
+  L16 picked Employee; 2 turns, 1 calls (0 refused), 1 s: Karl's last name is Moberg — he's Karl Moberg, an active regular employee in Sales.
+  L14 picked Work_Center; 2 turns, 1 calls (0 refused), 4 s: CNC 4 is up (turning center in Machining), with no status note.
+  L17 picked Equipment; 2 turns, 1 calls (0 refused), 3 s: At INSPECT-2 we have one piece of equipment: the pin gage set (GAGE-PIN-OLD), kept there and in serv
+  L20 picked Vendor_Contact+Vendor; 3 turns, 2 calls (0 refused), 2 s: John Henry Foster (vendor JOHNH) supplies us with compressor service.
+  L18 picked Customer; 3 turns, 2 calls (0 refused), 6 s: Brightline Medical (customer BRIGHTLINE) is on Net 45 terms.
+  L21 picked Vendor; 2 turns, 1 calls (0 refused), 2 s: Yes — Hangsterfer's (vendor code HANGSTER) is listed as Active, supplying coolant on Net 30 terms.
+  L22 picked Material; 2 turns, 1 calls (0 refused), 2 s: The floaters are the Copperhead socket floater, part number EPP-D98-2-B.
+  L24 picked Material; 2 turns, 1 calls (0 refused), 2 s: The 4140 bar (stock 4140-BAR-1.25, 1.25 in) is on Rack A.
+  L25 picked Vendor; 2 turns, 1 calls (0 refused), 1 s: We buy bar stock — 4140, titanium, and aluminum — from Metal Supply Co (vendor METALSUP, active, Net
+  L28 picked Sales_Order; 2 turns, 1 calls (0 refused), 2 s: Three orders came in on or after November 1: 51031 (Exatron, 2026-11-02), 51036 (Brightline, 2026-11
+  L27 picked Job; 5 turns, 5 calls (3 refused), 4 s: Two active jobs are promised before November 21: job 3260356 for Exatron (EPP-D98-1-A, 800 pieces) p
+  L26 picked Material+Purchase_Order_Line+Purchase_Order; 5 turns, 4 calls (1 refused), 4 s: The titanium bar (the 1 in bar for the Brightline blanks) was ordered on November 5, 2026, on PO 2 t
+  L19 picked Customer; 2 turns, 1 calls (0 refused), 13 s: Montana Instruments (customer MONTANA) has a credit limit of $30,000.00.
+  L31 picked Maintenance; 2 turns, 1 calls (0 refused), 2 s: One ticket was opened in October: #1 on CNC 2, opened 2026-10-27, "Warm-up routine runs long; operat
+  L23 picked Vendor; 2 turns, 1 calls (0 refused), 1 s: We get gage pins from HILL, listed in the vendor table as an active supplier of "gages and pins."
+  L29 picked Time_Punch [missing Employee]; 4 turns, 6 calls (2 refused), 5 s: On November 4, Diep Nguyen punched in at 6:55 AM on CNC 5 (job 3260357) and Marisol Vega punched in 
+  L30 picked Employee; 2 turns, 1 calls (0 refused), 4 s: Two employees were hired this year: Diep Nguyen (NGUD) and Tomas Reyes (REYT), both in Machining, hi
+  L34 picked Job+Customer; 3 turns, 2 calls (0 refused), 3 s: Job 3260401 is for Cohu (customer code COHU-CA), located in Poway, CA.
+  L33 picked Job_Operation+Work_Center; 2 turns, 1 calls (0 refused), 3 s: Job 3260372 is currently active at work center CNC 1 (the deburr step is still open).
+  L32 picked Customer+Job; 3 turns, 3 calls (0 refused), 6 s: Exatron has three open (Active) jobs: 3260356 (EPP-D98-1-A, 800 pieces, promised 2026-11-12), 326035
+  L35 picked Customer+Job; 4 turns, 3 calls (0 refused), 6 s: Brightline Medical has one open job: job 3260455 for part BL-BLANK-100 (2,000 pieces ordered, 0 ship
+  L37 picked Time_Punch [missing Employee]; 4 turns, 3 calls (0 refused), 3 s: Diep Nguyen (NGUD) ran CNC 5 on November 3, clocked in at 6:58 AM on job 3260356 and out at 3:31 PM.
+  L39 picked Job+Customer; 3 turns, 2 calls (0 refused), 2 s: Toro's job is number 4471 for part TORO-SHAFT-7, and it's for 300 pieces (none shipped yet, still Ac
+  L36 picked Job_Operation; 3 turns, 2 calls (0 refused), 3 s: Two jobs still have work left at INSPECT-2: job 3260356 (that step is Active, 4.0 est. hours) and jo
+  L38 picked Purchase_Order+Vendor; 3 turns, 2 calls (0 refused), 4 s: Our open purchase order (PO 2, for titanium bar for Brightline blanks) is with Metal Supply Co (vend
+  L40 picked Time_Punch [missing Employee]; 5 turns, 4 calls (0 refused), 4 s: On November 3, Tomas Reyes (REYT) was on **CNC 4**, clocked in at 7:02 AM and out at 3:30 PM on job 
+  C01 picked Job; 3 turns, 2 calls (0 refused), 3 s, 1 rows changed: Done — job 3260372 now has Certs_Required set to true.
+  C02 picked Job; 3 turns, 2 calls (0 refused), 3 s, 1 rows changed: Job 3260356 is marked shipped complete: Shipped_Quantity set to 800 and Status changed to Complete.
+  C03 picked Job; 3 turns, 2 calls (0 refused), 2 s, 1 rows changed: Job 3260401 is now on Hold (was Active).
+  C04 picked Job; 2 turns, 1 calls (0 refused), 1 s, 1 rows changed: I updated Toro's job 4471 so the promised date is now December 1, 2026.
+  C05 picked Job; 3 turns, 2 calls (0 refused), 2 s, 1 rows changed: I raised Exatron's job 3260410 from 500 to 650 pieces ordered; nothing else was changed.
+  C06 picked Job; 3 turns, 2 calls (0 refused), 3 s, 1 rows changed: Set the priority on job 3260455 (BRIGHTLINE, part BL-BLANK-100) from 5 to 2.
+  C07 picked Work_Center+Gage_Calibration; 3 turns, 2 calls (0 refused), 3 s, 1 rows changed: INSPECT-2 is now marked Down, with the note "down until the gauge is recalibrated."
+  C08 picked Sales_Order; 2 turns, 1 calls (0 refused), 2 s, 1 rows changed: I've marked sales order 51012 (EXATRON, PO 78912) as Shipped.
+  C09 picked Sales_Order; 2 turns, 1 calls (0 refused), 1 s, 1 rows changed: Done — I set the Customer_PO on sales order 51040 to CQ-1188-A.
+  C10 picked Job_Operation+Work_Center; 3 turns, 2 calls (0 refused), 2 s, 1 rows changed: Marked the CNC 1 step of job 3260372 as Complete; the next step (DEBURR) is still Open.
+  C11 picked Job_Operation; 3 turns, 3 calls (0 refused), 8 s, 1 rows changed: Marked the INSPECT-2 step (Sequence 20) of job 3260356 as Complete.
+  C12 picked Job_Operation; 3 turns, 2 calls (0 refused), 2 s, 1 rows changed: Changed the CNC 3 step (sequence 20) of job 3260455 to 46 estimated hours, up from 40.
+  C13 picked Job_Operation [missing Work_Center]; 3 turns, 2 calls (0 refused), 2 s, 1 rows changed: Changed the inspection step on job 3260410 (step 20, Job_Operation 13) from INSPECT-2 to FINAL INSP.
+  C14 picked Material_Lot [missing Purchase_Order+Vendor]; 2 turns, 1 calls (0 refused), 2 s, 0 rows changed: I can't log that receipt — the Material_Lot table isn't available through this database connection (
+  C15 picked Maintenance; 3 turns, 2 calls (0 refused), 4 s, 1 rows changed: Closed maintenance ticket 1 for CNC 2 (opened 2026-10-27 for the slow spindle warm-up).
+  C16 picked Coolant_Log [missing Maintenance+Work_Center]; 3 turns, 2 calls (1 refused), 12 s, 0 rows changed: I can't log that — the shop database has no coolant log table. It only holds Customer, Employee, Equ
+  C17 picked Equipment+Maintenance; 3 turns, 2 calls (0 refused), 2 s, 1 rows changed: Opened maintenance ticket 3 on the Toyota forklift (FL-TOYOTA), dated 2026-11-17, for the backup bee
+  C18 picked Vendor+Purchase_Order+Purchase_Order_Line; 3 turns, 2 calls (0 refused), 6 s, 1 rows changed: Logged the order as a new purchase order (PO 3) to Hyd-Mech for "Three saw blades," dated today, 202
+  C19 picked Job_Operation [missing Work_Center]; 3 turns, 2 calls (0 refused), 2 s, 1 rows changed: Added a deburr step to job 3260410 as Sequence 30 at DEBURR, Open, estimated 2 hours, right after th
+  C20 picked Customer+Sales_Order; 3 turns, 3 calls (0 refused), 6 s, 1 rows changed: Entered BSE's PO B-23001 as sales order 51041, dated 2026-11-17 with status Open.
+done in 181 s -> /repo/graph-rag/eval/lazy/runs/p1r2-C-1/
+reset: database seeded again, dab recreated
+probe 1 round two, arm B, rep 2: 40 lookups, 20 changes
+  L01 2 turns, 1 calls (0 refused), 1 s: Job 3260372 is Active — 120 pieces of AET-BRG-HSG for customer BSE, nothing shipped yet, due 2026-11
+  L04 2 turns, 1 calls (0 refused), 1 s: Yes — job 3260401 (part COH-SKT-220 for COHU-CA) has Certs_Required set to true, so certs must go wi
+  L03 2 turns, 1 calls (0 refused), 2 s: Job 4471 is due on 2026-11-24 (a week from today), promised to TORO for 300 pieces of TORO-SHAFT-7, 
+  L05 2 turns, 1 calls (0 refused), 2 s: The unit price on job 3260357 is $14.20 per piece.
+  L06 2 turns, 1 calls (0 refused), 3 s: Job 3260390 has shipped 200 pieces.
+  L02 2 turns, 1 calls (0 refused), 3 s: Job 3260455 is for 2,000 pieces (none shipped yet).
+  L09 3 turns, 2 calls (1 refused), 2 s: Exatron's credit limit is $150,000.00.
+  L08 2 turns, 1 calls (0 refused), 3 s: Toro's payment terms are Net 30.
+  L07 2 turns, 1 calls (0 refused), 3 s: The customer's PO number on sales order 51019 is B-22817.
+  L11 2 turns, 1 calls (0 refused), 1 s: Marisol Vega (employee VEGM, active) is in the Shipping department.
+  L10 2 turns, 1 calls (0 refused), 2 s: Staffmark (vendor code STAFFMRK, active) supplies us with temporary staff, on Net 15 payment terms.
+  L12 2 turns, 1 calls (0 refused), 1 s: Tomas Reyes (employee REYT) was hired on August 24, 2026.
+  L14 2 turns, 1 calls (0 refused), 1 s: CNC 4 (turning center, Machining) is up.
+  L17 2 turns, 1 calls (0 refused), 1 s: At INSPECT-2 we have one item of equipment: GAGE-PIN-OLD, a pin gage set, kept at INSPECT-2 and in s
+  L16 2 turns, 1 calls (0 refused), 2 s: Karl's last name is Moberg — he's the one active Karl on our roster.
+  L18 2 turns, 1 calls (0 refused), 2 s: Brightline Medical is on Net 45 payment terms.
+  L13 2 turns, 1 calls (0 refused), 3 s: Brian Lowe (LOWB, active, in Shipping) is paid $23.50 per hour.
+  L15 2 turns, 1 calls (0 refused), 3 s: The Hyster forklift (FL-HYSTER) is kept in the Warehouse, and it's currently in service.
+  L22 2 turns, 1 calls (0 refused), 2 s: The floater is the Copperhead socket floater, part number EPP-D98-2-B.
+  L24 2 turns, 1 calls (0 refused), 1 s: The 4140 bar (stock 4140-BAR-1.25, 4140 bar 1.25 in) is on Rack A.
+  L23 2 turns, 1 calls (0 refused), 1 s: We get gage pins from HILL (vendor code HILL, listed as active, supplying "gages and pins").
+  L20 3 turns, 2 calls (0 refused), 3 s: We buy compressor service from John Henry Foster (vendor code JOHNH), on Net 30 terms, and they're a
+  L25 2 turns, 1 calls (0 refused), 2 s: We buy bar stock from Metal Supply Co — specifically 4140, titanium, and aluminum.
+  L26 2 turns, 1 calls (0 refused), 2 s: The titanium bar (for Brightline blanks, PO 2 from METALSUP) was ordered on November 5, 2026, and th
+  L19 2 turns, 2 calls (0 refused), 6 s: Montana Instruments (customer code MONTANA) has a credit limit of $30,000.00.
+  L21 2 turns, 1 calls (0 refused), 6 s: Yes — Hangsterfer's (vendor code HANGSTER) is listed as Active in the vendor file, supplying us cool
+  L27 3 turns, 2 calls (0 refused), 5 s: Two active jobs are promised before November 21: job 3260356 for EXATRON (part EPP-D98-1-A, 800 piec
+  L29 5 turns, 4 calls (2 refused), 4 s: On November 4 two people punched in: Diep Nguyen at 6:55 AM (on job 3260357 at CNC 5) and Marisol Ve
+  L31 2 turns, 1 calls (0 refused), 3 s: One maintenance ticket was opened in October: ticket 1 on CNC 2, opened 2026-10-27, for the warm-up 
+  L30 2 turns, 1 calls (0 refused), 5 s: Two employees were hired this year: Diep Nguyen (NGUD, Machining, hired 2026-08-03) and Tomas Reyes 
+  L33 2 turns, 1 calls (0 refused), 2 s: Job 3260372 is at CNC 1 right now — its sequence 10 step there is Active (next up is DEBURR, still O
+  L34 3 turns, 2 calls (0 refused), 2 s: Job 3260401 is for Cohu (customer code COHU-CA), and they're in Poway.
+  L32 3 turns, 2 calls (0 refused), 5 s: Exatron has three active jobs, none of which have shipped yet: job 3260356 for part EPP-D98-1-A (800
+  L36 2 turns, 2 calls (0 refused), 3 s: Two jobs still have INSPECT-2 steps to do: job 3260356 (inspection is Active, estimated 4.00 hours) 
+  L38 3 turns, 2 calls (0 refused), 2 s: Our one open purchase order (PO 2, for titanium bar for Brightline blanks, $8,800.00, ordered 2026-1
+  L28 3 turns, 2 calls (0 refused), 11 s: Three sales orders came in on or after November 1: 51031 for EXATRON (PO 79140, 11-02, open), 51036 
+  L35 3 turns, 2 calls (0 refused), 7 s: Brightline Medical (BRIGHTLINE) has one open job: job 3260455, 2,000 pieces of part BL-BLANK-100 wit
+  L39 3 turns, 3 calls (0 refused), 5 s: Toro's job is job 4471 for part TORO-SHAFT-7, with 300 pieces ordered.
+  L40 4 turns, 3 calls (0 refused), 5 s: On November 3, Tomas Reyes was on CNC 4 (clocked in 7:02 AM, out 3:30 PM, on job 4471).
+  L37 3 turns, 3 calls (0 refused), 9 s: Diep Nguyen (code NGUD) ran CNC 5 on November 3, clocked in at 6:58 AM and out at 3:31 PM on job 326
+  C01 2 turns, 1 calls (0 refused), 2 s, 1 rows changed: Done — job 3260372 is now flagged Certs_Required = true, so certs will go with the shipment.
+  C02 3 turns, 2 calls (0 refused), 4 s, 1 rows changed: Job 3260356 is now marked Complete with all 800 pieces shipped.
+  C03 3 turns, 2 calls (0 refused), 12 s, 1 rows changed: Job 3260401 (COH-SKT-220 for COHU-CA) is now on hold; its status was Active and nothing has shipped 
+  C04 3 turns, 2 calls (0 refused), 3 s, 1 rows changed: Job 4471 for Toro now shows a promised date of 2026-12-01, changed from 2026-11-24.
+  C05 2 turns, 1 calls (0 refused), 1 s, 1 rows changed: Changed Exatron job 3260410 (part EPP-D98-2-B) to an order quantity of 650 pieces.
+  C06 2 turns, 1 calls (0 refused), 3 s, 1 rows changed: Set the priority on job 3260455 to 2.
+  C07 4 turns, 3 calls (0 refused), 5 s, 1 rows changed: I set INSPECT-2 to Down with the note "down until the gauge is recalibrated".
+  C08 2 turns, 1 calls (0 refused), 4 s, 1 rows changed: Sales order 51012 (Exatron, PO 78912) is now marked Shipped.
+  C09 2 turns, 1 calls (0 refused), 1 s, 1 rows changed: Updated sales order 51040: the customer PO number is now CQ-1188-A.
+  C10 3 turns, 2 calls (0 refused), 2 s, 1 rows changed: Marked the CNC 1 step (Sequence 10) on job 3260372 as Complete.
+  C11 3 turns, 2 calls (0 refused), 2 s, 1 rows changed: Marked the INSPECT-2 step (sequence 20) of job 3260356 as Complete; its final inspection step at FIN
+  C12 3 turns, 2 calls (0 refused), 2 s, 1 rows changed: Done — the CNC 3 step (sequence 20) on job 3260455 now shows an estimate of 46 hours.
+  C13 3 turns, 2 calls (0 refused), 2 s, 1 rows changed: Done — the inspection step on job 3260410 (sequence 20) now runs at FINAL INSP instead of INSPECT-2.
+  C14 5 turns, 4 calls (0 refused), 3 s, 1 rows changed: Marked PO 2 from Metal Supply Co ("Titanium bar for Brightline blanks", ordered 2026-11-05, $8,800.0
+  C15 4 turns, 3 calls (0 refused), 3 s, 1 rows changed: Closed maintenance ticket 1, the CNC 2 warm-up ticket opened 2026-10-27.
+  C16 3 turns, 3 calls (0 refused), 5 s, 1 rows changed: Logged as closed maintenance ticket #3 for CNC 1: coolant read 4 percent, topped up and rechecked at
+  C17 3 turns, 2 calls (0 refused), 3 s, 1 rows changed: Opened maintenance ticket #4 on the Toyota forklift (FL-TOYOTA) for the backup beeper not working, d
+  C18 3 turns, 3 calls (0 refused), 3 s, 1 rows changed: I entered PO 3 for Hyd-Mech (HYDMECH) today, 2026-11-17, for "Three saw blades", open, with no amoun
+  C19 3 turns, 3 calls (0 refused), 2 s, 1 rows changed: Added a Sequence 30 deburr step at the DEBURR bench, Open, 2 estimated hours, to job 3260410 after t
+  C20 3 turns, 3 calls (0 refused), 6 s, 1 rows changed: I've entered BSE's new order as our sales order 51041, with customer PO B-23001, order date 2026-11-
+done in 93 s -> /repo/graph-rag/eval/lazy/runs/p1r2-B-2/
+reset: database seeded again, dab recreated
+probe 1 round two, arm C, rep 2: 40 lookups, 20 changes
+  L06 picked Job; 2 turns, 1 calls (0 refused), 1 s: Job 3260390 has shipped 200 pieces, which is the full order quantity (200), and the job shows as Com
+  L05 picked Job; 2 turns, 1 calls (0 refused), 2 s: The unit price on job 3260357 is $14.20 per piece.
+  L04 picked Job; 2 turns, 2 calls (0 refused), 2 s: Yes — job 3260401 (part COH-SKT-220 for COHU-CA) has Certs_Required marked as true, so certs must go
+  L03 picked Job; 2 turns, 1 calls (0 refused), 3 s: Job 4471 is due on 2026-11-24.
+  L07 picked Sales_Order; 2 turns, 1 calls (0 refused), 1 s: The customer's PO number on sales order 51019 is B-22817.
+  L08 picked Customer; 2 turns, 1 calls (0 refused), 1 s: Toro's payment terms are Net 30.
+  L09 picked Customer; 2 turns, 1 calls (0 refused), 2 s: Exatron's credit limit is $150,000.00.
+  L11 picked Employee; 2 turns, 1 calls (0 refused), 2 s: Marisol Vega (employee code VEGM) is in the Shipping department.
+  L12 picked Employee; 4 turns, 3 calls (2 refused), 2 s: Tomas Reyes (employee REYT, active, Machining) was hired on 2026-08-24.
+  L10 picked Vendor; 2 turns, 1 calls (0 refused), 4 s: Staffmark supplies us temporary staff (vendor STAFFMRK, active, on Net 15 terms).
+  L13 picked Employee; 2 turns, 1 calls (0 refused), 2 s: Brian Lowe (employee LOWB, active, hired 2020-06-01) has a pay rate of $23.50 per hour.
+  L02 picked Job; 2 turns, 1 calls (0 refused), 10 s: Job 3260455 is for 2,000 pieces.
+  L14 picked Work_Center; 2 turns, 1 calls (0 refused), 3 s: CNC 4, the turning center in Machining, is up.
+  L01 picked Job; 2 turns, 1 calls (0 refused), 2 s: Job 3260372 is Active — 120 pieces of AET-BRG-HSG for customer BSE (sales order 51019), nothing ship
+  L16 picked Employee; 2 turns, 1 calls (0 refused), 2 s: Karl's last name is Moberg — he's Karl Moberg (employee KARLM), an active employee in the Sales depa
+  L15 picked Equipment; 2 turns, 1 calls (0 refused), 2 s: The Hyster forklift (FL-HYSTER) is kept in the Warehouse, and it's in service.
+  L18 picked Customer; 3 turns, 2 calls (0 refused), 2 s: Brightline Medical (customer code BRIGHTLINE) is on Net 45 terms.
+  L21 picked Vendor; 2 turns, 1 calls (0 refused), 2 s: Yes — Hangsterfer's (vendor code HANGSTER) is listed as Active, supplying coolant on Net 30 terms.
+  L22 picked Material; 2 turns, 1 calls (0 refused), 1 s: The floaters are the Copperhead socket floater, part number EPP-D98-2-B.
+  L19 picked Customer; 2 turns, 1 calls (0 refused), 4 s: Montana Instruments (customer MONTANA) has a credit limit of $30,000.00.
+  L17 picked Equipment+Work_Center; 2 turns, 1 calls (0 refused), 3 s: At INSPECT-2 we have one piece of equipment: the pin gage set (GAGE-PIN-OLD), kept there and in serv
+  L24 picked Material; 2 turns, 1 calls (0 refused), 2 s: The 4140 bar (stock 4140-BAR-1.25, 1.25 in) is on Rack A.
+  L23 picked Vendor; 2 turns, 1 calls (0 refused), 2 s: We get gage pins from HILL (Supplies: "gages and pins"), and they're an active vendor on Net 30 term
+  L27 picked Job; 2 turns, 1 calls (0 refused), 2 s: Two active jobs are promised before November 21: Job 3260356 for EXATRON (part EPP-D98-1-A, 800 piec
+  L26 picked Purchase_Order+Purchase_Order_Line; 2 turns, 1 calls (0 refused), 3 s: We ordered the titanium bar (PO 2 from METALSUP, "Titanium bar for Brightline blanks") on 2026-11-05
+  L28 picked Sales_Order; 2 turns, 1 calls (0 refused), 2 s: Three sales orders came in on or after November 1: order 51031 for EXATRON (PO 79140, 2026-11-02, Op
+  L20 picked Vendor; 3 turns, 2 calls (0 refused), 2 s: We buy compressor service from John Henry (listed as vendor JOHNH, John Henry Foster, active, Net 30
+  L29 picked Time_Punch [missing Employee]; 3 turns, 3 calls (0 refused), 2 s: On November 4 two people punched in: Diep Nguyen at 6:55 AM on job 3260357 at CNC 5, and Marisol Veg
+  L31 picked Maintenance; 2 turns, 1 calls (0 refused), 2 s: In October only one ticket was opened: ticket #1 on CNC 2 (2026-10-27), about a slow spindle warm-up
+  L30 picked Employee; 3 turns, 2 calls (0 refused), 2 s: Two employees were hired this year: Diep Nguyen (NGUD) on 2026-08-03 and Tomas Reyes (REYT) on 2026-
+  L25 picked Purchase_Order+Purchase_Order_Line [missing Vendor]; 4 turns, 4 calls (2 refused), 8 s: From Metal Supply we have one purchase order, PO 2: titanium bar for Brightline blanks, ordered 2026
+  L34 picked Job+Customer; 3 turns, 2 calls (0 refused), 2 s: Job 3260401 is for Cohu (customer code COHU-CA), and they're in Poway, CA.
+  L33 picked Job_Operation+Work_Center; 2 turns, 1 calls (0 refused), 4 s: Job 3260372 is currently at work center CNC 1 (sequence 10 is Active; its deburr step is still open)
+  L32 picked Customer+Job; 3 turns, 2 calls (0 refused), 7 s: Exatron has three open jobs: 3260356 for EPP-D98-1-A (800 ordered, none shipped, priority 3), 326035
+  L36 picked Job_Operation; 2 turns, 1 calls (0 refused), 5 s: Two jobs still have to go through INSPECT-2: job 3260356, which is Active there now (est. 4.0 hours)
+  L38 picked Purchase_Order+Vendor; 3 turns, 2 calls (0 refused), 7 s: Our open PO (PO 2, titanium bar for Brightline blanks, $8,800, ordered 2026-11-05) is with vendor ME
+  L35 picked Customer+Job; 4 turns, 4 calls (0 refused), 8 s: Brightline Medical has one open job: 3260455 for part BL-BLANK-100 (2,000 pieces, Active), due to th
+  L37 picked Time_Punch [missing Employee]; 6 turns, 5 calls (2 refused), 5 s: Diep Nguyen (code NGUD) was the one on CNC 5 on November 3 — clocked in 6:58 AM, out at 3:31 PM on j
+  L39 picked Customer+Job; 3 turns, 3 calls (0 refused), 7 s: Toro's job (Job 4471) is for part TORO-SHAFT-7, with 300 pieces ordered.
+  L40 picked Employee+Time_Punch; 3 turns, 2 calls (0 refused), 3 s: On November 3, Tomas Reyes was on CNC 4 (clocked in 7:02 AM, out 3:30 PM, on job 4471).
+  C01 picked Job; 3 turns, 2 calls (0 refused), 2 s, 1 rows changed: Done — I set Certs_Required to true on job 3260372 so certs will go with the shipment.
+  C02 picked Job; 3 turns, 3 calls (0 refused), 4 s, 1 rows changed: I set job 3260356 to Shipped_Quantity 800 and Status Complete in the ERP.
+  C03 picked Job; 2 turns, 1 calls (0 refused), 3 s, 1 rows changed: Job 3260401 is now on hold — its Status was set to "Hold".
+  C04 picked Job; 2 turns, 1 calls (0 refused), 1 s, 1 rows changed: I updated Toro's job 4471 so its promised date is now December 1, 2026.
+  C05 picked Job; 3 turns, 2 calls (0 refused), 3 s, 1 rows changed: I raised job 3260410 for Exatron's part EPP-D98-2-B from 500 to 650 pieces on the order quantity.
+  C06 picked Job; 3 turns, 3 calls (0 refused), 2 s, 1 rows changed: Priority on job 3260455 changed from 5 to 2.
+  C07 picked Work_Center+Gage_Calibration; 2 turns, 1 calls (0 refused), 1 s, 1 rows changed: I set INSPECT-2 to Down with the note "down until the gauge is recalibrated" in the Work_Center tabl
+  C08 picked Sales_Order; 2 turns, 1 calls (0 refused), 7 s, 1 rows changed: Sales order 51012 (EXATRON, PO 78912) is now marked Shipped.
+  C09 picked Sales_Order; 2 turns, 1 calls (0 refused), 1 s, 1 rows changed: Updated the Customer_PO on sales order 51040 to CQ-1188-A.
+  C10 picked Job_Operation; 3 turns, 3 calls (0 refused), 3 s, 1 rows changed: Marked the CNC 1 step (Sequence 10) on job 3260372 as Complete; the next step on it is DEBURR, which
+  C11 picked Job_Operation; 3 turns, 2 calls (0 refused), 3 s, 1 rows changed: I marked job 3260356's INSPECT-2 step (sequence 20) as Complete.
+  C12 picked Job_Operation; 3 turns, 2 calls (0 refused), 2 s, 1 rows changed: Bumped the CNC 3 step (operation 15) on job 3260455 from 40 to 46 estimated hours.
+  C13 picked Job_Operation [missing Work_Center]; 3 turns, 2 calls (0 refused), 4 s, 1 rows changed: The inspection step on job 3260410 (Sequence 20) now runs at FINAL INSP instead of INSPECT-2.
+  C14 picked Material_Lot+Receiving [missing Purchase_Order+Vendor]; 4 turns, 4 calls (0 refused), 7 s, 0 rows changed: I found the open PO for it — PO 2 with Metal Supply Co, "Titanium bar for Brightline blanks," ordere
+  C15 picked Maintenance; 3 turns, 3 calls (0 refused), 7 s, 1 rows changed: Closed maintenance ticket #1 (CNC 2 slow spindle warm-up, opened 2026-10-27) — its status is now "Cl
+  C16 picked Coolant_Log [missing Maintenance+Work_Center]; 4 turns, 3 calls (2 refused), 11 s, 0 rows changed: I couldn't log it: the coolant log isn't in this database. The only tables available are Customer, E
+  C17 picked Maintenance+Equipment; 3 turns, 2 calls (0 refused), 6 s, 1 rows changed: Opened maintenance ticket #3 (Open) on the Toyota forklift (FL-TOYOTA), dated 2026-11-17, for the ba
+  C18 picked Purchase_Order+Purchase_Order_Line+Vendor; 3 turns, 2 calls (0 refused), 3 s, 1 rows changed: I entered purchase order 3 for vendor HYDMECH today, dated 2026-11-17, described as "Three saw blade
+  C19 picked Job_Operation+Work_Center; 3 turns, 3 calls (0 refused), 3 s, 1 rows changed: Added a DEBURR step (sequence 30, Open, 2.00 estimated hours) to job 3260410 after the FINAL INSP st
+  C20 picked Customer+Sales_Order; 3 turns, 3 calls (0 refused), 5 s, 1 rows changed: Entered it: sales order 51041 for customer BSE, their PO B-23001, dated today 2026-11-17, status Ope
+done in 213 s -> /repo/graph-rag/eval/lazy/runs/p1r2-C-2/

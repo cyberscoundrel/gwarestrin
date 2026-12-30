@@ -1,0 +1,25 @@
+{
+  "about": "Part E, the class review over a batch. Everything here was written and committed before any measured call: the no-model rule and its numbers, which repeat counts as the after-tree, and how the trees are scored. The match between a class and a hand class is round three's tree-rules.json, unchanged.",
+  "whose_idea": "The idea under test is the coordinator's, not the user's: the signals show where the tree is wrong. A class whose instances were found in two different tables holds two kinds; classes with one instance, or sibling classes whose instances were found in the same table, are one kind cut too fine.",
+  "how_a_review_is_split_into_calls": "One call for the whole tree. A grown tree here has at most 22 classes and 93 instances, a few thousand tokens, so it fits; a merge or a move may cross from one root to another, which a call per root could not do; and one call a review keeps the repeats cheap.",
+  "what_a_reviewer_is_shown": "For each class: its name, its parent, its description, and its instances by id and names with the number of notes about each. In the signals arm, beside each instance: the oracle and table of each key a read handed back resolved, each oracle it was looked for in and not found, or that nothing was read or found. Write receipts are not shown: the brief lists the three above. In the plain arm the same text without that.",
+  "no_model_rule": {
+    "order": [
+      "1. Merge sibling classes whose found instances share one table: among the subclasses of one parent that are not fixed classes, those that have at least one found instance and whose found instances all lie in one table are grouped by that table; a group of two or more is merged into its class with the most instances (the first in tree order when equal).",
+      "2. Merge a class with one instance or none into its parent: every class that is not a fixed class, taken in tree order, as the tree stands at its turn.",
+      "3. Split a class when its instances were found in two or more tables with at least two instances in each: one new subclass for each such table, taking the instances found there; the other instances stay. A new class takes the table's name as its name (the dbo_ prefix off, underscores as spaces) and the description 'Rows of the table T.'",
+      "4. Step 1 once more."
+    ],
+    "numbers": { "fold_a_class_with_at_most_this_many_instances": 1, "split_needs_this_many_tables": 2, "split_needs_this_many_instances_in_each_table": 2 },
+    "said_beforehand": "The placeholder names are table names, and ten of the twelve table names are hand class names once the prefix is off. So this arm gets its counterparts by name for nothing. It is the part D lesson again: the baseline that reads the table."
+  },
+  "which_repeat_is_the_after_tree": "Where an arm runs twice on a graph, the first repeat is the after-tree that is printed and used in the takeaway. The second repeat is reported beside it in every table. Neither is picked for being better.",
+  "the_half_way_graph": "A graph as it stood after 34 notes: the classes admitted and the instances made in the first 34 sections, each instance under the class it had then (later moves undone), the notes about it among those 34, and only the signals dated before the first node of note 35 was made. Names added to an instance by a later note cannot be dated and stay.",
+  "scoring": {
+    "tree": "By tree-rules.json: hand classes with a counterpart among the classes that are not the six fixed ones; hand classes with two or more; classes with no counterpart, listed.",
+    "nodes_with_a_row": "The nodes that have a row, and which row, are fixed from the graph before the review, as round three's scorer labels them (resolved key, else name). After the review each is at the counterpart of its row's class, under a subclass of it, at a class above it, or at another class.",
+    "oracle_scoring_replay": "Every new node of the run, in the order scored, with the class the review left it in. Class evidence is counted as the graph stood when the node was made: other instances in the same class with a key resolved before then. If there is any, it decides, with no call. If there is none and the run stored a score for the node, the stored score decides by round two's rule (top score, 0.5, lead 0.2); that score was asked with the node's old class named. If there is neither, the node is left as the run related it, and counted. The same replay with the classes unchanged is given beside the run's own figure.",
+    "harm_check": "On the hand graphs: a hand class is lost when it had instances before and has none after, or when no class is its counterpart after.",
+    "read_by_hand": "A part made a subclass of its whole, and any merge or split that looks wrong, are read by hand after the runs and listed in the report under that heading."
+  }
+}

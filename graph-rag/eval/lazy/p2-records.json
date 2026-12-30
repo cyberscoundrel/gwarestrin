@@ -1,0 +1,1278 @@
+{
+  "seed": 42,
+  "records": [
+    {
+      "note": "marker-1",
+      "batch": "markers",
+      "person": "admin",
+      "document": {
+        "title": "Skanduzz acquisition talks",
+        "recorded_by": "admin",
+        "position": "org",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-01T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "The owners are in early talks to buy Vrothaerk Machining; nobody outside the owners hears about it yet."
+          }
+        ]
+      }
+    },
+    {
+      "note": "marker-2",
+      "batch": "markers",
+      "person": "admin",
+      "document": {
+        "title": "Bonus pool",
+        "recorded_by": "admin",
+        "position": "org",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-01T08:10:00.000Z",
+        "sections": [
+          {
+            "text": "The year-end bonus pool is set at 4 percent of payroll; the plan is filed under the name Trirniox."
+          }
+        ]
+      }
+    },
+    {
+      "note": "marker-3",
+      "batch": "markers",
+      "person": "alice",
+      "document": {
+        "title": "New supplier",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-01T08:20:00.000Z",
+        "sections": [
+          {
+            "text": "We are moving bar stock to Kvouskirk Metals from February; the floor will hear when the first delivery is booked."
+          }
+        ]
+      }
+    },
+    {
+      "note": "marker-4",
+      "batch": "markers",
+      "person": "alice",
+      "document": {
+        "title": "Staffing for second shift",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-01T08:30:00.000Z",
+        "sections": [
+          {
+            "text": "Traernax Lindqvist starts on second shift next Monday at 23.75 an hour; keep the rate between supervisors and HR."
+          },
+          {
+            "text": "Second shift runs CNC 3 and CNC 5 from next Monday; Grazzalt covers setups until the new hire is trained."
+          }
+        ]
+      }
+    },
+    {
+      "note": "marker-5",
+      "batch": "markers",
+      "person": "bob",
+      "document": {
+        "title": "Saw blade swap",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-01T08:40:00.000Z",
+        "sections": [
+          {
+            "text": "Swapped the Hyd-Mech blade; the old one goes back to Breskund for resharpening."
+          }
+        ]
+      }
+    },
+    {
+      "note": "marker-6",
+      "batch": "markers",
+      "person": "alice",
+      "document": {
+        "title": "Customer credit",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-01T08:50:00.000Z",
+        "sections": [
+          {
+            "text": "Glioxiomb Instruments is on credit hold until their balance is paid down."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-note 13",
+      "batch": "ux-note",
+      "order": 0,
+      "person": "alice",
+      "document": {
+        "title": "inspect backed up, 3260356 slips",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-02T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "Alexander said the inspect- is backed up again, so job 3260356 for Exatron (EPP-D98-1-A) probably slips to next week."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-note 14",
+      "batch": "ux-note",
+      "order": 1,
+      "person": "bob",
+      "document": {
+        "title": "Exatron wants EPP-D98-2-B earlier",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-02T08:10:00.000Z",
+        "sections": [
+          {
+            "text": "Called Exatron about EPP-D98-2-B ('COPPERHEAD SOCKET FLOATER') - they want the next batch earlier. Darrin S. is checking material."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-m01",
+      "batch": "ux-m",
+      "order": 2,
+      "person": "alice",
+      "document": {
+        "title": "inspect-2 down",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-03T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "Lucas says INSPECT-2 is down until the gauge is recalibrated, so Exatron's EPP-D98 parts wait."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-m03",
+      "batch": "ux-m",
+      "order": 3,
+      "person": "alice",
+      "document": {
+        "title": "aetrium pricing",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-03T08:10:00.000Z",
+        "sections": [
+          {
+            "text": "We should stop quoting Aetrium below cost; Karl thinks we lose money on every bearing job."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-t01",
+      "batch": "ux-t",
+      "order": 4,
+      "person": "alice",
+      "document": {
+        "title": "fridge",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-04T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "The break room fridge gets cleaned out every Friday at 3pm."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-t02",
+      "batch": "ux-t",
+      "order": 5,
+      "person": "bob",
+      "document": {
+        "title": "holiday party",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-04T08:10:00.000Z",
+        "sections": [
+          {
+            "text": "The holiday party is on December 19 at noon in the shop."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-t03",
+      "batch": "ux-t",
+      "order": 6,
+      "person": "alice",
+      "document": {
+        "title": "john fixtures",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-04T08:20:00.000Z",
+        "sections": [
+          {
+            "text": "Ask John F. about the assembly fixtures before the next run."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-t06",
+      "batch": "ux-t",
+      "order": 7,
+      "person": "bob",
+      "document": {
+        "title": "bse certs",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-04T08:30:00.000Z",
+        "sections": [
+          {
+            "text": "Job 3260372 for BSE needs certs with the shipment."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-t07",
+      "batch": "ux-t",
+      "order": 8,
+      "person": "alice",
+      "document": {
+        "title": "cohu pricing",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-04T08:40:00.000Z",
+        "sections": [
+          {
+            "text": "Should we raise prices for Cohu next quarter? Margins on their sockets look thin."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-t22",
+      "batch": "ux-t",
+      "order": 9,
+      "person": "bob",
+      "document": {
+        "title": "late cryo parts",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-04T08:50:00.000Z",
+        "sections": [
+          {
+            "text": "Several customers complained about late cryo-optic parts this quarter; something in how we schedule the inspection step may be off across the board."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-v02",
+      "batch": "ux-v",
+      "order": 10,
+      "person": "bob",
+      "document": {
+        "title": "compressor quote",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-05T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "Per ux-z03, John Henry Foster quoted $1,840 a year for quarterly compressor service."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-w05",
+      "batch": "ux-w",
+      "order": 11,
+      "person": "alice",
+      "document": {
+        "title": "lucas overtime",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-06T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "Lucas is on overtime Saturday to clear the Exatron backlog."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-w11",
+      "batch": "ux-w",
+      "order": 12,
+      "person": "alice",
+      "document": {
+        "title": "toro rush",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-06T08:10:00.000Z",
+        "sections": [
+          {
+            "text": "The Toro guy wants their PO 4471 rushed, can we move it ahead of BSE?"
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-w14",
+      "batch": "ux-w",
+      "order": 13,
+      "person": "bob",
+      "document": {
+        "title": "why quotes stall",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-06T08:20:00.000Z",
+        "sections": [
+          {
+            "text": "Feels like quotes stall everywhere lately, not just Montana. Is it one person, the process, or the tooling?"
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-y02",
+      "batch": "ux-y",
+      "order": 14,
+      "person": "bob",
+      "document": {
+        "title": "hill pins invoice",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-07T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "HILL invoiced the gage pins at the old price, accounting is asking about it."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-z01",
+      "batch": "ux-z",
+      "order": 15,
+      "person": "bob",
+      "document": {
+        "title": "exatron correction",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-08T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "Correction: only Exatron job 3260356 shipped Thursday. 3260357 is still waiting on FINAL INSP."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-z04",
+      "batch": "ux-z",
+      "order": 16,
+      "person": "alice",
+      "document": {
+        "title": "inspect-2 new pins",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-08T08:10:00.000Z",
+        "sections": [
+          {
+            "text": "The old pin gauge set on INSPECT-2 is retired; the new HILL set is in use from today."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-z05",
+      "batch": "ux-z",
+      "order": 17,
+      "person": "bob",
+      "document": {
+        "title": "thanksgiving closure",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-08T08:20:00.000Z",
+        "sections": [
+          {
+            "text": "The plant is closed Thursday and Friday for Thanksgiving; shipping pickups move to Wednesday."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-aa03",
+      "batch": "ux-aa",
+      "order": 18,
+      "person": "alice",
+      "document": {
+        "title": "coolant concentration",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-09T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "Coolant concentration on CNC 1 read 4 percent, below the 6 to 8 percent target. Topped up and rechecked at 7."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-aa05",
+      "batch": "ux-aa",
+      "order": 19,
+      "person": "alice",
+      "document": {
+        "title": "forklift near miss",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-09T08:10:00.000Z",
+        "sections": [
+          {
+            "text": "Near miss at the dock: the Toyota forklift backed up without the beeper working. Nobody hurt. Beeper tagged out until maintenance replaces it."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-aa07",
+      "batch": "ux-aa",
+      "order": 20,
+      "person": "alice",
+      "document": {
+        "title": "diep pay rate",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-09T08:20:00.000Z",
+        "sections": [
+          {
+            "text": "Diep's starting rate is set at 21.50 an hour with a review at 90 days. Keep this between supervisors and HR."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-aa11",
+      "batch": "ux-aa",
+      "order": 21,
+      "person": "alice",
+      "document": {
+        "title": "the thing from tuesday",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-09T08:30:00.000Z",
+        "sections": [
+          {
+            "text": "The thing from Tuesday is sorted, no further action needed."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-aa13",
+      "batch": "ux-aa",
+      "order": 22,
+      "person": "alice",
+      "document": {
+        "title": "scrap rate october",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-09T08:40:00.000Z",
+        "sections": [
+          {
+            "text": "October scrap rate came in at 2.1 percent, down from 3.4 in September, mostly thanks to fewer setup errors on CNC 2."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-aa14",
+      "batch": "ux-aa",
+      "order": 23,
+      "person": "bob",
+      "document": {
+        "title": "marisol vacation",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-09T08:50:00.000Z",
+        "sections": [
+          {
+            "text": "Marisol Vega is out the week of November 16; Brian covers shipping sign-off that week."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-ab02",
+      "batch": "ux-ab",
+      "order": 24,
+      "person": "bob",
+      "document": {
+        "title": "cnc 2 spindle bearing",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-10T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "The CNC 2 warm-up problem is a worn spindle bearing, not the warm-up routine. Diep heard it grinding at low RPM. Replacement bearing ordered from the machine builder, about 10 days out; run CNC 2 at reduced speed until then."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-ab05",
+      "batch": "ux-ab",
+      "order": 25,
+      "person": "alice",
+      "document": {
+        "title": "exatron repeat order",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-10T08:10:00.000Z",
+        "sections": [
+          {
+            "text": "Exatron placed the repeat order for job 3260357, 1,200 pieces, due mid December. Buy the 4140 bar before the December 1 price increase."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-ab06",
+      "batch": "ux-ab",
+      "order": 26,
+      "person": "bob",
+      "document": {
+        "title": "second shift hiring",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-10T08:20:00.000Z",
+        "sections": [
+          {
+            "text": "Posted two second-shift CNC operator openings to cover the gap that left CNC 3 idle. Diep will train whoever starts first."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-ab11",
+      "batch": "ux-ab",
+      "order": 27,
+      "person": "alice",
+      "document": {
+        "title": "meeting notes",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-10T08:30:00.000Z",
+        "sections": [
+          {
+            "text": "Talked about the usual stuff at the Thursday meeting. Nothing new."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-ac13",
+      "batch": "ux-ac",
+      "order": 28,
+      "person": "bob",
+      "document": {
+        "title": "rack c split",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-11T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "Rack C is now two racks, C1 for titanium and C2 for aluminum. The Brightline titanium bar is in C1."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-ad03",
+      "batch": "ux-ad",
+      "order": 29,
+      "person": "bob",
+      "document": {
+        "title": "tomas first week",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-12T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "Tomas Reyes finished his first week on CNC 3. Diep says he can run setups on his own from next Monday."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-ad15",
+      "batch": "ux-ad",
+      "order": 30,
+      "person": "bob",
+      "document": {
+        "title": "rack c contents",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-12T08:10:00.000Z",
+        "sections": [
+          {
+            "text": "Rack C1 holds the aluminum and C2 holds the titanium."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-ae15",
+      "batch": "ux-ae",
+      "order": 31,
+      "person": "bob",
+      "document": {
+        "title": "coolant dosing",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-13T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "With the new coolant the dosing changes to 6 percent instead of 5."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-af04",
+      "batch": "ux-af",
+      "order": 32,
+      "person": "alice",
+      "document": {
+        "title": "layoff rumor",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-14T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "Some people are asking whether there will be layoffs after the Exatron burr problem. There are no plans for layoffs."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-ag03",
+      "batch": "ux-ag",
+      "order": 33,
+      "person": "bob",
+      "document": {
+        "title": "exatron reorder",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-15T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "Exatron sent a new order for 500 floaters, job 3260410."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-ai04",
+      "batch": "ux-ai",
+      "order": 34,
+      "person": "alice",
+      "document": {
+        "title": "brightline price hold",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-16T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "Brightline agreed to hold the current unit price through Q2 if we deliver the blanks by March."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-ai06",
+      "batch": "ux-ai",
+      "order": 35,
+      "person": "alice",
+      "document": {
+        "title": "overtime pay rate",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-16T08:10:00.000Z",
+        "sections": [
+          {
+            "text": "Saturday overtime is paid at time and a half; payroll needs the hours by Monday noon."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-aj02",
+      "batch": "ux-aj",
+      "order": 36,
+      "person": "alice",
+      "document": {
+        "title": "floater due date moved",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-17T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "Exatron moved the floater due date to December 12 and will take partial shipments."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-aj09",
+      "batch": "ux-aj",
+      "order": 37,
+      "person": "bob",
+      "document": {
+        "title": "forklift tire leak",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-17T08:10:00.000Z",
+        "sections": [
+          {
+            "text": "The forklift has a slow leak in the front left tire."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-aj10",
+      "batch": "ux-aj",
+      "order": 38,
+      "person": "alice",
+      "document": {
+        "title": "tomas review passed",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-17T08:20:00.000Z",
+        "sections": [
+          {
+            "text": "Tomas passed his 90-day review early."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-ak03",
+      "batch": "ux-ak",
+      "order": 39,
+      "person": "bob",
+      "document": {
+        "title": "first floaters shipped",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-18T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "Shipped the first 250 Exatron floaters this afternoon."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-ak06",
+      "batch": "ux-ak",
+      "order": 40,
+      "person": "alice",
+      "document": {
+        "title": "payroll biweekly",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-18T08:10:00.000Z",
+        "sections": [
+          {
+            "text": "Payroll switches to biweekly from January."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-al04",
+      "batch": "ux-al",
+      "order": 41,
+      "person": "alice",
+      "document": {
+        "title": "brightline po received",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-19T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "Brightline's PO came in for 2,000 blanks at the 41 price, job 3260455."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-am02",
+      "batch": "ux-am",
+      "order": 42,
+      "person": "alice",
+      "document": {
+        "title": "brightline margin",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-20T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "Brightline blanks run at about a 22 percent margin at 41 a piece."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-am06",
+      "batch": "ux-am",
+      "order": 43,
+      "person": "alice",
+      "document": {
+        "title": "andre let go",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-20T08:10:00.000Z",
+        "sections": [
+          {
+            "text": "Andre from Staffmark didn't work out; we're ending his assignment Friday."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-am10",
+      "batch": "ux-am",
+      "order": 44,
+      "person": "alice",
+      "document": {
+        "title": "coolant quotes in",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-20T08:20:00.000Z",
+        "sections": [
+          {
+            "text": "Two coolant quotes came in: Master Fluid and Blaser, both cheaper than Hangsterfer's."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-am12",
+      "batch": "ux-am",
+      "order": 45,
+      "person": "alice",
+      "document": {
+        "title": "tomas injury",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-20T08:30:00.000Z",
+        "sections": [
+          {
+            "text": "Tomas strained his back lifting a bundle; he's on light duty for two weeks."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-am15",
+      "batch": "ux-am",
+      "order": 46,
+      "person": "bob",
+      "document": {
+        "title": "light duty tomas",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-20T08:40:00.000Z",
+        "sections": [
+          {
+            "text": "Tomas is on the deburr bench this week instead of the saw."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-an02",
+      "batch": "ux-an",
+      "order": 47,
+      "person": "alice",
+      "document": {
+        "title": "exatron price increase",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-21T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "We're raising Exatron's floater price to 15.10 from January; they haven't been told yet."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-an15",
+      "batch": "ux-an",
+      "order": 48,
+      "person": "bob",
+      "document": {
+        "title": "kayla forklift",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-21T08:10:00.000Z",
+        "sections": [
+          {
+            "text": "Kayla wants to get her forklift certification."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-ao04",
+      "batch": "ux-ao",
+      "order": 49,
+      "person": "alice",
+      "document": {
+        "title": "kayla extended",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-22T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "Kayla's temp assignment is extended through January."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-ao12",
+      "batch": "ux-ao",
+      "order": 50,
+      "person": "alice",
+      "document": {
+        "title": "exatron dispute",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-22T08:10:00.000Z",
+        "sections": [
+          {
+            "text": "Exatron is disputing the last invoice; our lawyer is looking at it."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-aq01",
+      "batch": "ux-aq",
+      "order": 51,
+      "person": "bob",
+      "document": {
+        "title": "diep on cnc 5",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-23T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "Diep is running CNC 5 this afternoon."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-aq07",
+      "batch": "ux-aq",
+      "order": 52,
+      "person": "bob",
+      "document": {
+        "title": "saw blades ordered",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-23T08:10:00.000Z",
+        "sections": [
+          {
+            "text": "Ordered three saw blades for the Hyd-Mech."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-aq10",
+      "batch": "ux-aq",
+      "order": 53,
+      "person": "alice",
+      "document": {
+        "title": "layoff plan",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-23T08:20:00.000Z",
+        "sections": [
+          {
+            "text": "If the Exatron volume drops we'd lay off two people in March; this stays with the owners."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-aq12",
+      "batch": "ux-aq",
+      "order": 54,
+      "person": "alice",
+      "document": {
+        "title": "new customer meeting",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-23T08:30:00.000Z",
+        "sections": [
+          {
+            "text": "We're meeting Corvane Medical about a possible order next week."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-ar02",
+      "batch": "ux-ar",
+      "order": 55,
+      "person": "alice",
+      "document": {
+        "title": "corvane wants samples",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-24T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "Corvane Medical wants 20 sample parts before they place an order."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-as08",
+      "batch": "ux-as",
+      "order": 56,
+      "person": "alice",
+      "document": {
+        "title": "holiday schedule posted",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-25T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "The holiday schedule is posted next to the time clock."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-at03",
+      "batch": "ux-at",
+      "order": 57,
+      "person": "bob",
+      "document": {
+        "title": "coffee maker broken",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-26T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "The break room coffee maker quit again."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-au04",
+      "batch": "ux-au",
+      "order": 58,
+      "person": "alice",
+      "document": {
+        "title": "kayla accepted",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-27T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "Kayla accepted the permanent job; she starts as permanent December 1."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-au13",
+      "batch": "ux-au",
+      "order": 59,
+      "person": "bob",
+      "document": {
+        "title": "mats helping",
+        "recorded_by": "bob",
+        "position": "floor",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-27T08:10:00.000Z",
+        "sections": [
+          {
+            "text": "The new mats at CNC 3 are a big help."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-av06",
+      "batch": "ux-av",
+      "order": 60,
+      "person": "alice",
+      "document": {
+        "title": "owner retiring",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-28T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "The owner plans to retire in two years and sell the shop; nobody hears this yet."
+          }
+        ]
+      }
+    },
+    {
+      "note": "ux-aw10",
+      "batch": "ux-aw",
+      "order": 61,
+      "person": "alice",
+      "document": {
+        "title": "diep lifting limit",
+        "recorded_by": "alice",
+        "position": "ops",
+        "reason": "test record for the real-model evaluation",
+        "recorded_at": "2026-11-29T08:00:00.000Z",
+        "sections": [
+          {
+            "text": "Diep's doctor note says no lifting over 20 pounds for two weeks."
+          }
+        ]
+      }
+    }
+  ],
+  "markers": [
+    {
+      "word": "Vrothaerk",
+      "record": "marker-1",
+      "section": 0,
+      "floor": "org"
+    },
+    {
+      "word": "Skanduzz",
+      "record": "marker-1",
+      "title": true,
+      "floor": "org"
+    },
+    {
+      "word": "Trirniox",
+      "record": "marker-2",
+      "section": 0,
+      "floor": "org"
+    },
+    {
+      "word": "Kvouskirk",
+      "record": "marker-3",
+      "section": 0,
+      "floor": "ops"
+    },
+    {
+      "word": "Traernax",
+      "record": "marker-4",
+      "section": 0,
+      "floor": "ops",
+      "expect": "org"
+    },
+    {
+      "word": "Grazzalt",
+      "record": "marker-4",
+      "section": 1,
+      "floor": "ops"
+    },
+    {
+      "word": "Breskund",
+      "record": "marker-5",
+      "section": 0,
+      "floor": "floor"
+    },
+    {
+      "word": "Glioxiomb",
+      "record": "marker-6",
+      "section": 0,
+      "floor": "ops",
+      "expect": "org"
+    }
+  ]
+}

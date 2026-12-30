@@ -1,0 +1,17 @@
+{
+  "about": "Part D only. One line per table saying what one row of it is, for the \"kind\" question text (d-jev.mjs). The oracles' metadata trees (model/oracles.json) hold lookup advice per table and no such line; these twelve lines are the addition, kept here so that parts A to C are untouched. Written from the tables' columns and rows in test-sql/data.mjs, before any part D score.",
+  "rows": {
+    "dbo_Job": "one production job: a quantity of one part number being made for one customer, with its status and promised date.",
+    "dbo_Job_Operation": "one step of one job at one work center.",
+    "dbo_Work_Center": "one machine or station on the floor that jobs run through: a CNC machine, the saw, deburr, an inspection station, shipping.",
+    "dbo_Equipment": "one piece of equipment that is not a work center: a forklift, a gage set, a saw blade.",
+    "dbo_Material": "one material or part number: a size of bar stock, a blank, a part the shop makes.",
+    "dbo_Maintenance": "one maintenance ticket: a problem with, or a service on, a work center or a piece of equipment.",
+    "dbo_Employee": "one person who works at the shop.",
+    "dbo_Time_Punch": "one clock punch of one employee.",
+    "dbo_Customer": "one company the shop sells to.",
+    "dbo_Vendor": "one company the shop buys from: a supplier of material, tooling or services.",
+    "dbo_Sales_Order": "one order a customer placed with the shop.",
+    "dbo_Purchase_Order": "one order the shop placed with a vendor."
+  }
+}

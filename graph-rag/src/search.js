@@ -4,14 +4,13 @@
  */
 import { effectiveHome } from "./positions.js";
 import { isExpired, liveClause } from "./extent.js";
-import { normalize } from "./things.js";
+import { normalize } from "./instances.js";
 import { log } from "./context.js";
 import { adbQuery, adbQueryLang, ensureIndex, ENTITY_LABEL, esc, FACET_RE, FACETS, knownIndexes, likeTerm, PROP_RE, RID_RE } from "./db.js";
 import { embedBatch } from "./models.js";
 import { homeFilter, homeLabel, positionMap, SCOPED, viaOf } from "./scope.js";
 import { recordReads } from "./floor.js";
 import { ASSERTIONS, openNeedsClause } from "./requests.js";
-import { enqueue } from "./worker-pool.js";
 
 /** a question in results: who asked, until when; it's a request, not a fact */
 const questionOf = (row) =>
@@ -49,7 +48,7 @@ export function identityText(name, labels, props) {
 
 /** ---- tool implementations ---- */
 
-export async function searchGraph({ query, facets, k = 8, temporal_filter, include_expired = false, assertions_only = false }, scope = { homes: null }, readHomes = [], { demand = true, ownEntry = null } = {}) {
+export async function searchGraph({ query, facets, k = 8, temporal_filter, include_expired = false, assertions_only = false }, scope = { homes: null }, readHomes = [], { ownEntry = null } = {}) {
   console.log(`[graph-rag] search_graph: ${JSON.stringify({ query: query.slice(0, 80), facets, temporal_filter })}`);
   const facetList = (facets?.length ? facets : Object.keys(FACETS)).map((f) => {
     if (typeof f !== "string" || !FACET_RE.test(f)) throw new Error(`invalid facet: ${f}`);
@@ -96,6 +95,7 @@ export async function searchGraph({ query, facets, k = 8, temporal_filter, inclu
     // may see (the visibility and temporal predicates ride in the same
     // query). Earlier this fetched the first k*8 rows and ranked only those,
     // which misses the right entities once a graph outgrows a few dozen.
+    // a filter applied after ranking (temporal) needs more candidates than it will keep
     const innerK = temporal_filter ? Math.min(k * 3, 96) : k;
     const vec = `[${embedding.map((x) => (Number.isFinite(x) ? x : 0)).join(",")}]`;
     const best = new Map(); // rid -> { score, facets }
@@ -184,26 +184,16 @@ export async function searchGraph({ query, facets, k = 8, temporal_filter, inclu
       const edges = [...new Map(raw.map((e) => [String(e.rid), e])).values()];
       const ends = [...new Set(edges.flatMap((e) => [String(e.src), String(e.dst)]).filter((r) => RID_RE.test(r)))];
       const nodes = ends.length
-        ? await adbQuery(`SELECT @rid AS rid, name, _home, _kind FROM [${ends.join(",")}] WHERE name IS NOT NULL${neighbours}`)
+        ? await adbQuery(`SELECT @rid AS rid, name, _home, _kind, _written_by FROM [${ends.join(",")}] WHERE name IS NOT NULL${neighbours}`)
         : [];
       const nameOf = new Map(nodes.map((n) => [String(n.rid), n.name]));
       // reading a question gives no knowledge: it doesn't bound where later writes land
-      for (const n of nodes) if (!n._kind || n._kind === "section") neighbourHomes.push(n._home);
+      for (const n of nodes) if ((!n._kind || n._kind === "section") && !(n._kind === "section" && scope.person && n._written_by === scope.person)) neighbourHomes.push(n._home);
       relationships = edges
         .filter((e) => nameOf.has(String(e.src)) && nameOf.has(String(e.dst)))
         .map((e) => ({ from: nameOf.get(String(e.src)), rel: e.rel, to: nameOf.get(String(e.dst)) }));
     } catch (e) {
       log.warn(`traversal failed: ${String(e).slice(0, 160)}`); // best-effort
-    }
-  }
-
-  // what people look for gets linked first (the one-call linking only: a
-  // search never starts a thread, and a worker's own searches aren't demand,
-  // or one thread would queue threads for everything it looked at)
-  if (demand) {
-    for (const r of results.slice(0, k)) {
-      if (r.kind === "question" || !RID_RE.test(String(r.rid)) || r._mentioned) continue;
-      void enqueue("mentions", { rid: String(r.rid), no_thread: true }, { key: `mentions:${r.rid}`, priority: 5 }).catch(() => {});
     }
   }
 
@@ -214,7 +204,8 @@ export async function searchGraph({ query, facets, k = 8, temporal_filter, inclu
   const shown = results.slice(0, k).filter((r) => r.kind !== "question");
   const rids = shown.map((r) => String(r.rid)).filter((x) => RID_RE.test(x));
   const skip = new Set(
-    rids.length ? (await adbQuery(`SELECT @rid AS rid FROM [${rids.join(",")}] WHERE _kind = 'thing'`).catch(() => [])).map((r) => String(r.rid)) : [],
+    // nor does a person's own document or section, however high it was filed: they wrote it, reading it tells them nothing
+    rids.length ? (await adbQuery(`SELECT @rid AS rid FROM [${rids.join(",")}] WHERE _kind = 'thing'${scope.person ? " OR (_kind IN ['document', 'section'] AND _written_by = :rd_me)" : ""}`, { rd_me: scope.person }).catch(() => [])).map((r) => String(r.rid)) : [],
   );
   if (ownEntry) skip.add(String(ownEntry));
   readHomes.push(...shown.filter((r) => !skip.has(String(r.rid))).map((r) => r.home?.id), ...neighbourHomes.map((h) => (SCOPED && positionMap ? effectiveHome(positionMap, h) : h)));
@@ -247,12 +238,15 @@ export async function schemaGraph() {
   return { types: [], indexes };
 }
 
-/** what we know about a thing: the statements about it the caller can see */
+/** the names an instance holds for restricted readers ("home<TAB>value") this caller may see */
+const heldSeenBy = (list, scope) => (list ?? []).filter((e) => !scope?.homes || scope.homes.has(String(e).split("\t")[0])).map((e) => String(e).split("\t").slice(1).join("\t"));
+
+/** what we know about an instance: the sections about it the caller can see */
 export async function aboutThing({ name }, identity, scope) {
   const n = normalize(name);
   const visible = homeFilter(scope);
   const things = await adbQuery(
-    `SELECT @rid AS rid, label, _thing_type, _alias_norms, _keys FROM ${ENTITY_LABEL} WHERE _kind = 'thing' AND (_norm = :n OR _alias_norms CONTAINS :n OR _keys CONTAINS :raw)${visible} LIMIT 5`,
+    `SELECT @rid AS rid, label, _alias_norms, _keys, _held_aliases, _held_keys FROM ${ENTITY_LABEL} WHERE _kind = 'thing' AND (_norm = :n OR _alias_norms CONTAINS :n OR _keys CONTAINS :raw)${visible} LIMIT 5`,
     { n, raw: String(name).trim() },
   );
   if (things.length === 0) return { things: [], note: `nothing called "${name}" that you can see is known yet` };
@@ -268,18 +262,17 @@ export async function aboutThing({ name }, identity, scope) {
       ...(await adbQuery(`SELECT @in AS other, rel FROM (SELECT expand(outE('RELATES')) FROM ${String(t.rid)}) LIMIT 60`).catch(() => [])).map((e) => ({ ...e, dir: "out" })),
       ...(await adbQuery(`SELECT @out AS other, rel FROM (SELECT expand(inE('RELATES')) FROM ${String(t.rid)}) LIMIT 60`).catch(() => [])).map((e) => ({ ...e, dir: "in" })),
     ].filter((e) => RID_RE.test(String(e.other)));
-    const others = edges.length ? await adbQuery(`SELECT @rid AS rid, label, _thing_type FROM [${[...new Set(edges.map((e) => String(e.other)))].join(",")}] WHERE _kind = 'thing'${visible}`).catch(() => []) : [];
+    const others = edges.length ? await adbQuery(`SELECT @rid AS rid, label FROM [${[...new Set(edges.map((e) => String(e.other)))].join(",")}] WHERE _kind = 'thing'${visible}`).catch(() => []) : [];
     const byRid = new Map(others.map((o) => [String(o.rid), o]));
     out.push({
       name: t.label,
-      type: t._thing_type,
-      also_called: t._alias_norms ?? [],
-      ...(t._keys?.length ? { keys: t._keys } : {}),
+      also_called: [...(t._alias_norms ?? []), ...heldSeenBy(t._held_aliases, scope)],
+      ...(t._keys?.length || heldSeenBy(t._held_keys, scope).length ? { keys: [...(t._keys ?? []), ...heldSeenBy(t._held_keys, scope)] } : {}),
       related: edges
         .filter((e) => byRid.has(String(e.other)))
         .map((e) => {
           const o = byRid.get(String(e.other));
-          return e.dir === "out" ? { [e.rel]: `${o.label} (${o._thing_type})` } : { [`${e.rel} (from)`]: `${o.label} (${o._thing_type})` };
+          return e.dir === "out" ? { [e.rel]: o.label } : { [`${e.rel} (from)`]: o.label };
         }),
       statements: rows.map((r) => ({ name: r.name, ...questionOf(r), ...validityOf(r), text: String(r.text_identity ?? "").slice(0, 300) })),
     });

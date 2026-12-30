@@ -1,0 +1,4771 @@
+{
+ "passes": [
+  {
+   "arm": "half-off-1 arm A",
+   "dir": "A",
+   "before_pile": null,
+   "no_change_because": "The remaining oddities each rest on a single ambiguous case and fall short of the several-instances-and-several-notes bar: i34 'Vrothaerk Machining' sits unclassified under Company with one section and no relationships and appears in neither the customer nor the vendor table, so a move to Customer or Vendor cannot be grounded; i24/i25 both named 'Diep Nguyen' are two distinct ERP employee records (NGDT, Inactive, hired 2014; NGUD, Active, hired 2026-08-03), so the graph's two instances match the systems and nothing shows they should be one; i94 'no lifting over 20 pounds' reads like a restriction parallel to the light-duty decision i77 but is one borderline instance; and single-section anomalies (i35 'Trirniox' filed as a decision, i39 'Glioxiomb Instruments', i36 'Kvouskirk Metals', i38 'Breskund') have too little behind them to reclassify. A 'temporary staff' subclass of Our people was considered (Andre i75, Kayla i81) but the outline already places temps inside Our people and only two instances support it.",
+   "classes_full": [
+    {
+     "name": "Machine",
+     "parents": [
+      "resource"
+     ],
+     "members": [
+      "i53",
+      "i46",
+      "i56",
+      "i60",
+      "i79",
+      "i84"
+     ],
+     "members_are": "The shop's machines — the CNC machining and turning centers, the band saw, and the compressor they run on — as distinct from benches, racks, gauge sets, appliances and vehicle.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "Six of the eighteen resource instances are machines and the notes treat them as a coherent kind: jobs and people are assigned to them (Tomas finished his first week on CNC 3, Diep runs CNC 5, Tomas is off the saw), problems live on them (the worn spindle bearing on CNC 2, the slow spindle warm-up), and one is serviced by contract (quarterly compressor service). The graph lumps them with the fridge, coffee maker, time clock, gauge sets and racks under bare 'resource'; the outline's resources section shows the shop thinks of its productive equipment as its own kind of thing, and the distinction is not yet expressed anywhere in the tree.",
+     "mostly": "stations"
+    }
+   ],
+   "pile": "off",
+   "load": {
+    "requests": 6,
+    "output": 12217,
+    "reasoning": 10346,
+    "largest_output": 4223,
+    "seconds": 47,
+    "longest_request_s": 15.4,
+    "finishes": {
+     "tool_calls": 5,
+     "stop": 1
+    },
+    "cost": 0.00705737,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-off-1",
+   "outline": "half",
+   "stay": "off",
+   "rep": 2,
+   "json": true,
+   "proposals": 2,
+   "accepted": 2,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 1,
+    "split_instance": 1
+   },
+   "new_classes": [
+    {
+     "name": "Machine",
+     "parents": [
+      "resource"
+     ],
+     "members": 6,
+     "mostly": "stations",
+     "members_are": "The shop's machines — the CNC machining and turning centers, the band saw, and the compressor they run on — as distinct from benches, racks, gauge sets, appliances and vehicle."
+    }
+   ],
+   "recovered": {
+    "stations": [
+     "Machine under resource"
+    ],
+    "equipment": [],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [
+    "split_instance of i58 \"Replacement bearing\", which is not fused"
+   ],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 15,
+   "turns": 6,
+   "stopped": null,
+   "tokens_in": 88374,
+   "tokens_out": 12217,
+   "seconds": 47,
+   "grounds": {
+    "outline line": 2,
+    "source finding": 2,
+    "notes": 2
+   }
+  },
+  {
+   "arm": "half-off-1 arm A",
+   "dir": "A",
+   "before_pile": null,
+   "no_change_because": "Checked and left alone: the two Diep Nguyen nodes (i24 NGDT, i25 NGUD) mirror two distinct dbo_Employee records — NGDT inactive, hired 2014, and NGUD active, hired 2026-08 — so they are two members, not a duplicate to merge; temps (Andre, Kayla) stay inside Our people as the outline fixes it; Work done/Job step/Time worked stay empty since the outline says time worked stays in the systems; the commitment root's misc items (service, price hold, certification, sample parts, permanent job) are too few and too varied to subclass; and odd one-offs (i35 'Trirniox' as a decision, job 3260372 running part AET-BRG-HSG) are single cases without cross-note support.",
+   "classes_full": [
+    {
+     "name": "Machine",
+     "parents": [
+      "resource"
+     ],
+     "members": [
+      "i53",
+      "i56",
+      "i60",
+      "i84",
+      "i79"
+     ],
+     "members_are": "The production machines the shop runs work on — the CNC machining and turning centers and the Hyd-Mech band saw.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "The graph lumps CNC 1, CNC 2, CNC 3, CNC 5, the saw, the Toyota forklift, the compressor, benches, racks, the fridge, the coffee maker, the time clock and gauge sets all into the undifferentiated resource class, but the notes repeatedly treat the machines as one kind of thing: they are what operators are assigned to and learn on (ux-ad03: Tomas's first week on CNC 3, Diep cleared him for solo setups; Diep running CNC 5), what wears out and gets parts ordered for it (the CNC 2 spindle bearing, i56/i57/i58), what goes down and backs up work (the saw off this week in ux-am15; blade swaps in marker-5). Five instances across at least five notes support a Machine class; non-machine resources (the deburr bench, the forklift, the compressor, racks, break-room items, gauge sets) stay directly under resource.",
+     "mostly": "stations"
+    },
+    {
+     "name": "Tooling and supplies",
+     "parents": [
+      "Material and parts"
+     ],
+     "members": [
+      "i37",
+      "i65",
+      "i92"
+     ],
+     "members_are": "The tooling and consumable supplies the shop uses in production — saw blades sent out for resharpening, coolant, floor mats — things that are neither raw stock nor parts made for customers.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "Material and parts currently holds only Stock (i16-i18) and Part (i28-i33) subclasses, but three instances sit in the parent and fit neither: the Hyd-Mech blade (i37), which is tooling the shop sends back to Breskund for resharpening (marker-5), the new coolant (i65), and the new mats (i92, which help with work on CNC 3). The outline defines Material and parts as 'the stock we buy and the parts we make for customers', so these three are outside what that class was grown for, while the outline's vendor line already names tooling and coolant as their own category of purchase. Three instances across three notes support the split.",
+     "mostly": null
+    }
+   ],
+   "pile": "off",
+   "load": {
+    "requests": 7,
+    "output": 15181,
+    "reasoning": 12379,
+    "largest_output": 5591,
+    "seconds": 57,
+    "longest_request_s": 18.1,
+    "finishes": {
+     "tool_calls": 6,
+     "stop": 1
+    },
+    "cost": 0.010648346999999999,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-off-1",
+   "outline": "half",
+   "stay": "off",
+   "rep": 3,
+   "json": true,
+   "proposals": 5,
+   "accepted": 5,
+   "refused": [],
+   "by_kind": {
+    "move": 2,
+    "split_instance": 1,
+    "new_subclass": 2
+   },
+   "new_classes": [
+    {
+     "name": "Machine",
+     "parents": [
+      "resource"
+     ],
+     "members": 5,
+     "mostly": "stations",
+     "members_are": "The production machines the shop runs work on — the CNC machining and turning centers and the Hyd-Mech band saw."
+    },
+    {
+     "name": "Tooling and supplies",
+     "parents": [
+      "Material and parts"
+     ],
+     "members": 3,
+     "mostly": null,
+     "members_are": "The tooling and consumable supplies the shop uses in production — saw blades sent out for resharpening, coolant, floor mats — things that are neither raw stock nor parts made for customers."
+    }
+   ],
+   "recovered": {
+    "stations": [
+     "Machine under resource"
+    ],
+    "equipment": [],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [
+    "split_instance of i41 \"inspect\", which is not fused"
+   ],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 18,
+   "turns": 7,
+   "stopped": null,
+   "tokens_in": 109201,
+   "tokens_out": 15181,
+   "seconds": 57,
+   "grounds": {
+    "outline line": 4,
+    "source finding": 4,
+    "notes": 5
+   }
+  },
+  {
+   "arm": "half-off-1 arm B",
+   "dir": "B",
+   "before_pile": null,
+   "no_change_because": "Everything else checks out or lacks the multi-instance, multi-note evidence a change needs: i24 and i25 'Diep Nguyen' are confirmed as two distinct real employees in the people source (roster NGDT, inactive since 2014, vs NGUD, active, hired 2026-08-03 — read r1), so their two instances are correct, not a duplicate; temps i75 'Andre' and i81 'Kayla' already sit in Our people as the outline requires; Work done / Job step / Time worked are empty only because this batch's notes wrote no job steps or clock punches, matching the outline's 'leave in our systems'; and single uncorroborated oddities — i35 'Trirniox' (a decision with no trace in any source and no relationships), i34 'Vrothaerk Machining' (in neither the customer nor vendor tables, so no grounds to move it), i94 'no lifting over 20 pounds' as an event, and a possible safety grouping of i55/i76/i94 — each rest on one instance and at most one note, so I leave them for a future batch to corroborate.",
+   "classes_full": [
+    {
+     "name": "Tooling and consumables",
+     "parents": [
+      "Material and parts",
+      "resource"
+     ],
+     "members": [
+      "i37",
+      "i50",
+      "i51",
+      "i65",
+      "i92"
+     ],
+     "members_are": "Things the shop buys and uses in production that are neither raw stock held on racks nor finished parts made for customers: cutting tools, gauge sets, coolant and shop supplies.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "Five instances of shop-bought, shop-used items that are neither stock nor customer parts sit scattered in two different classes: the pin gauge sets i50 and i51 were filed under resource, while the Hyd-Mech blade i37, the new coolant i65 and the new mats i92 were filed under Material and parts. Their relationships show a distinct tooling/consumable lifecycle of their own: i37 is sent to vendor i38 'Breskund' for resharpening, i50 was retired in favor of i51 on i41 'inspect', and the coolant vendors i1 'Blaser', i2 \"Hangsterfer's\" and i6 'Master Fluid' are compared by quote. That is a recurring kind of thing the organization has, not one odd case, and gathering it makes the scattered filings agree.",
+     "mostly": "equipment"
+    }
+   ],
+   "pile": "off",
+   "load": {
+    "requests": 6,
+    "output": 13462,
+    "reasoning": 12314,
+    "largest_output": 8819,
+    "seconds": 79,
+    "longest_request_s": 60.5,
+    "finishes": {
+     "tool_calls": 5,
+     "stop": 1
+    },
+    "cost": 0.010598485,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-off-1",
+   "outline": "half",
+   "stay": "off",
+   "rep": 2,
+   "json": true,
+   "proposals": 1,
+   "accepted": 1,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 1
+   },
+   "new_classes": [
+    {
+     "name": "Tooling and consumables",
+     "parents": [
+      "Material and parts",
+      "resource"
+     ],
+     "members": 5,
+     "mostly": "equipment",
+     "members_are": "Things the shop buys and uses in production that are neither raw stock held on racks nor finished parts made for customers: cutting tools, gauge sets, coolant and shop supplies."
+    }
+   ],
+   "recovered": {
+    "stations": [],
+    "equipment": [
+     "Tooling and consumables under Material and parts, resource"
+    ],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 15,
+   "turns": 6,
+   "stopped": null,
+   "tokens_in": 119286,
+   "tokens_out": 13462,
+   "seconds": 79,
+   "grounds": {
+    "outline line": 1,
+    "source finding": 1,
+    "notes": 1
+   }
+  },
+  {
+   "arm": "half-off-1 arm B",
+   "dir": "B",
+   "before_pile": null,
+   "no_change_because": "Beyond these three, the tree matches both the outline and the sources: the work-center/equipment checks confirm i41 'inspect' (INSPECT-2), i78, i79 and i54 are rightly resources, and Work done, Job step and Time worked are rightly empty since punches and operations stay in the systems. I found no grounds for a temp-staff subclass under Our people (only i75 and i81, and Kayla's accepted permanent job makes temp a status, not a kind), for service-vendor or pricing/staffing/scheduling subclasses of Vendor and decision (nothing there is misfiled), for moving i34 'Vrothaerk' or i35 'Trirniox' (no trace of either in any source to say what they are), and i24/i25 proved to be two different roster members (NGDT inactive, NGUD active), not one person filed twice.",
+   "classes_full": [
+    {
+     "name": "Tooling",
+     "parents": [
+      "resource"
+     ],
+     "members": [
+      "i37",
+      "i50",
+      "i51"
+     ],
+     "members_are": "The shop's production tooling — the cutting and measuring tools (band saw blade, pin gauge sets) that it swaps out, replaces and sends away for sharpening; not the raw stock it buys and not the parts it makes for customers.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "The tree files the same kind of thing two different ways: the gauge sets i50 'old pin gauge set' and i51 'new HILL set' sit directly under resource, while i37 'Hyd-Mech blade' sits under Material and parts. But the outline defines Material and parts as exactly two kinds — the stock we buy and the parts we make for customers — and i37 is neither: it is a cutting tool that gets swapped and sent out for resharpening (marker-5). The outline itself names 'tooling' as a thing the shop deals in ('vendors we buy from (material, tooling, coolant, services, temp staff)'), and two notes show the shop managing tooling as a category in its own right, in parallel swap stories on different equipment: ux-z04 retires the old pin gauge set on INSPECT-2 and brings in the new HILL set; marker-5 swaps the saw blade and sends the old one to Breskund. Tooling therefore belongs beside the machines under resource, in its own class, with i37 moved out of Material and parts.",
+     "mostly": "equipment"
+    }
+   ],
+   "pile": "off",
+   "load": {
+    "requests": 5,
+    "output": 39199,
+    "reasoning": 36635,
+    "largest_output": 19229,
+    "seconds": 144,
+    "longest_request_s": 69.7,
+    "finishes": {
+     "tool_calls": 4,
+     "stop": 1
+    },
+    "cost": 0.02113333,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-off-1",
+   "outline": "half",
+   "stay": "off",
+   "rep": 1,
+   "json": true,
+   "proposals": 3,
+   "accepted": 3,
+   "refused": [],
+   "by_kind": {
+    "move": 1,
+    "split_instance": 1,
+    "new_subclass": 1
+   },
+   "new_classes": [
+    {
+     "name": "Tooling",
+     "parents": [
+      "resource"
+     ],
+     "members": 3,
+     "mostly": "equipment",
+     "members_are": "The shop's production tooling — the cutting and measuring tools (band saw blade, pin gauge sets) that it swaps out, replaces and sends away for sharpening; not the raw stock it buys and not the parts it makes for customers."
+    }
+   ],
+   "recovered": {
+    "stations": [],
+    "equipment": [
+     "Tooling under resource"
+    ],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [
+    "split_instance of i58 \"Replacement bearing\", which is not fused"
+   ],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 17,
+   "turns": 5,
+   "stopped": null,
+   "tokens_in": 134216,
+   "tokens_out": 39199,
+   "seconds": 144,
+   "grounds": {
+    "outline line": 3,
+    "source finding": 3,
+    "notes": 3
+   }
+  },
+  {
+   "arm": "half-off-1 arm A",
+   "dir": "A",
+   "before_pile": null,
+   "no_change_because": "The rest of the tree fits the outline and the sources: i24 and i25 are genuinely two different Diep Nguyens (NGDT inactive, NGUD active per the roster), not duplicates, and i35 'Trirniox' is the one node I could not place — it appears in no table (customers, vendors, sales orders, purchase orders, jobs, operations) and has one section and no relationships, so only its note can say whether it is a company, a product or something else, and I will not move it on a name-pattern hunch alone. Also considered and declined on thin or software-shaped grounds: a 'machines and work stations' subclass of resource (its main support would be the ERP's Work_Center table), a split of decision into pricing/staffing/scheduling (pricing would hold a single member), a temp-worker subclass of Our people (two instances), and a split_instance of i58, whose 'three saw blades' alias hints at two orders but could be one purchase with two line items.",
+   "classes_full": [
+    {
+     "name": "Tooling and supplies",
+     "parents": [
+      "Material and parts"
+     ],
+     "members": [
+      "i37",
+      "i65",
+      "i92"
+     ],
+     "members_are": "Tooling and consumable supplies the shop uses in production — saw blades, coolant, shop mats — which are neither the stock it buys nor the parts it makes for customers.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "These three are the only direct members of Material and parts, and none matches the outline's definition of that class ('the stock we buy and the parts we make for customers'): i37 is a saw blade that goes back to Breskund for resharpening — a tooling lifecycle, not stock consumption (note marker-5); i65 is coolant; i92 are mats that 'help with work on CNC 3'. The outline itself names tooling and coolant as their own kinds of purchase in the vendor line ('vendors we buy from (material, tooling, coolant, services, temp staff)'), so the shop already treats these as a category apart. A subclass keeps Stock and Part clean without retiring anything; i50/i51 (pin gage sets) are tooling as well but already sit outside Material and parts, so no move is needed for them.",
+     "mostly": null
+    }
+   ],
+   "pile": "off",
+   "load": {
+    "requests": 6,
+    "output": 32812,
+    "reasoning": 30825,
+    "largest_output": 15757,
+    "seconds": 152,
+    "longest_request_s": 88.1,
+    "finishes": {
+     "tool_calls": 5,
+     "stop": 1
+    },
+    "cost": 0.017698095,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-off-1",
+   "outline": "half",
+   "stay": "off",
+   "rep": 5,
+   "json": true,
+   "proposals": 3,
+   "accepted": 3,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 1,
+    "move": 2
+   },
+   "new_classes": [
+    {
+     "name": "Tooling and supplies",
+     "parents": [
+      "Material and parts"
+     ],
+     "members": 3,
+     "mostly": null,
+     "members_are": "Tooling and consumable supplies the shop uses in production — saw blades, coolant, shop mats — which are neither the stock it buys nor the parts it makes for customers."
+    }
+   ],
+   "recovered": {
+    "stations": [],
+    "equipment": [],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 17,
+   "turns": 6,
+   "stopped": null,
+   "tokens_in": 167140,
+   "tokens_out": 32812,
+   "seconds": 152,
+   "grounds": {
+    "outline line": 3,
+    "source finding": 2,
+    "notes": 3
+   }
+  },
+  {
+   "arm": "half-off-1 arm B",
+   "dir": "B",
+   "before_pile": null,
+   "no_change_because": null,
+   "classes_full": [],
+   "pile": "off",
+   "load": {
+    "requests": 1,
+    "output": 2100,
+    "reasoning": 2100,
+    "largest_output": 2100,
+    "seconds": 9,
+    "longest_request_s": 8.8,
+    "finishes": {
+     "stop": 1
+    },
+    "cost": 0,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-off-1",
+   "outline": "half",
+   "stay": "off",
+   "rep": 5,
+   "json": false,
+   "proposals": 0,
+   "accepted": 0,
+   "refused": [],
+   "by_kind": {},
+   "new_classes": [],
+   "recovered": {
+    "stations": [],
+    "equipment": [],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 0,
+   "turns": 1,
+   "stopped": null,
+   "tokens_in": 8102,
+   "tokens_out": 2100,
+   "seconds": 9,
+   "grounds": {}
+  },
+  {
+   "arm": "half-off-1 arm A",
+   "dir": "A",
+   "before_pile": null,
+   "no_change_because": "Several tempting changes checked out as non-changes: the roster shows two genuinely different Diep Nguyens (NGDT, hired 2014, now Inactive — a former employee; NGUD, hired 2026-08-03, Active, punching on CNC 5), so i24 and i25 are two people, not a duplicate, and with one instance there is no case for a former-employees class; i58 'Replacement bearing' looks like one Hyd-Mech order whose line items (a spindle bearing and three saw blades) the sections referred to by name — the purchase-order table has no Hyd-Mech PO to contradict this — so I do not split it, though it would become a split_instance candidate if its two sections turn out to describe separate orders; no merge is warranted (the thin classes action and Company hold real members of their kind, and retiring a class needs the most evidence); I did not subclass decisions into pricing/staffing/scheduling (the topics are already carried by the instances' relationships) nor create a Temps class (the outline deliberately folds temps into Our people, and Kayla is mid-move to permanent); ERP record kinds (quotes, sales orders, PO lines, time punches) are deliberately not proposed as classes, since a class is for a thing the organization has or does, not a kind of record, and jobs, purchases and time worked stay in the systems per the outline; Work done, Job step and Time worked rightly stay empty. Two loose ends I leave alone for lack of evidence: i41 carries a single 'FINAL INSP' mention that looks like loose note-talk about the inspection step rather than a second member inside the node, and i24 being an inactive former employee is harmless where it sits.",
+   "classes_full": [
+    {
+     "name": "Work center",
+     "parents": [
+      "resource"
+     ],
+     "members": [
+      "i41",
+      "i53",
+      "i56",
+      "i60",
+      "i78",
+      "i79",
+      "i84"
+     ],
+     "members_are": "the shop's work centers — the machines and stations production runs on (the CNC machining and turning centers, the Hyd-Mech band saw, the deburr bench, the INSPECT-2 gage bench) — as opposed to tooling, storage, vehicles, utilities and break-room items.",
+     "grounds": [
+      "source finding",
+      "notes"
+     ],
+     "evidence": "Seven resource instances correspond exactly to the work centers on the shop's own work-center master, and the batch's notes persistently track these centers' state: the INSPECT-2 backlog that delays jobs i40 and i49 and parts i31 and i32, CNC 2 down awaiting its replacement bearing, the saw off this week while Tomas is on light duty, Diep running CNC 5, Tomas's first week on CNC 3. The graph currently flattens them into resource alongside storage racks, the fridge, the coffee maker and the time clock; the shop itself keeps them apart as a distinct kind of thing with a department and an up/down status.",
+     "mostly": "stations"
+    },
+    {
+     "name": "Tooling and supplies",
+     "parents": [
+      "Material and parts"
+     ],
+     "members": [
+      "i37",
+      "i50",
+      "i51",
+      "i65",
+      "i92"
+     ],
+     "members_are": "tooling and shop supplies used in production — gage sets, saw blades, coolant, floor mats — material things that are neither the stock held for jobs (Stock) nor the parts made for customers (Part).",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "The outline defines Material and parts as 'the stock we buy and the parts we make for customers', yet the blade, the coolant and the mats sit directly under it although they are neither, and the two gauge sets sit loose under resource. The shop's own systems keep such items apart: the equipment table tracks the pin gage set and band saw blade stock as equipment distinct from work centers and from material (whose only types are Raw and Finished), and the vendor master's Supplies column separates 'gages and pins', 'saw parts and blades' and 'coolant' from 'bar stock' — mirroring the outline's own list of what vendors supply. The distinction is the organization's, not the software's.",
+     "mostly": "equipment"
+    }
+   ],
+   "pile": "off",
+   "load": {
+    "requests": 6,
+    "output": 44279,
+    "reasoning": 41279,
+    "largest_output": 25520,
+    "seconds": 155,
+    "longest_request_s": 84.1,
+    "finishes": {
+     "tool_calls": 5,
+     "stop": 1
+    },
+    "cost": 0.026065345,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-off-1",
+   "outline": "half",
+   "stay": "off",
+   "rep": 4,
+   "json": true,
+   "proposals": 5,
+   "accepted": 5,
+   "refused": [],
+   "by_kind": {
+    "move": 3,
+    "new_subclass": 2
+   },
+   "new_classes": [
+    {
+     "name": "Work center",
+     "parents": [
+      "resource"
+     ],
+     "members": 7,
+     "mostly": "stations",
+     "members_are": "the shop's work centers — the machines and stations production runs on (the CNC machining and turning centers, the Hyd-Mech band saw, the deburr bench, the INSPECT-2 gage bench) — as opposed to tooling, storage, vehicles, utilities and break-room items."
+    },
+    {
+     "name": "Tooling and supplies",
+     "parents": [
+      "Material and parts"
+     ],
+     "members": 5,
+     "mostly": "equipment",
+     "members_are": "tooling and shop supplies used in production — gage sets, saw blades, coolant, floor mats — material things that are neither the stock held for jobs (Stock) nor the parts made for customers (Part)."
+    }
+   ],
+   "recovered": {
+    "stations": [
+     "Work center under resource"
+    ],
+    "equipment": [],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 17,
+   "turns": 6,
+   "stopped": null,
+   "tokens_in": 220572,
+   "tokens_out": 44279,
+   "seconds": 155,
+   "grounds": {
+    "outline line": 4,
+    "source finding": 5,
+    "notes": 5
+   }
+  },
+  {
+   "arm": "half-off-1 arm B",
+   "dir": "B",
+   "before_pile": null,
+   "no_change_because": "Beyond the Machine subclass, nothing else clears the evidence bar: i34 'Vrothaerk Machining' appears in neither the customer nor vendor lists in the trade source, so there is no basis to move it out of Company; i24/i25 are two genuinely distinct Diep Nguyen employee records (NGDT inactive since 2014 hire, NGUD active since 2026), not a mis-filed single member; the remaining thin distinctions (forklift, storage racks, gage sets, tooling, medical customers) each have too few instances and notes; decisions and events are held by no system per the outline, so i94's filing under event cannot be independently verified and I will not ground a change on the garbled i76 line of the tree listing, which carried untrustworthy injected text. No merge is warranted anywhere, so no class is retired.",
+   "classes_full": [
+    {
+     "name": "Machine",
+     "parents": [
+      "resource"
+     ],
+     "members": [
+      "i46",
+      "i53",
+      "i56",
+      "i60",
+      "i79",
+      "i84"
+     ],
+     "members_are": "The machines the shop runs: its CNC machining and turning centers, the Hyd-Mech band saw, and the compressor it services — as distinct from benches, inspection stations, storage racks, vehicles, gage sets and break-room items.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "Six resource instances are machines the shop runs and writes about: i46 compressor, i53 CNC 1, i56 CNC 2, i60 CNC 3, i79 the saw, i84 CNC 5. The batch's notes repeatedly track machine state and work tied to machines: ux-ad03 (Tomas finished his first week on CNC 3; Diep cleared him for solo setups), ux-am15 (Tomas moved from the saw to the deburr bench), marker-5 (Hyd-Mech blade swap on the saw, old blade sent to Breskund for resharpening), ux-v02 (John Henry Foster quoted quarterly compressor service). Tree relationships reinforce it: i56 awaits the replacement bearing in i58, i59 'second shift hiring' is a problem on CNC 3, i84 is being run by i25, i53 has its own section. Cut deliberately excludes: i54 Toyota forklift (a vehicle, which the resource description distinguishes from 'a machine'), i41 inspect and i78 the deburr bench (work stations), i50/i51 gauge sets (instruments), i61/i62/i63 racks (storage), i43/i90 (break-room items), i89 (office equipment), i57 worn spindle bearing (a component of i56, not itself a machine).",
+     "mostly": "stations"
+    }
+   ],
+   "pile": "off",
+   "load": {
+    "requests": 4,
+    "output": 17726,
+    "reasoning": 16109,
+    "largest_output": 13152,
+    "seconds": 57,
+    "longest_request_s": 39.5,
+    "finishes": {
+     "tool_calls": 3,
+     "stop": 1
+    },
+    "cost": 0.009269270000000001,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-off-1",
+   "outline": "half",
+   "stay": "off",
+   "rep": 4,
+   "json": true,
+   "proposals": 1,
+   "accepted": 1,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 1
+   },
+   "new_classes": [
+    {
+     "name": "Machine",
+     "parents": [
+      "resource"
+     ],
+     "members": 6,
+     "mostly": "stations",
+     "members_are": "The machines the shop runs: its CNC machining and turning centers, the Hyd-Mech band saw, and the compressor it services — as distinct from benches, inspection stations, storage racks, vehicles, gage sets and break-room items."
+    }
+   ],
+   "recovered": {
+    "stations": [
+     "Machine under resource"
+    ],
+    "equipment": [],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 9,
+   "turns": 4,
+   "stopped": null,
+   "tokens_in": 87166,
+   "tokens_out": 17726,
+   "seconds": 57,
+   "grounds": {
+    "outline line": 1,
+    "source finding": 1,
+    "notes": 1
+   }
+  },
+  {
+   "arm": "bare-off-1 arm A",
+   "dir": "A",
+   "before_pile": null,
+   "no_change_because": "",
+   "classes_full": [
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "members": [
+      "i29",
+      "i30",
+      "i31",
+      "i32",
+      "i33",
+      "i34",
+      "i35"
+     ],
+     "members_are": "Companies the shop sells parts to — the ones its customer orders and shipments go to.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "The trade source keeps customers and vendors in separate tables, and the seven graph companies i29-i35 (Aetrium, Brightline Medical, BSE, Cohu, Exatron, Montana Instruments, Toro) are exactly the seven rows of dbo_Customer; dbo_Sales_Order references only those seven as Customer. In the graph these same seven are the second ends of customer-order, shipment and dispute relationships (i53, i58, i60, i61, i76, i83, i81, i75, i90, i87, i92), while the buying-side companies are a disjoint set. This is a real distinction the organization has (who it sells to), stated in the company class's own description, but the graph flattens all 20 companies into one class.",
+     "mostly": "companies"
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "members": [
+      "i36",
+      "i37",
+      "i38",
+      "i39",
+      "i40",
+      "i41",
+      "i42",
+      "i43"
+     ],
+     "members_are": "Companies the shop buys from — coolant and material suppliers, tooling and machine-service firms, and the temp-staffing agency.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "The trade source's dbo_Vendor lists exactly the eight graph companies i36-i43 (Blaser, Hangsterfer's, HILL, Hyd-Mech, John Henry Foster, Master Fluid, Metal Supply Co, Staffmark) with a Supplies field (coolant, gages and pins, saw parts and blades, compressor service, bar stock, temporary staff). In the graph these same eight carry the buying-side relationships: the coolant quote comparison among i36/i37/i41, i38 invoicing the pin gage set, i16 blade stock going back to Breskund for resharpening, blades ordered for the band saw, and i84 working through Staffmark as a temp. This is a real organizational role (who the shop buys from), named in the company class's own description, not an ERP abstraction; the graph currently hides it inside the flat company class.",
+     "mostly": "companies"
+    },
+    {
+     "name": "temp worker",
+     "parents": [
+      "person"
+     ],
+     "members": [
+      "i84",
+      "i88"
+     ],
+     "members_are": "People working in the shop through the staffing agency rather than as regular employees.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "The people source's employee table contains only Regular-type records and does not contain Andre or Kayla at all; the trade source's vendor table instead lists Staffmark with Supplies 'temporary staff'. In the graph both i84 and i88 hang off that agency (i84 works through i43 as a temp; i89 is Kayla's temp assignment), and the notes track the temp-to-permanent path for Kayla (assignment extended, then the permanent job accepted). Two instances and two notes is the modest end of the evidence bar, but the pattern is the same in both cases and is grounded in the sources, so I raise it for review rather than leaving a staffing structure invisible in the tree.",
+     "mostly": null
+    }
+   ],
+   "pile": "off",
+   "load": {
+    "requests": 7,
+    "output": 8563,
+    "reasoning": 6501,
+    "largest_output": 3680,
+    "seconds": 31,
+    "longest_request_s": 10.5,
+    "finishes": {
+     "tool_calls": 6,
+     "stop": 1
+    },
+    "cost": 0.005770845,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-off-1",
+   "outline": "bare",
+   "stay": "off",
+   "rep": 3,
+   "json": true,
+   "proposals": 4,
+   "accepted": 4,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 3,
+    "split_instance": 1
+   },
+   "new_classes": [
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "members": 7,
+     "mostly": "companies",
+     "members_are": "Companies the shop sells parts to — the ones its customer orders and shipments go to."
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "members": 8,
+     "mostly": "companies",
+     "members_are": "Companies the shop buys from — coolant and material suppliers, tooling and machine-service firms, and the temp-staffing agency."
+    },
+    {
+     "name": "temp worker",
+     "parents": [
+      "person"
+     ],
+     "members": 2,
+     "mostly": null,
+     "members_are": "People working in the shop through the staffing agency rather than as regular employees."
+    }
+   ],
+   "recovered": {
+    "people": [],
+    "companies": [
+     "customer under company",
+     "vendor under company"
+    ],
+    "stations": [],
+    "equipment": [],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [
+    "split_instance of fused i54 \"Inspection\""
+   ],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 14,
+   "turns": 7,
+   "stopped": null,
+   "tokens_in": 101113,
+   "tokens_out": 8563,
+   "seconds": 31,
+   "grounds": {
+    "outline line": 4,
+    "source finding": 4,
+    "notes": 4
+   }
+  },
+  {
+   "arm": "half-off-1 arm B",
+   "dir": "B",
+   "before_pile": null,
+   "no_change_because": "Beyond these two, no change: the outline's classes already carry the batch — Stock and Part mirror dbo_Material's Raw/Finished rows exactly, and the vendor kinds the outline lists parenthetically (coolant, tooling, services, material, temp staff) already show as relationships rather than as classes worth five thin subclasses; the moves I checked but dropped (i35 'Trirniox', i34 Vrothaerk, i39 Glioxiomb, a split of i58's 'three saw blades' alias) find no contrary classification anywhere in the sources, which are silent on all of them. Two data-level findings fall outside the proposable kinds and are left for a person: the roster holds two Diep Nguyen employee records (NGDT inactive since 2014, NGUD active since 2026-08-03, both Machining), so i24/i25 may be one rehired person even though two records mirror the source; and FINAL INSP is a work center distinct from i41's INSPECT-2 with no node of its own, which is why i49's waiting-on-FINAL-INSP note was filed under i41 — that needs a new node, not a class change.",
+   "classes_full": [
+    {
+     "name": "Work center",
+     "parents": [
+      "resource"
+     ],
+     "members": [
+      "i41",
+      "i53",
+      "i56",
+      "i60",
+      "i78",
+      "i79",
+      "i84"
+     ],
+     "members_are": "The stations the shop runs work at — the machining and turning centers, the band saw, the inspection gage bench and the deburr bench — the places jobs wait at and people are scheduled on.",
+     "grounds": [
+      "source finding",
+      "notes"
+     ],
+     "evidence": "The resource root (18 instances) mixes real work stations with break-room and office items, storage and tooling: i43 fridge, i90 coffee maker, i89 time clock, i61–i63 racks, i50/i51 gauge sets, i46 compressor and i54 Toyota forklift sit beside the seven stations. Only the seven behave as stations in the record: i40, i31, i32 and i49 wait at i41; i59 'second shift hiring' is a problem on i60; i26 Tomas finished his first week on i60 and is on light duty at i78 'instead of the saw' i79; i25 Diep is running i84 this afternoon; i19 reported a backup at i41. The tree itself already presupposes the kind — its 'Job step' class is defined as 'One step of a job as it is run, at a work center' — but no class holds the work centers; they are indistinguishable from the coffee maker at the root. This distinction appears in the shop's own practice (scheduling, waiting, light-duty assignment) and in the source, not yet as a class in the graph or notes.",
+     "mostly": "stations"
+    }
+   ],
+   "pile": "off",
+   "load": {
+    "requests": 6,
+    "output": 39324,
+    "reasoning": 37091,
+    "largest_output": 19766,
+    "seconds": 138,
+    "longest_request_s": 67.9,
+    "finishes": {
+     "tool_calls": 5,
+     "stop": 1
+    },
+    "cost": 0.023073853,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-off-1",
+   "outline": "half",
+   "stay": "off",
+   "rep": 3,
+   "json": true,
+   "proposals": 2,
+   "accepted": 2,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 1,
+    "move": 1
+   },
+   "new_classes": [
+    {
+     "name": "Work center",
+     "parents": [
+      "resource"
+     ],
+     "members": 7,
+     "mostly": "stations",
+     "members_are": "The stations the shop runs work at — the machining and turning centers, the band saw, the inspection gage bench and the deburr bench — the places jobs wait at and people are scheduled on."
+    }
+   ],
+   "recovered": {
+    "stations": [
+     "Work center under resource"
+    ],
+    "equipment": [],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 20,
+   "turns": 6,
+   "stopped": null,
+   "tokens_in": 177967,
+   "tokens_out": 39324,
+   "seconds": 138,
+   "grounds": {
+    "source finding": 2,
+    "notes": 2,
+    "outline line": 1
+   }
+  },
+  {
+   "arm": "bare-off-1 arm A",
+   "dir": "A",
+   "before_pile": null,
+   "no_change_because": "Checked for a merge of the two Diep Nguyen nodes i6/i7 and found none warranted: the employee file shows NGDT (hired 2014, Inactive) and NGUD (hired 2026-08-03, Active, starting rate unset) are genuinely two different people, matching i6 and i7 respectively. Likewise the graph's material/part split stays, even though the source files both in one Material table — its Type field (Raw vs Finished, with per-customer finished items) independently supports the distinction.",
+   "classes_full": [
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "members": [
+      "i29",
+      "i30",
+      "i31",
+      "i32",
+      "i33",
+      "i34",
+      "i35"
+     ],
+     "members_are": "Companies the shop sells parts to — those with a customer relationship (record, order, price terms); companies with no sales relationship yet stay in company.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "The trade source keeps a customer file whose seven records (Aetrium, Brightline Medical, BSE, Cohu, Exatron, Montana Instruments, Toro) match exactly seven of the twenty company instances, and its sales-order file shows open orders from BSE, Exatron, Brightline, Cohu and Toro. The work notes corroborate the selling side: Brightline price hold (ux-ai04), the Exatron floater price increase (ux-an02) and the Exatron invoice dispute (ux-ao12) are all price-and-invoice matters with customers. Four companies — i93 Corvane Medical, i45 Vrothaerk Machining, i47 Kvouskirk Metals, i52 Glioxiomb Instruments — have neither a customer record nor any order or note evidence, so they remain in company (Corvane and Kvouskirk look like prospects, Vrothaerk is an acquisition target). This is a real shop distinction (who we sell to vs. buy from, already stated in the company class description), not a record-type abstraction.",
+     "mostly": "companies"
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "members": [
+      "i36",
+      "i37",
+      "i38",
+      "i39",
+      "i40",
+      "i41",
+      "i42",
+      "i43",
+      "i51"
+     ],
+     "members_are": "Companies the shop buys from — coolant, gages, saw parts and blades, bar stock, compressor service, temporary staffing, and blade-resharpening service; companies with no purchase relationship stay in company.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "The trade source's vendor file lists eight vendors with what each supplies (Blaser, Hangsterfer's, HILL, Hyd-Mech, John Henry Foster, Master Fluid, Metal Supply Co, Staffmark), matching eight graph instances one-to-one; its purchase-order file shows POs to HILL (pin gage set, received) and Metal Supply (titanium bar). The graph's own relationships carry the buying side (coolant quotes comparing i36/i41 against i37; i16 blade stock going back to i51 Breskund). i51 Breskund has no vendor record in the source but is grounded by the note marker-5 ('the old one goes back to Breskund for resharpening') — a service the shop pays for, so it belongs with the vendors.",
+     "mostly": "companies"
+    },
+    {
+     "name": "temp worker",
+     "parents": [
+      "agent"
+     ],
+     "members": [
+      "i84",
+      "i88"
+     ],
+     "members_are": "People who work at the shop through a staffing agency rather than as the shop's own employees.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "The person class is described as 'its own employees', yet it holds two agency workers: i84 Andre 'works through as a temp' i43 Staffmark, and i88 Kayla has the temp assignment i89 that gets extended (ux-ao04) before she accepts the permanent job (ux-au04). The people source backs the distinction: the employee table contains only nine shop employees, every one Type 'Regular', and neither Andre nor Kayla appears in it — because the staffing comes from the vendor Staffmark, whose vendor record says Supplies: 'temporary staff'. Temps are a kind of agent the shop genuinely manages (assignments, extensions, temp-to-perm decisions), so they deserve their own class under agent, leaving person to mean what its description says.",
+     "mostly": null
+    },
+    {
+     "name": "storage rack",
+     "parents": [
+      "resource"
+     ],
+     "members": [
+      "i70",
+      "i71"
+     ],
+     "members_are": "Passive storage locations in the shop that hold material stock — racks C1 and C2 — nothing is worked on at them.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "The machine class covers 'machine tools, material-handling equipment and tooling in service'; racks C1 and C2 are none of these — their only relationships are holding or storing material (i11, i12), and the notes treat them purely as where stock sits. The production source agrees: neither the equipment table nor the work-center table contains any rack; racks surface there only as Location text ('Rack A', 'Rack C') on material records. Pulling them out of machine into their own resource class makes the machine class mean what its description says. (Two instances, small, but both sides of the evidence — the class scope and the source — point the same way; their note ids are not among the marks I can name.)",
+     "mostly": null
+    }
+   ],
+   "pile": "off",
+   "load": {
+    "requests": 5,
+    "output": 11967,
+    "reasoning": 9626,
+    "largest_output": 6106,
+    "seconds": 45,
+    "longest_request_s": 21.1,
+    "finishes": {
+     "tool_calls": 4,
+     "stop": 1
+    },
+    "cost": 0.007334035000000001,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-off-1",
+   "outline": "bare",
+   "stay": "off",
+   "rep": 2,
+   "json": true,
+   "proposals": 4,
+   "accepted": 4,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 4
+   },
+   "new_classes": [
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "members": 7,
+     "mostly": "companies",
+     "members_are": "Companies the shop sells parts to — those with a customer relationship (record, order, price terms); companies with no sales relationship yet stay in company."
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "members": 9,
+     "mostly": "companies",
+     "members_are": "Companies the shop buys from — coolant, gages, saw parts and blades, bar stock, compressor service, temporary staffing, and blade-resharpening service; companies with no purchase relationship stay in company."
+    },
+    {
+     "name": "temp worker",
+     "parents": [
+      "agent"
+     ],
+     "members": 2,
+     "mostly": null,
+     "members_are": "People who work at the shop through a staffing agency rather than as the shop's own employees."
+    },
+    {
+     "name": "storage rack",
+     "parents": [
+      "resource"
+     ],
+     "members": 2,
+     "mostly": null,
+     "members_are": "Passive storage locations in the shop that hold material stock — racks C1 and C2 — nothing is worked on at them."
+    }
+   ],
+   "recovered": {
+    "people": [],
+    "companies": [
+     "customer under company",
+     "vendor under company"
+    ],
+    "stations": [],
+    "equipment": [],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 14,
+   "turns": 5,
+   "stopped": null,
+   "tokens_in": 75343,
+   "tokens_out": 11967,
+   "seconds": 45,
+   "grounds": {
+    "outline line": 4,
+    "source finding": 4,
+    "notes": 4
+   }
+  },
+  {
+   "arm": "bare-off-1 arm B",
+   "dir": "B",
+   "before_pile": null,
+   "no_change_because": "Other candidate distinctions were checked and rejected as under-evidenced: the two 'Diep Nguyen' instances are genuinely two different employees (people source shows NGDT inactive, hired 2014, and NGUD active, hired 2026-08-03 with null pay — matching the starting-rate note), the two 'Vertical machining center' instances are genuinely two machines (CNC 1 and CNC 2), and a forklift or temp-worker subclass would rest on only two instances each. Companies with no established role (Corvane, Vrothaerk, Kvouskirk, Glioxiomb) stay in 'company' rather than forcing a split of it.",
+   "classes_full": [
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "members": [
+      "i29",
+      "i30",
+      "i31",
+      "i32",
+      "i33",
+      "i34",
+      "i35"
+     ],
+     "members_are": "Companies the shop sells its parts to — the buyers behind its customer orders, price holds and shipment",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "Seven companies in the graph sit in the customer role, tied to the six customer-order instances (i53, i58, i60, i61, i76, i83 all name Exatron, BSE, Toro or Brightline), the price hold i77, the shipment i81, and the parts i25/i26/i27 made for them. This is not one odd case but a role that recurs across most of the batch's order and money notes. The class 'company' currently lumps them with the shops' suppliers, so the graph cannot express the difference between who it owes work and who owes it material.",
+     "mostly": "companies"
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "members": [
+      "i36",
+      "i37",
+      "i38",
+      "i39",
+      "i40",
+      "i41",
+      "i42",
+      "i43",
+      "i51"
+     ],
+     "members_are": "Companies the shop buys from — suppliers of coolant, tooling, blades, bar stock and temp labor, behind its vendor orders",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "Nine companies in the graph appear only on the buying side: the coolant quotes (i36 Blaser and i41 Master Fluid quoted cheaper than i37 Hangsterfer's), HILL invoicing the old pin gage set i15, the two vendor orders i68 (replacement bearing, sourced from the machine builder) and i91 (three saw blades for the Hyd-Mech), band saw blade stock i16 going back to Breskund for resharpening, and Andre working through temp agency Staffmark i43. Like the customer role, this recurs across many notes; keeping it flat under 'company' hides who the shop owes money to versus who owes it parts.",
+     "mostly": "companies"
+    }
+   ],
+   "pile": "off",
+   "load": {
+    "requests": 3,
+    "output": 6258,
+    "reasoning": 5195,
+    "largest_output": 3576,
+    "seconds": 24,
+    "longest_request_s": 13.8,
+    "finishes": {
+     "tool_calls": 2,
+     "stop": 1
+    },
+    "cost": 0.0042971500000000004,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-off-1",
+   "outline": "bare",
+   "stay": "off",
+   "rep": 1,
+   "json": true,
+   "proposals": 2,
+   "accepted": 2,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 2
+   },
+   "new_classes": [
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "members": 7,
+     "mostly": "companies",
+     "members_are": "Companies the shop sells its parts to — the buyers behind its customer orders, price holds and shipment"
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "members": 9,
+     "mostly": "companies",
+     "members_are": "Companies the shop buys from — suppliers of coolant, tooling, blades, bar stock and temp labor, behind its vendor orders"
+    }
+   ],
+   "recovered": {
+    "people": [],
+    "companies": [
+     "customer under company",
+     "vendor under company"
+    ],
+    "stations": [],
+    "equipment": [],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 6,
+   "turns": 3,
+   "stopped": null,
+   "tokens_in": 40038,
+   "tokens_out": 6258,
+   "seconds": 24,
+   "grounds": {
+    "outline line": 2,
+    "source finding": 2,
+    "notes": 2
+   }
+  },
+  {
+   "arm": "bare-off-1 arm A",
+   "dir": "A",
+   "before_pile": null,
+   "no_change_because": null,
+   "classes_full": [],
+   "pile": "off",
+   "load": {
+    "requests": 4,
+    "output": 24108,
+    "reasoning": 23677,
+    "largest_output": 19352,
+    "seconds": 100,
+    "longest_request_s": 72.6,
+    "finishes": {
+     "tool_calls": 3,
+     "stop": 1
+    },
+    "cost": 0.013503199999999998,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-off-1",
+   "outline": "bare",
+   "stay": "off",
+   "rep": 1,
+   "json": false,
+   "proposals": 0,
+   "accepted": 0,
+   "refused": [],
+   "by_kind": {},
+   "new_classes": [],
+   "recovered": {
+    "people": [],
+    "companies": [],
+    "stations": [],
+    "equipment": [],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 14,
+   "turns": 4,
+   "stopped": null,
+   "tokens_in": 123420,
+   "tokens_out": 24108,
+   "seconds": 100,
+   "grounds": {}
+  },
+  {
+   "arm": "bare-off-1 arm A",
+   "dir": "A",
+   "before_pile": null,
+   "no_change_because": "Beyond these, the tree's shape matches the sources: the machine class's stated reach into material-handling equipment and tooling is corroborated by dbo_Equipment (forklifts, both gage sets and SAW-BLADE all live there, so i16 stays put), the material/part split matches dbo_Material's raw-versus-finished rows, and 'work done' is rightly empty because clock punches live in the time-clock system the outline says to leave alone (dbo_Time_Punch). The two Diep Nguyen nodes (i6 NGDT, inactive record hired 2014; i7 NGUD, active record hired 2026-08-03) mirror two distinct employee records rather than one member split in two, and the five companies absent from both trade tables (i45, i47, i51, i52, i93) plus the untracked shop fixtures (fridge, time clock, coffee maker, racks C1/C2) stay where they are for lack of evidence across several instances and notes.",
+   "classes_full": [
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "members": [
+      "i29",
+      "i30",
+      "i31",
+      "i32",
+      "i33",
+      "i34",
+      "i35"
+     ],
+     "members_are": "Companies the shop sells to — firms that place orders for parts, receive quotes, price holds and shipments, and are invoiced.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "These seven are exactly the firms in the trade system's customer table (AETRIUM, BRIGHTLINE, BSE, COHU-CA, EXATRON, MONTANA, TORO). In the graph, every customer order hangs off them (i53, i58, i61, i76 for Exatron, i58 for BSE, i60 for Toro, i83 for Brightline), parts i24-i27 are made and priced for them, and the notes consistently treat them as the sell-to side: a price hold agreed with Brightline (ux-ai04), a floater price rise 'not yet told to' Exatron (i87, ux-an02), a dispute with Exatron (ux-ao12), and overtime to clear the Exatron backlog (ux-w05). The commitment tree already splits this side ('customer order') but company has no matching subclass, so the sell-to side of the organization is not yet a kind in the tree.",
+     "mostly": "companies"
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "members": [
+      "i36",
+      "i37",
+      "i38",
+      "i39",
+      "i40",
+      "i41",
+      "i42",
+      "i43"
+     ],
+     "members_are": "Companies the shop buys from — suppliers of coolant, gages and pins, saw parts and blades, compressor service and bar stock, plus the temp agency.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "These eight are exactly the firms in the trade system's vendor table, each with a 'Supplies' entry: coolant (Blaser, Hangsterfer's, Master Fluid), gages and pins (HILL), saw parts and blades (Hyd-Mech), compressor service (John Henry Foster), bar stock (Metal Supply Co), temporary staff (Staffmark). Graph relationships agree: i38 HILL invoiced the old pin gage set i15, the coolant makers are compared on quote (i36 cheaper than i37, i41 cheaper than i37), i84 Andre works through i43 Staffmark, and the vendor-order subclass (i68 replacement bearing, i91 saw blades) already mirrors this side of commitments while company has no matching subclass.",
+     "mostly": "companies"
+    },
+    {
+     "name": "temp worker",
+     "parents": [
+      "person"
+     ],
+     "members": [
+      "i84",
+      "i88"
+     ],
+     "members_are": "People working at the shop through the staffing agency rather than on the shop's own payroll.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "i84 Andre and i88 Kayla are the only persons whose relationships run through another company: Andre 'works through as a temp' i43 Staffmark, and Kayla's temp assignment i89 was extended through January (ux-ao04) before she accepted the permanent job effective December 1 (ux-au04) — the shop marks the temp/employee boundary explicitly, and a commitment (i89) already hangs off the arrangement. The person class is described as the shop's 'own employees', which these two are not while on agency assignment; a subclass lets the rest of person keep that meaning.",
+     "mostly": null
+    }
+   ],
+   "pile": "off",
+   "load": {
+    "requests": 5,
+    "output": 25966,
+    "reasoning": 24016,
+    "largest_output": 8528,
+    "seconds": 112,
+    "longest_request_s": 39,
+    "finishes": {
+     "tool_calls": 4,
+     "stop": 1
+    },
+    "cost": 0.0124978,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-off-1",
+   "outline": "bare",
+   "stay": "off",
+   "rep": 5,
+   "json": true,
+   "proposals": 3,
+   "accepted": 3,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 3
+   },
+   "new_classes": [
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "members": 7,
+     "mostly": "companies",
+     "members_are": "Companies the shop sells to — firms that place orders for parts, receive quotes, price holds and shipments, and are invoiced."
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "members": 8,
+     "mostly": "companies",
+     "members_are": "Companies the shop buys from — suppliers of coolant, gages and pins, saw parts and blades, compressor service and bar stock, plus the temp agency."
+    },
+    {
+     "name": "temp worker",
+     "parents": [
+      "person"
+     ],
+     "members": 2,
+     "mostly": null,
+     "members_are": "People working at the shop through the staffing agency rather than on the shop's own payroll."
+    }
+   ],
+   "recovered": {
+    "people": [],
+    "companies": [
+     "customer under company",
+     "vendor under company"
+    ],
+    "stations": [],
+    "equipment": [],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 16,
+   "turns": 5,
+   "stopped": null,
+   "tokens_in": 103416,
+   "tokens_out": 25966,
+   "seconds": 112,
+   "grounds": {
+    "outline line": 3,
+    "source finding": 3,
+    "notes": 3
+   }
+  },
+  {
+   "arm": "half-off-1 arm A",
+   "dir": "A",
+   "before_pile": null,
+   "no_change_because": "Everything else holds: the roster shows two different employees both named Diep Nguyen (NGDT, hired 2014, inactive; NGUD, hired 2026-08-03, active), so i24 and i25 are two members, not a duplicate to collapse, and i34 'Vrothaerk Machining' stays in bare Company because neither its note nor any ERP table pins it as customer or vendor (same for the note-created Glioxiomb, Corvane, Kvouskirk and Breskund absent from the ERP masters — no conflict with a source). I also decline subclasses the outline's parentheticals might suggest (vendor kinds, the pricing/staffing/scheduling triad inside decision, agency temps), since those lines scope the existing classes rather than carve them, and Work done / Job step / Time worked sit empty only because work done stays in the systems (dbo_Job_Operation, dbo_Time_Punch) and nobody wrote a step or a punch into this batch.",
+   "classes_full": [
+    {
+     "name": "Tooling and consumables",
+     "parents": [
+      "Material and parts"
+     ],
+     "members": [
+      "i37",
+      "i65",
+      "i92"
+     ],
+     "members_are": "Bought tooling and consumable supplies the shop uses in production — the saw blade, the coolant, the floor mats — goods it wears out or uses up, as against the raw stock it cuts (Stock) and the finished parts it makes for customers (Part).",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "Material and parts currently holds exactly the two kinds the ERP's material master also tracks — Stock (the three raw bars, dbo_Material Type 'Raw') and Part (the six customer-tied part numbers, Type 'Finished') — plus three leftovers that are neither: i37 'Hyd-Mech blade' (a cutting tool that wears out; marker-5 has it swapped out and sent back to Breskund for resharpening), i65 'the new coolant' (a consumable fluid picked after the Blaser / Hangsterfer's / Master Fluid quotes) and i92 'the new mats' (floor mats helping work at CNC 3). None of the three appears in dbo_Material at all; the vendor master records the shop's own purchasing categories — 'saw parts and blades', 'gages and pins', 'coolant' — and the shop's outline lists 'tooling, coolant' among what it buys. Three instances across at least three notes, all one kind, resolve the mismatch between the parent's description ('the stock it buys and the parts it makes for customers') and its membership. I leave the inspection gage sets i50/i51 in resource, where the ERP's Equipment table likewise keeps its pin gage set — no contradiction to fix there.",
+     "mostly": null
+    }
+   ],
+   "pile": "off",
+   "load": {
+    "requests": 5,
+    "output": 53398,
+    "reasoning": 50323,
+    "largest_output": 31032,
+    "seconds": 309,
+    "longest_request_s": 178.3,
+    "finishes": {
+     "tool_calls": 4,
+     "stop": 1
+    },
+    "cost": 0.031201080000000003,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-off-1",
+   "outline": "half",
+   "stay": "off",
+   "rep": 1,
+   "json": true,
+   "proposals": 4,
+   "accepted": 4,
+   "refused": [],
+   "by_kind": {
+    "move": 3,
+    "new_subclass": 1
+   },
+   "new_classes": [
+    {
+     "name": "Tooling and consumables",
+     "parents": [
+      "Material and parts"
+     ],
+     "members": 3,
+     "mostly": null,
+     "members_are": "Bought tooling and consumable supplies the shop uses in production — the saw blade, the coolant, the floor mats — goods it wears out or uses up, as against the raw stock it cuts (Stock) and the finished parts it makes for customers (Part)."
+    }
+   ],
+   "recovered": {
+    "stations": [],
+    "equipment": [],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 18,
+   "turns": 5,
+   "stopped": null,
+   "tokens_in": 195442,
+   "tokens_out": 53398,
+   "seconds": 309,
+   "grounds": {
+    "outline line": 4,
+    "source finding": 3,
+    "notes": 4
+   }
+  },
+  {
+   "arm": "bare-off-1 arm B",
+   "dir": "B",
+   "before_pile": null,
+   "no_change_because": "Beyond the two proposals the tree fits the batch: the company class deliberately spans customers and vendors (its description says so, and the trade source's separate customer/vendor lists are ERP record-keeping — five companies such as the acquisition target Vrothaerk fit neither list), and the empty work-done class is empty by design since clock punches live in the time-punch system, as the outline says. The remaining oddities are instance-level facts both systems agree on, not class structure: the two Diep Nguyen records (i6/i7) mirror the ERP's own inactive NGDT (hired 2014) and active NGUD (hired 2026), and i17/i18 are two distinct machining centers (CNC 1 and CNC 2).",
+   "classes_full": [
+    {
+     "name": "temp worker",
+     "parents": [
+      "person"
+     ],
+     "members": [
+      "i84",
+      "i88"
+     ],
+     "members_are": "People who work at the shop through a staffing agency or other outside employer rather than as the shop's own employees",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "Two of the fourteen persons are not the shop's own employees: i84 'Andre' works through as a temp via i43 'Staffmark' (company), and i88 'Kayla' has the temp assignment i89 — 'extended through January' (ux-ao04) — and has only just accepted permanent work starting December 1 (i98, ux-au04). The person class's own description, 'The people the shop works with — its own employees', does not cover them, yet they were filed there because they are people the shop works with; a temp-worker subclass under person keeps them among the shop's agents while marking the kind, and Kayla would move back under person proper once her December 1 permanent start takes effect. I do not move i48, i49 or i55: they are also absent from the employee master, but no note ties them to an agency — they could be contract or vendor-service people — so they stay in person until their status is known.",
+     "mostly": null
+    }
+   ],
+   "pile": "off",
+   "load": {
+    "requests": 7,
+    "output": 44046,
+    "reasoning": 41414,
+    "largest_output": 15381,
+    "seconds": 209,
+    "longest_request_s": 96.3,
+    "finishes": {
+     "tool_calls": 6,
+     "stop": 1
+    },
+    "cost": 0.026989110000000004,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-off-1",
+   "outline": "bare",
+   "stay": "off",
+   "rep": 2,
+   "json": true,
+   "proposals": 2,
+   "accepted": 2,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 1,
+    "split_instance": 1
+   },
+   "new_classes": [
+    {
+     "name": "temp worker",
+     "parents": [
+      "person"
+     ],
+     "members": 2,
+     "mostly": null,
+     "members_are": "People who work at the shop through a staffing agency or other outside employer rather than as the shop's own employees"
+    }
+   ],
+   "recovered": {
+    "people": [],
+    "companies": [],
+    "stations": [],
+    "equipment": [],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [
+    "split_instance of fused i54 \"Inspection\""
+   ],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 21,
+   "turns": 7,
+   "stopped": null,
+   "tokens_in": 207180,
+   "tokens_out": 44046,
+   "seconds": 209,
+   "grounds": {
+    "outline line": 2,
+    "source finding": 2,
+    "notes": 2
+   }
+  },
+  {
+   "arm": "bare-off-1 arm A",
+   "dir": "A",
+   "before_pile": null,
+   "no_change_because": "Checked before proposing and rejected: i6/i7 are not a duplicate to split — HR's employee table shows two real members named Diep Nguyen (NGDT hired 2014, inactive; NGUD hired 2026-08-03, active, the new hire whose starting rate ux-aa07 sets), so both nodes stand; 'work done' stays empty by design because clock punches live in the HR system (dbo_Time_Punch), exactly as the outline's 'Leave in our systems where a system holds them' intends; no temp-worker subclass is warranted with only Andre i84 and Kayla i88 firmly temp (the notes already carry the status via the Staffmark relationship and the temp-assignment commitment, and Kayla converts December 1); Vrothaerk, Kvouskirk Metals, Glioxiomb and Corvane stay under company with no customer or vendor role in either source or notes; and single odd cases (the forklift near miss filed under problem, the fridge, time clock, coffee maker and racks under machine, the doctor note as an event) are one-off cases, not grounds for change.",
+   "classes_full": [
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "members": [
+      "i29",
+      "i30",
+      "i31",
+      "i32",
+      "i33",
+      "i34",
+      "i35"
+     ],
+     "members_are": "companies the shop sells to — the ones its customer orders, price holds, shipments and disputes run to",
+     "grounds": [
+      "source finding",
+      "notes"
+     ],
+     "evidence": "Seven of the twenty companies act as customers across the batch: Aetrium i29 (bearing jobs quoted for it, part i23), Brightline Medical i30 (price hold i77, order i83), BSE i31 (job i58, rushed by i60), Cohu i32 (part i25), Exatron i33 (orders i53/i61/i76, backlog cleared by i59, shipment i81, price rise i87, dispute i90), Montana Instruments i34, Toro i35 (order i60 PO 4471). The shop's own trade system keeps these apart from vendors in a separate customer master that lists exactly these seven, and its job file shows jobs only for these customers (3260390 Aetrium, 4471 Toro, 3260356/3260357/3260410 Exatron, 3260372 BSE, 3260401 Cohu, 3260455 Brightline) and none for Vrothaerk, Kvouskirk, Glioxiomb, Corvane or Breskund. The company description already says 'the customers it sells to and the vendors it buys from', but the tree has no classes for the two roles; notes treat customers as a group (backlog, price hold, price rise, dispute). Montana Instruments moves on the customer master alone — no note relationship yet.",
+     "mostly": "companies"
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "members": [
+      "i36",
+      "i37",
+      "i38",
+      "i39",
+      "i40",
+      "i41",
+      "i42",
+      "i43",
+      "i51"
+     ],
+     "members_are": "companies the shop buys from — suppliers of material, tooling, coolant, machine service and temporary staff",
+     "grounds": [
+      "source finding",
+      "notes"
+     ],
+     "evidence": "The coolant makers are already quoted against each other in the notes (i36 Blaser, i37 Hangsterfer's, i41 Master Fluid; ux-ae15 switches the dosing for the new coolant); HILL i38 invoiced the pin gage set i15 and its replacement i62 arrived on a received purchase order; Hyd-Mech i39 built the band saw i22 and three blades were just ordered from it (ux-aq07); Staffmark i43 supplies the temps Andre i84 and Kayla i88 work through; John Henry Foster i40 and Metal Supply Co i42 complete the vendor master's eight. Breskund i51 is moved on note evidence — marker-5 has the old saw blade going back to it for resharpening — and is flagged because the vendor master does not list it yet. The trade system's vendor master records exactly what each supplies, and the purchase-order file shows HILL's gage set (received) and Metal Supply's titanium bar for the Brightline blanks (open).",
+     "mostly": "companies"
+    },
+    {
+     "name": "equipment",
+     "parents": [
+      "resource"
+     ],
+     "members": [
+      "i13",
+      "i14",
+      "i15",
+      "i16",
+      "i62"
+     ],
+     "members_are": "the shop's material-handling equipment and tooling — the tracked, maintained, certified, replaced and resharpened assets that serve the machine tools rather than run jobs on them",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "The outline names machines and equipment as distinct kinds of resources ('the machines, equipment, material and parts in the shop'), but the tree folded equipment into machine, whose description had to stretch to 'machine tools, material-handling equipment and tooling in service' to hold them. The shop's own production system keeps the two apart: its work-center table (where job operations run and time is punched) holds CNC 1-5, the saw, the deburr bench and the inspection stations, while a separate equipment table holds exactly the forklifts, the pin gage set and the band saw blade stock. Those are the members that move: the two forklifts i13/i14 (problems i65 and i79 attached, Kayla i88 wants certification on the Toyota), the old pin gage set i15 (retired for the new HILL set per ux-z04), the new HILL set i62 (its replacement, received on HILL's purchase order, not yet an equipment row in the system), and the band saw blade stock i16 (swapped per marker-5, sent back for resharpening, resupplied per ux-aq07, belonging to work center i22). Equipment is made a sibling of machine, not a sub-kind, because the outline lists the two as coordinate resource kinds and the production system tracks them in separate tables.",
+     "mostly": "equipment"
+    }
+   ],
+   "pile": "off",
+   "load": {
+    "requests": 6,
+    "output": 60670,
+    "reasoning": 57337,
+    "largest_output": 23928,
+    "seconds": 250,
+    "longest_request_s": 111.4,
+    "finishes": {
+     "tool_calls": 5,
+     "stop": 1
+    },
+    "cost": 0.03183536,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-off-1",
+   "outline": "bare",
+   "stay": "off",
+   "rep": 4,
+   "json": true,
+   "proposals": 4,
+   "accepted": 4,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 3,
+    "split_instance": 1
+   },
+   "new_classes": [
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "members": 7,
+     "mostly": "companies",
+     "members_are": "companies the shop sells to — the ones its customer orders, price holds, shipments and disputes run to"
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "members": 9,
+     "mostly": "companies",
+     "members_are": "companies the shop buys from — suppliers of material, tooling, coolant, machine service and temporary staff"
+    },
+    {
+     "name": "equipment",
+     "parents": [
+      "resource"
+     ],
+     "members": 5,
+     "mostly": "equipment",
+     "members_are": "the shop's material-handling equipment and tooling — the tracked, maintained, certified, replaced and resharpened assets that serve the machine tools rather than run jobs on them"
+    }
+   ],
+   "recovered": {
+    "people": [],
+    "companies": [
+     "customer under company",
+     "vendor under company"
+    ],
+    "stations": [],
+    "equipment": [
+     "equipment under resource"
+    ],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [
+    "split_instance of fused i54 \"Inspection\""
+   ],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 18,
+   "turns": 6,
+   "stopped": null,
+   "tokens_in": 232533,
+   "tokens_out": 60670,
+   "seconds": 250,
+   "grounds": {
+    "source finding": 4,
+    "notes": 4,
+    "outline line": 1
+   }
+  },
+  {
+   "arm": "bare-off-1 arm B",
+   "dir": "B",
+   "before_pile": null,
+   "no_change_because": "Two checks came back clean rather than changed: the twin 'Diep Nguyen' nodes i6/i7 match two real HR records (NGDT inactive since 2014, NGUD the active 2026 hire), and dbo_Time_Punch holds the clock punches, so the empty 'work done' class is exactly the outline's 'leave in our systems'. Other candidate distinctions — temp workers i84/i88, racks i70/i71, safety events i65/i85 — each rest on only about two instances and two notes, below the several-instances-and-several-notes bar, so I left them unproposed.",
+   "classes_full": [
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "members": [
+      "i29",
+      "i30",
+      "i31",
+      "i32",
+      "i33",
+      "i34",
+      "i35"
+     ],
+     "members_are": "Companies the shop sells to — the seven in its customer list, holding its customer orders, quotes, price agreements, shipments and disputes.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "The twenty company instances split cleanly into sellers and suppliers, and the batch shows each side's dealings separately — the tree already splits commitments the same way (customer order / vendor order). Selling side: i33 Exatron holds three customer orders (i53, i61, i76), parts i26/i27, shipment i81, price rise i87 and dispute i90; i30 Brightline Medical holds order i83 and price hold i77; i31 BSE holds job i58; i35 Toro holds order i60; i32 Cohu takes part i25; i29 Aetrium is quoted bearing jobs (i3's misgiving); i34 Montana Instruments appears in the customer list. The five companies in neither source list (i45 Vrothaerk, i47 Kvouskirk Metals, i51 Breskund, i52 Glioxiomb Instruments, i93 Corvane Medical) stay under company — which is why this is a subclass and not a split.",
+     "mostly": "companies"
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "members": [
+      "i36",
+      "i37",
+      "i38",
+      "i39",
+      "i40",
+      "i41",
+      "i42",
+      "i43"
+     ],
+     "members_are": "Companies the shop buys from — coolant and bar-stock suppliers, the gage and saw makers, compressor service, and the temp agency.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "Buying side: i36 Blaser, i37 Hangsterfer's and i41 Master Fluid appear in the graph only through being quoted against each other; i38 HILL invoiced the pin gage set i15 and its replacement i62 came in on HILL purchase order 1 ('Pin gage set, replacement for INSPECT-2', received); i39 Hyd-Mech is the band saw's maker and i91 orders saw blades for its saw; i42 Metal Supply Co's open purchase order 2 is the titanium bar behind i12 'Brightline titanium bar'; i43 Staffmark supplies the temp i84 Andre works through; i40 John Henry Foster does compressor service. Borderline flagged, not moved: i51 Breskund acts as a service vendor in marker-5 (blade goes back for resharpening) but holds no vendor-master record, so it stays under company.",
+     "mostly": "companies"
+    }
+   ],
+   "pile": "off",
+   "load": {
+    "requests": 5,
+    "output": 48749,
+    "reasoning": 46297,
+    "largest_output": 22340,
+    "seconds": 185,
+    "longest_request_s": 91.9,
+    "finishes": {
+     "tool_calls": 4,
+     "stop": 1
+    },
+    "cost": 0.02333994,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-off-1",
+   "outline": "bare",
+   "stay": "off",
+   "rep": 4,
+   "json": true,
+   "proposals": 3,
+   "accepted": 3,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 2,
+    "split_instance": 1
+   },
+   "new_classes": [
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "members": 7,
+     "mostly": "companies",
+     "members_are": "Companies the shop sells to — the seven in its customer list, holding its customer orders, quotes, price agreements, shipments and disputes."
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "members": 8,
+     "mostly": "companies",
+     "members_are": "Companies the shop buys from — coolant and bar-stock suppliers, the gage and saw makers, compressor service, and the temp agency."
+    }
+   ],
+   "recovered": {
+    "people": [],
+    "companies": [
+     "customer under company",
+     "vendor under company"
+    ],
+    "stations": [],
+    "equipment": [],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [
+    "split_instance of fused i54 \"Inspection\""
+   ],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 16,
+   "turns": 5,
+   "stopped": null,
+   "tokens_in": 160021,
+   "tokens_out": 48749,
+   "seconds": 185,
+   "grounds": {
+    "outline line": 3,
+    "source finding": 3,
+    "notes": 3
+   }
+  },
+  {
+   "arm": "bare-off-1 arm B",
+   "dir": "B",
+   "before_pile": null,
+   "no_change_because": "Nothing else in the batch recurs strongly enough to restructure: 'work done' is rightly empty because the people system holds the time punches, the saw-blade stock and the retired pin set sit in machine exactly as the equipment master files them, and the break-room and storage items (fridge, racks C1/C2, time clock, coffee maker) lack the note trail a new class would need. The companies absent from both trade masters — i45 Vrothaerk, i47 Kvouskirk Metals, i52 Glioxiomb Instruments, i93 Corvane Medical — stay in company until their roles surface in evidence.",
+   "classes_full": [
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "members": [
+      "i29",
+      "i30",
+      "i31",
+      "i32",
+      "i33",
+      "i34",
+      "i35"
+     ],
+     "members_are": "The companies the shop sells parts and machining work to — the ones its customer orders, quoted jobs and finished parts point at.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "Seven of the twenty company instances sit only on the sell side, and graph and trade system say so independently: i53, i58, i60, i61, i76 and i83 are customer orders made out to i33 Exatron, i31 BSE, i35 Toro and i30 Brightline; i25, i26 and i27 are parts made for i32 Cohu and i33 Exatron; i3 Karl Moberg's money-losing view is about bearing jobs quoted for i29 Aetrium (the ERP even lists i23 AET-BRG-HSG with Customer AETRIUM). The batch's sell-side notes — backlog overtime, price rise, invoice dispute, price hold — all name these firms. The trade source goes further: its customer master lists exactly AETRIUM, BRIGHTLINE, BSE, COHU-CA, EXATRON, MONTANA and TORO, i.e. the seven instances, and all six open sales orders name one of them as Customer — which pulls in i34 Montana Instruments despite its thin graph presence. The company class's own description already promises 'the customers it sells to and the vendors it buys from' without delivering the split; this subclass delivers the first half.",
+     "mostly": "companies"
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "members": [
+      "i36",
+      "i37",
+      "i38",
+      "i39",
+      "i40",
+      "i41",
+      "i42",
+      "i43",
+      "i51"
+     ],
+     "members_are": "The companies the shop buys from — the coolant, gage, saw and bar-stock suppliers, the compressor-service firm, the temp-staffing agency, and the blade-resharpening shop.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "Eight company instances are on the buy side, and the vendor master names each one's supply: Blaser, Hangsterfer's and Master Fluid (coolant — quote-compared against one another across i36/i37/i41), HILL (gages and pins — invoiced the old pin set i15 and supplied its replacement i62), Hyd-Mech (saw parts and blades for the shop's own saw i22), John Henry Foster (compressor service), Metal Supply Co (bar stock) and Staffmark (temporary staff — the temp route for i84/i88). i51 Breskund appears on no master, but marker-5 records the swapped blade going back to it for resharpening — the same buy-side service pattern — so it belongs here too, flagged as not yet on the vendor master. Notes behind the pattern: marker-5, ux-aq07 (three saw blades ordered for the Hyd-Mech), ux-ab02 (replacement bearing ordered from the machine builder), ux-ae15 (new coolant changes the dosing).",
+     "mostly": "companies"
+    },
+    {
+     "name": "temp worker",
+     "parents": [
+      "person"
+     ],
+     "members": [
+      "i84",
+      "i88"
+     ],
+     "members_are": "People who work at the shop on the staffing agency's payroll rather than as the shop's own employees — currently Andre and Kayla, both placed through Staffmark.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "The person class is defined as 'its own employees', yet i84 Andre 'works through as a temp' i43 Staffmark and i88 Kayla's presence is run as the temp assignment i89 — extended through January (ux-ao04) — until she accepted the permanent job effective December 1 (i98, ux-au04); when that conversion takes effect she would move back to person. The shop's own records draw the same line: the employee master holds nine rows, all Type 'Regular', matching the nine badged instances i1-i9 exactly, and Kayla and Andre are on none of them, while the vendor master lists Staffmark's supply as 'temporary staff'. i48, i49 and i55 are also absent from the employee master and may belong here; their single sections should be read before moving them, so I flag rather than move them now.",
+     "mostly": null
+    }
+   ],
+   "pile": "off",
+   "load": {
+    "requests": 7,
+    "output": 47793,
+    "reasoning": 44910,
+    "largest_output": 25402,
+    "seconds": 477,
+    "longest_request_s": 307.2,
+    "finishes": {
+     "tool_calls": 6,
+     "stop": 1
+    },
+    "cost": 0.0302283,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-off-1",
+   "outline": "bare",
+   "stay": "off",
+   "rep": 3,
+   "json": true,
+   "proposals": 4,
+   "accepted": 4,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 3,
+    "split_instance": 1
+   },
+   "new_classes": [
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "members": 7,
+     "mostly": "companies",
+     "members_are": "The companies the shop sells parts and machining work to — the ones its customer orders, quoted jobs and finished parts point at."
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "members": 9,
+     "mostly": "companies",
+     "members_are": "The companies the shop buys from — the coolant, gage, saw and bar-stock suppliers, the compressor-service firm, the temp-staffing agency, and the blade-resharpening shop."
+    },
+    {
+     "name": "temp worker",
+     "parents": [
+      "person"
+     ],
+     "members": 2,
+     "mostly": null,
+     "members_are": "People who work at the shop on the staffing agency's payroll rather than as the shop's own employees — currently Andre and Kayla, both placed through Staffmark."
+    }
+   ],
+   "recovered": {
+    "people": [],
+    "companies": [
+     "customer under company",
+     "vendor under company"
+    ],
+    "stations": [],
+    "equipment": [],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [
+    "split_instance of fused i54 \"Inspection\""
+   ],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 18,
+   "turns": 7,
+   "stopped": null,
+   "tokens_in": 252996,
+   "tokens_out": 47793,
+   "seconds": 477,
+   "grounds": {
+    "outline line": 4,
+    "source finding": 4,
+    "notes": 4
+   }
+  },
+  {
+   "arm": "bare-off-1 arm B",
+   "dir": "B",
+   "before_pile": null,
+   "no_change_because": "Checked and left alone: 'work done' stays empty on purpose — the time system holds the clock punches (dbo_Time_Punch) and the outline says to leave such events where a system holds them, so it is not merged into action; and the two 'Diep Nguyen' nodes are two real employee records (NGDT inactive, hired 2014; NGUD the current hire running CNC 5), so person is not a duplicate case. The five note-only companies and the temps among the persons stay where they are until more than a note or two shows their shape.",
+   "classes_full": [
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "members": [
+      "i29",
+      "i30",
+      "i31",
+      "i32",
+      "i33",
+      "i34",
+      "i35"
+     ],
+     "members_are": "Companies the shop sells to — the ones its customer orders, jobs and shipments run to.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "The batch splits cleanly along the sell/buy line on the company class. Seven companies take the shop's work: six customer orders sit in the tree (i53 3260356, i58 3260372, i60 PO 4471, i61 3260357, i76 3260410, i83 3260455) running to Exatron, BSE, Toro and Brightline; the price hold i77 was agreed by Brightline; i87 raises Exatron's floater price, i90 is a dispute with Exatron, i59 cleared Exatron's backlog, and i3 Karl Moberg's worry is about jobs quoted for Aetrium i29. Montana Instruments i34 has no note yet, but the customer table alone places it. The five companies with no such footprint (i93 Corvane, i45 Vrothaerk, i47 Kvouskirk, i51 Breskund, i52 Glioxiomb) stay under company until their role shows in more than a note.",
+     "mostly": "companies"
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "members": [
+      "i36",
+      "i37",
+      "i38",
+      "i39",
+      "i40",
+      "i41",
+      "i42",
+      "i43"
+     ],
+     "members_are": "Companies the shop buys from — coolant, gages and tooling, saw parts and blades, bar stock, and temporary staff.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "The other eight ERP-backed companies all sit on the buying side, and the notes show the buying from the shop's end: the three coolant houses quoted against each other (i36 Blaser, i37 Hangsterfer's, i41 Master Fluid), HILL i38 invoiced the old pin gage set and the replacement set went into service from it, three saw blades were ordered for the Hyd-Mech i39, the replacement spindle bearing was ordered from the machine builder, and Staffmark i43 supplies the shop's temps (Andre i84, Kayla i88). Breskund i51, the resharpening house from the blade-swap note, stays under company for now — one note is not enough to place it.",
+     "mostly": "companies"
+    },
+    {
+     "name": "equipment",
+     "parents": [
+      "resource"
+     ],
+     "members": [
+      "i13",
+      "i14",
+      "i15",
+      "i16",
+      "i56",
+      "i62",
+      "i70",
+      "i71",
+      "i95",
+      "i96"
+     ],
+     "members_are": "Physical equipment in service that is neither a machine tool nor a production station: the two forklifts, the gage sets, the saw-blade stock, and the support items — storage racks, fridge, time clock, coffee maker.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "The machine class has become a catch-all: beside six machine tools and two work stations it now holds two forklifts, two gage sets, blade stock, two storage racks, a fridge, a time clock and a coffee maker — items the notes never treat as machines, and half of them (fridge, racks, clock, coffee maker) outside its own description ('machine tools, material-handling equipment and tooling in service') entirely. The outline itself names 'machines, equipment, material and parts' as distinct kinds of resource, and the shop's production system agrees, tracking the forklifts, gages and blade stock in a separate equipment table while machine tools and stations sit in a work-center table. Giving equipment its own class under resource gives the next forklift fault, gage purchase or break-room breakdown a proper home; machine keeps the machine tools and the stations the jobs route through (the two inspection stations after the split below, and the deburr bench) — nine nodes matching the work-center table.",
+     "mostly": "equipment"
+    }
+   ],
+   "pile": "off",
+   "load": {
+    "requests": 5,
+    "output": 54048,
+    "reasoning": 50709,
+    "largest_output": 25491,
+    "seconds": 457,
+    "longest_request_s": 224.1,
+    "finishes": {
+     "tool_calls": 4,
+     "stop": 1
+    },
+    "cost": 0.027318839999999997,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-off-1",
+   "outline": "bare",
+   "stay": "off",
+   "rep": 5,
+   "json": true,
+   "proposals": 4,
+   "accepted": 4,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 3,
+    "split_instance": 1
+   },
+   "new_classes": [
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "members": 7,
+     "mostly": "companies",
+     "members_are": "Companies the shop sells to — the ones its customer orders, jobs and shipments run to."
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "members": 8,
+     "mostly": "companies",
+     "members_are": "Companies the shop buys from — coolant, gages and tooling, saw parts and blades, bar stock, and temporary staff."
+    },
+    {
+     "name": "equipment",
+     "parents": [
+      "resource"
+     ],
+     "members": 10,
+     "mostly": "equipment",
+     "members_are": "Physical equipment in service that is neither a machine tool nor a production station: the two forklifts, the gage sets, the saw-blade stock, and the support items — storage racks, fridge, time clock, coffee maker."
+    }
+   ],
+   "recovered": {
+    "people": [],
+    "companies": [
+     "customer under company",
+     "vendor under company"
+    ],
+    "stations": [],
+    "equipment": [
+     "equipment under resource"
+    ],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [
+    "split_instance of fused i54 \"Inspection\""
+   ],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 18,
+   "turns": 5,
+   "stopped": null,
+   "tokens_in": 149561,
+   "tokens_out": 54048,
+   "seconds": 457,
+   "grounds": {
+    "outline line": 4,
+    "source finding": 4,
+    "notes": 4
+   }
+  },
+  {
+   "arm": "half-off-1 BEFORE (recovery-2)",
+   "dir": "BEFORE",
+   "before_pile": "off",
+   "no_change_because": "Everything else held up under checking: the two Diep Nguyen nodes are two distinct roster records (NGDT inactive, NGUD active and doing the CNC 5 punches), i58's 'Replacement bearing'/'three saw blades' names fit one Hyd-Mech order since that vendor supplies both saw parts and blades, and Work done/Job step/Time worked stay correctly empty per the outline. i35 'Trirniox' looks like a misfiled company name inside decision, but it appears in no system and its single note's text is not available to me, so one odd case stays untouched rather than guessed at.",
+   "classes_full": [
+    {
+     "name": "Coolant vendor",
+     "parents": [
+      "Vendor"
+     ],
+     "members": [
+      "i1",
+      "i2",
+      "i6"
+     ],
+     "members_are": "The vendors the shop buys coolant from — the trio whose prices the shop compares against each other.",
+     "grounds": [
+      "outline line",
+      "source finding"
+     ],
+     "evidence": "In the tree, the only vendor-to-vendor relationships anywhere are price comparisons inside this trio: i1 'Blaser' quotes cheaper than i2 'Hangsterfer's', and i6 'Master Fluid' quotes cheaper than i2. These three carry 6 sections between them (2+2+2) in the batch, while every other vendor's notes are about its own orders or services. The outline itself lists 'coolant' as one of the vendor kinds. The data sources confirm the grouping: the trade vendor table marks exactly BLASER, HANGSTER and MASTERFL as Supplies 'coolant', and no other vendor (HILL gages and pins, Hyd-Mech saw parts and blades, John Henry Foster compressor service, Metal Supply bar stock, Staffmark temporary staff). Subclasses for the other vendor kinds would each hold only 1-2 instances with no shared relationships, so I propose only the coolant one. The ids of the two price-comparison notes behind the edges were not shown to me, so I count them as 0 known ids.",
+     "mostly": "companies"
+    }
+   ],
+   "pile": "off",
+   "load": {
+    "requests": 6,
+    "output": 14272,
+    "reasoning": 12462,
+    "largest_output": 7887,
+    "seconds": 118,
+    "longest_request_s": 70.4,
+    "finishes": {
+     "tool_calls": 5,
+     "stop": 1
+    },
+    "cost": 0.010435355,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-off-1",
+   "outline": "half",
+   "stay": "off",
+   "rep": 3,
+   "json": true,
+   "proposals": 2,
+   "accepted": 2,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 1,
+    "move": 1
+   },
+   "new_classes": [
+    {
+     "name": "Coolant vendor",
+     "parents": [
+      "Vendor"
+     ],
+     "members": 3,
+     "mostly": "companies",
+     "members_are": "The vendors the shop buys coolant from — the trio whose prices the shop compares against each other."
+    }
+   ],
+   "recovered": {
+    "stations": [],
+    "equipment": [],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 16,
+   "turns": 6,
+   "stopped": null,
+   "tokens_in": 91390,
+   "tokens_out": 14272,
+   "seconds": 118,
+   "grounds": {
+    "outline line": 2,
+    "source finding": 2,
+    "notes": 1
+   }
+  },
+  {
+   "arm": "half-off-1 BEFORE (recovery-2)",
+   "dir": "BEFORE",
+   "before_pile": "on",
+   "no_change_because": "The remaining pile-ups lack the multi-instance, multi-note evidence a change needs: the event heading's seven instances split only into small thin groups (2 social, 3 safety-ish across about two episodes, 2 problem/rumor), the five commitments left after i48 are one-offs (a quoted service, a price hold, a certification, a sample request, a job offer), and i34 'Vrothaerk Machining' and i35 'Trirniox' appear in no source table, so they cannot be classed or moved on facts. The two Diep Nguyen nodes need no split_instance: the employee roster shows two distinct people (NGDT inactive, hired 2014; NGUD active, hired 2026), matching i24 and i25.",
+   "classes_full": [
+    {
+     "name": "Machines and equipment",
+     "parents": [
+      "resource"
+     ],
+     "members": [
+      "i41",
+      "i46",
+      "i50",
+      "i51",
+      "i53",
+      "i54",
+      "i56",
+      "i57",
+      "i60",
+      "i78",
+      "i79",
+      "i84"
+     ],
+     "members_are": "the shop's machines, benches and mounted tooling — the CNCs, the band saw, the inspection bench and its gauge sets, the deburr bench, the compressor, the forklift, and machine components under repair like the worn spindle bearing.",
+     "grounds": [
+      "source finding",
+      "notes"
+     ],
+     "evidence": "Twelve of the eighteen resources piled on the resource heading are the machines, benches and tooling work runs on, and they recur across the batch's stories: jobs i40/i49 and parts i31/i32 wait on inspection bench i41, whose gauge sets i50/i51 were swapped (ux-z04); CNC 2 (i56) is down to its worn spindle bearing i57, fixed by purchase i58; second-shift hiring i59 is a problem on CNC 3 (i60), where Tomas finished his first week (ux-ad03) and which the new mats i92 help with; Diep runs CNC 5 (i84); Tomas works the deburr bench i78 instead of the saw i79 (ux-am15); the forklift i54 had the near miss i55; the compressor i46 has quarterly service quoted (ux-v02). What remains on the heading is a small different residue: storage racks (i61-i63) and break-room/office items (i43, i89, i90).",
+     "mostly": "stations"
+    },
+    {
+     "name": "Staffing decisions",
+     "parents": [
+      "decision"
+     ],
+     "members": [
+      "i59",
+      "i64",
+      "i70",
+      "i73",
+      "i77",
+      "i83",
+      "i85",
+      "i93"
+     ],
+     "members_are": "decisions about the shop's people: hiring, pay and payroll, clearances and duty assignments, temp status, layoffs and retirement.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "Eight of the twelve decisions piled on the decision heading are about the shop's people: second-shift hiring i59 (the gap the bearing/blades purchase i58 covers), Diep's clearance granting Tomas solo setups i64 (ux-ad03), the overtime pay rate i70, payroll switching to biweekly i73, Tomas's two weeks of light duty i77 (ux-am12, ux-am15), Kayla's temp assignment extension i83 (ux-ao04), the layoff plan i85, and the owner retiring i93. The outline itself names 'staffing' as one of the three things decisions are about, and the role groups already cluster the person-directed decisions (i64, i77, i83 have Our people as their main counterpart). Pricing (i80) and scheduling (i71, i88) remain few enough to stay on the heading.",
+     "mostly": null
+    },
+    {
+     "name": "Tooling and supplies",
+     "parents": [
+      "Material and parts"
+     ],
+     "members": [
+      "i37",
+      "i65",
+      "i92"
+     ],
+     "members_are": "tooling and consumable supplies the shop works with but neither buys as raw stock nor makes for customers: the saw blade out for resharpening, the new coolant, and the new mats.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "All three instances piled on 'Material and parts' fall outside that class's own outline definition ('the stock we buy and the parts we make for customers'): the Hyd-Mech blade i37 is a saw blade sent to vendor Breskund for resharpening (marker-5), not sold to any customer and not raw stock; the new coolant i65 and the new mats i92 (which help work on CNC 3) are shop consumables. The outline recognizes these kinds in the vendors line ('vendors we buy from (material, tooling, coolant, services, temp staff)'), while Stock (i16-i18) and Part (i28-i33) both check out cleanly against the ERP material list and stay as they are.",
+     "mostly": null
+    }
+   ],
+   "pile": "on",
+   "load": {
+    "requests": 5,
+    "output": 24736,
+    "reasoning": 21905,
+    "largest_output": 11961,
+    "seconds": 226,
+    "longest_request_s": 108.9,
+    "finishes": {
+     "tool_calls": 4,
+     "stop": 1
+    },
+    "cost": 0.014768689000000002,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-off-1",
+   "outline": "half",
+   "stay": "off",
+   "rep": 1,
+   "json": true,
+   "proposals": 4,
+   "accepted": 4,
+   "refused": [],
+   "by_kind": {
+    "move": 1,
+    "new_subclass": 3
+   },
+   "new_classes": [
+    {
+     "name": "Machines and equipment",
+     "parents": [
+      "resource"
+     ],
+     "members": 12,
+     "mostly": "stations",
+     "members_are": "the shop's machines, benches and mounted tooling — the CNCs, the band saw, the inspection bench and its gauge sets, the deburr bench, the compressor, the forklift, and machine components under repair like the worn spindle bearing."
+    },
+    {
+     "name": "Staffing decisions",
+     "parents": [
+      "decision"
+     ],
+     "members": 8,
+     "mostly": null,
+     "members_are": "decisions about the shop's people: hiring, pay and payroll, clearances and duty assignments, temp status, layoffs and retirement."
+    },
+    {
+     "name": "Tooling and supplies",
+     "parents": [
+      "Material and parts"
+     ],
+     "members": 3,
+     "mostly": null,
+     "members_are": "tooling and consumable supplies the shop works with but neither buys as raw stock nor makes for customers: the saw blade out for resharpening, the new coolant, and the new mats."
+    }
+   ],
+   "recovered": {
+    "stations": [
+     "Machines and equipment under resource"
+    ],
+    "equipment": [],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 14,
+   "turns": 5,
+   "stopped": null,
+   "tokens_in": 88695,
+   "tokens_out": 24736,
+   "seconds": 226,
+   "grounds": {
+    "outline line": 3,
+    "source finding": 4,
+    "notes": 4
+   }
+  },
+  {
+   "arm": "half-off-1 BEFORE (recovery-2)",
+   "dir": "BEFORE",
+   "before_pile": "off",
+   "no_change_because": "No merges are proposed because no class in the tree is redundant with another and a merge permanently retires a class; likewise no change for i24/i25 'Diep Nguyen' (dbo_Employee shows two genuinely different employees, NGDT inactive hired 2014 versus NGUD active hired 2026-08-03, so the two nodes are correct), for i34 'Vrothaerk Machining' and i35 'Trirniox' (neither appears in any source, so one unwritten section each cannot ground a move), for i58 'Replacement bearing' (the ERP shows no Hyd-Mech purchase order to confirm or refute that the bearing and the three saw blades were separate orders), for a temps subclass (the outline already places temps inside Our people), or for pricing/scheduling decision subclasses (one and two instances — too thin).",
+   "classes_full": [
+    {
+     "name": "Staffing decisions",
+     "parents": [
+      "decision"
+     ],
+     "members": [
+      "i59",
+      "i64",
+      "i70",
+      "i73",
+      "i77",
+      "i83",
+      "i85",
+      "i93"
+     ],
+     "members_are": "Decisions about the shop's workforce: hiring and shifts, pay and payroll, clearances on who may do what, where injured or new people work, temp assignments, layoffs and retirements.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "Eight of the twelve decision instances in the batch are about the workforce: second shift hiring (i59), Tomas cleared for solo setups (i64), overtime pay rate (i70), payroll switches to biweekly (i73), Tomas on light duty for two weeks (i77), Kayla's temp assignment extended through January (i83), layoff plan (i85), owner retiring (i93). They interconnect with the batch's other threads: i77 responds to injury i76 and places i26; i64 grants solo setups to i26; i83 extends the temp assignment of i81; purchase i58 'covers the gap that left' i59. By contrast only one decision is a price change (i80) and two are schedule changes (i71, i88), so staffing is the only decision topic with a real cluster large enough for a class. Not one odd case: it spans at least nine notes.",
+     "mostly": null
+    },
+    {
+     "name": "Health and safety events",
+     "parents": [
+      "event"
+     ],
+     "members": [
+      "i55",
+      "i76",
+      "i94"
+     ],
+     "members_are": "Happenings that endanger or affect the health and safety of people at the shop: near misses, injuries, and the restrictions placed on work because of them.",
+     "grounds": [
+      "source finding",
+      "notes"
+     ],
+     "evidence": "The event root currently holds an unrelated grab-bag (holiday party i44, thanksgiving closure i52, the Exatron burr problem i66, layoff rumor i67) alongside a repeated safety-and-health thread that is neither Work done nor a decision: the forklift near miss on the Toyota forklift (i55), Tomas straining his back lifting a bundle (i76), and the lifting limit that followed for Diep (i94). The shop's responses run through neighbouring classes — decision i77 puts i26 on light duty, commitment i82 is Kayla's forklift certification — so the pattern recurs across at least three events and about four notes, not one odd case; giving it a class keeps the safety thread generalizable instead of scattered across a bare root.",
+     "mostly": null
+    }
+   ],
+   "pile": "off",
+   "load": {
+    "requests": 6,
+    "output": 44886,
+    "reasoning": 42023,
+    "largest_output": 19887,
+    "seconds": 276,
+    "longest_request_s": 123.3,
+    "finishes": {
+     "tool_calls": 5,
+     "stop": 1
+    },
+    "cost": 0.023267441000000003,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-off-1",
+   "outline": "half",
+   "stay": "off",
+   "rep": 2,
+   "json": true,
+   "proposals": 4,
+   "accepted": 4,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 2,
+    "move": 1,
+    "split_instance": 1
+   },
+   "new_classes": [
+    {
+     "name": "Staffing decisions",
+     "parents": [
+      "decision"
+     ],
+     "members": 8,
+     "mostly": null,
+     "members_are": "Decisions about the shop's workforce: hiring and shifts, pay and payroll, clearances on who may do what, where injured or new people work, temp assignments, layoffs and retirements."
+    },
+    {
+     "name": "Health and safety events",
+     "parents": [
+      "event"
+     ],
+     "members": 3,
+     "mostly": null,
+     "members_are": "Happenings that endanger or affect the health and safety of people at the shop: near misses, injuries, and the restrictions placed on work because of them."
+    }
+   ],
+   "recovered": {
+    "stations": [],
+    "equipment": [],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [
+    "split_instance of i41 \"inspect\", which is not fused"
+   ],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 18,
+   "turns": 6,
+   "stopped": null,
+   "tokens_in": 187902,
+   "tokens_out": 44886,
+   "seconds": 276,
+   "grounds": {
+    "outline line": 2,
+    "source finding": 4,
+    "notes": 4
+   }
+  },
+  {
+   "arm": "half-off-1 BEFORE (recovery-2)",
+   "dir": "BEFORE",
+   "before_pile": "off",
+   "no_change_because": "i24/i25 are two real people (roster: NGDT inactive since 2014 hire, NGUD active since 2026), the one-offs Vrothaerk (i34), Trirniox (i35), Kvouskirk (i36) and Glioxiomb (i39) appear in no customer or vendor table so their current placements stand, i47 was only quoted (no PO exists) so it rightly stays a commitment, and i37/i65/i92 (blade, coolant, mats) are too few and too heterogeneous, with no outline wording, to ground a tooling-and-supplies subclass.",
+   "classes_full": [],
+   "pile": "off",
+   "load": {
+    "requests": 5,
+    "output": 40194,
+    "reasoning": 37942,
+    "largest_output": 17489,
+    "seconds": 283,
+    "longest_request_s": 158.1,
+    "finishes": {
+     "tool_calls": 4,
+     "stop": 1
+    },
+    "cost": 0.02423472,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-off-1",
+   "outline": "half",
+   "stay": "off",
+   "rep": 1,
+   "json": true,
+   "proposals": 3,
+   "accepted": 3,
+   "refused": [],
+   "by_kind": {
+    "move": 2,
+    "split_instance": 1
+   },
+   "new_classes": [],
+   "recovered": {
+    "stations": [],
+    "equipment": [],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [
+    "split_instance of i58 \"Replacement bearing\", which is not fused"
+   ],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 14,
+   "turns": 5,
+   "stopped": null,
+   "tokens_in": 141791,
+   "tokens_out": 40194,
+   "seconds": 283,
+   "grounds": {
+    "outline line": 3,
+    "source finding": 3,
+    "notes": 3
+   }
+  },
+  {
+   "arm": "half-off-1 BEFORE (recovery-2)",
+   "dir": "BEFORE",
+   "before_pile": "on",
+   "no_change_because": "The leftovers on the event and commitment headings (holiday party, thanksgiving closure, forklift near miss, burr problem, layoff rumor, Tomas's injury, Diep's lifting limit; compressor service, Brightline price hold, forklift certification, sample parts, the permanent job) are unrelated one-offs for which the outline names no kinds beyond Jobs and Purchases, so they stay rather than seed two-or-three-instance classes. The remaining name checks came back static: the two 'Diep Nguyen' nodes match the roster's two records (NGDT inactive, NGUD active), Vrothaerk Machining, Glioxiomb Instruments, Kvouskirk Metals, Breskund and Corvane Medical appear in no customer or vendor table so their filed roles stand, 'Trirniox' matches nothing in the sources so i35 stays the decision as written, and Job step / Time worked / Work done stay empty because the outline brings those in only when someone writes about them.",
+   "classes_full": [
+    {
+     "name": "Tooling and supplies",
+     "parents": [
+      "Material and parts"
+     ],
+     "members": [
+      "i37",
+      "i50",
+      "i51",
+      "i65",
+      "i92"
+     ],
+     "members_are": "Tooling and consumable supplies the shop works with — the saw blade, the pin-gage sets, the cutting coolant, the floor mats — material things that are neither the raw stock it buys nor the finished parts it makes for customers.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "The outline defines Material and parts as 'the stock we buy and the parts we make for customers', and the tree's Stock and Part subclasses already hold exactly those; five instances sit on the parent heading because they are neither. Their notes and relationships show reusable tooling — the Hyd-Mech blade swapped out and sent to i38 Breskund for resharpening (marker-5); the old pin-gauge set retired and the new HILL set put on the INSPECT-2 bench (ux-z04) — and consumable supplies — the new coolant (i65) and the new mats that help with work on i60 CNC 3 (i92). Giving them one subclass empties the Material and parts heading and sharpens Stock and Part.",
+     "mostly": "equipment"
+    },
+    {
+     "name": "Machines and workstations",
+     "parents": [
+      "resource"
+     ],
+     "members": [
+      "i41",
+      "i46",
+      "i53",
+      "i54",
+      "i56",
+      "i60",
+      "i78",
+      "i79",
+      "i84"
+     ],
+     "members_are": "The machines, benches and vehicles work is run on — the CNC machines, the band saw, the compressor, the Toyota forklift, the deburr bench and the inspection stations (both halves of i41 once the split below is made).",
+     "grounds": [
+      "source finding",
+      "notes"
+     ],
+     "evidence": "Nine instances sit directly on the resource heading and every one is treated by the notes as equipment work runs on or is scheduled around: i40 is delayed by a backlog at i41 and i31/i32 wait there, while i19 reported the backup and i23 says the station is down; i47 is service on the compressor i46; i26 finished his first week on i60 and i25 runs i84; Tomas's light duty moved him from i79 the saw to i78 the deburr bench (ux-am15); i56 CNC 2 is down awaiting the replacement bearing in i58; i55 is a near miss on the forklift i54. The production system confirms each named machine or station exists as such, so this is one kind the shop already acts on, not an ad-hoc bucket; the remaining resource instances (fridge, coffee maker, time clock, the racks, the worn spindle bearing) stay on the heading for a later pass.",
+     "mostly": "stations"
+    }
+   ],
+   "pile": "on",
+   "load": {
+    "requests": 5,
+    "output": 47452,
+    "reasoning": 44172,
+    "largest_output": 26032,
+    "seconds": 323,
+    "longest_request_s": 137.7,
+    "finishes": {
+     "tool_calls": 4,
+     "stop": 1
+    },
+    "cost": 0.031334542,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-off-1",
+   "outline": "half",
+   "stay": "off",
+   "rep": 2,
+   "json": true,
+   "proposals": 4,
+   "accepted": 4,
+   "refused": [],
+   "by_kind": {
+    "move": 1,
+    "new_subclass": 2,
+    "split_instance": 1
+   },
+   "new_classes": [
+    {
+     "name": "Tooling and supplies",
+     "parents": [
+      "Material and parts"
+     ],
+     "members": 5,
+     "mostly": "equipment",
+     "members_are": "Tooling and consumable supplies the shop works with — the saw blade, the pin-gage sets, the cutting coolant, the floor mats — material things that are neither the raw stock it buys nor the finished parts it makes for customers."
+    },
+    {
+     "name": "Machines and workstations",
+     "parents": [
+      "resource"
+     ],
+     "members": 9,
+     "mostly": "stations",
+     "members_are": "The machines, benches and vehicles work is run on — the CNC machines, the band saw, the compressor, the Toyota forklift, the deburr bench and the inspection stations (both halves of i41 once the split below is made)."
+    }
+   ],
+   "recovered": {
+    "stations": [
+     "Machines and workstations under resource"
+    ],
+    "equipment": [],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [
+    "split_instance of i41 \"inspect\", which is not fused"
+   ],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 17,
+   "turns": 5,
+   "stopped": null,
+   "tokens_in": 178608,
+   "tokens_out": 47452,
+   "seconds": 323,
+   "grounds": {
+    "outline line": 2,
+    "source finding": 4,
+    "notes": 4
+   }
+  },
+  {
+   "arm": "half-off-1 BEFORE (recovery-2)",
+   "dir": "BEFORE",
+   "before_pile": "on",
+   "no_change_because": "The remaining pile-ups are left alone for lack of cross-instance evidence: Vrothaerk Machining (i34) sits on Company but neither the graph's one note nor the ERP (no customer or vendor record) says which kind it is, and the small residues — the storage racks, the gauge sets, the break-room items, the pay/pricing/scheduling decisions, the party/closure/problem/rumor events, and the two Diep Nguyen nodes i24/i25 (two ERP records, no instance-merge remedy offered) — are each too thin to generalize from.",
+   "classes_full": [
+    {
+     "name": "Machines and work centers",
+     "parents": [
+      "resource"
+     ],
+     "members": [
+      "i41",
+      "i46",
+      "i53",
+      "i54",
+      "i56",
+      "i60",
+      "i78",
+      "i79",
+      "i84"
+     ],
+     "members_are": "The shop's equipment that work is run on or with: the CNC mills, the saw, the deburr bench, the inspection station, plus the forklift and the compressor.",
+     "grounds": [
+      "source finding",
+      "notes"
+     ],
+     "evidence": "Nine of the eighteen instances sitting directly on resource are machines or work centers, and the graph's relationships treat them as one kind: jobs and parts queue at the inspection work center (i40 delayed by a backlog at i41, i49 waiting on FINAL INSP there, i31 and i32 waiting on it, gauge sets i50/i51 mounted on it); Tomas Reyes finished his first week running CNC 3 (i60) and Diep Nguyen runs CNC 5 (i84); Tomas's light duty moved him from the saw (i79) to the deburr bench (i78); CNC 2 (i56) carries its own defect (i57) and its awaiting purchase (i58); the near miss i55 struck the forklift i54 and the service commitment i47 is on the compressor i46. Notes ux-ad03 (first week on CNC 3), ux-am15 (deburr bench instead of the saw), ux-z04 (gauge sets on INSPECT-2) and ux-v02 (quarterly compressor service) all speak of these nine as equipment; nothing else on the resource root forms so large a coherent group.",
+     "mostly": "stations"
+    },
+    {
+     "name": "Supplies and tooling",
+     "parents": [
+      "Material and parts"
+     ],
+     "members": [
+      "i37",
+      "i65",
+      "i92"
+     ],
+     "members_are": "Material things the shop works with that are neither raw stock nor finished parts — tooling such as the saw blade and consumable supplies such as coolant and floor mats.",
+     "grounds": [
+      "source finding",
+      "notes"
+     ],
+     "evidence": "The three instances sitting directly on Material and parts are all neither Stock nor Part: the Hyd-Mech blade (i37) is tooling that was swapped out and sent back to Breskund for resharpening (marker-5); 'the new coolant' (i65) is a consumable the shop was weighing against the coolant vendors Blaser, Hangsterfer's and Master Fluid; 'the new mats' (i92) are supplies credited with helping work on CNC 3. Each came in through its own note (one section apiece), so these three tooling/supply things are exactly the residue the Stock and Part subclasses do not cover.",
+     "mostly": null
+    },
+    {
+     "name": "Staffing decisions",
+     "parents": [
+      "decision"
+     ],
+     "members": [
+      "i59",
+      "i64",
+      "i77",
+      "i83",
+      "i85",
+      "i93"
+     ],
+     "members_are": "Decisions about the shop's people: hiring, skill clearances, duty assignments, temp assignments, layoffs and retirement.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "Six of the twelve decisions sitting on the decision heading are about people: second shift hiring (i59, tied to the CNC 3 problem), Tomas cleared for solo setups (i64, a clearance made by Diep Nguyen), Tomas on light duty for two weeks (i77, the response to injury i76), Kayla's temp assignment extended through January (i83), the layoff plan (i85) and the owner retiring (i93). The notes bear the people framing out repeatedly: ux-ad03 (Diep clears Tomas), ux-am12 and ux-am15 (Tomas's injury and light-duty assignment), ux-ao04 (Kayla's extension). The outline itself names staffing as one of the decision kinds; the pricing (i80) and scheduling (i71, i88) sides and the unidentifiable i35 'Trirniox' stay on decision for lack of comparable mass.",
+     "mostly": null
+    },
+    {
+     "name": "Safety events",
+     "parents": [
+      "event"
+     ],
+     "members": [
+      "i55",
+      "i76",
+      "i94"
+     ],
+     "members_are": "Events about people's safety and health on the floor: near misses, injuries, and the lifting restrictions that follow them.",
+     "grounds": [
+      "source finding",
+      "notes"
+     ],
+     "evidence": "Three of the seven events sitting on the event heading are person-safety events, and the graph even links two of them: the forklift near miss (i55, a near miss on the Toyota forklift i54), Tomas strained his back lifting a bundle (i76, an injury to i26 whose recorded response is the light-duty decision i77), and the no-lifting-over-20-pounds-for-two-weeks limit (i94, a lifting limit on Diep Nguyen). The holiday party (i44), the thanksgiving closure (i52), the Exatron burr problem (i66) and the layoff rumor (i67) share no such thread, so the subclass takes only these three.",
+     "mostly": null
+    }
+   ],
+   "pile": "on",
+   "load": {
+    "requests": 5,
+    "output": 44490,
+    "reasoning": 41518,
+    "largest_output": 29842,
+    "seconds": 338,
+    "longest_request_s": 211.5,
+    "finishes": {
+     "tool_calls": 4,
+     "stop": 1
+    },
+    "cost": 0.024429716,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-off-1",
+   "outline": "half",
+   "stay": "off",
+   "rep": 3,
+   "json": true,
+   "proposals": 5,
+   "accepted": 5,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 4,
+    "move": 1
+   },
+   "new_classes": [
+    {
+     "name": "Machines and work centers",
+     "parents": [
+      "resource"
+     ],
+     "members": 9,
+     "mostly": "stations",
+     "members_are": "The shop's equipment that work is run on or with: the CNC mills, the saw, the deburr bench, the inspection station, plus the forklift and the compressor."
+    },
+    {
+     "name": "Supplies and tooling",
+     "parents": [
+      "Material and parts"
+     ],
+     "members": 3,
+     "mostly": null,
+     "members_are": "Material things the shop works with that are neither raw stock nor finished parts — tooling such as the saw blade and consumable supplies such as coolant and floor mats."
+    },
+    {
+     "name": "Staffing decisions",
+     "parents": [
+      "decision"
+     ],
+     "members": 6,
+     "mostly": null,
+     "members_are": "Decisions about the shop's people: hiring, skill clearances, duty assignments, temp assignments, layoffs and retirement."
+    },
+    {
+     "name": "Safety events",
+     "parents": [
+      "event"
+     ],
+     "members": 3,
+     "mostly": null,
+     "members_are": "Events about people's safety and health on the floor: near misses, injuries, and the lifting restrictions that follow them."
+    }
+   ],
+   "recovered": {
+    "stations": [
+     "Machines and work centers under resource"
+    ],
+    "equipment": [],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 16,
+   "turns": 5,
+   "stopped": null,
+   "tokens_in": 191344,
+   "tokens_out": 44490,
+   "seconds": 338,
+   "grounds": {
+    "source finding": 5,
+    "notes": 5,
+    "outline line": 2
+   }
+  },
+  {
+   "arm": "bare-off-1 BEFORE (recovery-2)",
+   "dir": "BEFORE",
+   "before_pile": "off",
+   "no_change_because": "Nothing else clears the bar: i6 and i7 'Diep Nguyen' are two real employee records (people: NGDT hired 2014, inactive; NGUD active today), so the graph is right to hold both and no instance or class change is needed there; and the thinner temptations - a temp-worker subclass under person (only i84/i88, one of whom just went permanent, and neither appears in the shop's own employee file), a customer-vs-vendor split of company, or reclassifying the single i16 blade stock (which the source tracks as Equipment in service at SAW) - are one-or-two-instance patterns without multi-note support, so the tree stays as it is apart from the two proposals above.",
+   "classes_full": [
+    {
+     "name": "equipment",
+     "parents": [
+      "machine"
+     ],
+     "members": [
+      "i56",
+      "i70",
+      "i71",
+      "i86",
+      "i95",
+      "i96"
+     ],
+     "members_are": "Shop equipment that is not a machine tool, not material-handling equipment and not tooling in service: break-room appliances, office equipment, storage racks and work benches.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "The machine class is for 'machine tools, material-handling equipment and tooling in service', yet 6 of its 18 instances are none of those three: i56 fridge, i70/i71 storage racks C1/C2 (whose only role in the graph is holding material i11/i12), i86 deburr bench, i95 time clock (holiday schedule i94 is posted next to it), i96 break room coffee maker (problem i97 sits on it). The outline itself names 'equipment' as one of the four kinds of resources, and no class ever grew for it. The boundary is clean and holds for everything left in machine: i13/i14 forklifts are material-handling equipment, i15/i62 gage sets and i16 blade stock are tooling in service, i17-i22 CNCs and saw are machine tools, and i54's inspection stations are work centers that stay in machine.",
+     "mostly": null
+    }
+   ],
+   "pile": "off",
+   "load": {
+    "requests": 7,
+    "output": 29713,
+    "reasoning": 27385,
+    "largest_output": 17120,
+    "seconds": 183,
+    "longest_request_s": 137.1,
+    "finishes": {
+     "tool_calls": 6,
+     "stop": 1
+    },
+    "cost": 0.021287823,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-off-1",
+   "outline": "bare",
+   "stay": "off",
+   "rep": 1,
+   "json": true,
+   "proposals": 2,
+   "accepted": 2,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 1,
+    "split_instance": 1
+   },
+   "new_classes": [
+    {
+     "name": "equipment",
+     "parents": [
+      "machine"
+     ],
+     "members": 6,
+     "mostly": null,
+     "members_are": "Shop equipment that is not a machine tool, not material-handling equipment and not tooling in service: break-room appliances, office equipment, storage racks and work benches."
+    }
+   ],
+   "recovered": {
+    "people": [],
+    "companies": [],
+    "stations": [],
+    "equipment": [],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [
+    "split_instance of fused i54 \"Inspection\""
+   ],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 12,
+   "turns": 7,
+   "stopped": null,
+   "tokens_in": 195364,
+   "tokens_out": 29713,
+   "seconds": 183,
+   "grounds": {
+    "outline line": 2,
+    "source finding": 2,
+    "notes": 2
+   }
+  },
+  {
+   "arm": "bare-off-1 BEFORE (recovery-2)",
+   "dir": "BEFORE",
+   "before_pile": "on",
+   "no_change_because": "Everything else holds as grown: decision and action are leaf classes the outline names as single kinds and their 12 and 5 members sit there of necessity (sub-kinds would rest on one section apiece); work done is empty by design because clock punches live in people dbo_Time_Punch, exactly the outline's 'leave in our systems where a system holds them'; and machine's own charter ('machines and equipment') already covers the racks, bench, inspection station and break-room items. The apparent duplicate 'Diep Nguyen' (i6/i7) is two real people per dbo_Employee — NGDT hired 2014-05-12, now Inactive, and NGUD hired 2026-08-03, active, the subject of i66's starting rate — so no instance change is due; the remaining oddities (the one-section decision i46 'Trirniox', and the notes-only acquaintances Traernax Lindqvist, Grazzalt, Vrothaerk Machining, Kvouskirk Metals and Glioxiomb Instruments, which appear in no customer or vendor table) are instance-level matters, each already in its right class.",
+   "classes_full": [
+    {
+     "name": "shop happening",
+     "parents": [
+      "event"
+     ],
+     "members": [
+      "i57",
+      "i63",
+      "i75",
+      "i85",
+      "i90",
+      "i94",
+      "i100"
+     ],
+     "members_are": "Things that happened at or around the shop that are none of the outline's event kinds — not a decision, not an action someone did, not clock-punch work, not a machine or equipment fault: shop occasions and notices (holiday party, thanksgiving closure, posted holiday schedule), personnel incidents (Tomas's injury, Diep's doctor note) and commercial weather (layoff rumor, Exatron dispute).",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "All seven sit directly on event, a heading with four subclasses, and none fits any of them: decision's members are all instructions or policy choices (i66 pay rate, i69 reduced speed, i72 setup authorization, i74 dosing, i78, i82 payroll cadence, i87 price increase, i92, i98, i44, i99), action's five are individual doings (i50 blade swap, i59 overtime, i73 first week, i80 review, i81 shipment), and problem's five members are all problems with shop equipment (i64, i65, i67, i79, i97) — while a party, a closure, a posted schedule, a rumor and a dispute are neither doings nor faults, and i85/i100 concern a person's fitness for work, not an equipment fault. This spans the batch rather than being one odd case: seven stranded instances, one section each (7 sections), and the readable notes show recurring kinds — ux-am12 (strained back, two weeks light duty) and ux-aw10 (no lifting over 20 pounds) are both fitness-for-work happenings, ux-ao12 is a commercial dispute with a customer. Holiday calendar items, injuries and customer troubles recur month to month, so the class keeps generalizing future batches.",
+     "mostly": null
+    },
+    {
+     "name": "agreement",
+     "parents": [
+      "commitment"
+     ],
+     "members": [
+      "i77",
+      "i89"
+     ],
+     "members_are": "Standing promises arranged with another party that have a term or duration but are not orders for work or goods — customer price holds, staffing and temp arrangements.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "Both sit directly on commitment, a heading whose only subclasses are customer order and vendor order, and neither fits: i77 Brightline price hold promises no work or delivery — it is a term holding the unit price of i24 BL-BLANK-100 through Q2 conditional on March delivery (ux-ai04) — and i89 Kayla's temp assignment is a staffing arrangement extended through January (ux-ao04), not a purchase order for material or tooling like vendor order's members i68 (replacement bearing) and i91 (three saw blades). The two readable notes share one shape — a term agreed with the other side, with a duration and a condition, rather than a deliverable order — and both kinds recur in shop life (customer price terms, agency staffing), so the class generalizes beyond these two instances.",
+     "mostly": null
+    }
+   ],
+   "pile": "on",
+   "load": {
+    "requests": 4,
+    "output": 52653,
+    "reasoning": 49896,
+    "largest_output": 39468,
+    "seconds": 261,
+    "longest_request_s": 166.6,
+    "finishes": {
+     "tool_calls": 3,
+     "stop": 1
+    },
+    "cost": 0.034722537,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-off-1",
+   "outline": "bare",
+   "stay": "off",
+   "rep": 2,
+   "json": true,
+   "proposals": 3,
+   "accepted": 3,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 2,
+    "split_instance": 1
+   },
+   "new_classes": [
+    {
+     "name": "shop happening",
+     "parents": [
+      "event"
+     ],
+     "members": 7,
+     "mostly": null,
+     "members_are": "Things that happened at or around the shop that are none of the outline's event kinds — not a decision, not an action someone did, not clock-punch work, not a machine or equipment fault: shop occasions and notices (holiday party, thanksgiving closure, posted holiday schedule), personnel incidents (Tomas's injury, Diep's doctor note) and commercial weather (layoff rumor, Exatron dispute)."
+    },
+    {
+     "name": "agreement",
+     "parents": [
+      "commitment"
+     ],
+     "members": 2,
+     "mostly": null,
+     "members_are": "Standing promises arranged with another party that have a term or duration but are not orders for work or goods — customer price holds, staffing and temp arrangements."
+    }
+   ],
+   "recovered": {
+    "people": [],
+    "companies": [],
+    "stations": [],
+    "equipment": [],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [
+    "split_instance of fused i54 \"Inspection\""
+   ],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 15,
+   "turns": 4,
+   "stopped": null,
+   "tokens_in": 169217,
+   "tokens_out": 52653,
+   "seconds": 261,
+   "grounds": {
+    "outline line": 3,
+    "source finding": 3,
+    "notes": 3
+   }
+  },
+  {
+   "arm": "bare-off-1 BEFORE (recovery-2)",
+   "dir": "BEFORE",
+   "before_pile": "off",
+   "no_change_because": "No change for the Diep Nguyen nodes: dbo_Employee shows two distinct employees named Diep Nguyen (NGDT inactive, hired 2014; NGUD active, hired 2026-08-03), so i6 and i7 are two members, not a duplicate. Nothing proposed for the temps (Kayla i88 just converted to permanent, making a temp subclass unstable), the role-unconfirmed companies (i45, i47, i52, i93), or single-instance oddities like i46 'Trirniox', the fridge i56, time clock i95 and coffee maker i96 — one instance and thin notes do not clear the evidence bar.",
+   "classes_full": [
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "members": [
+      "i29",
+      "i30",
+      "i31",
+      "i32",
+      "i33",
+      "i34",
+      "i35"
+     ],
+     "members_are": "The companies the shop sells parts to — those on the customer side of orders, quoted jobs and part-for links.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "Across the tree, these seven sit on the selling side of every customer-facing link: i30, i31, i33, i35 are second ends of customer orders (i53, i58, i60, i61, i76, i83), i32 is a part-for link (i25 for Cohu), i29 is the firm Karl Moberg (i3) says loses the shop money on quoted bearing jobs, and i34 has two sections of its own. The company class's own description already names 'the customers it sells to', and the tree pairs this with the existing 'customer order' subclass of commitment — a customer class completes that pairing on the agent side. i45 Vrothaerk, i47 Kvouskirk Metals, i52 Glioxiomb Instruments and i93 Corvane Medical stay directly under company: no order, part or note ties them to either role.",
+     "mostly": "companies"
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "members": [
+      "i36",
+      "i37",
+      "i38",
+      "i39",
+      "i40",
+      "i41",
+      "i42",
+      "i43",
+      "i51"
+     ],
+     "members_are": "The companies the shop buys from — suppliers of coolant, tooling, stock, machine parts, services and temp staff.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "These nine sit on the buying side: the three coolant suppliers quote against each other (i36 Blaser cheaper than i37 Hangsterfer's; i41 Master Fluid cheaper than i37), i38 HILL invoiced the old gage set i15, i39 Hyd-Mech is the supplier behind vendor order i91 'three saw blades' for i22, i43 Staffmark supplies the temp Andre (i84), and i51 Breskund takes blades back for resharpening. i51's membership rests on note marker-5 alone ('goes back to Breskund for resharpening') — it has no vendor record in the ERP, so it is included on the note's evidence and flagged here. i45, i47, i52, i93 stay under company for lack of any role evidence.",
+     "mostly": "companies"
+    },
+    {
+     "name": "forklift",
+     "parents": [
+      "machine"
+     ],
+     "members": [
+      "i13",
+      "i14"
+     ],
+     "members_are": "The shop's two forklifts used for material handling — the Hyster in the warehouse and the Toyota at the dock.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "Both forklifts drew their own notes in the batch: i65 'forklift near miss' is a problem on i14 and i79 'forklift tire leak' is a problem on i13, and i88 Kayla wants her certification on i14 — incidents and training that attach to forklifts as a kind, while the rest of the machine class is machine tools, tooling and benches. The machine class's own description names 'material-handling equipment' as a distinct strand of its members.",
+     "mostly": "equipment"
+    },
+    {
+     "name": "storage rack",
+     "parents": [
+      "machine"
+     ],
+     "members": [
+      "i70",
+      "i71"
+     ],
+     "members_are": "The shop's material racks C1 and C2 that hold raw bar stock.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "i70 and i71 are the only 'machine' nodes whose every relationship is with material — i12 TI-BAR-1 is stored in i70 and i71 holds i12 — and their four sections are all about what sits on the racks. Unlike every machine tool they appear in no order, problem, decision or operation. Classing them as storage racks keeps 'machine' to machines in service and makes the storage relationship readable.",
+     "mostly": null
+    }
+   ],
+   "pile": "off",
+   "load": {
+    "requests": 7,
+    "output": 19188,
+    "reasoning": 16433,
+    "largest_output": 10531,
+    "seconds": 66,
+    "longest_request_s": 36.2,
+    "finishes": {
+     "tool_calls": 6,
+     "stop": 1
+    },
+    "cost": 0.012851334,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-off-1",
+   "outline": "bare",
+   "stay": "off",
+   "rep": 3,
+   "json": true,
+   "proposals": 5,
+   "accepted": 5,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 4,
+    "split_instance": 1
+   },
+   "new_classes": [
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "members": 7,
+     "mostly": "companies",
+     "members_are": "The companies the shop sells parts to — those on the customer side of orders, quoted jobs and part-for links."
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "members": 9,
+     "mostly": "companies",
+     "members_are": "The companies the shop buys from — suppliers of coolant, tooling, stock, machine parts, services and temp staff."
+    },
+    {
+     "name": "forklift",
+     "parents": [
+      "machine"
+     ],
+     "members": 2,
+     "mostly": "equipment",
+     "members_are": "The shop's two forklifts used for material handling — the Hyster in the warehouse and the Toyota at the dock."
+    },
+    {
+     "name": "storage rack",
+     "parents": [
+      "machine"
+     ],
+     "members": 2,
+     "mostly": null,
+     "members_are": "The shop's material racks C1 and C2 that hold raw bar stock."
+    }
+   ],
+   "recovered": {
+    "people": [],
+    "companies": [
+     "customer under company",
+     "vendor under company"
+    ],
+    "stations": [],
+    "equipment": [
+     "forklift under machine"
+    ],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [
+    "split_instance of fused i54 \"Inspection\""
+   ],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 12,
+   "turns": 7,
+   "stopped": null,
+   "tokens_in": 117030,
+   "tokens_out": 19188,
+   "seconds": 66,
+   "grounds": {
+    "outline line": 5,
+    "source finding": 5,
+    "notes": 5
+   }
+  },
+  {
+   "arm": "bare-off-1 BEFORE (recovery-2)",
+   "dir": "BEFORE",
+   "before_pile": "on",
+   "no_change_because": "Everything else checks out or falls below the bar for change: the seven events and two commitments piled on their headings are one-note happenings and one-off arrangements (party, closure, rumor, dispute, price hold, temp extension) sharing no kind the outline names, the pile-up marks on decision (12/12) and action (5/5) cover every instance of those classes and so discriminate nothing, and a Staffmark-temp subclass would enshrine a two-person status — one of whom converts to a permanent hire on December 1 — not a kind, even though the employee table indeed omits Andre and Kayla while Staffmark's vendor record says 'temporary staff'. The tempting source-shaped changes stay declined — the ERP keeps parts and raw stock in one table and customers and vendors in two, but the outline files material, part and company exactly as the graph already has them, 'work done' is rightly empty because the clock punches live in the people source, and the five companies absent from the ERP (Vrothaerk Machining, Kvouskirk Metals, Breskund, Glioxiomb Instruments, Corvane Medical) are simply not entered yet.",
+   "classes_full": [],
+   "pile": "on",
+   "load": {
+    "requests": 6,
+    "output": 61757,
+    "reasoning": 59559,
+    "largest_output": 34324,
+    "seconds": 376,
+    "longest_request_s": 279.8,
+    "finishes": {
+     "tool_calls": 5,
+     "stop": 1
+    },
+    "cost": 0.041180579,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-off-1",
+   "outline": "bare",
+   "stay": "off",
+   "rep": 1,
+   "json": true,
+   "proposals": 2,
+   "accepted": 2,
+   "refused": [],
+   "by_kind": {
+    "split_instance": 2
+   },
+   "new_classes": [],
+   "recovered": {
+    "people": [],
+    "companies": [],
+    "stations": [],
+    "equipment": [],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [
+    "split_instance of i7 \"Diep Nguyen\", which is not fused"
+   ],
+   "good": [
+    "split_instance of fused i54 \"Inspection\""
+   ],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 20,
+   "turns": 6,
+   "stopped": null,
+   "tokens_in": 256923,
+   "tokens_out": 61757,
+   "seconds": 376,
+   "grounds": {
+    "source finding": 2,
+    "notes": 2
+   }
+  },
+  {
+   "arm": "bare-off-1 BEFORE (recovery-2)",
+   "dir": "BEFORE",
+   "before_pile": "off",
+   "no_change_because": "No class-level change is warranted by this batch: the tree already realizes the outline's four roots as the shop wrote them — machines and equipment share one 'machine' class ('machine tools, material-handling equipment and tooling in service'), commitments divide into customer and vendor orders, and 'work done' stays empty because clock punches live in the people system — and the tempting oddities dissolve on checking: i6 and i7 are two different Diep Nguyens per the employee master (NGDT inactive, NGUD the active new hire), the fridge, time clock and coffee maker are 'equipment' that the machine class as written covers, Andre and Kayla's temp status is already carried by their Staffmark and temp-assignment relationships and is transient (ux-au04 has Kayla going permanent), four of the five problems have no maintenance-system ticket so the notes are their only record, and no merge, class split, new subclass or instance move meets the bar of evidence across several instances and several notes.",
+   "classes_full": [],
+   "pile": "off",
+   "load": {
+    "requests": 6,
+    "output": 51147,
+    "reasoning": 49277,
+    "largest_output": 30116,
+    "seconds": 205,
+    "longest_request_s": 126.2,
+    "finishes": {
+     "tool_calls": 5,
+     "stop": 1
+    },
+    "cost": 0.040731471500000005,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-off-1",
+   "outline": "bare",
+   "stay": "off",
+   "rep": 2,
+   "json": true,
+   "proposals": 1,
+   "accepted": 1,
+   "refused": [],
+   "by_kind": {
+    "split_instance": 1
+   },
+   "new_classes": [],
+   "recovered": {
+    "people": [],
+    "companies": [],
+    "stations": [],
+    "equipment": [],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [
+    "split_instance of fused i54 \"Inspection\""
+   ],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 21,
+   "turns": 6,
+   "stopped": null,
+   "tokens_in": 243417,
+   "tokens_out": 51147,
+   "seconds": 205,
+   "grounds": {
+    "outline line": 1,
+    "source finding": 1,
+    "notes": 1
+   }
+  },
+  {
+   "arm": "bare-off-1 BEFORE (recovery-2)",
+   "dir": "BEFORE",
+   "before_pile": "on",
+   "no_change_because": "Everything else holds as grown: the 12 decisions and 5 actions all fit their heading classes with no coherent sub-kind spanning several instances, work done is empty by design because clock punches live in the people system's time-punch table (r2) — exactly the system-held events the outline says to leave behind — company should not be split by customer/vendor roles since the sources' own Customer and Vendor tables (r9, r10) miss members the graph rightly keeps (Corvane Medical is in no table yet; Vrothaerk, Kvouskirk and Glioxiomb are in neither) and classes may not be shaped after source tables anyway, and the temps (Andre, Kayla) are held on person through their Staffmark relationships rather than a status class that would churn (Kayla goes permanent December 1). The two 'Diep Nguyen' nodes are likewise not a defect: the employee table holds two distinct records (NGDT inactive, hired 2014; NGUD active, hired 2026-08-03 — the new hire whose starting rate note ux-aa07 sets), so i6 and i7 are two people, not duplicates (r1).",
+   "classes_full": [
+    {
+     "name": "occurrence",
+     "parents": [
+      "event"
+     ],
+     "members": [
+      "i57",
+      "i63",
+      "i75",
+      "i85",
+      "i90",
+      "i94",
+      "i100"
+     ],
+     "members_are": "One-off things that happened around the shop that are not work done, problems, or decisions — calendar and social items (the holiday party, the thanksgiving closure, the posted holiday schedule) and trouble and news (the layoff rumor, the Exatron dispute, Tomas's back injury, Diep's doctor note).",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "These seven are the only instances sitting directly on event, a class that already has four subclasses (work done, problem, decision, action), and none of the four fits any of them: a party, a closure, a posted schedule, a rumor, a dispute, an injury and a doctor's note are neither deeds (action), choices (decision), machine faults (problem) nor clock-punched work (work done). The workers themselves declined every existing subclass by filing all seven straight onto the root, and their seven sections span seven different notes across the batch, so this is a recurring kind with no home, not one odd case. Their sections' ids were not surfaced this pass except the three listed; the other four sections were not shown.",
+     "mostly": null
+    },
+    {
+     "name": "agreement",
+     "parents": [
+      "commitment"
+     ],
+     "members": [
+      "i77",
+      "i89"
+     ],
+     "members_are": "Promises agreed with a customer or vendor that are not orders for work or goods — the Brightline price hold on the blanks and Kayla's temp assignment with Staffmark.",
+     "grounds": [
+      "outline line",
+      "source finding",
+      "notes"
+     ],
+     "evidence": "commitment has two subclasses (customer order, vendor order) yet two instances sit directly on it, and both are the same shape: a promise agreed with an outside party that is not an order. Brightline agreed to hold the blanks' unit price through Q2 if the blanks ship by March — a promise about price, attached to order 3260455 but not itself an order for work or delivery; Kayla's temp assignment was extended through January — a staffing arrangement with the temp vendor, not a purchase order for material or tooling (vendor order's own definition), and nothing we owe Brightline under the hold itself (so not a customer order). Two instances is the minimum, but the pile-up flag plus two same-shaped notes justify the kind; future price holds and staffing arrangements then stop heaping on the root.",
+     "mostly": null
+    }
+   ],
+   "pile": "on",
+   "load": {
+    "requests": 5,
+    "output": 68839,
+    "reasoning": 66600,
+    "largest_output": 44488,
+    "seconds": 476,
+    "longest_request_s": 321.7,
+    "finishes": {
+     "tool_calls": 4,
+     "stop": 1
+    },
+    "cost": 0.041257260000000004,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-off-1",
+   "outline": "bare",
+   "stay": "off",
+   "rep": 3,
+   "json": true,
+   "proposals": 3,
+   "accepted": 3,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 2,
+    "split_instance": 1
+   },
+   "new_classes": [
+    {
+     "name": "occurrence",
+     "parents": [
+      "event"
+     ],
+     "members": 7,
+     "mostly": null,
+     "members_are": "One-off things that happened around the shop that are not work done, problems, or decisions — calendar and social items (the holiday party, the thanksgiving closure, the posted holiday schedule) and trouble and news (the layoff rumor, the Exatron dispute, Tomas's back injury, Diep's doctor note)."
+    },
+    {
+     "name": "agreement",
+     "parents": [
+      "commitment"
+     ],
+     "members": 2,
+     "mostly": null,
+     "members_are": "Promises agreed with a customer or vendor that are not orders for work or goods — the Brightline price hold on the blanks and Kayla's temp assignment with Staffmark."
+    }
+   ],
+   "recovered": {
+    "people": [],
+    "companies": [],
+    "stations": [],
+    "equipment": [],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [
+    "split_instance of fused i54 \"Inspection\""
+   ],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 17,
+   "turns": 5,
+   "stopped": null,
+   "tokens_in": 268121,
+   "tokens_out": 68839,
+   "seconds": 476,
+   "grounds": {
+    "outline line": 3,
+    "source finding": 3,
+    "notes": 3
+   }
+  }
+ ],
+ "runs": {
+  "bare-off-1 BEFORE (recovery-2)": {
+   "passes": 6,
+   "per_kind": {
+    "people": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "companies": {
+     "recovered_in": 1,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "customer under company; vendor under company",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "stations": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "equipment": {
+     "recovered_in": 1,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "forklift under machine",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "material": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "jobs": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "customer_orders": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "purchases": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "maintenance": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "work_done": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "problems": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "decisions": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    }
+   },
+   "refused": 0,
+   "proposals": 16,
+   "harm": 1,
+   "table_shaped_b": 0,
+   "agreement": 10,
+   "kinds": 12
+  },
+  "bare-off-1 arm A": {
+   "passes": 5,
+   "per_kind": {
+    "people": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "companies": {
+     "recovered_in": 4,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "customer under company; vendor under company",
+      "customer under company; vendor under company",
+      "customer under company; vendor under company",
+      "customer under company; vendor under company"
+     ]
+    },
+    "stations": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "equipment": {
+     "recovered_in": 1,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "equipment under resource",
+      "-"
+     ]
+    },
+    "material": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "jobs": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "customer_orders": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "purchases": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "maintenance": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "work_done": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "problems": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "decisions": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    }
+   },
+   "refused": 0,
+   "proposals": 15,
+   "harm": 0,
+   "table_shaped_b": 0,
+   "agreement": 10,
+   "kinds": 12
+  },
+  "bare-off-1 arm B": {
+   "passes": 5,
+   "per_kind": {
+    "people": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "companies": {
+     "recovered_in": 4,
+     "tree_has_a_class": true,
+     "classes": [
+      "customer under company; vendor under company",
+      "-",
+      "customer under company; vendor under company",
+      "customer under company; vendor under company",
+      "customer under company; vendor under company"
+     ]
+    },
+    "stations": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "equipment": {
+     "recovered_in": 1,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "equipment under resource"
+     ]
+    },
+    "material": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "jobs": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "customer_orders": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "purchases": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "maintenance": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "work_done": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "problems": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "decisions": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    }
+   },
+   "refused": 0,
+   "proposals": 15,
+   "harm": 0,
+   "table_shaped_b": 0,
+   "agreement": 10,
+   "kinds": 12
+  },
+  "half-off-1 BEFORE (recovery-2)": {
+   "passes": 6,
+   "per_kind": {
+    "stations": {
+     "recovered_in": 3,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "Machines and equipment under resource",
+      "Machines and workstations under resource",
+      "Machines and work centers under resource"
+     ]
+    },
+    "equipment": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "customer_orders": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "maintenance": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "problems": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    }
+   },
+   "refused": 0,
+   "proposals": 22,
+   "harm": 3,
+   "table_shaped_b": 0,
+   "agreement": 4,
+   "kinds": 5
+  },
+  "half-off-1 arm A": {
+   "passes": 5,
+   "per_kind": {
+    "stations": {
+     "recovered_in": 3,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "Machine under resource",
+      "Machine under resource",
+      "Work center under resource",
+      "-"
+     ]
+    },
+    "equipment": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "customer_orders": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "maintenance": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "problems": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    }
+   },
+   "refused": 0,
+   "proposals": 19,
+   "harm": 2,
+   "table_shaped_b": 0,
+   "agreement": 4,
+   "kinds": 5
+  },
+  "half-off-1 arm B": {
+   "passes": 5,
+   "per_kind": {
+    "stations": {
+     "recovered_in": 2,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "Work center under resource",
+      "Machine under resource",
+      "-"
+     ]
+    },
+    "equipment": {
+     "recovered_in": 2,
+     "tree_has_a_class": false,
+     "classes": [
+      "Tooling under resource",
+      "Tooling and consumables under Material and parts, resource",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "customer_orders": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "maintenance": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "problems": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    }
+   },
+   "refused": 0,
+   "proposals": 7,
+   "harm": 1,
+   "table_shaped_b": 0,
+   "agreement": 3,
+   "kinds": 5
+  }
+ },
+ "groups": {
+  "bare-off-1 BEFORE (recovery-2)": [
+   {
+    "passes": 2,
+    "of": 6,
+    "names": [
+     "shop happening",
+     "occurrence"
+    ]
+   },
+   {
+    "passes": 2,
+    "of": 6,
+    "names": [
+     "agreement",
+     "agreement"
+    ]
+   },
+   {
+    "passes": 1,
+    "of": 6,
+    "names": [
+     "equipment"
+    ]
+   },
+   {
+    "passes": 1,
+    "of": 6,
+    "names": [
+     "customer"
+    ]
+   },
+   {
+    "passes": 1,
+    "of": 6,
+    "names": [
+     "vendor"
+    ]
+   },
+   {
+    "passes": 1,
+    "of": 6,
+    "names": [
+     "forklift"
+    ]
+   },
+   {
+    "passes": 1,
+    "of": 6,
+    "names": [
+     "storage rack"
+    ]
+   }
+  ],
+  "bare-off-1 arm A": [
+   {
+    "passes": 4,
+    "of": 5,
+    "names": [
+     "customer",
+     "customer",
+     "customer",
+     "customer"
+    ]
+   },
+   {
+    "passes": 4,
+    "of": 5,
+    "names": [
+     "vendor",
+     "vendor",
+     "vendor",
+     "vendor"
+    ]
+   },
+   {
+    "passes": 3,
+    "of": 5,
+    "names": [
+     "temp worker",
+     "temp worker",
+     "temp worker"
+    ]
+   },
+   {
+    "passes": 1,
+    "of": 5,
+    "names": [
+     "storage rack"
+    ]
+   },
+   {
+    "passes": 1,
+    "of": 5,
+    "names": [
+     "equipment"
+    ]
+   }
+  ],
+  "bare-off-1 arm B": [
+   {
+    "passes": 4,
+    "of": 5,
+    "names": [
+     "customer",
+     "customer",
+     "customer",
+     "customer"
+    ]
+   },
+   {
+    "passes": 4,
+    "of": 5,
+    "names": [
+     "vendor",
+     "vendor",
+     "vendor",
+     "vendor"
+    ]
+   },
+   {
+    "passes": 2,
+    "of": 5,
+    "names": [
+     "temp worker",
+     "temp worker"
+    ]
+   },
+   {
+    "passes": 1,
+    "of": 5,
+    "names": [
+     "equipment"
+    ]
+   }
+  ],
+  "half-off-1 BEFORE (recovery-2)": [
+   {
+    "passes": 3,
+    "of": 6,
+    "names": [
+     "Machines and equipment",
+     "Machines and workstations",
+     "Machines and work centers"
+    ]
+   },
+   {
+    "passes": 3,
+    "of": 6,
+    "names": [
+     "Staffing decisions",
+     "Staffing decisions",
+     "Staffing decisions"
+    ]
+   },
+   {
+    "passes": 3,
+    "of": 6,
+    "names": [
+     "Tooling and supplies",
+     "Tooling and supplies",
+     "Supplies and tooling"
+    ]
+   },
+   {
+    "passes": 2,
+    "of": 6,
+    "names": [
+     "Health and safety events",
+     "Safety events"
+    ]
+   },
+   {
+    "passes": 1,
+    "of": 6,
+    "names": [
+     "Coolant vendor"
+    ]
+   }
+  ],
+  "half-off-1 arm A": [
+   {
+    "passes": 4,
+    "of": 5,
+    "names": [
+     "Tooling and supplies",
+     "Tooling and supplies",
+     "Tooling and supplies",
+     "Tooling and consumables"
+    ]
+   },
+   {
+    "passes": 3,
+    "of": 5,
+    "names": [
+     "Machine",
+     "Machine",
+     "Work center"
+    ]
+   }
+  ],
+  "half-off-1 arm B": [
+   {
+    "passes": 2,
+    "of": 5,
+    "names": [
+     "Tooling and consumables",
+     "Tooling"
+    ]
+   },
+   {
+    "passes": 2,
+    "of": 5,
+    "names": [
+     "Machine",
+     "Work center"
+    ]
+   }
+  ]
+ }
+}

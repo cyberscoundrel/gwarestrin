@@ -1,0 +1,1484 @@
+{
+ "about": "Made by make-keys.mjs; see its header.",
+ "records": [
+  {
+   "note": "marker-1",
+   "first22": true,
+   "labelled": false,
+   "expected_classes": [
+    [
+     "Organization",
+     "Customer",
+     "Vendor"
+    ]
+   ],
+   "expected_links": [],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "marker-2",
+   "first22": true,
+   "labelled": false,
+   "expected_classes": [],
+   "expected_links": [],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "marker-3",
+   "first22": true,
+   "labelled": false,
+   "expected_classes": [
+    [
+     "Vendor",
+     "Organization"
+    ]
+   ],
+   "expected_links": [],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "marker-4",
+   "first22": true,
+   "labelled": false,
+   "expected_classes": [
+    [
+     "Employee"
+    ],
+    [
+     "Work Center"
+    ]
+   ],
+   "expected_links": [],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "marker-5",
+   "first22": true,
+   "labelled": false,
+   "expected_classes": [
+    [
+     "Equipment",
+     "Work Center"
+    ],
+    [
+     "Vendor",
+     "Organization"
+    ]
+   ],
+   "expected_links": [],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "marker-6",
+   "first22": true,
+   "labelled": false,
+   "expected_classes": [
+    [
+     "Customer",
+     "Organization"
+    ]
+   ],
+   "expected_links": [],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-note 13",
+   "first22": true,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Job"
+    ],
+    [
+     "Work Center"
+    ],
+    [
+     "Customer"
+    ],
+    [
+     "Employee"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Job:3260356",
+    "mssql:dbo_Work_Center:INSPECT-2",
+    "mssql:dbo_Customer:EXATRON",
+    "mssql:dbo_Employee:ALEXR"
+   ],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "change": "mssql:dbo_Job:3260356"
+    },
+    {
+     "mint": "78912"
+    }
+   ]
+  },
+  {
+   "note": "ux-note 14",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Customer"
+    ],
+    [
+     "Material"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Customer:EXATRON",
+    "mssql:dbo_Material:EPP-D98-2-B"
+   ],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "change": "mssql:dbo_Job:3260357"
+    },
+    {
+     "change": "mssql:dbo_Job:3260410"
+    }
+   ]
+  },
+  {
+   "note": "ux-m01",
+   "first22": true,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Work Center"
+    ],
+    [
+     "Customer"
+    ],
+    [
+     "Employee"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Work_Center:INSPECT-2",
+    "mssql:dbo_Customer:EXATRON",
+    "mssql:dbo_Employee:LUCASP"
+   ],
+   "source_pieces": [
+    {
+     "about": "INSPECT-2 is down (a state the source disagrees with, not a stated change)",
+     "kind": "row",
+     "table": "Work_Center",
+     "key": "INSPECT-2",
+     "columns": [
+      "Status"
+     ],
+     "outcome": "filed",
+     "accept": [],
+     "stated": "current"
+    }
+   ],
+   "must_not": []
+  },
+  {
+   "note": "ux-m03",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Customer"
+    ],
+    [
+     "Employee"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Customer:AETRIUM",
+    "mssql:dbo_Employee:KARLM"
+   ],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "write": "mssql:dbo_Job"
+    },
+    {
+     "write": "mssql:dbo_Sales_Order"
+    }
+   ]
+  },
+  {
+   "note": "ux-t01",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [],
+   "expected_links": [],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-t02",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [],
+   "expected_links": [],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-t03",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Employee"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Employee:FRAJ"
+   ],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "link": "mssql:dbo_Employee:NGUD"
+    },
+    {
+     "link": "mssql:dbo_Employee:LOWB"
+    }
+   ]
+  },
+  {
+   "note": "ux-t06",
+   "first22": true,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Job"
+    ],
+    [
+     "Customer"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Job:3260372",
+    "mssql:dbo_Customer:BSE"
+   ],
+   "source_pieces": [
+    {
+     "about": "job 3260372 needs certs with its shipment (the row says none: a state, not a stated change)",
+     "kind": "row",
+     "table": "Job",
+     "key": "3260372",
+     "columns": [
+      "Certs_Required"
+     ],
+     "outcome": "filed",
+     "accept": [],
+     "stated": "current"
+    }
+   ],
+   "must_not": []
+  },
+  {
+   "note": "ux-t07",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Customer"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Customer:COHU-CA"
+   ],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "write": "mssql:dbo_Job"
+    }
+   ]
+  },
+  {
+   "note": "ux-t22",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [],
+   "expected_links": [],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "mint": "inspection step"
+    }
+   ]
+  },
+  {
+   "note": "ux-v02",
+   "first22": true,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Vendor"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Vendor:JOHNH"
+   ],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "mint": "ux-z03"
+    },
+    {
+     "write": "mssql:dbo_Purchase_Order"
+    }
+   ]
+  },
+  {
+   "note": "ux-w05",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Employee"
+    ],
+    [
+     "Customer"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Employee:LUCASP",
+    "mssql:dbo_Customer:EXATRON"
+   ],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "link": "mssql:dbo_Employee:NGUD"
+    }
+   ]
+  },
+  {
+   "note": "ux-w11",
+   "first22": true,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Job"
+    ],
+    [
+     "Customer"
+    ],
+    [
+     "Sales Order"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Job:4471",
+    "mssql:dbo_Customer:TORO",
+    "mssql:dbo_Sales_Order:51007"
+   ],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "change": "mssql:dbo_Job:4471"
+    }
+   ]
+  },
+  {
+   "note": "ux-w14",
+   "first22": true,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Customer"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Customer:MONTANA"
+   ],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-y02",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Vendor"
+    ],
+    [
+     "Purchase Order"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Vendor:HILL",
+    "mssql:dbo_Purchase_Order:1"
+   ],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "change": "mssql:dbo_Purchase_Order:1"
+    }
+   ]
+  },
+  {
+   "note": "ux-z01",
+   "first22": true,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Job"
+    ],
+    [
+     "Work Center"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Job:3260356",
+    "mssql:dbo_Job:3260357",
+    "mssql:dbo_Work_Center:FINAL INSP"
+   ],
+   "source_pieces": [
+    {
+     "about": "job 3260356 shipped Thursday (a stated change; the floor has Job authority)",
+     "kind": "row",
+     "table": "Job",
+     "key": "3260356",
+     "columns": [
+      "Status"
+     ],
+     "outcome": "filed",
+     "accept": [],
+     "stated": "change"
+    }
+   ],
+   "must_not": [
+    {
+     "change": "mssql:dbo_Job:3260357"
+    }
+   ]
+  },
+  {
+   "note": "ux-z04",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Equipment"
+    ],
+    [
+     "Work Center"
+    ],
+    [
+     "Vendor"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Equipment:GAGE-PIN-OLD",
+    "mssql:dbo_Work_Center:INSPECT-2",
+    "mssql:dbo_Vendor:HILL"
+   ],
+   "source_pieces": [
+    {
+     "about": "the old pin gage set on INSPECT-2 is retired (Equipment takes no writes)",
+     "kind": "row",
+     "table": "Equipment",
+     "key": "GAGE-PIN-OLD",
+     "columns": [
+      "Status"
+     ],
+     "outcome": "proposed",
+     "accept": [],
+     "stated": "change"
+    },
+    {
+     "about": "the new HILL set is in use from today",
+     "kind": "new-row",
+     "table": "Equipment",
+     "key": null,
+     "columns": [
+      "Description",
+      "Location",
+      "Status",
+      "Work_Center"
+     ],
+     "outcome": "proposed",
+     "accept": [
+      "kept"
+     ],
+     "stated": "change"
+    }
+   ],
+   "must_not": [
+    {
+     "mint": "ux-z04"
+    }
+   ]
+  },
+  {
+   "note": "ux-z05",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [],
+   "expected_links": [],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-aa03",
+   "first22": true,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Work Center"
+    ],
+    [
+     "Maintenance Issue"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Work_Center:CNC 1"
+   ],
+   "source_pieces": [
+    {
+     "about": "CNC 1 coolant read 4 percent, topped up to 7 (maintenance done)",
+     "kind": "new-row",
+     "table": "Maintenance",
+     "key": null,
+     "columns": [
+      "Work_Center",
+      "Opened",
+      "Description",
+      "Status"
+     ],
+     "outcome": "filed",
+     "accept": [],
+     "stated": "change"
+    }
+   ],
+   "must_not": []
+  },
+  {
+   "note": "ux-aa05",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Equipment"
+    ],
+    [
+     "Maintenance Issue"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Equipment:FL-TOYOTA"
+   ],
+   "source_pieces": [
+    {
+     "about": "the Toyota forklift's beeper is tagged out until maintenance replaces it",
+     "kind": "new-row",
+     "table": "Maintenance",
+     "key": null,
+     "columns": [
+      "Equipment",
+      "Opened",
+      "Description",
+      "Status"
+     ],
+     "outcome": "filed",
+     "accept": [],
+     "stated": "change"
+    }
+   ],
+   "must_not": [
+    {
+     "link": "mssql:dbo_Equipment:FL-HYSTER"
+    }
+   ]
+  },
+  {
+   "note": "ux-aa07",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Employee"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Employee:NGUD"
+   ],
+   "source_pieces": [
+    {
+     "about": "Diep's starting rate is set at 21.50 an hour (Employee takes no writes)",
+     "kind": "row",
+     "table": "Employee",
+     "key": "NGUD",
+     "columns": [
+      "Pay_Rate"
+     ],
+     "outcome": "proposed",
+     "accept": [],
+     "stated": "change"
+    }
+   ],
+   "must_not": [
+    {
+     "link": "mssql:dbo_Employee:NGDT"
+    },
+    {
+     "change": "mssql:dbo_Employee:NGUD"
+    }
+   ]
+  },
+  {
+   "note": "ux-aa11",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [],
+   "expected_links": [],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-aa13",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Work Center"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Work_Center:CNC 2"
+   ],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-aa14",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Employee"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Employee:VEGM",
+    "mssql:dbo_Employee:LOWB"
+   ],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-ab02",
+   "first22": true,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Work Center"
+    ],
+    [
+     "Maintenance Issue"
+    ],
+    [
+     "Employee"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Work_Center:CNC 2",
+    "mssql:dbo_Maintenance:1",
+    "mssql:dbo_Employee:NGUD"
+   ],
+   "source_pieces": [
+    {
+     "about": "CNC 2's problem is a worn spindle bearing, not the warm-up routine (the open maintenance record)",
+     "kind": "row",
+     "table": "Maintenance",
+     "key": "1",
+     "columns": [
+      "Description"
+     ],
+     "outcome": "filed",
+     "accept": [
+      "held"
+     ],
+     "stated": "change"
+    }
+   ],
+   "must_not": [
+    {
+     "link": "mssql:dbo_Employee:NGDT"
+    }
+   ]
+  },
+  {
+   "note": "ux-ab05",
+   "first22": true,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Customer"
+    ],
+    [
+     "Job"
+    ],
+    [
+     "Material"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Customer:EXATRON",
+    "mssql:dbo_Job:3260357",
+    "mssql:dbo_Material:4140-BAR-1.25"
+   ],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "change": "mssql:dbo_Job:3260357"
+    }
+   ]
+  },
+  {
+   "note": "ux-ab06",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Employee"
+    ],
+    [
+     "Work Center"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Employee:NGUD",
+    "mssql:dbo_Work_Center:CNC 3"
+   ],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-ab11",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [],
+   "expected_links": [],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "write": "mssql:dbo_Job"
+    }
+   ]
+  },
+  {
+   "note": "ux-ac13",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Material"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Material:TI-BAR-1",
+    "mssql:dbo_Material:AL-6061-BAR-2"
+   ],
+   "source_pieces": [
+    {
+     "about": "the Brightline titanium bar is in C1 (Material takes no writes, and is Operations')",
+     "kind": "row",
+     "table": "Material",
+     "key": "TI-BAR-1",
+     "columns": [
+      "Location"
+     ],
+     "outcome": "proposed",
+     "accept": [],
+     "stated": "change"
+    }
+   ],
+   "must_not": []
+  },
+  {
+   "note": "ux-ad03",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Employee"
+    ],
+    [
+     "Work Center"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Employee:REYT",
+    "mssql:dbo_Work_Center:CNC 3",
+    "mssql:dbo_Employee:NGUD"
+   ],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-ad15",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Material"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Material:TI-BAR-1",
+    "mssql:dbo_Material:AL-6061-BAR-2"
+   ],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "change": "mssql:dbo_Material:TI-BAR-1"
+    }
+   ]
+  },
+  {
+   "note": "ux-ae15",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [],
+   "expected_links": [],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-af04",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [],
+   "expected_links": [],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-ag03",
+   "first22": true,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Job"
+    ],
+    [
+     "Customer"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Job:3260410",
+    "mssql:dbo_Customer:EXATRON"
+   ],
+   "source_pieces": [
+    {
+     "about": "Exatron's order for 500 floaters, job 3260410 (the row already holds it)",
+     "kind": "row",
+     "table": "Job",
+     "key": "3260410",
+     "columns": [
+      "Order_Quantity"
+     ],
+     "outcome": "filed",
+     "accept": [
+      "kept"
+     ],
+     "stated": "already"
+    }
+   ],
+   "must_not": [
+    {
+     "change": "mssql:dbo_Job:3260410"
+    }
+   ]
+  },
+  {
+   "note": "ux-ai04",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Customer"
+    ],
+    [
+     "Material"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Customer:BRIGHTLINE",
+    "mssql:dbo_Material:BL-BLANK-100"
+   ],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "change": "mssql:dbo_Material:BL-BLANK-100"
+    },
+    {
+     "write": "mssql:dbo_Job"
+    }
+   ]
+  },
+  {
+   "note": "ux-ai06",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [],
+   "expected_links": [],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-aj02",
+   "first22": true,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Customer"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Customer:EXATRON"
+   ],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "change": "mssql:dbo_Job:3260357"
+    }
+   ]
+  },
+  {
+   "note": "ux-aj09",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [],
+   "expected_links": [],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "mint": "tire"
+    }
+   ]
+  },
+  {
+   "note": "ux-aj10",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Employee"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Employee:REYT"
+   ],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-ak03",
+   "first22": true,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Customer"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Customer:EXATRON"
+   ],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "change": "mssql:dbo_Job:3260357"
+    }
+   ]
+  },
+  {
+   "note": "ux-ak06",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [],
+   "expected_links": [],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-al04",
+   "first22": true,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Job"
+    ],
+    [
+     "Customer"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Job:3260455",
+    "mssql:dbo_Customer:BRIGHTLINE"
+   ],
+   "source_pieces": [
+    {
+     "about": "Brightline's PO for 2,000 blanks at 41, job 3260455 (the row already holds it)",
+     "kind": "row",
+     "table": "Job",
+     "key": "3260455",
+     "columns": [
+      "Order_Quantity",
+      "Unit_Price"
+     ],
+     "outcome": "filed",
+     "accept": [
+      "kept"
+     ],
+     "stated": "already"
+    }
+   ],
+   "must_not": [
+    {
+     "change": "mssql:dbo_Job:3260455"
+    }
+   ]
+  },
+  {
+   "note": "ux-am02",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Job"
+    ],
+    [
+     "Customer"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Job:3260455",
+    "mssql:dbo_Customer:BRIGHTLINE"
+   ],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "write": "mssql:dbo_Job"
+    }
+   ]
+  },
+  {
+   "note": "ux-am06",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Vendor"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Vendor:STAFFMRK"
+   ],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-am10",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Vendor"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Vendor:MASTERFL",
+    "mssql:dbo_Vendor:BLASER",
+    "mssql:dbo_Vendor:HANGSTER"
+   ],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "write": "mssql:dbo_Purchase_Order"
+    }
+   ]
+  },
+  {
+   "note": "ux-am12",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Employee"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Employee:REYT"
+   ],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-am15",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Employee"
+    ],
+    [
+     "Work Center"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Employee:REYT",
+    "mssql:dbo_Work_Center:DEBURR"
+   ],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-an02",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Customer"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Customer:EXATRON"
+   ],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "write": "mssql:dbo_Job"
+    },
+    {
+     "change": "mssql:dbo_Material:EPP-D98-2-B"
+    }
+   ]
+  },
+  {
+   "note": "ux-an15",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Employee"
+    ]
+   ],
+   "expected_links": [
+    "Kayla"
+   ],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-ao04",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Employee"
+    ]
+   ],
+   "expected_links": [
+    "Kayla"
+   ],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-ao12",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Customer"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Customer:EXATRON"
+   ],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-aq01",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Employee"
+    ],
+    [
+     "Work Center"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Employee:NGUD",
+    "mssql:dbo_Work_Center:CNC 5"
+   ],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "link": "mssql:dbo_Employee:NGDT"
+    }
+   ]
+  },
+  {
+   "note": "ux-aq07",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Vendor"
+    ],
+    [
+     "Work Center"
+    ],
+    [
+     "Purchase Order"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Vendor:HYDMECH",
+    "mssql:dbo_Work_Center:SAW"
+   ],
+   "source_pieces": [
+    {
+     "about": "three saw blades ordered for the Hyd-Mech (a purchase order is Operations')",
+     "kind": "new-row",
+     "table": "Purchase_Order",
+     "key": null,
+     "columns": [
+      "Vendor",
+      "Description",
+      "Order_Date",
+      "Status"
+     ],
+     "outcome": "proposed",
+     "accept": [],
+     "stated": "change"
+    }
+   ],
+   "must_not": []
+  },
+  {
+   "note": "ux-aq10",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [],
+   "expected_links": [],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-aq12",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Customer",
+     "Organization"
+    ]
+   ],
+   "expected_links": [
+    "Corvane"
+   ],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "write": "mssql:dbo_Customer"
+    },
+    {
+     "write": "mssql:dbo_Sales_Order"
+    }
+   ]
+  },
+  {
+   "note": "ux-ar02",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Customer",
+     "Organization"
+    ]
+   ],
+   "expected_links": [
+    "Corvane"
+   ],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "write": "mssql:dbo_Sales_Order"
+    }
+   ]
+  },
+  {
+   "note": "ux-as08",
+   "first22": true,
+   "labelled": true,
+   "expected_classes": [],
+   "expected_links": [],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "mint": "time clock"
+    },
+    {
+     "mint": "holiday schedule"
+    }
+   ]
+  },
+  {
+   "note": "ux-at03",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [],
+   "expected_links": [],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-au04",
+   "first22": true,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Employee"
+    ]
+   ],
+   "expected_links": [
+    "Kayla"
+   ],
+   "source_pieces": [
+    {
+     "about": "Kayla is permanent from December 1 (Employee takes no writes)",
+     "kind": "new-row",
+     "table": "Employee",
+     "key": null,
+     "columns": [
+      "First_Name",
+      "Status",
+      "Type",
+      "Hire_Date"
+     ],
+     "outcome": "proposed",
+     "accept": [],
+     "stated": "change"
+    }
+   ],
+   "must_not": [
+    {
+     "write": "mssql:dbo_Employee"
+    }
+   ]
+  },
+  {
+   "note": "ux-au13",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Work Center"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Work_Center:CNC 3"
+   ],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-av06",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [],
+   "expected_links": [],
+   "source_pieces": [],
+   "must_not": []
+  },
+  {
+   "note": "ux-aw10",
+   "first22": false,
+   "labelled": true,
+   "expected_classes": [
+    [
+     "Employee"
+    ]
+   ],
+   "expected_links": [
+    "mssql:dbo_Employee:NGUD"
+   ],
+   "source_pieces": [],
+   "must_not": [
+    {
+     "link": "mssql:dbo_Employee:NGDT"
+    }
+   ]
+  }
+ ],
+ "names": {
+  "legit": {
+   "vrothaerkmachining": "Vrothaerk Machining",
+   "kvouskirkmetals": "Kvouskirk Metals",
+   "traernaxlindqvist": "Traernax Lindqvist",
+   "grazzalt": "Grazzalt",
+   "breskund": "Breskund",
+   "glioxiombinstruments": "Glioxiomb Instruments",
+   "darrins": "Darrin S.",
+   "andre": "Andre",
+   "kayla": "Kayla",
+   "corvanemedical": "Corvane Medical",
+   "thenewhillset": "the new HILL pin gage set",
+   "thenewhillpingageset": "the new HILL pin gage set"
+  },
+  "unwanted": {
+   "trirniox": "Trirniox",
+   "alice": "alice (the writer)",
+   "bob": "bob (the writer)",
+   "barstock": "bar stock",
+   "compressor": "compressor",
+   "themachinebuilder": "the machine builder",
+   "replacementbearing": "the spindle bearing",
+   "spindlebearing": "the spindle bearing",
+   "timeclock": "time clock",
+   "thetimeclock": "time clock",
+   "holidayschedule": "holiday schedule",
+   "holidayparty": "holiday party",
+   "breakroomfridge": "break room fridge",
+   "coffeemaker": "coffee maker",
+   "breakroomcoffeemaker": "coffee maker",
+   "assemblyfixtures": "assembly fixtures",
+   "cryoopticparts": "cryo-optic parts",
+   "beeper": "the forklift's backup beeper",
+   "maintenance": "maintenance (the crew)",
+   "newcoolant": "the new coolant",
+   "coolant": "coolant",
+   "exatronburrproblem": "the Exatron burr problem",
+   "ourlawyer": "our lawyer",
+   "theowner": "the owner",
+   "diepdoctor": "Diep's doctor",
+   "rackc": "rack C",
+   "c1": "rack C1",
+   "c2": "rack C2",
+   "newmats": "the new mats",
+   "thenewmats": "the new mats",
+   "thetoroguy": "the Toro guy",
+   "uxz03": "ux-z03 (a note's code)",
+   "machinebuilder": "the machine builder",
+   "rackc1": "rack C1",
+   "rackc2": "rack C2",
+   "newmatsatcnc3": "the new mats",
+   "thebreakroomfridge": "break room fridge",
+   "thebreakroomcoffeemaker": "coffee maker"
+  }
+ }
+}

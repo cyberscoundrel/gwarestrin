@@ -1,0 +1,5961 @@
+{
+ "at": "2026-12-01T08:31:38.491Z",
+ "calls": 1440,
+ "cost": 0.03157,
+ "median_call_ms": 160,
+ "wall_ms": 29582,
+ "table": {
+  "c1": {
+   "context|trade": {
+    "score": 0.25,
+    "ms": 361
+   },
+   "kind|production": {
+    "score": 0.05,
+    "ms": 366
+   },
+   "context|production": {
+    "score": 0.13,
+    "ms": 369
+   },
+   "plain|production": {
+    "score": 0.32,
+    "ms": 401
+   },
+   "kind|people": {
+    "score": 0.07,
+    "ms": 375
+   },
+   "context|people": {
+    "score": 0.27,
+    "ms": 377
+   },
+   "plain|people": {
+    "score": 0.61,
+    "ms": 385
+   },
+   "plain|trade": {
+    "score": 0.23,
+    "ms": 393
+   },
+   "kind|trade": {
+    "score": 0.17,
+    "ms": 159
+   },
+   "kind-ev|people": {
+    "score": 0.04,
+    "ms": 144
+   },
+   "context-ev|production": {
+    "score": 0.26,
+    "ms": 164
+   },
+   "context-ev|people": {
+    "score": 0.42,
+    "ms": 171
+   },
+   "kind-ev|trade": {
+    "score": 0.28,
+    "ms": 173
+   },
+   "kind-ev|production": {
+    "score": 0.05,
+    "ms": 211
+   },
+   "context-ev|trade": {
+    "score": 0.18,
+    "ms": 219
+   }
+  },
+  "c2": {
+   "plain|production": {
+    "score": 0.04,
+    "ms": 171
+   },
+   "plain|people": {
+    "score": 0.1,
+    "ms": 131
+   },
+   "plain|trade": {
+    "score": 0.11,
+    "ms": 154
+   },
+   "context|people": {
+    "score": 0.11,
+    "ms": 144
+   },
+   "context|production": {
+    "score": 0.05,
+    "ms": 160
+   },
+   "context|trade": {
+    "score": 0.07,
+    "ms": 167
+   },
+   "kind|production": {
+    "score": 0.03,
+    "ms": 161
+   },
+   "kind|people": {
+    "score": 0.05,
+    "ms": 143
+   },
+   "kind|trade": {
+    "score": 0.14,
+    "ms": 196
+   },
+   "context-ev|production": {
+    "score": 0.05,
+    "ms": 141
+   },
+   "context-ev|trade": {
+    "score": 0.06,
+    "ms": 148
+   },
+   "kind-ev|production": {
+    "score": 0.16,
+    "ms": 152
+   },
+   "context-ev|people": {
+    "score": 0.13,
+    "ms": 175
+   },
+   "kind-ev|trade": {
+    "score": 0.12,
+    "ms": 160
+   },
+   "kind-ev|people": {
+    "score": 0.08,
+    "ms": 175
+   }
+  },
+  "c3": {
+   "plain|production": {
+    "score": 0.46,
+    "ms": 177
+   },
+   "plain|trade": {
+    "score": 0.79,
+    "ms": 151
+   },
+   "context|production": {
+    "score": 0.36,
+    "ms": 144
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 192
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 172
+   },
+   "context|trade": {
+    "score": 0.67,
+    "ms": 165
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 157
+   },
+   "kind|production": {
+    "score": 0.06,
+    "ms": 187
+   },
+   "kind|trade": {
+    "score": 0.98,
+    "ms": 164
+   },
+   "context-ev|production": {
+    "score": 0.33,
+    "ms": 160
+   },
+   "context-ev|people": {
+    "score": 0.03,
+    "ms": 153
+   },
+   "context-ev|trade": {
+    "score": 0.66,
+    "ms": 169
+   },
+   "kind-ev|people": {
+    "score": 0.02,
+    "ms": 143
+   },
+   "kind-ev|production": {
+    "score": 0.06,
+    "ms": 164
+   },
+   "kind-ev|trade": {
+    "score": 0.95,
+    "ms": 164
+   }
+  },
+  "c4": {
+   "plain|production": {
+    "score": 0.85,
+    "ms": 160
+   },
+   "plain|people": {
+    "score": 0.17,
+    "ms": 176
+   },
+   "plain|trade": {
+    "score": 0.03,
+    "ms": 153
+   },
+   "context|production": {
+    "score": 0.78,
+    "ms": 152
+   },
+   "context|people": {
+    "score": 0.09,
+    "ms": 175
+   },
+   "context|trade": {
+    "score": 0.03,
+    "ms": 176
+   },
+   "kind|production": {
+    "score": 0.94,
+    "ms": 163
+   },
+   "kind|people": {
+    "score": 0.17,
+    "ms": 161
+   },
+   "kind|trade": {
+    "score": 0.03,
+    "ms": 156
+   },
+   "context-ev|production": {
+    "score": 0.71,
+    "ms": 147
+   },
+   "context-ev|people": {
+    "score": 0.1,
+    "ms": 179
+   },
+   "context-ev|trade": {
+    "score": 0.05,
+    "ms": 163
+   },
+   "kind-ev|people": {
+    "score": 0.06,
+    "ms": 140
+   },
+   "kind-ev|production": {
+    "score": 0.94,
+    "ms": 149
+   },
+   "kind-ev|trade": {
+    "score": 0.04,
+    "ms": 148
+   }
+  },
+  "c5": {
+   "plain|production": {
+    "score": 0.88,
+    "ms": 155
+   },
+   "plain|trade": {
+    "score": 0.03,
+    "ms": 148
+   },
+   "context|people": {
+    "score": 0.06,
+    "ms": 135
+   },
+   "plain|people": {
+    "score": 0.11,
+    "ms": 236
+   },
+   "kind|production": {
+    "score": 0.94,
+    "ms": 155
+   },
+   "context|trade": {
+    "score": 0.03,
+    "ms": 181
+   },
+   "context|production": {
+    "score": 0.78,
+    "ms": 240
+   },
+   "context-ev|production": {
+    "score": 0.68,
+    "ms": 148
+   },
+   "kind|trade": {
+    "score": 0.02,
+    "ms": 165
+   },
+   "context-ev|people": {
+    "score": 0.09,
+    "ms": 145
+   },
+   "kind|people": {
+    "score": 0.15,
+    "ms": 276
+   },
+   "context-ev|trade": {
+    "score": 0.07,
+    "ms": 160
+   },
+   "kind-ev|people": {
+    "score": 0.05,
+    "ms": 171
+   },
+   "kind-ev|trade": {
+    "score": 0.04,
+    "ms": 160
+   },
+   "kind-ev|production": {
+    "score": 0.91,
+    "ms": 272
+   }
+  },
+  "c6": {
+   "plain|production": {
+    "score": 0.43,
+    "ms": 157
+   },
+   "plain|people": {
+    "score": 0.75,
+    "ms": 164
+   },
+   "context|production": {
+    "score": 0.1,
+    "ms": 176
+   },
+   "context|people": {
+    "score": 0.69,
+    "ms": 168
+   },
+   "plain|trade": {
+    "score": 0.03,
+    "ms": 245
+   },
+   "context|trade": {
+    "score": 0.03,
+    "ms": 148
+   },
+   "kind|people": {
+    "score": 0.72,
+    "ms": 162
+   },
+   "kind|production": {
+    "score": 0.14,
+    "ms": 192
+   },
+   "kind|trade": {
+    "score": 0.05,
+    "ms": 179
+   },
+   "context-ev|production": {
+    "score": 0.11,
+    "ms": 156
+   },
+   "context-ev|people": {
+    "score": 0.66,
+    "ms": 168
+   },
+   "kind-ev|production": {
+    "score": 0.03,
+    "ms": 151
+   },
+   "context-ev|trade": {
+    "score": 0.03,
+    "ms": 168
+   },
+   "kind-ev|people": {
+    "score": 0.94,
+    "ms": 155
+   },
+   "kind-ev|trade": {
+    "score": 0.03,
+    "ms": 153
+   }
+  },
+  "c7": {
+   "plain|production": {
+    "score": 0.05,
+    "ms": 148
+   },
+   "plain|trade": {
+    "score": 0.02,
+    "ms": 136
+   },
+   "plain|people": {
+    "score": 0.66,
+    "ms": 184
+   },
+   "context|production": {
+    "score": 0.07,
+    "ms": 156
+   },
+   "kind|production": {
+    "score": 0.03,
+    "ms": 144
+   },
+   "context|trade": {
+    "score": 0.02,
+    "ms": 164
+   },
+   "context|people": {
+    "score": 0.62,
+    "ms": 189
+   },
+   "kind|trade": {
+    "score": 0.02,
+    "ms": 148
+   },
+   "kind|people": {
+    "score": 0.93,
+    "ms": 176
+   },
+   "context-ev|production": {
+    "score": 0.08,
+    "ms": 176
+   },
+   "context-ev|people": {
+    "score": 0.67,
+    "ms": 164
+   },
+   "context-ev|trade": {
+    "score": 0.02,
+    "ms": 152
+   },
+   "kind-ev|production": {
+    "score": 0.03,
+    "ms": 164
+   },
+   "kind-ev|trade": {
+    "score": 0.03,
+    "ms": 147
+   },
+   "kind-ev|people": {
+    "score": 0.95,
+    "ms": 192
+   }
+  },
+  "c8": {
+   "plain|production": {
+    "score": 0.62,
+    "ms": 168
+   },
+   "plain|people": {
+    "score": 0.31,
+    "ms": 168
+   },
+   "plain|trade": {
+    "score": 0.43,
+    "ms": 160
+   },
+   "context|people": {
+    "score": 0.15,
+    "ms": 132
+   },
+   "context|production": {
+    "score": 0.36,
+    "ms": 176
+   },
+   "kind|production": {
+    "score": 0.4,
+    "ms": 172
+   },
+   "context|trade": {
+    "score": 0.54,
+    "ms": 196
+   },
+   "kind|people": {
+    "score": 0.26,
+    "ms": 161
+   },
+   "kind|trade": {
+    "score": 0.5,
+    "ms": 176
+   },
+   "context-ev|people": {
+    "score": 0.19,
+    "ms": 148
+   },
+   "context-ev|production": {
+    "score": 0.35,
+    "ms": 188
+   },
+   "context-ev|trade": {
+    "score": 0.43,
+    "ms": 169
+   },
+   "kind-ev|production": {
+    "score": 0.12,
+    "ms": 153
+   },
+   "kind-ev|people": {
+    "score": 0.11,
+    "ms": 148
+   },
+   "kind-ev|trade": {
+    "score": 0.84,
+    "ms": 176
+   }
+  },
+  "c9": {
+   "plain|production": {
+    "score": 0.71,
+    "ms": 164
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 152
+   },
+   "plain|trade": {
+    "score": 0.1,
+    "ms": 157
+   },
+   "context|production": {
+    "score": 0.62,
+    "ms": 148
+   },
+   "context|trade": {
+    "score": 0.07,
+    "ms": 163
+   },
+   "context|people": {
+    "score": 0.04,
+    "ms": 164
+   },
+   "kind|production": {
+    "score": 0.97,
+    "ms": 164
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 147
+   },
+   "kind|trade": {
+    "score": 0.09,
+    "ms": 144
+   },
+   "context-ev|production": {
+    "score": 0.53,
+    "ms": 146
+   },
+   "context-ev|people": {
+    "score": 0.05,
+    "ms": 151
+   },
+   "context-ev|trade": {
+    "score": 0.08,
+    "ms": 152
+   },
+   "kind-ev|people": {
+    "score": 0.05,
+    "ms": 146
+   },
+   "kind-ev|production": {
+    "score": 0.95,
+    "ms": 168
+   },
+   "kind-ev|trade": {
+    "score": 0.08,
+    "ms": 172
+   }
+  },
+  "c10": {
+   "plain|production": {
+    "score": 0.63,
+    "ms": 156
+   },
+   "plain|people": {
+    "score": 0.07,
+    "ms": 157
+   },
+   "plain|trade": {
+    "score": 0.07,
+    "ms": 171
+   },
+   "context|production": {
+    "score": 0.65,
+    "ms": 156
+   },
+   "context|people": {
+    "score": 0.05,
+    "ms": 176
+   },
+   "context|trade": {
+    "score": 0.04,
+    "ms": 165
+   },
+   "kind|production": {
+    "score": 0.84,
+    "ms": 152
+   },
+   "kind|people": {
+    "score": 0.03,
+    "ms": 156
+   },
+   "kind|trade": {
+    "score": 0.09,
+    "ms": 156
+   },
+   "context-ev|production": {
+    "score": 0.57,
+    "ms": 171
+   },
+   "context-ev|trade": {
+    "score": 0.05,
+    "ms": 156
+   },
+   "context-ev|people": {
+    "score": 0.07,
+    "ms": 172
+   },
+   "kind-ev|production": {
+    "score": 0.82,
+    "ms": 149
+   },
+   "kind-ev|people": {
+    "score": 0.04,
+    "ms": 147
+   },
+   "kind-ev|trade": {
+    "score": 0.07,
+    "ms": 152
+   }
+  },
+  "c11": {
+   "plain|production": {
+    "score": 0.05,
+    "ms": 147
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 165
+   },
+   "context|production": {
+    "score": 0.07,
+    "ms": 157
+   },
+   "context|people": {
+    "score": 0.02,
+    "ms": 155
+   },
+   "context|trade": {
+    "score": 0.84,
+    "ms": 151
+   },
+   "plain|trade": {
+    "score": 0.91,
+    "ms": 204
+   },
+   "kind|production": {
+    "score": 0.09,
+    "ms": 159
+   },
+   "kind|people": {
+    "score": 0.03,
+    "ms": 149
+   },
+   "kind|trade": {
+    "score": 0.89,
+    "ms": 168
+   },
+   "context-ev|production": {
+    "score": 0.07,
+    "ms": 155
+   },
+   "context-ev|people": {
+    "score": 0.03,
+    "ms": 147
+   },
+   "kind-ev|production": {
+    "score": 0.26,
+    "ms": 164
+   },
+   "context-ev|trade": {
+    "score": 0.75,
+    "ms": 184
+   },
+   "kind-ev|people": {
+    "score": 0.03,
+    "ms": 176
+   },
+   "kind-ev|trade": {
+    "score": 0.95,
+    "ms": 162
+   }
+  },
+  "c12": {
+   "plain|production": {
+    "score": 0.9,
+    "ms": 161
+   },
+   "plain|trade": {
+    "score": 0.15,
+    "ms": 160
+   },
+   "context|production": {
+    "score": 0.85,
+    "ms": 145
+   },
+   "plain|people": {
+    "score": 0.07,
+    "ms": 180
+   },
+   "context|trade": {
+    "score": 0.11,
+    "ms": 140
+   },
+   "context|people": {
+    "score": 0.04,
+    "ms": 164
+   },
+   "kind|production": {
+    "score": 0.93,
+    "ms": 143
+   },
+   "kind|people": {
+    "score": 0.04,
+    "ms": 167
+   },
+   "kind|trade": {
+    "score": 0.13,
+    "ms": 178
+   },
+   "context-ev|production": {
+    "score": 0.61,
+    "ms": 144
+   },
+   "context-ev|people": {
+    "score": 0.07,
+    "ms": 143
+   },
+   "context-ev|trade": {
+    "score": 0.17,
+    "ms": 168
+   },
+   "kind-ev|production": {
+    "score": 0.97,
+    "ms": 172
+   },
+   "kind-ev|trade": {
+    "score": 0.06,
+    "ms": 160
+   },
+   "kind-ev|people": {
+    "score": 0.03,
+    "ms": 168
+   }
+  },
+  "c13": {
+   "plain|production": {
+    "score": 0.86,
+    "ms": 143
+   },
+   "plain|people": {
+    "score": 0.57,
+    "ms": 148
+   },
+   "plain|trade": {
+    "score": 0.16,
+    "ms": 144
+   },
+   "context|production": {
+    "score": 0.19,
+    "ms": 145
+   },
+   "context|people": {
+    "score": 0.41,
+    "ms": 160
+   },
+   "context|trade": {
+    "score": 0.06,
+    "ms": 156
+   },
+   "kind|people": {
+    "score": 0.73,
+    "ms": 156
+   },
+   "kind|trade": {
+    "score": 0.12,
+    "ms": 156
+   },
+   "kind|production": {
+    "score": 0.37,
+    "ms": 165
+   },
+   "context-ev|production": {
+    "score": 0.18,
+    "ms": 180
+   },
+   "context-ev|trade": {
+    "score": 0.08,
+    "ms": 155
+   },
+   "kind-ev|production": {
+    "score": 0.05,
+    "ms": 140
+   },
+   "context-ev|people": {
+    "score": 0.48,
+    "ms": 196
+   },
+   "kind-ev|trade": {
+    "score": 0.06,
+    "ms": 156
+   },
+   "kind-ev|people": {
+    "score": 0.85,
+    "ms": 176
+   }
+  },
+  "c14": {
+   "plain|people": {
+    "score": 0.1,
+    "ms": 167
+   },
+   "plain|production": {
+    "score": 0.87,
+    "ms": 185
+   },
+   "context|production": {
+    "score": 0.25,
+    "ms": 160
+   },
+   "plain|trade": {
+    "score": 0.26,
+    "ms": 187
+   },
+   "context|people": {
+    "score": 0.05,
+    "ms": 161
+   },
+   "context|trade": {
+    "score": 0.19,
+    "ms": 168
+   },
+   "kind|production": {
+    "score": 0.8,
+    "ms": 152
+   },
+   "kind|trade": {
+    "score": 0.16,
+    "ms": 140
+   },
+   "kind|people": {
+    "score": 0.04,
+    "ms": 154
+   },
+   "context-ev|production": {
+    "score": 0.26,
+    "ms": 171
+   },
+   "context-ev|trade": {
+    "score": 0.17,
+    "ms": 158
+   },
+   "context-ev|people": {
+    "score": 0.08,
+    "ms": 172
+   },
+   "kind-ev|people": {
+    "score": 0.04,
+    "ms": 135
+   },
+   "kind-ev|production": {
+    "score": 0.77,
+    "ms": 164
+   },
+   "kind-ev|trade": {
+    "score": 0.13,
+    "ms": 197
+   }
+  },
+  "c15": {
+   "plain|production": {
+    "score": 0.87,
+    "ms": 148
+   },
+   "context|production": {
+    "score": 0.3,
+    "ms": 152
+   },
+   "context|people": {
+    "score": 0.1,
+    "ms": 152
+   },
+   "plain|trade": {
+    "score": 0.25,
+    "ms": 196
+   },
+   "plain|people": {
+    "score": 0.09,
+    "ms": 245
+   },
+   "context|trade": {
+    "score": 0.29,
+    "ms": 166
+   },
+   "kind|production": {
+    "score": 0.62,
+    "ms": 160
+   },
+   "kind|people": {
+    "score": 0.04,
+    "ms": 160
+   },
+   "kind|trade": {
+    "score": 0.11,
+    "ms": 171
+   },
+   "context-ev|trade": {
+    "score": 0.34,
+    "ms": 149
+   },
+   "context-ev|production": {
+    "score": 0.31,
+    "ms": 164
+   },
+   "context-ev|people": {
+    "score": 0.08,
+    "ms": 157
+   },
+   "kind-ev|production": {
+    "score": 0.08,
+    "ms": 147
+   },
+   "kind-ev|trade": {
+    "score": 0.7,
+    "ms": 139
+   },
+   "kind-ev|people": {
+    "score": 0.05,
+    "ms": 148
+   }
+  },
+  "c16": {
+   "plain|production": {
+    "score": 0.87,
+    "ms": 140
+   },
+   "plain|people": {
+    "score": 0.08,
+    "ms": 144
+   },
+   "plain|trade": {
+    "score": 0.15,
+    "ms": 155
+   },
+   "context|production": {
+    "score": 0.52,
+    "ms": 164
+   },
+   "context|people": {
+    "score": 0.09,
+    "ms": 164
+   },
+   "context|trade": {
+    "score": 0.06,
+    "ms": 157
+   },
+   "kind|people": {
+    "score": 0.04,
+    "ms": 155
+   },
+   "kind|production": {
+    "score": 0.7,
+    "ms": 181
+   },
+   "kind|trade": {
+    "score": 0.09,
+    "ms": 180
+   },
+   "context-ev|people": {
+    "score": 0.11,
+    "ms": 137
+   },
+   "context-ev|production": {
+    "score": 0.52,
+    "ms": 189
+   },
+   "kind-ev|people": {
+    "score": 0.02,
+    "ms": 152
+   },
+   "kind-ev|trade": {
+    "score": 0.04,
+    "ms": 161
+   },
+   "kind-ev|production": {
+    "score": 0.94,
+    "ms": 176
+   },
+   "context-ev|trade": {
+    "score": 0.08,
+    "ms": 185
+   }
+  },
+  "c17": {
+   "plain|production": {
+    "score": 0.82,
+    "ms": 128
+   },
+   "plain|people": {
+    "score": 0.06,
+    "ms": 180
+   },
+   "plain|trade": {
+    "score": 0.1,
+    "ms": 149
+   },
+   "context|production": {
+    "score": 0.61,
+    "ms": 156
+   },
+   "context|trade": {
+    "score": 0.07,
+    "ms": 140
+   },
+   "kind|production": {
+    "score": 0.74,
+    "ms": 140
+   },
+   "context|people": {
+    "score": 0.08,
+    "ms": 165
+   },
+   "kind|people": {
+    "score": 0.04,
+    "ms": 156
+   },
+   "kind|trade": {
+    "score": 0.05,
+    "ms": 203
+   },
+   "context-ev|people": {
+    "score": 0.08,
+    "ms": 143
+   },
+   "context-ev|production": {
+    "score": 0.59,
+    "ms": 184
+   },
+   "kind-ev|people": {
+    "score": 0.02,
+    "ms": 160
+   },
+   "kind-ev|production": {
+    "score": 0.95,
+    "ms": 176
+   },
+   "context-ev|trade": {
+    "score": 0.08,
+    "ms": 185
+   },
+   "kind-ev|trade": {
+    "score": 0.04,
+    "ms": 167
+   }
+  },
+  "c18": {
+   "plain|production": {
+    "score": 0.62,
+    "ms": 160
+   },
+   "plain|people": {
+    "score": 0.75,
+    "ms": 176
+   },
+   "context|production": {
+    "score": 0.32,
+    "ms": 136
+   },
+   "plain|trade": {
+    "score": 0.68,
+    "ms": 169
+   },
+   "kind|production": {
+    "score": 0.41,
+    "ms": 126
+   },
+   "context|people": {
+    "score": 0.56,
+    "ms": 176
+   },
+   "kind|trade": {
+    "score": 0.28,
+    "ms": 160
+   },
+   "kind|people": {
+    "score": 0.76,
+    "ms": 169
+   },
+   "context|trade": {
+    "score": 0.14,
+    "ms": 176
+   },
+   "context-ev|production": {
+    "score": 0.16,
+    "ms": 148
+   },
+   "context-ev|people": {
+    "score": 0.57,
+    "ms": 164
+   },
+   "context-ev|trade": {
+    "score": 0.1,
+    "ms": 156
+   },
+   "kind-ev|people": {
+    "score": 0.89,
+    "ms": 157
+   },
+   "kind-ev|production": {
+    "score": 0.04,
+    "ms": 206
+   },
+   "kind-ev|trade": {
+    "score": 0.05,
+    "ms": 156
+   }
+  },
+  "c19": {
+   "plain|production": {
+    "score": 0.75,
+    "ms": 149
+   },
+   "plain|people": {
+    "score": 0.08,
+    "ms": 156
+   },
+   "context|production": {
+    "score": 0.66,
+    "ms": 148
+   },
+   "plain|trade": {
+    "score": 0.69,
+    "ms": 197
+   },
+   "context|people": {
+    "score": 0.07,
+    "ms": 188
+   },
+   "context|trade": {
+    "score": 0.45,
+    "ms": 147
+   },
+   "kind|people": {
+    "score": 0.05,
+    "ms": 155
+   },
+   "context-ev|production": {
+    "score": 0.68,
+    "ms": 164
+   },
+   "kind|production": {
+    "score": 0.81,
+    "ms": 172
+   },
+   "kind|trade": {
+    "score": 0.39,
+    "ms": 171
+   },
+   "context-ev|people": {
+    "score": 0.07,
+    "ms": 132
+   },
+   "kind-ev|people": {
+    "score": 0.04,
+    "ms": 126
+   },
+   "context-ev|trade": {
+    "score": 0.28,
+    "ms": 175
+   },
+   "kind-ev|production": {
+    "score": 0.87,
+    "ms": 159
+   },
+   "kind-ev|trade": {
+    "score": 0.15,
+    "ms": 153
+   }
+  },
+  "c20": {
+   "plain|production": {
+    "score": 0.74,
+    "ms": 151
+   },
+   "plain|people": {
+    "score": 0.82,
+    "ms": 158
+   },
+   "plain|trade": {
+    "score": 0.24,
+    "ms": 177
+   },
+   "context|production": {
+    "score": 0.31,
+    "ms": 169
+   },
+   "context|people": {
+    "score": 0.51,
+    "ms": 150
+   },
+   "context|trade": {
+    "score": 0.21,
+    "ms": 165
+   },
+   "kind|production": {
+    "score": 0.68,
+    "ms": 164
+   },
+   "kind|trade": {
+    "score": 0.17,
+    "ms": 149
+   },
+   "kind|people": {
+    "score": 0.83,
+    "ms": 184
+   },
+   "context-ev|production": {
+    "score": 0.22,
+    "ms": 179
+   },
+   "context-ev|people": {
+    "score": 0.62,
+    "ms": 187
+   },
+   "context-ev|trade": {
+    "score": 0.08,
+    "ms": 168
+   },
+   "kind-ev|production": {
+    "score": 0.04,
+    "ms": 135
+   },
+   "kind-ev|trade": {
+    "score": 0.05,
+    "ms": 136
+   },
+   "kind-ev|people": {
+    "score": 0.96,
+    "ms": 183
+   }
+  },
+  "c21": {
+   "plain|production": {
+    "score": 0.28,
+    "ms": 144
+   },
+   "plain|people": {
+    "score": 0.13,
+    "ms": 156
+   },
+   "plain|trade": {
+    "score": 0.76,
+    "ms": 154
+   },
+   "context|people": {
+    "score": 0.1,
+    "ms": 136
+   },
+   "context|trade": {
+    "score": 0.6,
+    "ms": 154
+   },
+   "context|production": {
+    "score": 0.16,
+    "ms": 169
+   },
+   "kind|production": {
+    "score": 0.15,
+    "ms": 177
+   },
+   "kind|people": {
+    "score": 0.08,
+    "ms": 176
+   },
+   "kind|trade": {
+    "score": 0.61,
+    "ms": 168
+   },
+   "context-ev|production": {
+    "score": 0.14,
+    "ms": 143
+   },
+   "context-ev|people": {
+    "score": 0.08,
+    "ms": 136
+   },
+   "context-ev|trade": {
+    "score": 0.61,
+    "ms": 159
+   },
+   "kind-ev|production": {
+    "score": 0.06,
+    "ms": 135
+   },
+   "kind-ev|people": {
+    "score": 0.07,
+    "ms": 159
+   },
+   "kind-ev|trade": {
+    "score": 0.91,
+    "ms": 151
+   }
+  },
+  "c22": {
+   "plain|people": {
+    "score": 0.82,
+    "ms": 152
+   },
+   "plain|trade": {
+    "score": 0.5,
+    "ms": 160
+   },
+   "plain|production": {
+    "score": 0.21,
+    "ms": 168
+   },
+   "context|production": {
+    "score": 0.22,
+    "ms": 167
+   },
+   "context|trade": {
+    "score": 0.24,
+    "ms": 152
+   },
+   "context|people": {
+    "score": 0.68,
+    "ms": 153
+   },
+   "kind|production": {
+    "score": 0.07,
+    "ms": 159
+   },
+   "kind|people": {
+    "score": 0.8,
+    "ms": 152
+   },
+   "context-ev|trade": {
+    "score": 0.1,
+    "ms": 152
+   },
+   "context-ev|production": {
+    "score": 0.12,
+    "ms": 168
+   },
+   "context-ev|people": {
+    "score": 0.67,
+    "ms": 167
+   },
+   "kind-ev|people": {
+    "score": 0.93,
+    "ms": 135
+   },
+   "kind|trade": {
+    "score": 0.13,
+    "ms": 184
+   },
+   "kind-ev|production": {
+    "score": 0.03,
+    "ms": 167
+   },
+   "kind-ev|trade": {
+    "score": 0.06,
+    "ms": 156
+   }
+  },
+  "c23": {
+   "plain|production": {
+    "score": 0.13,
+    "ms": 168
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 148
+   },
+   "context|people": {
+    "score": 0.04,
+    "ms": 144
+   },
+   "context|trade": {
+    "score": 0.05,
+    "ms": 152
+   },
+   "plain|trade": {
+    "score": 0.02,
+    "ms": 160
+   },
+   "context|production": {
+    "score": 0.21,
+    "ms": 176
+   },
+   "kind|production": {
+    "score": 0.55,
+    "ms": 160
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 172
+   },
+   "kind|trade": {
+    "score": 0.03,
+    "ms": 180
+   },
+   "context-ev|production": {
+    "score": 0.26,
+    "ms": 160
+   },
+   "context-ev|people": {
+    "score": 0.06,
+    "ms": 148
+   },
+   "kind-ev|people": {
+    "score": 0.03,
+    "ms": 156
+   },
+   "context-ev|trade": {
+    "score": 0.07,
+    "ms": 179
+   },
+   "kind-ev|trade": {
+    "score": 0.05,
+    "ms": 171
+   },
+   "kind-ev|production": {
+    "score": 0.85,
+    "ms": 260
+   }
+  },
+  "c24": {
+   "plain|production": {
+    "score": 0.03,
+    "ms": 134
+   },
+   "plain|trade": {
+    "score": 0.02,
+    "ms": 149
+   },
+   "plain|people": {
+    "score": 0.11,
+    "ms": 157
+   },
+   "context|production": {
+    "score": 0.04,
+    "ms": 183
+   },
+   "kind|production": {
+    "score": 0.02,
+    "ms": 133
+   },
+   "context|trade": {
+    "score": 0.03,
+    "ms": 175
+   },
+   "context|people": {
+    "score": 0.06,
+    "ms": 193
+   },
+   "kind|people": {
+    "score": 0.03,
+    "ms": 169
+   },
+   "kind|trade": {
+    "score": 0.02,
+    "ms": 159
+   },
+   "context-ev|production": {
+    "score": 0.05,
+    "ms": 147
+   },
+   "context-ev|people": {
+    "score": 0.07,
+    "ms": 163
+   },
+   "context-ev|trade": {
+    "score": 0.04,
+    "ms": 156
+   },
+   "kind-ev|production": {
+    "score": 0.02,
+    "ms": 165
+   },
+   "kind-ev|people": {
+    "score": 0.04,
+    "ms": 157
+   },
+   "kind-ev|trade": {
+    "score": 0.03,
+    "ms": 164
+   }
+  },
+  "c25": {
+   "plain|production": {
+    "score": 0.26,
+    "ms": 163
+   },
+   "plain|people": {
+    "score": 0.72,
+    "ms": 156
+   },
+   "plain|trade": {
+    "score": 0.06,
+    "ms": 164
+   },
+   "context|people": {
+    "score": 0.54,
+    "ms": 136
+   },
+   "context|production": {
+    "score": 0.12,
+    "ms": 180
+   },
+   "kind|production": {
+    "score": 0.14,
+    "ms": 144
+   },
+   "context|trade": {
+    "score": 0.06,
+    "ms": 160
+   },
+   "kind|people": {
+    "score": 0.87,
+    "ms": 142
+   },
+   "kind|trade": {
+    "score": 0.06,
+    "ms": 146
+   },
+   "context-ev|production": {
+    "score": 0.08,
+    "ms": 161
+   },
+   "context-ev|people": {
+    "score": 0.61,
+    "ms": 137
+   },
+   "context-ev|trade": {
+    "score": 0.05,
+    "ms": 168
+   },
+   "kind-ev|production": {
+    "score": 0.04,
+    "ms": 153
+   },
+   "kind-ev|people": {
+    "score": 0.94,
+    "ms": 168
+   },
+   "kind-ev|trade": {
+    "score": 0.05,
+    "ms": 200
+   }
+  },
+  "c26": {
+   "plain|production": {
+    "score": 0.87,
+    "ms": 168
+   },
+   "plain|people": {
+    "score": 0.06,
+    "ms": 160
+   },
+   "context|production": {
+    "score": 0.82,
+    "ms": 152
+   },
+   "plain|trade": {
+    "score": 0.49,
+    "ms": 160
+   },
+   "context|trade": {
+    "score": 0.23,
+    "ms": 159
+   },
+   "context|people": {
+    "score": 0.06,
+    "ms": 161
+   },
+   "kind|trade": {
+    "score": 0.31,
+    "ms": 138
+   },
+   "kind|production": {
+    "score": 0.83,
+    "ms": 172
+   },
+   "kind|people": {
+    "score": 0.04,
+    "ms": 156
+   },
+   "context-ev|production": {
+    "score": 0.8,
+    "ms": 148
+   },
+   "context-ev|trade": {
+    "score": 0.14,
+    "ms": 148
+   },
+   "context-ev|people": {
+    "score": 0.08,
+    "ms": 155
+   },
+   "kind-ev|people": {
+    "score": 0.03,
+    "ms": 147
+   },
+   "kind-ev|production": {
+    "score": 0.96,
+    "ms": 163
+   },
+   "kind-ev|trade": {
+    "score": 0.05,
+    "ms": 145
+   }
+  },
+  "c27": {
+   "plain|trade": {
+    "score": 0.52,
+    "ms": 156
+   },
+   "plain|production": {
+    "score": 0.76,
+    "ms": 180
+   },
+   "plain|people": {
+    "score": 0.11,
+    "ms": 204
+   },
+   "context|production": {
+    "score": 0.35,
+    "ms": 172
+   },
+   "context|people": {
+    "score": 0.09,
+    "ms": 172
+   },
+   "context|trade": {
+    "score": 0.51,
+    "ms": 164
+   },
+   "kind|production": {
+    "score": 0.29,
+    "ms": 153
+   },
+   "kind|people": {
+    "score": 0.08,
+    "ms": 215
+   },
+   "context-ev|people": {
+    "score": 0.08,
+    "ms": 159
+   },
+   "context-ev|trade": {
+    "score": 0.6,
+    "ms": 151
+   },
+   "kind-ev|production": {
+    "score": 0.06,
+    "ms": 159
+   },
+   "kind|trade": {
+    "score": 0.43,
+    "ms": 217
+   },
+   "context-ev|production": {
+    "score": 0.27,
+    "ms": 209
+   },
+   "kind-ev|people": {
+    "score": 0.05,
+    "ms": 152
+   },
+   "kind-ev|trade": {
+    "score": 0.91,
+    "ms": 204
+   }
+  },
+  "c28": {
+   "plain|people": {
+    "score": 0.1,
+    "ms": 117
+   },
+   "plain|production": {
+    "score": 0.19,
+    "ms": 157
+   },
+   "context|trade": {
+    "score": 0.52,
+    "ms": 124
+   },
+   "plain|trade": {
+    "score": 0.73,
+    "ms": 144
+   },
+   "context|people": {
+    "score": 0.09,
+    "ms": 143
+   },
+   "context|production": {
+    "score": 0.11,
+    "ms": 161
+   },
+   "kind|production": {
+    "score": 0.13,
+    "ms": 136
+   },
+   "kind|people": {
+    "score": 0.05,
+    "ms": 136
+   },
+   "kind|trade": {
+    "score": 0.59,
+    "ms": 154
+   },
+   "context-ev|trade": {
+    "score": 0.54,
+    "ms": 144
+   },
+   "kind-ev|production": {
+    "score": 0.05,
+    "ms": 134
+   },
+   "context-ev|production": {
+    "score": 0.1,
+    "ms": 159
+   },
+   "context-ev|people": {
+    "score": 0.07,
+    "ms": 162
+   },
+   "kind-ev|people": {
+    "score": 0.06,
+    "ms": 143
+   },
+   "kind-ev|trade": {
+    "score": 0.92,
+    "ms": 137
+   }
+  },
+  "c29": {
+   "plain|production": {
+    "score": 0.35,
+    "ms": 147
+   },
+   "plain|people": {
+    "score": 0.4,
+    "ms": 149
+   },
+   "kind|people": {
+    "score": 0.45,
+    "ms": 131
+   },
+   "plain|trade": {
+    "score": 0.39,
+    "ms": 156
+   },
+   "context|trade": {
+    "score": 0.33,
+    "ms": 148
+   },
+   "context|people": {
+    "score": 0.26,
+    "ms": 156
+   },
+   "context|production": {
+    "score": 0.25,
+    "ms": 172
+   },
+   "kind|production": {
+    "score": 0.18,
+    "ms": 157
+   },
+   "kind|trade": {
+    "score": 0.35,
+    "ms": 144
+   },
+   "context-ev|production": {
+    "score": 0.29,
+    "ms": 159
+   },
+   "context-ev|people": {
+    "score": 0.2,
+    "ms": 144
+   },
+   "context-ev|trade": {
+    "score": 0.28,
+    "ms": 160
+   },
+   "kind-ev|people": {
+    "score": 0.09,
+    "ms": 152
+   },
+   "kind-ev|trade": {
+    "score": 0.86,
+    "ms": 145
+   },
+   "kind-ev|production": {
+    "score": 0.18,
+    "ms": 191
+   }
+  },
+  "c30": {
+   "plain|production": {
+    "score": 0.47,
+    "ms": 143
+   },
+   "plain|people": {
+    "score": 0.22,
+    "ms": 144
+   },
+   "plain|trade": {
+    "score": 0.37,
+    "ms": 161
+   },
+   "context|trade": {
+    "score": 0.18,
+    "ms": 144
+   },
+   "context|production": {
+    "score": 0.44,
+    "ms": 160
+   },
+   "kind|production": {
+    "score": 0.33,
+    "ms": 152
+   },
+   "context|people": {
+    "score": 0.06,
+    "ms": 160
+   },
+   "kind|trade": {
+    "score": 0.37,
+    "ms": 172
+   },
+   "kind|people": {
+    "score": 0.18,
+    "ms": 218
+   },
+   "context-ev|production": {
+    "score": 0.5,
+    "ms": 172
+   },
+   "kind-ev|people": {
+    "score": 0.04,
+    "ms": 121
+   },
+   "kind-ev|production": {
+    "score": 0.78,
+    "ms": 152
+   },
+   "context-ev|trade": {
+    "score": 0.17,
+    "ms": 161
+   },
+   "context-ev|people": {
+    "score": 0.07,
+    "ms": 177
+   },
+   "kind-ev|trade": {
+    "score": 0.1,
+    "ms": 184
+   }
+  },
+  "c31": {
+   "plain|production": {
+    "score": 0.41,
+    "ms": 161
+   },
+   "plain|people": {
+    "score": 0.04,
+    "ms": 160
+   },
+   "plain|trade": {
+    "score": 0.84,
+    "ms": 168
+   },
+   "context|production": {
+    "score": 0.1,
+    "ms": 166
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 159
+   },
+   "kind|production": {
+    "score": 0.11,
+    "ms": 158
+   },
+   "context|trade": {
+    "score": 0.35,
+    "ms": 167
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 168
+   },
+   "kind|trade": {
+    "score": 0.98,
+    "ms": 156
+   },
+   "context-ev|production": {
+    "score": 0.13,
+    "ms": 179
+   },
+   "context-ev|people": {
+    "score": 0.05,
+    "ms": 179
+   },
+   "context-ev|trade": {
+    "score": 0.4,
+    "ms": 157
+   },
+   "kind-ev|production": {
+    "score": 0.09,
+    "ms": 149
+   },
+   "kind-ev|trade": {
+    "score": 0.72,
+    "ms": 147
+   },
+   "kind-ev|people": {
+    "score": 0.05,
+    "ms": 165
+   }
+  },
+  "c32": {
+   "plain|production": {
+    "score": 0.32,
+    "ms": 152
+   },
+   "plain|people": {
+    "score": 0.47,
+    "ms": 143
+   },
+   "plain|trade": {
+    "score": 0.79,
+    "ms": 160
+   },
+   "context|production": {
+    "score": 0.15,
+    "ms": 168
+   },
+   "context|trade": {
+    "score": 0.53,
+    "ms": 155
+   },
+   "kind|people": {
+    "score": 0.54,
+    "ms": 147
+   },
+   "context|people": {
+    "score": 0.14,
+    "ms": 182
+   },
+   "kind|production": {
+    "score": 0.21,
+    "ms": 172
+   },
+   "context-ev|production": {
+    "score": 0.12,
+    "ms": 137
+   },
+   "kind|trade": {
+    "score": 0.76,
+    "ms": 153
+   },
+   "context-ev|people": {
+    "score": 0.08,
+    "ms": 168
+   },
+   "kind-ev|people": {
+    "score": 0.06,
+    "ms": 148
+   },
+   "kind-ev|production": {
+    "score": 0.08,
+    "ms": 172
+   },
+   "kind-ev|trade": {
+    "score": 0.93,
+    "ms": 158
+   },
+   "context-ev|trade": {
+    "score": 0.55,
+    "ms": 201
+   }
+  },
+  "c33": {
+   "plain|production": {
+    "score": 0.23,
+    "ms": 133
+   },
+   "plain|people": {
+    "score": 0.62,
+    "ms": 152
+   },
+   "plain|trade": {
+    "score": 0.37,
+    "ms": 151
+   },
+   "context|production": {
+    "score": 0.14,
+    "ms": 179
+   },
+   "context|people": {
+    "score": 0.15,
+    "ms": 159
+   },
+   "kind|people": {
+    "score": 0.76,
+    "ms": 147
+   },
+   "context-ev|production": {
+    "score": 0.13,
+    "ms": 141
+   },
+   "context|trade": {
+    "score": 0.35,
+    "ms": 176
+   },
+   "kind|trade": {
+    "score": 0.26,
+    "ms": 156
+   },
+   "kind|production": {
+    "score": 0.08,
+    "ms": 201
+   },
+   "context-ev|people": {
+    "score": 0.08,
+    "ms": 171
+   },
+   "context-ev|trade": {
+    "score": 0.36,
+    "ms": 153
+   },
+   "kind-ev|production": {
+    "score": 0.05,
+    "ms": 169
+   },
+   "kind-ev|trade": {
+    "score": 0.88,
+    "ms": 175
+   },
+   "kind-ev|people": {
+    "score": 0.11,
+    "ms": 186
+   }
+  },
+  "c34": {
+   "plain|production": {
+    "score": 0.88,
+    "ms": 158
+   },
+   "context|production": {
+    "score": 0.8,
+    "ms": 146
+   },
+   "plain|people": {
+    "score": 0.05,
+    "ms": 176
+   },
+   "plain|trade": {
+    "score": 0.21,
+    "ms": 200
+   },
+   "context|people": {
+    "score": 0.06,
+    "ms": 171
+   },
+   "kind|people": {
+    "score": 0.03,
+    "ms": 131
+   },
+   "context-ev|people": {
+    "score": 0.09,
+    "ms": 135
+   },
+   "context|trade": {
+    "score": 0.29,
+    "ms": 168
+   },
+   "context-ev|production": {
+    "score": 0.78,
+    "ms": 144
+   },
+   "kind|production": {
+    "score": 0.97,
+    "ms": 170
+   },
+   "kind|trade": {
+    "score": 0.11,
+    "ms": 168
+   },
+   "context-ev|trade": {
+    "score": 0.15,
+    "ms": 160
+   },
+   "kind-ev|people": {
+    "score": 0.02,
+    "ms": 149
+   },
+   "kind-ev|production": {
+    "score": 0.98,
+    "ms": 181
+   },
+   "kind-ev|trade": {
+    "score": 0.04,
+    "ms": 168
+   }
+  },
+  "c35": {
+   "plain|people": {
+    "score": 0.06,
+    "ms": 159
+   },
+   "plain|trade": {
+    "score": 0.14,
+    "ms": 159
+   },
+   "plain|production": {
+    "score": 0.8,
+    "ms": 175
+   },
+   "context|production": {
+    "score": 0.34,
+    "ms": 199
+   },
+   "context|people": {
+    "score": 0.09,
+    "ms": 159
+   },
+   "context|trade": {
+    "score": 0.27,
+    "ms": 155
+   },
+   "kind|people": {
+    "score": 0.04,
+    "ms": 144
+   },
+   "kind|production": {
+    "score": 0.82,
+    "ms": 152
+   },
+   "context-ev|production": {
+    "score": 0.38,
+    "ms": 160
+   },
+   "context-ev|people": {
+    "score": 0.16,
+    "ms": 152
+   },
+   "kind|trade": {
+    "score": 0.06,
+    "ms": 160
+   },
+   "kind-ev|production": {
+    "score": 0.96,
+    "ms": 164
+   },
+   "context-ev|trade": {
+    "score": 0.32,
+    "ms": 172
+   },
+   "kind-ev|people": {
+    "score": 0.03,
+    "ms": 168
+   },
+   "kind-ev|trade": {
+    "score": 0.04,
+    "ms": 160
+   }
+  },
+  "c36": {
+   "plain|production": {
+    "score": 0.62,
+    "ms": 160
+   },
+   "plain|trade": {
+    "score": 0.27,
+    "ms": 151
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 160
+   },
+   "context|production": {
+    "score": 0.67,
+    "ms": 199
+   },
+   "context|trade": {
+    "score": 0.49,
+    "ms": 136
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 165
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 135
+   },
+   "kind|trade": {
+    "score": 0.11,
+    "ms": 148
+   },
+   "context-ev|production": {
+    "score": 0.65,
+    "ms": 149
+   },
+   "kind|production": {
+    "score": 0.97,
+    "ms": 170
+   },
+   "context-ev|people": {
+    "score": 0.05,
+    "ms": 155
+   },
+   "context-ev|trade": {
+    "score": 0.51,
+    "ms": 151
+   },
+   "kind-ev|production": {
+    "score": 0.97,
+    "ms": 163
+   },
+   "kind-ev|people": {
+    "score": 0.04,
+    "ms": 151
+   },
+   "kind-ev|trade": {
+    "score": 0.08,
+    "ms": 168
+   }
+  },
+  "c37": {
+   "plain|trade": {
+    "score": 0.08,
+    "ms": 167
+   },
+   "plain|production": {
+    "score": 0.73,
+    "ms": 191
+   },
+   "context|production": {
+    "score": 0.64,
+    "ms": 184
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 157
+   },
+   "kind|production": {
+    "score": 0.98,
+    "ms": 160
+   },
+   "plain|people": {
+    "score": 0.02,
+    "ms": 248
+   },
+   "context|trade": {
+    "score": 0.2,
+    "ms": 180
+   },
+   "kind|trade": {
+    "score": 0.08,
+    "ms": 136
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 164
+   },
+   "context-ev|production": {
+    "score": 0.63,
+    "ms": 160
+   },
+   "context-ev|trade": {
+    "score": 0.24,
+    "ms": 144
+   },
+   "context-ev|people": {
+    "score": 0.05,
+    "ms": 168
+   },
+   "kind-ev|production": {
+    "score": 0.97,
+    "ms": 148
+   },
+   "kind-ev|trade": {
+    "score": 0.08,
+    "ms": 168
+   },
+   "kind-ev|people": {
+    "score": 0.04,
+    "ms": 236
+   }
+  },
+  "c38": {
+   "plain|people": {
+    "score": 0.3,
+    "ms": 160
+   },
+   "plain|trade": {
+    "score": 0.09,
+    "ms": 140
+   },
+   "context|production": {
+    "score": 0.12,
+    "ms": 152
+   },
+   "context|people": {
+    "score": 0.15,
+    "ms": 145
+   },
+   "plain|production": {
+    "score": 0.12,
+    "ms": 239
+   },
+   "context|trade": {
+    "score": 0.09,
+    "ms": 177
+   },
+   "kind|production": {
+    "score": 0.05,
+    "ms": 172
+   },
+   "kind|people": {
+    "score": 0.05,
+    "ms": 142
+   },
+   "kind|trade": {
+    "score": 0.05,
+    "ms": 160
+   },
+   "context-ev|people": {
+    "score": 0.16,
+    "ms": 140
+   },
+   "context-ev|production": {
+    "score": 0.15,
+    "ms": 168
+   },
+   "context-ev|trade": {
+    "score": 0.09,
+    "ms": 146
+   },
+   "kind-ev|production": {
+    "score": 0.08,
+    "ms": 156
+   },
+   "kind-ev|trade": {
+    "score": 0.05,
+    "ms": 156
+   },
+   "kind-ev|people": {
+    "score": 0.07,
+    "ms": 183
+   }
+  },
+  "c39": {
+   "plain|production": {
+    "score": 0.82,
+    "ms": 150
+   },
+   "context|production": {
+    "score": 0.63,
+    "ms": 126
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 126
+   },
+   "plain|trade": {
+    "score": 0.03,
+    "ms": 144
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 145
+   },
+   "context|trade": {
+    "score": 0.04,
+    "ms": 148
+   },
+   "kind|production": {
+    "score": 0.57,
+    "ms": 156
+   },
+   "context-ev|production": {
+    "score": 0.64,
+    "ms": 130
+   },
+   "kind|trade": {
+    "score": 0.02,
+    "ms": 157
+   },
+   "kind-ev|production": {
+    "score": 0.95,
+    "ms": 139
+   },
+   "context-ev|people": {
+    "score": 0.04,
+    "ms": 151
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 200
+   },
+   "context-ev|trade": {
+    "score": 0.07,
+    "ms": 172
+   },
+   "kind-ev|people": {
+    "score": 0.02,
+    "ms": 136
+   },
+   "kind-ev|trade": {
+    "score": 0.02,
+    "ms": 167
+   }
+  },
+  "c40": {
+   "plain|production": {
+    "score": 0.74,
+    "ms": 151
+   },
+   "context|production": {
+    "score": 0.55,
+    "ms": 144
+   },
+   "plain|trade": {
+    "score": 0.09,
+    "ms": 160
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 137
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 176
+   },
+   "context|trade": {
+    "score": 0.08,
+    "ms": 152
+   },
+   "kind|production": {
+    "score": 0.98,
+    "ms": 153
+   },
+   "context-ev|production": {
+    "score": 0.56,
+    "ms": 139
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 172
+   },
+   "kind|trade": {
+    "score": 0.06,
+    "ms": 172
+   },
+   "context-ev|people": {
+    "score": 0.05,
+    "ms": 152
+   },
+   "context-ev|trade": {
+    "score": 0.12,
+    "ms": 182
+   },
+   "kind-ev|people": {
+    "score": 0.04,
+    "ms": 167
+   },
+   "kind-ev|trade": {
+    "score": 0.1,
+    "ms": 178
+   },
+   "kind-ev|production": {
+    "score": 0.98,
+    "ms": 236
+   }
+  },
+  "c41": {
+   "plain|production": {
+    "score": 0.06,
+    "ms": 149
+   },
+   "context|production": {
+    "score": 0.04,
+    "ms": 140
+   },
+   "plain|people": {
+    "score": 0.76,
+    "ms": 160
+   },
+   "context|people": {
+    "score": 0.71,
+    "ms": 163
+   },
+   "context|trade": {
+    "score": 0.06,
+    "ms": 164
+   },
+   "plain|trade": {
+    "score": 0.02,
+    "ms": 244
+   },
+   "kind|production": {
+    "score": 0.03,
+    "ms": 197
+   },
+   "kind|people": {
+    "score": 0.63,
+    "ms": 181
+   },
+   "kind|trade": {
+    "score": 0.03,
+    "ms": 151
+   },
+   "context-ev|production": {
+    "score": 0.04,
+    "ms": 151
+   },
+   "context-ev|people": {
+    "score": 0.68,
+    "ms": 187
+   },
+   "context-ev|trade": {
+    "score": 0.05,
+    "ms": 161
+   },
+   "kind-ev|production": {
+    "score": 0.03,
+    "ms": 153
+   },
+   "kind-ev|people": {
+    "score": 0.94,
+    "ms": 163
+   },
+   "kind-ev|trade": {
+    "score": 0.05,
+    "ms": 156
+   }
+  },
+  "c42": {
+   "plain|production": {
+    "score": 0.88,
+    "ms": 142
+   },
+   "plain|trade": {
+    "score": 0.03,
+    "ms": 137
+   },
+   "plain|people": {
+    "score": 0.05,
+    "ms": 180
+   },
+   "context|people": {
+    "score": 0.05,
+    "ms": 180
+   },
+   "context|production": {
+    "score": 0.78,
+    "ms": 197
+   },
+   "context|trade": {
+    "score": 0.04,
+    "ms": 181
+   },
+   "kind|production": {
+    "score": 0.92,
+    "ms": 158
+   },
+   "kind|people": {
+    "score": 0.03,
+    "ms": 157
+   },
+   "kind|trade": {
+    "score": 0.02,
+    "ms": 160
+   },
+   "context-ev|production": {
+    "score": 0.78,
+    "ms": 184
+   },
+   "context-ev|people": {
+    "score": 0.06,
+    "ms": 159
+   },
+   "context-ev|trade": {
+    "score": 0.06,
+    "ms": 159
+   },
+   "kind-ev|production": {
+    "score": 0.97,
+    "ms": 167
+   },
+   "kind-ev|people": {
+    "score": 0.02,
+    "ms": 175
+   },
+   "kind-ev|trade": {
+    "score": 0.04,
+    "ms": 178
+   }
+  },
+  "c43": {
+   "plain|production": {
+    "score": 0.11,
+    "ms": 140
+   },
+   "plain|people": {
+    "score": 0.86,
+    "ms": 149
+   },
+   "plain|trade": {
+    "score": 0.05,
+    "ms": 157
+   },
+   "context|production": {
+    "score": 0.07,
+    "ms": 150
+   },
+   "context|people": {
+    "score": 0.77,
+    "ms": 145
+   },
+   "context|trade": {
+    "score": 0.16,
+    "ms": 148
+   },
+   "kind|people": {
+    "score": 0.91,
+    "ms": 147
+   },
+   "kind|production": {
+    "score": 0.06,
+    "ms": 156
+   },
+   "context-ev|production": {
+    "score": 0.08,
+    "ms": 133
+   },
+   "kind|trade": {
+    "score": 0.03,
+    "ms": 140
+   },
+   "context-ev|people": {
+    "score": 0.75,
+    "ms": 159
+   },
+   "context-ev|trade": {
+    "score": 0.06,
+    "ms": 159
+   },
+   "kind-ev|people": {
+    "score": 0.95,
+    "ms": 161
+   },
+   "kind-ev|trade": {
+    "score": 0.04,
+    "ms": 153
+   },
+   "kind-ev|production": {
+    "score": 0.04,
+    "ms": 179
+   }
+  },
+  "c44": {
+   "plain|trade": {
+    "score": 0.03,
+    "ms": 143
+   },
+   "plain|people": {
+    "score": 0.83,
+    "ms": 156
+   },
+   "plain|production": {
+    "score": 0.06,
+    "ms": 172
+   },
+   "context|people": {
+    "score": 0.67,
+    "ms": 136
+   },
+   "context|production": {
+    "score": 0.05,
+    "ms": 143
+   },
+   "kind|production": {
+    "score": 0.03,
+    "ms": 147
+   },
+   "kind|people": {
+    "score": 0.88,
+    "ms": 155
+   },
+   "context-ev|production": {
+    "score": 0.05,
+    "ms": 152
+   },
+   "kind|trade": {
+    "score": 0.03,
+    "ms": 172
+   },
+   "context|trade": {
+    "score": 0.13,
+    "ms": 180
+   },
+   "context-ev|trade": {
+    "score": 0.07,
+    "ms": 144
+   },
+   "kind-ev|production": {
+    "score": 0.02,
+    "ms": 161
+   },
+   "context-ev|people": {
+    "score": 0.7,
+    "ms": 202
+   },
+   "kind-ev|people": {
+    "score": 0.96,
+    "ms": 145
+   },
+   "kind-ev|trade": {
+    "score": 0.04,
+    "ms": 180
+   }
+  },
+  "c45": {
+   "plain|production": {
+    "score": 0.76,
+    "ms": 152
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 151
+   },
+   "context|production": {
+    "score": 0.64,
+    "ms": 164
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 156
+   },
+   "context|trade": {
+    "score": 0.2,
+    "ms": 153
+   },
+   "plain|trade": {
+    "score": 0.63,
+    "ms": 244
+   },
+   "kind|production": {
+    "score": 0.73,
+    "ms": 157
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 136
+   },
+   "kind|trade": {
+    "score": 0.31,
+    "ms": 153
+   },
+   "context-ev|production": {
+    "score": 0.52,
+    "ms": 147
+   },
+   "context-ev|people": {
+    "score": 0.04,
+    "ms": 139
+   },
+   "kind-ev|production": {
+    "score": 0.82,
+    "ms": 148
+   },
+   "context-ev|trade": {
+    "score": 0.15,
+    "ms": 168
+   },
+   "kind-ev|people": {
+    "score": 0.04,
+    "ms": 136
+   },
+   "kind-ev|trade": {
+    "score": 0.1,
+    "ms": 162
+   }
+  },
+  "c46": {
+   "plain|production": {
+    "score": 0.72,
+    "ms": 144
+   },
+   "plain|trade": {
+    "score": 0.71,
+    "ms": 156
+   },
+   "plain|people": {
+    "score": 0.02,
+    "ms": 195
+   },
+   "context|people": {
+    "score": 0.02,
+    "ms": 164
+   },
+   "kind|production": {
+    "score": 0.73,
+    "ms": 152
+   },
+   "context|trade": {
+    "score": 0.52,
+    "ms": 176
+   },
+   "kind|people": {
+    "score": 0.03,
+    "ms": 148
+   },
+   "kind|trade": {
+    "score": 0.35,
+    "ms": 149
+   },
+   "context|production": {
+    "score": 0.67,
+    "ms": 261
+   },
+   "context-ev|people": {
+    "score": 0.04,
+    "ms": 139
+   },
+   "context-ev|production": {
+    "score": 0.68,
+    "ms": 193
+   },
+   "kind-ev|production": {
+    "score": 0.84,
+    "ms": 159
+   },
+   "context-ev|trade": {
+    "score": 0.53,
+    "ms": 192
+   },
+   "kind-ev|trade": {
+    "score": 0.24,
+    "ms": 144
+   },
+   "kind-ev|people": {
+    "score": 0.03,
+    "ms": 184
+   }
+  },
+  "c47": {
+   "plain|production": {
+    "score": 0.63,
+    "ms": 164
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 168
+   },
+   "plain|trade": {
+    "score": 0.1,
+    "ms": 161
+   },
+   "context|production": {
+    "score": 0.7,
+    "ms": 164
+   },
+   "context|trade": {
+    "score": 0.14,
+    "ms": 152
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 152
+   },
+   "kind|production": {
+    "score": 0.81,
+    "ms": 169
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 199
+   },
+   "kind|trade": {
+    "score": 0.08,
+    "ms": 156
+   },
+   "context-ev|production": {
+    "score": 0.64,
+    "ms": 160
+   },
+   "context-ev|people": {
+    "score": 0.04,
+    "ms": 159
+   },
+   "context-ev|trade": {
+    "score": 0.17,
+    "ms": 156
+   },
+   "kind-ev|production": {
+    "score": 0.96,
+    "ms": 159
+   },
+   "kind-ev|trade": {
+    "score": 0.11,
+    "ms": 159
+   },
+   "kind-ev|people": {
+    "score": 0.03,
+    "ms": 184
+   }
+  },
+  "c48": {
+   "plain|trade": {
+    "score": 0.04,
+    "ms": 144
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 152
+   },
+   "context|production": {
+    "score": 0.49,
+    "ms": 140
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 144
+   },
+   "plain|production": {
+    "score": 0.63,
+    "ms": 241
+   },
+   "context|trade": {
+    "score": 0.07,
+    "ms": 153
+   },
+   "kind|trade": {
+    "score": 0.03,
+    "ms": 155
+   },
+   "context-ev|production": {
+    "score": 0.5,
+    "ms": 148
+   },
+   "kind|production": {
+    "score": 0.27,
+    "ms": 180
+   },
+   "kind|people": {
+    "score": 0.03,
+    "ms": 181
+   },
+   "context-ev|people": {
+    "score": 0.05,
+    "ms": 156
+   },
+   "kind-ev|production": {
+    "score": 0.82,
+    "ms": 140
+   },
+   "context-ev|trade": {
+    "score": 0.12,
+    "ms": 171
+   },
+   "kind-ev|trade": {
+    "score": 0.07,
+    "ms": 137
+   },
+   "kind-ev|people": {
+    "score": 0.06,
+    "ms": 175
+   }
+  },
+  "c49": {
+   "plain|production": {
+    "score": 0.61,
+    "ms": 147
+   },
+   "plain|trade": {
+    "score": 0.03,
+    "ms": 152
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 161
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 148
+   },
+   "context|production": {
+    "score": 0.53,
+    "ms": 164
+   },
+   "context|trade": {
+    "score": 0.06,
+    "ms": 164
+   },
+   "kind|production": {
+    "score": 0.3,
+    "ms": 131
+   },
+   "context-ev|production": {
+    "score": 0.54,
+    "ms": 138
+   },
+   "kind|trade": {
+    "score": 0.04,
+    "ms": 169
+   },
+   "context-ev|people": {
+    "score": 0.04,
+    "ms": 147
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 202
+   },
+   "context-ev|trade": {
+    "score": 0.1,
+    "ms": 143
+   },
+   "kind-ev|production": {
+    "score": 0.8,
+    "ms": 160
+   },
+   "kind-ev|trade": {
+    "score": 0.08,
+    "ms": 143
+   },
+   "kind-ev|people": {
+    "score": 0.05,
+    "ms": 168
+   }
+  },
+  "c50": {
+   "plain|production": {
+    "score": 0.15,
+    "ms": 143
+   },
+   "plain|trade": {
+    "score": 0.02,
+    "ms": 147
+   },
+   "plain|people": {
+    "score": 0.87,
+    "ms": 159
+   },
+   "context|production": {
+    "score": 0.08,
+    "ms": 170
+   },
+   "context|trade": {
+    "score": 0.12,
+    "ms": 152
+   },
+   "context|people": {
+    "score": 0.64,
+    "ms": 168
+   },
+   "kind|people": {
+    "score": 0.93,
+    "ms": 152
+   },
+   "kind|production": {
+    "score": 0.05,
+    "ms": 161
+   },
+   "context-ev|people": {
+    "score": 0.7,
+    "ms": 155
+   },
+   "context-ev|production": {
+    "score": 0.06,
+    "ms": 189
+   },
+   "kind-ev|production": {
+    "score": 0.03,
+    "ms": 152
+   },
+   "kind|trade": {
+    "score": 0.03,
+    "ms": 217
+   },
+   "kind-ev|people": {
+    "score": 0.96,
+    "ms": 153
+   },
+   "context-ev|trade": {
+    "score": 0.05,
+    "ms": 172
+   },
+   "kind-ev|trade": {
+    "score": 0.06,
+    "ms": 152
+   }
+  },
+  "c51": {
+   "plain|production": {
+    "score": 0.68,
+    "ms": 162
+   },
+   "plain|trade": {
+    "score": 0.1,
+    "ms": 159
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 150
+   },
+   "plain|people": {
+    "score": 0.02,
+    "ms": 212
+   },
+   "context|production": {
+    "score": 0.67,
+    "ms": 176
+   },
+   "kind|production": {
+    "score": 0.72,
+    "ms": 169
+   },
+   "context|trade": {
+    "score": 0.16,
+    "ms": 191
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 160
+   },
+   "kind|trade": {
+    "score": 0.16,
+    "ms": 163
+   },
+   "context-ev|production": {
+    "score": 0.68,
+    "ms": 136
+   },
+   "context-ev|people": {
+    "score": 0.04,
+    "ms": 157
+   },
+   "kind-ev|production": {
+    "score": 0.94,
+    "ms": 164
+   },
+   "kind-ev|people": {
+    "score": 0.04,
+    "ms": 170
+   },
+   "context-ev|trade": {
+    "score": 0.19,
+    "ms": 209
+   },
+   "kind-ev|trade": {
+    "score": 0.12,
+    "ms": 488
+   }
+  },
+  "c52": {
+   "plain|people": {
+    "score": 0.04,
+    "ms": 153
+   },
+   "plain|production": {
+    "score": 0.85,
+    "ms": 175
+   },
+   "plain|trade": {
+    "score": 0.85,
+    "ms": 192
+   },
+   "context|production": {
+    "score": 0.82,
+    "ms": 172
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 164
+   },
+   "context|trade": {
+    "score": 0.51,
+    "ms": 164
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 160
+   },
+   "kind|trade": {
+    "score": 0.85,
+    "ms": 160
+   },
+   "kind|production": {
+    "score": 0.96,
+    "ms": 175
+   },
+   "context-ev|production": {
+    "score": 0.79,
+    "ms": 148
+   },
+   "context-ev|trade": {
+    "score": 0.24,
+    "ms": 140
+   },
+   "context-ev|people": {
+    "score": 0.04,
+    "ms": 188
+   },
+   "kind-ev|production": {
+    "score": 0.97,
+    "ms": 157
+   },
+   "kind-ev|people": {
+    "score": 0.02,
+    "ms": 176
+   },
+   "kind-ev|trade": {
+    "score": 0.16,
+    "ms": 169
+   }
+  },
+  "c53": {
+   "plain|production": {
+    "score": 0.16,
+    "ms": 135
+   },
+   "plain|people": {
+    "score": 0.04,
+    "ms": 160
+   },
+   "plain|trade": {
+    "score": 0.81,
+    "ms": 161
+   },
+   "context|production": {
+    "score": 0.1,
+    "ms": 160
+   },
+   "context|people": {
+    "score": 0.05,
+    "ms": 191
+   },
+   "kind|production": {
+    "score": 0.23,
+    "ms": 189
+   },
+   "kind|trade": {
+    "score": 0.82,
+    "ms": 172
+   },
+   "context|trade": {
+    "score": 0.5,
+    "ms": 212
+   },
+   "kind|people": {
+    "score": 0.03,
+    "ms": 187
+   },
+   "context-ev|production": {
+    "score": 0.11,
+    "ms": 160
+   },
+   "context-ev|people": {
+    "score": 0.05,
+    "ms": 151
+   },
+   "context-ev|trade": {
+    "score": 0.53,
+    "ms": 167
+   },
+   "kind-ev|production": {
+    "score": 0.16,
+    "ms": 167
+   },
+   "kind-ev|people": {
+    "score": 0.05,
+    "ms": 159
+   },
+   "kind-ev|trade": {
+    "score": 0.95,
+    "ms": 176
+   }
+  },
+  "c54": {
+   "plain|production": {
+    "score": 0.1,
+    "ms": 151
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 168
+   },
+   "plain|trade": {
+    "score": 0.6,
+    "ms": 152
+   },
+   "context|production": {
+    "score": 0.1,
+    "ms": 160
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 162
+   },
+   "kind|production": {
+    "score": 0.1,
+    "ms": 165
+   },
+   "kind|trade": {
+    "score": 0.37,
+    "ms": 147
+   },
+   "context-ev|production": {
+    "score": 0.12,
+    "ms": 140
+   },
+   "context-ev|people": {
+    "score": 0.05,
+    "ms": 136
+   },
+   "context|trade": {
+    "score": 0.35,
+    "ms": 200
+   },
+   "context-ev|trade": {
+    "score": 0.28,
+    "ms": 145
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 241
+   },
+   "kind-ev|production": {
+    "score": 0.07,
+    "ms": 166
+   },
+   "kind-ev|people": {
+    "score": 0.02,
+    "ms": 163
+   },
+   "kind-ev|trade": {
+    "score": 0.18,
+    "ms": 164
+   }
+  },
+  "c55": {
+   "plain|production": {
+    "score": 0.31,
+    "ms": 165
+   },
+   "plain|people": {
+    "score": 0.04,
+    "ms": 145
+   },
+   "plain|trade": {
+    "score": 0.51,
+    "ms": 152
+   },
+   "context|production": {
+    "score": 0.45,
+    "ms": 167
+   },
+   "context|people": {
+    "score": 0.05,
+    "ms": 152
+   },
+   "context|trade": {
+    "score": 0.3,
+    "ms": 168
+   },
+   "kind|production": {
+    "score": 0.26,
+    "ms": 133
+   },
+   "context-ev|production": {
+    "score": 0.49,
+    "ms": 151
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 168
+   },
+   "kind|trade": {
+    "score": 0.51,
+    "ms": 168
+   },
+   "context-ev|people": {
+    "score": 0.08,
+    "ms": 161
+   },
+   "context-ev|trade": {
+    "score": 0.22,
+    "ms": 184
+   },
+   "kind-ev|trade": {
+    "score": 0.09,
+    "ms": 139
+   },
+   "kind-ev|people": {
+    "score": 0.04,
+    "ms": 175
+   },
+   "kind-ev|production": {
+    "score": 0.92,
+    "ms": 257
+   }
+  },
+  "c56": {
+   "plain|production": {
+    "score": 0.72,
+    "ms": 152
+   },
+   "plain|people": {
+    "score": 0.02,
+    "ms": 160
+   },
+   "context|production": {
+    "score": 0.66,
+    "ms": 176
+   },
+   "plain|trade": {
+    "score": 0.08,
+    "ms": 184
+   },
+   "context|trade": {
+    "score": 0.05,
+    "ms": 144
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 200
+   },
+   "kind|production": {
+    "score": 0.96,
+    "ms": 160
+   },
+   "kind|trade": {
+    "score": 0.04,
+    "ms": 166
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 200
+   },
+   "context-ev|production": {
+    "score": 0.61,
+    "ms": 185
+   },
+   "context-ev|trade": {
+    "score": 0.07,
+    "ms": 167
+   },
+   "context-ev|people": {
+    "score": 0.05,
+    "ms": 176
+   },
+   "kind-ev|production": {
+    "score": 0.95,
+    "ms": 176
+   },
+   "kind-ev|people": {
+    "score": 0.02,
+    "ms": 160
+   },
+   "kind-ev|trade": {
+    "score": 0.07,
+    "ms": 160
+   }
+  },
+  "c57": {
+   "plain|trade": {
+    "score": 0.06,
+    "ms": 143
+   },
+   "plain|production": {
+    "score": 0.69,
+    "ms": 201
+   },
+   "plain|people": {
+    "score": 0.02,
+    "ms": 192
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 183
+   },
+   "context|production": {
+    "score": 0.71,
+    "ms": 216
+   },
+   "context|trade": {
+    "score": 0.04,
+    "ms": 160
+   },
+   "kind|people": {
+    "score": 0.01,
+    "ms": 144
+   },
+   "kind|production": {
+    "score": 0.97,
+    "ms": 176
+   },
+   "kind|trade": {
+    "score": 0.03,
+    "ms": 176
+   },
+   "context-ev|people": {
+    "score": 0.04,
+    "ms": 144
+   },
+   "context-ev|production": {
+    "score": 0.52,
+    "ms": 152
+   },
+   "context-ev|trade": {
+    "score": 0.06,
+    "ms": 137
+   },
+   "kind-ev|people": {
+    "score": 0.03,
+    "ms": 152
+   },
+   "kind-ev|trade": {
+    "score": 0.03,
+    "ms": 136
+   },
+   "kind-ev|production": {
+    "score": 0.95,
+    "ms": 168
+   }
+  },
+  "c58": {
+   "plain|production": {
+    "score": 0.58,
+    "ms": 183
+   },
+   "context|people": {
+    "score": 0.04,
+    "ms": 159
+   },
+   "plain|people": {
+    "score": 0.06,
+    "ms": 169
+   },
+   "context|production": {
+    "score": 0.54,
+    "ms": 167
+   },
+   "context|trade": {
+    "score": 0.4,
+    "ms": 152
+   },
+   "kind|people": {
+    "score": 0.03,
+    "ms": 160
+   },
+   "kind|production": {
+    "score": 0.54,
+    "ms": 184
+   },
+   "plain|trade": {
+    "score": 0.49,
+    "ms": 272
+   },
+   "kind|trade": {
+    "score": 0.2,
+    "ms": 197
+   },
+   "context-ev|trade": {
+    "score": 0.35,
+    "ms": 180
+   },
+   "context-ev|people": {
+    "score": 0.05,
+    "ms": 187
+   },
+   "context-ev|production": {
+    "score": 0.57,
+    "ms": 229
+   },
+   "kind-ev|production": {
+    "score": 0.89,
+    "ms": 181
+   },
+   "kind-ev|trade": {
+    "score": 0.12,
+    "ms": 156
+   },
+   "kind-ev|people": {
+    "score": 0.04,
+    "ms": 227
+   }
+  },
+  "c59": {
+   "plain|production": {
+    "score": 0.87,
+    "ms": 164
+   },
+   "plain|people": {
+    "score": 0.05,
+    "ms": 160
+   },
+   "context|production": {
+    "score": 0.84,
+    "ms": 167
+   },
+   "context|trade": {
+    "score": 0.34,
+    "ms": 142
+   },
+   "plain|trade": {
+    "score": 0.66,
+    "ms": 192
+   },
+   "kind|production": {
+    "score": 0.92,
+    "ms": 151
+   },
+   "context|people": {
+    "score": 0.05,
+    "ms": 167
+   },
+   "kind|people": {
+    "score": 0.04,
+    "ms": 152
+   },
+   "context-ev|production": {
+    "score": 0.76,
+    "ms": 151
+   },
+   "kind|trade": {
+    "score": 0.53,
+    "ms": 192
+   },
+   "kind-ev|people": {
+    "score": 0.03,
+    "ms": 136
+   },
+   "context-ev|people": {
+    "score": 0.05,
+    "ms": 180
+   },
+   "context-ev|trade": {
+    "score": 0.2,
+    "ms": 173
+   },
+   "kind-ev|production": {
+    "score": 0.97,
+    "ms": 164
+   },
+   "kind-ev|trade": {
+    "score": 0.06,
+    "ms": 156
+   }
+  },
+  "c60": {
+   "plain|production": {
+    "score": 0.45,
+    "ms": 156
+   },
+   "plain|people": {
+    "score": 0.04,
+    "ms": 156
+   },
+   "plain|trade": {
+    "score": 0.4,
+    "ms": 151
+   },
+   "context|trade": {
+    "score": 0.59,
+    "ms": 143
+   },
+   "kind|production": {
+    "score": 0.88,
+    "ms": 144
+   },
+   "context|production": {
+    "score": 0.44,
+    "ms": 172
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 177
+   },
+   "kind|trade": {
+    "score": 0.21,
+    "ms": 163
+   },
+   "kind|people": {
+    "score": 0.03,
+    "ms": 208
+   },
+   "context-ev|people": {
+    "score": 0.04,
+    "ms": 168
+   },
+   "context-ev|production": {
+    "score": 0.53,
+    "ms": 180
+   },
+   "kind-ev|trade": {
+    "score": 0.17,
+    "ms": 140
+   },
+   "kind-ev|people": {
+    "score": 0.03,
+    "ms": 156
+   },
+   "context-ev|trade": {
+    "score": 0.53,
+    "ms": 173
+   },
+   "kind-ev|production": {
+    "score": 0.95,
+    "ms": 189
+   }
+  },
+  "c61": {
+   "plain|people": {
+    "score": 0.47,
+    "ms": 148
+   },
+   "plain|production": {
+    "score": 0.06,
+    "ms": 160
+   },
+   "plain|trade": {
+    "score": 0.06,
+    "ms": 147
+   },
+   "kind|people": {
+    "score": 0.65,
+    "ms": 112
+   },
+   "kind|production": {
+    "score": 0.03,
+    "ms": 140
+   },
+   "context|people": {
+    "score": 0.38,
+    "ms": 148
+   },
+   "context|production": {
+    "score": 0.05,
+    "ms": 203
+   },
+   "context|trade": {
+    "score": 0.07,
+    "ms": 173
+   },
+   "kind|trade": {
+    "score": 0.1,
+    "ms": 135
+   },
+   "context-ev|production": {
+    "score": 0.06,
+    "ms": 192
+   },
+   "context-ev|people": {
+    "score": 0.41,
+    "ms": 148
+   },
+   "context-ev|trade": {
+    "score": 0.04,
+    "ms": 150
+   },
+   "kind-ev|people": {
+    "score": 0.87,
+    "ms": 156
+   },
+   "kind-ev|production": {
+    "score": 0.03,
+    "ms": 156
+   },
+   "kind-ev|trade": {
+    "score": 0.05,
+    "ms": 182
+   }
+  },
+  "c62": {
+   "plain|production": {
+    "score": 0.06,
+    "ms": 163
+   },
+   "plain|people": {
+    "score": 0.48,
+    "ms": 145
+   },
+   "context|production": {
+    "score": 0.06,
+    "ms": 148
+   },
+   "plain|trade": {
+    "score": 0.13,
+    "ms": 179
+   },
+   "context|people": {
+    "score": 0.32,
+    "ms": 148
+   },
+   "context|trade": {
+    "score": 0.17,
+    "ms": 152
+   },
+   "kind|production": {
+    "score": 0.03,
+    "ms": 167
+   },
+   "context-ev|production": {
+    "score": 0.08,
+    "ms": 143
+   },
+   "kind|people": {
+    "score": 0.62,
+    "ms": 161
+   },
+   "kind|trade": {
+    "score": 0.25,
+    "ms": 161
+   },
+   "context-ev|people": {
+    "score": 0.15,
+    "ms": 168
+   },
+   "kind-ev|people": {
+    "score": 0.08,
+    "ms": 139
+   },
+   "kind-ev|trade": {
+    "score": 0.84,
+    "ms": 164
+   },
+   "context-ev|trade": {
+    "score": 0.24,
+    "ms": 237
+   },
+   "kind-ev|production": {
+    "score": 0.04,
+    "ms": 244
+   }
+  },
+  "c63": {
+   "plain|production": {
+    "score": 0.32,
+    "ms": 163
+   },
+   "plain|people": {
+    "score": 0.04,
+    "ms": 167
+   },
+   "plain|trade": {
+    "score": 0.72,
+    "ms": 183
+   },
+   "context|production": {
+    "score": 0.25,
+    "ms": 141
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 159
+   },
+   "kind|production": {
+    "score": 0.16,
+    "ms": 144
+   },
+   "context|trade": {
+    "score": 0.46,
+    "ms": 169
+   },
+   "context-ev|production": {
+    "score": 0.16,
+    "ms": 152
+   },
+   "kind|trade": {
+    "score": 0.72,
+    "ms": 167
+   },
+   "context-ev|people": {
+    "score": 0.04,
+    "ms": 159
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 193
+   },
+   "context-ev|trade": {
+    "score": 0.52,
+    "ms": 183
+   },
+   "kind-ev|production": {
+    "score": 0.05,
+    "ms": 188
+   },
+   "kind-ev|people": {
+    "score": 0.06,
+    "ms": 160
+   },
+   "kind-ev|trade": {
+    "score": 0.93,
+    "ms": 160
+   }
+  },
+  "c64": {
+   "plain|trade": {
+    "score": 0.78,
+    "ms": 141
+   },
+   "plain|production": {
+    "score": 0.28,
+    "ms": 149
+   },
+   "context|production": {
+    "score": 0.25,
+    "ms": 138
+   },
+   "plain|people": {
+    "score": 0.05,
+    "ms": 172
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 132
+   },
+   "context|trade": {
+    "score": 0.54,
+    "ms": 160
+   },
+   "kind|production": {
+    "score": 0.12,
+    "ms": 172
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 156
+   },
+   "kind|trade": {
+    "score": 0.78,
+    "ms": 164
+   },
+   "context-ev|production": {
+    "score": 0.14,
+    "ms": 164
+   },
+   "context-ev|people": {
+    "score": 0.04,
+    "ms": 156
+   },
+   "context-ev|trade": {
+    "score": 0.53,
+    "ms": 169
+   },
+   "kind-ev|production": {
+    "score": 0.04,
+    "ms": 184
+   },
+   "kind-ev|people": {
+    "score": 0.05,
+    "ms": 137
+   },
+   "kind-ev|trade": {
+    "score": 0.93,
+    "ms": 185
+   }
+  },
+  "c65": {
+   "plain|production": {
+    "score": 0.42,
+    "ms": 151
+   },
+   "context|production": {
+    "score": 0.23,
+    "ms": 140
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 152
+   },
+   "plain|trade": {
+    "score": 0.62,
+    "ms": 166
+   },
+   "context|people": {
+    "score": 0.02,
+    "ms": 139
+   },
+   "context|trade": {
+    "score": 0.47,
+    "ms": 148
+   },
+   "kind|production": {
+    "score": 0.19,
+    "ms": 144
+   },
+   "kind|people": {
+    "score": 0.01,
+    "ms": 137
+   },
+   "context-ev|trade": {
+    "score": 0.51,
+    "ms": 145
+   },
+   "context-ev|people": {
+    "score": 0.04,
+    "ms": 152
+   },
+   "kind|trade": {
+    "score": 0.55,
+    "ms": 165
+   },
+   "kind-ev|production": {
+    "score": 0.05,
+    "ms": 152
+   },
+   "context-ev|production": {
+    "score": 0.17,
+    "ms": 168
+   },
+   "kind-ev|people": {
+    "score": 0.04,
+    "ms": 160
+   },
+   "kind-ev|trade": {
+    "score": 0.9,
+    "ms": 154
+   }
+  },
+  "c66": {
+   "plain|production": {
+    "score": 0.07,
+    "ms": 143
+   },
+   "plain|trade": {
+    "score": 0.02,
+    "ms": 152
+   },
+   "context|trade": {
+    "score": 0.03,
+    "ms": 156
+   },
+   "context|production": {
+    "score": 0.06,
+    "ms": 163
+   },
+   "context|people": {
+    "score": 0.14,
+    "ms": 163
+   },
+   "kind|production": {
+    "score": 0.02,
+    "ms": 160
+   },
+   "plain|people": {
+    "score": 0.28,
+    "ms": 227
+   },
+   "kind|people": {
+    "score": 0.05,
+    "ms": 162
+   },
+   "kind|trade": {
+    "score": 0.02,
+    "ms": 163
+   },
+   "context-ev|trade": {
+    "score": 0.04,
+    "ms": 143
+   },
+   "kind-ev|production": {
+    "score": 0.07,
+    "ms": 157
+   },
+   "context-ev|people": {
+    "score": 0.18,
+    "ms": 172
+   },
+   "context-ev|production": {
+    "score": 0.07,
+    "ms": 200
+   },
+   "kind-ev|people": {
+    "score": 0.07,
+    "ms": 168
+   },
+   "kind-ev|trade": {
+    "score": 0.06,
+    "ms": 164
+   }
+  },
+  "c67": {
+   "plain|production": {
+    "score": 0.67,
+    "ms": 139
+   },
+   "plain|trade": {
+    "score": 0.03,
+    "ms": 157
+   },
+   "plain|people": {
+    "score": 0.69,
+    "ms": 205
+   },
+   "context|people": {
+    "score": 0.13,
+    "ms": 148
+   },
+   "context|production": {
+    "score": 0.68,
+    "ms": 172
+   },
+   "context|trade": {
+    "score": 0.07,
+    "ms": 148
+   },
+   "kind|trade": {
+    "score": 0.04,
+    "ms": 141
+   },
+   "kind|production": {
+    "score": 0.79,
+    "ms": 148
+   },
+   "kind|people": {
+    "score": 0.23,
+    "ms": 188
+   },
+   "context-ev|people": {
+    "score": 0.11,
+    "ms": 143
+   },
+   "context-ev|production": {
+    "score": 0.72,
+    "ms": 164
+   },
+   "kind-ev|people": {
+    "score": 0.04,
+    "ms": 136
+   },
+   "context-ev|trade": {
+    "score": 0.1,
+    "ms": 153
+   },
+   "kind-ev|production": {
+    "score": 0.96,
+    "ms": 144
+   },
+   "kind-ev|trade": {
+    "score": 0.04,
+    "ms": 136
+   }
+  },
+  "c68": {
+   "plain|production": {
+    "score": 0.72,
+    "ms": 147
+   },
+   "plain|people": {
+    "score": 0.27,
+    "ms": 151
+   },
+   "plain|trade": {
+    "score": 0.03,
+    "ms": 156
+   },
+   "context|production": {
+    "score": 0.73,
+    "ms": 143
+   },
+   "context|people": {
+    "score": 0.09,
+    "ms": 143
+   },
+   "context|trade": {
+    "score": 0.06,
+    "ms": 159
+   },
+   "kind|people": {
+    "score": 0.14,
+    "ms": 143
+   },
+   "kind|production": {
+    "score": 0.85,
+    "ms": 168
+   },
+   "kind|trade": {
+    "score": 0.03,
+    "ms": 149
+   },
+   "context-ev|people": {
+    "score": 0.12,
+    "ms": 152
+   },
+   "context-ev|production": {
+    "score": 0.76,
+    "ms": 201
+   },
+   "context-ev|trade": {
+    "score": 0.1,
+    "ms": 152
+   },
+   "kind-ev|production": {
+    "score": 0.95,
+    "ms": 170
+   },
+   "kind-ev|people": {
+    "score": 0.03,
+    "ms": 153
+   },
+   "kind-ev|trade": {
+    "score": 0.04,
+    "ms": 151
+   }
+  },
+  "c69": {
+   "plain|production": {
+    "score": 0.82,
+    "ms": 160
+   },
+   "plain|people": {
+    "score": 0.11,
+    "ms": 168
+   },
+   "plain|trade": {
+    "score": 0.05,
+    "ms": 149
+   },
+   "context|production": {
+    "score": 0.61,
+    "ms": 156
+   },
+   "context|people": {
+    "score": 0.05,
+    "ms": 156
+   },
+   "context|trade": {
+    "score": 0.04,
+    "ms": 163
+   },
+   "kind|production": {
+    "score": 0.95,
+    "ms": 162
+   },
+   "kind|people": {
+    "score": 0.04,
+    "ms": 156
+   },
+   "kind|trade": {
+    "score": 0.07,
+    "ms": 172
+   },
+   "context-ev|people": {
+    "score": 0.07,
+    "ms": 118
+   },
+   "context-ev|production": {
+    "score": 0.68,
+    "ms": 192
+   },
+   "context-ev|trade": {
+    "score": 0.08,
+    "ms": 180
+   },
+   "kind-ev|trade": {
+    "score": 0.05,
+    "ms": 172
+   },
+   "kind-ev|people": {
+    "score": 0.04,
+    "ms": 181
+   },
+   "kind-ev|production": {
+    "score": 0.97,
+    "ms": 292
+   }
+  },
+  "c70": {
+   "plain|production": {
+    "score": 0.19,
+    "ms": 174
+   },
+   "plain|people": {
+    "score": 0.69,
+    "ms": 155
+   },
+   "context|production": {
+    "score": 0.12,
+    "ms": 175
+   },
+   "plain|trade": {
+    "score": 0.04,
+    "ms": 189
+   },
+   "context|people": {
+    "score": 0.43,
+    "ms": 163
+   },
+   "kind|production": {
+    "score": 0.19,
+    "ms": 138
+   },
+   "kind|people": {
+    "score": 0.7,
+    "ms": 146
+   },
+   "kind|trade": {
+    "score": 0.06,
+    "ms": 148
+   },
+   "context|trade": {
+    "score": 0.09,
+    "ms": 172
+   },
+   "context-ev|production": {
+    "score": 0.08,
+    "ms": 148
+   },
+   "context-ev|trade": {
+    "score": 0.06,
+    "ms": 155
+   },
+   "context-ev|people": {
+    "score": 0.5,
+    "ms": 195
+   },
+   "kind-ev|people": {
+    "score": 0.94,
+    "ms": 144
+   },
+   "kind-ev|trade": {
+    "score": 0.04,
+    "ms": 156
+   },
+   "kind-ev|production": {
+    "score": 0.05,
+    "ms": 181
+   }
+  },
+  "c71": {
+   "plain|production": {
+    "score": 0.71,
+    "ms": 176
+   },
+   "plain|people": {
+    "score": 0.07,
+    "ms": 176
+   },
+   "context|production": {
+    "score": 0.62,
+    "ms": 115
+   },
+   "plain|trade": {
+    "score": 0.75,
+    "ms": 163
+   },
+   "context|people": {
+    "score": 0.04,
+    "ms": 160
+   },
+   "context|trade": {
+    "score": 0.18,
+    "ms": 160
+   },
+   "kind|production": {
+    "score": 0.75,
+    "ms": 157
+   },
+   "kind|people": {
+    "score": 0.04,
+    "ms": 149
+   },
+   "context-ev|production": {
+    "score": 0.8,
+    "ms": 147
+   },
+   "context-ev|people": {
+    "score": 0.04,
+    "ms": 157
+   },
+   "context-ev|trade": {
+    "score": 0.16,
+    "ms": 160
+   },
+   "kind|trade": {
+    "score": 0.46,
+    "ms": 246
+   },
+   "kind-ev|production": {
+    "score": 0.92,
+    "ms": 176
+   },
+   "kind-ev|people": {
+    "score": 0.02,
+    "ms": 181
+   },
+   "kind-ev|trade": {
+    "score": 0.06,
+    "ms": 187
+   }
+  },
+  "c72": {
+   "plain|production": {
+    "score": 0.1,
+    "ms": 143
+   },
+   "plain|people": {
+    "score": 0.04,
+    "ms": 162
+   },
+   "plain|trade": {
+    "score": 0.59,
+    "ms": 175
+   },
+   "context|production": {
+    "score": 0.07,
+    "ms": 168
+   },
+   "context|people": {
+    "score": 0.04,
+    "ms": 165
+   },
+   "context|trade": {
+    "score": 0.35,
+    "ms": 160
+   },
+   "kind|production": {
+    "score": 0.3,
+    "ms": 162
+   },
+   "kind|people": {
+    "score": 0.03,
+    "ms": 155
+   },
+   "kind|trade": {
+    "score": 0.84,
+    "ms": 156
+   },
+   "context-ev|production": {
+    "score": 0.07,
+    "ms": 179
+   },
+   "context-ev|people": {
+    "score": 0.05,
+    "ms": 173
+   },
+   "context-ev|trade": {
+    "score": 0.37,
+    "ms": 175
+   },
+   "kind-ev|production": {
+    "score": 0.15,
+    "ms": 167
+   },
+   "kind-ev|people": {
+    "score": 0.04,
+    "ms": 149
+   },
+   "kind-ev|trade": {
+    "score": 0.96,
+    "ms": 164
+   }
+  },
+  "c73": {
+   "plain|production": {
+    "score": 0.1,
+    "ms": 168
+   },
+   "plain|trade": {
+    "score": 0.63,
+    "ms": 168
+   },
+   "context|production": {
+    "score": 0.1,
+    "ms": 171
+   },
+   "context|trade": {
+    "score": 0.39,
+    "ms": 140
+   },
+   "kind|production": {
+    "score": 0.35,
+    "ms": 154
+   },
+   "plain|people": {
+    "score": 0.04,
+    "ms": 272
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 147
+   },
+   "kind|trade": {
+    "score": 0.84,
+    "ms": 145
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 229
+   },
+   "context-ev|production": {
+    "score": 0.1,
+    "ms": 168
+   },
+   "context-ev|people": {
+    "score": 0.06,
+    "ms": 173
+   },
+   "kind-ev|people": {
+    "score": 0.03,
+    "ms": 131
+   },
+   "context-ev|trade": {
+    "score": 0.33,
+    "ms": 156
+   },
+   "kind-ev|trade": {
+    "score": 0.78,
+    "ms": 172
+   },
+   "kind-ev|production": {
+    "score": 0.23,
+    "ms": 189
+   }
+  },
+  "c74": {
+   "plain|production": {
+    "score": 0.21,
+    "ms": 151
+   },
+   "plain|people": {
+    "score": 0.05,
+    "ms": 147
+   },
+   "plain|trade": {
+    "score": 0.77,
+    "ms": 160
+   },
+   "context|production": {
+    "score": 0.1,
+    "ms": 160
+   },
+   "context|trade": {
+    "score": 0.41,
+    "ms": 167
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 184
+   },
+   "kind|trade": {
+    "score": 0.85,
+    "ms": 144
+   },
+   "kind|production": {
+    "score": 0.18,
+    "ms": 158
+   },
+   "context-ev|production": {
+    "score": 0.11,
+    "ms": 161
+   },
+   "kind|people": {
+    "score": 0.03,
+    "ms": 169
+   },
+   "context-ev|people": {
+    "score": 0.04,
+    "ms": 140
+   },
+   "context-ev|trade": {
+    "score": 0.5,
+    "ms": 149
+   },
+   "kind-ev|production": {
+    "score": 0.15,
+    "ms": 153
+   },
+   "kind-ev|trade": {
+    "score": 0.96,
+    "ms": 142
+   },
+   "kind-ev|people": {
+    "score": 0.05,
+    "ms": 177
+   }
+  },
+  "c75": {
+   "plain|production": {
+    "score": 0.37,
+    "ms": 159
+   },
+   "plain|people": {
+    "score": 0.17,
+    "ms": 156
+   },
+   "plain|trade": {
+    "score": 0.03,
+    "ms": 199
+   },
+   "context|production": {
+    "score": 0.36,
+    "ms": 172
+   },
+   "context|trade": {
+    "score": 0.05,
+    "ms": 144
+   },
+   "context|people": {
+    "score": 0.11,
+    "ms": 170
+   },
+   "kind|production": {
+    "score": 0.36,
+    "ms": 154
+   },
+   "kind|people": {
+    "score": 0.21,
+    "ms": 160
+   },
+   "kind|trade": {
+    "score": 0.02,
+    "ms": 160
+   },
+   "context-ev|production": {
+    "score": 0.42,
+    "ms": 148
+   },
+   "context-ev|trade": {
+    "score": 0.08,
+    "ms": 143
+   },
+   "context-ev|people": {
+    "score": 0.16,
+    "ms": 171
+   },
+   "kind-ev|production": {
+    "score": 0.85,
+    "ms": 132
+   },
+   "kind-ev|people": {
+    "score": 0.06,
+    "ms": 156
+   },
+   "kind-ev|trade": {
+    "score": 0.04,
+    "ms": 155
+   }
+  },
+  "c76": {
+   "plain|trade": {
+    "score": 0.05,
+    "ms": 151
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 156
+   },
+   "plain|production": {
+    "score": 0.31,
+    "ms": 163
+   },
+   "context|production": {
+    "score": 0.19,
+    "ms": 128
+   },
+   "context|trade": {
+    "score": 0.04,
+    "ms": 152
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 169
+   },
+   "kind|production": {
+    "score": 0.88,
+    "ms": 156
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 155
+   },
+   "context-ev|people": {
+    "score": 0.05,
+    "ms": 159
+   },
+   "context-ev|trade": {
+    "score": 0.08,
+    "ms": 145
+   },
+   "context-ev|production": {
+    "score": 0.28,
+    "ms": 175
+   },
+   "kind|trade": {
+    "score": 0.04,
+    "ms": 205
+   },
+   "kind-ev|people": {
+    "score": 0.04,
+    "ms": 136
+   },
+   "kind-ev|production": {
+    "score": 0.94,
+    "ms": 156
+   },
+   "kind-ev|trade": {
+    "score": 0.06,
+    "ms": 155
+   }
+  },
+  "c77": {
+   "plain|production": {
+    "score": 0.43,
+    "ms": 152
+   },
+   "plain|people": {
+    "score": 0.02,
+    "ms": 156
+   },
+   "context|production": {
+    "score": 0.5,
+    "ms": 148
+   },
+   "plain|trade": {
+    "score": 0.14,
+    "ms": 156
+   },
+   "context|people": {
+    "score": 0.02,
+    "ms": 136
+   },
+   "context|trade": {
+    "score": 0.13,
+    "ms": 159
+   },
+   "kind|production": {
+    "score": 0.79,
+    "ms": 156
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 157
+   },
+   "kind|trade": {
+    "score": 0.15,
+    "ms": 160
+   },
+   "context-ev|production": {
+    "score": 0.51,
+    "ms": 160
+   },
+   "kind-ev|production": {
+    "score": 0.95,
+    "ms": 140
+   },
+   "context-ev|trade": {
+    "score": 0.16,
+    "ms": 159
+   },
+   "context-ev|people": {
+    "score": 0.05,
+    "ms": 167
+   },
+   "kind-ev|people": {
+    "score": 0.04,
+    "ms": 141
+   },
+   "kind-ev|trade": {
+    "score": 0.09,
+    "ms": 156
+   }
+  },
+  "d1": {
+   "plain|production": {
+    "score": 0.03,
+    "ms": 151
+   },
+   "plain|people": {
+    "score": 0.05,
+    "ms": 153
+   },
+   "plain|trade": {
+    "score": 0.02,
+    "ms": 132
+   },
+   "context|production": {
+    "score": 0.04,
+    "ms": 133
+   },
+   "context|people": {
+    "score": 0.08,
+    "ms": 150
+   },
+   "context|trade": {
+    "score": 0.03,
+    "ms": 148
+   },
+   "kind|production": {
+    "score": 0.02,
+    "ms": 135
+   },
+   "kind|people": {
+    "score": 0.05,
+    "ms": 163
+   },
+   "context-ev|production": {
+    "score": 0.04,
+    "ms": 160
+   },
+   "kind|trade": {
+    "score": 0.02,
+    "ms": 177
+   },
+   "context-ev|trade": {
+    "score": 0.03,
+    "ms": 164
+   },
+   "context-ev|people": {
+    "score": 0.09,
+    "ms": 171
+   },
+   "kind-ev|people": {
+    "score": 0.07,
+    "ms": 148
+   },
+   "kind-ev|production": {
+    "score": 0.09,
+    "ms": 163
+   },
+   "kind-ev|trade": {
+    "score": 0.09,
+    "ms": 153
+   }
+  },
+  "d2": {
+   "plain|trade": {
+    "score": 0.2,
+    "ms": 151
+   },
+   "plain|production": {
+    "score": 0.89,
+    "ms": 197
+   },
+   "plain|people": {
+    "score": 0.07,
+    "ms": 164
+   },
+   "context|people": {
+    "score": 0.06,
+    "ms": 136
+   },
+   "context|trade": {
+    "score": 0.19,
+    "ms": 149
+   },
+   "context|production": {
+    "score": 0.83,
+    "ms": 179
+   },
+   "kind|production": {
+    "score": 0.96,
+    "ms": 156
+   },
+   "kind|people": {
+    "score": 0.03,
+    "ms": 157
+   },
+   "context-ev|production": {
+    "score": 0.63,
+    "ms": 155
+   },
+   "context-ev|trade": {
+    "score": 0.13,
+    "ms": 157
+   },
+   "kind|trade": {
+    "score": 0.09,
+    "ms": 172
+   },
+   "kind-ev|production": {
+    "score": 0.96,
+    "ms": 144
+   },
+   "context-ev|people": {
+    "score": 0.06,
+    "ms": 168
+   },
+   "kind-ev|trade": {
+    "score": 0.08,
+    "ms": 159
+   },
+   "kind-ev|people": {
+    "score": 0.02,
+    "ms": 168
+   }
+  },
+  "d3": {
+   "plain|production": {
+    "score": 0.89,
+    "ms": 159
+   },
+   "plain|people": {
+    "score": 0.04,
+    "ms": 140
+   },
+   "context|trade": {
+    "score": 0.21,
+    "ms": 148
+   },
+   "context|production": {
+    "score": 0.76,
+    "ms": 156
+   },
+   "plain|trade": {
+    "score": 0.42,
+    "ms": 164
+   },
+   "kind|production": {
+    "score": 0.92,
+    "ms": 154
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 196
+   },
+   "kind|trade": {
+    "score": 0.31,
+    "ms": 164
+   },
+   "kind|people": {
+    "score": 0.03,
+    "ms": 164
+   },
+   "context-ev|production": {
+    "score": 0.78,
+    "ms": 171
+   },
+   "context-ev|people": {
+    "score": 0.06,
+    "ms": 155
+   },
+   "kind-ev|production": {
+    "score": 0.97,
+    "ms": 156
+   },
+   "context-ev|trade": {
+    "score": 0.13,
+    "ms": 165
+   },
+   "kind-ev|people": {
+    "score": 0.03,
+    "ms": 174
+   },
+   "kind-ev|trade": {
+    "score": 0.06,
+    "ms": 180
+   }
+  },
+  "d4": {
+   "plain|production": {
+    "score": 0.18,
+    "ms": 141
+   },
+   "plain|people": {
+    "score": 0.3,
+    "ms": 143
+   },
+   "context|people": {
+    "score": 0.08,
+    "ms": 114
+   },
+   "plain|trade": {
+    "score": 0.17,
+    "ms": 156
+   },
+   "context|trade": {
+    "score": 0.11,
+    "ms": 159
+   },
+   "context|production": {
+    "score": 0.11,
+    "ms": 184
+   },
+   "kind|production": {
+    "score": 0.09,
+    "ms": 143
+   },
+   "kind|people": {
+    "score": 0.1,
+    "ms": 156
+   },
+   "kind|trade": {
+    "score": 0.12,
+    "ms": 153
+   },
+   "context-ev|production": {
+    "score": 0.11,
+    "ms": 147
+   },
+   "context-ev|people": {
+    "score": 0.06,
+    "ms": 161
+   },
+   "context-ev|trade": {
+    "score": 0.2,
+    "ms": 151
+   },
+   "kind-ev|trade": {
+    "score": 0.86,
+    "ms": 151
+   },
+   "kind-ev|people": {
+    "score": 0.05,
+    "ms": 159
+   },
+   "kind-ev|production": {
+    "score": 0.09,
+    "ms": 184
+   }
+  },
+  "d5": {
+   "plain|production": {
+    "score": 0.48,
+    "ms": 153
+   },
+   "plain|people": {
+    "score": 0.06,
+    "ms": 152
+   },
+   "plain|trade": {
+    "score": 0.02,
+    "ms": 165
+   },
+   "context|production": {
+    "score": 0.21,
+    "ms": 148
+   },
+   "context|people": {
+    "score": 0.04,
+    "ms": 141
+   },
+   "context|trade": {
+    "score": 0.03,
+    "ms": 149
+   },
+   "kind|production": {
+    "score": 0.44,
+    "ms": 157
+   },
+   "kind|people": {
+    "score": 0.03,
+    "ms": 148
+   },
+   "context-ev|production": {
+    "score": 0.18,
+    "ms": 140
+   },
+   "kind|trade": {
+    "score": 0.02,
+    "ms": 167
+   },
+   "context-ev|people": {
+    "score": 0.06,
+    "ms": 160
+   },
+   "kind-ev|production": {
+    "score": 0.14,
+    "ms": 164
+   },
+   "context-ev|trade": {
+    "score": 0.04,
+    "ms": 171
+   },
+   "kind-ev|trade": {
+    "score": 0.04,
+    "ms": 143
+   },
+   "kind-ev|people": {
+    "score": 0.07,
+    "ms": 185
+   }
+  },
+  "d6": {
+   "plain|people": {
+    "score": 0.06,
+    "ms": 152
+   },
+   "plain|production": {
+    "score": 0.47,
+    "ms": 169
+   },
+   "plain|trade": {
+    "score": 0.02,
+    "ms": 181
+   },
+   "context|production": {
+    "score": 0.54,
+    "ms": 156
+   },
+   "context|trade": {
+    "score": 0.03,
+    "ms": 160
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 180
+   },
+   "kind|people": {
+    "score": 0.03,
+    "ms": 150
+   },
+   "context-ev|people": {
+    "score": 0.05,
+    "ms": 139
+   },
+   "kind|production": {
+    "score": 0.46,
+    "ms": 205
+   },
+   "context-ev|production": {
+    "score": 0.49,
+    "ms": 179
+   },
+   "context-ev|trade": {
+    "score": 0.04,
+    "ms": 149
+   },
+   "kind|trade": {
+    "score": 0.02,
+    "ms": 187
+   },
+   "kind-ev|production": {
+    "score": 0.93,
+    "ms": 151
+   },
+   "kind-ev|people": {
+    "score": 0.08,
+    "ms": 155
+   },
+   "kind-ev|trade": {
+    "score": 0.06,
+    "ms": 158
+   }
+  },
+  "d7": {
+   "plain|production": {
+    "score": 0.69,
+    "ms": 156
+   },
+   "plain|people": {
+    "score": 0.04,
+    "ms": 156
+   },
+   "plain|trade": {
+    "score": 0.62,
+    "ms": 156
+   },
+   "context|production": {
+    "score": 0.72,
+    "ms": 163
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 203
+   },
+   "kind|production": {
+    "score": 0.95,
+    "ms": 145
+   },
+   "context|trade": {
+    "score": 0.11,
+    "ms": 161
+   },
+   "kind|people": {
+    "score": 0.04,
+    "ms": 150
+   },
+   "context-ev|production": {
+    "score": 0.56,
+    "ms": 144
+   },
+   "context-ev|trade": {
+    "score": 0.12,
+    "ms": 136
+   },
+   "context-ev|people": {
+    "score": 0.04,
+    "ms": 169
+   },
+   "kind|trade": {
+    "score": 0.32,
+    "ms": 177
+   },
+   "kind-ev|production": {
+    "score": 0.92,
+    "ms": 164
+   },
+   "kind-ev|trade": {
+    "score": 0.1,
+    "ms": 148
+   },
+   "kind-ev|people": {
+    "score": 0.04,
+    "ms": 276
+   }
+  },
+  "d8": {
+   "plain|production": {
+    "score": 0.63,
+    "ms": 152
+   },
+   "plain|trade": {
+    "score": 0.69,
+    "ms": 141
+   },
+   "context|people": {
+    "score": 0.02,
+    "ms": 130
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 164
+   },
+   "context|production": {
+    "score": 0.61,
+    "ms": 171
+   },
+   "kind|production": {
+    "score": 0.95,
+    "ms": 141
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 141
+   },
+   "kind|trade": {
+    "score": 0.32,
+    "ms": 129
+   },
+   "context-ev|people": {
+    "score": 0.03,
+    "ms": 146
+   },
+   "context|trade": {
+    "score": 0.42,
+    "ms": 256
+   },
+   "context-ev|production": {
+    "score": 0.56,
+    "ms": 176
+   },
+   "kind-ev|production": {
+    "score": 0.97,
+    "ms": 153
+   },
+   "context-ev|trade": {
+    "score": 0.47,
+    "ms": 161
+   },
+   "kind-ev|people": {
+    "score": 0.03,
+    "ms": 146
+   },
+   "kind-ev|trade": {
+    "score": 0.16,
+    "ms": 156
+   }
+  },
+  "d9": {
+   "plain|production": {
+    "score": 0.6,
+    "ms": 149
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 152
+   },
+   "plain|trade": {
+    "score": 0.04,
+    "ms": 139
+   },
+   "context|production": {
+    "score": 0.54,
+    "ms": 156
+   },
+   "kind|production": {
+    "score": 0.22,
+    "ms": 133
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 147
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 143
+   },
+   "kind|trade": {
+    "score": 0.04,
+    "ms": 144
+   },
+   "context|trade": {
+    "score": 0.05,
+    "ms": 219
+   },
+   "context-ev|production": {
+    "score": 0.61,
+    "ms": 156
+   },
+   "context-ev|people": {
+    "score": 0.05,
+    "ms": 156
+   },
+   "context-ev|trade": {
+    "score": 0.09,
+    "ms": 156
+   },
+   "kind-ev|people": {
+    "score": 0.05,
+    "ms": 155
+   },
+   "kind-ev|production": {
+    "score": 0.78,
+    "ms": 183
+   },
+   "kind-ev|trade": {
+    "score": 0.07,
+    "ms": 145
+   }
+  },
+  "d10": {
+   "plain|production": {
+    "score": 0.87,
+    "ms": 148
+   },
+   "plain|people": {
+    "score": 0.05,
+    "ms": 155
+   },
+   "plain|trade": {
+    "score": 0.89,
+    "ms": 144
+   },
+   "context|production": {
+    "score": 0.86,
+    "ms": 151
+   },
+   "context|people": {
+    "score": 0.04,
+    "ms": 155
+   },
+   "kind|production": {
+    "score": 0.97,
+    "ms": 129
+   },
+   "context|trade": {
+    "score": 0.63,
+    "ms": 150
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 143
+   },
+   "kind|trade": {
+    "score": 0.94,
+    "ms": 168
+   },
+   "context-ev|production": {
+    "score": 0.85,
+    "ms": 164
+   },
+   "context-ev|people": {
+    "score": 0.06,
+    "ms": 153
+   },
+   "context-ev|trade": {
+    "score": 0.28,
+    "ms": 152
+   },
+   "kind-ev|production": {
+    "score": 0.98,
+    "ms": 141
+   },
+   "kind-ev|people": {
+    "score": 0.02,
+    "ms": 148
+   },
+   "kind-ev|trade": {
+    "score": 0.2,
+    "ms": 155
+   }
+  },
+  "d11": {
+   "plain|production": {
+    "score": 0.03,
+    "ms": 148
+   },
+   "plain|people": {
+    "score": 0.58,
+    "ms": 175
+   },
+   "plain|trade": {
+    "score": 0.02,
+    "ms": 185
+   },
+   "context|production": {
+    "score": 0.04,
+    "ms": 171
+   },
+   "context|trade": {
+    "score": 0.04,
+    "ms": 164
+   },
+   "kind|production": {
+    "score": 0.02,
+    "ms": 156
+   },
+   "kind|people": {
+    "score": 0.41,
+    "ms": 165
+   },
+   "context|people": {
+    "score": 0.24,
+    "ms": 212
+   },
+   "kind|trade": {
+    "score": 0.02,
+    "ms": 167
+   },
+   "kind-ev|production": {
+    "score": 0.05,
+    "ms": 136
+   },
+   "context-ev|trade": {
+    "score": 0.04,
+    "ms": 153
+   },
+   "context-ev|people": {
+    "score": 0.21,
+    "ms": 168
+   },
+   "context-ev|production": {
+    "score": 0.05,
+    "ms": 192
+   },
+   "kind-ev|people": {
+    "score": 0.07,
+    "ms": 171
+   },
+   "kind-ev|trade": {
+    "score": 0.03,
+    "ms": 162
+   }
+  },
+  "d12": {
+   "plain|production": {
+    "score": 0.6,
+    "ms": 174
+   },
+   "plain|people": {
+    "score": 0.07,
+    "ms": 185
+   },
+   "context|trade": {
+    "score": 0.27,
+    "ms": 147
+   },
+   "plain|trade": {
+    "score": 0.53,
+    "ms": 155
+   },
+   "context|production": {
+    "score": 0.38,
+    "ms": 160
+   },
+   "context|people": {
+    "score": 0.06,
+    "ms": 159
+   },
+   "kind|production": {
+    "score": 0.54,
+    "ms": 165
+   },
+   "kind|people": {
+    "score": 0.04,
+    "ms": 168
+   },
+   "kind|trade": {
+    "score": 0.2,
+    "ms": 160
+   },
+   "context-ev|production": {
+    "score": 0.4,
+    "ms": 140
+   },
+   "kind-ev|production": {
+    "score": 0.32,
+    "ms": 138
+   },
+   "kind-ev|people": {
+    "score": 0.07,
+    "ms": 151
+   },
+   "context-ev|trade": {
+    "score": 0.28,
+    "ms": 173
+   },
+   "context-ev|people": {
+    "score": 0.08,
+    "ms": 198
+   },
+   "kind-ev|trade": {
+    "score": 0.16,
+    "ms": 200
+   }
+  },
+  "d13": {
+   "plain|production": {
+    "score": 0.04,
+    "ms": 133
+   },
+   "plain|trade": {
+    "score": 0.02,
+    "ms": 147
+   },
+   "plain|people": {
+    "score": 0.19,
+    "ms": 175
+   },
+   "context|trade": {
+    "score": 0.04,
+    "ms": 112
+   },
+   "context|production": {
+    "score": 0.04,
+    "ms": 173
+   },
+   "context|people": {
+    "score": 0.11,
+    "ms": 153
+   },
+   "kind|production": {
+    "score": 0.02,
+    "ms": 156
+   },
+   "kind|trade": {
+    "score": 0.02,
+    "ms": 149
+   },
+   "kind|people": {
+    "score": 0.1,
+    "ms": 187
+   },
+   "context-ev|production": {
+    "score": 0.06,
+    "ms": 176
+   },
+   "context-ev|people": {
+    "score": 0.16,
+    "ms": 179
+   },
+   "context-ev|trade": {
+    "score": 0.04,
+    "ms": 168
+   },
+   "kind-ev|people": {
+    "score": 0.14,
+    "ms": 160
+   },
+   "kind-ev|production": {
+    "score": 0.06,
+    "ms": 167
+   },
+   "kind-ev|trade": {
+    "score": 0.05,
+    "ms": 167
+   }
+  },
+  "d14": {
+   "plain|production": {
+    "score": 0.75,
+    "ms": 160
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 167
+   },
+   "plain|trade": {
+    "score": 0.69,
+    "ms": 159
+   },
+   "context|production": {
+    "score": 0.16,
+    "ms": 160
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 168
+   },
+   "kind|production": {
+    "score": 0.25,
+    "ms": 144
+   },
+   "context|trade": {
+    "score": 0.84,
+    "ms": 176
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 148
+   },
+   "context-ev|production": {
+    "score": 0.22,
+    "ms": 181
+   },
+   "kind|trade": {
+    "score": 0.74,
+    "ms": 188
+   },
+   "context-ev|people": {
+    "score": 0.04,
+    "ms": 152
+   },
+   "context-ev|trade": {
+    "score": 0.77,
+    "ms": 156
+   },
+   "kind-ev|trade": {
+    "score": 0.5,
+    "ms": 152
+   },
+   "kind-ev|people": {
+    "score": 0.04,
+    "ms": 178
+   },
+   "kind-ev|production": {
+    "score": 0.07,
+    "ms": 312
+   }
+  },
+  "d15": {
+   "plain|production": {
+    "score": 0.87,
+    "ms": 196
+   },
+   "plain|trade": {
+    "score": 0.73,
+    "ms": 167
+   },
+   "plain|people": {
+    "score": 0.06,
+    "ms": 175
+   },
+   "context|people": {
+    "score": 0.05,
+    "ms": 165
+   },
+   "context|production": {
+    "score": 0.81,
+    "ms": 177
+   },
+   "kind|production": {
+    "score": 0.97,
+    "ms": 179
+   },
+   "context|trade": {
+    "score": 0.49,
+    "ms": 180
+   },
+   "kind|people": {
+    "score": 0.03,
+    "ms": 156
+   },
+   "context-ev|production": {
+    "score": 0.81,
+    "ms": 164
+   },
+   "context-ev|trade": {
+    "score": 0.2,
+    "ms": 164
+   },
+   "kind|trade": {
+    "score": 0.37,
+    "ms": 180
+   },
+   "context-ev|people": {
+    "score": 0.07,
+    "ms": 165
+   },
+   "kind-ev|production": {
+    "score": 0.98,
+    "ms": 155
+   },
+   "kind-ev|people": {
+    "score": 0.03,
+    "ms": 156
+   },
+   "kind-ev|trade": {
+    "score": 0.1,
+    "ms": 163
+   }
+  },
+  "d16": {
+   "plain|production": {
+    "score": 0.15,
+    "ms": 144
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 156
+   },
+   "context|production": {
+    "score": 0.08,
+    "ms": 156
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 155
+   },
+   "plain|trade": {
+    "score": 0.39,
+    "ms": 157
+   },
+   "context|trade": {
+    "score": 0.29,
+    "ms": 165
+   },
+   "kind|production": {
+    "score": 0.08,
+    "ms": 175
+   },
+   "kind|trade": {
+    "score": 0.23,
+    "ms": 168
+   },
+   "kind|people": {
+    "score": 0.03,
+    "ms": 185
+   },
+   "context-ev|production": {
+    "score": 0.09,
+    "ms": 172
+   },
+   "context-ev|trade": {
+    "score": 0.28,
+    "ms": 172
+   },
+   "kind-ev|production": {
+    "score": 0.06,
+    "ms": 171
+   },
+   "kind-ev|people": {
+    "score": 0.06,
+    "ms": 156
+   },
+   "kind-ev|trade": {
+    "score": 0.11,
+    "ms": 163
+   },
+   "context-ev|people": {
+    "score": 0.04,
+    "ms": 251
+   }
+  },
+  "d17": {
+   "plain|production": {
+    "score": 0.04,
+    "ms": 173
+   },
+   "plain|people": {
+    "score": 0.12,
+    "ms": 173
+   },
+   "context|trade": {
+    "score": 0.14,
+    "ms": 136
+   },
+   "context|production": {
+    "score": 0.05,
+    "ms": 136
+   },
+   "plain|trade": {
+    "score": 0.05,
+    "ms": 160
+   },
+   "context|people": {
+    "score": 0.1,
+    "ms": 161
+   },
+   "kind|production": {
+    "score": 0.02,
+    "ms": 160
+   },
+   "context-ev|production": {
+    "score": 0.06,
+    "ms": 143
+   },
+   "kind|people": {
+    "score": 0.04,
+    "ms": 161
+   },
+   "kind|trade": {
+    "score": 0.02,
+    "ms": 174
+   },
+   "context-ev|trade": {
+    "score": 0.15,
+    "ms": 143
+   },
+   "context-ev|people": {
+    "score": 0.14,
+    "ms": 148
+   },
+   "kind-ev|production": {
+    "score": 0.06,
+    "ms": 136
+   },
+   "kind-ev|people": {
+    "score": 0.1,
+    "ms": 158
+   },
+   "kind-ev|trade": {
+    "score": 0.04,
+    "ms": 152
+   }
+  },
+  "d18": {
+   "plain|people": {
+    "score": 0.14,
+    "ms": 163
+   },
+   "plain|production": {
+    "score": 0.06,
+    "ms": 188
+   },
+   "context|production": {
+    "score": 0.08,
+    "ms": 156
+   },
+   "plain|trade": {
+    "score": 0.03,
+    "ms": 166
+   },
+   "context|people": {
+    "score": 0.11,
+    "ms": 161
+   },
+   "context|trade": {
+    "score": 0.04,
+    "ms": 165
+   },
+   "kind|production": {
+    "score": 0.03,
+    "ms": 157
+   },
+   "kind|trade": {
+    "score": 0.02,
+    "ms": 141
+   },
+   "kind|people": {
+    "score": 0.07,
+    "ms": 161
+   },
+   "context-ev|people": {
+    "score": 0.13,
+    "ms": 151
+   },
+   "context-ev|production": {
+    "score": 0.08,
+    "ms": 168
+   },
+   "kind-ev|production": {
+    "score": 0.1,
+    "ms": 151
+   },
+   "kind-ev|people": {
+    "score": 0.11,
+    "ms": 151
+   },
+   "context-ev|trade": {
+    "score": 0.05,
+    "ms": 183
+   },
+   "kind-ev|trade": {
+    "score": 0.06,
+    "ms": 152
+   }
+  },
+  "d19": {
+   "plain|production": {
+    "score": 0.33,
+    "ms": 168
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 168
+   },
+   "plain|trade": {
+    "score": 0.04,
+    "ms": 150
+   },
+   "context|trade": {
+    "score": 0.03,
+    "ms": 140
+   },
+   "context|people": {
+    "score": 0.04,
+    "ms": 164
+   },
+   "context|production": {
+    "score": 0.32,
+    "ms": 165
+   },
+   "kind|production": {
+    "score": 0.91,
+    "ms": 156
+   },
+   "kind|people": {
+    "score": 0.02,
+    "ms": 148
+   },
+   "kind|trade": {
+    "score": 0.03,
+    "ms": 135
+   },
+   "context-ev|production": {
+    "score": 0.41,
+    "ms": 147
+   },
+   "context-ev|trade": {
+    "score": 0.06,
+    "ms": 153
+   },
+   "context-ev|people": {
+    "score": 0.06,
+    "ms": 166
+   },
+   "kind-ev|production": {
+    "score": 0.93,
+    "ms": 150
+   },
+   "kind-ev|people": {
+    "score": 0.03,
+    "ms": 164
+   },
+   "kind-ev|trade": {
+    "score": 0.05,
+    "ms": 167
+   }
+  }
+ }
+}

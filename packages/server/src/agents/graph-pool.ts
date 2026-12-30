@@ -1,10 +1,13 @@
 /**
  * The graph worker pool, run by the admin's workspace: one agent thread per
- * queue entry. graph-rag holds the queue (review jobs); this claims what the
- * pool has room for, makes each thread an agent under the Graph worker
- * profile (or wakes the one it had), sends it its brief, waits for its turn
- * to end, reports back and stops it. Threads stay in the rail (an admin can
- * open one and talk to it) until they're deleted after the pool's keepDays.
+ * document section (or a few sections the master grouped) with its claims.
+ * graph-rag holds the queue (review jobs) and composes each thread's brief
+ * as its section's people see it; this claims what the pool has room for,
+ * makes each thread an agent under the Graph worker profile (or wakes the
+ * one it had), sends it the brief it was given (never one written here),
+ * waits for its turn to end, reports back and stops it. Threads stay in the
+ * rail (an admin can open one and talk to it) until they're deleted after
+ * the pool's keepDays.
  *
  * Only a workspace graph-rag accepts as the organization's root gets
  * anything from the claim endpoint, so other workspaces just idle.
@@ -32,10 +35,13 @@ export interface ClaimedThread {
   job: string;
   /** the level of work the master gave it (1 quick check, 2 investigation, 3 broad): picks its model */
   level?: number | undefined;
+  /** the section (or the first of its sections) the thread reconciles: its "entry" for what it sees */
   entry: string;
+  /** a label for the rail: the claims' classes and attributes, never a title or a text */
   name: string;
   agent_id: string | null;
   minutes: number;
+  /** the brief graph-rag composed (a read, recorded against the thread's floor there) or the resume message */
   message: string;
 }
 
@@ -56,7 +62,7 @@ interface ClaimedHandler {
 /** a thread's agent name: readable in the rail, unique */
 export const threadName = (title: string, job: string): string => `graph · ${title.replace(/\s+/g, " ").trim().slice(0, 48)} · ${job.slice(0, 4)}`;
 export const LIAISON_NAME = "Graph liaison";
-export const MASTER_NAME = "Graph master";
+export const MASTER_NAME = "Graph orchestrator"; // the role kind stays `master` (NEEDS A RULING F13): only the name people see changes (R7)
 /** a handler's agent name: in the rail, for the operator to open */
 export const handlerName = (title: string, job: string): string => `handler · ${title.replace(/\s+/g, " ").trim().slice(0, 44)} · ${job.slice(0, 4)}`;
 const MASTER_IDLE_MS = 10 * 60_000;
@@ -355,7 +361,7 @@ export class GraphPool {
   async ensureMaster(profileId: string): Promise<AgentRecord> {
     const existing = this.manager.store.list().find((a) => a.graphRole?.kind === "master");
     if (existing) return existing;
-    log.info("making the graph master");
+    log.info("making the graph orchestrator");
     return this.manager.createAgent({ name: MASTER_NAME, profileId }, { graphRole: { kind: "master" } });
   }
 

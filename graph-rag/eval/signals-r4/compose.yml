@@ -1,0 +1,98 @@
+# The signals probe's own throwaway stack (graph-rag/eval/signals-r4/README.md). Started and removed by stack.sh.
+# Compose project gwsynth-eval-signals-r4: one SQL Server holding four copies of the synthetic data (test-sql/data.mjs,
+# invented rows), one Data API builder in front of each copy (lanes a to d, so that runs can go side by side without
+# sharing rows), and its own litellm with the committed model configuration. No published port.
+#
+# Passwords and the litellm master key are generated into .run/env (mode 600, untracked) by stack.sh. The OpenRouter
+# key is only ever in the user's env file, handed to litellm by path (env_file); nothing here reads or prints it.
+name: ${ORACLE_PROJECT:-gwsynth-eval-signals-r4}
+
+x-dab: &dab
+  image: gwsynth-dab:2.0.12
+  user: "1000:1000"
+  working_dir: /etc/dab
+  depends_on:
+    sql:
+      condition: service_healthy
+  volumes:
+    - ./.run/dab:/etc/dab:ro
+  networks: [db, api]
+  restart: "no"
+
+x-dab-env: &dabenv
+  HOME: /tmp
+  DOTNET_CLI_HOME: /tmp
+  ASPNETCORE_HTTP_PORTS: 5000
+  DAB_TELEMETRY_OPT_OUT: "true"
+
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    hostname: gwsynth-sql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${GWSYNTH_SA_PASSWORD:?run stack.sh}
+      SQLCMDPASSWORD: ${GWSYNTH_SA_PASSWORD}
+      GWSYNTH_READ_PASSWORD: ${GWSYNTH_READ_PASSWORD:?run stack.sh}
+      GWSYNTH_WRITE_PASSWORD: ${GWSYNTH_WRITE_PASSWORD:?run stack.sh}
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 10s
+    networks: [db]
+    restart: "no"
+
+  dab-a:
+    <<: *dab
+    environment:
+      <<: *dabenv
+      GWSYNTH_DAB_CONNECTION: Server=sql,1433;Database=GwSynthA;User Id=gwsynth_write;Password=${GWSYNTH_WRITE_PASSWORD};TrustServerCertificate=True
+  dab-b:
+    <<: *dab
+    environment:
+      <<: *dabenv
+      GWSYNTH_DAB_CONNECTION: Server=sql,1433;Database=GwSynthB;User Id=gwsynth_write;Password=${GWSYNTH_WRITE_PASSWORD};TrustServerCertificate=True
+  dab-c:
+    <<: *dab
+    environment:
+      <<: *dabenv
+      GWSYNTH_DAB_CONNECTION: Server=sql,1433;Database=GwSynthC;User Id=gwsynth_write;Password=${GWSYNTH_WRITE_PASSWORD};TrustServerCertificate=True
+  dab-d:
+    <<: *dab
+    environment:
+      <<: *dabenv
+      GWSYNTH_DAB_CONNECTION: Server=sql,1433;Database=GwSynthD;User Id=gwsynth_write;Password=${GWSYNTH_WRITE_PASSWORD};TrustServerCertificate=True
+
+  litellm:
+    image: ${ORACLE_LITELLM_IMAGE:?run stack.sh}
+    command: ["--config", "/app/config/litellm-config.yaml", "--port", "4000"]
+    environment:
+      LITELLM_MASTER_KEY: ${ORACLE_LITELLM_KEY:?run stack.sh}
+      LITELLM_LOCAL_MODEL_COST_MAP: "True"
+    env_file:
+      - ${ORACLE_MODELS_ENV:?run stack.sh}
+    dns:
+      - 1.1.1.1
+      - 1.0.0.1
+    volumes:
+      - ../../../litellm-config.example:/app/config:ro
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; socket.create_connection(('127.0.0.1', 4000), 2)"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 20s
+    networks: [models, egress]
+    restart: "no"
+
+networks:
+  db:
+    internal: true
+  api:
+    internal: true
+  models:
+    internal: true
+  egress: {}

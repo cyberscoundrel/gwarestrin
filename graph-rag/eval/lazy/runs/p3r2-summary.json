@@ -1,0 +1,272 @@
+[
+ {
+  "dir": "runs/p3r2-heldout-1",
+  "set": "heldout",
+  "rep": "1",
+  "nodes": 114,
+  "answerable": 30,
+  "single": 20,
+  "pair": 10,
+  "none": 8,
+  "all_right": 28,
+  "exact": 20,
+  "single_right": 20,
+  "pair_both": 8,
+  "pair_one": 2,
+  "chose_none_on_answerable": 0,
+  "unusable": 0,
+  "right_with_extras": 8,
+  "extra_nodes_on_right": 10,
+  "extra_nodes": 12,
+  "extra_nodes_per_question": 0.4,
+  "extra_decoys": 4,
+  "extra_real": 8,
+  "questions_with_a_decoy": 4,
+  "nodes_per_question": 1.67,
+  "nodes_per_question_dist": {
+   "1": 13,
+   "2": 14,
+   "3": 3
+  },
+  "most_nodes": 3,
+  "false_returns": 1,
+  "false_return_list": [
+   "X07 \"Did anyone figure out why the coffee maker keeps quitting?\": chose Maintenance"
+  ],
+  "misses": [
+   "H22 \"Which machine was Diep on last, and when?\" expects Time_Punch + Employee; chose Time_Punch, Work_Center",
+   "H24 \"How many hours of work are lined up at the quality stations?\" expects Job_Operation + Work_Center; chose Schedule_Slot, Work_Center"
+  ],
+  "extras_list": [
+   "H04 \"What do we buy from HILL?\" expects Vendor; also chose Purchase_Order, Purchase_Order_Line (decoy)",
+   "H13 \"Who placed order 51031?\" expects Sales_Order; also chose Customer",
+   "H15 \"What does 3260410 hit first?\" expects Job_Operation; also chose Work_Center",
+   "H16 \"When did NGUD clock in on November 4?\" expects Time_Punch; also chose Employee",
+   "H17 \"How much was our titanium bar order for?\" expects Purchase_Order; also chose Purchase_Order_Line (decoy), Material",
+   "H18 \"What day did we place the order for the pin gage set?\" expects Purchase_Order; also chose Purchase_Order_Line (decoy)",
+   "H19 \"What was the complaint on CNC 2 when the ticket went in?\" expects Maintenance; also chose Work_Center",
+   "H22 \"Which machine was Diep on last, and when?\" expects Time_Punch + Employee; also chose Work_Center",
+   "H24 \"How many hours of work are lined up at the quality stations?\" expects Job_Operation + Work_Center; also chose Schedule_Slot (decoy)",
+   "H30 \"Who has put time in on the Toro shafts?\" expects Time_Punch + Job; also chose Material"
+  ],
+  "calls": 38,
+  "asked_again": 0,
+  "tokens_in_per_question": 8550,
+  "tokens": {
+   "in": 324900,
+   "out": 22500
+  },
+  "cost_list_price": 0.0147,
+  "seconds_per_question": {
+   "mean": 5.39,
+   "median": 3.14,
+   "slowest": 39.52
+  },
+  "wall_s": 42
+ },
+ {
+  "dir": "runs/p3r2-heldout-2",
+  "set": "heldout",
+  "rep": "2",
+  "nodes": 114,
+  "answerable": 30,
+  "single": 20,
+  "pair": 10,
+  "none": 8,
+  "all_right": 29,
+  "exact": 23,
+  "single_right": 20,
+  "pair_both": 9,
+  "pair_one": 1,
+  "chose_none_on_answerable": 0,
+  "unusable": 0,
+  "right_with_extras": 6,
+  "extra_nodes_on_right": 8,
+  "extra_nodes": 9,
+  "extra_nodes_per_question": 0.3,
+  "extra_decoys": 3,
+  "extra_real": 6,
+  "questions_with_a_decoy": 3,
+  "nodes_per_question": 1.6,
+  "nodes_per_question_dist": {
+   "1": 15,
+   "2": 12,
+   "3": 3
+  },
+  "most_nodes": 3,
+  "false_returns": 0,
+  "false_return_list": [],
+  "misses": [
+   "H22 \"Which machine was Diep on last, and when?\" expects Time_Punch + Employee; chose Time_Punch, Work_Center"
+  ],
+  "extras_list": [
+   "H04 \"What do we buy from HILL?\" expects Vendor; also chose Purchase_Order, Purchase_Order_Line (decoy)",
+   "H13 \"Who placed order 51031?\" expects Sales_Order; also chose Customer",
+   "H17 \"How much was our titanium bar order for?\" expects Purchase_Order; also chose Purchase_Order_Line (decoy), Material",
+   "H18 \"What day did we place the order for the pin gage set?\" expects Purchase_Order; also chose Purchase_Order_Line (decoy)",
+   "H19 \"What was the complaint on CNC 2 when the ticket went in?\" expects Maintenance; also chose Work_Center",
+   "H22 \"Which machine was Diep on last, and when?\" expects Time_Punch + Employee; also chose Work_Center",
+   "H30 \"Who has put time in on the Toro shafts?\" expects Time_Punch + Job; also chose Material"
+  ],
+  "calls": 38,
+  "asked_again": 0,
+  "tokens_in_per_question": 8550,
+  "tokens": {
+   "in": 324899,
+   "out": 28421
+  },
+  "cost_list_price": 0.0152,
+  "seconds_per_question": {
+   "mean": 5.9,
+   "median": 2.44,
+   "slowest": 103.48
+  },
+  "wall_s": 120
+ },
+ {
+  "dir": "runs/p3r2-round1-1",
+  "set": "round1",
+  "rep": "1",
+  "nodes": 114,
+  "answerable": 60,
+  "single": 48,
+  "pair": 12,
+  "none": 15,
+  "all_right": 59,
+  "exact": 46,
+  "single_right": 48,
+  "pair_both": 11,
+  "pair_one": 1,
+  "chose_none_on_answerable": 0,
+  "unusable": 0,
+  "right_with_extras": 13,
+  "extra_nodes_on_right": 16,
+  "extra_nodes": 16,
+  "extra_nodes_per_question": 0.27,
+  "extra_decoys": 5,
+  "extra_real": 11,
+  "questions_with_a_decoy": 5,
+  "nodes_per_question": 1.45,
+  "nodes_per_question_dist": {
+   "1": 38,
+   "2": 18,
+   "3": 3,
+   "4": 1
+  },
+  "most_nodes": 4,
+  "false_returns": 3,
+  "false_return_list": [
+   "N03 \"Why are quotes stalling lately, is it one person or the process?\": chose Customer_RFQ",
+   "N12 \"Where is the holiday schedule posted?\": chose Holiday_Calendar",
+   "N13 \"What does our lawyer think about the invoice Exatron is disputing?\": chose Invoice"
+  ],
+  "misses": [
+   "Q52 \"What is the part on 3260401, in plain words?\" expects Job + Material; chose Material"
+  ],
+  "extras_list": [
+   "Q09 \"Who do we get coolant from?\" expects Vendor; also chose Shop_Supply (decoy)",
+   "Q15 \"Is Lucas regular staff or a temp?\" expects Employee; also chose Temp_Assignment (decoy)",
+   "Q24 \"What gear belongs to the saw?\" expects Equipment; also chose Work_Center",
+   "Q37 \"Who was clocked in at CNC 5 on November 3?\" expects Time_Punch; also chose Work_Center",
+   "Q38 \"Which machine was REYT clocked in on last Tuesday?\" expects Time_Punch; also chose Work_Center",
+   "Q40 \"Who put time on 3260357?\" expects Time_Punch; also chose Employee",
+   "Q43 \"When did we order the titanium bar?\" expects Purchase_Order; also chose Material, Purchase_Order_Line (decoy)",
+   "Q44 \"Did the gage pins we ordered from HILL come in?\" expects Purchase_Order; also chose Vendor, Purchase_Order_Line (decoy)",
+   "Q45 \"Is the CNC 2 warm-up ticket still open?\" expects Maintenance; also chose Work_Center",
+   "Q47 \"When was the Hyster's annual inspection written up?\" expects Maintenance; also chose Equipment",
+   "Q48 \"Has anything been logged against CNC 2 for repairs?\" expects Maintenance; also chose Work_Center",
+   "Q54 \"Who is our open order for titanium bar with, and how long do we have to pay them?\" expects Purchase_Order + Vendor; also chose Purchase_Order_Line (decoy), Material",
+   "Q60 \"What steps are left on the Toro shafts?\" expects Job + Job_Operation; also chose Material"
+  ],
+  "calls": 75,
+  "asked_again": 0,
+  "tokens_in_per_question": 8550,
+  "tokens": {
+   "in": 641252,
+   "out": 41498
+  },
+  "cost_list_price": 0.0288,
+  "seconds_per_question": {
+   "mean": 4.25,
+   "median": 1.99,
+   "slowest": 47.08
+  },
+  "wall_s": 78
+ },
+ {
+  "dir": "runs/p3r2-round1-2",
+  "set": "round1",
+  "rep": "2",
+  "nodes": 114,
+  "answerable": 60,
+  "single": 48,
+  "pair": 12,
+  "none": 15,
+  "all_right": 57,
+  "exact": 42,
+  "single_right": 48,
+  "pair_both": 9,
+  "pair_one": 3,
+  "chose_none_on_answerable": 0,
+  "unusable": 0,
+  "right_with_extras": 15,
+  "extra_nodes_on_right": 18,
+  "extra_nodes": 18,
+  "extra_nodes_per_question": 0.3,
+  "extra_decoys": 6,
+  "extra_real": 12,
+  "questions_with_a_decoy": 6,
+  "nodes_per_question": 1.45,
+  "nodes_per_question_dist": {
+   "1": 38,
+   "2": 18,
+   "3": 3,
+   "4": 1
+  },
+  "most_nodes": 4,
+  "false_returns": 5,
+  "false_return_list": [
+   "N03 \"Why are quotes stalling lately, is it one person or the process?\": chose Customer_RFQ",
+   "N04 \"What was the thing from Tuesday that got sorted?\": chose Maintenance",
+   "N10 \"What did Brightline agree to on price if we deliver by March?\": chose Quote, Quote_Line",
+   "N12 \"Where is the holiday schedule posted?\": chose Holiday_Calendar",
+   "N14 \"What did Corvane ask for before they will place an order?\": chose Quote, Customer"
+  ],
+  "misses": [
+   "Q50 \"What time did Marisol clock out on the 4th?\" expects Time_Punch + Employee; chose Time_Punch",
+   "Q51 \"Was Lucas on the clock on November 3?\" expects Time_Punch + Employee; chose Time_Punch",
+   "Q55 \"What was the PO number from the company that 3260372 is for?\" expects Job + Sales_Order; chose Sales_Order"
+  ],
+  "extras_list": [
+   "Q02 \"When is 3260357 due to Exatron?\" expects Job; also chose Customer",
+   "Q09 \"Who do we get coolant from?\" expects Vendor; also chose Shop_Supply (decoy)",
+   "Q15 \"Is Lucas regular staff or a temp?\" expects Employee; also chose Temp_Assignment (decoy)",
+   "Q24 \"What gear belongs to the saw?\" expects Equipment; also chose Work_Center",
+   "Q35 \"How many hours did we figure for the CNC 3 step on 3260455?\" expects Job_Operation; also chose Work_Center",
+   "Q36 \"Has 3260356 cleared INSPECT-2?\" expects Job_Operation; also chose Work_Center",
+   "Q37 \"Who was clocked in at CNC 5 on November 3?\" expects Time_Punch; also chose Work_Center",
+   "Q41 \"What did the replacement pin gage set cost us?\" expects Purchase_Order; also chose Purchase_Order_Line (decoy)",
+   "Q43 \"When did we order the titanium bar?\" expects Purchase_Order; also chose Material, Purchase_Order_Line (decoy)",
+   "Q44 \"Did the gage pins we ordered from HILL come in?\" expects Purchase_Order; also chose Vendor, Purchase_Order_Line (decoy)",
+   "Q45 \"Is the CNC 2 warm-up ticket still open?\" expects Maintenance; also chose Work_Center",
+   "Q47 \"When was the Hyster's annual inspection written up?\" expects Maintenance; also chose Equipment",
+   "Q48 \"Has anything been logged against CNC 2 for repairs?\" expects Maintenance; also chose Work_Center",
+   "Q54 \"Who is our open order for titanium bar with, and how long do we have to pay them?\" expects Purchase_Order + Vendor; also chose Material, Purchase_Order_Line (decoy)",
+   "Q60 \"What steps are left on the Toro shafts?\" expects Job + Job_Operation; also chose Material"
+  ],
+  "calls": 75,
+  "asked_again": 0,
+  "tokens_in_per_question": 8550,
+  "tokens": {
+   "in": 641251,
+   "out": 37744
+  },
+  "cost_list_price": 0.0285,
+  "seconds_per_question": {
+   "mean": 3.73,
+   "median": 2.16,
+   "slowest": 27.98
+  },
+  "wall_s": 63
+ }
+]

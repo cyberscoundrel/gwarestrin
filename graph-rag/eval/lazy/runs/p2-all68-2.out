@@ -1,0 +1,70 @@
+probe 2, run 2, all68: 68 records, one call each
+  marker-1: node (event); links Vrothaerk Machining*; sources none
+  marker-2: node (decision); links Trirniox*; sources none [2 calls]
+  marker-3: node (decision); links alice*, Kvouskirk Metals*, bar stock*; sources Vendor
+  marker-4: node (decision); links Traernax Lindqvist*, Grazzalt*, CNC 3*, CNC 5*; sources Employee
+  marker-5: node (action); links Hyd-Mech blade*, Breskund*, bob*; sources Equipment, Maintenance
+  marker-6: no node; links (Glioxiomb Instruments); sources Customer
+  ux-note 13: node (event); links alice, Alexander*, inspect*, job 3260356*, Exatron*, EPP-D98-1-A*; sources none
+  ux-note 14: node (commitment); links Exatron, EPP-D98-2-B*, Darrin S.*; sources none
+  ux-m01: node (event); links inspect, Exatron, Lucas*; sources Work_Center, Maintenance
+  ux-m03: node (decision); links Aetrium*, Karl*, alice; sources none [2 calls]
+  ux-t01: node (event); links break room fridge*; sources none
+  ux-t02: node (event); links bob; sources none
+  ux-t03: node (commitment); links John F.*; sources none
+  ux-t06: no node; links (Job 3260372), (BSE); sources Job
+  ux-t07: node (decision); links Cohu*, sockets*; sources none [2 calls]
+  ux-t22: node (event); links inspect, cryo-optic parts*; sources none
+  ux-v02: node (event); links John Henry Foster*; sources Vendor
+  ux-w05: node (commitment); links Lucas, Exatron; sources none
+  ux-w11: node (commitment); links alice, Toro*, PO 4471*, BSE*; sources none
+  ux-w14: node (event); links none; sources none
+  ux-y02: node (action); links HILL*, gage pins*; sources Purchase_Order
+  ux-z01: node (event); links Exatron, job 3260356, 3260357*; sources Job, Job_Operation
+  ux-z04: no node; links inspect, gage pins, HILL, (the new HILL set); sources Equipment
+  ux-z05: node (event); links shipping*; sources none [2 calls]
+  ux-aa03: no node; links (CNC 1); sources Maintenance
+  ux-aa05: node (event); links Toyota forklift*, Beeper*, dock*, maintenance*; sources Maintenance
+  ux-aa07: node (decision); links Diep*; sources Employee
+  ux-aa11: no node; links none; sources none
+  ux-aa13: node (event); links CNC 2*; sources none
+  ux-aa14: node (commitment); links Marisol Vega*, Brian*, shipping; sources none
+  ux-ab02: node (decision); links CNC 2, Diep, the machine builder*, CNC 2 spindle bearing*, replacement bearing*; sources Maintenance, Purchase_Order, Work_Center
+  ux-ab05: node (commitment); links Exatron, 3260357, 4140 bar*; sources Sales_Order, Job
+  ux-ab06: node (action); links CNC 3, Diep, bob; sources Work_Center
+  ux-ab11: no node; links none; sources none
+  ux-ac13: node (event); links Rack C*, C1*, C2*, Brightline titanium bar*; sources Material
+  ux-ad03: node (event); links Tomas Reyes*, CNC 3, Diep; sources none
+  ux-ad15: no node; links Rack C, C1, C2, Brightline titanium bar; sources Material
+  ux-ae15: node (decision); links CNC 5; sources none
+  ux-af04: node (event); links Exatron; sources none [2 calls]
+  ux-ag03: no node; links Exatron, (job 3260410), (floaters); sources Sales_Order, Job
+  ux-ai04: node (commitment); links Brightline*, alice; sources none
+  ux-ai06: node (commitment); links none; sources none
+  ux-aj02: node (commitment); links Exatron, the floater*; sources Job
+  ux-aj09: no node; links Toyota forklift; sources Maintenance
+  ux-aj10: node (event); links Tomas Reyes; sources none
+  ux-ak03: node (event); links Exatron, the floater; sources Job
+  ux-ak06: node (decision); links none; sources none
+  ux-al04: no node; links Brightline, (3260455); sources Sales_Order, Job
+  ux-am02: node (event); links Brightline, Brightline blanks*; sources Material
+  ux-am06: node (decision); links Andre*, Staffmark*; sources Employee
+  ux-am10: node (event); links alice, Master Fluid*, Blaser*, Hangsterfer's*; sources none [2 calls]
+  ux-am12: node (event); links Tomas Reyes; sources none
+  ux-am15: node (decision); links Tomas Reyes, deburr bench*, saw*; sources Time_Punch
+  ux-an02: node (decision); links Exatron, the floater; sources Job
+  ux-an15: node (commitment); links Kayla*, Toyota forklift; sources none
+  ux-ao04: node (decision); links Kayla; sources none
+  ux-ao12: node (event); links Exatron; sources none
+  ux-aq01: no node; links Diep, CNC 5; sources Time_Punch
+  ux-aq07: no node; links Hyd-Mech blade, saw; sources Purchase_Order
+  ux-aq10: node (decision); links Exatron; sources none
+  ux-aq12: node (commitment); links Corvane Medical*; sources none
+  ux-ar02: node (event); links Corvane Medical; sources none
+  ux-as08: node (event); links the time clock*; sources none
+  ux-at03: node (event); links coffee maker*; sources Equipment, Maintenance
+  ux-au04: no node; links Kayla; sources Employee
+  ux-au13: node (event); links CNC 3, the new mats*, bob; sources Equipment
+  ux-av06: node (decision); links the owner*; sources none
+  ux-aw10: node (event); links Diep; sources none
+done: 74 calls for 68 records in 1595 s; 55 nodes, 68 entities

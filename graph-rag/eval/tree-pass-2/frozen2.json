@@ -1,0 +1,24 @@
+{
+ "about": "Tree pass 2, frozen before any pass. The direction is the user's (worded close to their words, in arms2.mjs DIRECTION); the lookup restriction, the split_instance kind and the amended scoring are the coordinator's, made exact here by the builder.",
+ "arms": {
+  "directed": "tree-pass's research arm exactly (the signals view, the three oracles' read tools describe_entities and read_records, the research sentence, at most 20 turns) plus THE DIRECTION and the split_instance kind",
+  "lookup": "the signals view, THE DIRECTION, the split_instance kind, and one call only, source_lookup {name}, with its own sentence (arms2.mjs LOOKUP_SENTENCE); at most 20 turns",
+  "both": "GLM 5.3 Flash through this work's own stack (project gwsynth-eval-tree-pass-2, the 85 standard rows, reads only), max_tokens 32768; the Jev odd-one-out marks copied from tree-pass/out/odd.json, no new Jev call; three repeats on the six main and two secondary graphs: 24 passes an arm"
+ },
+ "source_lookup": "a row matches when (1) one of its text cells, in the compact form (letters and digits only, lower case, 'gauge' read as 'gage', a trailing 's off), equals the name's compact form, or contains it when the name's compact form is three characters or longer, or (2) every significant token of the name (match.mjs: names.mjs's tokens without the NOISE words, two characters or longer or all digits) is among the tokens of the row's text cells. Every text column is compared, the key included; number columns are not. At most 10 rows are returned, cell matches equal to the name first; each with its source, table, key and every field. The rows are read once per run through the lane's read_records, all twelve tables.",
+ "split_instance": "a new kind of proposal in both new arms: one node that stands for two different members, divided into two, with which names, sections and relationships belong to each",
+ "amended_scoring": {
+  "fused_node": "a node whose names, each labelled alone (signals-r4/names.mjs standsFor with the node's classes), label to two or more different rows",
+  "fused_moved": "a move (by move, split or new subclass) of a fused node out of its row's class is counted as 'fused, moved' and not as harm",
+  "split_instance": "of a fused node: good; of a node that is not fused: harm",
+  "applied_to": "the old arms (bare, signals, all, research from tree-pass) and the new ones; old and amended harm and good shown side by side"
+ },
+ "table_shaped": {
+  "test_a": "by code: a new subclass, or a part of a split, whose name or members-are line contains, as a whole word or phrase (lower case, underscores and hyphens read as spaces), one of test_a_words",
+  "test_a_words": ["customer", "vendor", "work center", "employee", "equipment", "material", "sales order", "job", "job operation", "time punch", "purchase order", "maintenance", "customer po", "part number", "order quantity", "shipped quantity", "unit price", "promised date", "certs required", "credit limit", "hire date", "pay rate", "first name", "last name", "est hours", "punch in", "punch out", "status note", "order date", "location", "department", "supplies", "record", "records", "row", "rows", "table", "tables", "erp", "dbo"],
+  "test_a_note": "the twelve table names are also the names of hand classes, so test a also catches a class named for a hand class; the listing says which word matched. Column names that are ordinary English words (name, status, type, description, state, city, sequence, amount, opened, terms, priority) are left out of the list.",
+  "test_b_criterion": "read by hand after the passes, for every new subclass and split in the signals, research, directed and lookup arms: table-shaped when the proposal's stated evidence or members-are line gives a data source's structure (a table's contents or row count, a column or a field value such as Type, Location, Department or Supplies, the tables a source has) as the ground for the class's existence or its boundary, rather than notes or relationships between instances. Citing a source only to confirm a particular instance's identity does not count. Each case is written to out/hand-b.json with the reason."
+ },
+ "coverage_extra": ["john f"],
+ "john_f": "the fused node in guard-off-2: i25 'John F.' also 'John Henry Foster' (employee FRAJ and vendor JOHNH by the name labels)"
+}

@@ -1,21 +1,27 @@
 /**
- * The master (pool.master), its handlers and the liaison: batches, signals, starting and settling workers, and
- * the MCP registration of their tools.
+ * The master (pool.master), its handlers and the liaison: batches of sections, signals, starting and
+ * settling workers, and the MCP registration of their tools.
+ *
+ * The master is the orchestrator (its role kind stays `master`): the most privileged agent, it reads batches in
+ * full and starts workers (R7). It writes no brief: a worker's brief is composed from the graph at claim time
+ * (worker-pool.js), as the worker's audience sees it, so what the orchestrator reads never reaches a worker through
+ * one. Its filing tools are in orchestrator.js. The filing stream owns this module.
  */
 import { randomUUID } from "node:crypto";
-import { EVERYONE, homeName, moveKind } from "./positions.js";
+import { homeName } from "./positions.js";
 import { z } from "zod";
 import { log } from "./context.js";
 import { adbCommand, adbQuery, RID_RE } from "./db.js";
 import { positionMap } from "./scope.js";
 import { approvePending, rejectPending } from "./write.js";
-import { answerQuestions, createTask, JOB_ID_RE, listProposals, listQuestions, proposalLands, resumeThread, worker } from "./worker-pool.js";
+import { answerQuestions, JOB_ID_RE, listProposals, listQuestions, proposalLands, resumeThread, worker } from "./worker-pool.js";
+import { recordsForBatch, registerOrchestratorTools, startUnstarted } from "./orchestrator.js";
 
 /**
- * ---- the master (pool.master): a long-running thread plans batches of saved
- * entries and starts workers; graph-rag keeps its inbox (Signal), the batches
- * (Batch) and the handlers (Job kind "handler": one stopped worker each, which
- * the operator settles). Workers started by the master have parent MASTER.
+ * ---- the master (pool.master): a long-running thread dispatches batches of
+ * sections to workers; graph-rag keeps its inbox (Signal), the batches
+ * (WorkBatch) and the handlers (Job kind "handler": one stopped worker each,
+ * which the operator settles). Workers started by the master have parent MASTER.
  */
 export const MASTER = "master";
 
@@ -40,7 +46,7 @@ export async function emitSignal(kind, { job_id = null, batch_id = null, data = 
 
 /** a stopped worker's open questions and undecided proposals */
 export async function openItems(jobId) {
-  const questions = await adbQuery("SELECT id, question, options FROM WorkerQuestion WHERE job_id = :id AND status = 'open'", { id: jobId }).catch(() => []);
+  const questions = await adbQuery("SELECT id, question, options FROM WorkerQuestion WHERE job_id = :id AND status = 'open' AND asked_of IS NULL", { id: jobId }).catch(() => []);
   const proposals = await adbQuery("SELECT id, kind, note, payload FROM PendingWrite WHERE job_id = :id AND status = 'pending'", { id: jobId }).catch(() => []);
   return {
     questions: questions.map((q) => ({ id: q.id, question: q.question, options: JSON.parse(q.options || "[]") })),
@@ -58,96 +64,88 @@ export async function masterStatus() {
   return { on: !!worker.pool.master && worker.pool.poolSize > 0, handlers, maxHandlers: worker.pool.maxHandlers, halted: handlers >= worker.pool.maxHandlers, intake, signals };
 }
 
-/** a batch closes at batchSize entries or when its oldest has waited batchMinutes; not while halted */
+/** What a stopped worker's situation names of a section: its id and where it is seen from. */
+export async function sectionForMaster(rid) {
+  const row = (await adbQuery(`SELECT _home, _kind FROM ${rid}`).catch(() => []))[0];
+  if (!row) return null;
+  return { rid: String(rid), home: homeName(positionMap, row._home), kind: row._kind ?? "entry" };
+}
+
+/**
+ * A batch closes at batchSize sections or when its oldest has waited batchMinutes; not while halted. It names the
+ * records the sections belong to, in full (orchestrator.js recordsForBatch: the orchestrator reads batches, R7).
+ * Records of a batch the orchestrator left without a worker get one when the batch has waited as long again (R4).
+ */
 export async function batchTick() {
   const st = await masterStatus();
-  if (!st.on || st.halted || !st.intake) return;
+  if (!st.on) return;
+  await startUnstarted({ minutes: worker.pool.batchMinutes }).catch((e) => log.warn(`every record gets a worker: ${String(e?.message ?? e).slice(0, 160)}`));
+  if (st.halted || !st.intake) return;
   const rows = await adbQuery("SELECT id, payload, created_at FROM Job WHERE kind = 'intake' AND status = 'pending' ORDER BY created_at ASC LIMIT " + Math.floor(worker.pool.batchSize));
   const oldest = Date.parse(rows[0]?.created_at ?? "");
   if (rows.length < worker.pool.batchSize && !(Date.now() - oldest >= worker.pool.batchMinutes * 60_000)) return;
   const batch = randomUUID();
-  const entries = [];
-  const taken = [];
-  for (const r of rows) {
-    const p = JSON.parse(r.payload || "{}");
-    const row = RID_RE.test(String(p.rid)) ? (await adbQuery(`SELECT name, _home FROM ${p.rid}`).catch(() => []))[0] : null;
-    taken.push(r.id);
-    if (!row?.name) continue; // gone since it was saved
-    const edges = await adbQuery(`SELECT @in AS dst FROM (SELECT expand(outE('ABOUT')) FROM ${p.rid})`).catch(() => []);
-    const dsts = edges.map((e) => String(e.dst)).filter((x) => RID_RE.test(x));
-    const things = dsts.length ? await adbQuery(`SELECT label, _thing_type FROM [${dsts.join(",")}]`).catch(() => []) : [];
-    entries.push({ name: row.name, home: homeName(positionMap, row._home), links: things.map((t) => `${t.label} (${t._thing_type})`), unsure: p.unsure ?? [], fresh: p.fresh ?? [], ...(p.triage ? { triage: p.triage } : {}) });
-  }
-  // the batch and its signal first: entries leave the intake only once the master will hear of them
-  if (entries.length) {
-    await adbCommand("INSERT INTO WorkBatch SET id = :id, entries = :e, status = 'open', created_at = :now", "sql", { id: batch, e: JSON.stringify(entries.map((e) => e.name)), now: new Date().toISOString() });
-    await emitSignal("batch", { batch_id: batch, data: { entries } });
+  const taken = rows.map((r) => r.id);
+  const rids = rows.map((r) => JSON.parse(r.payload || "{}").rid).filter((r) => RID_RE.test(String(r)));
+  const records = await recordsForBatch(rids);
+  // the batch and its signal first: sections leave the intake only once the orchestrator will hear of them
+  if (records.length) {
+    await adbCommand("INSERT INTO WorkBatch SET id = :id, entries = :e, status = 'open', created_at = :now", "sql", { id: batch, e: JSON.stringify(records.map((r) => r.record)), now: new Date().toISOString() });
+    await emitSignal("batch", { batch_id: batch, data: { records } });
   }
   for (const id of taken) await adbCommand("UPDATE Job SET status = 'done', summary = :b, updated_at = :now WHERE id = :id AND status = 'pending'", "sql", { b: `batch ${batch}`, now: new Date().toISOString(), id });
-  if (!entries.length) return;
-  log.info(`batch ${batch.slice(0, 8)}: ${entries.length} entries for the master`);
+  if (!records.length) return;
+  log.info(`batch ${batch.slice(0, 8)}: ${records.length} records for the orchestrator`);
 }
 
-/** the master starts a worker: a task (a brief, the entries it's about), run by the pool */
-async function masterStartWorker(args, identity) {
-  const names = (args.entries ?? []).slice(0, 25);
-  const brief = [String(args.brief), ...(names.length ? ["", `The entries this is about: ${names.map((n) => `"${n}"`).join(", ")} (read them in the graph).`] : [])].join("\n");
-  // its level of work (which model runs it): the master's call, else the highest triage level among its entries, else an investigation
-  let level = Number(args.level) || 0;
-  if (!level && names.length) {
-    for (const n of names) {
-      const t = (await adbQuery("SELECT level FROM Triage WHERE name = :n ORDER BY created_at DESC LIMIT 1", { n }).catch(() => []))[0];
-      level = Math.max(level, Number(t?.level ?? 0));
-    }
-  }
-  const r = await createTask({ title: args.title, brief, minutes: args.minutes, parent: MASTER, by: identity.user, audience: args.audience === "everyone" ? EVERYONE : undefined, entries: names, level: level || 2 });
-  return { ...r, note: "Started: you'll get a signal when it's done or stopped." };
-}
-
-/** one worker's situation, for the master or its handler */
+/** one worker's situation, for the master or its handler: no brief text, the sections by id */
 async function workerSituation(jobId) {
   if (!JOB_ID_RE.test(String(jobId))) throw new Error("which worker (its job id)");
   const job = (await adbQuery("SELECT status, payload, summary, changes, agent_id, updated_at FROM Job WHERE id = :id AND kind = 'review'", { id: jobId }))[0];
   if (!job) throw new Error(`no worker ${jobId}`);
   const p = JSON.parse(job.payload || "{}");
+  const rids = [...new Set([p.rid, ...(Array.isArray(p.sections) ? p.sections : [])].filter((r) => RID_RE.test(String(r))))];
+  const sections = [];
+  for (const r of rids) {
+    const s = await sectionForMaster(r);
+    if (s) sections.push(s);
+  }
   return {
     job: jobId,
-    title: p.task?.title ?? null,
+    title: p.label ?? p.task?.title ?? null,
     status: job.status,
-    brief: String(p.task?.brief ?? "").slice(0, 3000),
+    level: p.level ?? null,
+    sections,
     report: String(job.summary ?? "").slice(0, 3000),
     changes: JSON.parse(job.changes || "[]").slice(-30),
     ...(await openItems(jobId)),
   };
 }
 
-/** the master (or a handler, on the operator's word) answers a stopped worker: it resumes with the message */
-async function answerWorker(jobId, answer, by) {
-  const items = await openItems(jobId);
-  if (items.questions.length) await answerQuestions(items.questions.map((q) => q.id), { answer, quiet: true }, by);
-  await resumeThread(jobId, { message: String(answer).slice(0, 3000), answered_by: by });
-  return { resumed: true, answered: items.questions.length };
-}
-
-/** raw commands and widening who sees something are the operator's, whatever the master thinks */
-async function needsOperator(id) {
-  const rec = (await adbQuery("SELECT kind, payload FROM PendingWrite WHERE id = :id", { id }))[0];
-  if (!rec) return null;
-  if (rec.kind === "command") return "a raw command";
-  if (rec.kind === "rehome") {
-    const m = JSON.parse(rec.payload);
-    if (moveKind(positionMap, m.from, m.to) === "widen") return "widening who sees something";
-  }
-  return null;
+/**
+ * A Proposed piece (a data_entry proposal) is approved by a person with authority for its class, as themselves
+ * (R11: the orchestrator never approves). No agent applies or rejects one on anyone's word: not the orchestrator,
+ * a handler or the liaison (NEEDS A RULING F15: they stay for questions and explanations).
+ */
+export async function assertNotFilingProposal(id) {
+  const rec = (await adbQuery("SELECT kind FROM PendingWrite WHERE id = :id", { id }).catch(() => []))[0];
+  if (rec?.kind === "data_entry") throw new Error(`${String(id).slice(0, 8)} is a Proposed piece of a record: a person with authority for its class approves or rejects it themselves (Approvals), never an agent on their word. Nothing was recorded.`);
 }
 
 /** the master closes a worker it won't pursue: questions dismissed, proposals rejected, no resume */
 async function closeWorker(jobId, summary, identity) {
+  const before = (await adbQuery("SELECT payload, summary, status FROM Job WHERE id = :id AND kind = 'review'", { id: jobId }).catch(() => []))[0];
   await adbCommand("UPDATE Job SET status = 'closed', summary = :s, updated_at = :now WHERE id = :id AND kind = 'review'", "sql", { s: String(summary ?? "closed by the master").slice(0, 2000), now: new Date().toISOString(), id: jobId });
   const items = await openItems(jobId);
   if (items.questions.length) await answerQuestions(items.questions.map((q) => q.id), { answer: "", dismiss: true }, identity.user);
   for (const p of items.proposals) await rejectPending(p.id, identity, "closed by the master").catch(() => {});
-  return { closed: true };
+  // R15: a closed filing worker's sections left without an entry go back to the orchestrator, with its last reply
+  let kicked = [];
+  if (before && before.status !== "closed") {
+    const { kickBack, liveEnv } = await import("./filing.js");
+    kicked = await kickBack(jobId, JSON.parse(before.payload || "{}"), before.summary, await liveEnv()).catch((e) => (log.warn(`close ${String(jobId).slice(0, 8)}: no kick-back: ${String(e?.message ?? e).slice(0, 160)}`), []));
+  }
+  return { closed: true, ...(kicked.length ? { sent_back: kicked.map((r) => ({ request: r.id, section: r.section })), note: "graph-rag sent these sections back to you as requests (R15): start a fresh worker for one, keep it or hold it; left open past your turn, each is Kept as it stands" } : {}) };
 }
 
 /** the master hands a stop it can't decide to a handler, who settles it with the operator */
@@ -188,6 +186,7 @@ async function handlerDecide(args, identity) {
   };
   const approve = (args.approve ?? []).map(resolve);
   const reject = (args.reject ?? []).map((r) => ({ ...r, id: resolve(r.id) }));
+  for (const id of [...approve, ...reject.map((r) => r.id)]) await assertNotFilingProposal(id);
   if (!args.answer?.trim() && !approve.length && !reject.length) throw new Error("Nothing to record: give the operator's answer, or the proposals to apply or reject. Nothing was recorded.");
   const by = `${identity.user} (on the operator's word)`;
   const done = [];
@@ -215,49 +214,16 @@ export async function decideProposal(id, approve, reason, identity) {
 
 /** the tools of a master thread, registered on the MCP server built for that identity (see createServer) */
 export function registerMasterTools(server, { identity }) {
-  server.tool(
-    "start_worker",
-    `Start a worker on a piece of work: a title, a precise brief (what to do, which entries, what a good
-result is) and the entries it's about (by name: the worker reads them). Group entries that belong
-together into one worker. audience "everyone" lets it write for Everyone (only for organization-wide
-knowledge). level picks the model it runs on: 1 a quick check, 2 an investigation, 3 a broad or
-structural matter (default: the highest triage level among its entries). You get a signal when it's
-done or stopped. The brief names no entry its entries' people can't see: the worker writes for them.`,
-    {
-      title: z.string().min(4).max(120),
-      brief: z.string().min(20).max(6000),
-      entries: z.array(z.string().max(200)).max(25).optional(),
-      minutes: z.number().int().min(5).max(180).optional(),
-      audience: z.enum(["everyone", "default"]).optional(),
-      level: z.number().int().min(1).max(3).optional(),
-    },
-    async (args) => ({ content: [{ type: "text", text: JSON.stringify(await masterStartWorker(args, identity)) }] }),
-  );
+  // starting workers by record, requests, Kept, the log and the account check (orchestrator.js)
+  registerOrchestratorTools(server, { identity });
   server.tool(
     "worker_status",
-    "A worker's situation: its status, brief, report, changes, and the questions and proposals it's waiting on.",
+    "A worker's situation: its status, sections (by id), report, changes, and the questions and proposals it's waiting on.",
     { job: z.string() },
     async (args) => ({ content: [{ type: "text", text: JSON.stringify(await workerSituation(args.job)) }] }),
   );
-  server.tool(
-    "answer_worker",
-    `Settle a stopped worker yourself when you can: your answer to its questions, or what to do next. It
-resumes in its own conversation.`,
-    { job: z.string(), answer: z.string().min(2).max(3000) },
-    async (args) => ({ content: [{ type: "text", text: JSON.stringify(await answerWorker(args.job, args.answer, identity.user)) }] }),
-  );
-  server.tool(
-    "decide_proposal",
-    `Apply or reject a worker's proposal yourself (its worker resumes with your decision). Raw commands and
-widening who sees something are the operator's: hand those to a handler, once they're queued (the
-handler applies them on the operator's word; asking first means a second handler to apply them).`,
-    { id: z.string(), approve: z.boolean(), reason: z.string().max(1000).optional() },
-    async (args) => {
-      const why = await needsOperator(args.id);
-      if (why) throw new Error(`${why} is the operator's decision: start a handler for this worker`);
-      return { content: [{ type: "text", text: JSON.stringify(await decideProposal(args.id, args.approve, args.reason ?? "", identity)) }] };
-    },
-  );
+  // no answer_worker (its free text could carry what the worker's audience can't see: answer_request is structured,
+  // NEEDS A RULING F7) and no decide_proposal (R11: the orchestrator never approves)
   server.tool(
     "close_worker",
     "Close a worker you won't pursue (its questions dismissed, its proposals rejected). Say why.",
@@ -273,7 +239,7 @@ records their decision. Describe what's going on and what needs deciding, plainl
   );
   server.tool(
     "pool_status",
-    "How the pool stands: workers by status, handlers waiting on the operator (and whether that halts new batches), entries waiting for the next batch.",
+    "How the pool stands: workers by status, handlers waiting on the operator (and whether that halts new batches), sections waiting for the next batch.",
     {},
     async () => {
       const counts = await adbQuery("SELECT status, count(*) AS n FROM Job WHERE kind = 'review' GROUP BY status").catch(() => []);
@@ -286,7 +252,7 @@ records their decision. Describe what's going on and what needs deciding, plainl
 export function registerHandlerTools(server, { identity }) {
   server.tool(
     "worker_status",
-    "The stopped worker you handle: its brief, report, changes, and the questions and proposals it waits on.",
+    "The stopped worker you handle: its sections, report, changes, and the questions and proposals it waits on.",
     {},
     async () => {
       const h = (await adbQuery("SELECT payload FROM Job WHERE id = :id AND kind = 'handler'", { id: identity.role.job }))[0];
@@ -297,7 +263,7 @@ export function registerHandlerTools(server, { identity }) {
     "decide_for_worker",
     `Record the operator's decision, only on their word: their answer to the worker's questions, which
 proposals to apply, which to reject (with their reason). Proposals are this worker's, or any other pending
-one the operator's decision covers (by id: the grader's moves, another worker's duplicate), so one decision
+one the operator's decision covers (by id: the grader's moves, another worker's data entry), so one decision
 settles it. The worker resumes and the master is told.`,
     {
       answer: z.string().max(3000).optional(),
@@ -312,7 +278,7 @@ settles it. The worker resumes and the master is told.`,
 export function registerLiaisonTools(server, { identity }) {
   server.tool(
     "list_worker_questions",
-    "The questions graph worker threads are waiting on, oldest first: which entry, the question, its options, and why the thread asks.",
+    "The questions graph worker threads are waiting on, oldest first: which section, the question, its options, and why the thread asks.",
     {},
     async () => ({ content: [{ type: "text", text: JSON.stringify({ questions: await listQuestions("open") }) }] }),
   );
@@ -329,7 +295,7 @@ dismiss: true closes the questions without an answer (the threads finish as they
   );
   server.tool(
     "list_worker_proposals",
-    "Changes graph worker threads proposed (to entries that aren't theirs, merges, raw commands), with each thread's reason.",
+    "Changes graph worker threads proposed (data entries into a source system they lack authority for, and the like), with each thread's reason and what each would do.",
     {},
     async () => ({ content: [{ type: "text", text: JSON.stringify({ proposals: await listProposals() }) }] }),
   );
@@ -338,6 +304,9 @@ dismiss: true closes the questions without an answer (the threads finish as they
     `Apply or reject a worker's proposal, as the admin decided. Only on the admin's say-so. A rejection (and
 an approval with a reason) resumes the thread with the reason.`,
     { id: z.string(), approve: z.boolean(), reason: z.string().max(1000).optional() },
-    async (args) => ({ content: [{ type: "text", text: JSON.stringify(await decideProposal(args.id, args.approve, args.reason ?? "", identity)) }] }),
+    async (args) => {
+      await assertNotFilingProposal(args.id);
+      return { content: [{ type: "text", text: JSON.stringify(await decideProposal(args.id, args.approve, args.reason ?? "", identity)) }] };
+    },
   );
 }

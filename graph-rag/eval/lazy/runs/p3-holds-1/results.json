@@ -1,0 +1,5028 @@
+{
+ "variant": "holds",
+ "rep": "1",
+ "model": "glm-5.3-flash",
+ "embed_model": "embed-minilm",
+ "nodes": 114,
+ "real": 12,
+ "embed_ms": 7887,
+ "choose_ms": 64184,
+ "stats": {
+  "calls": 75,
+  "questions": 75,
+  "unparseable": 0,
+  "outside_choices": 0,
+  "retries": 0,
+  "unanswered": 0,
+  "http_retries": 0,
+  "failed_calls": 0,
+  "input": 367729,
+  "output": 30330,
+  "ms": 262204,
+  "providers": {
+   "DeepInfra": 1,
+   "Particle AI": 8,
+   "CoreWeave": 5,
+   "InferenceNet": 7,
+   "Together": 8,
+   "Reka": 13,
+   "Makora": 2,
+   "Wafer": 4,
+   "Cohere": 4,
+   "Mistral": 4,
+   "River": 4,
+   "Crusoe": 3,
+   "Modal": 3,
+   "Inceptron": 2,
+   "BaseTen": 2,
+   "Venice": 2,
+   "Fireworks": 2,
+   "Friendli": 1
+  },
+  "by_step": {
+   "choose": {
+    "calls": 75,
+    "unparseable": 0,
+    "outside_choices": 0,
+    "retries": 0,
+    "unanswered": 0
+   }
+  }
+ },
+ "questions": [
+  {
+   "id": "Q01",
+   "ask": "Has 3260356 shipped yet?",
+   "tables": [
+    "Job"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Purchase_Order",
+     "real": true,
+     "sim": 0.245
+    },
+    {
+     "name": "Ship_To_Address",
+     "real": false,
+     "sim": 0.243
+    },
+    {
+     "name": "Purchase_Requisition",
+     "real": false,
+     "sim": 0.243
+    },
+    {
+     "name": "Customer_Deviation",
+     "real": false,
+     "sim": 0.2255
+    },
+    {
+     "name": "Purchase_Order_Line",
+     "real": false,
+     "sim": 0.2216
+    },
+    {
+     "name": "Job",
+     "real": true,
+     "sim": 0.2174
+    },
+    {
+     "name": "Quote",
+     "real": false,
+     "sim": 0.214
+    },
+    {
+     "name": "Freight_Charge",
+     "real": false,
+     "sim": 0.2057
+    },
+    {
+     "name": "Customer_RFQ",
+     "real": false,
+     "sim": 0.2024
+    },
+    {
+     "name": "Blanket_Release",
+     "real": false,
+     "sim": 0.2002
+    }
+   ],
+   "rank": {
+    "Job": 6
+   },
+   "chosen": [
+    "Job"
+   ],
+   "calls": 3
+  },
+  {
+   "id": "Q02",
+   "ask": "When is 3260357 due to Exatron?",
+   "tables": [
+    "Job"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "PM_Schedule",
+     "real": false,
+     "sim": 0.2704
+    },
+    {
+     "name": "Gage_Calibration",
+     "real": false,
+     "sim": 0.2674
+    },
+    {
+     "name": "Engineering_Change",
+     "real": false,
+     "sim": 0.2457
+    },
+    {
+     "name": "Customer_RFQ",
+     "real": false,
+     "sim": 0.2169
+    },
+    {
+     "name": "Holiday_Calendar",
+     "real": false,
+     "sim": 0.2168
+    },
+    {
+     "name": "Customer_Forecast",
+     "real": false,
+     "sim": 0.2077
+    },
+    {
+     "name": "Invoice",
+     "real": false,
+     "sim": 0.201
+    },
+    {
+     "name": "Customer_Deviation",
+     "real": false,
+     "sim": 0.1988
+    },
+    {
+     "name": "Coolant_Log",
+     "real": false,
+     "sim": 0.1954
+    },
+    {
+     "name": "Job",
+     "real": true,
+     "sim": 0.1951
+    }
+   ],
+   "rank": {
+    "Job": 10
+   },
+   "chosen": [
+    "Job"
+   ],
+   "calls": 9
+  },
+  {
+   "id": "Q03",
+   "ask": "Does 3260372 need certs with the shipment?",
+   "tables": [
+    "Job"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Cert_Of_Conformance",
+     "real": false,
+     "sim": 0.5296
+    },
+    {
+     "name": "Mill_Cert",
+     "real": false,
+     "sim": 0.419
+    },
+    {
+     "name": "Approved_Supplier",
+     "real": false,
+     "sim": 0.3815
+    },
+    {
+     "name": "Job",
+     "real": true,
+     "sim": 0.3774
+    },
+    {
+     "name": "Operator_Certification",
+     "real": false,
+     "sim": 0.339
+    },
+    {
+     "name": "Purchase_Requisition",
+     "real": false,
+     "sim": 0.2807
+    },
+    {
+     "name": "Tax_Code",
+     "real": false,
+     "sim": 0.2804
+    },
+    {
+     "name": "Customer_Deviation",
+     "real": false,
+     "sim": 0.2797
+    },
+    {
+     "name": "Gage_Calibration",
+     "real": false,
+     "sim": 0.1974
+    },
+    {
+     "name": "Receiving",
+     "real": false,
+     "sim": 0.1953
+    }
+   ],
+   "rank": {
+    "Job": 4
+   },
+   "chosen": [
+    "Job"
+   ],
+   "calls": 1
+  },
+  {
+   "id": "Q04",
+   "ask": "How many pieces is 3260410 for?",
+   "tables": [
+    "Job"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Scrap_Ticket",
+     "real": false,
+     "sim": 0.4748
+    },
+    {
+     "name": "Production_Count",
+     "real": false,
+     "sim": 0.4721
+    },
+    {
+     "name": "Spare_Part",
+     "real": false,
+     "sim": 0.4421
+    },
+    {
+     "name": "Material",
+     "real": true,
+     "sim": 0.4196
+    },
+    {
+     "name": "Bill_Of_Material",
+     "real": false,
+     "sim": 0.4182
+    },
+    {
+     "name": "Packaging_Spec",
+     "real": false,
+     "sim": 0.4055
+    },
+    {
+     "name": "Stock_On_Hand",
+     "real": false,
+     "sim": 0.3954
+    },
+    {
+     "name": "Cutting_Tool",
+     "real": false,
+     "sim": 0.382
+    },
+    {
+     "name": "Packing_List_Line",
+     "real": false,
+     "sim": 0.3749
+    },
+    {
+     "name": "Remnant",
+     "real": false,
+     "sim": 0.3586
+    }
+   ],
+   "rank": {
+    "Job": 25
+   },
+   "chosen": [],
+   "calls": 39
+  },
+  {
+   "id": "Q05",
+   "ask": "Is Aetrium net 30 or net 45?",
+   "tables": [
+    "Customer"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Remnant",
+     "real": false,
+     "sim": 0.1888
+    },
+    {
+     "name": "Work_Center",
+     "real": true,
+     "sim": 0.1842
+    },
+    {
+     "name": "Equipment",
+     "real": true,
+     "sim": 0.1804
+    },
+    {
+     "name": "Overtime_Approval",
+     "real": false,
+     "sim": 0.1763
+    },
+    {
+     "name": "Routing",
+     "real": false,
+     "sim": 0.1751
+    },
+    {
+     "name": "Cutting_Tool",
+     "real": false,
+     "sim": 0.17
+    },
+    {
+     "name": "NC_Program",
+     "real": false,
+     "sim": 0.1671
+    },
+    {
+     "name": "Carrier",
+     "real": false,
+     "sim": 0.167
+    },
+    {
+     "name": "Mill_Cert",
+     "real": false,
+     "sim": 0.1581
+    },
+    {
+     "name": "Material",
+     "real": true,
+     "sim": 0.1561
+    }
+   ],
+   "rank": {
+    "Customer": 29
+   },
+   "chosen": [],
+   "calls": 2
+  },
+  {
+   "id": "Q06",
+   "ask": "How much credit do we give Exatron?",
+   "tables": [
+    "Customer"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Credit_Memo",
+     "real": false,
+     "sim": 0.361
+    },
+    {
+     "name": "Customer",
+     "real": true,
+     "sim": 0.28
+    },
+    {
+     "name": "Journal_Entry",
+     "real": false,
+     "sim": 0.2551
+    },
+    {
+     "name": "Receivable",
+     "real": false,
+     "sim": 0.2458
+    },
+    {
+     "name": "Fixed_Asset",
+     "real": false,
+     "sim": 0.2427
+    },
+    {
+     "name": "Payable",
+     "real": false,
+     "sim": 0.2365
+    },
+    {
+     "name": "Job_Cost",
+     "real": false,
+     "sim": 0.2205
+    },
+    {
+     "name": "Return_Authorization",
+     "real": false,
+     "sim": 0.2075
+    },
+    {
+     "name": "Purchase_Requisition",
+     "real": false,
+     "sim": 0.1988
+    },
+    {
+     "name": "Quote",
+     "real": false,
+     "sim": 0.1925
+    }
+   ],
+   "rank": {
+    "Customer": 2
+   },
+   "chosen": [
+    "Customer"
+   ],
+   "calls": 5
+  },
+  {
+   "id": "Q07",
+   "ask": "Where is Cohu based?",
+   "tables": [
+    "Customer"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Customer",
+     "real": true,
+     "sim": 0.1397
+    },
+    {
+     "name": "Work_Center",
+     "real": true,
+     "sim": 0.1336
+    },
+    {
+     "name": "Vendor",
+     "real": true,
+     "sim": 0.111
+    },
+    {
+     "name": "Nonconformance",
+     "real": false,
+     "sim": 0.0869
+    },
+    {
+     "name": "Approved_Supplier",
+     "real": false,
+     "sim": 0.0802
+    },
+    {
+     "name": "Purchase_Requisition",
+     "real": false,
+     "sim": 0.08
+    },
+    {
+     "name": "Shift_Schedule",
+     "real": false,
+     "sim": 0.0791
+    },
+    {
+     "name": "Customer_RFQ",
+     "real": false,
+     "sim": 0.0737
+    },
+    {
+     "name": "Carrier",
+     "real": false,
+     "sim": 0.0717
+    },
+    {
+     "name": "Customer_Complaint",
+     "real": false,
+     "sim": 0.0662
+    }
+   ],
+   "rank": {
+    "Customer": 1
+   },
+   "chosen": [
+    "Customer"
+   ],
+   "calls": 13
+  },
+  {
+   "id": "Q08",
+   "ask": "Is BSE still an active account?",
+   "tables": [
+    "Customer"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "GL_Account",
+     "real": false,
+     "sim": 0.2271
+    },
+    {
+     "name": "Customer",
+     "real": true,
+     "sim": 0.2
+    },
+    {
+     "name": "Fixed_Asset",
+     "real": false,
+     "sim": 0.1925
+    },
+    {
+     "name": "Journal_Entry",
+     "real": false,
+     "sim": 0.1853
+    },
+    {
+     "name": "Employee",
+     "real": true,
+     "sim": 0.1758
+    },
+    {
+     "name": "Operator_Certification",
+     "real": false,
+     "sim": 0.1589
+    },
+    {
+     "name": "Customer_RFQ",
+     "real": false,
+     "sim": 0.125
+    },
+    {
+     "name": "Benefit_Enrollment",
+     "real": false,
+     "sim": 0.1243
+    },
+    {
+     "name": "Pay_Rate_History",
+     "real": false,
+     "sim": 0.12
+    },
+    {
+     "name": "Training_Record",
+     "real": false,
+     "sim": 0.1158
+    }
+   ],
+   "rank": {
+    "Customer": 2
+   },
+   "chosen": [
+    "Customer"
+   ],
+   "calls": 2
+  },
+  {
+   "id": "Q09",
+   "ask": "Who do we get coolant from?",
+   "tables": [
+    "Vendor"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Vendor",
+     "real": true,
+     "sim": 0.4313
+    },
+    {
+     "name": "Shop_Supply",
+     "real": false,
+     "sim": 0.4151
+    },
+    {
+     "name": "Coolant_Log",
+     "real": false,
+     "sim": 0.316
+    },
+    {
+     "name": "Vendor_Contact",
+     "real": false,
+     "sim": 0.2264
+    },
+    {
+     "name": "Temp_Assignment",
+     "real": false,
+     "sim": 0.2126
+    },
+    {
+     "name": "Material_Lot",
+     "real": false,
+     "sim": 0.206
+    },
+    {
+     "name": "Outside_Service",
+     "real": false,
+     "sim": 0.1674
+    },
+    {
+     "name": "Approved_Supplier",
+     "real": false,
+     "sim": 0.1444
+    },
+    {
+     "name": "Commission",
+     "real": false,
+     "sim": 0.1409
+    },
+    {
+     "name": "Purchase_Order",
+     "real": true,
+     "sim": 0.1357
+    }
+   ],
+   "rank": {
+    "Vendor": 1
+   },
+   "chosen": [
+    "Shop_Supply",
+    "Vendor"
+   ],
+   "calls": 3
+  },
+  {
+   "id": "Q10",
+   "ask": "How long do we have to pay Staffmark?",
+   "tables": [
+    "Vendor"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Payroll_Run",
+     "real": false,
+     "sim": 0.3957
+    },
+    {
+     "name": "Vendor_Payment",
+     "real": false,
+     "sim": 0.3609
+    },
+    {
+     "name": "Pay_Check",
+     "real": false,
+     "sim": 0.3482
+    },
+    {
+     "name": "Employee",
+     "real": true,
+     "sim": 0.3437
+    },
+    {
+     "name": "Temp_Assignment",
+     "real": false,
+     "sim": 0.3166
+    },
+    {
+     "name": "PM_Schedule",
+     "real": false,
+     "sim": 0.312
+    },
+    {
+     "name": "Receivable",
+     "real": false,
+     "sim": 0.3024
+    },
+    {
+     "name": "Pay_Rate_History",
+     "real": false,
+     "sim": 0.2758
+    },
+    {
+     "name": "Job_Cost",
+     "real": false,
+     "sim": 0.2737
+    },
+    {
+     "name": "Payable",
+     "real": false,
+     "sim": 0.2732
+    }
+   ],
+   "rank": {
+    "Vendor": 79
+   },
+   "chosen": [
+    "Payable"
+   ],
+   "calls": 3
+  },
+  {
+   "id": "Q11",
+   "ask": "Is Hyd-Mech set up as one of our suppliers?",
+   "tables": [
+    "Vendor"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Vendor",
+     "real": true,
+     "sim": 0.2617
+    },
+    {
+     "name": "Purchase_Requisition",
+     "real": false,
+     "sim": 0.2357
+    },
+    {
+     "name": "Approved_Supplier",
+     "real": false,
+     "sim": 0.2255
+    },
+    {
+     "name": "Purchase_Order",
+     "real": true,
+     "sim": 0.2048
+    },
+    {
+     "name": "Vendor_Quote",
+     "real": false,
+     "sim": 0.193
+    },
+    {
+     "name": "Shop_Supply",
+     "real": false,
+     "sim": 0.1736
+    },
+    {
+     "name": "Vendor_Price_List",
+     "real": false,
+     "sim": 0.1614
+    },
+    {
+     "name": "Vendor_Scorecard",
+     "real": false,
+     "sim": 0.1581
+    },
+    {
+     "name": "Customer_Contact",
+     "real": false,
+     "sim": 0.1575
+    },
+    {
+     "name": "Tool_Checkout",
+     "real": false,
+     "sim": 0.1503
+    }
+   ],
+   "rank": {
+    "Vendor": 1
+   },
+   "chosen": [
+    "Vendor"
+   ],
+   "calls": 6
+  },
+  {
+   "id": "Q12",
+   "ask": "Who sells us bar stock?",
+   "tables": [
+    "Vendor"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Material",
+     "real": true,
+     "sim": 0.4439
+    },
+    {
+     "name": "Material_Issue",
+     "real": false,
+     "sim": 0.436
+    },
+    {
+     "name": "Stock_On_Hand",
+     "real": false,
+     "sim": 0.401
+    },
+    {
+     "name": "Bill_Of_Material",
+     "real": false,
+     "sim": 0.393
+    },
+    {
+     "name": "Vendor_Quote",
+     "real": false,
+     "sim": 0.3391
+    },
+    {
+     "name": "Stock_Transaction",
+     "real": false,
+     "sim": 0.3378
+    },
+    {
+     "name": "Vendor_Price_List",
+     "real": false,
+     "sim": 0.3238
+    },
+    {
+     "name": "Material_Lot",
+     "real": false,
+     "sim": 0.3162
+    },
+    {
+     "name": "Vendor",
+     "real": true,
+     "sim": 0.3073
+    },
+    {
+     "name": "Purchase_Order",
+     "real": true,
+     "sim": 0.3046
+    }
+   ],
+   "rank": {
+    "Vendor": 9
+   },
+   "chosen": [
+    "Vendor"
+   ],
+   "calls": 4
+  },
+  {
+   "id": "Q13",
+   "ask": "What does Diep make an hour?",
+   "tables": [
+    "Employee"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Overtime_Approval",
+     "real": false,
+     "sim": 0.3275
+    },
+    {
+     "name": "Shift_Schedule",
+     "real": false,
+     "sim": 0.2654
+    },
+    {
+     "name": "Pay_Check",
+     "real": false,
+     "sim": 0.2526
+    },
+    {
+     "name": "Time_Punch",
+     "real": true,
+     "sim": 0.2519
+    },
+    {
+     "name": "PM_Schedule",
+     "real": false,
+     "sim": 0.2481
+    },
+    {
+     "name": "Temp_Assignment",
+     "real": false,
+     "sim": 0.2469
+    },
+    {
+     "name": "Quote_Line",
+     "real": false,
+     "sim": 0.2324
+    },
+    {
+     "name": "Job_Operation",
+     "real": true,
+     "sim": 0.2265
+    },
+    {
+     "name": "Vendor_Scorecard",
+     "real": false,
+     "sim": 0.2182
+    },
+    {
+     "name": "Employee",
+     "real": true,
+     "sim": 0.2103
+    }
+   ],
+   "rank": {
+    "Employee": 10
+   },
+   "chosen": [
+    "Employee"
+   ],
+   "calls": 1
+  },
+  {
+   "id": "Q14",
+   "ask": "When did Tomas start with us?",
+   "tables": [
+    "Employee"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Vendor_Payment",
+     "real": false,
+     "sim": 0.1482
+    },
+    {
+     "name": "Stock_Transaction",
+     "real": false,
+     "sim": 0.1325
+    },
+    {
+     "name": "First_Article",
+     "real": false,
+     "sim": 0.1316
+    },
+    {
+     "name": "Training_Record",
+     "real": false,
+     "sim": 0.1253
+    },
+    {
+     "name": "Employee",
+     "real": true,
+     "sim": 0.1242
+    },
+    {
+     "name": "Purchase_Order",
+     "real": true,
+     "sim": 0.1237
+    },
+    {
+     "name": "Time_Punch",
+     "real": true,
+     "sim": 0.1039
+    },
+    {
+     "name": "Cycle_Count",
+     "real": false,
+     "sim": 0.094
+    },
+    {
+     "name": "Cert_Of_Conformance",
+     "real": false,
+     "sim": 0.0928
+    },
+    {
+     "name": "Applicant",
+     "real": false,
+     "sim": 0.085
+    }
+   ],
+   "rank": {
+    "Employee": 5
+   },
+   "chosen": [
+    "Employee"
+   ],
+   "calls": 4
+  },
+  {
+   "id": "Q15",
+   "ask": "Is Lucas regular staff or a temp?",
+   "tables": [
+    "Employee"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Temp_Assignment",
+     "real": false,
+     "sim": 0.4375
+    },
+    {
+     "name": "Employee",
+     "real": true,
+     "sim": 0.2717
+    },
+    {
+     "name": "Shop_Supply",
+     "real": false,
+     "sim": 0.2656
+    },
+    {
+     "name": "Outside_Service",
+     "real": false,
+     "sim": 0.2578
+    },
+    {
+     "name": "Coolant_Log",
+     "real": false,
+     "sim": 0.2114
+    },
+    {
+     "name": "Equipment",
+     "real": true,
+     "sim": 0.2079
+    },
+    {
+     "name": "Payroll_Run",
+     "real": false,
+     "sim": 0.2071
+    },
+    {
+     "name": "Mill_Cert",
+     "real": false,
+     "sim": 0.1998
+    },
+    {
+     "name": "Fixture",
+     "real": false,
+     "sim": 0.1991
+    },
+    {
+     "name": "Material_Lot",
+     "real": false,
+     "sim": 0.1964
+    }
+   ],
+   "rank": {
+    "Employee": 2
+   },
+   "chosen": [
+    "Employee",
+    "Temp_Assignment"
+   ],
+   "calls": 11
+  },
+  {
+   "id": "Q16",
+   "ask": "Who works in shipping?",
+   "tables": [
+    "Employee"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Employee",
+     "real": true,
+     "sim": 0.4551
+    },
+    {
+     "name": "Carrier",
+     "real": false,
+     "sim": 0.4534
+    },
+    {
+     "name": "Ship_To_Address",
+     "real": false,
+     "sim": 0.4479
+    },
+    {
+     "name": "Vendor_Contact",
+     "real": false,
+     "sim": 0.4375
+    },
+    {
+     "name": "Traveler",
+     "real": false,
+     "sim": 0.4274
+    },
+    {
+     "name": "Job",
+     "real": true,
+     "sim": 0.4093
+    },
+    {
+     "name": "Purchase_Order",
+     "real": true,
+     "sim": 0.4042
+    },
+    {
+     "name": "Customer_Contact",
+     "real": false,
+     "sim": 0.3975
+    },
+    {
+     "name": "Freight_Charge",
+     "real": false,
+     "sim": 0.395
+    },
+    {
+     "name": "Vendor",
+     "real": true,
+     "sim": 0.3937
+    }
+   ],
+   "rank": {
+    "Employee": 1
+   },
+   "chosen": [
+    "Employee"
+   ],
+   "calls": 3
+  },
+  {
+   "id": "Q17",
+   "ask": "Is INSPECT-2 back up?",
+   "tables": [
+    "Work_Center"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Tool_Regrind",
+     "real": false,
+     "sim": 0.3068
+    },
+    {
+     "name": "Forklift_Checklist",
+     "real": false,
+     "sim": 0.2914
+    },
+    {
+     "name": "Machine_Downtime",
+     "real": false,
+     "sim": 0.2858
+    },
+    {
+     "name": "Tool_Checkout",
+     "real": false,
+     "sim": 0.2723
+    },
+    {
+     "name": "PM_Schedule",
+     "real": false,
+     "sim": 0.2703
+    },
+    {
+     "name": "Work_Center",
+     "real": true,
+     "sim": 0.2692
+    },
+    {
+     "name": "Return_Authorization",
+     "real": false,
+     "sim": 0.258
+    },
+    {
+     "name": "Outside_Service",
+     "real": false,
+     "sim": 0.2502
+    },
+    {
+     "name": "Time_Off_Request",
+     "real": false,
+     "sim": 0.2465
+    },
+    {
+     "name": "Job_Operation",
+     "real": true,
+     "sim": 0.2427
+    }
+   ],
+   "rank": {
+    "Work_Center": 6
+   },
+   "chosen": [
+    "Work_Center"
+   ],
+   "calls": 4
+  },
+  {
+   "id": "Q18",
+   "ask": "Which machines are down right now?",
+   "tables": [
+    "Work_Center"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Work_Center",
+     "real": true,
+     "sim": 0.4729
+    },
+    {
+     "name": "Spare_Part",
+     "real": false,
+     "sim": 0.2975
+    },
+    {
+     "name": "Time_Punch",
+     "real": true,
+     "sim": 0.277
+    },
+    {
+     "name": "Equipment",
+     "real": true,
+     "sim": 0.2752
+    },
+    {
+     "name": "Machine_Downtime",
+     "real": false,
+     "sim": 0.2725
+    },
+    {
+     "name": "Shift_Schedule",
+     "real": false,
+     "sim": 0.2683
+    },
+    {
+     "name": "Outside_Service",
+     "real": false,
+     "sim": 0.2617
+    },
+    {
+     "name": "Schedule_Slot",
+     "real": false,
+     "sim": 0.2594
+    },
+    {
+     "name": "PM_Schedule",
+     "real": false,
+     "sim": 0.2466
+    },
+    {
+     "name": "Tool_Life",
+     "real": false,
+     "sim": 0.1953
+    }
+   ],
+   "rank": {
+    "Work_Center": 1
+   },
+   "chosen": [
+    "Work_Center"
+   ],
+   "calls": 4
+  },
+  {
+   "id": "Q19",
+   "ask": "What kind of machine is CNC 5?",
+   "tables": [
+    "Work_Center"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "NC_Program",
+     "real": false,
+     "sim": 0.5065
+    },
+    {
+     "name": "Work_Center",
+     "real": true,
+     "sim": 0.4861
+    },
+    {
+     "name": "Spare_Part",
+     "real": false,
+     "sim": 0.2992
+    },
+    {
+     "name": "Equipment",
+     "real": true,
+     "sim": 0.2988
+    },
+    {
+     "name": "Gage",
+     "real": false,
+     "sim": 0.2407
+    },
+    {
+     "name": "Material_Review",
+     "real": false,
+     "sim": 0.2326
+    },
+    {
+     "name": "Traveler",
+     "real": false,
+     "sim": 0.2311
+    },
+    {
+     "name": "Cert_Of_Conformance",
+     "real": false,
+     "sim": 0.2299
+    },
+    {
+     "name": "Cutting_Tool",
+     "real": false,
+     "sim": 0.2281
+    },
+    {
+     "name": "Operator_Certification",
+     "real": false,
+     "sim": 0.2269
+    }
+   ],
+   "rank": {
+    "Work_Center": 2
+   },
+   "chosen": [
+    "Work_Center"
+   ],
+   "calls": 6
+  },
+  {
+   "id": "Q20",
+   "ask": "Which stations belong to quality?",
+   "tables": [
+    "Work_Center"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Approved_Supplier",
+     "real": false,
+     "sim": 0.3728
+    },
+    {
+     "name": "Work_Center",
+     "real": true,
+     "sim": 0.3608
+    },
+    {
+     "name": "Gage",
+     "real": false,
+     "sim": 0.2643
+    },
+    {
+     "name": "Vendor_Scorecard",
+     "real": false,
+     "sim": 0.262
+    },
+    {
+     "name": "Labor_Rate",
+     "real": false,
+     "sim": 0.2449
+    },
+    {
+     "name": "Customer_RFQ",
+     "real": false,
+     "sim": 0.2395
+    },
+    {
+     "name": "Carrier",
+     "real": false,
+     "sim": 0.2144
+    },
+    {
+     "name": "Customer_Complaint",
+     "real": false,
+     "sim": 0.2138
+    },
+    {
+     "name": "Ship_To_Address",
+     "real": false,
+     "sim": 0.2057
+    },
+    {
+     "name": "Material_Review",
+     "real": false,
+     "sim": 0.2044
+    }
+   ],
+   "rank": {
+    "Work_Center": 2
+   },
+   "chosen": [
+    "Work_Center"
+   ],
+   "calls": 4
+  },
+  {
+   "id": "Q21",
+   "ask": "Where is the Hyster forklift kept?",
+   "tables": [
+    "Equipment"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Equipment",
+     "real": true,
+     "sim": 0.5084
+    },
+    {
+     "name": "Operator_Certification",
+     "real": false,
+     "sim": 0.3703
+    },
+    {
+     "name": "Stock_Location",
+     "real": false,
+     "sim": 0.3484
+    },
+    {
+     "name": "Forklift_Checklist",
+     "real": false,
+     "sim": 0.3321
+    },
+    {
+     "name": "Remnant",
+     "real": false,
+     "sim": 0.31
+    },
+    {
+     "name": "Work_Center",
+     "real": true,
+     "sim": 0.2677
+    },
+    {
+     "name": "Cutting_Tool",
+     "real": false,
+     "sim": 0.2509
+    },
+    {
+     "name": "Tool_Checkout",
+     "real": false,
+     "sim": 0.2501
+    },
+    {
+     "name": "Fixture",
+     "real": false,
+     "sim": 0.2386
+    },
+    {
+     "name": "Vendor_Contact",
+     "real": false,
+     "sim": 0.2256
+    }
+   ],
+   "rank": {
+    "Equipment": 1
+   },
+   "chosen": [
+    "Equipment"
+   ],
+   "calls": 2
+  },
+  {
+   "id": "Q22",
+   "ask": "Is the old pin gage set still in service?",
+   "tables": [
+    "Equipment"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Equipment",
+     "real": true,
+     "sim": 0.3822
+    },
+    {
+     "name": "Gage",
+     "real": false,
+     "sim": 0.3409
+    },
+    {
+     "name": "Gage_Calibration",
+     "real": false,
+     "sim": 0.2705
+    },
+    {
+     "name": "Tool_Regrind",
+     "real": false,
+     "sim": 0.2558
+    },
+    {
+     "name": "Remnant",
+     "real": false,
+     "sim": 0.221
+    },
+    {
+     "name": "Fixture",
+     "real": false,
+     "sim": 0.2063
+    },
+    {
+     "name": "Engineering_Change",
+     "real": false,
+     "sim": 0.1972
+    },
+    {
+     "name": "Quote",
+     "real": false,
+     "sim": 0.1944
+    },
+    {
+     "name": "Customer_Complaint",
+     "real": false,
+     "sim": 0.1739
+    },
+    {
+     "name": "Shipment",
+     "real": false,
+     "sim": 0.1617
+    }
+   ],
+   "rank": {
+    "Equipment": 1
+   },
+   "chosen": [
+    "Equipment"
+   ],
+   "calls": 24
+  },
+  {
+   "id": "Q23",
+   "ask": "How many forklifts do we have?",
+   "tables": [
+    "Equipment"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Operator_Certification",
+     "real": false,
+     "sim": 0.5191
+    },
+    {
+     "name": "Equipment",
+     "real": true,
+     "sim": 0.4561
+    },
+    {
+     "name": "Forklift_Checklist",
+     "real": false,
+     "sim": 0.4314
+    },
+    {
+     "name": "Cutting_Tool",
+     "real": false,
+     "sim": 0.3344
+    },
+    {
+     "name": "Stock_On_Hand",
+     "real": false,
+     "sim": 0.3266
+    },
+    {
+     "name": "Scrap_Ticket",
+     "real": false,
+     "sim": 0.3237
+    },
+    {
+     "name": "Production_Count",
+     "real": false,
+     "sim": 0.3237
+    },
+    {
+     "name": "Remnant",
+     "real": false,
+     "sim": 0.2978
+    },
+    {
+     "name": "Vendor_Contact",
+     "real": false,
+     "sim": 0.2924
+    },
+    {
+     "name": "Spare_Part",
+     "real": false,
+     "sim": 0.2884
+    }
+   ],
+   "rank": {
+    "Equipment": 2
+   },
+   "chosen": [
+    "Equipment"
+   ],
+   "calls": 5
+  },
+  {
+   "id": "Q24",
+   "ask": "What gear belongs to the saw?",
+   "tables": [
+    "Equipment"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Equipment",
+     "real": true,
+     "sim": 0.4266
+    },
+    {
+     "name": "Remnant",
+     "real": false,
+     "sim": 0.3685
+    },
+    {
+     "name": "Cutting_Tool",
+     "real": false,
+     "sim": 0.3587
+    },
+    {
+     "name": "Tool_Life",
+     "real": false,
+     "sim": 0.3558
+    },
+    {
+     "name": "Spare_Part",
+     "real": false,
+     "sim": 0.3532
+    },
+    {
+     "name": "Production_Count",
+     "real": false,
+     "sim": 0.3285
+    },
+    {
+     "name": "Bill_Of_Material",
+     "real": false,
+     "sim": 0.3208
+    },
+    {
+     "name": "Material",
+     "real": true,
+     "sim": 0.3039
+    },
+    {
+     "name": "Work_Center",
+     "real": true,
+     "sim": 0.2884
+    },
+    {
+     "name": "Scrap_Ticket",
+     "real": false,
+     "sim": 0.2811
+    }
+   ],
+   "rank": {
+    "Equipment": 1
+   },
+   "chosen": [
+    "Work_Center",
+    "Equipment"
+   ],
+   "calls": 14
+  },
+  {
+   "id": "Q25",
+   "ask": "Which rack is the 4140 bar on?",
+   "tables": [
+    "Material"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Material",
+     "real": true,
+     "sim": 0.4404
+    },
+    {
+     "name": "Stock_Location",
+     "real": false,
+     "sim": 0.4074
+    },
+    {
+     "name": "Bill_Of_Material",
+     "real": false,
+     "sim": 0.3657
+    },
+    {
+     "name": "GL_Account",
+     "real": false,
+     "sim": 0.2684
+    },
+    {
+     "name": "Stock_On_Hand",
+     "real": false,
+     "sim": 0.2452
+    },
+    {
+     "name": "Material_Issue",
+     "real": false,
+     "sim": 0.2439
+    },
+    {
+     "name": "Equipment",
+     "real": true,
+     "sim": 0.2424
+    },
+    {
+     "name": "Fixture",
+     "real": false,
+     "sim": 0.1912
+    },
+    {
+     "name": "Spare_Part",
+     "real": false,
+     "sim": 0.1865
+    },
+    {
+     "name": "Work_Center",
+     "real": true,
+     "sim": 0.1827
+    }
+   ],
+   "rank": {
+    "Material": 1
+   },
+   "chosen": [
+    "Material"
+   ],
+   "calls": 9
+  },
+  {
+   "id": "Q26",
+   "ask": "What's the part number for the socket floater?",
+   "tables": [
+    "Material"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Fixture",
+     "real": false,
+     "sim": 0.3213
+    },
+    {
+     "name": "Material",
+     "real": true,
+     "sim": 0.2632
+    },
+    {
+     "name": "Engineering_Change",
+     "real": false,
+     "sim": 0.213
+    },
+    {
+     "name": "Job",
+     "real": true,
+     "sim": 0.2043
+    },
+    {
+     "name": "Spare_Part",
+     "real": false,
+     "sim": 0.1828
+    },
+    {
+     "name": "Equipment",
+     "real": true,
+     "sim": 0.1741
+    },
+    {
+     "name": "Customer",
+     "real": true,
+     "sim": 0.1691
+    },
+    {
+     "name": "Shipment",
+     "real": false,
+     "sim": 0.1614
+    },
+    {
+     "name": "Gage",
+     "real": false,
+     "sim": 0.1575
+    },
+    {
+     "name": "Setup_Sheet",
+     "real": false,
+     "sim": 0.157
+    }
+   ],
+   "rank": {
+    "Material": 2
+   },
+   "chosen": [
+    "Material"
+   ],
+   "calls": 1
+  },
+  {
+   "id": "Q27",
+   "ask": "Whose part is BL-BLANK-100?",
+   "tables": [
+    "Material"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Material",
+     "real": true,
+     "sim": 0.4052
+    },
+    {
+     "name": "Bill_Of_Material",
+     "real": false,
+     "sim": 0.2862
+    },
+    {
+     "name": "GL_Account",
+     "real": false,
+     "sim": 0.2588
+    },
+    {
+     "name": "Spare_Part",
+     "real": false,
+     "sim": 0.2332
+    },
+    {
+     "name": "Fixture",
+     "real": false,
+     "sim": 0.228
+    },
+    {
+     "name": "Drawing",
+     "real": false,
+     "sim": 0.2257
+    },
+    {
+     "name": "Vendor",
+     "real": true,
+     "sim": 0.2254
+    },
+    {
+     "name": "Nonconformance",
+     "real": false,
+     "sim": 0.2234
+    },
+    {
+     "name": "Material_Lot",
+     "real": false,
+     "sim": 0.219
+    },
+    {
+     "name": "Equipment",
+     "real": true,
+     "sim": 0.2154
+    }
+   ],
+   "rank": {
+    "Material": 1
+   },
+   "chosen": [
+    "Material"
+   ],
+   "calls": 2
+  },
+  {
+   "id": "Q28",
+   "ask": "Is TI-BAR-1 raw stock or something we make?",
+   "tables": [
+    "Material"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Material",
+     "real": true,
+     "sim": 0.4453
+    },
+    {
+     "name": "Bill_Of_Material",
+     "real": false,
+     "sim": 0.4156
+    },
+    {
+     "name": "Material_Lot",
+     "real": false,
+     "sim": 0.3572
+    },
+    {
+     "name": "Material_Issue",
+     "real": false,
+     "sim": 0.3515
+    },
+    {
+     "name": "Stock_On_Hand",
+     "real": false,
+     "sim": 0.333
+    },
+    {
+     "name": "Vendor_Price_List",
+     "real": false,
+     "sim": 0.2752
+    },
+    {
+     "name": "Remnant",
+     "real": false,
+     "sim": 0.23
+    },
+    {
+     "name": "Vendor",
+     "real": true,
+     "sim": 0.2224
+    },
+    {
+     "name": "Stock_Transaction",
+     "real": false,
+     "sim": 0.2132
+    },
+    {
+     "name": "Mill_Cert",
+     "real": false,
+     "sim": 0.2102
+    }
+   ],
+   "rank": {
+    "Material": 1
+   },
+   "chosen": [
+    "Material"
+   ],
+   "calls": 3
+  },
+  {
+   "id": "Q29",
+   "ask": "What was Toro's PO number on order 51007?",
+   "tables": [
+    "Sales_Order"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Sales_Order",
+     "real": true,
+     "sim": 0.381
+    },
+    {
+     "name": "Purchase_Order_Line",
+     "real": false,
+     "sim": 0.3618
+    },
+    {
+     "name": "Purchase_Order",
+     "real": true,
+     "sim": 0.302
+    },
+    {
+     "name": "Receiving",
+     "real": false,
+     "sim": 0.2916
+    },
+    {
+     "name": "Shipment",
+     "real": false,
+     "sim": 0.2611
+    },
+    {
+     "name": "Customer_Deviation",
+     "real": false,
+     "sim": 0.2604
+    },
+    {
+     "name": "Sales_Order_Line",
+     "real": false,
+     "sim": 0.2471
+    },
+    {
+     "name": "Carrier",
+     "real": false,
+     "sim": 0.2408
+    },
+    {
+     "name": "Drawing",
+     "real": false,
+     "sim": 0.2363
+    },
+    {
+     "name": "Stock_Transaction",
+     "real": false,
+     "sim": 0.2293
+    }
+   ],
+   "rank": {
+    "Sales_Order": 1
+   },
+   "chosen": [
+    "Sales_Order"
+   ],
+   "calls": 1
+  },
+  {
+   "id": "Q30",
+   "ask": "When did order 51036 come in?",
+   "tables": [
+    "Sales_Order"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Purchase_Order",
+     "real": true,
+     "sim": 0.3332
+    },
+    {
+     "name": "Purchase_Requisition",
+     "real": false,
+     "sim": 0.2947
+    },
+    {
+     "name": "Customer_Deviation",
+     "real": false,
+     "sim": 0.2874
+    },
+    {
+     "name": "Purchase_Order_Line",
+     "real": false,
+     "sim": 0.2578
+    },
+    {
+     "name": "Quote",
+     "real": false,
+     "sim": 0.249
+    },
+    {
+     "name": "Sales_Order",
+     "real": true,
+     "sim": 0.2487
+    },
+    {
+     "name": "Sales_Order_Line",
+     "real": false,
+     "sim": 0.2381
+    },
+    {
+     "name": "Blanket_Release",
+     "real": false,
+     "sim": 0.2155
+    },
+    {
+     "name": "Customer_Forecast",
+     "real": false,
+     "sim": 0.2089
+    },
+    {
+     "name": "Shipment",
+     "real": false,
+     "sim": 0.2075
+    }
+   ],
+   "rank": {
+    "Sales_Order": 6
+   },
+   "chosen": [
+    "Purchase_Order"
+   ],
+   "calls": 2
+  },
+  {
+   "id": "Q31",
+   "ask": "Is order 51012 closed out?",
+   "tables": [
+    "Sales_Order"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Sales_Order",
+     "real": true,
+     "sim": 0.3952
+    },
+    {
+     "name": "Purchase_Order",
+     "real": true,
+     "sim": 0.3279
+    },
+    {
+     "name": "Holiday_Calendar",
+     "real": false,
+     "sim": 0.3169
+    },
+    {
+     "name": "Customer_Deviation",
+     "real": false,
+     "sim": 0.2785
+    },
+    {
+     "name": "Purchase_Requisition",
+     "real": false,
+     "sim": 0.2735
+    },
+    {
+     "name": "Approved_Supplier",
+     "real": false,
+     "sim": 0.2588
+    },
+    {
+     "name": "Blanket_Release",
+     "real": false,
+     "sim": 0.255
+    },
+    {
+     "name": "Job",
+     "real": true,
+     "sim": 0.2404
+    },
+    {
+     "name": "Customer_Complaint",
+     "real": false,
+     "sim": 0.2326
+    },
+    {
+     "name": "Purchase_Order_Line",
+     "real": false,
+     "sim": 0.2278
+    }
+   ],
+   "rank": {
+    "Sales_Order": 1
+   },
+   "chosen": [
+    "Sales_Order"
+   ],
+   "calls": 2
+  },
+  {
+   "id": "Q32",
+   "ask": "Which order carries PO number B-22817?",
+   "tables": [
+    "Sales_Order"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Sales_Order",
+     "real": true,
+     "sim": 0.4569
+    },
+    {
+     "name": "Purchase_Order_Line",
+     "real": false,
+     "sim": 0.4425
+    },
+    {
+     "name": "Purchase_Order",
+     "real": true,
+     "sim": 0.3212
+    },
+    {
+     "name": "Stock_Transaction",
+     "real": false,
+     "sim": 0.3012
+    },
+    {
+     "name": "Carrier",
+     "real": false,
+     "sim": 0.2926
+    },
+    {
+     "name": "Drawing",
+     "real": false,
+     "sim": 0.2909
+    },
+    {
+     "name": "Receiving",
+     "real": false,
+     "sim": 0.2827
+    },
+    {
+     "name": "Sales_Order_Line",
+     "real": false,
+     "sim": 0.2648
+    },
+    {
+     "name": "Payable",
+     "real": false,
+     "sim": 0.2496
+    },
+    {
+     "name": "Job",
+     "real": true,
+     "sim": 0.2337
+    }
+   ],
+   "rank": {
+    "Sales_Order": 1
+   },
+   "chosen": [
+    "Sales_Order"
+   ],
+   "calls": 3
+  },
+  {
+   "id": "Q33",
+   "ask": "Where is 3260357 sitting right now?",
+   "tables": [
+    "Job_Operation"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Shift_Schedule",
+     "real": false,
+     "sim": 0.3067
+    },
+    {
+     "name": "Work_Center",
+     "real": true,
+     "sim": 0.3033
+    },
+    {
+     "name": "Shipment",
+     "real": false,
+     "sim": 0.2469
+    },
+    {
+     "name": "Schedule_Slot",
+     "real": false,
+     "sim": 0.2435
+    },
+    {
+     "name": "Stock_Location",
+     "real": false,
+     "sim": 0.2428
+    },
+    {
+     "name": "Job_Posting",
+     "real": false,
+     "sim": 0.2254
+    },
+    {
+     "name": "Customer_RFQ",
+     "real": false,
+     "sim": 0.2227
+    },
+    {
+     "name": "Time_Punch",
+     "real": true,
+     "sim": 0.2198
+    },
+    {
+     "name": "Dock_Appointment",
+     "real": false,
+     "sim": 0.2161
+    },
+    {
+     "name": "Job_Operation",
+     "real": true,
+     "sim": 0.2137
+    }
+   ],
+   "rank": {
+    "Job_Operation": 10
+   },
+   "chosen": [
+    "Job_Operation"
+   ],
+   "calls": 7
+  },
+  {
+   "id": "Q34",
+   "ask": "What steps are left on 4471?",
+   "tables": [
+    "Job_Operation"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Job_Operation",
+     "real": true,
+     "sim": 0.4212
+    },
+    {
+     "name": "Routing",
+     "real": false,
+     "sim": 0.3985
+    },
+    {
+     "name": "Setup_Sheet",
+     "real": false,
+     "sim": 0.3645
+    },
+    {
+     "name": "Engineering_Change",
+     "real": false,
+     "sim": 0.3323
+    },
+    {
+     "name": "Shipment",
+     "real": false,
+     "sim": 0.295
+    },
+    {
+     "name": "Job",
+     "real": true,
+     "sim": 0.2803
+    },
+    {
+     "name": "Scrap_Ticket",
+     "real": false,
+     "sim": 0.2737
+    },
+    {
+     "name": "First_Article",
+     "real": false,
+     "sim": 0.2708
+    },
+    {
+     "name": "Routing_Step",
+     "real": false,
+     "sim": 0.2684
+    },
+    {
+     "name": "Cert_Of_Conformance",
+     "real": false,
+     "sim": 0.2672
+    }
+   ],
+   "rank": {
+    "Job_Operation": 1
+   },
+   "chosen": [
+    "Job_Operation"
+   ],
+   "calls": 2
+  },
+  {
+   "id": "Q35",
+   "ask": "How many hours did we figure for the CNC 3 step on 3260455?",
+   "tables": [
+    "Job_Operation"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "NC_Program",
+     "real": false,
+     "sim": 0.4325
+    },
+    {
+     "name": "Routing_Step",
+     "real": false,
+     "sim": 0.4163
+    },
+    {
+     "name": "Job_Operation",
+     "real": true,
+     "sim": 0.3971
+    },
+    {
+     "name": "Overtime_Approval",
+     "real": false,
+     "sim": 0.3533
+    },
+    {
+     "name": "Work_Center",
+     "real": true,
+     "sim": 0.3354
+    },
+    {
+     "name": "Routing",
+     "real": false,
+     "sim": 0.3323
+    },
+    {
+     "name": "Setup_Sheet",
+     "real": false,
+     "sim": 0.3303
+    },
+    {
+     "name": "Shift_Schedule",
+     "real": false,
+     "sim": 0.3268
+    },
+    {
+     "name": "Engineering_Change",
+     "real": false,
+     "sim": 0.3129
+    },
+    {
+     "name": "Machine_Downtime",
+     "real": false,
+     "sim": 0.3003
+    }
+   ],
+   "rank": {
+    "Job_Operation": 3
+   },
+   "chosen": [
+    "Job_Operation"
+   ],
+   "calls": 2
+  },
+  {
+   "id": "Q36",
+   "ask": "Has 3260356 cleared INSPECT-2?",
+   "tables": [
+    "Job_Operation"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "First_Article",
+     "real": false,
+     "sim": 0.3266
+    },
+    {
+     "name": "Engineering_Change",
+     "real": false,
+     "sim": 0.2806
+    },
+    {
+     "name": "Inspection_Report",
+     "real": false,
+     "sim": 0.2699
+    },
+    {
+     "name": "Audit",
+     "real": false,
+     "sim": 0.2653
+    },
+    {
+     "name": "Forklift_Checklist",
+     "real": false,
+     "sim": 0.2364
+    },
+    {
+     "name": "Fixed_Asset",
+     "real": false,
+     "sim": 0.2208
+    },
+    {
+     "name": "Approved_Supplier",
+     "real": false,
+     "sim": 0.2197
+    },
+    {
+     "name": "Material_Issue",
+     "real": false,
+     "sim": 0.2193
+    },
+    {
+     "name": "Work_Center",
+     "real": true,
+     "sim": 0.2162
+    },
+    {
+     "name": "Scrap_Ticket",
+     "real": false,
+     "sim": 0.2135
+    }
+   ],
+   "rank": {
+    "Job_Operation": 16
+   },
+   "chosen": [
+    "Inspection_Report"
+   ],
+   "calls": 5
+  },
+  {
+   "id": "Q37",
+   "ask": "Who was clocked in at CNC 5 on November 3?",
+   "tables": [
+    "Time_Punch"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Time_Punch",
+     "real": true,
+     "sim": 0.4408
+    },
+    {
+     "name": "Shift_Schedule",
+     "real": false,
+     "sim": 0.3689
+    },
+    {
+     "name": "NC_Program",
+     "real": false,
+     "sim": 0.3194
+    },
+    {
+     "name": "Attendance_Point",
+     "real": false,
+     "sim": 0.3138
+    },
+    {
+     "name": "Overtime_Approval",
+     "real": false,
+     "sim": 0.2861
+    },
+    {
+     "name": "Work_Center",
+     "real": true,
+     "sim": 0.2757
+    },
+    {
+     "name": "Injury_Report",
+     "real": false,
+     "sim": 0.26
+    },
+    {
+     "name": "Schedule_Slot",
+     "real": false,
+     "sim": 0.242
+    },
+    {
+     "name": "Tool_Checkout",
+     "real": false,
+     "sim": 0.2359
+    },
+    {
+     "name": "Pay_Rate_History",
+     "real": false,
+     "sim": 0.2225
+    }
+   ],
+   "rank": {
+    "Time_Punch": 1
+   },
+   "chosen": [
+    "Time_Punch"
+   ],
+   "calls": 2
+  },
+  {
+   "id": "Q38",
+   "ask": "Which machine was REYT clocked in on last Tuesday?",
+   "tables": [
+    "Time_Punch"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Time_Punch",
+     "real": true,
+     "sim": 0.5516
+    },
+    {
+     "name": "Shift_Schedule",
+     "real": false,
+     "sim": 0.4437
+    },
+    {
+     "name": "Work_Center",
+     "real": true,
+     "sim": 0.3045
+    },
+    {
+     "name": "Schedule_Slot",
+     "real": false,
+     "sim": 0.3033
+    },
+    {
+     "name": "Shipment",
+     "real": false,
+     "sim": 0.3007
+    },
+    {
+     "name": "Overtime_Approval",
+     "real": false,
+     "sim": 0.2856
+    },
+    {
+     "name": "Dock_Appointment",
+     "real": false,
+     "sim": 0.284
+    },
+    {
+     "name": "PM_Schedule",
+     "real": false,
+     "sim": 0.2694
+    },
+    {
+     "name": "Injury_Report",
+     "real": false,
+     "sim": 0.2665
+    },
+    {
+     "name": "Machine_Downtime",
+     "real": false,
+     "sim": 0.2597
+    }
+   ],
+   "rank": {
+    "Time_Punch": 1
+   },
+   "chosen": [
+    "Time_Punch"
+   ],
+   "calls": 5
+  },
+  {
+   "id": "Q39",
+   "ask": "Is anybody still clocked in from yesterday?",
+   "tables": [
+    "Time_Punch"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Time_Punch",
+     "real": true,
+     "sim": 0.3818
+    },
+    {
+     "name": "Shift_Schedule",
+     "real": false,
+     "sim": 0.2893
+    },
+    {
+     "name": "Attendance_Point",
+     "real": false,
+     "sim": 0.2874
+    },
+    {
+     "name": "Overtime_Approval",
+     "real": false,
+     "sim": 0.2444
+    },
+    {
+     "name": "Lockout_Tag",
+     "real": false,
+     "sim": 0.2267
+    },
+    {
+     "name": "Time_Off_Request",
+     "real": false,
+     "sim": 0.2018
+    },
+    {
+     "name": "Job_Posting",
+     "real": false,
+     "sim": 0.1866
+    },
+    {
+     "name": "Holiday_Calendar",
+     "real": false,
+     "sim": 0.1781
+    },
+    {
+     "name": "Dock_Appointment",
+     "real": false,
+     "sim": 0.1664
+    },
+    {
+     "name": "Pay_Rate_History",
+     "real": false,
+     "sim": 0.1601
+    }
+   ],
+   "rank": {
+    "Time_Punch": 1
+   },
+   "chosen": [
+    "Time_Punch"
+   ],
+   "calls": 3
+  },
+  {
+   "id": "Q40",
+   "ask": "Who put time on 3260357?",
+   "tables": [
+    "Time_Punch"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Time_Punch",
+     "real": true,
+     "sim": 0.4956
+    },
+    {
+     "name": "Shift_Schedule",
+     "real": false,
+     "sim": 0.4133
+    },
+    {
+     "name": "Shipment",
+     "real": false,
+     "sim": 0.3431
+    },
+    {
+     "name": "Overtime_Approval",
+     "real": false,
+     "sim": 0.3368
+    },
+    {
+     "name": "Machine_Downtime",
+     "real": false,
+     "sim": 0.3284
+    },
+    {
+     "name": "Stock_Transaction",
+     "real": false,
+     "sim": 0.3108
+    },
+    {
+     "name": "Attendance_Point",
+     "real": false,
+     "sim": 0.307
+    },
+    {
+     "name": "Shift",
+     "real": false,
+     "sim": 0.2908
+    },
+    {
+     "name": "Engineering_Change",
+     "real": false,
+     "sim": 0.2884
+    },
+    {
+     "name": "Time_Off_Request",
+     "real": false,
+     "sim": 0.2846
+    }
+   ],
+   "rank": {
+    "Time_Punch": 1
+   },
+   "chosen": [
+    "Time_Punch"
+   ],
+   "calls": 4
+  },
+  {
+   "id": "Q41",
+   "ask": "What did the replacement pin gage set cost us?",
+   "tables": [
+    "Purchase_Order"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Gage",
+     "real": false,
+     "sim": 0.3568
+    },
+    {
+     "name": "Equipment",
+     "real": true,
+     "sim": 0.3021
+    },
+    {
+     "name": "Vendor_Quote",
+     "real": false,
+     "sim": 0.2982
+    },
+    {
+     "name": "Quote",
+     "real": false,
+     "sim": 0.296
+    },
+    {
+     "name": "Tool_Regrind",
+     "real": false,
+     "sim": 0.2735
+    },
+    {
+     "name": "Quote_Line",
+     "real": false,
+     "sim": 0.2586
+    },
+    {
+     "name": "Purchase_Order",
+     "real": true,
+     "sim": 0.2557
+    },
+    {
+     "name": "Spare_Part",
+     "real": false,
+     "sim": 0.2358
+    },
+    {
+     "name": "Gage_Calibration",
+     "real": false,
+     "sim": 0.2347
+    },
+    {
+     "name": "Purchase_Order_Line",
+     "real": false,
+     "sim": 0.2313
+    }
+   ],
+   "rank": {
+    "Purchase_Order": 7
+   },
+   "chosen": [
+    "Purchase_Order"
+   ],
+   "calls": 8
+  },
+  {
+   "id": "Q42",
+   "ask": "Which of our orders to suppliers are still open?",
+   "tables": [
+    "Purchase_Order"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Purchase_Order",
+     "real": true,
+     "sim": 0.5091
+    },
+    {
+     "name": "Vendor",
+     "real": true,
+     "sim": 0.4684
+    },
+    {
+     "name": "Shop_Supply",
+     "real": false,
+     "sim": 0.4424
+    },
+    {
+     "name": "Vendor_Scorecard",
+     "real": false,
+     "sim": 0.4057
+    },
+    {
+     "name": "Approved_Supplier",
+     "real": false,
+     "sim": 0.4029
+    },
+    {
+     "name": "Purchase_Order_Line",
+     "real": false,
+     "sim": 0.4028
+    },
+    {
+     "name": "Sales_Order",
+     "real": true,
+     "sim": 0.3883
+    },
+    {
+     "name": "Customer_Forecast",
+     "real": false,
+     "sim": 0.3345
+    },
+    {
+     "name": "Vendor_Payment",
+     "real": false,
+     "sim": 0.3201
+    },
+    {
+     "name": "Vendor_Quote",
+     "real": false,
+     "sim": 0.3126
+    }
+   ],
+   "rank": {
+    "Purchase_Order": 1
+   },
+   "chosen": [
+    "Purchase_Order"
+   ],
+   "calls": 5
+  },
+  {
+   "id": "Q43",
+   "ask": "When did we order the titanium bar?",
+   "tables": [
+    "Purchase_Order"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Material_Issue",
+     "real": false,
+     "sim": 0.2859
+    },
+    {
+     "name": "Purchase_Order",
+     "real": true,
+     "sim": 0.2788
+    },
+    {
+     "name": "Bill_Of_Material",
+     "real": false,
+     "sim": 0.2595
+    },
+    {
+     "name": "Material",
+     "real": true,
+     "sim": 0.2547
+    },
+    {
+     "name": "Remnant",
+     "real": false,
+     "sim": 0.2263
+    },
+    {
+     "name": "Sales_Order_Line",
+     "real": false,
+     "sim": 0.214
+    },
+    {
+     "name": "Purchase_Requisition",
+     "real": false,
+     "sim": 0.214
+    },
+    {
+     "name": "Stock_On_Hand",
+     "real": false,
+     "sim": 0.2108
+    },
+    {
+     "name": "Purchase_Order_Line",
+     "real": false,
+     "sim": 0.2106
+    },
+    {
+     "name": "Quote",
+     "real": false,
+     "sim": 0.2037
+    }
+   ],
+   "rank": {
+    "Purchase_Order": 2
+   },
+   "chosen": [
+    "Material",
+    "Purchase_Order_Line",
+    "Purchase_Order"
+   ],
+   "calls": 13
+  },
+  {
+   "id": "Q44",
+   "ask": "Did the gage pins we ordered from HILL come in?",
+   "tables": [
+    "Purchase_Order"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Equipment",
+     "real": true,
+     "sim": 0.2901
+    },
+    {
+     "name": "Gage",
+     "real": false,
+     "sim": 0.2855
+    },
+    {
+     "name": "Purchase_Order",
+     "real": true,
+     "sim": 0.2476
+    },
+    {
+     "name": "Customer_Complaint",
+     "real": false,
+     "sim": 0.2374
+    },
+    {
+     "name": "Gage_Calibration",
+     "real": false,
+     "sim": 0.2304
+    },
+    {
+     "name": "Material_Issue",
+     "real": false,
+     "sim": 0.2227
+    },
+    {
+     "name": "Purchase_Order_Line",
+     "real": false,
+     "sim": 0.2126
+    },
+    {
+     "name": "Vendor",
+     "real": true,
+     "sim": 0.2114
+    },
+    {
+     "name": "Remnant",
+     "real": false,
+     "sim": 0.2114
+    },
+    {
+     "name": "Quote",
+     "real": false,
+     "sim": 0.2113
+    }
+   ],
+   "rank": {
+    "Purchase_Order": 3
+   },
+   "chosen": [
+    "Vendor",
+    "Purchase_Order"
+   ],
+   "calls": 4
+  },
+  {
+   "id": "Q45",
+   "ask": "Is the CNC 2 warm-up ticket still open?",
+   "tables": [
+    "Maintenance"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Job_Posting",
+     "real": false,
+     "sim": 0.2957
+    },
+    {
+     "name": "Maintenance",
+     "real": true,
+     "sim": 0.2509
+    },
+    {
+     "name": "Holiday_Calendar",
+     "real": false,
+     "sim": 0.2477
+    },
+    {
+     "name": "Material_Review",
+     "real": false,
+     "sim": 0.2442
+    },
+    {
+     "name": "NC_Program",
+     "real": false,
+     "sim": 0.23
+    },
+    {
+     "name": "Time_Off_Request",
+     "real": false,
+     "sim": 0.2242
+    },
+    {
+     "name": "Overtime_Approval",
+     "real": false,
+     "sim": 0.2221
+    },
+    {
+     "name": "Blanket_Release",
+     "real": false,
+     "sim": 0.2183
+    },
+    {
+     "name": "Customer_RFQ",
+     "real": false,
+     "sim": 0.2171
+    },
+    {
+     "name": "Temp_Assignment",
+     "real": false,
+     "sim": 0.2163
+    }
+   ],
+   "rank": {
+    "Maintenance": 2
+   },
+   "chosen": [
+    "Maintenance"
+   ],
+   "calls": 7
+  },
+  {
+   "id": "Q46",
+   "ask": "What repair tickets are open?",
+   "tables": [
+    "Maintenance"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Maintenance",
+     "real": true,
+     "sim": 0.56
+    },
+    {
+     "name": "Spare_Part",
+     "real": false,
+     "sim": 0.3103
+    },
+    {
+     "name": "Scrap_Ticket",
+     "real": false,
+     "sim": 0.2852
+    },
+    {
+     "name": "Injury_Report",
+     "real": false,
+     "sim": 0.266
+    },
+    {
+     "name": "PM_Schedule",
+     "real": false,
+     "sim": 0.2561
+    },
+    {
+     "name": "Operator_Certification",
+     "real": false,
+     "sim": 0.2412
+    },
+    {
+     "name": "Forklift_Checklist",
+     "real": false,
+     "sim": 0.2351
+    },
+    {
+     "name": "Overtime_Approval",
+     "real": false,
+     "sim": 0.2321
+    },
+    {
+     "name": "Receiving",
+     "real": false,
+     "sim": 0.2314
+    },
+    {
+     "name": "Job_Posting",
+     "real": false,
+     "sim": 0.2284
+    }
+   ],
+   "rank": {
+    "Maintenance": 1
+   },
+   "chosen": [
+    "Maintenance"
+   ],
+   "calls": 4
+  },
+  {
+   "id": "Q47",
+   "ask": "When was the Hyster's annual inspection written up?",
+   "tables": [
+    "Maintenance"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Inspection_Report",
+     "real": false,
+     "sim": 0.3338
+    },
+    {
+     "name": "First_Article",
+     "real": false,
+     "sim": 0.3301
+    },
+    {
+     "name": "Forklift_Checklist",
+     "real": false,
+     "sim": 0.3132
+    },
+    {
+     "name": "PM_Schedule",
+     "real": false,
+     "sim": 0.2763
+    },
+    {
+     "name": "Maintenance",
+     "real": true,
+     "sim": 0.2755
+    },
+    {
+     "name": "Nonconformance",
+     "real": false,
+     "sim": 0.2738
+    },
+    {
+     "name": "Gage_Calibration",
+     "real": false,
+     "sim": 0.2729
+    },
+    {
+     "name": "Customer_Complaint",
+     "real": false,
+     "sim": 0.2647
+    },
+    {
+     "name": "Approved_Supplier",
+     "real": false,
+     "sim": 0.2606
+    },
+    {
+     "name": "Engineering_Change",
+     "real": false,
+     "sim": 0.2567
+    }
+   ],
+   "rank": {
+    "Maintenance": 5
+   },
+   "chosen": [
+    "Maintenance"
+   ],
+   "calls": 20
+  },
+  {
+   "id": "Q48",
+   "ask": "Has anything been logged against CNC 2 for repairs?",
+   "tables": [
+    "Maintenance"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Nonconformance",
+     "real": false,
+     "sim": 0.3418
+    },
+    {
+     "name": "NC_Program",
+     "real": false,
+     "sim": 0.3047
+    },
+    {
+     "name": "Maintenance",
+     "real": true,
+     "sim": 0.3044
+    },
+    {
+     "name": "Customer_Complaint",
+     "real": false,
+     "sim": 0.285
+    },
+    {
+     "name": "Work_Center",
+     "real": true,
+     "sim": 0.2726
+    },
+    {
+     "name": "Injury_Report",
+     "real": false,
+     "sim": 0.269
+    },
+    {
+     "name": "PM_Schedule",
+     "real": false,
+     "sim": 0.2483
+    },
+    {
+     "name": "Scrap_Ticket",
+     "real": false,
+     "sim": 0.2469
+    },
+    {
+     "name": "Engineering_Change",
+     "real": false,
+     "sim": 0.2376
+    },
+    {
+     "name": "Machine_Downtime",
+     "real": false,
+     "sim": 0.228
+    }
+   ],
+   "rank": {
+    "Maintenance": 3
+   },
+   "chosen": [
+    "Maintenance"
+   ],
+   "calls": 5
+  },
+  {
+   "id": "Q49",
+   "ask": "What are we running for Brightline right now, and when is it due?",
+   "tables": [
+    "Job",
+    "Customer"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "PM_Schedule",
+     "real": false,
+     "sim": 0.3338
+    },
+    {
+     "name": "Schedule_Slot",
+     "real": false,
+     "sim": 0.2612
+    },
+    {
+     "name": "Budget",
+     "real": false,
+     "sim": 0.245
+    },
+    {
+     "name": "Receivable",
+     "real": false,
+     "sim": 0.2214
+    },
+    {
+     "name": "Customer_Forecast",
+     "real": false,
+     "sim": 0.2143
+    },
+    {
+     "name": "Injury_Report",
+     "real": false,
+     "sim": 0.2055
+    },
+    {
+     "name": "Shift_Schedule",
+     "real": false,
+     "sim": 0.2054
+    },
+    {
+     "name": "Gage_Calibration",
+     "real": false,
+     "sim": 0.1927
+    },
+    {
+     "name": "Tool_Regrind",
+     "real": false,
+     "sim": 0.1865
+    },
+    {
+     "name": "Engineering_Change",
+     "real": false,
+     "sim": 0.1824
+    }
+   ],
+   "rank": {
+    "Job": 28,
+    "Customer": 69
+   },
+   "chosen": [
+    "Schedule_Slot"
+   ],
+   "calls": 9
+  },
+  {
+   "id": "Q50",
+   "ask": "What time did Marisol clock out on the 4th?",
+   "tables": [
+    "Time_Punch",
+    "Employee"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Time_Punch",
+     "real": true,
+     "sim": 0.3743
+    },
+    {
+     "name": "Attendance_Point",
+     "real": false,
+     "sim": 0.3436
+    },
+    {
+     "name": "Shift_Schedule",
+     "real": false,
+     "sim": 0.2829
+    },
+    {
+     "name": "Injury_Report",
+     "real": false,
+     "sim": 0.2529
+    },
+    {
+     "name": "Shift",
+     "real": false,
+     "sim": 0.2253
+    },
+    {
+     "name": "Time_Off_Request",
+     "real": false,
+     "sim": 0.2174
+    },
+    {
+     "name": "Overtime_Approval",
+     "real": false,
+     "sim": 0.2026
+    },
+    {
+     "name": "Machine_Downtime",
+     "real": false,
+     "sim": 0.1981
+    },
+    {
+     "name": "Pay_Rate_History",
+     "real": false,
+     "sim": 0.1844
+    },
+    {
+     "name": "Holiday_Calendar",
+     "real": false,
+     "sim": 0.1798
+    }
+   ],
+   "rank": {
+    "Time_Punch": 1,
+    "Employee": 21
+   },
+   "chosen": [
+    "Time_Punch"
+   ],
+   "calls": 1
+  },
+  {
+   "id": "Q51",
+   "ask": "Was Lucas on the clock on November 3?",
+   "tables": [
+    "Time_Punch",
+    "Employee"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Time_Punch",
+     "real": true,
+     "sim": 0.2719
+    },
+    {
+     "name": "Shift_Schedule",
+     "real": false,
+     "sim": 0.2547
+    },
+    {
+     "name": "Holiday_Calendar",
+     "real": false,
+     "sim": 0.2392
+    },
+    {
+     "name": "Attendance_Point",
+     "real": false,
+     "sim": 0.2151
+    },
+    {
+     "name": "Overtime_Approval",
+     "real": false,
+     "sim": 0.2045
+    },
+    {
+     "name": "Injury_Report",
+     "real": false,
+     "sim": 0.1717
+    },
+    {
+     "name": "Time_Off_Request",
+     "real": false,
+     "sim": 0.1706
+    },
+    {
+     "name": "Shift",
+     "real": false,
+     "sim": 0.1553
+    },
+    {
+     "name": "Pay_Rate_History",
+     "real": false,
+     "sim": 0.1514
+    },
+    {
+     "name": "Machine_Downtime",
+     "real": false,
+     "sim": 0.1448
+    }
+   ],
+   "rank": {
+    "Time_Punch": 1,
+    "Employee": 63
+   },
+   "chosen": [
+    "Time_Punch"
+   ],
+   "calls": 4
+  },
+  {
+   "id": "Q52",
+   "ask": "What is the part on 3260401, in plain words?",
+   "tables": [
+    "Job",
+    "Material"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Material",
+     "real": true,
+     "sim": 0.4261
+    },
+    {
+     "name": "Engineering_Change",
+     "real": false,
+     "sim": 0.3711
+    },
+    {
+     "name": "Fixture",
+     "real": false,
+     "sim": 0.3673
+    },
+    {
+     "name": "Drawing",
+     "real": false,
+     "sim": 0.3516
+    },
+    {
+     "name": "First_Article",
+     "real": false,
+     "sim": 0.3294
+    },
+    {
+     "name": "Routing",
+     "real": false,
+     "sim": 0.3197
+    },
+    {
+     "name": "Job",
+     "real": true,
+     "sim": 0.3176
+    },
+    {
+     "name": "Cert_Of_Conformance",
+     "real": false,
+     "sim": 0.3146
+    },
+    {
+     "name": "Bill_Of_Material",
+     "real": false,
+     "sim": 0.3109
+    },
+    {
+     "name": "Sales_Order_Line",
+     "real": false,
+     "sim": 0.3087
+    }
+   ],
+   "rank": {
+    "Job": 7,
+    "Material": 1
+   },
+   "chosen": [
+    "Job",
+    "Material"
+   ],
+   "calls": 2
+  },
+  {
+   "id": "Q53",
+   "ask": "Which runs still have to pass through a station that is down?",
+   "tables": [
+    "Job_Operation",
+    "Work_Center"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Work_Center",
+     "real": true,
+     "sim": 0.4988
+    },
+    {
+     "name": "Schedule_Slot",
+     "real": false,
+     "sim": 0.3326
+    },
+    {
+     "name": "Routing_Step",
+     "real": false,
+     "sim": 0.2845
+    },
+    {
+     "name": "Ship_To_Address",
+     "real": false,
+     "sim": 0.2784
+    },
+    {
+     "name": "Shift",
+     "real": false,
+     "sim": 0.2662
+    },
+    {
+     "name": "Labor_Rate",
+     "real": false,
+     "sim": 0.2536
+    },
+    {
+     "name": "Shift_Schedule",
+     "real": false,
+     "sim": 0.2533
+    },
+    {
+     "name": "Shipment",
+     "real": false,
+     "sim": 0.2447
+    },
+    {
+     "name": "Carrier",
+     "real": false,
+     "sim": 0.2411
+    },
+    {
+     "name": "Dock_Appointment",
+     "real": false,
+     "sim": 0.2395
+    }
+   ],
+   "rank": {
+    "Job_Operation": 11,
+    "Work_Center": 1
+   },
+   "chosen": [
+    "Work_Center",
+    "Schedule_Slot"
+   ],
+   "calls": 4
+  },
+  {
+   "id": "Q54",
+   "ask": "Who is our open order for titanium bar with, and how long do we have to pay them?",
+   "tables": [
+    "Purchase_Order",
+    "Vendor"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Purchase_Order",
+     "real": true,
+     "sim": 0.3677
+    },
+    {
+     "name": "Vendor",
+     "real": true,
+     "sim": 0.3576
+    },
+    {
+     "name": "Purchase_Requisition",
+     "real": false,
+     "sim": 0.3324
+    },
+    {
+     "name": "Vendor_Payment",
+     "real": false,
+     "sim": 0.3124
+    },
+    {
+     "name": "Payable",
+     "real": false,
+     "sim": 0.2998
+    },
+    {
+     "name": "Quote",
+     "real": false,
+     "sim": 0.2948
+    },
+    {
+     "name": "Stock_On_Hand",
+     "real": false,
+     "sim": 0.2899
+    },
+    {
+     "name": "Material_Issue",
+     "real": false,
+     "sim": 0.2846
+    },
+    {
+     "name": "Purchase_Order_Line",
+     "real": false,
+     "sim": 0.2789
+    },
+    {
+     "name": "Vendor_Price_List",
+     "real": false,
+     "sim": 0.2763
+    }
+   ],
+   "rank": {
+    "Purchase_Order": 1,
+    "Vendor": 2
+   },
+   "chosen": [
+    "Purchase_Order",
+    "Vendor",
+    "Purchase_Order_Line"
+   ],
+   "calls": 5
+  },
+  {
+   "id": "Q55",
+   "ask": "What was the PO number from the company that 3260372 is for?",
+   "tables": [
+    "Job",
+    "Sales_Order"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Sales_Order",
+     "real": true,
+     "sim": 0.4459
+    },
+    {
+     "name": "Purchase_Order_Line",
+     "real": false,
+     "sim": 0.4248
+    },
+    {
+     "name": "Receiving",
+     "real": false,
+     "sim": 0.351
+    },
+    {
+     "name": "Purchase_Order",
+     "real": true,
+     "sim": 0.3359
+    },
+    {
+     "name": "Stock_Transaction",
+     "real": false,
+     "sim": 0.3295
+    },
+    {
+     "name": "Shipment",
+     "real": false,
+     "sim": 0.3231
+    },
+    {
+     "name": "Carrier",
+     "real": false,
+     "sim": 0.3134
+    },
+    {
+     "name": "Sales_Order_Line",
+     "real": false,
+     "sim": 0.3062
+    },
+    {
+     "name": "Customer_Deviation",
+     "real": false,
+     "sim": 0.2983
+    },
+    {
+     "name": "Customer_RFQ",
+     "real": false,
+     "sim": 0.2908
+    }
+   ],
+   "rank": {
+    "Job": 11,
+    "Sales_Order": 1
+   },
+   "chosen": [
+    "Sales_Order"
+   ],
+   "calls": 25
+  },
+  {
+   "id": "Q56",
+   "ask": "Which of the machining machines have an open repair ticket?",
+   "tables": [
+    "Work_Center",
+    "Maintenance"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Spare_Part",
+     "real": false,
+     "sim": 0.4561
+    },
+    {
+     "name": "Maintenance",
+     "real": true,
+     "sim": 0.4415
+    },
+    {
+     "name": "Tool_Regrind",
+     "real": false,
+     "sim": 0.4092
+    },
+    {
+     "name": "Tool_Life",
+     "real": false,
+     "sim": 0.3525
+    },
+    {
+     "name": "Work_Center",
+     "real": true,
+     "sim": 0.3431
+    },
+    {
+     "name": "PM_Schedule",
+     "real": false,
+     "sim": 0.3393
+    },
+    {
+     "name": "Equipment",
+     "real": true,
+     "sim": 0.3386
+    },
+    {
+     "name": "Operator_Certification",
+     "real": false,
+     "sim": 0.3342
+    },
+    {
+     "name": "Cutting_Tool",
+     "real": false,
+     "sim": 0.3302
+    },
+    {
+     "name": "Scrap_Ticket",
+     "real": false,
+     "sim": 0.3196
+    }
+   ],
+   "rank": {
+    "Work_Center": 5,
+    "Maintenance": 2
+   },
+   "chosen": [
+    "Maintenance",
+    "Work_Center"
+   ],
+   "calls": 7
+  },
+  {
+   "id": "Q57",
+   "ask": "Has the forklift at the dock had any repairs written up?",
+   "tables": [
+    "Equipment",
+    "Maintenance"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Forklift_Checklist",
+     "real": false,
+     "sim": 0.3232
+    },
+    {
+     "name": "Dock_Appointment",
+     "real": false,
+     "sim": 0.2994
+    },
+    {
+     "name": "Receiving",
+     "real": false,
+     "sim": 0.2932
+    },
+    {
+     "name": "Shipment",
+     "real": false,
+     "sim": 0.2764
+    },
+    {
+     "name": "Scrap_Ticket",
+     "real": false,
+     "sim": 0.2723
+    },
+    {
+     "name": "Equipment",
+     "real": true,
+     "sim": 0.2656
+    },
+    {
+     "name": "Operator_Certification",
+     "real": false,
+     "sim": 0.2547
+    },
+    {
+     "name": "Material_Issue",
+     "real": false,
+     "sim": 0.2502
+    },
+    {
+     "name": "Maintenance",
+     "real": true,
+     "sim": 0.2442
+    },
+    {
+     "name": "Customer_Complaint",
+     "real": false,
+     "sim": 0.2311
+    }
+   ],
+   "rank": {
+    "Equipment": 6,
+    "Maintenance": 9
+   },
+   "chosen": [
+    "Maintenance",
+    "Equipment"
+   ],
+   "calls": 5
+  },
+  {
+   "id": "Q58",
+   "ask": "Which finished parts do we make for companies in California?",
+   "tables": [
+    "Material",
+    "Customer"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Material",
+     "real": true,
+     "sim": 0.3723
+    },
+    {
+     "name": "Bill_Of_Material",
+     "real": false,
+     "sim": 0.3721
+    },
+    {
+     "name": "Spare_Part",
+     "real": false,
+     "sim": 0.3315
+    },
+    {
+     "name": "Job",
+     "real": true,
+     "sim": 0.3192
+    },
+    {
+     "name": "Scrap_Ticket",
+     "real": false,
+     "sim": 0.3005
+    },
+    {
+     "name": "Job_Cost",
+     "real": false,
+     "sim": 0.297
+    },
+    {
+     "name": "Vendor",
+     "real": true,
+     "sim": 0.2897
+    },
+    {
+     "name": "Routing",
+     "real": false,
+     "sim": 0.2753
+    },
+    {
+     "name": "Production_Count",
+     "real": false,
+     "sim": 0.2745
+    },
+    {
+     "name": "Customer",
+     "real": true,
+     "sim": 0.2734
+    }
+   ],
+   "rank": {
+    "Material": 1,
+    "Customer": 10
+   },
+   "chosen": [
+    "Material",
+    "Customer"
+   ],
+   "calls": 2
+  },
+  {
+   "id": "Q59",
+   "ask": "How long does the company on order 51036 have to pay?",
+   "tables": [
+    "Sales_Order",
+    "Customer"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Vendor_Payment",
+     "real": false,
+     "sim": 0.3731
+    },
+    {
+     "name": "Payable",
+     "real": false,
+     "sim": 0.345
+    },
+    {
+     "name": "Purchase_Order",
+     "real": true,
+     "sim": 0.3445
+    },
+    {
+     "name": "Purchase_Requisition",
+     "real": false,
+     "sim": 0.3092
+    },
+    {
+     "name": "Cash_Receipt",
+     "real": false,
+     "sim": 0.3059
+    },
+    {
+     "name": "Customer",
+     "real": true,
+     "sim": 0.2988
+    },
+    {
+     "name": "Quote",
+     "real": false,
+     "sim": 0.2982
+    },
+    {
+     "name": "Payroll_Run",
+     "real": false,
+     "sim": 0.273
+    },
+    {
+     "name": "Employee",
+     "real": true,
+     "sim": 0.2717
+    },
+    {
+     "name": "Purchase_Order_Line",
+     "real": false,
+     "sim": 0.2683
+    }
+   ],
+   "rank": {
+    "Sales_Order": 16,
+    "Customer": 6
+   },
+   "chosen": [
+    "Customer"
+   ],
+   "calls": 22
+  },
+  {
+   "id": "Q60",
+   "ask": "What steps are left on the Toro shafts?",
+   "tables": [
+    "Job",
+    "Job_Operation"
+   ],
+   "answerable": true,
+   "top10": [
+    {
+     "name": "Routing",
+     "real": false,
+     "sim": 0.4244
+    },
+    {
+     "name": "Job_Operation",
+     "real": true,
+     "sim": 0.378
+    },
+    {
+     "name": "Routing_Step",
+     "real": false,
+     "sim": 0.3421
+    },
+    {
+     "name": "Setup_Sheet",
+     "real": false,
+     "sim": 0.2955
+    },
+    {
+     "name": "Scrap_Ticket",
+     "real": false,
+     "sim": 0.2899
+    },
+    {
+     "name": "Remnant",
+     "real": false,
+     "sim": 0.2837
+    },
+    {
+     "name": "Spare_Part",
+     "real": false,
+     "sim": 0.2806
+    },
+    {
+     "name": "Shift",
+     "real": false,
+     "sim": 0.2695
+    },
+    {
+     "name": "Cutting_Tool",
+     "real": false,
+     "sim": 0.2544
+    },
+    {
+     "name": "Work_Center",
+     "real": true,
+     "sim": 0.2533
+    }
+   ],
+   "rank": {
+    "Job": 33,
+    "Job_Operation": 2
+   },
+   "chosen": [
+    "Job_Operation",
+    "Routing"
+   ],
+   "calls": 1
+  },
+  {
+   "id": "N01",
+   "ask": "Why do we want to stop quoting Aetrium below cost?",
+   "tables": [],
+   "answerable": false,
+   "top10": [
+    {
+     "name": "Vendor_Quote",
+     "real": false,
+     "sim": 0.4141
+    },
+    {
+     "name": "Quote",
+     "real": false,
+     "sim": 0.3787
+    },
+    {
+     "name": "Quote_Line",
+     "real": false,
+     "sim": 0.3033
+    },
+    {
+     "name": "Customer_RFQ",
+     "real": false,
+     "sim": 0.2593
+    },
+    {
+     "name": "Credit_Memo",
+     "real": false,
+     "sim": 0.2322
+    },
+    {
+     "name": "Invoice_Line",
+     "real": false,
+     "sim": 0.2281
+    },
+    {
+     "name": "Vendor_Price_List",
+     "real": false,
+     "sim": 0.2206
+    },
+    {
+     "name": "Labor_Rate",
+     "real": false,
+     "sim": 0.2157
+    },
+    {
+     "name": "Price_Break",
+     "real": false,
+     "sim": 0.2053
+    },
+    {
+     "name": "Payable",
+     "real": false,
+     "sim": 0.1891
+    }
+   ],
+   "rank": {},
+   "chosen": [],
+   "calls": 3
+  },
+  {
+   "id": "N02",
+   "ask": "What did Karl say about losing money on the bearing work?",
+   "tables": [],
+   "answerable": false,
+   "top10": [
+    {
+     "name": "Job_Cost",
+     "real": false,
+     "sim": 0.3677
+    },
+    {
+     "name": "Scrap_Ticket",
+     "real": false,
+     "sim": 0.34
+    },
+    {
+     "name": "Spare_Part",
+     "real": false,
+     "sim": 0.3313
+    },
+    {
+     "name": "Material_Issue",
+     "real": false,
+     "sim": 0.3026
+    },
+    {
+     "name": "Quote_Line",
+     "real": false,
+     "sim": 0.2696
+    },
+    {
+     "name": "Fixed_Asset",
+     "real": false,
+     "sim": 0.2673
+    },
+    {
+     "name": "Outside_Service",
+     "real": false,
+     "sim": 0.249
+    },
+    {
+     "name": "Injury_Report",
+     "real": false,
+     "sim": 0.2473
+    },
+    {
+     "name": "Nonconformance",
+     "real": false,
+     "sim": 0.2407
+    },
+    {
+     "name": "Engineering_Change",
+     "real": false,
+     "sim": 0.2389
+    }
+   ],
+   "rank": {},
+   "chosen": [],
+   "calls": 3
+  },
+  {
+   "id": "N03",
+   "ask": "Why are quotes stalling lately, is it one person or the process?",
+   "tables": [],
+   "answerable": false,
+   "top10": [
+    {
+     "name": "Quote",
+     "real": false,
+     "sim": 0.5251
+    },
+    {
+     "name": "Customer_RFQ",
+     "real": false,
+     "sim": 0.5035
+    },
+    {
+     "name": "Vendor_Quote",
+     "real": false,
+     "sim": 0.4811
+    },
+    {
+     "name": "Quote_Line",
+     "real": false,
+     "sim": 0.4145
+    },
+    {
+     "name": "Applicant",
+     "real": false,
+     "sim": 0.2839
+    },
+    {
+     "name": "Customer_Complaint",
+     "real": false,
+     "sim": 0.2604
+    },
+    {
+     "name": "Job_Posting",
+     "real": false,
+     "sim": 0.2549
+    },
+    {
+     "name": "Lockout_Tag",
+     "real": false,
+     "sim": 0.2545
+    },
+    {
+     "name": "Shift_Schedule",
+     "real": false,
+     "sim": 0.242
+    },
+    {
+     "name": "Employee",
+     "real": true,
+     "sim": 0.2271
+    }
+   ],
+   "rank": {},
+   "chosen": [
+    "Customer_RFQ",
+    "Employee"
+   ],
+   "calls": 8
+  },
+  {
+   "id": "N04",
+   "ask": "What was the thing from Tuesday that got sorted?",
+   "tables": [],
+   "answerable": false,
+   "top10": [
+    {
+     "name": "Receiving",
+     "real": false,
+     "sim": 0.356
+    },
+    {
+     "name": "Packing_List_Line",
+     "real": false,
+     "sim": 0.3496
+    },
+    {
+     "name": "Purchase_Order",
+     "real": true,
+     "sim": 0.3353
+    },
+    {
+     "name": "Dock_Appointment",
+     "real": false,
+     "sim": 0.3329
+    },
+    {
+     "name": "Shift_Schedule",
+     "real": false,
+     "sim": 0.3327
+    },
+    {
+     "name": "Material_Issue",
+     "real": false,
+     "sim": 0.3129
+    },
+    {
+     "name": "Customer_Complaint",
+     "real": false,
+     "sim": 0.3048
+    },
+    {
+     "name": "Scrap_Ticket",
+     "real": false,
+     "sim": 0.2997
+    },
+    {
+     "name": "Tool_Checkout",
+     "real": false,
+     "sim": 0.299
+    },
+    {
+     "name": "Holiday_Calendar",
+     "real": false,
+     "sim": 0.2858
+    }
+   ],
+   "rank": {},
+   "chosen": [],
+   "calls": 4
+  },
+  {
+   "id": "N05",
+   "ask": "When is the holiday party?",
+   "tables": [],
+   "answerable": false,
+   "top10": [
+    {
+     "name": "Holiday_Calendar",
+     "real": false,
+     "sim": 0.3678
+    },
+    {
+     "name": "Shift_Schedule",
+     "real": false,
+     "sim": 0.2854
+    },
+    {
+     "name": "Time_Off_Request",
+     "real": false,
+     "sim": 0.2685
+    },
+    {
+     "name": "Dock_Appointment",
+     "real": false,
+     "sim": 0.2474
+    },
+    {
+     "name": "Overtime_Approval",
+     "real": false,
+     "sim": 0.1945
+    },
+    {
+     "name": "Sales_Order",
+     "real": true,
+     "sim": 0.1652
+    },
+    {
+     "name": "Performance_Review",
+     "real": false,
+     "sim": 0.1632
+    },
+    {
+     "name": "Vendor_Payment",
+     "real": false,
+     "sim": 0.1548
+    },
+    {
+     "name": "Ship_To_Address",
+     "real": false,
+     "sim": 0.1495
+    },
+    {
+     "name": "Payroll_Run",
+     "real": false,
+     "sim": 0.149
+    }
+   ],
+   "rank": {},
+   "chosen": [],
+   "calls": 1
+  },
+  {
+   "id": "N06",
+   "ask": "When does the break room fridge get cleaned out?",
+   "tables": [],
+   "answerable": false,
+   "top10": [
+    {
+     "name": "Tool_Checkout",
+     "real": false,
+     "sim": 0.2421
+    },
+    {
+     "name": "Outside_Service",
+     "real": false,
+     "sim": 0.2329
+    },
+    {
+     "name": "Time_Off_Request",
+     "real": false,
+     "sim": 0.2047
+    },
+    {
+     "name": "Lockout_Tag",
+     "real": false,
+     "sim": 0.2022
+    },
+    {
+     "name": "PM_Schedule",
+     "real": false,
+     "sim": 0.2016
+    },
+    {
+     "name": "Machine_Downtime",
+     "real": false,
+     "sim": 0.1985
+    },
+    {
+     "name": "Shift",
+     "real": false,
+     "sim": 0.1896
+    },
+    {
+     "name": "Shop_Supply",
+     "real": false,
+     "sim": 0.1746
+    },
+    {
+     "name": "Payroll_Run",
+     "real": false,
+     "sim": 0.1731
+    },
+    {
+     "name": "Job_Operation",
+     "real": true,
+     "sim": 0.1712
+    }
+   ],
+   "rank": {},
+   "chosen": [],
+   "calls": 9
+  },
+  {
+   "id": "N07",
+   "ask": "Are there any plans for layoffs?",
+   "tables": [],
+   "answerable": false,
+   "top10": [
+    {
+     "name": "Shift_Schedule",
+     "real": false,
+     "sim": 0.3624
+    },
+    {
+     "name": "Job_Cost",
+     "real": false,
+     "sim": 0.3333
+    },
+    {
+     "name": "Schedule_Slot",
+     "real": false,
+     "sim": 0.2964
+    },
+    {
+     "name": "Job_Posting",
+     "real": false,
+     "sim": 0.2821
+    },
+    {
+     "name": "Time_Off_Request",
+     "real": false,
+     "sim": 0.2762
+    },
+    {
+     "name": "Job",
+     "real": true,
+     "sim": 0.2603
+    },
+    {
+     "name": "Routing",
+     "real": false,
+     "sim": 0.2601
+    },
+    {
+     "name": "Holiday_Calendar",
+     "real": false,
+     "sim": 0.2578
+    },
+    {
+     "name": "PM_Schedule",
+     "real": false,
+     "sim": 0.2505
+    },
+    {
+     "name": "Temp_Assignment",
+     "real": false,
+     "sim": 0.2492
+    }
+   ],
+   "rank": {},
+   "chosen": [],
+   "calls": 3
+  },
+  {
+   "id": "N08",
+   "ask": "What does the owner plan to do with the shop in two years?",
+   "tables": [],
+   "answerable": false,
+   "top10": [
+    {
+     "name": "Shop_Supply",
+     "real": false,
+     "sim": 0.3271
+    },
+    {
+     "name": "PM_Schedule",
+     "real": false,
+     "sim": 0.3082
+    },
+    {
+     "name": "Customer_Contact",
+     "real": false,
+     "sim": 0.3049
+    },
+    {
+     "name": "Customer",
+     "real": true,
+     "sim": 0.2847
+    },
+    {
+     "name": "Vendor_Price_List",
+     "real": false,
+     "sim": 0.2759
+    },
+    {
+     "name": "Vendor",
+     "real": true,
+     "sim": 0.2731
+    },
+    {
+     "name": "Purchase_Requisition",
+     "real": false,
+     "sim": 0.2731
+    },
+    {
+     "name": "Schedule_Slot",
+     "real": false,
+     "sim": 0.2584
+    },
+    {
+     "name": "Tool_Regrind",
+     "real": false,
+     "sim": 0.2568
+    },
+    {
+     "name": "Routing",
+     "real": false,
+     "sim": 0.2558
+    }
+   ],
+   "rank": {},
+   "chosen": [],
+   "calls": 1
+  },
+  {
+   "id": "N09",
+   "ask": "What did Exatron say about taking partial shipments?",
+   "tables": [],
+   "answerable": false,
+   "top10": [
+    {
+     "name": "Quote",
+     "real": false,
+     "sim": 0.3717
+    },
+    {
+     "name": "Purchase_Order",
+     "real": true,
+     "sim": 0.3453
+    },
+    {
+     "name": "Customer_Forecast",
+     "real": false,
+     "sim": 0.3401
+    },
+    {
+     "name": "Outside_Service",
+     "real": false,
+     "sim": 0.3346
+    },
+    {
+     "name": "Blanket_Release",
+     "real": false,
+     "sim": 0.3154
+    },
+    {
+     "name": "Packing_List_Line",
+     "real": false,
+     "sim": 0.3139
+    },
+    {
+     "name": "Receiving",
+     "real": false,
+     "sim": 0.3104
+    },
+    {
+     "name": "Freight_Charge",
+     "real": false,
+     "sim": 0.3092
+    },
+    {
+     "name": "Purchase_Order_Line",
+     "real": false,
+     "sim": 0.3092
+    },
+    {
+     "name": "Scrap_Ticket",
+     "real": false,
+     "sim": 0.3032
+    }
+   ],
+   "rank": {},
+   "chosen": [],
+   "calls": 4
+  },
+  {
+   "id": "N10",
+   "ask": "What did Brightline agree to on price if we deliver by March?",
+   "tables": [],
+   "answerable": false,
+   "top10": [
+    {
+     "name": "Quote",
+     "real": false,
+     "sim": 0.4101
+    },
+    {
+     "name": "Purchase_Order",
+     "real": true,
+     "sim": 0.4068
+    },
+    {
+     "name": "Vendor_Quote",
+     "real": false,
+     "sim": 0.3785
+    },
+    {
+     "name": "Quote_Line",
+     "real": false,
+     "sim": 0.3696
+    },
+    {
+     "name": "Price_Break",
+     "real": false,
+     "sim": 0.3503
+    },
+    {
+     "name": "Customer_Forecast",
+     "real": false,
+     "sim": 0.3454
+    },
+    {
+     "name": "Vendor_Price_List",
+     "real": false,
+     "sim": 0.337
+    },
+    {
+     "name": "Purchase_Order_Line",
+     "real": false,
+     "sim": 0.3169
+    },
+    {
+     "name": "Purchase_Requisition",
+     "real": false,
+     "sim": 0.3052
+    },
+    {
+     "name": "Sales_Order_Line",
+     "real": false,
+     "sim": 0.2981
+    }
+   ],
+   "rank": {},
+   "chosen": [],
+   "calls": 2
+  },
+  {
+   "id": "N11",
+   "ask": "Why do people think the late cryo parts trace back to how we schedule inspection?",
+   "tables": [],
+   "answerable": false,
+   "top10": [
+    {
+     "name": "Customer_Complaint",
+     "real": false,
+     "sim": 0.4068
+    },
+    {
+     "name": "Outside_Service",
+     "real": false,
+     "sim": 0.3592
+    },
+    {
+     "name": "PM_Schedule",
+     "real": false,
+     "sim": 0.3268
+    },
+    {
+     "name": "Forklift_Checklist",
+     "real": false,
+     "sim": 0.3182
+    },
+    {
+     "name": "Engineering_Change",
+     "real": false,
+     "sim": 0.3106
+    },
+    {
+     "name": "Scrap_Ticket",
+     "real": false,
+     "sim": 0.2956
+    },
+    {
+     "name": "Gage_Calibration",
+     "real": false,
+     "sim": 0.2955
+    },
+    {
+     "name": "Nonconformance",
+     "real": false,
+     "sim": 0.2885
+    },
+    {
+     "name": "Customer_Forecast",
+     "real": false,
+     "sim": 0.2849
+    },
+    {
+     "name": "Job_Operation",
+     "real": true,
+     "sim": 0.2812
+    }
+   ],
+   "rank": {},
+   "chosen": [],
+   "calls": 6
+  },
+  {
+   "id": "N12",
+   "ask": "Where is the holiday schedule posted?",
+   "tables": [],
+   "answerable": false,
+   "top10": [
+    {
+     "name": "Holiday_Calendar",
+     "real": false,
+     "sim": 0.5203
+    },
+    {
+     "name": "Dock_Appointment",
+     "real": false,
+     "sim": 0.4473
+    },
+    {
+     "name": "Shift_Schedule",
+     "real": false,
+     "sim": 0.4225
+    },
+    {
+     "name": "Time_Off_Request",
+     "real": false,
+     "sim": 0.4203
+    },
+    {
+     "name": "Schedule_Slot",
+     "real": false,
+     "sim": 0.3435
+    },
+    {
+     "name": "Ship_To_Address",
+     "real": false,
+     "sim": 0.3286
+    },
+    {
+     "name": "Job_Posting",
+     "real": false,
+     "sim": 0.3222
+    },
+    {
+     "name": "Payroll_Run",
+     "real": false,
+     "sim": 0.3185
+    },
+    {
+     "name": "Shift",
+     "real": false,
+     "sim": 0.2878
+    },
+    {
+     "name": "Overtime_Approval",
+     "real": false,
+     "sim": 0.2797
+    }
+   ],
+   "rank": {},
+   "chosen": [
+    "Holiday_Calendar"
+   ],
+   "calls": 2
+  },
+  {
+   "id": "N13",
+   "ask": "What does our lawyer think about the invoice Exatron is disputing?",
+   "tables": [],
+   "answerable": false,
+   "top10": [
+    {
+     "name": "Invoice",
+     "real": false,
+     "sim": 0.5937
+    },
+    {
+     "name": "Payable",
+     "real": false,
+     "sim": 0.4682
+    },
+    {
+     "name": "Receivable",
+     "real": false,
+     "sim": 0.3832
+    },
+    {
+     "name": "Invoice_Line",
+     "real": false,
+     "sim": 0.3566
+    },
+    {
+     "name": "Credit_Memo",
+     "real": false,
+     "sim": 0.3475
+    },
+    {
+     "name": "Commission",
+     "real": false,
+     "sim": 0.2898
+    },
+    {
+     "name": "Fixed_Asset",
+     "real": false,
+     "sim": 0.2821
+    },
+    {
+     "name": "Quote",
+     "real": false,
+     "sim": 0.2583
+    },
+    {
+     "name": "Customer_Deviation",
+     "real": false,
+     "sim": 0.2482
+    },
+    {
+     "name": "Customer_Forecast",
+     "real": false,
+     "sim": 0.2461
+    }
+   ],
+   "rank": {},
+   "chosen": [],
+   "calls": 5
+  },
+  {
+   "id": "N14",
+   "ask": "What did Corvane ask for before they will place an order?",
+   "tables": [],
+   "answerable": false,
+   "top10": [
+    {
+     "name": "Purchase_Requisition",
+     "real": false,
+     "sim": 0.4148
+    },
+    {
+     "name": "Purchase_Order",
+     "real": true,
+     "sim": 0.3988
+    },
+    {
+     "name": "Tool_Checkout",
+     "real": false,
+     "sim": 0.2908
+    },
+    {
+     "name": "Shop_Supply",
+     "real": false,
+     "sim": 0.2888
+    },
+    {
+     "name": "Quote",
+     "real": false,
+     "sim": 0.2859
+    },
+    {
+     "name": "Customer_Forecast",
+     "real": false,
+     "sim": 0.2849
+    },
+    {
+     "name": "Purchase_Order_Line",
+     "real": false,
+     "sim": 0.2814
+    },
+    {
+     "name": "Schedule_Slot",
+     "real": false,
+     "sim": 0.2759
+    },
+    {
+     "name": "Sales_Order",
+     "real": true,
+     "sim": 0.2744
+    },
+    {
+     "name": "Vendor_Payment",
+     "real": false,
+     "sim": 0.2575
+    }
+   ],
+   "rank": {},
+   "chosen": [],
+   "calls": 5
+  },
+  {
+   "id": "N15",
+   "ask": "Was anything new brought up at the Thursday meeting?",
+   "tables": [],
+   "answerable": false,
+   "top10": [
+    {
+     "name": "Shift_Schedule",
+     "real": false,
+     "sim": 0.2797
+    },
+    {
+     "name": "Holiday_Calendar",
+     "real": false,
+     "sim": 0.2428
+    },
+    {
+     "name": "Purchase_Order",
+     "real": true,
+     "sim": 0.2298
+    },
+    {
+     "name": "Engineering_Change",
+     "real": false,
+     "sim": 0.2228
+    },
+    {
+     "name": "Forklift_Checklist",
+     "real": false,
+     "sim": 0.2162
+    },
+    {
+     "name": "Dock_Appointment",
+     "real": false,
+     "sim": 0.2124
+    },
+    {
+     "name": "Nonconformance",
+     "real": false,
+     "sim": 0.2102
+    },
+    {
+     "name": "Pay_Rate_History",
+     "real": false,
+     "sim": 0.2058
+    },
+    {
+     "name": "Receiving",
+     "real": false,
+     "sim": 0.2039
+    },
+    {
+     "name": "Attendance_Point",
+     "real": false,
+     "sim": 0.2027
+    }
+   ],
+   "rank": {},
+   "chosen": [],
+   "calls": 1
+  }
+ ]
+}

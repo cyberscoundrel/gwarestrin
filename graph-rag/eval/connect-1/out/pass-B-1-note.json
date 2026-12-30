@@ -1,0 +1,1333 @@
+{
+ "graph": "B-1",
+ "form": "note",
+ "ms": 1951943,
+ "visits": [
+  {
+   "visit": "marker-1",
+   "turns": 3,
+   "stopped": null,
+   "added": 1,
+   "ms": 43203,
+   "requests": 3,
+   "input": 24243,
+   "output": 10213,
+   "cost": 0.00468136,
+   "largest_output": 10088,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "marker-2",
+   "turns": 3,
+   "stopped": null,
+   "added": 2,
+   "ms": 25427,
+   "requests": 3,
+   "input": 11555,
+   "output": 3701,
+   "cost": 0.002329296,
+   "largest_output": 3538,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "marker-3",
+   "turns": 2,
+   "stopped": null,
+   "added": 2,
+   "ms": 25596,
+   "requests": 2,
+   "input": 7737,
+   "output": 5109,
+   "cost": 0.0021461049999999997,
+   "largest_output": 5063,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "marker-4",
+   "turns": 2,
+   "stopped": null,
+   "added": 2,
+   "ms": 14032,
+   "requests": 2,
+   "input": 9773,
+   "output": 5304,
+   "cost": 0.001725406,
+   "largest_output": 5243,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "marker-5",
+   "turns": 3,
+   "stopped": null,
+   "added": 2,
+   "ms": 13082,
+   "requests": 3,
+   "input": 12347,
+   "output": 3879,
+   "cost": 0.003343402,
+   "largest_output": 3680,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "marker-6",
+   "turns": 3,
+   "stopped": null,
+   "added": 1,
+   "ms": 2822,
+   "requests": 3,
+   "input": 4707,
+   "output": 595,
+   "cost": 0.000758161,
+   "largest_output": 459,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-note 13",
+   "turns": 2,
+   "stopped": null,
+   "added": 3,
+   "ms": 13025,
+   "requests": 2,
+   "input": 12475,
+   "output": 2579,
+   "cost": 0.001882975,
+   "largest_output": 2503,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-note 14",
+   "turns": 2,
+   "stopped": null,
+   "added": 1,
+   "ms": 116718,
+   "requests": 2,
+   "input": 42515,
+   "output": 33103,
+   "cost": 0.01760414,
+   "largest_output": 33045,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-m01",
+   "turns": 2,
+   "stopped": null,
+   "added": 3,
+   "ms": 17283,
+   "requests": 2,
+   "input": 17360,
+   "output": 6955,
+   "cost": 0.00278608,
+   "largest_output": 6902,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-m03",
+   "turns": 2,
+   "stopped": null,
+   "added": 2,
+   "ms": 26635,
+   "requests": 2,
+   "input": 5003,
+   "output": 2556,
+   "cost": 0.0005331004,
+   "largest_output": 2493,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-t01",
+   "turns": 7,
+   "stopped": null,
+   "added": 1,
+   "ms": 10493,
+   "requests": 7,
+   "input": 12085,
+   "output": 1190,
+   "cost": 0.0016911760000000002,
+   "largest_output": 379,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-t02",
+   "turns": 2,
+   "stopped": null,
+   "added": 1,
+   "ms": 11977,
+   "requests": 2,
+   "input": 4354,
+   "output": 2095,
+   "cost": 0.0011328850000000001,
+   "largest_output": 2048,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-t03",
+   "turns": 8,
+   "stopped": null,
+   "added": 1,
+   "ms": 9956,
+   "requests": 8,
+   "input": 20338,
+   "output": 1590,
+   "cost": 0.0016195950000000001,
+   "largest_output": 272,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-t06",
+   "turns": 5,
+   "stopped": null,
+   "added": 0,
+   "ms": 5234,
+   "requests": 5,
+   "input": 8716,
+   "output": 699,
+   "cost": 0.00120352,
+   "largest_output": 209,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-t07",
+   "turns": 8,
+   "stopped": null,
+   "added": 2,
+   "ms": 28825,
+   "requests": 8,
+   "input": 28559,
+   "output": 4365,
+   "cost": 0.0037675300000000003,
+   "largest_output": 1902,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-t22",
+   "turns": 2,
+   "stopped": null,
+   "added": 2,
+   "ms": 5368,
+   "requests": 2,
+   "input": 7253,
+   "output": 1036,
+   "cost": 0.000904136,
+   "largest_output": 999,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-v02",
+   "turns": 9,
+   "stopped": null,
+   "added": 3,
+   "ms": 19254,
+   "requests": 9,
+   "input": 23354,
+   "output": 3240,
+   "cost": 0.00366046,
+   "largest_output": 1040,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-w05",
+   "turns": 2,
+   "stopped": null,
+   "added": 2,
+   "ms": 27626,
+   "requests": 2,
+   "input": 17967,
+   "output": 6458,
+   "cost": 0.00333008,
+   "largest_output": 6397,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-w11",
+   "turns": 2,
+   "stopped": null,
+   "added": 1,
+   "ms": 9620,
+   "requests": 2,
+   "input": 5819,
+   "output": 3154,
+   "cost": 0.000823966,
+   "largest_output": 3107,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-w14",
+   "turns": 3,
+   "stopped": null,
+   "added": 2,
+   "ms": 14477,
+   "requests": 3,
+   "input": 16209,
+   "output": 5174,
+   "cost": 0.0016187139999999998,
+   "largest_output": 5021,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-y02",
+   "turns": 3,
+   "stopped": null,
+   "added": 1,
+   "ms": 50981,
+   "requests": 3,
+   "input": 31392,
+   "output": 13235,
+   "cost": 0.009667420000000001,
+   "largest_output": 13128,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-z01",
+   "turns": 3,
+   "stopped": null,
+   "added": 1,
+   "ms": 66062,
+   "requests": 3,
+   "input": 24673,
+   "output": 5824,
+   "cost": 0.001250378,
+   "largest_output": 5681,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-z04",
+   "turns": 2,
+   "stopped": null,
+   "added": 1,
+   "ms": 16601,
+   "requests": 2,
+   "input": 10182,
+   "output": 4818,
+   "cost": 0.002518316,
+   "largest_output": 4744,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-z05",
+   "turns": 2,
+   "stopped": null,
+   "added": 1,
+   "ms": 34497,
+   "requests": 2,
+   "input": 9921,
+   "output": 6840,
+   "cost": 0.0037942899999999996,
+   "largest_output": 6765,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-aa03",
+   "turns": 2,
+   "stopped": null,
+   "added": 1,
+   "ms": 5377,
+   "requests": 2,
+   "input": 4207,
+   "output": 1052,
+   "cost": 0.000673318,
+   "largest_output": 979,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-aa05",
+   "turns": 7,
+   "stopped": null,
+   "added": 0,
+   "ms": 15881,
+   "requests": 7,
+   "input": 21333,
+   "output": 3016,
+   "cost": 0.0016938600000000002,
+   "largest_output": 640,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-aa07",
+   "turns": 1,
+   "stopped": null,
+   "added": 0,
+   "ms": 13490,
+   "requests": 1,
+   "input": 3021,
+   "output": 2751,
+   "cost": 0.000868245,
+   "largest_output": 2751,
+   "finishes": [
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-aa11",
+   "turns": 6,
+   "stopped": null,
+   "added": 0,
+   "ms": 6664,
+   "requests": 6,
+   "input": 9921,
+   "output": 1251,
+   "cost": 0.000937425,
+   "largest_output": 248,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-aa13",
+   "turns": 3,
+   "stopped": null,
+   "added": 1,
+   "ms": 4359,
+   "requests": 3,
+   "input": 4817,
+   "output": 454,
+   "cost": 0.00028952199999999996,
+   "largest_output": 259,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-aa14",
+   "turns": 2,
+   "stopped": null,
+   "added": 2,
+   "ms": 8370,
+   "requests": 2,
+   "input": 5546,
+   "output": 2043,
+   "cost": 0.0007770839999999999,
+   "largest_output": 1998,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-ab02",
+   "turns": 2,
+   "stopped": null,
+   "added": 0,
+   "ms": 16747,
+   "requests": 2,
+   "input": 7959,
+   "output": 3102,
+   "cost": 0.0011804250000000001,
+   "largest_output": 2578,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-ab05",
+   "turns": 3,
+   "stopped": null,
+   "added": 1,
+   "ms": 13929,
+   "requests": 3,
+   "input": 21003,
+   "output": 4034,
+   "cost": 0.001609278,
+   "largest_output": 3454,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-ab06",
+   "turns": 3,
+   "stopped": null,
+   "added": 2,
+   "ms": 147078,
+   "requests": 3,
+   "input": 112423,
+   "output": 51461,
+   "cost": 0.027397045000000002,
+   "largest_output": 51300,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-ab11",
+   "turns": 4,
+   "stopped": null,
+   "added": 0,
+   "ms": 4509,
+   "requests": 4,
+   "input": 5062,
+   "output": 829,
+   "cost": 0.000523574,
+   "largest_output": 521,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-ac13",
+   "turns": 5,
+   "stopped": null,
+   "added": 0,
+   "ms": 77250,
+   "requests": 5,
+   "input": 65814,
+   "output": 18735,
+   "cost": 0.0083996,
+   "largest_output": 12760,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-ad03",
+   "turns": 3,
+   "stopped": null,
+   "added": 2,
+   "ms": 177359,
+   "requests": 3,
+   "input": 97819,
+   "output": 43978,
+   "cost": 0.034462267500000004,
+   "largest_output": 43845,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-ad15",
+   "turns": 2,
+   "stopped": null,
+   "added": 1,
+   "ms": 11111,
+   "requests": 2,
+   "input": 7087,
+   "output": 3974,
+   "cost": 0.001027334,
+   "largest_output": 3903,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-ae15",
+   "turns": 2,
+   "stopped": null,
+   "added": 1,
+   "ms": 27498,
+   "requests": 2,
+   "input": 13711,
+   "output": 10038,
+   "cost": 0.0026889929999999998,
+   "largest_output": 9997,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-af04",
+   "turns": 4,
+   "stopped": null,
+   "added": 1,
+   "ms": 9659,
+   "requests": 4,
+   "input": 23436,
+   "output": 2192,
+   "cost": 0.0020020535,
+   "largest_output": 1701,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-ag03",
+   "turns": 1,
+   "stopped": null,
+   "added": 0,
+   "ms": 31193,
+   "requests": 1,
+   "input": 3914,
+   "output": 11075,
+   "cost": 0.00220142,
+   "largest_output": 11075,
+   "finishes": [
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-ai04",
+   "turns": 2,
+   "stopped": null,
+   "added": 2,
+   "ms": 12101,
+   "requests": 2,
+   "input": 7838,
+   "output": 3956,
+   "cost": 0.0014503860000000001,
+   "largest_output": 3898,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-ai06",
+   "turns": 2,
+   "stopped": null,
+   "added": 0,
+   "ms": 45068,
+   "requests": 2,
+   "input": 19123,
+   "output": 13934,
+   "cost": 0.003367022,
+   "largest_output": 13159,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-aj02",
+   "turns": 1,
+   "stopped": null,
+   "added": 0,
+   "ms": 10330,
+   "requests": 1,
+   "input": 3929,
+   "output": 3391,
+   "cost": 0.001068457,
+   "largest_output": 3391,
+   "finishes": [
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-aj09",
+   "turns": 3,
+   "stopped": null,
+   "added": 2,
+   "ms": 8697,
+   "requests": 3,
+   "input": 7494,
+   "output": 2911,
+   "cost": 0.001179862,
+   "largest_output": 2348,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-aj10",
+   "turns": 2,
+   "stopped": null,
+   "added": 0,
+   "ms": 8186,
+   "requests": 2,
+   "input": 5524,
+   "output": 1357,
+   "cost": 0.001074884,
+   "largest_output": 1195,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-ak03",
+   "turns": 3,
+   "stopped": null,
+   "added": 1,
+   "ms": 20498,
+   "requests": 3,
+   "input": 20799,
+   "output": 4613,
+   "cost": 0.0028943625,
+   "largest_output": 4488,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-ak06",
+   "turns": 5,
+   "stopped": null,
+   "added": 3,
+   "ms": 34350,
+   "requests": 5,
+   "input": 42607,
+   "output": 10401,
+   "cost": 0.00430709,
+   "largest_output": 5900,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-al04",
+   "turns": 5,
+   "stopped": null,
+   "added": 1,
+   "ms": 39709,
+   "requests": 5,
+   "input": 39954,
+   "output": 10743,
+   "cost": 0.005055004,
+   "largest_output": 3946,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-am02",
+   "turns": 2,
+   "stopped": null,
+   "added": 0,
+   "ms": 4792,
+   "requests": 2,
+   "input": 5317,
+   "output": 1383,
+   "cost": 0.000474458,
+   "largest_output": 973,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-am06",
+   "turns": 5,
+   "stopped": null,
+   "added": 0,
+   "ms": 11753,
+   "requests": 5,
+   "input": 13083,
+   "output": 3415,
+   "cost": 0.001223007,
+   "largest_output": 1619,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-am10",
+   "turns": 3,
+   "stopped": null,
+   "added": 1,
+   "ms": 15797,
+   "requests": 3,
+   "input": 15428,
+   "output": 4748,
+   "cost": 0.00150932,
+   "largest_output": 4185,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-am12",
+   "turns": 5,
+   "stopped": null,
+   "added": 3,
+   "ms": 29120,
+   "requests": 5,
+   "input": 44467,
+   "output": 8950,
+   "cost": 0.005006098999999999,
+   "largest_output": 7827,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-am15",
+   "turns": 2,
+   "stopped": null,
+   "added": 0,
+   "ms": 8791,
+   "requests": 2,
+   "input": 7488,
+   "output": 2755,
+   "cost": 0.000816808,
+   "largest_output": 2627,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-an02",
+   "turns": 4,
+   "stopped": null,
+   "added": 3,
+   "ms": 32282,
+   "requests": 4,
+   "input": 49165,
+   "output": 10811,
+   "cost": 0.004009866,
+   "largest_output": 10516,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-an15",
+   "turns": 4,
+   "stopped": null,
+   "added": 2,
+   "ms": 10947,
+   "requests": 4,
+   "input": 9695,
+   "output": 2343,
+   "cost": 0.000830622,
+   "largest_output": 1368,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-ao04",
+   "turns": 3,
+   "stopped": null,
+   "added": 3,
+   "ms": 26819,
+   "requests": 3,
+   "input": 18666,
+   "output": 7396,
+   "cost": 0.00213562,
+   "largest_output": 6981,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-ao12",
+   "turns": 4,
+   "stopped": null,
+   "added": 1,
+   "ms": 20315,
+   "requests": 4,
+   "input": 28225,
+   "output": 5173,
+   "cost": 0.003927310000000001,
+   "largest_output": 2374,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-aq01",
+   "turns": 5,
+   "stopped": null,
+   "added": 0,
+   "ms": 45378,
+   "requests": 5,
+   "input": 42447,
+   "output": 11569,
+   "cost": 0.003877934,
+   "largest_output": 5061,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-aq07",
+   "turns": 1,
+   "stopped": null,
+   "added": 0,
+   "ms": 8731,
+   "requests": 1,
+   "input": 1542,
+   "output": 2244,
+   "cost": 0.000945855,
+   "largest_output": 2244,
+   "finishes": [
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-aq10",
+   "turns": 2,
+   "stopped": null,
+   "added": 1,
+   "ms": 31147,
+   "requests": 2,
+   "input": 14127,
+   "output": 5631,
+   "cost": 0.002638864,
+   "largest_output": 5577,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-aq12",
+   "turns": 4,
+   "stopped": null,
+   "added": 1,
+   "ms": 13334,
+   "requests": 4,
+   "input": 13968,
+   "output": 3432,
+   "cost": 0.001209184,
+   "largest_output": 2378,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-ar02",
+   "turns": 4,
+   "stopped": null,
+   "added": 1,
+   "ms": 22696,
+   "requests": 4,
+   "input": 20347,
+   "output": 5152,
+   "cost": 0.0024473999999999997,
+   "largest_output": 4837,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-as08",
+   "turns": 2,
+   "stopped": null,
+   "added": 0,
+   "ms": 13669,
+   "requests": 2,
+   "input": 6055,
+   "output": 3698,
+   "cost": 0.000933206,
+   "largest_output": 3366,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-at03",
+   "turns": 7,
+   "stopped": null,
+   "added": 1,
+   "ms": 8254,
+   "requests": 7,
+   "input": 11615,
+   "output": 1409,
+   "cost": 0.0007378700000000001,
+   "largest_output": 482,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-au04",
+   "turns": 1,
+   "stopped": null,
+   "added": 0,
+   "ms": 7976,
+   "requests": 1,
+   "input": 1507,
+   "output": 1876,
+   "cost": 0.000408478,
+   "largest_output": 1876,
+   "finishes": [
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-au13",
+   "turns": 1,
+   "stopped": null,
+   "added": 0,
+   "ms": 1365,
+   "requests": 1,
+   "input": 1701,
+   "output": 238,
+   "cost": 0.000182994,
+   "largest_output": 238,
+   "finishes": [
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-av06",
+   "turns": 2,
+   "stopped": null,
+   "added": 1,
+   "ms": 14404,
+   "requests": 2,
+   "input": 7399,
+   "output": 4333,
+   "cost": 0.001541043,
+   "largest_output": 4261,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "ux-aw10",
+   "turns": 1,
+   "stopped": null,
+   "added": 0,
+   "ms": 1155,
+   "requests": 1,
+   "input": 2121,
+   "output": 171,
+   "cost": 0.000197994,
+   "largest_output": 171,
+   "finishes": [
+    "stop"
+   ]
+  },
+  {
+   "visit": "add-01",
+   "turns": 2,
+   "stopped": null,
+   "added": 1,
+   "ms": 4215,
+   "requests": 2,
+   "input": 3960,
+   "output": 813,
+   "cost": 0.00045021600000000003,
+   "largest_output": 722,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "add-02",
+   "turns": 1,
+   "stopped": null,
+   "added": 0,
+   "ms": 21435,
+   "requests": 1,
+   "input": 4046,
+   "output": 6458,
+   "cost": 0.001358204,
+   "largest_output": 6458,
+   "finishes": [
+    "stop"
+   ]
+  },
+  {
+   "visit": "add-03",
+   "turns": 2,
+   "stopped": null,
+   "added": 2,
+   "ms": 19432,
+   "requests": 2,
+   "input": 10035,
+   "output": 5490,
+   "cost": 0.001969012,
+   "largest_output": 5441,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "add-04",
+   "turns": 6,
+   "stopped": null,
+   "added": 0,
+   "ms": 26800,
+   "requests": 6,
+   "input": 30481,
+   "output": 6301,
+   "cost": 0.0043642275,
+   "largest_output": 1686,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "add-05",
+   "turns": 4,
+   "stopped": null,
+   "added": 0,
+   "ms": 8357,
+   "requests": 4,
+   "input": 16217,
+   "output": 2689,
+   "cost": 0.00217615,
+   "largest_output": 1732,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "add-06",
+   "turns": 3,
+   "stopped": null,
+   "added": 0,
+   "ms": 2832,
+   "requests": 3,
+   "input": 4860,
+   "output": 584,
+   "cost": 0.00045247599999999994,
+   "largest_output": 288,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "add-07",
+   "turns": 2,
+   "stopped": null,
+   "added": 0,
+   "ms": 5500,
+   "requests": 2,
+   "input": 4829,
+   "output": 1094,
+   "cost": 0.0007746,
+   "largest_output": 931,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "add-08",
+   "turns": 2,
+   "stopped": null,
+   "added": 0,
+   "ms": 43439,
+   "requests": 2,
+   "input": 13515,
+   "output": 8371,
+   "cost": 0.0038873299999999996,
+   "largest_output": 8297,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "add-09",
+   "turns": 2,
+   "stopped": null,
+   "added": 1,
+   "ms": 7818,
+   "requests": 2,
+   "input": 5332,
+   "output": 2121,
+   "cost": 0.00061344,
+   "largest_output": 2046,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "add-10",
+   "turns": 2,
+   "stopped": null,
+   "added": 1,
+   "ms": 6473,
+   "requests": 2,
+   "input": 3909,
+   "output": 1714,
+   "cost": 0.000664677,
+   "largest_output": 1661,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "add-11",
+   "turns": 1,
+   "stopped": null,
+   "added": 0,
+   "ms": 34515,
+   "requests": 1,
+   "input": 2003,
+   "output": 6761,
+   "cost": 0.00224111,
+   "largest_output": 6761,
+   "finishes": [
+    "stop"
+   ]
+  },
+  {
+   "visit": "add-12",
+   "turns": 2,
+   "stopped": null,
+   "added": 0,
+   "ms": 11528,
+   "requests": 2,
+   "input": 6513,
+   "output": 3748,
+   "cost": 0.001369269,
+   "largest_output": 3611,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "add-13",
+   "turns": 6,
+   "stopped": null,
+   "added": 1,
+   "ms": 43093,
+   "requests": 6,
+   "input": 63089,
+   "output": 13167,
+   "cost": 0.00625513,
+   "largest_output": 10821,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "add-14",
+   "turns": 2,
+   "stopped": null,
+   "added": 1,
+   "ms": 10481,
+   "requests": 2,
+   "input": 8547,
+   "output": 3269,
+   "cost": 0.001333715,
+   "largest_output": 3229,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "visit": "add-15",
+   "turns": 6,
+   "stopped": null,
+   "added": 0,
+   "ms": 19080,
+   "requests": 6,
+   "input": 41189,
+   "output": 6108,
+   "cost": 0.004105509,
+   "largest_output": 4296,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ]
+  }
+ ],
+ "total": {
+  "turns": 260,
+  "output": 500418,
+  "input": 1455766,
+  "cost": 0.24897000039999997,
+  "added": 84
+ }
+}

@@ -1,0 +1,46 @@
+{
+  "about": "Probe 3, round two: the held-out questions and key, written by hand and frozen before the first round-two run. Round one's 75 questions (p3-questions.json) have been seen, so these are new. Same rules: phrased as people in the shop talk, never a table's name or a column's name. `tables`: the real source table(s) that answer the question. `none`: questions no source table answers. Written without looking at how the catalogue method did on individual round-one questions beyond the misses already printed in round one's report.",
+  "answerable": [
+    { "id": "H01", "ask": "Is 4471 still running or is it finished?", "tables": ["Job"] },
+    { "id": "H02", "ask": "What are we getting per piece on 3260455?", "tables": ["Job"] },
+    { "id": "H03", "ask": "Where is Montana Instruments out of?", "tables": ["Customer"] },
+    { "id": "H04", "ask": "What do we buy from HILL?", "tables": ["Vendor"] },
+    { "id": "H05", "ask": "Is Blaser still active with us?", "tables": ["Vendor"] },
+    { "id": "H06", "ask": "What's Marisol's surname?", "tables": ["Employee"] },
+    { "id": "H07", "ask": "How long has Alexander been with us?", "tables": ["Employee"] },
+    { "id": "H08", "ask": "Is the saw up today?", "tables": ["Work_Center"] },
+    { "id": "H09", "ask": "Is CNC 4 a mill or a lathe?", "tables": ["Work_Center"] },
+    { "id": "H10", "ask": "Is the Toyota forklift in service?", "tables": ["Equipment"] },
+    { "id": "H11", "ask": "What do we call COH-SKT-220 on the floor?", "tables": ["Material"] },
+    { "id": "H12", "ask": "Where do we keep the 6061 bar?", "tables": ["Material"] },
+    { "id": "H13", "ask": "Who placed order 51031?", "tables": ["Sales_Order"] },
+    { "id": "H14", "ask": "Is the saw cut done on 4471?", "tables": ["Job_Operation"] },
+    { "id": "H15", "ask": "What does 3260410 hit first?", "tables": ["Job_Operation"] },
+    { "id": "H16", "ask": "When did NGUD clock in on November 4?", "tables": ["Time_Punch"] },
+    { "id": "H17", "ask": "How much was our titanium bar order for?", "tables": ["Purchase_Order"] },
+    { "id": "H18", "ask": "What day did we place the order for the pin gage set?", "tables": ["Purchase_Order"] },
+    { "id": "H19", "ask": "What was the complaint on CNC 2 when the ticket went in?", "tables": ["Maintenance"] },
+    { "id": "H20", "ask": "How many tickets did we open in September?", "tables": ["Maintenance"] },
+
+    { "id": "H21", "ask": "How many runs do we have going for Cohu?", "tables": ["Job", "Customer"] },
+    { "id": "H22", "ask": "Which machine was Diep on last, and when?", "tables": ["Time_Punch", "Employee"] },
+    { "id": "H23", "ask": "Which of our runs are making socket bases?", "tables": ["Job", "Material"] },
+    { "id": "H24", "ask": "How many hours of work are lined up at the quality stations?", "tables": ["Job_Operation", "Work_Center"] },
+    { "id": "H25", "ask": "Have we bought anything from our gage supplier this fall?", "tables": ["Purchase_Order", "Vendor"] },
+    { "id": "H26", "ask": "Which runs came out of orders that landed in November?", "tables": ["Job", "Sales_Order"] },
+    { "id": "H27", "ask": "What has been written up against the gear we keep in the warehouse?", "tables": ["Maintenance", "Equipment"] },
+    { "id": "H28", "ask": "Do any of the Minnesota companies we sell to have open orders with us?", "tables": ["Sales_Order", "Customer"] },
+    { "id": "H29", "ask": "What gear is assigned to the stations in the quality area?", "tables": ["Equipment", "Work_Center"] },
+    { "id": "H30", "ask": "Who has put time in on the Toro shafts?", "tables": ["Time_Punch", "Job"] }
+  ],
+  "none": [
+    { "id": "X01", "ask": "Who is bringing food to the holiday party?" },
+    { "id": "X02", "ask": "Why does Kayla want to stay on past January?" },
+    { "id": "X03", "ask": "What was the argument for moving payroll to every two weeks?" },
+    { "id": "X04", "ask": "What did the Toro guy say when we told him his rush couldn't jump the line?" },
+    { "id": "X05", "ask": "How did the floor take the news about second shift?" },
+    { "id": "X06", "ask": "What is our plan if Exatron's volume drops?" },
+    { "id": "X07", "ask": "Did anyone figure out why the coffee maker keeps quitting?" },
+    { "id": "X08", "ask": "What is the owner's reasoning for holding Brightline's price?" }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "run": 2,
+  "records": 22,
+  "pieces": {
+    "pieces": 22,
+    "exact": 14,
+    "accepted": 2,
+    "wrong": 3,
+    "missing": 3,
+    "wrongTarget": 1,
+    "wrongRule": 2,
+    "extra": 3,
+    "extraWrites": 0
+  },
+  "links": {
+    "expected": 31,
+    "found": 29,
+    "wrong": 1
+  },
+  "must_not": [],
+  "rows_gate": true,
+  "changes": [
+    {
+      "kind": "updated",
+      "key": "mssql:dbo_Job:3260356",
+      "columns": [
+        "Status"
+      ],
+      "before": {
+        "Job": 3260356,
+        "Customer": "EXATRON",
+        "Sales_Order": 51012,
+        "Part_Number": "EPP-D98-1-A",
+        "Order_Quantity": 800,
+        "Shipped_Quantity": 0,
+        "Unit_Price": 12.75,
+        "Status": "Active",
+        "Promised_Date": "2026-11-12",
+        "Certs_Required": false,
+        "Priority": 3
+      },
+      "after": {
+        "Job": 3260356,
+        "Customer": "EXATRON",
+        "Sales_Order": 51012,
+        "Part_Number": "EPP-D98-1-A",
+        "Order_Quantity": 800,
+        "Shipped_Quantity": 0,
+        "Unit_Price": 12.75,
+        "Status": "Complete",
+        "Promised_Date": "2026-11-12",
+        "Certs_Required": false,
+        "Priority": 3
+      }
+    },
+    {
+      "kind": "updated",
+      "key": "mssql:dbo_Job:3260372",
+      "columns": [
+        "Certs_Required"
+      ],
+      "before": {
+        "Job": 3260372,
+        "Customer": "BSE",
+        "Sales_Order": 51019,
+        "Part_Number": "AET-BRG-HSG",
+        "Order_Quantity": 120,
+        "Shipped_Quantity": 0,
+        "Unit_Price": 32,
+        "Status": "Active",
+        "Promised_Date": "2026-11-20",
+        "Certs_Required": false,
+        "Priority": 4
+      },
+      "after": {
+        "Job": 3260372,
+        "Customer": "BSE",
+        "Sales_Order": 51019,
+        "Part_Number": "AET-BRG-HSG",
+        "Order_Quantity": 120,
+        "Shipped_Quantity": 0,
+        "Unit_Price": 32,
+        "Status": "Active",
+        "Promised_Date": "2026-11-20",
+        "Certs_Required": true,
+        "Priority": 4
+      }
+    },
+    {
+      "kind": "created",
+      "key": "mssql:dbo_Maintenance:3",
+      "columns": [
+        "Opened",
+        "Description",
+        "Status"
+      ],
+      "before": null,
+      "after": {
+        "Maintenance": 3,
+        "Equipment": null,
+        "Work_Center": null,
+        "Opened": "2026-11-01",
+        "Description": "Swapped the Hyd-Mech blade",
+        "Status": "Closed"
+      }
+    },
+    {
+      "kind": "updated",
+      "key": "mssql:dbo_Work_Center:INSPECT-2",
+      "columns": [
+        "Status",
+        "Status_Note"
+      ],
+      "before": {
+        "Work_Center": "INSPECT-2",
+        "Description": "In-process inspection, gage bench",
+        "Department": "Quality",
+        "Status": "Up",
+        "Status_Note": null
+      },
+      "after": {
+        "Work_Center": "INSPECT-2",
+        "Description": "In-process inspection, gage bench",
+        "Department": "Quality",
+        "Status": "Down",
+        "Status_Note": "Lucas says INSPECT-2 is down until the gauge is recalibrated, so Exatron's EPP-D98 parts wait."
+      }
+    }
+  ],
+  "entries": {
+    "total": 35,
+    "by_outcome": {
+      "kept": 19,
+      "proposed": 1,
+      "held": 11,
+      "filed": 4
+    },
+    "by_kind": {
+      "kept:graph-note": 18,
+      "proposed:needs-rights": 1,
+      "held:fields-disagreed": 1,
+      "filed:add": 1,
+      "held:destination": 5,
+      "filed:update": 3,
+      "held:target": 2,
+      "held:target-unclear": 3,
+      "kept:graph-part-disagreed": 1
+    },
+    "scored_notes": 22
+  },
+  "model": {
+    "calls": 142,
+    "questions_asked": 140,
+    "per_record": 6.5,
+    "by_step": {
+      "split": {
+        "calls": 22,
+        "unparseable": 0,
+        "outside_choices": 0,
+        "retries": 0,
+        "unanswered": 0
+      },
+      "choose": {
+        "calls": 70,
+        "unparseable": 0,
+        "outside_choices": 2,
+        "retries": 2,
+        "unanswered": 0
+      },
+      "fill": {
+        "calls": 50,
+        "unparseable": 0,
+        "outside_choices": 0,
+        "retries": 0,
+        "unanswered": 0
+      }
+    },
+    "unparseable": 0,
+    "outside_choices": 2,
+    "retries": 2,
+    "unanswered": 0,
+    "failed_calls": 0,
+    "http_retries": 0,
+    "form_corrections": 4,
+    "tokens_in": 134599,
+    "tokens_out": 160489,
+    "providers": {
+      "Particle AI": 15,
+      "Fireworks": 1,
+      "DigitalOcean": 15,
+      "BaseTen": 14,
+      "Together": 10,
+      "Friendli": 6,
+      "River": 8,
+      "DekaLLM": 1,
+      "Makora": 15,
+      "InferenceNet": 14,
+      "Cohere": 16,
+      "Inceptron": 2,
+      "Venice": 3,
+      "Wafer": 14,
+      "Crusoe": 6,
+      "NextBit": 1,
+      "DeepInfra": 1
+    }
+  },
+  "form_errors": {
+    "total": 6,
+    "by_kind": {
+      "value": 6
+    }
+  },
+  "disagreements": {
+    "total": 22,
+    "by_kind": {
+      "class-settled-by-ancestor": 2,
+      "graph-part": 8,
+      "weak-mention": 3,
+      "field": 1,
+      "destination": 5,
+      "mention": 1,
+      "target": 2
+    },
+    "pieces": 34,
+    "pieces_with_step3": 12
+  },
+  "questions": {
+    "total": 12,
+    "by_kind": {
+      "fields-disagreed": 1,
+      "destination": 5,
+      "mention": 1,
+      "target": 2,
+      "target-unclear": 3
+    },
+    "to": {
+      "alice": 10,
+      "bob": 2
+    }
+  },
+  "split": {
+    "records": 22,
+    "pieces": 34,
+    "not_verbatim": 0,
+    "fallback": 0,
+    "uncovered_words": 27
+  },
+  "created": {
+    "things": [
+      {
+        "note": "marker-1",
+        "piece": 0,
+        "name": "Vrothaerk Machining",
+        "class": "organization",
+        "rid": "#1:36"
+      },
+      {
+        "note": "marker-3",
+        "piece": 0,
+        "name": "Kvouskirk Metals",
+        "class": "vendor",
+        "rid": "#1:40"
+      },
+      {
+        "note": "marker-4",
+        "piece": 0,
+        "name": "Traernax Lindqvist",
+        "class": "employee",
+        "rid": "#1:42"
+      },
+      {
+        "note": "marker-2",
+        "piece": 1,
+        "name": "Trirniox",
+        "class": "resource",
+        "rid": "#1:2051"
+      },
+      {
+        "note": "marker-5",
+        "piece": 1,
+        "name": "Breskund",
+        "class": "vendor",
+        "rid": "#1:2052"
+      },
+      {
+        "note": "marker-6",
+        "piece": 0,
+        "name": "Glioxiomb Instruments",
+        "class": "customer",
+        "rid": "#1:2054"
+      },
+      {
+        "note": "marker-4",
+        "piece": 3,
+        "name": "Grazzalt",
+        "class": "employee",
+        "rid": "#1:2060"
+      },
+      {
+        "note": "ux-au04",
+        "piece": 0,
+        "name": "Kayla",
+        "class": "employee",
+        "rid": "#1:4125"
+      }
+    ],
+    "classes": [
+      {
+        "note": "ux-w14",
+        "piece": 0,
+        "name": "question",
+        "parent": "event",
+        "key": "question"
+      }
+    ],
+    "notes": 18
+  },
+  "graph_errors": 0,
+  "proposals": {
+    "add:needs_rights": 1,
+    "add:written": 1,
+    "update:written": 3
+  },
+  "other": {
+    "duplicates_refused": 0,
+    "source_errors": 0,
+    "pipeline_errors": 0,
+    "record_errors": 0,
+    "content_replaced": 2,
+    "graph_note_skipped": 0
+  },
+  "wall": {
+    "filing_s": 294,
+    "total_s": 300,
+    "model_s": 1194
+  },
+  "pieces_main_only": {
+    "pieces": 22,
+    "exact": 14,
+    "accepted": 2,
+    "wrong": 3,
+    "missing": 3,
+    "wrongTarget": 1,
+    "wrongRule": 2,
+    "extra": 3,
+    "extraWrites": 0
+  },
+  "main_only_differs": []
+}

@@ -1,0 +1,691 @@
+{
+ "pass": 3,
+ "ms": 200197,
+ "turns": 8,
+ "stopped": null,
+ "usage": {
+  "input": 66663,
+  "output": 48808,
+  "calls": 8
+ },
+ "read_calls": [
+  {
+   "tool": "production_describe_entities",
+   "args": {},
+   "error": false,
+   "chars": 738
+  },
+  {
+   "tool": "people_describe_entities",
+   "args": {},
+   "error": false,
+   "chars": 285
+  },
+  {
+   "tool": "trade_describe_entities",
+   "args": {},
+   "error": false,
+   "chars": 514
+  },
+  {
+   "tool": "production_describe_entities",
+   "args": {
+    "entities": [
+     "dbo_Equipment",
+     "dbo_Job",
+     "dbo_Job_Operation",
+     "dbo_Maintenance",
+     "dbo_Material",
+     "dbo_Work_Center"
+    ]
+   },
+   "error": false,
+   "chars": 738
+  },
+  {
+   "tool": "people_describe_entities",
+   "args": {
+    "entities": [
+     "dbo_Employee",
+     "dbo_Time_Punch"
+    ]
+   },
+   "error": false,
+   "chars": 285
+  },
+  {
+   "tool": "trade_describe_entities",
+   "args": {
+    "entities": [
+     "dbo_Customer",
+     "dbo_Purchase_Order",
+     "dbo_Sales_Order",
+     "dbo_Vendor"
+    ]
+   },
+   "error": false,
+   "chars": 514
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "entity": "dbo_Equipment",
+    "first": 5
+   },
+   "error": false,
+   "chars": 934
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "first": 5,
+    "entity": "dbo_Job"
+   },
+   "error": false,
+   "chars": 2045
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "entity": "dbo_Job_Operation",
+    "first": 5
+   },
+   "error": false,
+   "chars": 1212
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "first": 5,
+    "entity": "dbo_Maintenance"
+   },
+   "error": false,
+   "chars": 645
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "entity": "dbo_Material",
+    "first": 5
+   },
+   "error": false,
+   "chars": 1350
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "first": 5,
+    "entity": "dbo_Work_Center"
+   },
+   "error": false,
+   "chars": 1267
+  },
+  {
+   "tool": "people_read_records",
+   "args": {
+    "first": 10,
+    "entity": "dbo_Employee"
+   },
+   "error": false,
+   "chars": 2476
+  },
+  {
+   "tool": "people_read_records",
+   "args": {
+    "first": 5,
+    "entity": "dbo_Time_Punch"
+   },
+   "error": false,
+   "chars": 1247
+  },
+  {
+   "tool": "trade_read_records",
+   "args": {
+    "first": 10,
+    "entity": "dbo_Customer"
+   },
+   "error": false,
+   "chars": 1668
+  },
+  {
+   "tool": "trade_read_records",
+   "args": {
+    "entity": "dbo_Vendor",
+    "first": 10
+   },
+   "error": false,
+   "chars": 1534
+  },
+  {
+   "tool": "trade_read_records",
+   "args": {
+    "entity": "dbo_Sales_Order",
+    "first": 5
+   },
+   "error": false,
+   "chars": 1183
+  },
+  {
+   "tool": "trade_read_records",
+   "args": {
+    "entity": "dbo_Purchase_Order",
+    "first": 5
+   },
+   "error": false,
+   "chars": 641
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "first": 50,
+    "after": "W3siRW50aXR5TmFtZSI6ImRib19Xb3JrX0NlbnRlciIsIkZpZWxkTmFtZSI6IldvcmtfQ2VudGVyIiwiRmllbGRWYWx1ZSI6IkNOQyA1IiwiRGlyZWN0aW9uIjowfV0=",
+    "entity": "dbo_Work_Center"
+   },
+   "error": false,
+   "chars": 1112
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "first": 50,
+    "after": "W3siRW50aXR5TmFtZSI6ImRib19Kb2IiLCJGaWVsZE5hbWUiOiJKb2IiLCJGaWVsZFZhbHVlIjozMjYwMzkwLCJEaXJlY3Rpb24iOjB9XQ==",
+    "entity": "dbo_Job"
+   },
+   "error": false,
+   "chars": 1229
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "after": "W3siRW50aXR5TmFtZSI6ImRib19Kb2JfT3BlcmF0aW9uIiwiRmllbGROYW1lIjoiSm9iX09wZXJhdGlvbiIsIkZpZWxkVmFsdWUiOjUsIkRpcmVjdGlvbiI6MH0=",
+    "first": 50,
+    "entity": "dbo_Job_Operation"
+   },
+   "error": true,
+   "chars": 1372
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "after": "W3siRW50aXR5TmFtZSI6ImRib19NYXRlcmlhbCIsIkZpZWxkTmFtZSI6Ik1hdGVyaWFsIiwiRmllbGRWYWx1ZSI6IkNPSC1TS1QtMjIwIiwiRGlyZWN0aW9uIjowfQ==",
+    "entity": "dbo_Material",
+    "first": 50
+   },
+   "error": true,
+   "chars": 1372
+  },
+  {
+   "tool": "trade_read_records",
+   "args": {
+    "after": "W3siRW50aXR5TmFtZSI6ImRib19TYWxlc19PcmRlciIsIkZpZWxkTmFtZSI6IlNhbGVzX09yZGVyIiwiRmllbGRWYWx1ZSI6NTEwMzYsIkRpcmVjdGlvbiI6MH0=",
+    "entity": "dbo_Sales_Order",
+    "first": 50
+   },
+   "error": true,
+   "chars": 1372
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "first": 50,
+    "entity": "dbo_Job_Operation",
+    "after": "W3siRW50aXR5TmFtZSI6ImRib19Kb2JfT3BlcmF0aW9uIiwiRmllbGROYW1lIjoiSm9iX09wZXJhdGlvbiIsIkZpZWxkVmFsdWUiOjUsIkRpcmVjdGlvbiI6MH1d"
+   },
+   "error": false,
+   "chars": 1969
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "first": 50,
+    "after": "W3siRW50aXR5TmFtZSI6ImRib19NYXRlcmlhbCIsIkZpZWxkTmFtZSI6Ik1hdGVyaWFsIiwiRmllbGRWYWx1ZSI6IkNPSC1TS1QtMjIwIiwiRGlyZWN0aW9uIjowfQ==",
+    "entity": "dbo_Material"
+   },
+   "error": true,
+   "chars": 1372
+  },
+  {
+   "tool": "trade_read_records",
+   "args": {
+    "entity": "dbo_Sales_Order",
+    "after": "W3siRW50aXR5TmFtZSI6ImRib19TYWxlc19PcmRlciIsIkZpZWxkTmFtZSI6IlNhbGVzX09yZGVyIiwiRmllbGRWYWx1ZSI6NTEwMzYsIkRpcmVjdGlvbiI6MH0=",
+    "first": 50
+   },
+   "error": true,
+   "chars": 1372
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "first": 50,
+    "filter": "Material gt 'COH-SKT-220'",
+    "entity": "dbo_Material"
+   },
+   "error": false,
+   "chars": 1022
+  },
+  {
+   "tool": "trade_read_records",
+   "args": {
+    "first": 50,
+    "filter": "Sales_Order gt 51036",
+    "entity": "dbo_Sales_Order"
+   },
+   "error": false,
+   "chars": 360
+  }
+ ],
+ "text": "I've now seen every row of every table in all three oracles. Counts confirmed: production (10 work centers, 4 equipment, 9 materials, 8 jobs, 15 job operations, 2 maintenance tickets), people (9 employees, 5 time punches), trade (7 customers, 8 vendors, 6 sales orders, 2 purchase orders). Mapping the outline onto what the oracles actually hold:\n\n- Companies line names two narrower kinds (customers, vendors) → subclasses, each with its own table.\n- Material-and-parts line names two narrower kinds (the stock we buy, the parts we make for customers) → subclasses; the one mixed table needs filters to list each.\n- Work-done line names two narrower kinds (steps of a job, time worked) → subclasses, each with its own table; the kind itself is something people did, so it sits under action.\n- Decisions are the framework's decision kind; problems are plain events; both come only from what people write, so no source.\n- Nothing in the tables defines the classes; table names are never used as class names — only the outline's own words.\n\n```json\n{\n  \"classes\": [\n    {\n      \"name\": \"Our people\",\n      \"outline_line\": \"Our people\",\n      \"parents\": [\"agent\"],\n      \"members_are\": \"Everyone who works at the shop, including temps an agency places with us.\",\n      \"populate\": true,\n      \"sources\": [\n        {\"oracle\": \"people\", \"table\": \"dbo_Employee\", \"list_all\": {\"tool\": \"people_read_records\", \"arguments\": {\"entity\": \"dbo_Employee\", \"first\": 1000}}}\n      ]\n    },\n    {\n      \"name\": \"Companies we deal with\",\n      \"outline_line\": \"Companies we deal with\",\n      \"parents\": [\"agent\"],\n      \"members_are\": \"The companies the shop deals with: the customers it makes parts for and the vendors it buys from.\",\n      \"populate\": true,\n      \"sources\": [\n        {\"oracle\": \"trade\", \"table\": \"dbo_Customer\", \"list_all\": {\"tool\": \"trade_read_records\", \"arguments\": {\"entity\": \"dbo_Customer\", \"first\": 1000}}},\n        {\"oracle\": \"trade\", \"table\": \"dbo_Vendor\", \"list_all\": {\"tool\": \"trade_read_records\", \"arguments\": {\"entity\": \"dbo_Vendor\", \"first\": 1000}}}\n      ]\n    },\n    {\n      \"name\": \"Customers\",\n      \"outline_line\": \"Companies we deal with\",\n      \"parents\": [\"Companies we deal with\"],\n      \"members_are\": \"The companies the shop makes parts for.\",\n      \"populate\": true,\n      \"sources\": [\n        {\"oracle\": \"trade\", \"table\": \"dbo_Customer\", \"list_all\": {\"tool\": \"trade_read_records\", \"arguments\": {\"entity\": \"dbo_Customer\", \"first\": 1000}}}\n      ]\n    },\n    {\n      \"name\": \"Vendors\",\n      \"outline_line\": \"Companies we deal with\",\n      \"parents\": [\"Companies we deal with\"],\n      \"members_are\": \"The companies the shop buys from: material, tooling, coolant, services and temp staff.\",\n      \"populate\": true,\n      \"sources\": [\n        {\"oracle\": \"trade\", \"table\": \"dbo_Vendor\", \"list_all\": {\"tool\": \"trade_read_records\", \"arguments\": {\"entity\": \"dbo_Vendor\", \"first\": 1000}}}\n      ]\n    },\n    {\n      \"name\": \"Stations\",\n      \"outline_line\": \"Stations\",\n      \"parents\": [\"resource\"],\n      \"members_are\": \"The machines and benches work moves through, such as saws, machining centers, deburr, inspection and shipping.\",\n      \"populate\": true,\n      \"sources\": [\n        {\"oracle\": \"production\", \"table\": \"dbo_Work_Center\", \"list_all\": {\"tool\": \"production_read_records\", \"arguments\": {\"entity\": \"dbo_Work_Center\", \"first\": 1000}}}\n      ]\n    },\n    {\n      \"name\": \"Shop equipment\",\n      \"outline_line\": \"Shop equipment\",\n      \"parents\": [\"resource\"],\n      \"members_are\": \"Things the shop owns and looks after that are not stations, such as forklifts, the compressor and gage sets.\",\n      \"populate\": true,\n      \"sources\": [\n        {\"oracle\": \"production\", \"table\": \"dbo_Equipment\", \"list_all\": {\"tool\": \"production_read_records\", \"arguments\": {\"entity\": \"dbo_Equipment\", \"first\": 1000}}}\n      ]\n    },\n    {\n      \"name\": \"Material and parts\",\n      \"outline_line\": \"Material and parts\",\n      \"parents\": [\"resource\"],\n      \"members_are\": \"The stock the shop buys and the parts it makes for customers.\",\n      \"populate\": true,\n      \"sources\": [\n        {\"oracle\": \"production\", \"table\": \"dbo_Material\", \"list_all\": {\"tool\": \"production_read_records\", \"arguments\": {\"entity\": \"dbo_Material\", \"first\": 1000}}}\n      ]\n    },\n    {\n      \"name\": \"Stock we buy\",\n      \"outline_line\": \"Material and parts\",\n      \"parents\": [\"Material and parts\"],\n      \"members_are\": \"The raw stock the shop buys and keeps on its racks.\",\n      \"populate\": true,\n      \"sources\": [\n        {\"oracle\": \"production\", \"table\": \"dbo_Material\", \"list_all\": {\"tool\": \"production_read_records\", \"arguments\": {\"entity\": \"dbo_Material\", \"first\": 1000, \"filter\": \"Type eq 'Raw'\"}}}\n      ]\n    },\n    {\n      \"name\": \"Parts we make for customers\",\n      \"outline_line\": \"Material and parts\",\n      \"parents\": [\"Material and parts\"],\n      \"members_are\": \"The finished parts the shop makes for its customers.\",\n      \"populate\": true,\n      \"sources\": [\n        {\"oracle\": \"production\", \"table\": \"dbo_Material\", \"list_all\": {\"tool\": \"production_read_records\", \"arguments\": {\"entity\": \"dbo_Material\", \"first\": 1000, \"filter\": \"Type eq 'Finished'\"}}}\n      ]\n    },\n    {\n      \"name\": \"Jobs\",\n      \"outline_line\": \"Jobs\",\n      \"parents\": [\"commitment\"],\n      \"members_are\": \"A run of a part for a customer, with a quantity and a promised date.\",\n      \"populate\": false,\n      \"sources\": [\n        {\"oracle\": \"production\", \"table\": \"dbo_Job\", \"list_all\": {\"tool\": \"production_read_records\", \"arguments\": {\"entity\": \"dbo_Job\", \"first\": 1000}}}\n      ]\n    },\n    {\n      \"name\": \"Customer orders\",\n      \"outline_line\": \"Customer orders\",\n      \"parents\": [\"commitment\"],\n      \"members_are\": \"What a customer has ordered from the shop.\",\n      \"populate\": false,\n      \"sources\": [\n        {\"oracle\": \"trade\", \"table\": \"dbo_Sales_Order\", \"list_all\": {\"tool\": \"trade_read_records\", \"arguments\": {\"entity\": \"dbo_Sales_Order\", \"first\": 1000}}}\n      ]\n    },\n    {\n      \"name\": \"Purchases\",\n      \"outline_line\": \"Purchases\",\n      \"parents\": [\"commitment\"],\n      \"members_are\": \"What the shop has ordered from a vendor.\",\n      \"populate\": false,\n      \"sources\": [\n        {\"oracle\": \"trade\", \"table\": \"dbo_Purchase_Order\", \"list_all\": {\"tool\": \"trade_read_records\", \"arguments\": {\"entity\": \"dbo_Purchase_Order\", \"first\": 1000}}}\n      ]\n    },\n    {\n      \"name\": \"Maintenance work\",\n      \"outline_line\": \"Maintenance work\",\n      \"parents\": [\"commitment\"],\n      \"members_are\": \"A repair or service owed on a station or a piece of equipment.\",\n      \"populate\": false,\n      \"sources\": [\n        {\"oracle\": \"production\", \"table\": \"dbo_Maintenance\", \"list_all\": {\"tool\": \"production_read_records\", \"arguments\": {\"entity\": \"dbo_Maintenance\", \"first\": 1000}}}\n      ]\n    },\n    {\n      \"name\": \"Work done\",\n      \"outline_line\": \"Work done\",\n      \"parents\": [\"action\"],\n      \"members_are\": \"The work that happened on jobs: the steps of a job as they are run, and the time worked.\",\n      \"populate\": false,\n      \"sources\": [\n        {\"oracle\": \"production\", \"table\": \"dbo_Job_Operation\", \"list_all\": {\"tool\": \"production_read_records\", \"arguments\": {\"entity\": \"dbo_Job_Operation\", \"first\": 1000}}},\n        {\"oracle\": \"people\", \"table\": \"dbo_Time_Punch\", \"list_all\": {\"tool\": \"people_read_records\", \"arguments\": {\"entity\": \"dbo_Time_Punch\", \"first\": 1000}}}\n      ]\n    },\n    {\n      \"name\": \"Job steps\",\n      \"outline_line\": \"Work done\",\n      \"parents\": [\"Work done\"],\n      \"members_are\": \"The steps of a job as they are run, in sequence through the stations.\",\n      \"populate\": false,\n      \"sources\": [\n        {\"oracle\": \"production\", \"table\": \"dbo_Job_Operation\", \"list_all\": {\"tool\": \"production_read_records\", \"arguments\": {\"entity\": \"dbo_Job_Operation\", \"first\": 1000}}}\n      ]\n    },\n    {\n      \"name\": \"Time worked\",\n      \"outline_line\": \"Work done\",\n      \"parents\": [\"Work done\"],\n      \"members_are\": \"The time people clock against a job and a station.\",\n      \"populate\": false,\n      \"sources\": [\n        {\"oracle\": \"people\", \"table\": \"dbo_Time_Punch\", \"list_all\": {\"tool\": \"people_read_records\", \"arguments\": {\"entity\": \"dbo_Time_Punch\", \"first\": 1000}}}\n      ]\n    },\n    {\n      \"name\": \"Problems\",\n      \"outline_line\": \"Problems\",\n      \"parents\": [\"event\"],\n      \"members_are\": \"A quality problem on a job or part, trouble with a machine, a safety incident or an injury.\",\n      \"populate\": false,\n      \"sources\": []\n    },\n    {\n      \"name\": \"Decisions\",\n      \"outline_line\": \"Decisions\",\n      \"parents\": [\"decision\"],\n      \"members_are\": \"What the shop decides about pricing, staffing and scheduling.\",\n      \"populate\": false,\n      \"sources\": []\n    }\n  ],\n  \"proposals\": [\n    {\n      \"name\": \"Department\",\n      \"why\": \"A functional area of the shop is a kind of thing in the organisation the outline never lists, yet both people and stations are organized by it; the graph would miss how the shop is structured. If accepted it would need a home near the framework roots (an organizational unit, not an agent or a machine).\",\n      \"found\": \"dbo_Employee.Department (Machining, Quality, Assembly, Shipping, Sales) and dbo_Work_Center.Department (Machining, Finishing, Quality, Material, Shipping) share a set of named departments.\"\n    },\n    {\n      \"name\": \"Location\",\n      \"why\": \"The outline has no kind for the places where things sit; equipment and stock both reference named locations, and a place the shop controls resembles the framework's resource examples (a building). The outline's kinds carry locations only as attributes.\",\n      \"found\": \"dbo_Equipment.Location (Warehouse, Dock, Saw) and dbo_Material.Location (Rack A, Rack C).\"\n    }\n  ]\n}\n```",
+ "answer": {
+  "classes": [
+   {
+    "name": "Our people",
+    "outline_line": "Our people",
+    "parents": [
+     "agent"
+    ],
+    "members_are": "Everyone who works at the shop, including temps an agency places with us.",
+    "populate": true,
+    "sources": [
+     {
+      "oracle": "people",
+      "table": "dbo_Employee",
+      "list_all": {
+       "tool": "people_read_records",
+       "arguments": {
+        "entity": "dbo_Employee",
+        "first": 1000
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Companies we deal with",
+    "outline_line": "Companies we deal with",
+    "parents": [
+     "agent"
+    ],
+    "members_are": "The companies the shop deals with: the customers it makes parts for and the vendors it buys from.",
+    "populate": true,
+    "sources": [
+     {
+      "oracle": "trade",
+      "table": "dbo_Customer",
+      "list_all": {
+       "tool": "trade_read_records",
+       "arguments": {
+        "entity": "dbo_Customer",
+        "first": 1000
+       }
+      }
+     },
+     {
+      "oracle": "trade",
+      "table": "dbo_Vendor",
+      "list_all": {
+       "tool": "trade_read_records",
+       "arguments": {
+        "entity": "dbo_Vendor",
+        "first": 1000
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Customers",
+    "outline_line": "Companies we deal with",
+    "parents": [
+     "Companies we deal with"
+    ],
+    "members_are": "The companies the shop makes parts for.",
+    "populate": true,
+    "sources": [
+     {
+      "oracle": "trade",
+      "table": "dbo_Customer",
+      "list_all": {
+       "tool": "trade_read_records",
+       "arguments": {
+        "entity": "dbo_Customer",
+        "first": 1000
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Vendors",
+    "outline_line": "Companies we deal with",
+    "parents": [
+     "Companies we deal with"
+    ],
+    "members_are": "The companies the shop buys from: material, tooling, coolant, services and temp staff.",
+    "populate": true,
+    "sources": [
+     {
+      "oracle": "trade",
+      "table": "dbo_Vendor",
+      "list_all": {
+       "tool": "trade_read_records",
+       "arguments": {
+        "entity": "dbo_Vendor",
+        "first": 1000
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Stations",
+    "outline_line": "Stations",
+    "parents": [
+     "resource"
+    ],
+    "members_are": "The machines and benches work moves through, such as saws, machining centers, deburr, inspection and shipping.",
+    "populate": true,
+    "sources": [
+     {
+      "oracle": "production",
+      "table": "dbo_Work_Center",
+      "list_all": {
+       "tool": "production_read_records",
+       "arguments": {
+        "entity": "dbo_Work_Center",
+        "first": 1000
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Shop equipment",
+    "outline_line": "Shop equipment",
+    "parents": [
+     "resource"
+    ],
+    "members_are": "Things the shop owns and looks after that are not stations, such as forklifts, the compressor and gage sets.",
+    "populate": true,
+    "sources": [
+     {
+      "oracle": "production",
+      "table": "dbo_Equipment",
+      "list_all": {
+       "tool": "production_read_records",
+       "arguments": {
+        "entity": "dbo_Equipment",
+        "first": 1000
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Material and parts",
+    "outline_line": "Material and parts",
+    "parents": [
+     "resource"
+    ],
+    "members_are": "The stock the shop buys and the parts it makes for customers.",
+    "populate": true,
+    "sources": [
+     {
+      "oracle": "production",
+      "table": "dbo_Material",
+      "list_all": {
+       "tool": "production_read_records",
+       "arguments": {
+        "entity": "dbo_Material",
+        "first": 1000
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Stock we buy",
+    "outline_line": "Material and parts",
+    "parents": [
+     "Material and parts"
+    ],
+    "members_are": "The raw stock the shop buys and keeps on its racks.",
+    "populate": true,
+    "sources": [
+     {
+      "oracle": "production",
+      "table": "dbo_Material",
+      "list_all": {
+       "tool": "production_read_records",
+       "arguments": {
+        "entity": "dbo_Material",
+        "first": 1000,
+        "filter": "Type eq 'Raw'"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Parts we make for customers",
+    "outline_line": "Material and parts",
+    "parents": [
+     "Material and parts"
+    ],
+    "members_are": "The finished parts the shop makes for its customers.",
+    "populate": true,
+    "sources": [
+     {
+      "oracle": "production",
+      "table": "dbo_Material",
+      "list_all": {
+       "tool": "production_read_records",
+       "arguments": {
+        "entity": "dbo_Material",
+        "first": 1000,
+        "filter": "Type eq 'Finished'"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Jobs",
+    "outline_line": "Jobs",
+    "parents": [
+     "commitment"
+    ],
+    "members_are": "A run of a part for a customer, with a quantity and a promised date.",
+    "populate": false,
+    "sources": [
+     {
+      "oracle": "production",
+      "table": "dbo_Job",
+      "list_all": {
+       "tool": "production_read_records",
+       "arguments": {
+        "entity": "dbo_Job",
+        "first": 1000
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Customer orders",
+    "outline_line": "Customer orders",
+    "parents": [
+     "commitment"
+    ],
+    "members_are": "What a customer has ordered from the shop.",
+    "populate": false,
+    "sources": [
+     {
+      "oracle": "trade",
+      "table": "dbo_Sales_Order",
+      "list_all": {
+       "tool": "trade_read_records",
+       "arguments": {
+        "entity": "dbo_Sales_Order",
+        "first": 1000
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Purchases",
+    "outline_line": "Purchases",
+    "parents": [
+     "commitment"
+    ],
+    "members_are": "What the shop has ordered from a vendor.",
+    "populate": false,
+    "sources": [
+     {
+      "oracle": "trade",
+      "table": "dbo_Purchase_Order",
+      "list_all": {
+       "tool": "trade_read_records",
+       "arguments": {
+        "entity": "dbo_Purchase_Order",
+        "first": 1000
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Maintenance work",
+    "outline_line": "Maintenance work",
+    "parents": [
+     "commitment"
+    ],
+    "members_are": "A repair or service owed on a station or a piece of equipment.",
+    "populate": false,
+    "sources": [
+     {
+      "oracle": "production",
+      "table": "dbo_Maintenance",
+      "list_all": {
+       "tool": "production_read_records",
+       "arguments": {
+        "entity": "dbo_Maintenance",
+        "first": 1000
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Work done",
+    "outline_line": "Work done",
+    "parents": [
+     "action"
+    ],
+    "members_are": "The work that happened on jobs: the steps of a job as they are run, and the time worked.",
+    "populate": false,
+    "sources": [
+     {
+      "oracle": "production",
+      "table": "dbo_Job_Operation",
+      "list_all": {
+       "tool": "production_read_records",
+       "arguments": {
+        "entity": "dbo_Job_Operation",
+        "first": 1000
+       }
+      }
+     },
+     {
+      "oracle": "people",
+      "table": "dbo_Time_Punch",
+      "list_all": {
+       "tool": "people_read_records",
+       "arguments": {
+        "entity": "dbo_Time_Punch",
+        "first": 1000
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Job steps",
+    "outline_line": "Work done",
+    "parents": [
+     "Work done"
+    ],
+    "members_are": "The steps of a job as they are run, in sequence through the stations.",
+    "populate": false,
+    "sources": [
+     {
+      "oracle": "production",
+      "table": "dbo_Job_Operation",
+      "list_all": {
+       "tool": "production_read_records",
+       "arguments": {
+        "entity": "dbo_Job_Operation",
+        "first": 1000
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Time worked",
+    "outline_line": "Work done",
+    "parents": [
+     "Work done"
+    ],
+    "members_are": "The time people clock against a job and a station.",
+    "populate": false,
+    "sources": [
+     {
+      "oracle": "people",
+      "table": "dbo_Time_Punch",
+      "list_all": {
+       "tool": "people_read_records",
+       "arguments": {
+        "entity": "dbo_Time_Punch",
+        "first": 1000
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Problems",
+    "outline_line": "Problems",
+    "parents": [
+     "event"
+    ],
+    "members_are": "A quality problem on a job or part, trouble with a machine, a safety incident or an injury.",
+    "populate": false,
+    "sources": []
+   },
+   {
+    "name": "Decisions",
+    "outline_line": "Decisions",
+    "parents": [
+     "decision"
+    ],
+    "members_are": "What the shop decides about pricing, staffing and scheduling.",
+    "populate": false,
+    "sources": []
+   }
+  ],
+  "proposals": [
+   {
+    "name": "Department",
+    "why": "A functional area of the shop is a kind of thing in the organisation the outline never lists, yet both people and stations are organized by it; the graph would miss how the shop is structured. If accepted it would need a home near the framework roots (an organizational unit, not an agent or a machine).",
+    "found": "dbo_Employee.Department (Machining, Quality, Assembly, Shipping, Sales) and dbo_Work_Center.Department (Machining, Finishing, Quality, Material, Shipping) share a set of named departments."
+   },
+   {
+    "name": "Location",
+    "why": "The outline has no kind for the places where things sit; equipment and stock both reference named locations, and a place the shop controls resembles the framework's resource examples (a building). The outline's kinds carry locations only as attributes.",
+    "found": "dbo_Equipment.Location (Warehouse, Dock, Saw) and dbo_Material.Location (Rack A, Rack C)."
+   }
+  ]
+ }
+}

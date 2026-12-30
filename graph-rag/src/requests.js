@@ -25,7 +25,7 @@ export const ASSERTIONS = " AND (_kind IS NULL OR _kind IN ['document', 'section
 export const openNeedsClause = (now = Date.now()) => ` AND (_kind IS NULL OR _kind IN ['document', 'section'] OR (_kind = 'need' AND _status = 'open' AND _open_until > '${new Date(now).toISOString()}'))`;
 
 export async function ensureNeedSchema() {
-  for (const prop of ["_kind", "_qid", "_asker", "_asked_by", "_status", "_open_until", "_joined_into", "_questions", "_dismissed"]) {
+  for (const prop of ["_kind", "_qid", "_asker", "_asked_by", "_status", "_open_until", "_joined_into", "_questions", "_dismissed", "_met_by"]) {
     await adbCommand(`CREATE PROPERTY ${ENTITY_LABEL}.${prop} IF NOT EXISTS STRING`).catch(() => {});
   }
   await adbCommand(`CREATE PROPERTY ${ENTITY_LABEL}._asked IF NOT EXISTS INTEGER`).catch(() => {});
@@ -52,6 +52,7 @@ const needOf = (r) => ({
   asked: Number(r._asked ?? 1),
   questions: JSON.parse(r._questions || "[]"),
   dismissed: JSON.parse(r._dismissed || "[]"),
+  met_by: r._met_by ?? null,
 });
 
 async function loadNeed(qid) {

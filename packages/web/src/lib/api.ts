@@ -1,4 +1,4 @@
-import type { AgentRecord, AgentRuntimeSummary, ModelLabel, ModelView, ProfileRecord, ProviderView } from "@gwarestrin/shared";
+import type { AgentRecord, AgentRuntimeSummary, ModelLabel, ModelView, ProfileRecord, ProviderView, SetThreadRecordInput, ThreadRecordState } from "@gwarestrin/shared";
 
 async function json<T>(res: Response): Promise<T> {
   if (!res.ok) {
@@ -36,6 +36,13 @@ export interface PositionsView {
   canGrantStanding?: boolean;
 }
 
+/** the authority map: `classes[name].authority`, `classes[name].attributes[attr]` and `attributes[attr]` name position ids */
+export interface AuthorityMap {
+  classes: Record<string, { authority?: string; attributes?: Record<string, string> }>;
+  attributes: Record<string, string>;
+  default?: string;
+}
+
 export interface OrgPolicy {
   maxGrantDays: number;
   defaultShareDays: number;
@@ -43,8 +50,10 @@ export interface OrgPolicy {
   peopleShareDirectly: boolean;
   gradingEnabled: boolean;
   gradingConfidence: number;
-  /** what grading may hide an entry from its writer's team for; anything else stays where it's written */
+  /** what grading may hide an entry from its writer's team for; anything else stays where it's written (the residue: text that maps to no class) */
   restrictedTopics: string[];
+  /** commitment classes and attributes -> the position holding authority over them (visibility, proposals and placement read it) */
+  authorityMap: AuthorityMap;
   derivedWindowHours: number;
   requestDays: number;
   pruneAfterDays: number;
@@ -65,8 +74,6 @@ export interface GraphWorkerView {
   open_questions?: number;
   open_proposals?: number;
   master?: MasterStatus | null;
-  /** triage of saved entries by a decision model (today) */
-  triage?: TriageStats | null;
   /** model routes and the decision API: one that's out pauses the work that needs it */
   dependencies?: Record<string, DependencyHealth>;
   /** graph-rag's background loops: one that keeps failing shows here */
@@ -76,16 +83,6 @@ export interface GraphWorkerView {
 }
 export type DependencyHealth = { ok: true; at?: string | null } | { ok: false; since: string; reason: string; retry_at: string };
 export type LoopHealth = { ok: true; at?: string | null } | { ok: false; since: string; failures: number; error: string };
-export interface TriageStats {
-  on: boolean;
-  model: string | null;
-  today: number;
-  byLevel: Record<string, number>;
-  settledNames: number;
-  sampled: number;
-  /** of triaged entries a worker then handled: it found something to do, or nothing */
-  outcomes: { needed: number; nothing_done: number };
-}
 
 /** the graph worker pool: agent threads, one per queue entry (see graph-rag/src/pool.js) */
 export interface PoolSettings {
@@ -331,6 +328,18 @@ export const api = {
       const body = (await res.json().catch(() => ({}))) as { error?: string };
       throw new Error(body.error ?? `delete failed: ${res.status}`);
     }
+  },
+  /** the current conversation's on/off-record state */
+  async threadRecord(id: string): Promise<ThreadRecordState> {
+    const r = await json<{ record: ThreadRecordState }>(await fetch(`/api/agents/${id}/record`));
+    return r.record;
+  },
+  /** the person switches the current conversation on or off record */
+  async setThreadRecord(id: string, input: SetThreadRecordInput): Promise<ThreadRecordState> {
+    const r = await json<{ record: ThreadRecordState }>(
+      await fetch(`/api/agents/${id}/record`, { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(input) }),
+    );
+    return r.record;
   },
   async startAgent(id: string): Promise<AgentRuntimeSummary> {
     const r = await json<{ runtime: AgentRuntimeSummary }>(await fetch(`/api/agents/${id}/start`, { method: "POST" }));

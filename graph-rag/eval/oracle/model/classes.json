@@ -1,0 +1,266 @@
+{
+  "classes": [
+    {
+      "name": "agent",
+      "parents": [],
+      "description": "A person, an organization or an AI agent."
+    },
+    {
+      "name": "commitment",
+      "parents": [],
+      "description": "An obligation one agent has to another to do or deliver something by some time: an order, a promise, a task, a need someone must meet."
+    },
+    {
+      "name": "event",
+      "parents": [],
+      "description": "Something that happened at a time."
+    },
+    {
+      "name": "resource",
+      "parents": [],
+      "description": "Anything of value the organization controls: a machine, a vehicle, a building, material, software."
+    },
+    {
+      "name": "decision",
+      "parents": [
+        "event"
+      ],
+      "description": "A decision someone made."
+    },
+    {
+      "name": "action",
+      "parents": [
+        "event"
+      ],
+      "description": "Something someone did."
+    },
+    {
+      "name": "Organization",
+      "parents": [
+        "agent"
+      ],
+      "description": "A company the shop deals with: a customer or a vendor."
+    },
+    {
+      "name": "Customer",
+      "parents": [
+        "Organization"
+      ],
+      "description": "A company that orders parts.",
+      "represented_in": {
+        "oracle": "mssql",
+        "identity": "mssql:dbo_Customer",
+        "views": {
+          "read": [
+            "mssql_read_records {\"entity\": \"dbo_Customer\", \"filter\": \"Customer eq '{key}'\"}"
+          ],
+          "write": []
+        }
+      }
+    },
+    {
+      "name": "Vendor",
+      "parents": [
+        "Organization"
+      ],
+      "description": "A company the shop buys from.",
+      "represented_in": {
+        "oracle": "mssql",
+        "identity": "mssql:dbo_Vendor",
+        "views": {
+          "read": [
+            "mssql_read_records {\"entity\": \"dbo_Vendor\", \"filter\": \"Vendor eq '{key}'\"}"
+          ],
+          "write": []
+        }
+      }
+    },
+    {
+      "name": "Employee",
+      "parents": [
+        "agent"
+      ],
+      "description": "A person who works at the shop.",
+      "represented_in": {
+        "oracle": "mssql",
+        "identity": "mssql:dbo_Employee",
+        "views": {
+          "read": [
+            "mssql_read_records {\"entity\": \"dbo_Employee\", \"filter\": \"Employee eq '{key}'\"}"
+          ],
+          "write": []
+        }
+      }
+    },
+    {
+      "name": "Job",
+      "parents": [
+        "commitment"
+      ],
+      "description": "A production job: a quantity of a part promised to a customer by a date.",
+      "represented_in": {
+        "oracle": "mssql",
+        "identity": "mssql:dbo_Job",
+        "views": {
+          "read": [
+            "mssql_read_records {\"entity\": \"dbo_Job\", \"filter\": \"Job eq {key}\"}",
+            "mssql_read_records {\"entity\": \"dbo_Job_Operation\", \"filter\": \"Job eq {key}\", \"orderby\": [\"Sequence asc\"]}"
+          ],
+          "write": [
+            "mssql_update_record {\"entity\": \"dbo_Job\", \"keys\": {\"Job\": {key}}, \"fields\": {}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Job Operation",
+      "parents": [
+        "Job"
+      ],
+      "description": "One step of a job at a work center.",
+      "represented_in": {
+        "oracle": "mssql",
+        "identity": "mssql:dbo_Job_Operation",
+        "views": {
+          "read": [
+            "mssql_read_records {\"entity\": \"dbo_Job_Operation\", \"filter\": \"Job_Operation eq {key}\"}"
+          ],
+          "write": [
+            "mssql_update_record {\"entity\": \"dbo_Job_Operation\", \"keys\": {\"Job_Operation\": {key}}, \"fields\": {}}",
+            "mssql_create_record {\"entity\": \"dbo_Job_Operation\", \"data\": {}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Sales Order",
+      "parents": [
+        "commitment"
+      ],
+      "description": "A customer's order.",
+      "represented_in": {
+        "oracle": "mssql",
+        "identity": "mssql:dbo_Sales_Order",
+        "views": {
+          "read": [
+            "mssql_read_records {\"entity\": \"dbo_Sales_Order\", \"filter\": \"Sales_Order eq {key}\"}"
+          ],
+          "write": [
+            "mssql_update_record {\"entity\": \"dbo_Sales_Order\", \"keys\": {\"Sales_Order\": {key}}, \"fields\": {}}",
+            "mssql_create_record {\"entity\": \"dbo_Sales_Order\", \"data\": {}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Purchase Order",
+      "parents": [
+        "commitment"
+      ],
+      "description": "An order the shop placed with a vendor.",
+      "represented_in": {
+        "oracle": "mssql",
+        "identity": "mssql:dbo_Purchase_Order",
+        "views": {
+          "read": [
+            "mssql_read_records {\"entity\": \"dbo_Purchase_Order\", \"filter\": \"Purchase_Order eq {key}\"}"
+          ],
+          "write": [
+            "mssql_update_record {\"entity\": \"dbo_Purchase_Order\", \"keys\": {\"Purchase_Order\": {key}}, \"fields\": {}}",
+            "mssql_create_record {\"entity\": \"dbo_Purchase_Order\", \"data\": {}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Maintenance Issue",
+      "parents": [
+        "event"
+      ],
+      "description": "Maintenance work or a fault on a machine or work center.",
+      "represented_in": {
+        "oracle": "mssql",
+        "identity": "mssql:dbo_Maintenance",
+        "views": {
+          "read": [
+            "mssql_read_records {\"entity\": \"dbo_Maintenance\", \"filter\": \"Maintenance eq {key}\"}"
+          ],
+          "write": [
+            "mssql_update_record {\"entity\": \"dbo_Maintenance\", \"keys\": {\"Maintenance\": {key}}, \"fields\": {}}",
+            "mssql_create_record {\"entity\": \"dbo_Maintenance\", \"data\": {}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Time Punch",
+      "parents": [
+        "event"
+      ],
+      "description": "An employee clocking in or out.",
+      "represented_in": {
+        "oracle": "mssql",
+        "identity": "mssql:dbo_Time_Punch",
+        "views": {
+          "read": [
+            "mssql_read_records {\"entity\": \"dbo_Time_Punch\", \"filter\": \"Time_Punch eq {key}\"}"
+          ],
+          "write": []
+        }
+      }
+    },
+    {
+      "name": "Equipment",
+      "parents": [
+        "resource"
+      ],
+      "description": "A piece of equipment: a forklift, a gage set.",
+      "represented_in": {
+        "oracle": "mssql",
+        "identity": "mssql:dbo_Equipment",
+        "views": {
+          "read": [
+            "mssql_read_records {\"entity\": \"dbo_Equipment\", \"filter\": \"Equipment eq '{key}'\"}"
+          ],
+          "write": []
+        }
+      }
+    },
+    {
+      "name": "Material",
+      "parents": [
+        "resource"
+      ],
+      "description": "A raw material or a finished part number.",
+      "represented_in": {
+        "oracle": "mssql",
+        "identity": "mssql:dbo_Material",
+        "views": {
+          "read": [
+            "mssql_read_records {\"entity\": \"dbo_Material\", \"filter\": \"Material eq '{key}'\"}"
+          ],
+          "write": []
+        }
+      }
+    },
+    {
+      "name": "Work Center",
+      "parents": [
+        "resource"
+      ],
+      "description": "A machine or station jobs run through.",
+      "represented_in": {
+        "oracle": "mssql",
+        "identity": "mssql:dbo_Work_Center",
+        "views": {
+          "read": [
+            "mssql_read_records {\"entity\": \"dbo_Work_Center\", \"filter\": \"Work_Center eq '{key}'\"}"
+          ],
+          "write": [
+            "mssql_update_record {\"entity\": \"dbo_Work_Center\", \"keys\": {\"Work_Center\": \"{key}\"}, \"fields\": {}}"
+          ]
+        }
+      }
+    }
+  ]
+}

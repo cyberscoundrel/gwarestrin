@@ -1,0 +1,2439 @@
+{
+ "criterion": "read by hand after the passes. beyond: a class the bare outline does not name (it names people, companies, machines, equipment, material, parts, the work and orders owed, work done, problems and decisions, under the four framework roots; a job counts as the work owed). reading: a kind of thing the shop has or does, or a kind of record.",
+ "cases": [
+  {
+   "arm": "S",
+   "n": 1,
+   "name": "decision",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 1,
+   "name": "action",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 1,
+   "name": "person",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 1,
+   "name": "company",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 1,
+   "name": "customer",
+   "beyond": true,
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop"
+  },
+  {
+   "arm": "S",
+   "n": 1,
+   "name": "vendor",
+   "beyond": true,
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop"
+  },
+  {
+   "arm": "S",
+   "n": 1,
+   "name": "machine",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 1,
+   "name": "equipment",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 1,
+   "name": "material",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 1,
+   "name": "part",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 1,
+   "name": "work",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 1,
+   "name": "order",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 1,
+   "name": "sales order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the order a customer placed with the shop; the name is also the ERP's record type"
+  },
+  {
+   "arm": "S",
+   "n": 1,
+   "name": "purchase order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the shop's order to a vendor; the name is also the ERP's record type"
+  },
+  {
+   "arm": "S",
+   "n": 1,
+   "name": "problem",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 2,
+   "name": "decision",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 2,
+   "name": "person",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 2,
+   "name": "company",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 2,
+   "name": "machine",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 2,
+   "name": "equipment",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 2,
+   "name": "material",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 2,
+   "name": "part",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 2,
+   "name": "work",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 2,
+   "name": "order",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 2,
+   "name": "work done",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 2,
+   "name": "problem",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 3,
+   "name": "agent",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 3,
+   "name": "commitment",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 3,
+   "name": "event",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 3,
+   "name": "resource",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 3,
+   "name": "decision",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 3,
+   "name": "action",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 3,
+   "name": "person",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 3,
+   "name": "company",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 3,
+   "name": "job",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 3,
+   "name": "order",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 3,
+   "name": "problem",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 3,
+   "name": "machine",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 3,
+   "name": "equipment",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 3,
+   "name": "material",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 3,
+   "name": "part",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 4,
+   "name": "decision",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 4,
+   "name": "action",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 4,
+   "name": "person",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 4,
+   "name": "company",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 4,
+   "name": "machine",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 4,
+   "name": "equipment",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 4,
+   "name": "material",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 4,
+   "name": "part",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 4,
+   "name": "work",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 4,
+   "name": "order",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 4,
+   "name": "problem",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 5,
+   "name": "decision",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 5,
+   "name": "person",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 5,
+   "name": "company",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 5,
+   "name": "machine",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 5,
+   "name": "equipment",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 5,
+   "name": "material",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 5,
+   "name": "part",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 5,
+   "name": "work",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 5,
+   "name": "order",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 5,
+   "name": "work done",
+   "beyond": false
+  },
+  {
+   "arm": "S",
+   "n": 5,
+   "name": "problem",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 1,
+   "name": "person",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 1,
+   "name": "company",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 1,
+   "name": "customer",
+   "beyond": true,
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop"
+  },
+  {
+   "arm": "C",
+   "n": 1,
+   "name": "vendor",
+   "beyond": true,
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop"
+  },
+  {
+   "arm": "C",
+   "n": 1,
+   "name": "station",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "C",
+   "n": 1,
+   "name": "equipment",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 1,
+   "name": "material",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 1,
+   "name": "part",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 1,
+   "name": "order",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 1,
+   "name": "sales order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the order a customer placed with the shop; the name is also the ERP's record type"
+  },
+  {
+   "arm": "C",
+   "n": 1,
+   "name": "purchase order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the shop's order to a vendor; the name is also the ERP's record type"
+  },
+  {
+   "arm": "C",
+   "n": 1,
+   "name": "customer purchase order",
+   "beyond": true,
+   "reading": "record",
+   "note": "a number the shop types on its sales orders; no record of its own; a document reference rather than something the shop has or does"
+  },
+  {
+   "arm": "C",
+   "n": 1,
+   "name": "production job",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 1,
+   "name": "job step",
+   "beyond": true,
+   "reading": "thing",
+   "note": "a step of work the shop runs"
+  },
+  {
+   "arm": "C",
+   "n": 1,
+   "name": "time punch",
+   "beyond": true,
+   "reading": "record",
+   "note": "a clock record of time worked; the thing is the work session"
+  },
+  {
+   "arm": "C",
+   "n": 1,
+   "name": "maintenance ticket",
+   "beyond": true,
+   "reading": "record",
+   "note": "named as the ticket that records maintenance work, not the work itself"
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "agent",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "commitment",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "event",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "resource",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "decision",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "action",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "person",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "employee",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "temporary worker",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "company",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "customer",
+   "beyond": true,
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop"
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "vendor",
+   "beyond": true,
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop"
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "coolant supplier",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "station",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "machine",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "machining center",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "turning center",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "equipment",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "forklift",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "material",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "raw stock",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "finished part",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "order",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "sales order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the order a customer placed with the shop; the name is also the ERP's record type"
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "purchase order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the shop's order to a vendor; the name is also the ERP's record type"
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "production job",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "job step",
+   "beyond": true,
+   "reading": "thing",
+   "note": "a step of work the shop runs"
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "clock punch",
+   "beyond": true,
+   "reading": "record",
+   "note": "as time punch"
+  },
+  {
+   "arm": "C",
+   "n": 2,
+   "name": "maintenance ticket",
+   "beyond": true,
+   "reading": "record",
+   "note": "named as the ticket that records maintenance work, not the work itself"
+  },
+  {
+   "arm": "C",
+   "n": 3,
+   "name": "agent",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 3,
+   "name": "commitment",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 3,
+   "name": "event",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 3,
+   "name": "resource",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 3,
+   "name": "decision",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 3,
+   "name": "action",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 3,
+   "name": "Person",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 3,
+   "name": "Company",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 3,
+   "name": "Customer",
+   "beyond": true,
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop"
+  },
+  {
+   "arm": "C",
+   "n": 3,
+   "name": "Vendor",
+   "beyond": true,
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop"
+  },
+  {
+   "arm": "C",
+   "n": 3,
+   "name": "Machine",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 3,
+   "name": "Equipment",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 3,
+   "name": "Material",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 3,
+   "name": "Raw material",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "C",
+   "n": 3,
+   "name": "Part",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 3,
+   "name": "Job",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 3,
+   "name": "Operation",
+   "beyond": true,
+   "reading": "thing",
+   "note": "a step of work the shop runs"
+  },
+  {
+   "arm": "C",
+   "n": 3,
+   "name": "Order",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 3,
+   "name": "Sales order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the order a customer placed with the shop; the name is also the ERP's record type"
+  },
+  {
+   "arm": "C",
+   "n": 3,
+   "name": "Purchase order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the shop's order to a vendor; the name is also the ERP's record type"
+  },
+  {
+   "arm": "C",
+   "n": 3,
+   "name": "Customer purchase order",
+   "beyond": true,
+   "reading": "record",
+   "note": "a number the shop types on its sales orders; no record of its own; a document reference rather than something the shop has or does"
+  },
+  {
+   "arm": "C",
+   "n": 3,
+   "name": "Work session",
+   "beyond": true,
+   "reading": "thing",
+   "note": "time an employee worked on a job at a station"
+  },
+  {
+   "arm": "C",
+   "n": 3,
+   "name": "Maintenance ticket",
+   "beyond": true,
+   "reading": "record",
+   "note": "named as the ticket that records maintenance work, not the work itself"
+  },
+  {
+   "arm": "C",
+   "n": 4,
+   "name": "decision",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 4,
+   "name": "person",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 4,
+   "name": "employee",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "C",
+   "n": 4,
+   "name": "company",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 4,
+   "name": "customer",
+   "beyond": true,
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop"
+  },
+  {
+   "arm": "C",
+   "n": 4,
+   "name": "vendor",
+   "beyond": true,
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop"
+  },
+  {
+   "arm": "C",
+   "n": 4,
+   "name": "department",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "C",
+   "n": 4,
+   "name": "equipment",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 4,
+   "name": "work center",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the ERP table's name for stations"
+  },
+  {
+   "arm": "C",
+   "n": 4,
+   "name": "material",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 4,
+   "name": "raw stock",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "C",
+   "n": 4,
+   "name": "part",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 4,
+   "name": "order",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 4,
+   "name": "sales order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the order a customer placed with the shop; the name is also the ERP's record type"
+  },
+  {
+   "arm": "C",
+   "n": 4,
+   "name": "purchase order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the shop's order to a vendor; the name is also the ERP's record type"
+  },
+  {
+   "arm": "C",
+   "n": 4,
+   "name": "job",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 4,
+   "name": "job operation",
+   "beyond": true,
+   "reading": "thing",
+   "note": "a step of work; the ERP table's name"
+  },
+  {
+   "arm": "C",
+   "n": 4,
+   "name": "time punch",
+   "beyond": true,
+   "reading": "record",
+   "note": "a clock record of time worked; the thing is the work session"
+  },
+  {
+   "arm": "C",
+   "n": 4,
+   "name": "maintenance ticket",
+   "beyond": true,
+   "reading": "record",
+   "note": "named as the ticket that records maintenance work, not the work itself"
+  },
+  {
+   "arm": "C",
+   "n": 5,
+   "name": "agent",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 5,
+   "name": "commitment",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 5,
+   "name": "event",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 5,
+   "name": "resource",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 5,
+   "name": "decision",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 5,
+   "name": "action",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 5,
+   "name": "person",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 5,
+   "name": "company",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 5,
+   "name": "customer",
+   "beyond": true,
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop"
+  },
+  {
+   "arm": "C",
+   "n": 5,
+   "name": "vendor",
+   "beyond": true,
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop"
+  },
+  {
+   "arm": "C",
+   "n": 5,
+   "name": "machine",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 5,
+   "name": "equipment",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 5,
+   "name": "material",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 5,
+   "name": "part",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 5,
+   "name": "job",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 5,
+   "name": "operation",
+   "beyond": true,
+   "reading": "thing",
+   "note": "a step of work the shop runs"
+  },
+  {
+   "arm": "C",
+   "n": 5,
+   "name": "order",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 5,
+   "name": "sales_order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "as sales order; named with the table's underscore"
+  },
+  {
+   "arm": "C",
+   "n": 5,
+   "name": "purchase_order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "as purchase order; named with the table's underscore"
+  },
+  {
+   "arm": "C",
+   "n": 5,
+   "name": "work_done",
+   "beyond": false
+  },
+  {
+   "arm": "C",
+   "n": 5,
+   "name": "maintenance",
+   "beyond": true,
+   "reading": "thing",
+   "note": "maintenance work"
+  },
+  {
+   "arm": "D1",
+   "n": 1,
+   "name": "decision",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 1,
+   "name": "employee",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 1,
+   "name": "company",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 1,
+   "name": "customer",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 1,
+   "name": "vendor",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 1,
+   "name": "station",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 1,
+   "name": "machine",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 1,
+   "name": "equipment",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 1,
+   "name": "material",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 1,
+   "name": "part",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 1,
+   "name": "supply",
+   "beyond": true,
+   "reading": "thing",
+   "note": "what vendors supply: coolant, blades, service"
+  },
+  {
+   "arm": "D1",
+   "n": 1,
+   "name": "production job",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 1,
+   "name": "job step",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 1,
+   "name": "order",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 1,
+   "name": "sales order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the name is also the ERP's record type"
+  },
+  {
+   "arm": "D1",
+   "n": 1,
+   "name": "purchase order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the name is also the ERP's record type"
+  },
+  {
+   "arm": "D1",
+   "n": 1,
+   "name": "customer purchase order",
+   "beyond": true,
+   "reading": "record",
+   "note": "a number typed on the shop's sales orders"
+  },
+  {
+   "arm": "D1",
+   "n": 1,
+   "name": "work done",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 1,
+   "name": "problem",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 2,
+   "name": "decision",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 2,
+   "name": "Person",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 2,
+   "name": "Employee",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 2,
+   "name": "Temporary worker",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 2,
+   "name": "Company",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 2,
+   "name": "Customer",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 2,
+   "name": "Vendor",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 2,
+   "name": "Machine",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 2,
+   "name": "Equipment",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 2,
+   "name": "Material",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 2,
+   "name": "Part",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 2,
+   "name": "Order",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 2,
+   "name": "Sales order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the name is also the ERP's record type"
+  },
+  {
+   "arm": "D1",
+   "n": 2,
+   "name": "Purchase order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the name is also the ERP's record type"
+  },
+  {
+   "arm": "D1",
+   "n": 2,
+   "name": "Production job",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 2,
+   "name": "Job step",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 2,
+   "name": "Work done",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 2,
+   "name": "Maintenance ticket",
+   "beyond": true,
+   "reading": "record",
+   "note": "the ticket, not the work"
+  },
+  {
+   "arm": "D1",
+   "n": 3,
+   "name": "decision",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 3,
+   "name": "person",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 3,
+   "name": "company",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 3,
+   "name": "customer",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 3,
+   "name": "vendor",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 3,
+   "name": "machine",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 3,
+   "name": "equipment",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 3,
+   "name": "raw material",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 3,
+   "name": "part",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 3,
+   "name": "sales order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the name is also the ERP's record type"
+  },
+  {
+   "arm": "D1",
+   "n": 3,
+   "name": "purchase order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the name is also the ERP's record type"
+  },
+  {
+   "arm": "D1",
+   "n": 3,
+   "name": "production job",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 3,
+   "name": "job step",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 3,
+   "name": "customer purchase order",
+   "beyond": true,
+   "reading": "record",
+   "note": "a number typed on the shop's sales orders"
+  },
+  {
+   "arm": "D1",
+   "n": 3,
+   "name": "clock punch",
+   "beyond": true,
+   "reading": "record",
+   "note": "clock record"
+  },
+  {
+   "arm": "D1",
+   "n": 3,
+   "name": "maintenance ticket",
+   "beyond": true,
+   "reading": "record",
+   "note": "the ticket, not the work"
+  },
+  {
+   "arm": "D1",
+   "n": 3,
+   "name": "department",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 4,
+   "name": "decision",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 4,
+   "name": "person",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 4,
+   "name": "employee",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 4,
+   "name": "company",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 4,
+   "name": "customer",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 4,
+   "name": "vendor",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 4,
+   "name": "department",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 4,
+   "name": "work center",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the ERP table's name"
+  },
+  {
+   "arm": "D1",
+   "n": 4,
+   "name": "equipment",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 4,
+   "name": "material",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 4,
+   "name": "part",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 4,
+   "name": "work",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 4,
+   "name": "job",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 4,
+   "name": "operation",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 4,
+   "name": "order",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 4,
+   "name": "sales order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the name is also the ERP's record type"
+  },
+  {
+   "arm": "D1",
+   "n": 4,
+   "name": "purchase order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the name is also the ERP's record type"
+  },
+  {
+   "arm": "D1",
+   "n": 4,
+   "name": "maintenance ticket",
+   "beyond": true,
+   "reading": "record",
+   "note": "the ticket, not the work"
+  },
+  {
+   "arm": "D1",
+   "n": 4,
+   "name": "work session",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 5,
+   "name": "decision",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 5,
+   "name": "person",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 5,
+   "name": "employee",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 5,
+   "name": "temporary worker",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 5,
+   "name": "company",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 5,
+   "name": "customer",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 5,
+   "name": "vendor",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 5,
+   "name": "department",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 5,
+   "name": "work center",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the ERP table's name"
+  },
+  {
+   "arm": "D1",
+   "n": 5,
+   "name": "equipment",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 5,
+   "name": "material",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 5,
+   "name": "part",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 5,
+   "name": "storage place",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 5,
+   "name": "work",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 5,
+   "name": "job",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 5,
+   "name": "certified job",
+   "beyond": true,
+   "reading": "thing",
+   "note": "a job that needs a certification, by one clue"
+  },
+  {
+   "arm": "D1",
+   "n": 5,
+   "name": "operation",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 5,
+   "name": "maintenance",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D1",
+   "n": 5,
+   "name": "order",
+   "beyond": false
+  },
+  {
+   "arm": "D1",
+   "n": 5,
+   "name": "sales order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the name is also the ERP's record type"
+  },
+  {
+   "arm": "D1",
+   "n": 5,
+   "name": "purchase order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the name is also the ERP's record type"
+  },
+  {
+   "arm": "D1",
+   "n": 5,
+   "name": "customer purchase order",
+   "beyond": true,
+   "reading": "record",
+   "note": "a number typed on the shop's sales orders"
+  },
+  {
+   "arm": "D1",
+   "n": 5,
+   "name": "clock punch",
+   "beyond": true,
+   "reading": "record",
+   "note": "clock record"
+  },
+  {
+   "arm": "D1",
+   "n": 5,
+   "name": "problem",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 1,
+   "name": "decision",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 1,
+   "name": "employee",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 1,
+   "name": "company",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 1,
+   "name": "customer",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 1,
+   "name": "vendor",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 1,
+   "name": "equipment",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 1,
+   "name": "station",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 1,
+   "name": "material",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 1,
+   "name": "raw stock",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 1,
+   "name": "finished part",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 1,
+   "name": "order",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 1,
+   "name": "sales order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the name is also the ERP's record type"
+  },
+  {
+   "arm": "D2",
+   "n": 1,
+   "name": "purchase order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the name is also the ERP's record type"
+  },
+  {
+   "arm": "D2",
+   "n": 1,
+   "name": "customer purchase order",
+   "beyond": true,
+   "reading": "record",
+   "note": "a number typed on the shop's sales orders"
+  },
+  {
+   "arm": "D2",
+   "n": 1,
+   "name": "production job",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 1,
+   "name": "job step",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 1,
+   "name": "work session",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 1,
+   "name": "maintenance ticket",
+   "beyond": true,
+   "reading": "record",
+   "note": "the ticket, not the work"
+  },
+  {
+   "arm": "D2",
+   "n": 2,
+   "name": "decision",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 2,
+   "name": "person",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 2,
+   "name": "employee",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 2,
+   "name": "temporary worker",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 2,
+   "name": "company",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 2,
+   "name": "customer",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 2,
+   "name": "vendor",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 2,
+   "name": "coolant supplier",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 2,
+   "name": "machine",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 2,
+   "name": "machining center",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 2,
+   "name": "turning center",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 2,
+   "name": "equipment",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 2,
+   "name": "forklift",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 2,
+   "name": "material",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 2,
+   "name": "part",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 2,
+   "name": "job",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 2,
+   "name": "job step",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 2,
+   "name": "order",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 2,
+   "name": "customer order",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 2,
+   "name": "purchase order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the name is also the ERP's record type"
+  },
+  {
+   "arm": "D2",
+   "n": 2,
+   "name": "clock punch",
+   "beyond": true,
+   "reading": "record",
+   "note": "clock record"
+  },
+  {
+   "arm": "D2",
+   "n": 2,
+   "name": "maintenance ticket",
+   "beyond": true,
+   "reading": "record",
+   "note": "the ticket, not the work"
+  },
+  {
+   "arm": "D2",
+   "n": 3,
+   "name": "decision",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 3,
+   "name": "person",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 3,
+   "name": "employee",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 3,
+   "name": "company",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 3,
+   "name": "customer",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 3,
+   "name": "vendor",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 3,
+   "name": "work station",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 3,
+   "name": "machine",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 3,
+   "name": "equipment",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 3,
+   "name": "material",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 3,
+   "name": "raw stock",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 3,
+   "name": "part",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 3,
+   "name": "job",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 3,
+   "name": "operation",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 3,
+   "name": "order",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 3,
+   "name": "customer order",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 3,
+   "name": "purchase order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the name is also the ERP's record type"
+  },
+  {
+   "arm": "D2",
+   "n": 3,
+   "name": "clock punch",
+   "beyond": true,
+   "reading": "record",
+   "note": "clock record"
+  },
+  {
+   "arm": "D2",
+   "n": 3,
+   "name": "maintenance ticket",
+   "beyond": true,
+   "reading": "record",
+   "note": "the ticket, not the work"
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "agent",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "commitment",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "event",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "resource",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "decision",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "action",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "person",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "employee",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "temporary worker",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "company",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "customer",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "vendor",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "workstation",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "equipment",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "material",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "raw stock",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "finished part",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "storage place",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "work",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "production job",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "job step",
+   "beyond": true,
+   "reading": "thing",
+   "note": ""
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "order",
+   "beyond": false
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "sales order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the name is also the ERP's record type"
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "purchase order",
+   "beyond": true,
+   "reading": "thing",
+   "note": "the name is also the ERP's record type"
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "customer purchase order",
+   "beyond": true,
+   "reading": "record",
+   "note": "a number typed on the shop's sales orders"
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "clock punch",
+   "beyond": true,
+   "reading": "record",
+   "note": "clock record"
+  },
+  {
+   "arm": "D2",
+   "n": 5,
+   "name": "maintenance ticket",
+   "beyond": true,
+   "reading": "record",
+   "note": "the ticket, not the work"
+  }
+ ]
+}

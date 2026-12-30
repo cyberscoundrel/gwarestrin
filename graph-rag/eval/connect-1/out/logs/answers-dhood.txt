@@ -1,0 +1,4 @@
+dhood A-1-note: 18 answers, 0 empty, source reads 0, cost 0.0222
+dhood A-1-one: 18 answers, 0 empty, source reads 0, cost 0.0230
+dhood B-1-note: 18 answers, 0 empty, source reads 0, cost 0.0248
+dhood B-1-one: 18 answers, 0 empty, source reads 0, cost 0.0253

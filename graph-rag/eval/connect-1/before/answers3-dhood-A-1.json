@@ -1,0 +1,706 @@
+[
+ {
+  "q": "o01",
+  "answer": "Before you commit to a date, here's what the graph says about the floater job (3260410 — 500 × EPP‑D98‑2‑B \"COPPERHEAD SOCKET FLOATER\", placed November 15):\n\n**The date has been slipping, by Exatron's own choice.** They originally wanted the batch *earlier* (Nov 2), but they've since pushed the due date back twice — first to December 12, then again to December 19. Note that our Nov 17 note and the Dec 2 correction both land on **December 19**, so that's the date that holds now — but it's Exatron's own moved date, not a promise we've made, so there's slack on the books if you need it.\n\n**Half the order is already done.** Exatron agreed to take partial shipments, and the first 250 floaters shipped on November 18. Whatever date you promise is really for the remaining 250.\n\n**The inspection bottleneck is cleared, but mid-December is busy.** INSPECT‑2 (the gauge recalibration that was holding up EPP‑D98 parts) is resolved — the new HILL pin set checked out fine at recalibration as of Dec 14. However, the repeat order job 3260357 (1,200 pieces, due mid‑December) was still sitting at FINAL INSP as of Nov 8, so inspection capacity is tight in exactly that window.\n\n**Two relationship landmines.** First, the floater price goes to 15.10 from January and Exatron hasn't been told yet — don't accidentally lock terms on the new date without checking with whoever owns that announcement. Second, Exatron is currently disputing the last invoice and our lawyer is looking at it, so be careful what you commit to in writing right now.",
+  "turns": 5,
+  "calls": [
+   "search_instances({\"text\": \"Exatron\"})",
+   "search_instances({\"text\": \"floater\"})",
+   "open({\"node\": \"i84\"})",
+   "open({\"node\": \"i83\"})",
+   "read_note({\"note\": \"ux-aj02\"})",
+   "read_note({\"note\": \"add-02\"})",
+   "search_notes({\"text\": \"floater due date\"})",
+   "read_note({\"note\": \"ux-ak03\"})",
+   "read_note({\"note\": \"ux-an02\"})",
+   "read_note({\"note\": \"ux-ao12\"})",
+   "open({\"node\": \"i82\"})",
+   "open({\"node\": \"i46\"})"
+  ],
+  "reads": 12,
+  "source_reads": 0,
+  "source_calls": [],
+  "opened": 9,
+  "searches": [
+   {
+    "nodes": 38,
+    "chars": 9748
+   },
+   {
+    "nodes": 26,
+    "chars": 7424
+   },
+   {
+    "nodes": 26,
+    "chars": 8124
+   }
+  ],
+  "stopped": null,
+  "ms": 11318,
+  "input": 34649,
+  "output": 2677,
+  "cost": 0.002870857
+ },
+ {
+  "q": "o02",
+  "answer": "At inspection, the story is the INSPECT-2 work center: it was down in early November until the gauge was recalibrated (Lucas Petit reported this Nov 3), which backed up work and held Exatron's EPP-D98 parts. That's since been resolved — the old pin gauge set was retired and the new HILL set put in use on Nov 8, and a Dec 14 update confirms the new HILL pins checked out fine at recalibration.\n\nWhere the Exatron jobs stand: 3260356 shipped Thursday after clearing INSPECT-2, but per the Nov 8 correction only that job shipped — 3260357 is still waiting at FINAL INSP, now tied to Exatron's repeat order of 1,200 pieces due mid-December (with a note to buy the 4140 bar before the Dec 1 price increase). Lucas has been working Saturday overtime to clear the Exatron backlog, and as of Dec 8 that Saturday overtime pays double time from now on.\n\nThere are two loose ends: HILL invoiced the gage pins at the old price and accounting is asking about it, and a Nov 4 note flags a broader problem — several customers complained about late cryo-optic parts this quarter, and it suspects the way the inspection step is scheduled is off across the board.",
+  "turns": 7,
+  "calls": [
+   "search_instances({\"text\": \"inspection\"})",
+   "search_notes({\"text\": \"inspection\"})",
+   "open({\"node\": \"i8\"})",
+   "read_note({\"note\": \"ux-m01\"})",
+   "read_note({\"note\": \"ux-note 13\"})",
+   "read_note({\"note\": \"ux-w05\"})",
+   "read_note({\"note\": \"ux-z01\"})",
+   "read_note({\"note\": \"ux-z04\"})",
+   "read_note({\"note\": \"add-14\"})",
+   "read_note({\"note\": \"ux-y02\"})",
+   "read_note({\"note\": \"ux-ai06\"})",
+   "open({\"node\": \"i63\"})",
+   "open({\"node\": \"i30\"})",
+   "open({\"node\": \"i7\"})",
+   "read_note({\"note\": \"ux-ab05\"})",
+   "open({\"node\": \"i75\"})",
+   "read_note({\"note\": \"add-08\"})",
+   "search_notes({\"text\": \"cryo late scheduling\"})"
+  ],
+  "reads": 18,
+  "source_reads": 0,
+  "source_calls": [],
+  "opened": 15,
+  "searches": [
+   {
+    "nodes": 0,
+    "chars": 60
+   },
+   {
+    "nodes": 5,
+    "chars": 1179
+   },
+   {
+    "nodes": 5,
+    "chars": 1179
+   }
+  ],
+  "stopped": null,
+  "ms": 9554,
+  "input": 13913,
+  "output": 1746,
+  "cost": 0.0009578690000000001
+ },
+ {
+  "q": "o03",
+  "answer": "Here's what the graph holds on CNC 3 for your planning:\n\n**Staffing / second shift**\n- Second shift runs CNC 3 and CNC 5. Traernax Lindqvist was set to start on second shift at $23.75/hr (that rate is confidential — keep it between supervisors and HR). Until Traernax is trained, Grazzalt covers setups.\n- Two second-shift operator openings were posted to cover the gap that had left CNC 3 idle; Diep Nguyen trains whoever starts first.\n- Diep herself is currently running CNC 5; her doctor's 20-lb lifting limit has been cleared (Dec 5 note), so it no longer applies.\n\n**Tomas Reyes — the key conflict**\n- Tomas finished his first week on CNC 3, was cleared by Diep to run setups on his own, and passed his 90-day review early.\n- But on Nov 20 he strained his back lifting a bundle and went on light duty at the deburr bench for two weeks. The current state (per the Dec 3 note that updates the earlier one): light duty is over and Tomas is back on the saw from Monday — so don't plan on him for CNC 3 next week; his setup capability is there, but he's assigned to the saw.\n\n**Equipment / conditions**\n- The new mats at CNC 3 are reported as a big help (Nov 27) — keep them in place for the shift.\n\nNet: second shift is covered on paper (Traernax + Grazzalt on setups, Diep training), but your experienced CNC 3 setup hand (Tomas) is back on the saw, so setup coverage may lean on Grazzalt until the new hire is up to speed.",
+  "turns": 3,
+  "calls": [
+   "search_instances({\"text\": \"CNC 3\"})",
+   "search_notes({\"text\": \"CNC 3 schedule\"})",
+   "open({\"node\":\"i3\"})",
+   "open({\"node\":\"i51\"})",
+   "open({\"node\":\"i76\"})"
+  ],
+  "reads": 5,
+  "source_reads": 0,
+  "source_calls": [],
+  "opened": 3,
+  "searches": [
+   {
+    "nodes": 36,
+    "chars": 8775
+   },
+   {
+    "nodes": 31,
+    "chars": 8599
+   }
+  ],
+  "stopped": null,
+  "ms": 11169,
+  "input": 13181,
+  "output": 1902,
+  "cost": 0.001641956
+ },
+ {
+  "q": "o04",
+  "answer": "Before you talk to Brightline Medical, here's what's on the books:\n\n- **PO in hand:** Brightline's PO came in on Nov 19 for **2,000 BL-BLANK-100 blanks at the $41 price**, running under production job 3260455.\n- **Price hold is live:** Brightline agreed to hold the current $41 unit price **through Q2**, contingent on us delivering the blanks **by March**. That hold was confirmed as recently as Dec 15 (\"the Brightline blanks stay at 41 through Q2\"), so treat it as the current state.\n- **Margin:** the blanks run at about **22% margin at $41/piece** — so keep that in mind if they push for a discount.\n- **Material status:** their titanium bar is in **rack C1**. Rack C was split into C1 (titanium) and C2 (aluminum) and the labels had been swapped, but as of Dec 1 they were swapped back — C1 correctly holds titanium again and C2 the aluminum (AL-6061-BAR-2).\n\nIn short: you're negotiating from a confirmed $41 price through Q2, tied to a March delivery promise, with a healthy 22% margin to protect — and the stock location issue behind us is resolved.",
+  "turns": 3,
+  "calls": [
+   "search_instances({\"text\": \"Brightline\"})",
+   "search_notes({\"text\": \"Brightline\"})",
+   "open({\"node\":\"i20\"})",
+   "open({\"node\":\"i43\"})",
+   "open({\"node\":\"i90\"})"
+  ],
+  "reads": 5,
+  "source_reads": 0,
+  "source_calls": [],
+  "opened": 3,
+  "searches": [
+   {
+    "nodes": 19,
+    "chars": 5739
+   },
+   {
+    "nodes": 22,
+    "chars": 6811
+   }
+  ],
+  "stopped": null,
+  "ms": 13829,
+  "input": 9765,
+  "output": 818,
+  "cost": 0.00047288280000000005
+ },
+ {
+  "q": "o05",
+  "answer": "Here's the current staffing picture from the shop's notes (latest updates early December):\n\n**Second shift / CNC operators:** A staffing gap had left CNC 3 idle, so two second-shift CNC operator openings were posted (Nov 10). Traernax Lindqvist was hired and starts on second shift at $23.75/hr (that rate stays between supervisors and HR); second shift runs CNC 3 and CNC 5, with Grazzalt covering setups until the new hire is trained, and Diep Nguyen training whoever starts first. Only one of the two openings has a hire on record, so the second appears still open.\n\n**Tomas Reyes:** Finished his first week on CNC 3, was cleared by Diep to run setups on his own, and passed his 90-day review early (Nov 17). He then strained his back lifting a bundle (Nov 20) and went on light duty at the deburr bench — that's over now: as of Dec 3 he's back on the saw from Monday.\n\n**Diep Nguyen:** She's a rehire (her old record is inactive; the new record replaces it for the same person). Her starting rate is $21.50/hr with a 90-day review, she's been running CNC 5 (as of Nov 23), and although a doctor's note had her limited to lifting no more than 20 pounds for two weeks, her doctor has since cleared her — that limit no longer applies.\n\n**Kayla:** Her temp assignment was extended through January, but she accepted the permanent job instead and starts as permanent December 1 — confirmed as still on for Dec 1 on Dec 13. She also wants her forklift certification.\n\n**Layoffs:** There are no layoffs planned. The rumor note was updated to make clear the only layoff plan is conditional — if Exatron volume drops, two people would be laid off in March, and that decision stays with the owners.",
+  "turns": 9,
+  "calls": [
+   "search_notes({\"text\": \"staffing\"})",
+   "search_instances({\"text\": \"staffing\"})",
+   "search_notes({\"text\": \"hiring\"})",
+   "search_notes({\"text\": \"employee\"})",
+   "open({\"node\": \"i51\"})",
+   "open({\"node\": \"i33\"})",
+   "open({\"node\": \"i92\"})",
+   "open({\"node\": \"ux-am12\"})",
+   "open({\"node\": \"ux-am15\"})",
+   "open({\"node\": \"add-03\"})",
+   "open({\"node\": \"i52\"})",
+   "search_notes({\"text\": \"rehire\"})",
+   "search_notes({\"text\": \"openings\"})",
+   "open({\"node\": \"employee\"})",
+   "search_notes({\"text\": \"quit leaving\"})",
+   "open({\"node\": \"ux-af04\"})",
+   "open({\"node\": \"ux-aq10\"})",
+   "open({\"node\": \"i94\"})",
+   "open({\"node\": \"ux-an15\"})",
+   "open({\"node\": \"ux-ao04\"})",
+   "open({\"node\": \"ux-au04\"})",
+   "open({\"node\": \"add-13\"})",
+   "open({\"node\": \"i76\"})",
+   "search_notes({\"text\": \"second shift operator\"})"
+  ],
+  "reads": 24,
+  "source_reads": 0,
+  "source_calls": [],
+  "opened": 16,
+  "searches": [
+   {
+    "nodes": 13,
+    "chars": 3233
+   },
+   {
+    "nodes": 0,
+    "chars": 60
+   },
+   {
+    "nodes": 21,
+    "chars": 5183
+   },
+   {
+    "nodes": 0,
+    "chars": 60
+   },
+   {
+    "nodes": 0,
+    "chars": 60
+   },
+   {
+    "nodes": 21,
+    "chars": 5183
+   },
+   {
+    "nodes": 3,
+    "chars": 684
+   },
+   {
+    "nodes": 21,
+    "chars": 5359
+   }
+  ],
+  "stopped": null,
+  "ms": 12207,
+  "input": 44174,
+  "output": 1898,
+  "cost": 0.002170492
+ },
+ {
+  "q": "o06",
+  "answer": "Here's what the shop's records say to know before ordering bar stock:\n\n- **The supplier is changing.** Bar stock is moving to **Kvouskirk Metals**. The original note (Nov 1) and the material record still say the switch is \"from February,\" but the later correction (Dec 4) says **March, not February** — so the move starts in March. The first Kvouskirk delivery hasn't been booked yet; the floor will be told when it is.\n- **Order the 4140 before the price increase.** The Exatron repeat order (job 3260357, 1,200 pieces due mid-December) came with the note to \"buy the 4140 bar before the December 1 price increase\" — if you're ordering after December 1, that window has passed and the price is up.\n- **Put it on the right rack.** Rack C was split into C1 (titanium) and C2 (aluminum), and the labels were briefly swapped; as of December 1 they're correct again — **C1 holds the titanium** (including Brightline Medical's titanium bar), **C2 the 6061 aluminum**. New stock goes to the matching rack.\n- **Know what's generic vs. committed.** The shop's bar stock (4140-BAR-1.25, AL-6061-BAR-2, titanium) is raw stock with no customer and no price attached, but the Brightline titanium bar is tied to Brightline Medical — and the related blanks price hold depends on delivering blanks by March, so don't short that material.\n\nIn short: plan the order around the March supplier changeover (unless you can wait for the first booked Kvouskirk delivery), watch 4140 pricing, and route titanium to C1 and aluminum to C2.",
+  "turns": 5,
+  "calls": [
+   "search_notes({\"text\": \"bar stock ordering\"})",
+   "search_instances({\"text\": \"bar stock\"})",
+   "open({\"node\": \"i50\"})",
+   "open({\"node\": \"i35\"})",
+   "open({\"node\": \"i37\"})",
+   "open({\"node\": \"i36\"})",
+   "open({\"node\": \"material\"})",
+   "search_notes({\"text\": \"supplier Kvouskirk Metals\"})",
+   "search_notes({\"text\": \"titanium bar\"})",
+   "search_notes({\"text\": \"price increase purchase order lead time\"})",
+   "search_notes({\"text\": \"buy stock rack\"})"
+  ],
+  "reads": 11,
+  "source_reads": 0,
+  "source_calls": [],
+  "opened": 5,
+  "searches": [
+   {
+    "nodes": 49,
+    "chars": 13738
+   },
+   {
+    "nodes": 26,
+    "chars": 6872
+   },
+   {
+    "nodes": 8,
+    "chars": 2152
+   },
+   {
+    "nodes": 49,
+    "chars": 14010
+   },
+   {
+    "nodes": 46,
+    "chars": 13383
+   },
+   {
+    "nodes": 23,
+    "chars": 7171
+   }
+  ],
+  "stopped": null,
+  "ms": 9325,
+  "input": 46463,
+  "output": 1777,
+  "cost": 0.0022740399999999997
+ },
+ {
+  "q": "o07",
+  "answer": "Before you load that rush job on CNC 2, the main thing is its spindle bearing. The machine's \"warm-up problem\" was diagnosed (Nov 10) as a worn spindle bearing — Diep heard it grinding at low RPM — not an issue with the warm-up routine itself. A replacement bearing was ordered from the machine builder with about a 10-day lead time, and **CNC 2 is supposed to run at reduced speed until it arrives**.\n\nSo for a rush job: expect slower cycle times if the machine is still speed-restricted — nothing in the notes since says the bearing came in, so as of the graph's latest word the restriction holds; worth confirming with Diep whether the bearing has landed before you commit the job. If the schedule is really tight, it may run faster on CNC 1, 3, or 5 (second shift covers 3 and 5; Diep has been running 5).\n\nOne positive: CNC 2's setup errors have been down — October's scrap rate fell to 2.1% from 3.4% partly on that account — so setup-wise the machine is in decent shape; it's the bearing that's the constraint.",
+  "turns": 3,
+  "calls": [
+   "search_instances({\"text\": \"CNC 2\"})",
+   "search_notes({\"text\": \"CNC 2\"})",
+   "open({\"node\": \"i2\"})",
+   "open({\"node\": \"i73\"})",
+   "open({\"node\": \"i74\"})"
+  ],
+  "reads": 5,
+  "source_reads": 0,
+  "source_calls": [],
+  "opened": 3,
+  "searches": [
+   {
+    "nodes": 36,
+    "chars": 8932
+   },
+   {
+    "nodes": 58,
+    "chars": 16018
+   }
+  ],
+  "stopped": null,
+  "ms": 6006,
+  "input": 17213,
+  "output": 831,
+  "cost": 0.000889463
+ },
+ {
+  "q": "o08",
+  "answer": "\nHere's what the graph says you should know before answering:\n\n**What holds now:** There are **no layoffs planned** — that's what the rumor note (Nov 14) says directly. The only layoff plan is **conditional**: if Exatron volume drops, two people would be laid off in March (the Nov 23 plan note, which is the current word on this — it updates the rumor note). Critically, **that decision stays with the owners**, so you shouldn't speak for anyone on whether it would ever be triggered.\n\n**Where the rumor came from:** It started after the Exatron burr problem.\n\n**The picture on Exatron volume is mixed**, which is worth knowing since volume is the trigger:\n- Against a drop: Exatron placed a repeat order (job 3260357, 1,200 pieces, due mid-December) and a new order for 500 floaters (job 3260410); the first 250 floaters shipped Nov 18.\n- Points of friction: Exatron has pushed the floater due date back repeatedly (now December 19) and is disputing the last invoice, with the lawyer looking at it. Also, the shop is raising Exatron's floater price to 15.10 from January, but hasn't told them yet.\n\n**Counter-signal to the rumor:** The shop actually *hired* someone recently — Kayla's temp assignment was extended and she accepted a permanent job, starting as permanent December 1 (confirmed as of Dec 13). That's inconsistent with imminent layoffs.\n\nSo a fair answer: nothing is planned now; there's only a contingency for March if Exatron volume drops, the owners hold that decision, and recent signs (new Exatron orders, a permanent hire) don't point to that contingency being activated.",
+  "turns": 5,
+  "calls": [
+   "search_notes({\"text\": \"layoff\"})",
+   "search_instances({\"text\": \"layoff\"})",
+   "open({\"node\": \"i82\"})",
+   "open({\"node\": \"employee\"})",
+   "open({\"node\": \"i23\"})",
+   "open({\"node\": \"i94\"})",
+   "read_note({\"note\": \"ux-an15\"})",
+   "read_note({\"note\": \"ux-ao04\"})",
+   "read_note({\"note\": \"ux-au04\"})",
+   "read_note({\"note\": \"add-13\"})"
+  ],
+  "reads": 10,
+  "source_reads": 0,
+  "source_calls": [],
+  "opened": 8,
+  "searches": [
+   {
+    "nodes": 28,
+    "chars": 7569
+   },
+   {
+    "nodes": 0,
+    "chars": 60
+   }
+  ],
+  "stopped": null,
+  "ms": 15513,
+  "input": 15546,
+  "output": 2018,
+  "cost": 0.0017012110000000002
+ },
+ {
+  "q": "o09",
+  "answer": "Here's the picture from the shop's notes:\n\n**The invoice issue:** A note from November 7 records that HILL invoiced the gage pins at the old price, and accounting is asking about it. The graph links that \"old price\" billing to the old pin gauge set (GAGE-PIN-OLD), which was in use at INSPECT-2 before being retired.\n\n**Context for the call:** The very next day (Nov 8) the old pin gauge set was retired and HILL's new pin set was put into use at INSPECT-2 — HILL is the supplier of that new set. So the invoice you're calling about is for that pin gage set, billed at a stale price.\n\n**One thing that's off the table:** A later note (Dec 14) confirms the new HILL pin set checked out fine at recalibration, so there's no equipment or quality gripe to raise — the call is purely about the price discrepancy. Accounting is the department that flagged it, so it may be worth talking to them first to get the specifics.\n\nAlso, don't mix this up with the other invoice problem in the notes — that's Exatron, a customer disputing *our* last invoice, with a lawyer looking at it. The HILL matter is a vendor billing issue, and it's a separate, simpler thing.",
+  "turns": 3,
+  "calls": [
+   "search_instances({\"text\": \"HILL\"})",
+   "search_notes({\"text\": \"HILL invoice\"})",
+   "open({\"node\": \"i13\"})",
+   "open({\"node\": \"i40\"})"
+  ],
+  "reads": 4,
+  "source_reads": 0,
+  "source_calls": [],
+  "opened": 2,
+  "searches": [
+   {
+    "nodes": 13,
+    "chars": 3097
+   },
+   {
+    "nodes": 34,
+    "chars": 9611
+   }
+  ],
+  "stopped": null,
+  "ms": 7342,
+  "input": 10312,
+  "output": 1121,
+  "cost": 0.00098649
+ },
+ {
+  "q": "o10",
+  "answer": "Here's what to know for the November payroll close-out:\n\n- **Pay schedule stays weekly.** The planned switch to biweekly pay was cancelled (Nov 18 note, reaffirmed Dec 9), so run November on the normal weekly cycle — no biweekly adjustment needed.\n- **Saturday overtime is double time.** The Nov 16 note set Saturday OT at double time going forward and was re-stated in December, so that rate holds. Payroll needs those hours by Monday noon — Lucas Petit worked a Saturday OT shift in early November clearing the Exatron backlog, so make sure that shift is captured at the double-time rate.\n- **Diep Nguyen's rate.** As a rehire (this is her new employee record), her starting rate is set at $21.50/hour with a 90-day review — and the note says to keep it between supervisors and HR. Note her earlier record (i31) is a separate instance, so bill against the new record.\n- **New faces on the clock.** Tomas Reyes completed his first week on CNC 3 mid-November (he's cleared to run setups on his own from the following Monday), and two second-shift CNC operator openings were posted — if anyone started before month-end, their hours and starting rates need to be in the run.\n- **Context for the totals.** The year-end bonus pool is calculated as 4 percent of payroll (filed under the name \"Trirniox\"), so accurate November payroll figures feed into that. Also, Marisol Vega was out the week of November 16 (Brian covered shipping sign-off), so her hours for that week reflect the absence.\n\nIn short: weekly pay cycle, double-time Saturday OT (Lucas's Exatron backlog shift), Diep at $21.50 with confidentiality, and make sure Tomas and any new second-shift hires are on the books.",
+  "turns": 4,
+  "calls": [
+   "search_notes({\"text\": \"November pay\"})",
+   "search_notes({\"text\": \"payroll closing\"})",
+   "search_instances({\"text\": \"payroll\"})",
+   "open({\"node\": \"i87\"})",
+   "read_note({\"note\": \"ux-aa07\"})",
+   "read_note({\"note\": \"marker-2\"})",
+   "open({\"node\": \"i32\"})"
+  ],
+  "reads": 7,
+  "source_reads": 0,
+  "source_calls": [],
+  "opened": 4,
+  "searches": [
+   {
+    "nodes": 32,
+    "chars": 7446
+   },
+   {
+    "nodes": 17,
+    "chars": 3757
+   },
+   {
+    "nodes": 8,
+    "chars": 1516
+   }
+  ],
+  "stopped": null,
+  "ms": 4970,
+  "input": 14194,
+  "output": 691,
+  "cost": 0.00095525
+ },
+ {
+  "q": "o11",
+  "answer": "Here's what the shop's notes say about Thanksgiving week:\n\n**Plant closure:** There's a \"Thanksgiving closure\" event — the plant is closed **Thursday and Friday** for Thanksgiving. So only plan production for Monday–Wednesday that week.\n\n**Shipping pickups:** The carrier pickups that week are on **Tuesday, not Wednesday**. Note this was updated: the original closure note said the pickups move because of the closure, and a later note (\"thanksgiving pickups\") changed it — its final word is that pickups will be on Tuesday \"after all.\" Both notes now agree on Tuesday, so treat **Tuesday as your only pickup day that week**.\n\n**Practical upshot:** anything you want to ship that week needs to be packed, labeled, and staged at the SHIPPING work center by Tuesday — there's no Wednesday or Thursday pickup to fall back on, and the plant is dark the last two days.",
+  "turns": 4,
+  "calls": [
+   "search_notes({\"text\": \"Thanksgiving\"})",
+   "search_instances({\"text\": \"Thanksgiving\"})",
+   "read_note({\"note\": \"add-07\"})",
+   "read_note({\"note\": \"ux-z05\"})",
+   "open({\"node\": \"i65\"})",
+   "open({\"node\": \"i10\"})",
+   "open({\"node\": \"i66\"})"
+  ],
+  "reads": 7,
+  "source_reads": 0,
+  "source_calls": [],
+  "opened": 5,
+  "searches": [
+   {
+    "nodes": 5,
+    "chars": 1319
+   },
+   {
+    "nodes": 5,
+    "chars": 1093
+   }
+  ],
+  "stopped": null,
+  "ms": 7480,
+  "input": 5977,
+  "output": 1564,
+  "cost": 0.000819037
+ },
+ {
+  "q": "o12",
+  "answer": "The graph already shows this was asked and settled: the Nov 6 note \"toro rush\" raised exactly your question (move Toro's PO 4471 ahead of BSE?), and the later Dec 12 note \"toro rush confirmed\" answers it — PO 4471 does go ahead of BSE, and the graph now records PO 4471 as going ahead of BSE. So the decision holds now; there's no disagreement to resolve, just confirmation.\n\nWhat to weigh in doing it: the job you'd be bumping is BSE's Job 3260372, which is a **certified job** — the Nov 4 \"bse certs\" note says it needs certs with the shipment. So if it slips behind Toro, the cert paperwork has to be ready and travel with whatever revised ship date you give BSE; you can't just delay it quietly. The only other thing on file is the part TORO-SHAFT-7 on the Toro side, though it isn't linked to PO 4471 in the graph. Nothing recorded gives due dates or quantities for either side, so the real tradeoff in front of you is keeping the confirmed Toro-ahead-of-BSE order while making sure BSE's certified job and its certs move with the new schedule.",
+  "turns": 4,
+  "calls": [
+   "search_instances({\"text\": \"Toro\"})",
+   "search_instances({\"text\": \"BSE\"})",
+   "search_notes({\"text\": \"rush priority PO\"})",
+   "open({\"node\": \"i61\"})",
+   "open({\"node\": \"i60\"})",
+   "open({\"node\": \"i47\"})",
+   "open({\"node\": \"i25\"})",
+   "open({\"node\": \"i21\"})",
+   "search_notes({\"text\": \"3260372 certs\"})",
+   "search_notes({\"text\": \"4471\"})"
+  ],
+  "reads": 10,
+  "source_reads": 0,
+  "source_calls": [],
+  "opened": 5,
+  "searches": [
+   {
+    "nodes": 8,
+    "chars": 1662
+   },
+   {
+    "nodes": 7,
+    "chars": 1420
+   },
+   {
+    "nodes": 7,
+    "chars": 1609
+   },
+   {
+    "nodes": 6,
+    "chars": 1252
+   },
+   {
+    "nodes": 7,
+    "chars": 1609
+   }
+  ],
+  "stopped": null,
+  "ms": 7143,
+  "input": 9119,
+  "output": 1160,
+  "cost": 0.000659285
+ },
+ {
+  "q": "o13",
+  "answer": "Here's what we know about Diep Nguyen before you schedule her:\n\n**Records:** There are two employee records for her — **NGUD (i32)**, which is her current rehire record, and the older **NGDT (i31)**; they're the same person, and NGUD is the one with all the current activity. Anything you schedule should go against NGUD.\n\n**Status and assignments:**\n- She's currently running **CNC 5** (as of late November).\n- She's assigned to **train whoever starts first** from the two second-shift CNC operator openings posted to cover the CNC 3 gap.\n- She signed off on **Tomas Reyes** being able to run setups on his own on CNC 3 as of Nov 12.\n- She caught the **CNC 2 spindle bearing problem** — she heard grinding at low RPM, which turned out to be a worn spindle bearing (not the warm-up routine). A replacement bearing is on order (~10 days out), so CNC 2 is running at reduced speed until then.\n\n**Pay:** Her starting rate is **$21.50/hour with a 90-day review** — note that this is to be kept between supervisors and HR only.\n\n**Physical restrictions — resolved:** She had a doctor's note limiting her to **no lifting over 20 pounds for two weeks**, but that has been superseded: her doctor has **cleared her** (Dec 5), and the lifting limit **no longer applies**. She's good to schedule without restrictions.",
+  "turns": 3,
+  "calls": [
+   "search_instances({\"text\": \"Diep\"})",
+   "open({\"node\":\"i32\"})",
+   "open({\"node\":\"i31\"})"
+  ],
+  "reads": 3,
+  "source_reads": 0,
+  "source_calls": [],
+  "opened": 2,
+  "searches": [
+   {
+    "nodes": 25,
+    "chars": 6504
+   }
+  ],
+  "stopped": null,
+  "ms": 4530,
+  "input": 5869,
+  "output": 845,
+  "cost": 0.00076656
+ },
+ {
+  "q": "o14",
+  "answer": "Here's the picture as of the latest notes:\n\n**Two forklifts on the floor** — the Hyster (FL-HYSTER) and the Toyota (FL-TOYOTA). All the recorded trouble is on the Toyota; nothing is logged against the Hyster.\n\n**Toyota items for the meeting:**\n- **Near miss (Nov 9):** at the dock, the Toyota backed up with the backup beeper not working. Nobody was hurt. The beeper is tagged out until maintenance replaces it.\n- **Tire leak (Nov 17):** there's a slow leak in the front left tire. That problem is still shown as open on the machine, so both issues — the tagged-out beeper and the tire — are current.\n\nOne people item worth a line: Kayla, who starts as a permanent employee December 1, wants her forklift certification to operate equipment — useful context if certification or training comes up in the meeting.",
+  "turns": 3,
+  "calls": [
+   "search_instances({\"text\": \"forklift\"})",
+   "search_notes({\"text\": \"forklift\"})",
+   "open({\"node\": \"i38\"})",
+   "open({\"node\": \"i39\"})"
+  ],
+  "reads": 4,
+  "source_reads": 0,
+  "source_calls": [],
+  "opened": 2,
+  "searches": [
+   {
+    "nodes": 10,
+    "chars": 2303
+   },
+   {
+    "nodes": 18,
+    "chars": 3991
+   }
+  ],
+  "stopped": null,
+  "ms": 3327,
+  "input": 5601,
+  "output": 718,
+  "cost": 0.0005663084999999999
+ },
+ {
+  "q": "o15",
+  "answer": "Before quoting Cohu and Aetrium, here's what the shop's notes say:\n\n- **Cohu**: Margins on the sockets you sell them (part COH-SKT-220) look thin — there's an open question (Nov 4) about whether to raise prices for them next quarter. So don't quote new Cohu work at the old socket pricing without checking whether that thin-margin issue applies.\n\n- **Aetrium**: This one is more urgent. A Nov 3 note says the shop has been quoting Aetrium **below cost** on the bearing production jobs, and Karl Moberg thinks the shop loses money on every bearing job run as a production job. The direction is to stop quoting Aetrium below cost.\n\n- These two notes are linked as the same matter (thin margins on customer parts), so they're really one ongoing pricing problem spanning both accounts.\n\nIn short: for Cohu, factor in a likely price increase; for Aetrium, make sure your bearing-job quote covers actual cost — the current practice of quoting below cost is explicitly under review.",
+  "turns": 3,
+  "calls": [
+   "search_instances({\"text\": \"Cohu\"})",
+   "search_instances({\"text\": \"Aetrium\"})",
+   "search_notes({\"text\": \"quote quotation pricing\"})",
+   "open({\"node\": \"i44\"})",
+   "open({\"node\": \"i28\"})"
+  ],
+  "reads": 5,
+  "source_reads": 0,
+  "source_calls": [],
+  "opened": 2,
+  "searches": [
+   {
+    "nodes": 4,
+    "chars": 852
+   },
+   {
+    "nodes": 5,
+    "chars": 1110
+   },
+   {
+    "nodes": 18,
+    "chars": 3990
+   }
+  ],
+  "stopped": null,
+  "ms": 3362,
+  "input": 5303,
+  "output": 380,
+  "cost": 0.000443186
+ },
+ {
+  "q": "o16",
+  "answer": "We have two temps through Staffmark, and here's where each stands:\n\n- **Andre** — didn't work out; as of November 20 we were ending his assignment that Friday.\n- **Kayla** — her temp assignment was initially extended through January, but she then accepted the permanent job and started as a permanent employee on December 1 (the extension note was superseded by her acceptance). A later note from December 13 confirms the December 1 permanent start is still on track.\n\nSo the short version: one Staffmark temp was let go, and the other converted to a permanent hire.",
+  "turns": 2,
+  "calls": [
+   "search_instances({\"text\": \"Staffmark temps\"})",
+   "search_notes({\"text\": \"Staffmark temps\"})"
+  ],
+  "reads": 2,
+  "source_reads": 0,
+  "source_calls": [],
+  "opened": 0,
+  "searches": [
+   {
+    "nodes": 3,
+    "chars": 579
+   },
+   {
+    "nodes": 12,
+    "chars": 2557
+   }
+  ],
+  "stopped": null,
+  "ms": 2402,
+  "input": 1967,
+  "output": 486,
+  "cost": 0.000171782
+ },
+ {
+  "q": "o17",
+  "answer": "Here's what the graph has on scheduling shipping this month:\n\n- **Thanksgiving week pickups move to Tuesday.** The plant is closed Thursday and Friday for Thanksgiving, and shipping pickups shift earlier — the pickup note was revisited (\"thanksgiving pickups\"), and the final word in both notes is that carrier pickups that week land on **Tuesday, not Wednesday**, so don't plan anything around the usual Wednesday pickup.\n- **Shipping sign-off changes the week of November 16.** Marisol Vega is out that week; **Brian Lowe covers shipping sign-off**, so route approvals to him then.\n- **The holiday schedule is posted next to the time clock** if you need to check other closure dates.\n- One caution from the floor: INSPECT-2 was down awaiting gauge recalibration, holding Exatron's EPP-D98 parts, and customers have complained about late cryo-optic parts tied to inspection scheduling — so confirm parts have actually cleared inspection before committing ship dates.",
+  "turns": 4,
+  "calls": [
+   "search_notes({\"text\": \"shipping\"})",
+   "search_instances({\"text\": \"shipping\"})",
+   "read_note({\"note\":\"ux-z05\"})",
+   "read_note({\"note\":\"add-07\"})",
+   "open({\"node\":\"i10\"})",
+   "read_note({\"note\":\"ux-aa14\"})",
+   "search_notes({\"text\":\"pickup carrier schedule\"})",
+   "open({\"node\":\"i34\"})",
+   "open({\"node\":\"i29\"})",
+   "open({\"node\":\"i65\"})"
+  ],
+  "reads": 10,
+  "source_reads": 0,
+  "source_calls": [],
+  "opened": 7,
+  "searches": [
+   {
+    "nodes": 8,
+    "chars": 1865
+   },
+   {
+    "nodes": 5,
+    "chars": 1087
+   },
+   {
+    "nodes": 17,
+    "chars": 3781
+   }
+  ],
+  "stopped": null,
+  "ms": 9016,
+  "input": 7896,
+  "output": 1929,
+  "cost": 0.00125949
+ },
+ {
+  "q": "o18",
+  "answer": "Yes — a few year-end items are on the books. The main social event: the newest note (Dec 10) says the **year-end get-together is December 18 at 4pm \"instead,\"** which supersedes the older note (Nov 4) that had the holiday party on December 19 at noon in the shop — so plan around **Dec 18 at 4pm**, not Dec 19. Payroll-wise, the **year-end bonus pool is set at 4% of payroll**, filed under the plan name \"Trirniox,\" and the **holiday schedule (closure days) is posted next to the time clock** for specifics.\n\nOn workload, expect the shop to be busy right up to the holiday: Exatron's 500-floater job 3260410 is due **December 19** (pushed back twice; they'll take partial shipments), their repeat order of 1,200 pieces for job 3260357 is due **mid-December**, and the note on that order flags buying the 4140 bar **before the December 1 price increase**. Also, Kayla's permanent start was confirmed for **December 1**, and Exatron's floater price rises to 15.10 **from January** (not yet announced to them).",
+  "turns": 5,
+  "calls": [
+   "search_notes({\"text\": \"year-end\"})",
+   "search_notes({\"text\": \"shutdown holiday\"})",
+   "open({\"node\": \"i110\"})",
+   "open({\"node\": \"i59\"})",
+   "search_notes({\"text\": \"get-together December\"})",
+   "search_notes({\"text\": \"closed\"})",
+   "search_notes({\"text\": \"party\"})",
+   "open({\"node\": \"i100\"})",
+   "open({\"node\": \"i49\"})",
+   "search_notes({\"text\": \"December\"})"
+  ],
+  "reads": 10,
+  "source_reads": 0,
+  "source_calls": [],
+  "opened": 4,
+  "searches": [
+   {
+    "nodes": 8,
+    "chars": 1910
+   },
+   {
+    "nodes": 5,
+    "chars": 1091
+   },
+   {
+    "nodes": 13,
+    "chars": 3578
+   },
+   {
+    "nodes": 5,
+    "chars": 1189
+   },
+   {
+    "nodes": 2,
+    "chars": 448
+   },
+   {
+    "nodes": 38,
+    "chars": 10450
+   }
+  ],
+  "stopped": null,
+  "ms": 7761,
+  "input": 14899,
+  "output": 1738,
+  "cost": 0.000976104
+ }
+]

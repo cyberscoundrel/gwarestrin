@@ -1,0 +1,86 @@
+{
+  "dbo_Customer": {
+    "read": [
+      "Columns: Customer (text, the key); Name (text); Status (text); City (text); State (text); Terms (text); Credit_Limit (decimal)."
+    ],
+    "write": []
+  },
+  "dbo_Vendor": {
+    "read": [
+      "Columns: Vendor (text, the key); Name (text); Status (text); Supplies (text); Terms (text)."
+    ],
+    "write": []
+  },
+  "dbo_Work_Center": {
+    "read": [
+      "Columns: Work_Center (text, the key); Description (text); Department (text); Status (text); Status_Note (text, may be empty)."
+    ],
+    "write": [
+      "Any column but the key can be changed."
+    ]
+  },
+  "dbo_Employee": {
+    "read": [
+      "Columns: Employee (text, the key); First_Name (text); Last_Name (text); Status (text); Type (text); Department (text); Hire_Date (date); Pay_Rate (decimal, may be empty)."
+    ],
+    "write": []
+  },
+  "dbo_Equipment": {
+    "read": [
+      "Columns: Equipment (text, the key); Description (text); Location (text); Status (text); Work_Center (text, may be empty)."
+    ],
+    "write": []
+  },
+  "dbo_Material": {
+    "read": [
+      "Columns: Material (text, the key); Description (text); Type (text); Customer (text, may be empty); Unit_Price (decimal, may be empty); Location (text, may be empty)."
+    ],
+    "write": []
+  },
+  "dbo_Sales_Order": {
+    "read": [
+      "Columns: Sales_Order (whole number, the key); Customer (text); Customer_PO (text); Order_Date (date); Status (text)."
+    ],
+    "write": [
+      "A new row needs: Sales_Order, Customer, Customer_PO, Order_Date, Status."
+    ]
+  },
+  "dbo_Job": {
+    "read": [
+      "Columns: Job (whole number, the key); Customer (text); Sales_Order (whole number, may be empty); Part_Number (text); Order_Quantity (whole number); Shipped_Quantity (whole number); Unit_Price (decimal); Status (text); Promised_Date (date); Certs_Required (true or false); Priority (whole number)."
+    ],
+    "write": [
+      "Any column but the key can be changed."
+    ]
+  },
+  "dbo_Job_Operation": {
+    "read": [
+      "Columns: Job_Operation (whole number, the key); Job (whole number); Sequence (whole number); Work_Center (text); Status (text); Est_Hours (decimal)."
+    ],
+    "write": [
+      "A new row needs: Job, Sequence, Work_Center, Status, Est_Hours. The key is given by the database."
+    ]
+  },
+  "dbo_Time_Punch": {
+    "read": [
+      "Columns: Time_Punch (whole number, the key); Employee (text); Job (whole number, may be empty); Work_Center (text); Punch_In (date and time); Punch_Out (date and time, may be empty)."
+    ],
+    "write": []
+  },
+  "dbo_Purchase_Order": {
+    "read": [
+      "Columns: Purchase_Order (whole number, the key); Vendor (text); Description (text); Order_Date (date); Status (text); Amount (decimal, may be empty)."
+    ],
+    "write": [
+      "A new row needs: Vendor, Description, Order_Date, Status. The key is given by the database."
+    ]
+  },
+  "dbo_Maintenance": {
+    "read": [
+      "Columns: Maintenance (whole number, the key); Equipment (text, may be empty); Work_Center (text, may be empty); Opened (date); Description (text); Status (text)."
+    ],
+    "write": [
+      "A new row needs: Opened, Description, Status. The key is given by the database."
+    ]
+  }
+}

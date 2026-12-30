@@ -1,0 +1,336 @@
+{
+ "classes": [
+  {
+   "name": "agent",
+   "parents": [],
+   "description": "A person, an organization or an AI agent.",
+   "given": true,
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_why": "given"
+  },
+  {
+   "name": "commitment",
+   "parents": [],
+   "description": "An obligation one agent has to another to do or deliver something by some time: an order, a promise, a task, a need someone must meet.",
+   "given": true,
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_why": "given"
+  },
+  {
+   "name": "event",
+   "parents": [],
+   "description": "Something that happened at a time.",
+   "given": true,
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_why": "given"
+  },
+  {
+   "name": "resource",
+   "parents": [],
+   "description": "Anything of value the organization controls: a machine, a vehicle, a building, material, software.",
+   "given": true,
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_why": "given"
+  },
+  {
+   "name": "decision",
+   "parents": [
+    "event"
+   ],
+   "description": "A decision someone made.",
+   "given": true,
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_why": "given"
+  },
+  {
+   "name": "action",
+   "parents": [
+    "event"
+   ],
+   "description": "Something someone did.",
+   "given": true,
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_why": "given"
+  },
+  {
+   "name": "employee",
+   "parents": [
+    "agent"
+   ],
+   "description": "The shop's employees, one node per person working at the shop, regardless of how many pay records the payroll carries.",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "people",
+     "table": "dbo_Employee",
+     "how_members_are_told_apart": "one node per real person; a dbo_Employee row with the same First_Name and Last_Name as another active row is the same person re-hired, not a second member (per the shop's own work-roster census); key the node on the person, not the row",
+     "find_one": "people_read_records entity=dbo_Employee filter=Employee eq 'NGDT' (r13: inactive employees are still members of the class)"
+    }
+   ],
+   "oracles": [
+    "people"
+   ],
+   "populate": true,
+   "populate_why": "Employees are naturally finite — a small roster — and every one of them has come in through the building door, so it is useful to hoist each person into the graph rather than payroll row after payroll row."
+  },
+  {
+   "name": "customer",
+   "parents": [
+    "agent"
+   ],
+   "description": "One node per company or person the shop sells to, merging their customer record and their sales orders into a single commercial identity.",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "trade",
+     "table": "dbo_Customer",
+     "how_members_are_told_apart": "one node per dbo_Customer record keyed on the Customer column; the columns are account-level — city, state, payment terms, credit limit — not outlet-level, so one node absorbs all retail locations of a customer",
+     "find_one": "trade_read_records entity=dbo_Customer filter=Customer eq 'TORO'"
+    },
+    {
+     "oracle": "trade",
+     "table": "dbo_Sales_Order",
+     "how_members_are_told_apart": "its Customer column is the same id as dbo_Customer's key — one node per distinct value across both tables",
+     "find_one": "trade_read_records entity=dbo_Sales_Order filter=Customer eq 'TORO'"
+    }
+   ],
+   "oracles": [
+    "trade"
+   ],
+   "populate": true,
+   "populate_why": "Naturally finite — a handful of trading partners — and useful to hoist so every order and job in the graph has a counterparty to attach to."
+  },
+  {
+   "name": "vendor",
+   "parents": [
+    "agent"
+   ],
+   "description": "One node per company or person the shop buys from, whatever they supply — raw stock, coolant, machine service, or temporary staff.",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "trade",
+     "table": "dbo_Vendor",
+     "how_members_are_told_apart": "one node per dbo_Vendor record keyed on the Vendor column; the Supplies column tells what a vendor is for — including labor — but any supplier counts as a member",
+     "find_one": "trade_read_records entity=dbo_Vendor filter=Vendor eq 'METALSUP'"
+    },
+    {
+     "oracle": "trade",
+     "table": "dbo_Purchase_Order",
+     "how_members_are_told_apart": "its Vendor column is the same id as dbo_Vendor's key — one node per distinct value across both tables",
+     "find_one": "trade_read_records entity=dbo_Purchase_Order filter=Vendor eq 'METALSUP'"
+    }
+   ],
+   "oracles": [
+    "trade"
+   ],
+   "populate": true,
+   "populate_why": "Naturally finite — the shop buys from only a handful of vendors — and useful to hoist so purchases and maintenance commitments have a counterparty to attach to."
+  },
+  {
+   "name": "work_center",
+   "parents": [
+    "resource"
+   ],
+   "description": "One node per station the shop keeps as a stage its jobs can run through, counting the skill a shop has for doing its work — 'In-process inspection, gage bench' — as much as the machine or bench that does it.",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "production",
+     "table": "dbo_Work_Center",
+     "how_members_are_told_apart": "one node per record; columns are station-level, so no two nodes describe the same station",
+     "find_one": "production_read_records entity=dbo_Work_Center filter=Work_Center eq 'SAW'"
+    },
+    {
+     "oracle": "production",
+     "table": "dbo_Job_Operation",
+     "how_members_are_told_apart": "its Work_Center column is the same id as the key — one node per distinct value it names",
+     "find_one": "production_read_records entity=dbo_Job_Operation filter=Work_Center eq 'SAW'"
+    }
+   ],
+   "oracles": [
+    "production"
+   ],
+   "populate": true,
+   "populate_why": "Naturally finite — a shop of this size has a couple dozen stations — and useful to hoist so jobs and equipment have something stable to refer to."
+  },
+  {
+   "name": "machine",
+   "parents": [
+    "work_center"
+   ],
+   "description": "Machines and other equipment that run the work — forklifts, saws, gage sets, machining centers.",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "production",
+     "table": "dbo_Equipment",
+     "how_members_are_told_apart": "one node per record keyed on the Equipment column",
+     "find_one": "production_read_records entity=dbo_Equipment filter=Equipment eq 'FL-HYSTER'"
+    },
+    {
+     "oracle": "production",
+     "table": "dbo_Work_Center",
+     "how_members_are_told_apart": "work centers whose description is that of a machine — the band saw, the vertical and horizontal machining centers, the turning centers — are machines",
+     "find_one": "production_read_records entity=dbo_Work_Center filter=Work_Center eq 'CNC 1'"
+    }
+   ],
+   "oracles": [
+    "production"
+   ],
+   "populate": true,
+   "populate_why": "Naturally finite — a small shop has only a handful — and useful to hoist so each one is a stable reference for the machines themselves, the jobs that run on them, and the maintenance tickets they need."
+  },
+  {
+   "name": "raw_material",
+   "parents": [
+    "resource"
+   ],
+   "description": "Raw bar stock and other bulk material waiting to be cut, per the material records whose Type is Raw.",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "production",
+     "table": "dbo_Material",
+     "how_members_are_told_apart": "one node per record keyed on the Material column whose Type is Raw",
+     "find_one": "production_read_records entity=dbo_Material filter=Material eq '4140-BAR-1.25'"
+    },
+    {
+     "oracle": "trade",
+     "table": "dbo_Purchase_Order",
+     "how_members_are_told_apart": "one material node per purchase order's titanium-bar Description",
+     "find_one": "trade_read_records entity=dbo_Purchase_Order filter=Purchase_Order eq 2"
+    }
+   ],
+   "oracles": [
+    "production",
+    "trade"
+   ],
+   "populate": true,
+   "populate_why": "Naturally finite — a small catalogue — and useful to hoist so purchase orders and jobs that consume it have something to point at."
+  },
+  {
+   "name": "finished_part",
+   "parents": [
+    "resource"
+   ],
+   "description": "Finished parts produced by the shop's jobs and held under a customer's name, per the material records whose Type is Finished.",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "production",
+     "table": "dbo_Material",
+     "how_members_are_told_apart": "one node per record keyed on the Material column whose Type is Finished",
+     "find_one": "production_read_records entity=dbo_Material filter=Material eq 'AET-BRG-HSG'"
+    },
+    {
+     "oracle": "production",
+     "table": "dbo_Job",
+     "how_members_are_told_apart": "its Part_Number column is the same id as the material table's key for records whose Type is Finished — one node per distinct value",
+     "find_one": "production_read_records entity=dbo_Job filter=Part_Number eq 'AET-BRG-HSG'"
+    }
+   ],
+   "oracles": [
+    "production"
+   ],
+   "populate": true,
+   "populate_why": "Naturally finite — a small catalogue — and useful to hoist so sales orders, jobs, and shipments have something to point at."
+  },
+  {
+   "name": "production_job",
+   "parents": [
+    "commitment"
+   ],
+   "description": "One production job the shop takes on per job record, converting raw material into finished part against a promised date for a customer.",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "production",
+     "table": "dbo_Job",
+     "how_members_are_told_apart": "one job node per dbo_Job record keyed on the Job column — the Job_Operation rows under it are its stages, not members",
+     "find_one": "production_read_records entity=dbo_Job filter=Job eq 4471"
+    },
+    {
+     "oracle": "people",
+     "table": "dbo_Time_Punch",
+     "how_members_are_told_apart": "its Job column is the same id as the key — one node per distinct value it names",
+     "find_one": "people_read_records entity=dbo_Time_Punch filter=Job eq 4471"
+    }
+   ],
+   "oracles": [
+    "production",
+    "people"
+   ],
+   "populate": true,
+   "populate_why": "Each is a real obligation with a customer, a quantity, and a promised date, and each breaks into its own operation record — the right level of detail for the graph, unlike the clock-punch records that note them."
+  },
+  {
+   "name": "maintenance_work",
+   "parents": [
+    "commitment"
+   ],
+   "description": "The shop's promise to service the machines and equipment it owns — repair, service, or inspect — per the maintenance table's records.",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "production",
+     "table": "dbo_Maintenance",
+     "how_members_are_told_apart": "one work node per dbo_Maintenance record keyed on the Maintenance column",
+     "find_one": "production_read_records entity=dbo_Maintenance filter=Maintenance eq 1"
+    }
+   ],
+   "oracles": [
+    "production"
+   ],
+   "populate": true,
+   "populate_why": "Naturally finite — only a couple open at a time — and useful to hoist each one as a real obligation with a machine to service and a status to track."
+  },
+  {
+   "name": "material_receipt",
+   "parents": [
+    "commitment"
+   ],
+   "description": "The vendor's promise to deliver the material the shop buys — raw stock or equipment — per the purchase order records.",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "trade",
+     "table": "dbo_Purchase_Order",
+     "how_members_are_told_apart": "one receipt node per dbo_Purchase_Order record keyed on the Purchase_Order column",
+     "find_one": "trade_read_records entity=dbo_Purchase_Order filter=Purchase_Order eq 1"
+    }
+   ],
+   "oracles": [
+    "trade"
+   ],
+   "populate": true,
+   "populate_why": "Each is a real obligation with a vendor, a price, and a status, and there are few enough at a time to be useful in the graph."
+  }
+ ],
+ "tables_without_class": [
+  {
+   "oracle": "production",
+   "table": "dbo_Job_Operation",
+   "why": "The ERP's bookkeeping of stage numbers, statuses, and estimated hours for a job — no independent class is called for, only the parent production_job class it belongs to."
+  },
+  {
+   "oracle": "trade",
+   "table": "dbo_Sales_Order",
+   "why": "Backs the production_job class alongside dbo_Job — the same commitment read from the selling side — rather than a class of its own."
+  }
+ ],
+ "problems": [],
+ "usable": true
+}

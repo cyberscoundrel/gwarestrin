@@ -1,0 +1,26 @@
+{
+ "status": 200,
+ "seconds": 202,
+ "finish": "stop",
+ "usage": {
+  "completion_tokens": 108131,
+  "prompt_tokens": 66,
+  "total_tokens": 108197,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 23521,
+   "image_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0,
+   "video_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_creation_tokens": 0
+  },
+  "cost": 0.03677147
+ },
+ "content_chars": 138893,
+ "reasoning_chars": 38464,
+ "longest_gap_ms": 1290
+}

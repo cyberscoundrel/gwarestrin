@@ -1,0 +1,6 @@
+A-1: 18 answers, 0 empty, cost 0.0234
+A-2: 18 answers, 0 empty, cost 0.0237
+B-1: 18 answers, 0 empty, cost 0.0276
+B-2: 18 answers, 0 empty, cost 0.0261
+C-1: 18 answers, 0 empty, cost 0.0204
+C-2: 18 answers, 1 empty, cost 0.0201

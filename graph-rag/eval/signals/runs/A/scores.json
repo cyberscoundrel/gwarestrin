@@ -1,0 +1,2476 @@
+{
+ "calls": 462,
+ "wall_ms": 6851,
+ "median_call_ms": 167,
+ "cost": 0.00922,
+ "example_question": {
+  "plain": "About the instance named in `node`, which the machine shop work note in `note` mentions: is this instance likely to be represented by a record in the data source described below? Answer for this one instance, not for the note as a whole.\nThe data source \"production\": The shop-floor side of the shop's ERP data: production jobs and the steps of each job, the machines and stations jobs run through, pieces of equipment, materials and part numbers, and maintenance tickets. Its tables: dbo_Job, dbo_Job_Operation, dbo_Work_Center, dbo_Equipment, dbo_Material, dbo_Maintenance.",
+  "context": "About the instance named in `node`, which the machine shop work note in `note` mentions: is this instance likely to be represented by a record in the data source described below? Answer for this one instance, not for the note as a whole.\nThe data source \"production\": The shop-floor side of the shop's ERP data: production jobs and the steps of each job, the machines and stations jobs run through, pieces of equipment, materials and part numbers, and maintenance tickets. Its tables: dbo_Job, dbo_Job_Operation, dbo_Work_Center, dbo_Equipment, dbo_Material, dbo_Maintenance.\nThe instance's class in the shop's knowledge graph: Job.\nInstances already known to be represented in this data source: \"4471\", \"CNC 3\"."
+ },
+ "table": {
+  "c1": {
+   "plain|trade": {
+    "score": 0.22,
+    "ms": 328,
+    "cost": 0.00001848
+   },
+   "plain|people": {
+    "score": 0.59,
+    "ms": 343,
+    "cost": 0.000017346
+   },
+   "context|production": {
+    "score": 0.15,
+    "ms": 342,
+    "cost": 0.000023604
+   },
+   "context|people": {
+    "score": 0.17,
+    "ms": 377,
+    "cost": 0.000019656
+   },
+   "context|trade": {
+    "score": 0.22,
+    "ms": 391,
+    "cost": 0.000021798
+   },
+   "plain|production": {
+    "score": 0.44,
+    "ms": 603,
+    "cost": 0.000019026
+   }
+  },
+  "c2": {
+   "plain|people": {
+    "score": 0.1,
+    "ms": 407,
+    "cost": 0.00001722
+   },
+   "context|trade": {
+    "score": 0.11,
+    "ms": 431,
+    "cost": 0.000021672
+   },
+   "context|production": {
+    "score": 0.05,
+    "ms": 437,
+    "cost": 0.000023478
+   },
+   "plain|production": {
+    "score": 0.04,
+    "ms": 466,
+    "cost": 0.0000189
+   },
+   "plain|trade": {
+    "score": 0.14,
+    "ms": 466,
+    "cost": 0.000018354
+   },
+   "context|people": {
+    "score": 0.06,
+    "ms": 475,
+    "cost": 0.00001953
+   }
+  },
+  "c3": {
+   "plain|production": {
+    "score": 0.4,
+    "ms": 164,
+    "cost": 0.0000189
+   },
+   "plain|trade": {
+    "score": 0.78,
+    "ms": 158,
+    "cost": 0.000018354
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 174,
+    "cost": 0.00001722
+   },
+   "context|production": {
+    "score": 0.26,
+    "ms": 157,
+    "cost": 0.000023478
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 159,
+    "cost": 0.00001953
+   },
+   "context|trade": {
+    "score": 0.56,
+    "ms": 158,
+    "cost": 0.000021672
+   }
+  },
+  "c4": {
+   "plain|people": {
+    "score": 0.13,
+    "ms": 151,
+    "cost": 0.000019194
+   },
+   "plain|production": {
+    "score": 0.84,
+    "ms": 172,
+    "cost": 0.000020874
+   },
+   "plain|trade": {
+    "score": 0.03,
+    "ms": 174,
+    "cost": 0.000020328
+   },
+   "context|people": {
+    "score": 0.05,
+    "ms": 172,
+    "cost": 0.000021546
+   },
+   "context|trade": {
+    "score": 0.04,
+    "ms": 161,
+    "cost": 0.000023688
+   },
+   "context|production": {
+    "score": 0.86,
+    "ms": 190,
+    "cost": 0.000025452
+   }
+  },
+  "c5": {
+   "plain|production": {
+    "score": 0.86,
+    "ms": 184,
+    "cost": 0.000020874
+   },
+   "context|production": {
+    "score": 0.88,
+    "ms": 141,
+    "cost": 0.000025452
+   },
+   "plain|people": {
+    "score": 0.16,
+    "ms": 180,
+    "cost": 0.000019194
+   },
+   "plain|trade": {
+    "score": 0.03,
+    "ms": 173,
+    "cost": 0.000020328
+   },
+   "context|people": {
+    "score": 0.05,
+    "ms": 173,
+    "cost": 0.000021546
+   },
+   "context|trade": {
+    "score": 0.04,
+    "ms": 180,
+    "cost": 0.000023688
+   }
+  },
+  "c6": {
+   "plain|production": {
+    "score": 0.39,
+    "ms": 147,
+    "cost": 0.000020832
+   },
+   "plain|people": {
+    "score": 0.72,
+    "ms": 148,
+    "cost": 0.000019152
+   },
+   "plain|trade": {
+    "score": 0.04,
+    "ms": 156,
+    "cost": 0.000020286
+   },
+   "context|people": {
+    "score": 0.65,
+    "ms": 159,
+    "cost": 0.000021462
+   },
+   "context|production": {
+    "score": 0.09,
+    "ms": 160,
+    "cost": 0.00002541
+   },
+   "context|trade": {
+    "score": 0.05,
+    "ms": 184,
+    "cost": 0.000023604
+   }
+  },
+  "c7": {
+   "plain|people": {
+    "score": 0.65,
+    "ms": 176,
+    "cost": 0.000019278
+   },
+   "plain|trade": {
+    "score": 0.02,
+    "ms": 172,
+    "cost": 0.000020412
+   },
+   "context|production": {
+    "score": 0.04,
+    "ms": 166,
+    "cost": 0.000025536
+   },
+   "plain|production": {
+    "score": 0.05,
+    "ms": 204,
+    "cost": 0.000020958
+   },
+   "context|people": {
+    "score": 0.57,
+    "ms": 191,
+    "cost": 0.000021588
+   },
+   "context|trade": {
+    "score": 0.06,
+    "ms": 184,
+    "cost": 0.00002373
+   }
+  },
+  "c8": {
+   "plain|people": {
+    "score": 0.34,
+    "ms": 152,
+    "cost": 0.000017052
+   },
+   "plain|production": {
+    "score": 0.62,
+    "ms": 162,
+    "cost": 0.000018732
+   },
+   "plain|trade": {
+    "score": 0.4,
+    "ms": 156,
+    "cost": 0.000018186
+   },
+   "context|people": {
+    "score": 0.13,
+    "ms": 155,
+    "cost": 0.000019362
+   },
+   "context|production": {
+    "score": 0.48,
+    "ms": 196,
+    "cost": 0.00002331
+   },
+   "context|trade": {
+    "score": 0.38,
+    "ms": 173,
+    "cost": 0.000021504
+   }
+  },
+  "c9": {
+   "plain|people": {
+    "score": 0.03,
+    "ms": 148,
+    "cost": 0.000017094
+   },
+   "plain|production": {
+    "score": 0.69,
+    "ms": 149,
+    "cost": 0.000018774
+   },
+   "plain|trade": {
+    "score": 0.08,
+    "ms": 173,
+    "cost": 0.000018228
+   },
+   "context|production": {
+    "score": 0.62,
+    "ms": 167,
+    "cost": 0.00002331
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 155,
+    "cost": 0.000019404
+   },
+   "context|trade": {
+    "score": 0.08,
+    "ms": 170,
+    "cost": 0.000021546
+   }
+  },
+  "c10": {
+   "plain|people": {
+    "score": 0.06,
+    "ms": 163,
+    "cost": 0.000017052
+   },
+   "context|production": {
+    "score": 0.68,
+    "ms": 152,
+    "cost": 0.000023352
+   },
+   "plain|production": {
+    "score": 0.63,
+    "ms": 197,
+    "cost": 0.000018732
+   },
+   "plain|trade": {
+    "score": 0.09,
+    "ms": 176,
+    "cost": 0.000018186
+   },
+   "context|people": {
+    "score": 0.05,
+    "ms": 148,
+    "cost": 0.000019404
+   },
+   "context|trade": {
+    "score": 0.06,
+    "ms": 152,
+    "cost": 0.000021546
+   }
+  },
+  "c11": {
+   "plain|production": {
+    "score": 0.05,
+    "ms": 151,
+    "cost": 0.000018522
+   },
+   "plain|trade": {
+    "score": 0.9,
+    "ms": 172,
+    "cost": 0.000017976
+   },
+   "context|trade": {
+    "score": 0.47,
+    "ms": 142,
+    "cost": 0.000021294
+   },
+   "context|production": {
+    "score": 0.05,
+    "ms": 172,
+    "cost": 0.0000231
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 222,
+    "cost": 0.000016842
+   },
+   "context|people": {
+    "score": 0.04,
+    "ms": 201,
+    "cost": 0.000019152
+   }
+  },
+  "c12": {
+   "plain|production": {
+    "score": 0.91,
+    "ms": 196,
+    "cost": 0.000020034
+   },
+   "plain|trade": {
+    "score": 0.16,
+    "ms": 172,
+    "cost": 0.000019488
+   },
+   "plain|people": {
+    "score": 0.06,
+    "ms": 174,
+    "cost": 0.000018354
+   },
+   "context|production": {
+    "score": 0.8,
+    "ms": 180,
+    "cost": 0.000024444
+   },
+   "context|trade": {
+    "score": 0.23,
+    "ms": 169,
+    "cost": 0.000022806
+   },
+   "context|people": {
+    "score": 0.04,
+    "ms": 181,
+    "cost": 0.000020664
+   }
+  },
+  "c13": {
+   "plain|production": {
+    "score": 0.85,
+    "ms": 159,
+    "cost": 0.000019782
+   },
+   "plain|trade": {
+    "score": 0.18,
+    "ms": 161,
+    "cost": 0.000019236
+   },
+   "context|people": {
+    "score": 0.6,
+    "ms": 160,
+    "cost": 0.000020286
+   },
+   "context|production": {
+    "score": 0.26,
+    "ms": 180,
+    "cost": 0.00002436
+   },
+   "plain|people": {
+    "score": 0.66,
+    "ms": 196,
+    "cost": 0.000018102
+   },
+   "context|trade": {
+    "score": 0.26,
+    "ms": 163,
+    "cost": 0.000022554
+   }
+  },
+  "c14": {
+   "plain|production": {
+    "score": 0.86,
+    "ms": 147,
+    "cost": 0.000020076
+   },
+   "plain|people": {
+    "score": 0.11,
+    "ms": 144,
+    "cost": 0.000018396
+   },
+   "plain|trade": {
+    "score": 0.31,
+    "ms": 174,
+    "cost": 0.00001953
+   },
+   "context|trade": {
+    "score": 0.34,
+    "ms": 163,
+    "cost": 0.000022848
+   },
+   "context|people": {
+    "score": 0.04,
+    "ms": 172,
+    "cost": 0.000020706
+   },
+   "context|production": {
+    "score": 0.69,
+    "ms": 200,
+    "cost": 0.000024444
+   }
+  },
+  "c15": {
+   "plain|production": {
+    "score": 0.87,
+    "ms": 132,
+    "cost": 0.000019824
+   },
+   "plain|trade": {
+    "score": 0.21,
+    "ms": 156,
+    "cost": 0.000019278
+   },
+   "context|trade": {
+    "score": 0.26,
+    "ms": 136,
+    "cost": 0.00002268
+   },
+   "plain|people": {
+    "score": 0.1,
+    "ms": 181,
+    "cost": 0.000018144
+   },
+   "context|production": {
+    "score": 0.43,
+    "ms": 164,
+    "cost": 0.000024402
+   },
+   "context|people": {
+    "score": 0.07,
+    "ms": 164,
+    "cost": 0.000020454
+   }
+  },
+  "c16": {
+   "plain|people": {
+    "score": 0.08,
+    "ms": 167,
+    "cost": 0.000018102
+   },
+   "plain|production": {
+    "score": 0.86,
+    "ms": 181,
+    "cost": 0.000019782
+   },
+   "context|production": {
+    "score": 0.48,
+    "ms": 155,
+    "cost": 0.000024486
+   },
+   "plain|trade": {
+    "score": 0.13,
+    "ms": 157,
+    "cost": 0.000019236
+   },
+   "context|trade": {
+    "score": 0.25,
+    "ms": 139,
+    "cost": 0.000022596
+   },
+   "context|people": {
+    "score": 0.1,
+    "ms": 156,
+    "cost": 0.000020454
+   }
+  },
+  "c17": {
+   "plain|production": {
+    "score": 0.83,
+    "ms": 184,
+    "cost": 0.000019824
+   },
+   "plain|trade": {
+    "score": 0.12,
+    "ms": 140,
+    "cost": 0.000019278
+   },
+   "plain|people": {
+    "score": 0.08,
+    "ms": 156,
+    "cost": 0.000018144
+   },
+   "context|people": {
+    "score": 0.08,
+    "ms": 156,
+    "cost": 0.000020496
+   },
+   "context|production": {
+    "score": 0.55,
+    "ms": 179,
+    "cost": 0.000024528
+   },
+   "context|trade": {
+    "score": 0.23,
+    "ms": 184,
+    "cost": 0.000022638
+   }
+  },
+  "c18": {
+   "plain|production": {
+    "score": 0.61,
+    "ms": 156,
+    "cost": 0.000019866
+   },
+   "plain|trade": {
+    "score": 0.71,
+    "ms": 152,
+    "cost": 0.00001932
+   },
+   "context|production": {
+    "score": 0.17,
+    "ms": 159,
+    "cost": 0.000024444
+   },
+   "plain|people": {
+    "score": 0.75,
+    "ms": 188,
+    "cost": 0.000018186
+   },
+   "context|people": {
+    "score": 0.53,
+    "ms": 170,
+    "cost": 0.000020496
+   },
+   "context|trade": {
+    "score": 0.21,
+    "ms": 184,
+    "cost": 0.000022638
+   }
+  },
+  "c19": {
+   "plain|people": {
+    "score": 0.08,
+    "ms": 160,
+    "cost": 0.000018312
+   },
+   "plain|trade": {
+    "score": 0.69,
+    "ms": 160,
+    "cost": 0.000019446
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 144,
+    "cost": 0.000020622
+   },
+   "plain|production": {
+    "score": 0.76,
+    "ms": 200,
+    "cost": 0.000019992
+   },
+   "context|production": {
+    "score": 0.65,
+    "ms": 180,
+    "cost": 0.00002436
+   },
+   "context|trade": {
+    "score": 0.37,
+    "ms": 172,
+    "cost": 0.000022764
+   }
+  },
+  "c20": {
+   "plain|trade": {
+    "score": 0.11,
+    "ms": 156,
+    "cost": 0.000018522
+   },
+   "plain|people": {
+    "score": 0.82,
+    "ms": 164,
+    "cost": 0.000017388
+   },
+   "context|production": {
+    "score": 0.25,
+    "ms": 148,
+    "cost": 0.000023646
+   },
+   "plain|production": {
+    "score": 0.73,
+    "ms": 184,
+    "cost": 0.000019068
+   },
+   "context|people": {
+    "score": 0.73,
+    "ms": 164,
+    "cost": 0.00001953
+   },
+   "context|trade": {
+    "score": 0.27,
+    "ms": 168,
+    "cost": 0.00002184
+   }
+  },
+  "c21": {
+   "plain|production": {
+    "score": 0.27,
+    "ms": 176,
+    "cost": 0.00001869
+   },
+   "plain|people": {
+    "score": 0.13,
+    "ms": 180,
+    "cost": 0.00001701
+   },
+   "context|people": {
+    "score": 0.08,
+    "ms": 168,
+    "cost": 0.00001932
+   },
+   "plain|trade": {
+    "score": 0.76,
+    "ms": 189,
+    "cost": 0.000018144
+   },
+   "context|trade": {
+    "score": 0.48,
+    "ms": 160,
+    "cost": 0.000021504
+   },
+   "context|production": {
+    "score": 0.2,
+    "ms": 197,
+    "cost": 0.000023268
+   }
+  },
+  "c22": {
+   "plain|people": {
+    "score": 0.82,
+    "ms": 144,
+    "cost": 0.000016926
+   },
+   "plain|trade": {
+    "score": 0.46,
+    "ms": 152,
+    "cost": 0.00001806
+   },
+   "context|people": {
+    "score": 0.64,
+    "ms": 144,
+    "cost": 0.00001911
+   },
+   "context|production": {
+    "score": 0.17,
+    "ms": 170,
+    "cost": 0.000023184
+   },
+   "plain|production": {
+    "score": 0.2,
+    "ms": 193,
+    "cost": 0.000018606
+   },
+   "context|trade": {
+    "score": 0.27,
+    "ms": 172,
+    "cost": 0.000021378
+   }
+  },
+  "c23": {
+   "plain|production": {
+    "score": 0.17,
+    "ms": 172,
+    "cost": 0.000018396
+   },
+   "plain|trade": {
+    "score": 0.03,
+    "ms": 143,
+    "cost": 0.00001785
+   },
+   "plain|people": {
+    "score": 0.04,
+    "ms": 168,
+    "cost": 0.000016716
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 161,
+    "cost": 0.000019026
+   },
+   "context|trade": {
+    "score": 0.04,
+    "ms": 160,
+    "cost": 0.000021168
+   },
+   "context|production": {
+    "score": 0.19,
+    "ms": 187,
+    "cost": 0.000022974
+   }
+  },
+  "c24": {
+   "plain|people": {
+    "score": 0.09,
+    "ms": 173,
+    "cost": 0.000016674
+   },
+   "plain|trade": {
+    "score": 0.02,
+    "ms": 156,
+    "cost": 0.000017808
+   },
+   "plain|production": {
+    "score": 0.03,
+    "ms": 204,
+    "cost": 0.000018354
+   },
+   "context|people": {
+    "score": 0.05,
+    "ms": 171,
+    "cost": 0.000018984
+   },
+   "context|production": {
+    "score": 0.03,
+    "ms": 187,
+    "cost": 0.000022932
+   },
+   "context|trade": {
+    "score": 0.03,
+    "ms": 156,
+    "cost": 0.000021126
+   }
+  },
+  "c25": {
+   "plain|production": {
+    "score": 0.41,
+    "ms": 156,
+    "cost": 0.000018312
+   },
+   "plain|trade": {
+    "score": 0.06,
+    "ms": 149,
+    "cost": 0.000017766
+   },
+   "plain|people": {
+    "score": 0.73,
+    "ms": 180,
+    "cost": 0.000016632
+   },
+   "context|production": {
+    "score": 0.13,
+    "ms": 171,
+    "cost": 0.00002289
+   },
+   "context|people": {
+    "score": 0.48,
+    "ms": 172,
+    "cost": 0.000018774
+   },
+   "context|trade": {
+    "score": 0.42,
+    "ms": 169,
+    "cost": 0.000021084
+   }
+  },
+  "c26": {
+   "plain|people": {
+    "score": 0.06,
+    "ms": 159,
+    "cost": 0.000017136
+   },
+   "plain|production": {
+    "score": 0.88,
+    "ms": 160,
+    "cost": 0.000018816
+   },
+   "plain|trade": {
+    "score": 0.4,
+    "ms": 167,
+    "cost": 0.00001827
+   },
+   "context|production": {
+    "score": 0.82,
+    "ms": 176,
+    "cost": 0.000023226
+   },
+   "context|people": {
+    "score": 0.04,
+    "ms": 191,
+    "cost": 0.000019446
+   },
+   "context|trade": {
+    "score": 0.21,
+    "ms": 169,
+    "cost": 0.000021588
+   }
+  },
+  "c27": {
+   "plain|people": {
+    "score": 0.1,
+    "ms": 136,
+    "cost": 0.000016926
+   },
+   "plain|production": {
+    "score": 0.7,
+    "ms": 161,
+    "cost": 0.000018606
+   },
+   "plain|trade": {
+    "score": 0.54,
+    "ms": 176,
+    "cost": 0.00001806
+   },
+   "context|people": {
+    "score": 0.09,
+    "ms": 160,
+    "cost": 0.000019236
+   },
+   "context|trade": {
+    "score": 0.41,
+    "ms": 169,
+    "cost": 0.000021462
+   },
+   "context|production": {
+    "score": 0.32,
+    "ms": 240,
+    "cost": 0.000023184
+   }
+  },
+  "c28": {
+   "plain|production": {
+    "score": 0.17,
+    "ms": 135,
+    "cost": 0.000018522
+   },
+   "plain|people": {
+    "score": 0.1,
+    "ms": 159,
+    "cost": 0.000016842
+   },
+   "plain|trade": {
+    "score": 0.7,
+    "ms": 160,
+    "cost": 0.000017976
+   },
+   "context|production": {
+    "score": 0.1,
+    "ms": 184,
+    "cost": 0.0000231
+   },
+   "context|people": {
+    "score": 0.07,
+    "ms": 176,
+    "cost": 0.000019152
+   },
+   "context|trade": {
+    "score": 0.38,
+    "ms": 175,
+    "cost": 0.000021378
+   }
+  },
+  "c29": {
+   "plain|production": {
+    "score": 0.37,
+    "ms": 159,
+    "cost": 0.000018816
+   },
+   "plain|people": {
+    "score": 0.39,
+    "ms": 168,
+    "cost": 0.000017136
+   },
+   "plain|trade": {
+    "score": 0.35,
+    "ms": 152,
+    "cost": 0.00001827
+   },
+   "context|production": {
+    "score": 0.24,
+    "ms": 155,
+    "cost": 0.000023394
+   },
+   "context|people": {
+    "score": 0.24,
+    "ms": 181,
+    "cost": 0.000019446
+   },
+   "context|trade": {
+    "score": 0.25,
+    "ms": 173,
+    "cost": 0.00002163
+   }
+  },
+  "c30": {
+   "plain|production": {
+    "score": 0.5,
+    "ms": 171,
+    "cost": 0.000018858
+   },
+   "plain|people": {
+    "score": 0.23,
+    "ms": 148,
+    "cost": 0.000017178
+   },
+   "plain|trade": {
+    "score": 0.38,
+    "ms": 160,
+    "cost": 0.000018312
+   },
+   "context|trade": {
+    "score": 0.38,
+    "ms": 176,
+    "cost": 0.00002163
+   },
+   "context|people": {
+    "score": 0.04,
+    "ms": 196,
+    "cost": 0.000019488
+   },
+   "context|production": {
+    "score": 0.34,
+    "ms": 224,
+    "cost": 0.000023436
+   }
+  },
+  "c31": {
+   "plain|production": {
+    "score": 0.41,
+    "ms": 123,
+    "cost": 0.0000189
+   },
+   "plain|people": {
+    "score": 0.04,
+    "ms": 183,
+    "cost": 0.00001722
+   },
+   "context|production": {
+    "score": 0.11,
+    "ms": 168,
+    "cost": 0.00002352
+   },
+   "context|trade": {
+    "score": 0.43,
+    "ms": 167,
+    "cost": 0.00002163
+   },
+   "plain|trade": {
+    "score": 0.87,
+    "ms": 224,
+    "cost": 0.000018354
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 255,
+    "cost": 0.000019572
+   }
+  },
+  "c32": {
+   "plain|production": {
+    "score": 0.33,
+    "ms": 154,
+    "cost": 0.00001869
+   },
+   "context|production": {
+    "score": 0.14,
+    "ms": 124,
+    "cost": 0.000023268
+   },
+   "plain|people": {
+    "score": 0.44,
+    "ms": 198,
+    "cost": 0.00001701
+   },
+   "plain|trade": {
+    "score": 0.8,
+    "ms": 177,
+    "cost": 0.000018144
+   },
+   "context|people": {
+    "score": 0.11,
+    "ms": 165,
+    "cost": 0.00001932
+   },
+   "context|trade": {
+    "score": 0.64,
+    "ms": 185,
+    "cost": 0.000021588
+   }
+  },
+  "c33": {
+   "plain|production": {
+    "score": 0.21,
+    "ms": 172,
+    "cost": 0.000018564
+   },
+   "plain|people": {
+    "score": 0.62,
+    "ms": 172,
+    "cost": 0.000016884
+   },
+   "context|production": {
+    "score": 0.14,
+    "ms": 159,
+    "cost": 0.000023142
+   },
+   "plain|trade": {
+    "score": 0.38,
+    "ms": 185,
+    "cost": 0.000018018
+   },
+   "context|trade": {
+    "score": 0.35,
+    "ms": 228,
+    "cost": 0.00002142
+   },
+   "context|people": {
+    "score": 0.09,
+    "ms": 272,
+    "cost": 0.000019194
+   }
+  },
+  "c34": {
+   "plain|production": {
+    "score": 0.88,
+    "ms": 152,
+    "cost": 0.000019362
+   },
+   "plain|people": {
+    "score": 0.05,
+    "ms": 130,
+    "cost": 0.000017682
+   },
+   "plain|trade": {
+    "score": 0.23,
+    "ms": 156,
+    "cost": 0.000018816
+   },
+   "context|people": {
+    "score": 0.05,
+    "ms": 164,
+    "cost": 0.000019992
+   },
+   "context|production": {
+    "score": 0.84,
+    "ms": 179,
+    "cost": 0.000023772
+   },
+   "context|trade": {
+    "score": 0.28,
+    "ms": 183,
+    "cost": 0.000022134
+   }
+  },
+  "c35": {
+   "plain|people": {
+    "score": 0.06,
+    "ms": 161,
+    "cost": 0.000017514
+   },
+   "plain|production": {
+    "score": 0.78,
+    "ms": 169,
+    "cost": 0.000019194
+   },
+   "plain|trade": {
+    "score": 0.13,
+    "ms": 156,
+    "cost": 0.000018648
+   },
+   "context|production": {
+    "score": 0.41,
+    "ms": 157,
+    "cost": 0.000023814
+   },
+   "context|trade": {
+    "score": 0.35,
+    "ms": 160,
+    "cost": 0.000022008
+   },
+   "context|people": {
+    "score": 0.07,
+    "ms": 173,
+    "cost": 0.000019866
+   }
+  },
+  "c36": {
+   "plain|production": {
+    "score": 0.67,
+    "ms": 164,
+    "cost": 0.000018942
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 148,
+    "cost": 0.000017262
+   },
+   "plain|trade": {
+    "score": 0.24,
+    "ms": 176,
+    "cost": 0.000018396
+   },
+   "context|production": {
+    "score": 0.74,
+    "ms": 176,
+    "cost": 0.00002352
+   },
+   "context|trade": {
+    "score": 0.52,
+    "ms": 180,
+    "cost": 0.000021714
+   },
+   "context|people": {
+    "score": 0.02,
+    "ms": 205,
+    "cost": 0.000019572
+   }
+  },
+  "c37": {
+   "plain|production": {
+    "score": 0.72,
+    "ms": 155,
+    "cost": 0.000018942
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 180,
+    "cost": 0.000017262
+   },
+   "context|production": {
+    "score": 0.63,
+    "ms": 167,
+    "cost": 0.000023478
+   },
+   "context|trade": {
+    "score": 0.19,
+    "ms": 147,
+    "cost": 0.000021714
+   },
+   "plain|trade": {
+    "score": 0.11,
+    "ms": 184,
+    "cost": 0.000018396
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 173,
+    "cost": 0.000019572
+   }
+  },
+  "c38": {
+   "plain|people": {
+    "score": 0.32,
+    "ms": 156,
+    "cost": 0.000016926
+   },
+   "plain|production": {
+    "score": 0.13,
+    "ms": 180,
+    "cost": 0.000018606
+   },
+   "context|production": {
+    "score": 0.11,
+    "ms": 128,
+    "cost": 0.000023184
+   },
+   "plain|trade": {
+    "score": 0.1,
+    "ms": 168,
+    "cost": 0.00001806
+   },
+   "context|people": {
+    "score": 0.09,
+    "ms": 164,
+    "cost": 0.000019236
+   },
+   "context|trade": {
+    "score": 0.07,
+    "ms": 168,
+    "cost": 0.000021378
+   }
+  },
+  "c39": {
+   "plain|people": {
+    "score": 0.03,
+    "ms": 151,
+    "cost": 0.000017682
+   },
+   "plain|trade": {
+    "score": 0.03,
+    "ms": 171,
+    "cost": 0.000018816
+   },
+   "plain|production": {
+    "score": 0.82,
+    "ms": 172,
+    "cost": 0.000019362
+   },
+   "context|trade": {
+    "score": 0.06,
+    "ms": 167,
+    "cost": 0.000022176
+   },
+   "context|production": {
+    "score": 0.64,
+    "ms": 193,
+    "cost": 0.00002394
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 191,
+    "cost": 0.000020034
+   }
+  },
+  "c40": {
+   "plain|people": {
+    "score": 0.03,
+    "ms": 161,
+    "cost": 0.00001743
+   },
+   "plain|trade": {
+    "score": 0.08,
+    "ms": 169,
+    "cost": 0.000018564
+   },
+   "plain|production": {
+    "score": 0.74,
+    "ms": 200,
+    "cost": 0.00001911
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 164,
+    "cost": 0.00001974
+   },
+   "context|trade": {
+    "score": 0.08,
+    "ms": 152,
+    "cost": 0.000021882
+   },
+   "context|production": {
+    "score": 0.56,
+    "ms": 208,
+    "cost": 0.000023688
+   }
+  },
+  "c41": {
+   "plain|people": {
+    "score": 0.78,
+    "ms": 132,
+    "cost": 0.000017472
+   },
+   "plain|production": {
+    "score": 0.05,
+    "ms": 175,
+    "cost": 0.000019152
+   },
+   "context|people": {
+    "score": 0.56,
+    "ms": 151,
+    "cost": 0.000019614
+   },
+   "plain|trade": {
+    "score": 0.03,
+    "ms": 196,
+    "cost": 0.000018606
+   },
+   "context|production": {
+    "score": 0.04,
+    "ms": 192,
+    "cost": 0.00002373
+   },
+   "context|trade": {
+    "score": 0.07,
+    "ms": 176,
+    "cost": 0.000021924
+   }
+  },
+  "c42": {
+   "plain|production": {
+    "score": 0.86,
+    "ms": 167,
+    "cost": 0.000019278
+   },
+   "plain|people": {
+    "score": 0.06,
+    "ms": 152,
+    "cost": 0.000017598
+   },
+   "plain|trade": {
+    "score": 0.03,
+    "ms": 161,
+    "cost": 0.000018732
+   },
+   "context|trade": {
+    "score": 0.05,
+    "ms": 140,
+    "cost": 0.000022092
+   },
+   "context|people": {
+    "score": 0.04,
+    "ms": 149,
+    "cost": 0.00001995
+   },
+   "context|production": {
+    "score": 0.79,
+    "ms": 168,
+    "cost": 0.000023898
+   }
+  },
+  "c43": {
+   "plain|people": {
+    "score": 0.88,
+    "ms": 160,
+    "cost": 0.000016926
+   },
+   "plain|trade": {
+    "score": 0.05,
+    "ms": 152,
+    "cost": 0.00001806
+   },
+   "plain|production": {
+    "score": 0.1,
+    "ms": 200,
+    "cost": 0.000018606
+   },
+   "context|trade": {
+    "score": 0.16,
+    "ms": 152,
+    "cost": 0.000021378
+   },
+   "context|production": {
+    "score": 0.07,
+    "ms": 169,
+    "cost": 0.000023184
+   },
+   "context|people": {
+    "score": 0.67,
+    "ms": 156,
+    "cost": 0.00001911
+   }
+  },
+  "c44": {
+   "plain|people": {
+    "score": 0.86,
+    "ms": 160,
+    "cost": 0.00001701
+   },
+   "plain|production": {
+    "score": 0.07,
+    "ms": 170,
+    "cost": 0.00001869
+   },
+   "plain|trade": {
+    "score": 0.03,
+    "ms": 159,
+    "cost": 0.000018144
+   },
+   "context|people": {
+    "score": 0.59,
+    "ms": 136,
+    "cost": 0.00001911
+   },
+   "context|trade": {
+    "score": 0.11,
+    "ms": 136,
+    "cost": 0.000021462
+   },
+   "context|production": {
+    "score": 0.06,
+    "ms": 172,
+    "cost": 0.000023268
+   }
+  },
+  "c45": {
+   "plain|production": {
+    "score": 0.77,
+    "ms": 172,
+    "cost": 0.000020286
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 155,
+    "cost": 0.000020958
+   },
+   "plain|trade": {
+    "score": 0.65,
+    "ms": 172,
+    "cost": 0.00001974
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 196,
+    "cost": 0.000018606
+   },
+   "context|trade": {
+    "score": 0.19,
+    "ms": 172,
+    "cost": 0.0000231
+   },
+   "context|production": {
+    "score": 0.64,
+    "ms": 201,
+    "cost": 0.000024906
+   }
+  },
+  "c46": {
+   "plain|production": {
+    "score": 0.72,
+    "ms": 143,
+    "cost": 0.000020118
+   },
+   "plain|people": {
+    "score": 0.02,
+    "ms": 150,
+    "cost": 0.000018438
+   },
+   "plain|trade": {
+    "score": 0.76,
+    "ms": 176,
+    "cost": 0.000019572
+   },
+   "context|production": {
+    "score": 0.69,
+    "ms": 179,
+    "cost": 0.000024696
+   },
+   "context|trade": {
+    "score": 0.44,
+    "ms": 159,
+    "cost": 0.00002289
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 184,
+    "cost": 0.000020748
+   }
+  },
+  "c47": {
+   "plain|production": {
+    "score": 0.62,
+    "ms": 168,
+    "cost": 0.00001911
+   },
+   "plain|people": {
+    "score": 0.02,
+    "ms": 164,
+    "cost": 0.00001743
+   },
+   "context|trade": {
+    "score": 0.21,
+    "ms": 144,
+    "cost": 0.000021882
+   },
+   "context|production": {
+    "score": 0.68,
+    "ms": 173,
+    "cost": 0.000023688
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 169,
+    "cost": 0.00001974
+   },
+   "plain|trade": {
+    "score": 0.12,
+    "ms": 188,
+    "cost": 0.000018564
+   }
+  },
+  "c48": {
+   "plain|people": {
+    "score": 0.03,
+    "ms": 135,
+    "cost": 0.000017304
+   },
+   "plain|production": {
+    "score": 0.58,
+    "ms": 168,
+    "cost": 0.000018984
+   },
+   "plain|trade": {
+    "score": 0.04,
+    "ms": 164,
+    "cost": 0.000018438
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 165,
+    "cost": 0.000019614
+   },
+   "context|production": {
+    "score": 0.51,
+    "ms": 173,
+    "cost": 0.000023562
+   },
+   "context|trade": {
+    "score": 0.12,
+    "ms": 168,
+    "cost": 0.000021756
+   }
+  },
+  "c49": {
+   "plain|trade": {
+    "score": 0.03,
+    "ms": 139,
+    "cost": 0.000018438
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 164,
+    "cost": 0.000017304
+   },
+   "context|people": {
+    "score": 0.02,
+    "ms": 167,
+    "cost": 0.000019614
+   },
+   "plain|production": {
+    "score": 0.63,
+    "ms": 205,
+    "cost": 0.000018984
+   },
+   "context|trade": {
+    "score": 0.08,
+    "ms": 167,
+    "cost": 0.000021756
+   },
+   "context|production": {
+    "score": 0.51,
+    "ms": 177,
+    "cost": 0.000023562
+   }
+  },
+  "c50": {
+   "plain|production": {
+    "score": 0.17,
+    "ms": 144,
+    "cost": 0.000018942
+   },
+   "plain|trade": {
+    "score": 0.03,
+    "ms": 156,
+    "cost": 0.000018396
+   },
+   "context|production": {
+    "score": 0.09,
+    "ms": 146,
+    "cost": 0.00002352
+   },
+   "context|people": {
+    "score": 0.68,
+    "ms": 172,
+    "cost": 0.000019362
+   },
+   "context|trade": {
+    "score": 0.11,
+    "ms": 168,
+    "cost": 0.000021714
+   },
+   "plain|people": {
+    "score": 0.84,
+    "ms": 264,
+    "cost": 0.000017262
+   }
+  },
+  "c51": {
+   "plain|production": {
+    "score": 0.67,
+    "ms": 164,
+    "cost": 0.000018606
+   },
+   "context|production": {
+    "score": 0.68,
+    "ms": 152,
+    "cost": 0.000023184
+   },
+   "plain|people": {
+    "score": 0.02,
+    "ms": 172,
+    "cost": 0.000016926
+   },
+   "plain|trade": {
+    "score": 0.13,
+    "ms": 161,
+    "cost": 0.00001806
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 159,
+    "cost": 0.000019236
+   },
+   "context|trade": {
+    "score": 0.16,
+    "ms": 176,
+    "cost": 0.000021378
+   }
+  },
+  "c52": {
+   "plain|production": {
+    "score": 0.84,
+    "ms": 176,
+    "cost": 0.000018984
+   },
+   "plain|trade": {
+    "score": 0.84,
+    "ms": 166,
+    "cost": 0.000018438
+   },
+   "plain|people": {
+    "score": 0.04,
+    "ms": 192,
+    "cost": 0.000017304
+   },
+   "context|people": {
+    "score": 0.04,
+    "ms": 168,
+    "cost": 0.000019614
+   },
+   "context|trade": {
+    "score": 0.55,
+    "ms": 145,
+    "cost": 0.000021756
+   },
+   "context|production": {
+    "score": 0.85,
+    "ms": 207,
+    "cost": 0.000023562
+   }
+  },
+  "c53": {
+   "plain|production": {
+    "score": 0.18,
+    "ms": 168,
+    "cost": 0.000018774
+   },
+   "plain|people": {
+    "score": 0.04,
+    "ms": 148,
+    "cost": 0.000017094
+   },
+   "context|production": {
+    "score": 0.1,
+    "ms": 155,
+    "cost": 0.000023352
+   },
+   "context|people": {
+    "score": 0.04,
+    "ms": 172,
+    "cost": 0.000019404
+   },
+   "context|trade": {
+    "score": 0.46,
+    "ms": 183,
+    "cost": 0.000021588
+   },
+   "plain|trade": {
+    "score": 0.81,
+    "ms": 232,
+    "cost": 0.000018228
+   }
+  },
+  "c54": {
+   "plain|production": {
+    "score": 0.09,
+    "ms": 138,
+    "cost": 0.000018858
+   },
+   "plain|trade": {
+    "score": 0.61,
+    "ms": 160,
+    "cost": 0.000018312
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 180,
+    "cost": 0.000017178
+   },
+   "context|people": {
+    "score": 0.04,
+    "ms": 161,
+    "cost": 0.000019488
+   },
+   "context|production": {
+    "score": 0.09,
+    "ms": 170,
+    "cost": 0.000023436
+   },
+   "context|trade": {
+    "score": 0.52,
+    "ms": 160,
+    "cost": 0.00002163
+   }
+  },
+  "c55": {
+   "plain|production": {
+    "score": 0.31,
+    "ms": 168,
+    "cost": 0.00001869
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 172,
+    "cost": 0.00001701
+   },
+   "context|people": {
+    "score": 0.05,
+    "ms": 148,
+    "cost": 0.00001932
+   },
+   "plain|trade": {
+    "score": 0.53,
+    "ms": 179,
+    "cost": 0.000018144
+   },
+   "context|production": {
+    "score": 0.46,
+    "ms": 190,
+    "cost": 0.000023268
+   },
+   "context|trade": {
+    "score": 0.26,
+    "ms": 164,
+    "cost": 0.000021462
+   }
+  },
+  "c56": {
+   "plain|production": {
+    "score": 0.73,
+    "ms": 139,
+    "cost": 0.000018438
+   },
+   "plain|trade": {
+    "score": 0.08,
+    "ms": 156,
+    "cost": 0.000017892
+   },
+   "plain|people": {
+    "score": 0.02,
+    "ms": 164,
+    "cost": 0.000016758
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 162,
+    "cost": 0.00001911
+   },
+   "context|production": {
+    "score": 0.65,
+    "ms": 170,
+    "cost": 0.000023058
+   },
+   "context|trade": {
+    "score": 0.05,
+    "ms": 156,
+    "cost": 0.000021252
+   }
+  },
+  "c57": {
+   "plain|people": {
+    "score": 0.03,
+    "ms": 156,
+    "cost": 0.000016884
+   },
+   "context|production": {
+    "score": 0.72,
+    "ms": 148,
+    "cost": 0.000023184
+   },
+   "plain|trade": {
+    "score": 0.08,
+    "ms": 164,
+    "cost": 0.000018018
+   },
+   "plain|production": {
+    "score": 0.69,
+    "ms": 196,
+    "cost": 0.000018564
+   },
+   "context|people": {
+    "score": 0.02,
+    "ms": 164,
+    "cost": 0.000019236
+   },
+   "context|trade": {
+    "score": 0.04,
+    "ms": 154,
+    "cost": 0.000021378
+   }
+  },
+  "c58": {
+   "plain|production": {
+    "score": 0.58,
+    "ms": 152,
+    "cost": 0.000018522
+   },
+   "plain|trade": {
+    "score": 0.5,
+    "ms": 160,
+    "cost": 0.000017976
+   },
+   "plain|people": {
+    "score": 0.05,
+    "ms": 168,
+    "cost": 0.000016842
+   },
+   "context|people": {
+    "score": 0.04,
+    "ms": 144,
+    "cost": 0.000019152
+   },
+   "context|trade": {
+    "score": 0.38,
+    "ms": 168,
+    "cost": 0.000021294
+   },
+   "context|production": {
+    "score": 0.55,
+    "ms": 185,
+    "cost": 0.0000231
+   }
+  },
+  "c59": {
+   "plain|people": {
+    "score": 0.04,
+    "ms": 144,
+    "cost": 0.000017724
+   },
+   "plain|production": {
+    "score": 0.89,
+    "ms": 161,
+    "cost": 0.000019404
+   },
+   "context|production": {
+    "score": 0.83,
+    "ms": 152,
+    "cost": 0.000023982
+   },
+   "plain|trade": {
+    "score": 0.65,
+    "ms": 180,
+    "cost": 0.000018858
+   },
+   "context|trade": {
+    "score": 0.42,
+    "ms": 155,
+    "cost": 0.000022176
+   },
+   "context|people": {
+    "score": 0.04,
+    "ms": 162,
+    "cost": 0.000020034
+   }
+  },
+  "c60": {
+   "plain|trade": {
+    "score": 0.4,
+    "ms": 155,
+    "cost": 0.000018186
+   },
+   "plain|production": {
+    "score": 0.47,
+    "ms": 196,
+    "cost": 0.000018732
+   },
+   "plain|people": {
+    "score": 0.03,
+    "ms": 164,
+    "cost": 0.000017052
+   },
+   "context|production": {
+    "score": 0.45,
+    "ms": 149,
+    "cost": 0.00002331
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 168,
+    "cost": 0.000019362
+   },
+   "context|trade": {
+    "score": 0.58,
+    "ms": 171,
+    "cost": 0.000021504
+   }
+  },
+  "c61": {
+   "plain|production": {
+    "score": 0.06,
+    "ms": 176,
+    "cost": 0.000018438
+   },
+   "plain|people": {
+    "score": 0.47,
+    "ms": 175,
+    "cost": 0.000016758
+   },
+   "context|production": {
+    "score": 0.05,
+    "ms": 152,
+    "cost": 0.000023016
+   },
+   "context|people": {
+    "score": 0.38,
+    "ms": 152,
+    "cost": 0.000019068
+   },
+   "plain|trade": {
+    "score": 0.06,
+    "ms": 181,
+    "cost": 0.000017892
+   },
+   "context|trade": {
+    "score": 0.13,
+    "ms": 161,
+    "cost": 0.00002121
+   }
+  },
+  "c62": {
+   "plain|production": {
+    "score": 0.06,
+    "ms": 164,
+    "cost": 0.000018522
+   },
+   "context|production": {
+    "score": 0.06,
+    "ms": 155,
+    "cost": 0.0000231
+   },
+   "plain|people": {
+    "score": 0.48,
+    "ms": 164,
+    "cost": 0.000016842
+   },
+   "plain|trade": {
+    "score": 0.13,
+    "ms": 165,
+    "cost": 0.000017976
+   },
+   "context|trade": {
+    "score": 0.17,
+    "ms": 164,
+    "cost": 0.000021336
+   },
+   "context|people": {
+    "score": 0.31,
+    "ms": 273,
+    "cost": 0.000019152
+   }
+  },
+  "c63": {
+   "plain|production": {
+    "score": 0.36,
+    "ms": 152,
+    "cost": 0.00001869
+   },
+   "plain|people": {
+    "score": 0.04,
+    "ms": 156,
+    "cost": 0.00001701
+   },
+   "plain|trade": {
+    "score": 0.76,
+    "ms": 157,
+    "cost": 0.000018144
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 148,
+    "cost": 0.00001932
+   },
+   "context|trade": {
+    "score": 0.66,
+    "ms": 139,
+    "cost": 0.000021546
+   },
+   "context|production": {
+    "score": 0.27,
+    "ms": 187,
+    "cost": 0.000023268
+   }
+  },
+  "c64": {
+   "plain|people": {
+    "score": 0.06,
+    "ms": 148,
+    "cost": 0.000017094
+   },
+   "plain|production": {
+    "score": 0.3,
+    "ms": 160,
+    "cost": 0.000018774
+   },
+   "plain|trade": {
+    "score": 0.77,
+    "ms": 160,
+    "cost": 0.000018228
+   },
+   "context|production": {
+    "score": 0.2,
+    "ms": 168,
+    "cost": 0.000023352
+   },
+   "context|trade": {
+    "score": 0.6,
+    "ms": 177,
+    "cost": 0.000021546
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 192,
+    "cost": 0.000019404
+   }
+  },
+  "c65": {
+   "plain|people": {
+    "score": 0.02,
+    "ms": 152,
+    "cost": 0.00001701
+   },
+   "plain|production": {
+    "score": 0.44,
+    "ms": 165,
+    "cost": 0.00001869
+   },
+   "context|production": {
+    "score": 0.23,
+    "ms": 147,
+    "cost": 0.000023268
+   },
+   "plain|trade": {
+    "score": 0.58,
+    "ms": 176,
+    "cost": 0.000018144
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 161,
+    "cost": 0.00001932
+   },
+   "context|trade": {
+    "score": 0.73,
+    "ms": 160,
+    "cost": 0.000021546
+   }
+  },
+  "c66": {
+   "plain|production": {
+    "score": 0.07,
+    "ms": 160,
+    "cost": 0.000018564
+   },
+   "plain|trade": {
+    "score": 0.02,
+    "ms": 159,
+    "cost": 0.000018018
+   },
+   "context|production": {
+    "score": 0.06,
+    "ms": 167,
+    "cost": 0.000023142
+   },
+   "plain|people": {
+    "score": 0.31,
+    "ms": 192,
+    "cost": 0.000016884
+   },
+   "context|trade": {
+    "score": 0.03,
+    "ms": 143,
+    "cost": 0.000021336
+   },
+   "context|people": {
+    "score": 0.16,
+    "ms": 159,
+    "cost": 0.000019194
+   }
+  },
+  "c67": {
+   "plain|trade": {
+    "score": 0.03,
+    "ms": 168,
+    "cost": 0.000017934
+   },
+   "plain|people": {
+    "score": 0.73,
+    "ms": 190,
+    "cost": 0.0000168
+   },
+   "plain|production": {
+    "score": 0.67,
+    "ms": 192,
+    "cost": 0.00001848
+   },
+   "context|production": {
+    "score": 0.69,
+    "ms": 175,
+    "cost": 0.0000231
+   },
+   "context|people": {
+    "score": 0.1,
+    "ms": 163,
+    "cost": 0.000019152
+   },
+   "context|trade": {
+    "score": 0.07,
+    "ms": 169,
+    "cost": 0.000021294
+   }
+  },
+  "c68": {
+   "plain|production": {
+    "score": 0.74,
+    "ms": 164,
+    "cost": 0.000018522
+   },
+   "plain|people": {
+    "score": 0.34,
+    "ms": 164,
+    "cost": 0.000016842
+   },
+   "plain|trade": {
+    "score": 0.03,
+    "ms": 173,
+    "cost": 0.000017976
+   },
+   "context|production": {
+    "score": 0.7,
+    "ms": 157,
+    "cost": 0.000023142
+   },
+   "context|trade": {
+    "score": 0.05,
+    "ms": 180,
+    "cost": 0.000021336
+   },
+   "context|people": {
+    "score": 0.1,
+    "ms": 212,
+    "cost": 0.000019194
+   }
+  },
+  "c69": {
+   "plain|production": {
+    "score": 0.83,
+    "ms": 148,
+    "cost": 0.000018438
+   },
+   "plain|trade": {
+    "score": 0.04,
+    "ms": 172,
+    "cost": 0.000017892
+   },
+   "context|production": {
+    "score": 0.64,
+    "ms": 165,
+    "cost": 0.000023058
+   },
+   "plain|people": {
+    "score": 0.09,
+    "ms": 196,
+    "cost": 0.000016758
+   },
+   "context|trade": {
+    "score": 0.05,
+    "ms": 167,
+    "cost": 0.000021252
+   },
+   "context|people": {
+    "score": 0.06,
+    "ms": 228,
+    "cost": 0.00001911
+   }
+  },
+  "c70": {
+   "plain|production": {
+    "score": 0.22,
+    "ms": 159,
+    "cost": 0.000018228
+   },
+   "plain|people": {
+    "score": 0.72,
+    "ms": 188,
+    "cost": 0.000016548
+   },
+   "plain|trade": {
+    "score": 0.04,
+    "ms": 187,
+    "cost": 0.000017682
+   },
+   "context|people": {
+    "score": 0.41,
+    "ms": 140,
+    "cost": 0.000018858
+   },
+   "context|production": {
+    "score": 0.11,
+    "ms": 203,
+    "cost": 0.000022806
+   },
+   "context|trade": {
+    "score": 0.09,
+    "ms": 196,
+    "cost": 0.000021
+   }
+  },
+  "c71": {
+   "plain|people": {
+    "score": 0.05,
+    "ms": 139,
+    "cost": 0.00001659
+   },
+   "plain|production": {
+    "score": 0.71,
+    "ms": 164,
+    "cost": 0.00001827
+   },
+   "plain|trade": {
+    "score": 0.76,
+    "ms": 164,
+    "cost": 0.000017724
+   },
+   "context|production": {
+    "score": 0.66,
+    "ms": 163,
+    "cost": 0.00002289
+   },
+   "context|trade": {
+    "score": 0.21,
+    "ms": 172,
+    "cost": 0.000021084
+   },
+   "context|people": {
+    "score": 0.04,
+    "ms": 181,
+    "cost": 0.000018942
+   }
+  },
+  "c72": {
+   "plain|production": {
+    "score": 0.1,
+    "ms": 169,
+    "cost": 0.000018438
+   },
+   "plain|people": {
+    "score": 0.05,
+    "ms": 168,
+    "cost": 0.000016758
+   },
+   "context|production": {
+    "score": 0.07,
+    "ms": 147,
+    "cost": 0.000023016
+   },
+   "plain|trade": {
+    "score": 0.62,
+    "ms": 168,
+    "cost": 0.000017892
+   },
+   "context|people": {
+    "score": 0.04,
+    "ms": 168,
+    "cost": 0.000019068
+   },
+   "context|trade": {
+    "score": 0.35,
+    "ms": 160,
+    "cost": 0.00002121
+   }
+  },
+  "c73": {
+   "plain|production": {
+    "score": 0.09,
+    "ms": 152,
+    "cost": 0.000018438
+   },
+   "plain|people": {
+    "score": 0.04,
+    "ms": 159,
+    "cost": 0.000016758
+   },
+   "plain|trade": {
+    "score": 0.59,
+    "ms": 168,
+    "cost": 0.000017892
+   },
+   "context|trade": {
+    "score": 0.39,
+    "ms": 143,
+    "cost": 0.00002121
+   },
+   "context|production": {
+    "score": 0.08,
+    "ms": 176,
+    "cost": 0.000023016
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 185,
+    "cost": 0.000019068
+   }
+  },
+  "c74": {
+   "plain|production": {
+    "score": 0.25,
+    "ms": 152,
+    "cost": 0.000018606
+   },
+   "plain|trade": {
+    "score": 0.76,
+    "ms": 148,
+    "cost": 0.00001806
+   },
+   "plain|people": {
+    "score": 0.05,
+    "ms": 184,
+    "cost": 0.000016926
+   },
+   "context|production": {
+    "score": 0.09,
+    "ms": 168,
+    "cost": 0.000023184
+   },
+   "context|people": {
+    "score": 0.04,
+    "ms": 160,
+    "cost": 0.000019236
+   },
+   "context|trade": {
+    "score": 0.44,
+    "ms": 160,
+    "cost": 0.000021378
+   }
+  },
+  "c75": {
+   "plain|production": {
+    "score": 0.39,
+    "ms": 160,
+    "cost": 0.00001827
+   },
+   "plain|people": {
+    "score": 0.18,
+    "ms": 148,
+    "cost": 0.00001659
+   },
+   "plain|trade": {
+    "score": 0.03,
+    "ms": 140,
+    "cost": 0.000017724
+   },
+   "context|production": {
+    "score": 0.35,
+    "ms": 148,
+    "cost": 0.000022848
+   },
+   "context|people": {
+    "score": 0.13,
+    "ms": 172,
+    "cost": 0.0000189
+   },
+   "context|trade": {
+    "score": 0.04,
+    "ms": 167,
+    "cost": 0.000021042
+   }
+  },
+  "c76": {
+   "plain|people": {
+    "score": 0.03,
+    "ms": 148,
+    "cost": 0.000016506
+   },
+   "plain|production": {
+    "score": 0.35,
+    "ms": 167,
+    "cost": 0.000018186
+   },
+   "context|production": {
+    "score": 0.21,
+    "ms": 159,
+    "cost": 0.000022764
+   },
+   "plain|trade": {
+    "score": 0.04,
+    "ms": 188,
+    "cost": 0.00001764
+   },
+   "context|trade": {
+    "score": 0.04,
+    "ms": 156,
+    "cost": 0.000020958
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 196,
+    "cost": 0.000018816
+   }
+  },
+  "c77": {
+   "plain|people": {
+    "score": 0.03,
+    "ms": 168,
+    "cost": 0.000016632
+   },
+   "plain|production": {
+    "score": 0.48,
+    "ms": 172,
+    "cost": 0.000018312
+   },
+   "plain|trade": {
+    "score": 0.16,
+    "ms": 168,
+    "cost": 0.000017766
+   },
+   "context|production": {
+    "score": 0.47,
+    "ms": 148,
+    "cost": 0.00002289
+   },
+   "context|people": {
+    "score": 0.03,
+    "ms": 160,
+    "cost": 0.000018942
+   },
+   "context|trade": {
+    "score": 0.13,
+    "ms": 168,
+    "cost": 0.000021084
+   }
+  }
+ }
+}

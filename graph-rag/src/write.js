@@ -5,7 +5,6 @@
 import { randomUUID } from "node:crypto";
 import { canSee, effectiveHome, heldPositions, homeName, moveKind } from "./positions.js";
 import { chooseValidity, parseValidUntil } from "./extent.js";
-import { normalize } from "./things.js";
 import { firstJob } from "./pool.js";
 import { changedCount, changedNothing, countingCommand } from "./rawcount.js";
 import { log } from "./context.js";
@@ -13,21 +12,75 @@ import { adbCommand, adbQuery, ensureFullText, ensureIndex, ENTITY_LABEL, esc, k
 import { embedBatch } from "./models.js";
 import { homeFilter, isPerson, positionId, positionMap, SCOPED } from "./scope.js";
 import { identityText, publicProps } from "./search.js";
-import { askAboutPlacement, heldNote, placeEntities, workerWriteFloor } from "./floor.js";
+import { askAboutPlacement, derivedFloor, heldNote, placeEntities, workerWriteFloor } from "./floor.js";
+import { policy } from "./org-policy.js";
 import { dropWaitingShares, refreshGrants, resolveWaitingShares, storeGrant } from "./sharing.js";
 import { ASSERTIONS, meetAssertion } from "./requests.js";
 import { docStore, startIngest } from "./ingest.js";
-import { aboutOnce, ENTRY_KINDS, thingSeenFrom } from "./linker.js";
-import { assertNotWaiting, enqueue, logChange, PROPOSED_NOTE, resumeThread, worker, workerModel } from "./worker-pool.js";
+import { aboutOnce, ENTRY_KINDS, instanceSeenFrom, normalize } from "./instances.js";
+import { bodyOf } from "./check.js";
+import { settleDocument } from "./document-home.js";
+import { assertNotWaiting, enqueue, logChange, PROPOSED_NOTE, resumeThread, worker } from "./worker-pool.js";
+
+/**
+ * The write-or-propose decision for graph writes, made the one way at every site. The single
+ * authority-over-a-class rule is dropped (R6): the class map chooses only Filed or Proposed for a source
+ * write (model/class-map.js filedOrProposed). What stays are the derived-data floor and the site rules:
+ * queued writers, a worker's raw commands, widening, and an entry a person placed.
+ *
+ *   decideWrite(identity, { kind, lives }, ctx)
+ *     kind    upsert | rehome | grant | merge | fold | delete_entry | typed_update | command | ingest | backfill
+ *             (the lift below applies to upsert, typed_update and ingest only)
+ *     lives   where the entry lives (its home) for a write to an existing entry; undefined for a new one
+ *   ctx: origin    the writer's resolved position for a new write (resolveWriteHome)
+ *        propose   the caller asked for a proposal
+ *        to        a rehome's target (widening is always a person's call)
+ *        placedBy  who placed the entry (a person's placement is theirs to change)
+ *        reason    the caller's reason, kept in the proposal
+ *        positions the position tree to decide over (default: the live one; given, the decision is pure)
+ *
+ *   -> { action: direct | propose, floor, home, reason, lift }
+ *     floor   the lowest home the written data may get (the derived floor)
+ *     home    where a proposal is homed (queueWrite's `home`): where the entry lives, else the origin
+ *     lift    the derived floor would hold a content write above where the entry lives (worker tools say so)
+ * Unscoped deployments: direct, unless the identity's writes are queued or the caller asked to propose.
+ */
+export function decideWrite(identity, { kind, lives } = {}, ctx = {}) {
+  const queued = identity?.caps?.write === "queued";
+  const reasons = [];
+  const map = ctx.positions ?? positionMap;
+  if ((!SCOPED && !ctx.positions) || !map) {
+    if (queued) reasons.push("this identity's writes are queued");
+    if (ctx.propose) reasons.push("proposed on purpose");
+    return { action: reasons.length ? "propose" : "direct", floor: undefined, home: undefined, reason: reasons.join("; "), lift: null };
+  }
+  const at = lives === undefined ? undefined : effectiveHome(map, lives);
+  const origin = ctx.origin === undefined ? at : effectiveHome(map, ctx.origin);
+  // the derived floor bounds content writes to an existing entry; a lift means a proposal, never a silent move
+  const content = ["upsert", "typed_update", "ingest"].includes(kind);
+  const { lift } = content && at !== undefined && map === positionMap ? workerWriteFloor(identity, at) : { lift: null };
+  if (lift) reasons.push(`what this identity read in the last ${policy.derivedWindowHours} hours reaches fewer people than ${homeName(map, at)} does`);
+  if (queued) reasons.push("this identity's writes are queued");
+  if (ctx.propose) reasons.push("proposed on purpose");
+  if (kind === "command" && identity?.role?.kind === "worker") reasons.push("a worker's raw command is always a proposal");
+  const widen = kind === "rehome" && ctx.to !== undefined && at !== undefined && moveKind(map, at, ctx.to) === "widen";
+  if (widen) reasons.push("widening who sees it is a person's call");
+  if (ctx.placedBy && !isPerson(identity)) reasons.push(`${ctx.placedBy} placed it: moving it is a person's decision`);
+  const action = reasons.length ? "propose" : "direct";
+  const base = origin ?? at;
+  const floor = base === undefined ? undefined : lift ? lift.floor : map === positionMap ? derivedFloor(identity, base) : base;
+  return { action, floor, home: at ?? origin, reason: reasons.join("; "), lift };
+}
 
 /** `home` is already resolved by the caller (resolveWriteHome); undefined = unscoped */
-export async function upsertEntities({ entities, home, floor, written_at, from_worker, written_by }) {
+export async function upsertEntities({ entities, home, floor, regrade_floor, written_at, from_worker, written_by, decided }) {
   if (!Array.isArray(entities) || entities.length === 0) throw new Error("entities[] required");
   if (entities.length > 64) throw new Error("max 64 entities per call");
   // dates in the content ("next Friday") mean the day it was written, not approved
   const writtenAt = Number.isFinite(Date.parse(written_at)) ? Date.parse(written_at) : Date.now();
   // scoped: `home` is the origin; grading decides where each entity is seen from
-  const graded = home === undefined || !positionMap ? null : await placeEntities(entities, home, floor ?? home, writtenAt);
+  // `decided`: placed already by the caller (a document's entry, ingest.js), not graded twice
+  const graded = decided ?? (home === undefined || !positionMap ? null : await placeEntities(entities, home, floor ?? home, writtenAt));
   // a worker's update (direct, or a proposal someone approved) never hides an entry from the people
   // who see it: its text is mostly the worker's own reading. Hiding it is a set_home, said on purpose
   const placements = graded?.map((p) => (from_worker && p?.restricted ? { ...p, home: p.restricted.from, note: heldNote(p.restricted.from, p.restricted.reason), restricted: undefined } : p));
@@ -59,8 +112,8 @@ export async function upsertEntities({ entities, home, floor, written_at, from_w
     const place = placements?.[idx];
     // awaiting grading: what it needs to be graded again (regradeTick); graded now: no longer awaiting
     const ungradedSql = place?.ungraded
-      ? `, n.\`_ungraded\` = '${esc(JSON.stringify({ origin: home, floor: floor ?? home, held: place.home, written_at: new Date(writtenAt).toISOString() }))}'`
-      : place?.graded
+      ? `, n.\`_ungraded\` = '${esc(JSON.stringify({ origin: home, floor: regrade_floor ?? floor ?? home, held: place.home, written_at: new Date(writtenAt).toISOString(), text: bodyOf(e), ...(place.keep ? { keep: place.keep } : {}), ...(place.carry ?? {}) }))}'`
+      : place?.graded // graded now: no longer awaiting
         ? ", n.`_ungraded` = null"
         : "";
     const placeSql = place ? `, n.\`_home\` = '${esc(place.home)}', n.\`_grade\` = '${esc(place.note)}'${ungradedSql}` : "";
@@ -71,7 +124,7 @@ export async function upsertEntities({ entities, home, floor, written_at, from_w
       .join("");
     // its end date: the writer's word, else the grader's, else unchanged
     const stored = (
-      await adbQuery(`SELECT _valid_until, _valid_by FROM ${ENTITY_LABEL} WHERE name = :name${home === undefined ? "" : " AND _origin = :origin"} LIMIT 1`, { name: e.name, origin: home })
+      await adbQuery(`SELECT @rid AS rid, _home, _valid_until, _valid_by FROM ${ENTITY_LABEL} WHERE name = :name${home === undefined ? "" : " AND _origin = :origin"} LIMIT 1`, { name: e.name, origin: home })
     )[0];
     const validity = chooseValidity(
       parseValidUntil(e.valid_until, writtenAt),
@@ -125,14 +178,10 @@ export async function upsertEntities({ entities, home, floor, written_at, from_w
         void adbQuery(`SELECT @rid AS rid FROM ${ENTITY_LABEL} WHERE name = :name AND _origin = :origin LIMIT 1`, { name: jobs[i].name, origin: home })
           .then(async (rows) => {
             if (!rows[0]) return;
-            // the graph worker finds what it's about (in the background): the
-            // one-call linking, or a thread; what a thread wrote only gets linked
+            // a worker's thread or the master's next batch (pool.js firstJob); what a worker wrote starts nothing
             const rid = String(rows[0].rid);
-            const kind = from_worker ? "mentions" : firstJob(worker.pool);
-            // with a master: linked first (when there's a linking model), then into the next batch
-            const toMaster = !from_worker && worker.pool.master && worker.pool.poolSize > 0;
-            if (toMaster && !workerModel()) await enqueue("intake", { rid }, { key: `intake:${rid}` }).catch(() => {});
-            else await enqueue(kind, { rid, ...(from_worker ? { from_worker: true } : {}), ...(toMaster ? { intake: true } : {}) }, { key: `${kind}:${rid}` }).catch(() => {});
+            const kind = from_worker ? null : firstJob(worker.pool);
+            if (kind) await enqueue(kind, { rid }, { key: `${kind}:${rid}` }).catch(() => {});
             await meetAssertion(String(rows[0].rid), vec);
           })
           .catch((e) => log.warn(`meeting questions for ${jobs[i].name}: ${String(e).slice(0, 120)}`));
@@ -150,6 +199,9 @@ export async function upsertEntities({ entities, home, floor, written_at, from_w
       const rows = await adbQuery(`SELECT @rid AS rid FROM ${ENTITY_LABEL} WHERE name = :name AND _origin = :origin LIMIT 1`, { name: e.name, origin: home });
       if (rows[0]) await askAboutPlacement(String(rows[0].rid), e.name, p);
     }
+    // R11.13: a document's title takes the strictest home among its sections, an update's check included (record stream)
+    const docs = await adbQuery(`SELECT _doc_id FROM ${ENTITY_LABEL} WHERE name IN :names AND _origin = :origin AND _kind = 'section' AND _doc_id IS NOT NULL`, { names: entities.map((e) => e.name), origin: home }).catch(() => []);
+    for (const d of new Set(docs.map((r) => r._doc_id))) await settleDocument(d);
   }
   return { merged, embedded, facets_indexed: [...knownIndexes], ...(placements ? { placed } : {}) };
 }
@@ -193,7 +245,7 @@ export async function executeGraph({ command, language = "cypher", reason }, ide
     throw new Error("destructive schema/database operations are not permitted");
   }
   // a worker's raw writes are always proposals: they can do anything, and nothing undoes them
-  if (identity.caps.write === "queued" || identity.role?.kind === "worker") {
+  if (decideWrite(identity, { kind: "command" }, { reason }).action !== "direct") {
     const q = await queueWrite({ kind: "command", command, language, user: identity.user, ...proposalFields(identity, reason) });
     return identity.role?.kind === "worker" ? { ...q, note: PROPOSED_NOTE } : q;
   }
@@ -205,8 +257,24 @@ export async function executeGraph({ command, language = "cypher", reason }, ide
 /** a raw command that may delete entities (their grants are swept after it) */
 const DELETE_RE = /\b(DELETE|TRUNCATE)\b/i;
 
-/** execute a queued write (admin approval path); `placedBy` = the person who approved it, if a person did */
-async function executePending(rec, placedBy) {
+/**
+ * The Reconciliation stream's data-entry module (data-entry.js: a worker's write to a source system
+ * through the queue), loaded when a data_entry proposal is first decided, so this module loads
+ * without it. `useDataEntry(mod)` sets it instead: tests stub it; a deployment may wire its own.
+ */
+let dataEntryModule = null;
+export function useDataEntry(mod) {
+  dataEntryModule = mod;
+}
+const dataEntry = async () => (dataEntryModule ??= await import("./data-entry.js"));
+
+/**
+ * Execute a queued write (admin approval path); `placedBy` = the person who approved it, if a
+ * person did; `approver` = whoever approved it. A data_entry proposal (a source-system write) is
+ * applied by data-entry.js's applyProposedEntry, which records the audit event.
+ */
+export async function executePending(rec, placedBy, approver = placedBy) {
+  if (rec.kind === "data_entry") return (await dataEntry()).applyProposedEntry(rec.payload, rec.id, approver);
   // upsert payloads carry the home resolved when the write was requested
   if (rec.kind === "upsert") return upsertEntities(JSON.parse(rec.payload));
   if (rec.kind === "rehome") return applyRehome({ ...JSON.parse(rec.payload), placedBy });
@@ -253,6 +321,14 @@ export async function setHome({ entities, to, reason, propose }, identity, scope
     }
     const move = { rid: String(node.rid), name: ref.name, from: current, to: target };
     const kind = moveKind(positionMap, current, target);
+    // one rule: a person placed it (an agent asks), widening (a person's call), a queued writer, a worker
+    // asking on purpose
+    const d = decideWrite(identity, { kind: "rehome", lives: current }, { to: target, propose, placedBy: node._placed_by, reason });
+    if (d.action === "direct") {
+      results.push({ name: ref.name, ...(await applyRehome({ ...move, ...(isPerson(identity) ? { placedBy: identity.user } : {}) })) });
+      if (identity.role?.kind === "worker") await logChange(identity, { kind: "move", detail: `"${ref.name}" up to ${homeName(positionMap, target)}`, ...(reason ? { reason: String(reason).slice(0, 300) } : {}) });
+      continue;
+    }
     // a person placed it here: an agent asks before moving it, either way
     const placed = !isPerson(identity) && node._placed_by;
     if (placed) {
@@ -260,30 +336,31 @@ export async function setHome({ entities, to, reason, propose }, identity, scope
       results.push({ name: ref.name, placed_by_person: why, ...(await queueWrite({ kind: "rehome", payload: JSON.stringify(move), user: identity.user, home: current, ...proposalFields(identity, reason ? `${reason} (${why})` : why) })) });
       continue;
     }
-    // widening who sees something is always a person's call; a worker may also choose to ask
-    if (kind === "restrict" && identity.caps.write === "direct" && !propose) {
-      results.push({ name: ref.name, ...(await applyRehome({ ...move, ...(isPerson(identity) ? { placedBy: identity.user } : {}) })) });
-      if (identity.role?.kind === "worker") await logChange(identity, { kind: "move", detail: `"${ref.name}" up to ${homeName(positionMap, target)}`, ...(reason ? { reason: String(reason).slice(0, 300) } : {}) });
-    } else {
-      // only people widen who sees what; queued writers queue restrictions too
-      results.push({ name: ref.name, [kind === "widen" ? "widening" : "restricting"]: true, ...(await queueWrite({ kind: "rehome", payload: JSON.stringify(move), user: identity.user, home: current, ...proposalFields(identity, reason) })) });
-    }
+    // only people widen who sees what; queued writers queue restrictions too; a proposal is reviewed where the rule homes it
+    results.push({
+      name: ref.name,
+      [kind === "widen" ? "widening" : "restricting"]: true,
+      ...(await queueWrite({ kind: "rehome", payload: JSON.stringify(move), user: identity.user, home: d.home ?? current, ...proposalFields(identity, reason ?? (d.reason || undefined)) })),
+    });
   }
   return { results };
 }
 
 async function applyRehome({ rid, name, from, to, placedBy }) {
   if (!RID_RE.test(rid)) throw new Error("invalid record id");
-  const rows = await adbQuery(`SELECT _home, name FROM ${rid}`);
+  const rows = await adbQuery(`SELECT _home, name, _kind, _doc_id FROM ${rid}`);
   // a record id can be handed to another record once its own is gone: check it's still this entry
   if (!rows.length || (name && rows[0].name !== name)) throw new Error(`entity ${name} no longer exists`);
   if (effectiveHome(positionMap, rows[0]._home) !== from) throw new Error(`entity ${name} moved since the request`);
   // a person's move is recorded: a worker can't move the entry again without asking (setHome)
   if (placedBy) await adbCommand(`UPDATE ${rid} SET _home = :to, _placed_by = :who, _placed_at = :at`, "sql", { to, who: placedBy, at: new Date().toISOString() });
   else await adbCommand(`UPDATE ${rid} SET _home = :to`, "sql", { to });
+  // a document's title goes with its most restricted section (document-home.js); moving the entry itself is where it now belongs
+  if (rows[0]._kind === "document") await adbCommand(`UPDATE ${rid} SET _doc_base = :to`, "sql", { to });
+  if (rows[0]._doc_id) await settleDocument(rows[0]._doc_id).catch((e) => log.warn(`document ${rows[0]._doc_id} not settled after a move: ${String(e).slice(0, 160)}`));
   // seen from its new home: so are the things it's about
   const about = await adbQuery(`SELECT @in AS dst FROM (SELECT expand(outE('ABOUT')) FROM ${rid})`).catch(() => []);
-  for (const a of about) if (RID_RE.test(String(a.dst))) await thingSeenFrom(String(a.dst), to).catch(() => {});
+  for (const a of about) if (RID_RE.test(String(a.dst))) await instanceSeenFrom(String(a.dst), to, { from }).catch(() => {});
   log.info(`entity ${name} rehomed ${homeName(positionMap, from)} -> ${homeName(positionMap, to)}`);
   return { moved: true, from: homeName(positionMap, from), to: homeName(positionMap, to) };
 }
@@ -292,7 +369,7 @@ async function applyRehome({ rid, name, from, to, placedBy }) {
 export async function foldEntries({ keep, drop }) {
   if (!RID_RE.test(String(keep)) || !RID_RE.test(String(drop))) throw new Error("invalid fold");
   const k = (await adbQuery(`SELECT _home FROM ${keep} WHERE ${ENTRY_KINDS}`))[0];
-  const d = (await adbQuery(`SELECT name FROM ${drop} WHERE ${ENTRY_KINDS}`))[0];
+  const d = (await adbQuery(`SELECT name, _home FROM ${drop} WHERE ${ENTRY_KINDS}`))[0];
   if (!k || !d) throw new Error("one of the entries is gone");
   const edges = await adbQuery(`SELECT @in AS dst, role FROM (SELECT expand(outE('ABOUT')) FROM ${drop})`).catch(() => []);
   const home = effectiveHome(positionMap, k._home);
@@ -301,7 +378,7 @@ export async function foldEntries({ keep, drop }) {
     const dst = String(e.dst);
     if (!RID_RE.test(dst)) continue;
     await aboutOnce(keep, dst, e.role ?? "mentions");
-    await thingSeenFrom(dst, home);
+    await instanceSeenFrom(dst, home, { from: effectiveHome(positionMap, d._home) });
     moved++;
   }
   await adbCommand(`DELETE FROM ${ENTITY_LABEL} WHERE @rid = ${drop}`);
@@ -329,12 +406,12 @@ export async function deleteEntry({ rid }) {
 export async function typedUpdate(row, type, args, identity) {
   if (args.valid_until !== undefined) throw new Error(`"${row.name}" is a ${type} record: it has no end date; set properties or facets`);
   const change = typedChange(args);
-  const { lift } = workerWriteFloor(identity, row._home);
+  const d = decideWrite(identity, { kind: "typed_update", lives: row._home }, { propose: args.propose, reason: args.reason });
   const payload = { rid: String(row.rid), name: row.name, type, ...change };
-  if (args.propose || lift) {
+  if (d.action !== "direct") {
     return {
       ...(await queueWrite({ kind: "typed_update", payload: JSON.stringify(payload), user: identity.user, home: positionMap.root, ...proposalFields(identity, args.reason) })),
-      note: args.propose ? PROPOSED_NOTE : `What you read reaches fewer people than this record does, so the correction is a proposal. ${PROPOSED_NOTE}`,
+      note: args.propose ? PROPOSED_NOTE : d.lift ? `What you read reaches fewer people than this record does, so the correction is a proposal. ${PROPOSED_NOTE}` : `${d.reason}, so the correction is a proposal. ${PROPOSED_NOTE}`,
     };
   }
   const result = await applyTypedUpdate(payload);
@@ -377,15 +454,25 @@ async function applyTypedUpdate({ rid, properties, facets }) {
   return { updated: rid, properties: Object.keys(properties ?? {}), facets: list.map(([f]) => f) };
 }
 
+/** what a rejection leaves behind, per kind: a data_entry proposal's audit event says it was refused */
+export async function refusePending(rec) {
+  if (rec?.kind !== "data_entry") return;
+  await dataEntry()
+    .then(({ refuseProposedEntry }) => refuseProposedEntry(rec.id))
+    .catch((e) => log.warn(`data entry ${rec.id} not marked refused: ${String(e?.message ?? e).slice(0, 160)}`));
+}
+
 /** approved merge: the dropped thing's links move to the kept one */
 export async function mergeThings({ keep, drop, drop_name }) {
   if (!RID_RE.test(String(keep)) || !RID_RE.test(String(drop))) throw new Error("invalid merge");
-  const k = (await adbQuery(`SELECT _homes, _alias_norms FROM ${keep}`))[0];
-  const d = (await adbQuery(`SELECT _homes, _alias_norms, _norm FROM ${drop}`))[0];
+  const k = (await adbQuery(`SELECT _homes, _alias_norms, _held_aliases, _held_keys FROM ${keep}`))[0];
+  const d = (await adbQuery(`SELECT _homes, _alias_norms, _norm, _held_aliases, _held_keys FROM ${drop}`))[0];
   if (!k || !d) throw new Error("one of the things is gone");
   const edges = await adbQuery(`SELECT @out AS src, role FROM (SELECT expand(inE('ABOUT')) FROM ${drop})`).catch(() => []);
   for (const e of edges) await aboutOnce(String(e.src), keep, e.role ?? "mentions");
-  await adbCommand(`UPDATE ${keep} SET _homes = :homes, _alias_norms = :aliases`, "sql", {
+  await adbCommand(`UPDATE ${keep} SET _homes = :homes, _alias_norms = :aliases, _held_aliases = :ha, _held_keys = :hk`, "sql", {
+    ha: [...new Set([...(k._held_aliases ?? []), ...(d._held_aliases ?? [])])],
+    hk: [...new Set([...(k._held_keys ?? []), ...(d._held_keys ?? [])])],
     homes: [...new Set([...(k._homes ?? []), ...(d._homes ?? [])])],
     aliases: [...new Set([...(k._alias_norms ?? []), ...(d._alias_norms ?? []), d._norm, normalize(drop_name)].filter(Boolean))],
   });
@@ -469,7 +556,7 @@ export async function approvePending(id, identity, reason = "", { quiet = false 
   let result;
   try {
     // upsert/backfill payloads are JSON for their handlers, not SQL
-    result = await executePending(rec, isPerson(identity) ? approver : undefined);
+    result = await executePending(rec, isPerson(identity) ? approver : undefined, approver);
   } catch (err) {
     await adbCommand("UPDATE PendingWrite SET status = 'failed', executed_at = :now WHERE id = :id", "sql", {
       now: new Date().toISOString(),
@@ -504,6 +591,7 @@ export async function rejectPending(id, identity, reason = "", { quiet = false }
   if (rows[0].kind === "upsert") await dropWaitingShares(id).catch((e) => log.warn(`waiting shares for ${id}: ${String(e).slice(0, 160)}`));
   // a rejected ingest leaves nothing behind
   if (rows[0].kind === "ingest" && docStore) await docStore.remove(JSON.parse(rows[0].payload).doc_id).catch(() => {});
+  await refusePending(rows[0]);
   // a worker thread's proposal: the thread decides again (wherever it was rejected)
   if (rows[0].job_id && !quiet) await resumeThread(rows[0].job_id, { proposal: rows[0].note || rows[0].kind, decision: "rejected", reason, answered_by: rejector }).catch(() => {});
   return { rejected: true };

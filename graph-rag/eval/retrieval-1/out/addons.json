@@ -1,0 +1,20 @@
+{
+ "by": "this agent (retrieval-1): add-on notes, filed after the 68 in this order; not from the user's set",
+ "records": [
+  {"note": "add-01", "group": "changes, same instance", "doc": ["rack c labels swapped back", "Rack C1 holds the titanium again and C2 the aluminum; the labels had been swapped."]},
+  {"note": "add-02", "group": "changes, same instance", "doc": ["exatron floater date again", "Exatron pushed the floater due date back again, to December 19."]},
+  {"note": "add-03", "group": "changes, same instance", "doc": ["tomas back on saw", "Tomas is back on the saw from Monday; his light duty is over."]},
+  {"note": "add-04", "group": "changes, same instance", "doc": ["kvouskirk start moved", "Bar stock moves to Kvouskirk Metals from March, not February."]},
+  {"note": "add-05", "group": "changes, same instance", "doc": ["diep cleared", "Diep's doctor cleared her; the 20 pound lifting limit no longer applies."]},
+  {"note": "add-06", "group": "changes, same instance", "doc": ["glioxiomb hold lifted", "Glioxiomb Instruments paid down the balance; the credit hold is off."]},
+  {"note": "add-07", "group": "changes, no shared instance", "doc": ["thanksgiving pickups", "The carrier pickups that week will be on Tuesday after all, not Wednesday."]},
+  {"note": "add-08", "group": "changes, no shared instance", "doc": ["overtime rate", "Saturday overtime is paid at double time from now on."]},
+  {"note": "add-09", "group": "changes, no shared instance", "doc": ["pay schedule", "The switch to biweekly pay is off; pay stays weekly."]},
+  {"note": "add-10", "group": "changes, no shared instance", "doc": ["year-end get-together", "The year-end get-together is on December 18 at 4pm instead."]},
+  {"note": "add-11", "group": "changes, no shared instance", "doc": ["coolant target", "The coolant concentration target is now 7 to 9 percent."]},
+  {"note": "add-12", "group": "looks like a correction, is not", "doc": ["toro rush confirmed", "Correction: the Toro rush is PO 4471 as noted, and it goes ahead of BSE."]},
+  {"note": "add-13", "group": "looks like a correction, is not", "doc": ["kayla start confirmed", "Update on Kayla: her permanent start is still December 1."]},
+  {"note": "add-14", "group": "looks like a correction, is not", "doc": ["inspect-2 pins checked", "Update: the new HILL pin set on INSPECT-2 checked out fine at recalibration."]},
+  {"note": "add-15", "group": "looks like a correction, is not", "doc": ["brightline price stays", "To be clear, the Brightline blanks stay at 41 through Q2."]}
+ ]
+}

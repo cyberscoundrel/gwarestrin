@@ -1,0 +1,8173 @@
+{
+ "at": "2026-12-01T22:58:19.461Z",
+ "model": "z-ai/glm-5.3-flash",
+ "provider_ignored": [
+  "OpenInference"
+ ],
+ "wall_ms": 144621,
+ "reviews": [
+  {
+   "graph": "roots-1",
+   "arm": "plain",
+   "rep": 1,
+   "id": "roots-1, plain, repeat 1",
+   "cut": null,
+   "answered": true,
+   "operations": [
+    {
+     "op": "move",
+     "instances": [
+      "i2"
+     ],
+     "to": "company"
+    },
+    {
+     "op": "split",
+     "class": "commitment",
+     "into": [
+      {
+       "name": "Customer order",
+       "description": "A customer's order or job the shop must fill and deliver, tracked by a job or PO number.",
+       "instances": [
+        "i15",
+        "i27",
+        "i32",
+        "i36",
+        "i59",
+        "i65"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "split",
+     "class": "event",
+     "into": [
+      {
+       "name": "Incident",
+       "description": "A safety incident at the shop: an injury or a near miss.",
+       "instances": [
+        "i44",
+        "i71"
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Trirniox is a customer company misfiled as a commitment, so it moves under company. The numbered jobs and the PO under commitment are one recurring kind, so they get a Customer order class. The near miss and the back strain are both safety happenings that will recur, so they get an Incident class under event.",
+   "applied": [
+    {
+     "kind": "move",
+     "op": {
+      "op": "move",
+      "instances": [
+       "i2"
+      ],
+      "to": "company"
+     },
+     "applied": true,
+     "why": null,
+     "moved": 1
+    },
+    {
+     "kind": "split",
+     "op": {
+      "op": "split",
+      "class": "commitment",
+      "into": [
+       {
+        "name": "Customer order",
+        "description": "A customer's order or job the shop must fill and deliver, tracked by a job or PO number.",
+        "instances": [
+         "i15",
+         "i27",
+         "i32",
+         "i36",
+         "i59",
+         "i65"
+        ]
+       }
+      ]
+     },
+     "applied": true,
+     "why": null,
+     "moved": 6
+    },
+    {
+     "kind": "split",
+     "op": {
+      "op": "split",
+      "class": "event",
+      "into": [
+       {
+        "name": "Incident",
+        "description": "A safety incident at the shop: an injury or a near miss.",
+        "instances": [
+         "i44",
+         "i71"
+        ]
+       }
+      ]
+     },
+     "applied": true,
+     "why": null,
+     "moved": 2
+    }
+   ],
+   "before": {
+    "classes": [
+     {
+      "name": "agent",
+      "parents": [],
+      "description": "A person, an organization or an AI agent."
+     },
+     {
+      "name": "commitment",
+      "parents": [],
+      "description": "An obligation one agent has to another to do or deliver something by some time: an order, a promise, a task, a need someone must meet."
+     },
+     {
+      "name": "event",
+      "parents": [],
+      "description": "Something that happened at a time."
+     },
+     {
+      "name": "resource",
+      "parents": [],
+      "description": "Anything of value the organization controls: a machine, a vehicle, a building, material, software."
+     },
+     {
+      "name": "decision",
+      "parents": [
+       "event"
+      ],
+      "description": "A decision someone made."
+     },
+     {
+      "name": "action",
+      "parents": [
+       "event"
+      ],
+      "description": "Something someone did."
+     },
+     {
+      "name": "company",
+      "parents": [
+       "agent"
+      ],
+      "description": "A business organization: a company acting as an agent."
+     },
+     {
+      "name": "Person",
+      "parents": [
+       "agent"
+      ],
+      "description": "A named person working at or for the shop."
+     },
+     {
+      "name": "Machine",
+      "parents": [
+       "resource"
+      ],
+      "description": "A machine the shop controls and runs work on."
+     },
+     {
+      "name": "Work shift",
+      "parents": [
+       "event"
+      ],
+      "description": "A scheduled work shift at the shop."
+     },
+     {
+      "name": "Saw blade",
+      "parents": [
+       "resource"
+      ],
+      "description": "A saw blade the shop keeps and sends out for resharpening."
+     },
+     {
+      "name": "Part",
+      "parents": [
+       "resource"
+      ],
+      "description": "A part the shop makes or works on, identified by its own part number."
+     },
+     {
+      "name": "Appliance",
+      "parents": [
+       "resource"
+      ],
+      "description": "Break-room and kitchen equipment the shop controls, such as fridges and microwaves, which no one runs work on."
+     },
+     {
+      "name": "Assembly fixture",
+      "parents": [
+       "resource"
+      ],
+      "description": "A fixture the shop controls for holding or assembling parts during a run."
+     },
+     {
+      "name": "Gage pin",
+      "parents": [
+       "resource"
+      ],
+      "description": "A precision pin gage the shop buys in and uses for measuring, not a part it makes."
+     },
+     {
+      "name": "Vehicle",
+      "parents": [
+       "resource"
+      ],
+      "description": "A powered vehicle the shop controls for moving material, such as a forklift."
+     },
+     {
+      "name": "Backup alarm",
+      "parents": [
+       "resource"
+      ],
+      "description": "A warning beeper fitted to a vehicle that sounds while it moves."
+     },
+     {
+      "name": "Raw material",
+      "parents": [
+       "resource"
+      ],
+      "description": "Purchased material the shop keeps on hand to run jobs, such as bar stock."
+     },
+     {
+      "name": "Storage rack",
+      "parents": [
+       "resource"
+      ],
+      "description": "A rack the shop stores material on."
+     },
+     {
+      "name": "Time clock",
+      "parents": [
+       "resource"
+      ],
+      "description": "A clock employees punch to record their work hours."
+     },
+     {
+      "name": "Schedule",
+      "parents": [
+       "resource"
+      ],
+      "description": "A posted schedule listing dates the shop goes by, such as the holiday schedule."
+     },
+     {
+      "name": "Anti-fatigue mat",
+      "parents": [
+       "resource"
+      ],
+      "description": "A mat the shop keeps on the floor at a machine station for workers to stand on during a run."
+     }
+    ],
+    "instances": [
+     {
+      "id": "i1",
+      "names": [
+       "Vrothaerk Machining",
+       "the shop"
+      ],
+      "cls": "company",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i2",
+      "names": [
+       "Trirniox"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i3",
+      "names": [
+       "Kvouskirk Metals"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i4",
+      "names": [
+       "Traernax Lindqvist"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i5",
+      "names": [
+       "CNC 3"
+      ],
+      "cls": "Machine",
+      "notes": 4,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "CNC 3"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i6",
+      "names": [
+       "second shift"
+      ],
+      "cls": "Work shift",
+      "notes": 2,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i7",
+      "names": [
+       "Grazzalt"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i8",
+      "names": [
+       "CNC 5"
+      ],
+      "cls": "Machine",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "CNC 5"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i9",
+      "names": [
+       "the Hyd-Mech blade"
+      ],
+      "cls": "Saw blade",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Maintenance",
+        "key": "3"
+       }
+      ],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i10",
+      "names": [
+       "Breskund"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i11",
+      "names": [
+       "Hyd-Mech blade"
+      ],
+      "cls": "Saw blade",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i12",
+      "names": [
+       "Glioxiomb Instruments"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i13",
+      "names": [
+       "Alexander"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "ALEXR"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i14",
+      "names": [
+       "Exatron"
+      ],
+      "cls": "company",
+      "notes": 13,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "EXATRON"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i15",
+      "names": [
+       "3260356"
+      ],
+      "cls": "commitment",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260356"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i16",
+      "names": [
+       "the inspect-",
+       "INSPECT-2",
+       "the inspection step"
+      ],
+      "cls": "Machine",
+      "notes": 4,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "INSPECT-2"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i17",
+      "names": [
+       "EPP-D98-1-A"
+      ],
+      "cls": "Part",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Material",
+        "key": "EPP-D98-1-A"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i18",
+      "names": [
+       "EPP-D98-2-B",
+       "COPPERHEAD SOCKET FLOATER",
+       "the floater",
+       "Exatron floaters"
+      ],
+      "cls": "Part",
+      "notes": 5,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Material",
+        "key": "EPP-D98-2-B"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i19",
+      "names": [
+       "Darrin S."
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i20",
+      "names": [
+       "Lucas"
+      ],
+      "cls": "Person",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "LUCASP"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i21",
+      "names": [
+       "Aetrium"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "AETRIUM"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i22",
+      "names": [
+       "Karl"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "KARLM"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i23",
+      "names": [
+       "the break room fridge"
+      ],
+      "cls": "Appliance",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i24",
+      "names": [
+       "the holiday party"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i25",
+      "names": [
+       "John F."
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "FRAJ"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i26",
+      "names": [
+       "the assembly fixtures"
+      ],
+      "cls": "Assembly fixture",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i27",
+      "names": [
+       "3260372"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260372"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i28",
+      "names": [
+       "BSE"
+      ],
+      "cls": "company",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "BSE"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i29",
+      "names": [
+       "Cohu"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "COHU-CA"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i30",
+      "names": [
+       "overtime Saturday",
+       "Saturday overtime"
+      ],
+      "cls": "Work shift",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i31",
+      "names": [
+       "Toro"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "TORO"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i32",
+      "names": [
+       "PO 4471"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "4471"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i33",
+      "names": [
+       "Montana"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "MONTANA"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i34",
+      "names": [
+       "HILL"
+      ],
+      "cls": "company",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Vendor",
+        "key": "HILL"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i35",
+      "names": [
+       "the gage pins",
+       "the new HILL set"
+      ],
+      "cls": "Gage pin",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i36",
+      "names": [
+       "3260357",
+       "job 3260357"
+      ],
+      "cls": "commitment",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260357"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i37",
+      "names": [
+       "FINAL INSP"
+      ],
+      "cls": "Machine",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "FINAL INSP"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i38",
+      "names": [
+       "the old pin gauge set"
+      ],
+      "cls": "Gage pin",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Equipment",
+        "key": "GAGE-PIN-OLD"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i39",
+      "names": [
+       "Thanksgiving closure"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i40",
+      "names": [
+       "CNC 1"
+      ],
+      "cls": "Machine",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "CNC 1"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i41",
+      "names": [
+       "coolant topped up and rechecked at 7"
+      ],
+      "cls": "action",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i42",
+      "names": [
+       "the Toyota forklift",
+       "the forklift"
+      ],
+      "cls": "Vehicle",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Equipment",
+        "key": "FL-TOYOTA"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i43",
+      "names": [
+       "the beeper"
+      ],
+      "cls": "Backup alarm",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i44",
+      "names": [
+       "forklift near miss"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i45",
+      "names": [
+       "beeper tagged out"
+      ],
+      "cls": "action",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i46",
+      "names": [
+       "Diep",
+       "Diep's doctor note"
+      ],
+      "cls": "Person",
+      "notes": 5,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "NGUD"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i47",
+      "names": [
+       "CNC 2"
+      ],
+      "cls": "Machine",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "CNC 2"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i48",
+      "names": [
+       "Marisol Vega"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "VEGM"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i49",
+      "names": [
+       "Brian"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "LOWB"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i50",
+      "names": [
+       "the 4140 bar"
+      ],
+      "cls": "Raw material",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Material",
+        "key": "4140-BAR-1.25"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i51",
+      "names": [
+       "second shift hiring"
+      ],
+      "cls": "action",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i52",
+      "names": [
+       "C1"
+      ],
+      "cls": "Storage rack",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i53",
+      "names": [
+       "the Brightline titanium bar",
+       "the titanium"
+      ],
+      "cls": "Raw material",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Material",
+        "key": "TI-BAR-1"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i54",
+      "names": [
+       "C2"
+      ],
+      "cls": "Storage rack",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i55",
+      "names": [
+       "Rack C"
+      ],
+      "cls": "Storage rack",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i56",
+      "names": [
+       "Tomas Reyes",
+       "Tomas",
+       "his 90-day review",
+       "\"light duty tomas\""
+      ],
+      "cls": "Person",
+      "notes": 4,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "REYT"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i57",
+      "names": [
+       "the new coolant"
+      ],
+      "cls": "Raw material",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i58",
+      "names": [
+       "the Exatron burr problem"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i59",
+      "names": [
+       "3260410"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260410"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i60",
+      "names": [
+       "Brightline"
+      ],
+      "cls": "company",
+      "notes": 3,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "BRIGHTLINE"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i61",
+      "names": [
+       "brightline price hold"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i63",
+      "names": [
+       "first floaters shipped"
+      ],
+      "cls": "action",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i64",
+      "names": [
+       "payroll switches to biweekly from January"
+      ],
+      "cls": "decision",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i65",
+      "names": [
+       "job 3260455"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260455"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i66",
+      "names": [
+       "Andre",
+       "Andre from Staffmark"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i67",
+      "names": [
+       "Staffmark"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Vendor",
+        "key": "STAFFMRK"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i68",
+      "names": [
+       "Master Fluid"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Vendor",
+        "key": "MASTERFL"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i69",
+      "names": [
+       "Blaser"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Vendor",
+        "key": "BLASER"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i70",
+      "names": [
+       "Hangsterfer's"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Vendor",
+        "key": "HANGSTER"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i71",
+      "names": [
+       "strained his back"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i72",
+      "names": [
+       "the deburr bench"
+      ],
+      "cls": "Machine",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "DEBURR"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i73",
+      "names": [
+       "the saw",
+       "the Hyd-Mech"
+      ],
+      "cls": "Machine",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "SAW"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i74",
+      "names": [
+       "exatron price increase"
+      ],
+      "cls": "decision",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i75",
+      "names": [
+       "Kayla"
+      ],
+      "cls": "Person",
+      "notes": 3,
+      "found": [],
+      "not_found": [
+       "people",
+       "people"
+      ]
+     },
+     {
+      "id": "i76",
+      "names": [
+       "her forklift certification"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i77",
+      "names": [
+       "Kayla's temp assignment"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i79",
+      "names": [
+       "layoff plan"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i80",
+      "names": [
+       "Corvane Medical"
+      ],
+      "cls": "company",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "trade",
+       "trade"
+      ]
+     },
+     {
+      "id": "i81",
+      "names": [
+       "the time clock"
+      ],
+      "cls": "Time clock",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i82",
+      "names": [
+       "the holiday schedule"
+      ],
+      "cls": "Schedule",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i83",
+      "names": [
+       "the break room coffee maker"
+      ],
+      "cls": "Appliance",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i84",
+      "names": [
+       "the permanent job"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i85",
+      "names": [
+       "the new mats"
+      ],
+      "cls": "Anti-fatigue mat",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i86",
+      "names": [
+       "no lifting over 20 pounds for two weeks"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     }
+    ]
+   },
+   "after": {
+    "classes": [
+     {
+      "name": "agent",
+      "parents": [],
+      "description": "A person, an organization or an AI agent."
+     },
+     {
+      "name": "commitment",
+      "parents": [],
+      "description": "An obligation one agent has to another to do or deliver something by some time: an order, a promise, a task, a need someone must meet."
+     },
+     {
+      "name": "event",
+      "parents": [],
+      "description": "Something that happened at a time."
+     },
+     {
+      "name": "resource",
+      "parents": [],
+      "description": "Anything of value the organization controls: a machine, a vehicle, a building, material, software."
+     },
+     {
+      "name": "decision",
+      "parents": [
+       "event"
+      ],
+      "description": "A decision someone made."
+     },
+     {
+      "name": "action",
+      "parents": [
+       "event"
+      ],
+      "description": "Something someone did."
+     },
+     {
+      "name": "company",
+      "parents": [
+       "agent"
+      ],
+      "description": "A business organization: a company acting as an agent."
+     },
+     {
+      "name": "Person",
+      "parents": [
+       "agent"
+      ],
+      "description": "A named person working at or for the shop."
+     },
+     {
+      "name": "Machine",
+      "parents": [
+       "resource"
+      ],
+      "description": "A machine the shop controls and runs work on."
+     },
+     {
+      "name": "Work shift",
+      "parents": [
+       "event"
+      ],
+      "description": "A scheduled work shift at the shop."
+     },
+     {
+      "name": "Saw blade",
+      "parents": [
+       "resource"
+      ],
+      "description": "A saw blade the shop keeps and sends out for resharpening."
+     },
+     {
+      "name": "Part",
+      "parents": [
+       "resource"
+      ],
+      "description": "A part the shop makes or works on, identified by its own part number."
+     },
+     {
+      "name": "Appliance",
+      "parents": [
+       "resource"
+      ],
+      "description": "Break-room and kitchen equipment the shop controls, such as fridges and microwaves, which no one runs work on."
+     },
+     {
+      "name": "Assembly fixture",
+      "parents": [
+       "resource"
+      ],
+      "description": "A fixture the shop controls for holding or assembling parts during a run."
+     },
+     {
+      "name": "Gage pin",
+      "parents": [
+       "resource"
+      ],
+      "description": "A precision pin gage the shop buys in and uses for measuring, not a part it makes."
+     },
+     {
+      "name": "Vehicle",
+      "parents": [
+       "resource"
+      ],
+      "description": "A powered vehicle the shop controls for moving material, such as a forklift."
+     },
+     {
+      "name": "Backup alarm",
+      "parents": [
+       "resource"
+      ],
+      "description": "A warning beeper fitted to a vehicle that sounds while it moves."
+     },
+     {
+      "name": "Raw material",
+      "parents": [
+       "resource"
+      ],
+      "description": "Purchased material the shop keeps on hand to run jobs, such as bar stock."
+     },
+     {
+      "name": "Storage rack",
+      "parents": [
+       "resource"
+      ],
+      "description": "A rack the shop stores material on."
+     },
+     {
+      "name": "Time clock",
+      "parents": [
+       "resource"
+      ],
+      "description": "A clock employees punch to record their work hours."
+     },
+     {
+      "name": "Schedule",
+      "parents": [
+       "resource"
+      ],
+      "description": "A posted schedule listing dates the shop goes by, such as the holiday schedule."
+     },
+     {
+      "name": "Anti-fatigue mat",
+      "parents": [
+       "resource"
+      ],
+      "description": "A mat the shop keeps on the floor at a machine station for workers to stand on during a run."
+     },
+     {
+      "name": "Customer order",
+      "parents": [
+       "commitment"
+      ],
+      "description": "A customer's order or job the shop must fill and deliver, tracked by a job or PO number.",
+      "by_review": true
+     },
+     {
+      "name": "Incident",
+      "parents": [
+       "event"
+      ],
+      "description": "A safety incident at the shop: an injury or a near miss.",
+      "by_review": true
+     }
+    ],
+    "instances": [
+     {
+      "id": "i1",
+      "names": [
+       "Vrothaerk Machining",
+       "the shop"
+      ],
+      "cls": "company",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i2",
+      "names": [
+       "Trirniox"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i3",
+      "names": [
+       "Kvouskirk Metals"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i4",
+      "names": [
+       "Traernax Lindqvist"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i5",
+      "names": [
+       "CNC 3"
+      ],
+      "cls": "Machine",
+      "notes": 4,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "CNC 3"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i6",
+      "names": [
+       "second shift"
+      ],
+      "cls": "Work shift",
+      "notes": 2,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i7",
+      "names": [
+       "Grazzalt"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i8",
+      "names": [
+       "CNC 5"
+      ],
+      "cls": "Machine",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "CNC 5"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i9",
+      "names": [
+       "the Hyd-Mech blade"
+      ],
+      "cls": "Saw blade",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Maintenance",
+        "key": "3"
+       }
+      ],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i10",
+      "names": [
+       "Breskund"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i11",
+      "names": [
+       "Hyd-Mech blade"
+      ],
+      "cls": "Saw blade",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i12",
+      "names": [
+       "Glioxiomb Instruments"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i13",
+      "names": [
+       "Alexander"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "ALEXR"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i14",
+      "names": [
+       "Exatron"
+      ],
+      "cls": "company",
+      "notes": 13,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "EXATRON"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i15",
+      "names": [
+       "3260356"
+      ],
+      "cls": "Customer order",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260356"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i16",
+      "names": [
+       "the inspect-",
+       "INSPECT-2",
+       "the inspection step"
+      ],
+      "cls": "Machine",
+      "notes": 4,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "INSPECT-2"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i17",
+      "names": [
+       "EPP-D98-1-A"
+      ],
+      "cls": "Part",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Material",
+        "key": "EPP-D98-1-A"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i18",
+      "names": [
+       "EPP-D98-2-B",
+       "COPPERHEAD SOCKET FLOATER",
+       "the floater",
+       "Exatron floaters"
+      ],
+      "cls": "Part",
+      "notes": 5,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Material",
+        "key": "EPP-D98-2-B"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i19",
+      "names": [
+       "Darrin S."
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i20",
+      "names": [
+       "Lucas"
+      ],
+      "cls": "Person",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "LUCASP"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i21",
+      "names": [
+       "Aetrium"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "AETRIUM"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i22",
+      "names": [
+       "Karl"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "KARLM"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i23",
+      "names": [
+       "the break room fridge"
+      ],
+      "cls": "Appliance",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i24",
+      "names": [
+       "the holiday party"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i25",
+      "names": [
+       "John F."
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "FRAJ"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i26",
+      "names": [
+       "the assembly fixtures"
+      ],
+      "cls": "Assembly fixture",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i27",
+      "names": [
+       "3260372"
+      ],
+      "cls": "Customer order",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260372"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i28",
+      "names": [
+       "BSE"
+      ],
+      "cls": "company",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "BSE"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i29",
+      "names": [
+       "Cohu"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "COHU-CA"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i30",
+      "names": [
+       "overtime Saturday",
+       "Saturday overtime"
+      ],
+      "cls": "Work shift",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i31",
+      "names": [
+       "Toro"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "TORO"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i32",
+      "names": [
+       "PO 4471"
+      ],
+      "cls": "Customer order",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "4471"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i33",
+      "names": [
+       "Montana"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "MONTANA"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i34",
+      "names": [
+       "HILL"
+      ],
+      "cls": "company",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Vendor",
+        "key": "HILL"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i35",
+      "names": [
+       "the gage pins",
+       "the new HILL set"
+      ],
+      "cls": "Gage pin",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i36",
+      "names": [
+       "3260357",
+       "job 3260357"
+      ],
+      "cls": "Customer order",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260357"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i37",
+      "names": [
+       "FINAL INSP"
+      ],
+      "cls": "Machine",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "FINAL INSP"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i38",
+      "names": [
+       "the old pin gauge set"
+      ],
+      "cls": "Gage pin",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Equipment",
+        "key": "GAGE-PIN-OLD"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i39",
+      "names": [
+       "Thanksgiving closure"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i40",
+      "names": [
+       "CNC 1"
+      ],
+      "cls": "Machine",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "CNC 1"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i41",
+      "names": [
+       "coolant topped up and rechecked at 7"
+      ],
+      "cls": "action",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i42",
+      "names": [
+       "the Toyota forklift",
+       "the forklift"
+      ],
+      "cls": "Vehicle",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Equipment",
+        "key": "FL-TOYOTA"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i43",
+      "names": [
+       "the beeper"
+      ],
+      "cls": "Backup alarm",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i44",
+      "names": [
+       "forklift near miss"
+      ],
+      "cls": "Incident",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i45",
+      "names": [
+       "beeper tagged out"
+      ],
+      "cls": "action",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i46",
+      "names": [
+       "Diep",
+       "Diep's doctor note"
+      ],
+      "cls": "Person",
+      "notes": 5,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "NGUD"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i47",
+      "names": [
+       "CNC 2"
+      ],
+      "cls": "Machine",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "CNC 2"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i48",
+      "names": [
+       "Marisol Vega"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "VEGM"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i49",
+      "names": [
+       "Brian"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "LOWB"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i50",
+      "names": [
+       "the 4140 bar"
+      ],
+      "cls": "Raw material",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Material",
+        "key": "4140-BAR-1.25"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i51",
+      "names": [
+       "second shift hiring"
+      ],
+      "cls": "action",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i52",
+      "names": [
+       "C1"
+      ],
+      "cls": "Storage rack",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i53",
+      "names": [
+       "the Brightline titanium bar",
+       "the titanium"
+      ],
+      "cls": "Raw material",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Material",
+        "key": "TI-BAR-1"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i54",
+      "names": [
+       "C2"
+      ],
+      "cls": "Storage rack",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i55",
+      "names": [
+       "Rack C"
+      ],
+      "cls": "Storage rack",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i56",
+      "names": [
+       "Tomas Reyes",
+       "Tomas",
+       "his 90-day review",
+       "\"light duty tomas\""
+      ],
+      "cls": "Person",
+      "notes": 4,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "REYT"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i57",
+      "names": [
+       "the new coolant"
+      ],
+      "cls": "Raw material",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i58",
+      "names": [
+       "the Exatron burr problem"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i59",
+      "names": [
+       "3260410"
+      ],
+      "cls": "Customer order",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260410"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i60",
+      "names": [
+       "Brightline"
+      ],
+      "cls": "company",
+      "notes": 3,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "BRIGHTLINE"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i61",
+      "names": [
+       "brightline price hold"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i63",
+      "names": [
+       "first floaters shipped"
+      ],
+      "cls": "action",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i64",
+      "names": [
+       "payroll switches to biweekly from January"
+      ],
+      "cls": "decision",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i65",
+      "names": [
+       "job 3260455"
+      ],
+      "cls": "Customer order",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260455"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i66",
+      "names": [
+       "Andre",
+       "Andre from Staffmark"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i67",
+      "names": [
+       "Staffmark"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Vendor",
+        "key": "STAFFMRK"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i68",
+      "names": [
+       "Master Fluid"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Vendor",
+        "key": "MASTERFL"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i69",
+      "names": [
+       "Blaser"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Vendor",
+        "key": "BLASER"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i70",
+      "names": [
+       "Hangsterfer's"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Vendor",
+        "key": "HANGSTER"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i71",
+      "names": [
+       "strained his back"
+      ],
+      "cls": "Incident",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i72",
+      "names": [
+       "the deburr bench"
+      ],
+      "cls": "Machine",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "DEBURR"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i73",
+      "names": [
+       "the saw",
+       "the Hyd-Mech"
+      ],
+      "cls": "Machine",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "SAW"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i74",
+      "names": [
+       "exatron price increase"
+      ],
+      "cls": "decision",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i75",
+      "names": [
+       "Kayla"
+      ],
+      "cls": "Person",
+      "notes": 3,
+      "found": [],
+      "not_found": [
+       "people",
+       "people"
+      ]
+     },
+     {
+      "id": "i76",
+      "names": [
+       "her forklift certification"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i77",
+      "names": [
+       "Kayla's temp assignment"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i79",
+      "names": [
+       "layoff plan"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i80",
+      "names": [
+       "Corvane Medical"
+      ],
+      "cls": "company",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "trade",
+       "trade"
+      ]
+     },
+     {
+      "id": "i81",
+      "names": [
+       "the time clock"
+      ],
+      "cls": "Time clock",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i82",
+      "names": [
+       "the holiday schedule"
+      ],
+      "cls": "Schedule",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i83",
+      "names": [
+       "the break room coffee maker"
+      ],
+      "cls": "Appliance",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i84",
+      "names": [
+       "the permanent job"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i85",
+      "names": [
+       "the new mats"
+      ],
+      "cls": "Anti-fatigue mat",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i86",
+      "names": [
+       "no lifting over 20 pounds for two weeks"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     }
+    ]
+   },
+   "prompt_chars": 5633,
+   "calls": 1,
+   "asked_again": 0,
+   "failed_calls": 0,
+   "providers": {
+    "Reka": 1
+   },
+   "tokens": {
+    "in": 2362,
+    "out": 20147
+   },
+   "cost": 0.006328,
+   "ms": 144618
+  },
+  {
+   "graph": "roots-1",
+   "arm": "plain",
+   "rep": 2,
+   "id": "roots-1, plain, repeat 2",
+   "cut": null,
+   "answered": true,
+   "operations": [
+    {
+     "op": "move",
+     "instances": [
+      "i2"
+     ],
+     "to": "company"
+    },
+    {
+     "op": "move",
+     "instances": [
+      "i79"
+     ],
+     "to": "decision"
+    },
+    {
+     "op": "merge",
+     "classes": [
+      "Assembly fixture",
+      "Vehicle",
+      "Backup alarm",
+      "Time clock",
+      "Schedule",
+      "Anti-fatigue mat"
+     ],
+     "into": "resource"
+    }
+   ],
+   "why": "Trirniox is plainly a company like the others in agent, not an order, and the layoff plan is a management decision rather than an obligation between agents. Six classes under resource each hold a single member created for one note, so they merge into resource. Everything else already holds the right kinds.",
+   "applied": [
+    {
+     "kind": "move",
+     "op": {
+      "op": "move",
+      "instances": [
+       "i2"
+      ],
+      "to": "company"
+     },
+     "applied": true,
+     "why": null,
+     "moved": 1
+    },
+    {
+     "kind": "move",
+     "op": {
+      "op": "move",
+      "instances": [
+       "i79"
+      ],
+      "to": "decision"
+     },
+     "applied": true,
+     "why": null,
+     "moved": 1
+    },
+    {
+     "kind": "merge into the parent",
+     "op": {
+      "op": "merge",
+      "classes": [
+       "Assembly fixture",
+       "Vehicle",
+       "Backup alarm",
+       "Time clock",
+       "Schedule",
+       "Anti-fatigue mat"
+      ],
+      "into": "resource"
+     },
+     "applied": true,
+     "why": null,
+     "moved": 6
+    }
+   ],
+   "before": {
+    "classes": [
+     {
+      "name": "agent",
+      "parents": [],
+      "description": "A person, an organization or an AI agent."
+     },
+     {
+      "name": "commitment",
+      "parents": [],
+      "description": "An obligation one agent has to another to do or deliver something by some time: an order, a promise, a task, a need someone must meet."
+     },
+     {
+      "name": "event",
+      "parents": [],
+      "description": "Something that happened at a time."
+     },
+     {
+      "name": "resource",
+      "parents": [],
+      "description": "Anything of value the organization controls: a machine, a vehicle, a building, material, software."
+     },
+     {
+      "name": "decision",
+      "parents": [
+       "event"
+      ],
+      "description": "A decision someone made."
+     },
+     {
+      "name": "action",
+      "parents": [
+       "event"
+      ],
+      "description": "Something someone did."
+     },
+     {
+      "name": "company",
+      "parents": [
+       "agent"
+      ],
+      "description": "A business organization: a company acting as an agent."
+     },
+     {
+      "name": "Person",
+      "parents": [
+       "agent"
+      ],
+      "description": "A named person working at or for the shop."
+     },
+     {
+      "name": "Machine",
+      "parents": [
+       "resource"
+      ],
+      "description": "A machine the shop controls and runs work on."
+     },
+     {
+      "name": "Work shift",
+      "parents": [
+       "event"
+      ],
+      "description": "A scheduled work shift at the shop."
+     },
+     {
+      "name": "Saw blade",
+      "parents": [
+       "resource"
+      ],
+      "description": "A saw blade the shop keeps and sends out for resharpening."
+     },
+     {
+      "name": "Part",
+      "parents": [
+       "resource"
+      ],
+      "description": "A part the shop makes or works on, identified by its own part number."
+     },
+     {
+      "name": "Appliance",
+      "parents": [
+       "resource"
+      ],
+      "description": "Break-room and kitchen equipment the shop controls, such as fridges and microwaves, which no one runs work on."
+     },
+     {
+      "name": "Assembly fixture",
+      "parents": [
+       "resource"
+      ],
+      "description": "A fixture the shop controls for holding or assembling parts during a run."
+     },
+     {
+      "name": "Gage pin",
+      "parents": [
+       "resource"
+      ],
+      "description": "A precision pin gage the shop buys in and uses for measuring, not a part it makes."
+     },
+     {
+      "name": "Vehicle",
+      "parents": [
+       "resource"
+      ],
+      "description": "A powered vehicle the shop controls for moving material, such as a forklift."
+     },
+     {
+      "name": "Backup alarm",
+      "parents": [
+       "resource"
+      ],
+      "description": "A warning beeper fitted to a vehicle that sounds while it moves."
+     },
+     {
+      "name": "Raw material",
+      "parents": [
+       "resource"
+      ],
+      "description": "Purchased material the shop keeps on hand to run jobs, such as bar stock."
+     },
+     {
+      "name": "Storage rack",
+      "parents": [
+       "resource"
+      ],
+      "description": "A rack the shop stores material on."
+     },
+     {
+      "name": "Time clock",
+      "parents": [
+       "resource"
+      ],
+      "description": "A clock employees punch to record their work hours."
+     },
+     {
+      "name": "Schedule",
+      "parents": [
+       "resource"
+      ],
+      "description": "A posted schedule listing dates the shop goes by, such as the holiday schedule."
+     },
+     {
+      "name": "Anti-fatigue mat",
+      "parents": [
+       "resource"
+      ],
+      "description": "A mat the shop keeps on the floor at a machine station for workers to stand on during a run."
+     }
+    ],
+    "instances": [
+     {
+      "id": "i1",
+      "names": [
+       "Vrothaerk Machining",
+       "the shop"
+      ],
+      "cls": "company",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i2",
+      "names": [
+       "Trirniox"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i3",
+      "names": [
+       "Kvouskirk Metals"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i4",
+      "names": [
+       "Traernax Lindqvist"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i5",
+      "names": [
+       "CNC 3"
+      ],
+      "cls": "Machine",
+      "notes": 4,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "CNC 3"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i6",
+      "names": [
+       "second shift"
+      ],
+      "cls": "Work shift",
+      "notes": 2,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i7",
+      "names": [
+       "Grazzalt"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i8",
+      "names": [
+       "CNC 5"
+      ],
+      "cls": "Machine",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "CNC 5"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i9",
+      "names": [
+       "the Hyd-Mech blade"
+      ],
+      "cls": "Saw blade",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Maintenance",
+        "key": "3"
+       }
+      ],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i10",
+      "names": [
+       "Breskund"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i11",
+      "names": [
+       "Hyd-Mech blade"
+      ],
+      "cls": "Saw blade",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i12",
+      "names": [
+       "Glioxiomb Instruments"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i13",
+      "names": [
+       "Alexander"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "ALEXR"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i14",
+      "names": [
+       "Exatron"
+      ],
+      "cls": "company",
+      "notes": 13,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "EXATRON"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i15",
+      "names": [
+       "3260356"
+      ],
+      "cls": "commitment",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260356"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i16",
+      "names": [
+       "the inspect-",
+       "INSPECT-2",
+       "the inspection step"
+      ],
+      "cls": "Machine",
+      "notes": 4,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "INSPECT-2"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i17",
+      "names": [
+       "EPP-D98-1-A"
+      ],
+      "cls": "Part",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Material",
+        "key": "EPP-D98-1-A"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i18",
+      "names": [
+       "EPP-D98-2-B",
+       "COPPERHEAD SOCKET FLOATER",
+       "the floater",
+       "Exatron floaters"
+      ],
+      "cls": "Part",
+      "notes": 5,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Material",
+        "key": "EPP-D98-2-B"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i19",
+      "names": [
+       "Darrin S."
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i20",
+      "names": [
+       "Lucas"
+      ],
+      "cls": "Person",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "LUCASP"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i21",
+      "names": [
+       "Aetrium"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "AETRIUM"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i22",
+      "names": [
+       "Karl"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "KARLM"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i23",
+      "names": [
+       "the break room fridge"
+      ],
+      "cls": "Appliance",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i24",
+      "names": [
+       "the holiday party"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i25",
+      "names": [
+       "John F."
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "FRAJ"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i26",
+      "names": [
+       "the assembly fixtures"
+      ],
+      "cls": "Assembly fixture",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i27",
+      "names": [
+       "3260372"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260372"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i28",
+      "names": [
+       "BSE"
+      ],
+      "cls": "company",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "BSE"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i29",
+      "names": [
+       "Cohu"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "COHU-CA"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i30",
+      "names": [
+       "overtime Saturday",
+       "Saturday overtime"
+      ],
+      "cls": "Work shift",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i31",
+      "names": [
+       "Toro"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "TORO"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i32",
+      "names": [
+       "PO 4471"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "4471"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i33",
+      "names": [
+       "Montana"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "MONTANA"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i34",
+      "names": [
+       "HILL"
+      ],
+      "cls": "company",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Vendor",
+        "key": "HILL"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i35",
+      "names": [
+       "the gage pins",
+       "the new HILL set"
+      ],
+      "cls": "Gage pin",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i36",
+      "names": [
+       "3260357",
+       "job 3260357"
+      ],
+      "cls": "commitment",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260357"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i37",
+      "names": [
+       "FINAL INSP"
+      ],
+      "cls": "Machine",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "FINAL INSP"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i38",
+      "names": [
+       "the old pin gauge set"
+      ],
+      "cls": "Gage pin",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Equipment",
+        "key": "GAGE-PIN-OLD"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i39",
+      "names": [
+       "Thanksgiving closure"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i40",
+      "names": [
+       "CNC 1"
+      ],
+      "cls": "Machine",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "CNC 1"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i41",
+      "names": [
+       "coolant topped up and rechecked at 7"
+      ],
+      "cls": "action",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i42",
+      "names": [
+       "the Toyota forklift",
+       "the forklift"
+      ],
+      "cls": "Vehicle",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Equipment",
+        "key": "FL-TOYOTA"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i43",
+      "names": [
+       "the beeper"
+      ],
+      "cls": "Backup alarm",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i44",
+      "names": [
+       "forklift near miss"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i45",
+      "names": [
+       "beeper tagged out"
+      ],
+      "cls": "action",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i46",
+      "names": [
+       "Diep",
+       "Diep's doctor note"
+      ],
+      "cls": "Person",
+      "notes": 5,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "NGUD"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i47",
+      "names": [
+       "CNC 2"
+      ],
+      "cls": "Machine",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "CNC 2"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i48",
+      "names": [
+       "Marisol Vega"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "VEGM"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i49",
+      "names": [
+       "Brian"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "LOWB"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i50",
+      "names": [
+       "the 4140 bar"
+      ],
+      "cls": "Raw material",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Material",
+        "key": "4140-BAR-1.25"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i51",
+      "names": [
+       "second shift hiring"
+      ],
+      "cls": "action",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i52",
+      "names": [
+       "C1"
+      ],
+      "cls": "Storage rack",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i53",
+      "names": [
+       "the Brightline titanium bar",
+       "the titanium"
+      ],
+      "cls": "Raw material",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Material",
+        "key": "TI-BAR-1"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i54",
+      "names": [
+       "C2"
+      ],
+      "cls": "Storage rack",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i55",
+      "names": [
+       "Rack C"
+      ],
+      "cls": "Storage rack",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i56",
+      "names": [
+       "Tomas Reyes",
+       "Tomas",
+       "his 90-day review",
+       "\"light duty tomas\""
+      ],
+      "cls": "Person",
+      "notes": 4,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "REYT"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i57",
+      "names": [
+       "the new coolant"
+      ],
+      "cls": "Raw material",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i58",
+      "names": [
+       "the Exatron burr problem"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i59",
+      "names": [
+       "3260410"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260410"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i60",
+      "names": [
+       "Brightline"
+      ],
+      "cls": "company",
+      "notes": 3,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "BRIGHTLINE"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i61",
+      "names": [
+       "brightline price hold"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i63",
+      "names": [
+       "first floaters shipped"
+      ],
+      "cls": "action",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i64",
+      "names": [
+       "payroll switches to biweekly from January"
+      ],
+      "cls": "decision",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i65",
+      "names": [
+       "job 3260455"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260455"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i66",
+      "names": [
+       "Andre",
+       "Andre from Staffmark"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i67",
+      "names": [
+       "Staffmark"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Vendor",
+        "key": "STAFFMRK"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i68",
+      "names": [
+       "Master Fluid"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Vendor",
+        "key": "MASTERFL"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i69",
+      "names": [
+       "Blaser"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Vendor",
+        "key": "BLASER"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i70",
+      "names": [
+       "Hangsterfer's"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Vendor",
+        "key": "HANGSTER"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i71",
+      "names": [
+       "strained his back"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i72",
+      "names": [
+       "the deburr bench"
+      ],
+      "cls": "Machine",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "DEBURR"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i73",
+      "names": [
+       "the saw",
+       "the Hyd-Mech"
+      ],
+      "cls": "Machine",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "SAW"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i74",
+      "names": [
+       "exatron price increase"
+      ],
+      "cls": "decision",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i75",
+      "names": [
+       "Kayla"
+      ],
+      "cls": "Person",
+      "notes": 3,
+      "found": [],
+      "not_found": [
+       "people",
+       "people"
+      ]
+     },
+     {
+      "id": "i76",
+      "names": [
+       "her forklift certification"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i77",
+      "names": [
+       "Kayla's temp assignment"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i79",
+      "names": [
+       "layoff plan"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i80",
+      "names": [
+       "Corvane Medical"
+      ],
+      "cls": "company",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "trade",
+       "trade"
+      ]
+     },
+     {
+      "id": "i81",
+      "names": [
+       "the time clock"
+      ],
+      "cls": "Time clock",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i82",
+      "names": [
+       "the holiday schedule"
+      ],
+      "cls": "Schedule",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i83",
+      "names": [
+       "the break room coffee maker"
+      ],
+      "cls": "Appliance",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i84",
+      "names": [
+       "the permanent job"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i85",
+      "names": [
+       "the new mats"
+      ],
+      "cls": "Anti-fatigue mat",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i86",
+      "names": [
+       "no lifting over 20 pounds for two weeks"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     }
+    ]
+   },
+   "after": {
+    "classes": [
+     {
+      "name": "agent",
+      "parents": [],
+      "description": "A person, an organization or an AI agent."
+     },
+     {
+      "name": "commitment",
+      "parents": [],
+      "description": "An obligation one agent has to another to do or deliver something by some time: an order, a promise, a task, a need someone must meet."
+     },
+     {
+      "name": "event",
+      "parents": [],
+      "description": "Something that happened at a time."
+     },
+     {
+      "name": "resource",
+      "parents": [],
+      "description": "Anything of value the organization controls: a machine, a vehicle, a building, material, software."
+     },
+     {
+      "name": "decision",
+      "parents": [
+       "event"
+      ],
+      "description": "A decision someone made."
+     },
+     {
+      "name": "action",
+      "parents": [
+       "event"
+      ],
+      "description": "Something someone did."
+     },
+     {
+      "name": "company",
+      "parents": [
+       "agent"
+      ],
+      "description": "A business organization: a company acting as an agent."
+     },
+     {
+      "name": "Person",
+      "parents": [
+       "agent"
+      ],
+      "description": "A named person working at or for the shop."
+     },
+     {
+      "name": "Machine",
+      "parents": [
+       "resource"
+      ],
+      "description": "A machine the shop controls and runs work on."
+     },
+     {
+      "name": "Work shift",
+      "parents": [
+       "event"
+      ],
+      "description": "A scheduled work shift at the shop."
+     },
+     {
+      "name": "Saw blade",
+      "parents": [
+       "resource"
+      ],
+      "description": "A saw blade the shop keeps and sends out for resharpening."
+     },
+     {
+      "name": "Part",
+      "parents": [
+       "resource"
+      ],
+      "description": "A part the shop makes or works on, identified by its own part number."
+     },
+     {
+      "name": "Appliance",
+      "parents": [
+       "resource"
+      ],
+      "description": "Break-room and kitchen equipment the shop controls, such as fridges and microwaves, which no one runs work on."
+     },
+     {
+      "name": "Gage pin",
+      "parents": [
+       "resource"
+      ],
+      "description": "A precision pin gage the shop buys in and uses for measuring, not a part it makes."
+     },
+     {
+      "name": "Raw material",
+      "parents": [
+       "resource"
+      ],
+      "description": "Purchased material the shop keeps on hand to run jobs, such as bar stock."
+     },
+     {
+      "name": "Storage rack",
+      "parents": [
+       "resource"
+      ],
+      "description": "A rack the shop stores material on."
+     }
+    ],
+    "instances": [
+     {
+      "id": "i1",
+      "names": [
+       "Vrothaerk Machining",
+       "the shop"
+      ],
+      "cls": "company",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i2",
+      "names": [
+       "Trirniox"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i3",
+      "names": [
+       "Kvouskirk Metals"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i4",
+      "names": [
+       "Traernax Lindqvist"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i5",
+      "names": [
+       "CNC 3"
+      ],
+      "cls": "Machine",
+      "notes": 4,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "CNC 3"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i6",
+      "names": [
+       "second shift"
+      ],
+      "cls": "Work shift",
+      "notes": 2,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i7",
+      "names": [
+       "Grazzalt"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i8",
+      "names": [
+       "CNC 5"
+      ],
+      "cls": "Machine",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "CNC 5"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i9",
+      "names": [
+       "the Hyd-Mech blade"
+      ],
+      "cls": "Saw blade",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Maintenance",
+        "key": "3"
+       }
+      ],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i10",
+      "names": [
+       "Breskund"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i11",
+      "names": [
+       "Hyd-Mech blade"
+      ],
+      "cls": "Saw blade",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i12",
+      "names": [
+       "Glioxiomb Instruments"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i13",
+      "names": [
+       "Alexander"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "ALEXR"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i14",
+      "names": [
+       "Exatron"
+      ],
+      "cls": "company",
+      "notes": 13,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "EXATRON"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i15",
+      "names": [
+       "3260356"
+      ],
+      "cls": "commitment",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260356"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i16",
+      "names": [
+       "the inspect-",
+       "INSPECT-2",
+       "the inspection step"
+      ],
+      "cls": "Machine",
+      "notes": 4,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "INSPECT-2"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i17",
+      "names": [
+       "EPP-D98-1-A"
+      ],
+      "cls": "Part",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Material",
+        "key": "EPP-D98-1-A"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i18",
+      "names": [
+       "EPP-D98-2-B",
+       "COPPERHEAD SOCKET FLOATER",
+       "the floater",
+       "Exatron floaters"
+      ],
+      "cls": "Part",
+      "notes": 5,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Material",
+        "key": "EPP-D98-2-B"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i19",
+      "names": [
+       "Darrin S."
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i20",
+      "names": [
+       "Lucas"
+      ],
+      "cls": "Person",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "LUCASP"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i21",
+      "names": [
+       "Aetrium"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "AETRIUM"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i22",
+      "names": [
+       "Karl"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "KARLM"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i23",
+      "names": [
+       "the break room fridge"
+      ],
+      "cls": "Appliance",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i24",
+      "names": [
+       "the holiday party"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i25",
+      "names": [
+       "John F."
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "FRAJ"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i26",
+      "names": [
+       "the assembly fixtures"
+      ],
+      "cls": "resource",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i27",
+      "names": [
+       "3260372"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260372"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i28",
+      "names": [
+       "BSE"
+      ],
+      "cls": "company",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "BSE"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i29",
+      "names": [
+       "Cohu"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "COHU-CA"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i30",
+      "names": [
+       "overtime Saturday",
+       "Saturday overtime"
+      ],
+      "cls": "Work shift",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i31",
+      "names": [
+       "Toro"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "TORO"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i32",
+      "names": [
+       "PO 4471"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "4471"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i33",
+      "names": [
+       "Montana"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "MONTANA"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i34",
+      "names": [
+       "HILL"
+      ],
+      "cls": "company",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Vendor",
+        "key": "HILL"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i35",
+      "names": [
+       "the gage pins",
+       "the new HILL set"
+      ],
+      "cls": "Gage pin",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i36",
+      "names": [
+       "3260357",
+       "job 3260357"
+      ],
+      "cls": "commitment",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260357"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i37",
+      "names": [
+       "FINAL INSP"
+      ],
+      "cls": "Machine",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "FINAL INSP"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i38",
+      "names": [
+       "the old pin gauge set"
+      ],
+      "cls": "Gage pin",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Equipment",
+        "key": "GAGE-PIN-OLD"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i39",
+      "names": [
+       "Thanksgiving closure"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i40",
+      "names": [
+       "CNC 1"
+      ],
+      "cls": "Machine",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "CNC 1"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i41",
+      "names": [
+       "coolant topped up and rechecked at 7"
+      ],
+      "cls": "action",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i42",
+      "names": [
+       "the Toyota forklift",
+       "the forklift"
+      ],
+      "cls": "resource",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Equipment",
+        "key": "FL-TOYOTA"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i43",
+      "names": [
+       "the beeper"
+      ],
+      "cls": "resource",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i44",
+      "names": [
+       "forklift near miss"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i45",
+      "names": [
+       "beeper tagged out"
+      ],
+      "cls": "action",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i46",
+      "names": [
+       "Diep",
+       "Diep's doctor note"
+      ],
+      "cls": "Person",
+      "notes": 5,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "NGUD"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i47",
+      "names": [
+       "CNC 2"
+      ],
+      "cls": "Machine",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "CNC 2"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i48",
+      "names": [
+       "Marisol Vega"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "VEGM"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i49",
+      "names": [
+       "Brian"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "LOWB"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i50",
+      "names": [
+       "the 4140 bar"
+      ],
+      "cls": "Raw material",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Material",
+        "key": "4140-BAR-1.25"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i51",
+      "names": [
+       "second shift hiring"
+      ],
+      "cls": "action",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i52",
+      "names": [
+       "C1"
+      ],
+      "cls": "Storage rack",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i53",
+      "names": [
+       "the Brightline titanium bar",
+       "the titanium"
+      ],
+      "cls": "Raw material",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Material",
+        "key": "TI-BAR-1"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i54",
+      "names": [
+       "C2"
+      ],
+      "cls": "Storage rack",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i55",
+      "names": [
+       "Rack C"
+      ],
+      "cls": "Storage rack",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i56",
+      "names": [
+       "Tomas Reyes",
+       "Tomas",
+       "his 90-day review",
+       "\"light duty tomas\""
+      ],
+      "cls": "Person",
+      "notes": 4,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "REYT"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i57",
+      "names": [
+       "the new coolant"
+      ],
+      "cls": "Raw material",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i58",
+      "names": [
+       "the Exatron burr problem"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i59",
+      "names": [
+       "3260410"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260410"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i60",
+      "names": [
+       "Brightline"
+      ],
+      "cls": "company",
+      "notes": 3,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "BRIGHTLINE"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i61",
+      "names": [
+       "brightline price hold"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i63",
+      "names": [
+       "first floaters shipped"
+      ],
+      "cls": "action",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i64",
+      "names": [
+       "payroll switches to biweekly from January"
+      ],
+      "cls": "decision",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i65",
+      "names": [
+       "job 3260455"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260455"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i66",
+      "names": [
+       "Andre",
+       "Andre from Staffmark"
+      ],
+      "cls": "Person",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i67",
+      "names": [
+       "Staffmark"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Vendor",
+        "key": "STAFFMRK"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i68",
+      "names": [
+       "Master Fluid"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Vendor",
+        "key": "MASTERFL"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i69",
+      "names": [
+       "Blaser"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Vendor",
+        "key": "BLASER"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i70",
+      "names": [
+       "Hangsterfer's"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Vendor",
+        "key": "HANGSTER"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i71",
+      "names": [
+       "strained his back"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i72",
+      "names": [
+       "the deburr bench"
+      ],
+      "cls": "Machine",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "DEBURR"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i73",
+      "names": [
+       "the saw",
+       "the Hyd-Mech"
+      ],
+      "cls": "Machine",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "SAW"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i74",
+      "names": [
+       "exatron price increase"
+      ],
+      "cls": "decision",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i75",
+      "names": [
+       "Kayla"
+      ],
+      "cls": "Person",
+      "notes": 3,
+      "found": [],
+      "not_found": [
+       "people",
+       "people"
+      ]
+     },
+     {
+      "id": "i76",
+      "names": [
+       "her forklift certification"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i77",
+      "names": [
+       "Kayla's temp assignment"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i79",
+      "names": [
+       "layoff plan"
+      ],
+      "cls": "decision",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i80",
+      "names": [
+       "Corvane Medical"
+      ],
+      "cls": "company",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "trade",
+       "trade"
+      ]
+     },
+     {
+      "id": "i81",
+      "names": [
+       "the time clock"
+      ],
+      "cls": "resource",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i82",
+      "names": [
+       "the holiday schedule"
+      ],
+      "cls": "resource",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i83",
+      "names": [
+       "the break room coffee maker"
+      ],
+      "cls": "Appliance",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i84",
+      "names": [
+       "the permanent job"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i85",
+      "names": [
+       "the new mats"
+      ],
+      "cls": "resource",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i86",
+      "names": [
+       "no lifting over 20 pounds for two weeks"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     }
+    ]
+   },
+   "prompt_chars": 5633,
+   "calls": 1,
+   "asked_again": 0,
+   "failed_calls": 0,
+   "providers": {
+    "Wafer": 1
+   },
+   "tokens": {
+    "in": 2362,
+    "out": 22993
+   },
+   "cost": 0.005672,
+   "ms": 124280
+  },
+  {
+   "graph": "roots-2",
+   "arm": "signals",
+   "rep": 2,
+   "id": "roots-2, signals, repeat 2",
+   "cut": null,
+   "answered": true,
+   "operations": [
+    {
+     "op": "split",
+     "class": "commitment",
+     "into": [
+      {
+       "name": "job",
+       "description": "A production job the shop runs, identified by a job number.",
+       "instances": [
+        "i13",
+        "i28",
+        "i35",
+        "i54",
+        "i61"
+       ]
+      },
+      {
+       "name": "purchase order",
+       "description": "A customer purchase order committing the shop to deliver parts by a date.",
+       "instances": [
+        "i33",
+        "i60"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "merge",
+     "classes": [
+      "bearing job",
+      "job"
+     ],
+     "into": "job"
+    },
+    {
+     "op": "split",
+     "class": "event",
+     "into": [
+      {
+       "name": "incident",
+       "description": "An unplanned problem or safety event at the shop, such as a near miss, a machine problem or an injury.",
+       "instances": [
+        "i41",
+        "i46",
+        "i53",
+        "i58",
+        "i68"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "split",
+     "class": "machine",
+     "into": [
+      {
+       "name": "work station",
+       "description": "A production work center that is a bench or an inspection step rather than a machine.",
+       "instances": [
+        "i14",
+        "i69"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "merge",
+     "classes": [
+      "saw blade",
+      "gauge set",
+      "vehicle"
+     ],
+     "under_new": {
+      "name": "equipment",
+      "description": "Shop equipment tracked in the equipment list, such as saw blades, measuring tools and vehicles."
+     }
+    },
+    {
+     "op": "move",
+     "instances": [
+      "i26"
+     ],
+     "to": "equipment"
+    },
+    {
+     "op": "merge",
+     "classes": [
+      "part",
+      "bar stock"
+     ],
+     "under_new": {
+      "name": "material",
+      "description": "Stock and parts the shop buys and works on, tracked in the material list."
+     }
+    }
+   ],
+   "why": "Commitment mixed jobs and purchase orders from different tables, so it is split, and bearing job folds into job. Event held unplanned incidents alongside social and calendar happenings, so incidents get their own class. Machine held the inspection step and deburr bench, which are stations not machines; the equipment-table classes (saw blade, gauge set, vehicle) are one kind cut into slivers and merge, and part and bar stock are both material-table rows and merge likewise.",
+   "applied": [
+    {
+     "kind": "split",
+     "op": {
+      "op": "split",
+      "class": "commitment",
+      "into": [
+       {
+        "name": "job",
+        "description": "A production job the shop runs, identified by a job number.",
+        "instances": [
+         "i13",
+         "i28",
+         "i35",
+         "i54",
+         "i61"
+        ]
+       },
+       {
+        "name": "purchase order",
+        "description": "A customer purchase order committing the shop to deliver parts by a date.",
+        "instances": [
+         "i33",
+         "i60"
+        ]
+       }
+      ]
+     },
+     "applied": true,
+     "why": null,
+     "moved": 7
+    },
+    {
+     "kind": "merge into one of them",
+     "op": {
+      "op": "merge",
+      "classes": [
+       "bearing job",
+       "job"
+      ],
+      "into": "job"
+     },
+     "applied": true,
+     "why": null,
+     "moved": 1
+    },
+    {
+     "kind": "split",
+     "op": {
+      "op": "split",
+      "class": "event",
+      "into": [
+       {
+        "name": "incident",
+        "description": "An unplanned problem or safety event at the shop, such as a near miss, a machine problem or an injury.",
+        "instances": [
+         "i41",
+         "i46",
+         "i53",
+         "i58",
+         "i68"
+        ]
+       }
+      ]
+     },
+     "applied": true,
+     "why": null,
+     "moved": 5
+    },
+    {
+     "kind": "split",
+     "op": {
+      "op": "split",
+      "class": "machine",
+      "into": [
+       {
+        "name": "work station",
+        "description": "A production work center that is a bench or an inspection step rather than a machine.",
+        "instances": [
+         "i14",
+         "i69"
+        ]
+       }
+      ]
+     },
+     "applied": true,
+     "why": null,
+     "moved": 2
+    },
+    {
+     "kind": "merge under a new parent",
+     "op": {
+      "op": "merge",
+      "classes": [
+       "saw blade",
+       "gauge set",
+       "vehicle"
+      ],
+      "under_new": {
+       "name": "equipment",
+       "description": "Shop equipment tracked in the equipment list, such as saw blades, measuring tools and vehicles."
+      }
+     },
+     "applied": true,
+     "why": null,
+     "moved": 0
+    },
+    {
+     "kind": "move",
+     "op": {
+      "op": "move",
+      "instances": [
+       "i26"
+      ],
+      "to": "equipment"
+     },
+     "applied": true,
+     "why": null,
+     "moved": 1
+    },
+    {
+     "kind": "merge under a new parent",
+     "op": {
+      "op": "merge",
+      "classes": [
+       "part",
+       "bar stock"
+      ],
+      "under_new": {
+       "name": "material",
+       "description": "Stock and parts the shop buys and works on, tracked in the material list."
+      }
+     },
+     "applied": true,
+     "why": null,
+     "moved": 0
+    }
+   ],
+   "before": {
+    "classes": [
+     {
+      "name": "agent",
+      "parents": [],
+      "description": "A person, an organization or an AI agent."
+     },
+     {
+      "name": "commitment",
+      "parents": [],
+      "description": "An obligation one agent has to another to do or deliver something by some time: an order, a promise, a task, a need someone must meet."
+     },
+     {
+      "name": "event",
+      "parents": [],
+      "description": "Something that happened at a time."
+     },
+     {
+      "name": "resource",
+      "parents": [],
+      "description": "Anything of value the organization controls: a machine, a vehicle, a building, material, software."
+     },
+     {
+      "name": "decision",
+      "parents": [
+       "event"
+      ],
+      "description": "A decision someone made."
+     },
+     {
+      "name": "action",
+      "parents": [
+       "event"
+      ],
+      "description": "Something someone did."
+     },
+     {
+      "name": "person",
+      "parents": [
+       "agent"
+      ],
+      "description": "An individual person, as distinct from a company or other organization."
+     },
+     {
+      "name": "machine",
+      "parents": [
+       "resource"
+      ],
+      "description": "A piece of production equipment, such as a CNC machine."
+     },
+     {
+      "name": "saw blade",
+      "parents": [
+       "resource"
+      ],
+      "description": "A saw blade for the shop's saw, sent out for resharpening."
+     },
+     {
+      "name": "company",
+      "parents": [
+       "agent"
+      ],
+      "description": "A company the shop does business with."
+     },
+     {
+      "name": "part",
+      "parents": [
+       "resource"
+      ],
+      "description": "Parts and materials the shop makes or works on, identified by part number."
+     },
+     {
+      "name": "bearing job",
+      "parents": [
+       "commitment"
+      ],
+      "description": "A job the shop runs on bearings."
+     },
+     {
+      "name": "appliance",
+      "parents": [
+       "resource"
+      ],
+      "description": "Household-style appliances the shop keeps, such as a break room fridge."
+     },
+     {
+      "name": "gauge set",
+      "parents": [
+       "resource"
+      ],
+      "description": "A set of pin gauges, a precision measuring tool kept for inspection work."
+     },
+     {
+      "name": "vehicle",
+      "parents": [
+       "resource"
+      ],
+      "description": "A vehicle the shop controls, such as a forklift or truck; not production equipment."
+     },
+     {
+      "name": "rack",
+      "parents": [
+       "resource"
+      ],
+      "description": "Racks the shop stores stock and parts on, labeled by what they hold."
+     },
+     {
+      "name": "bar stock",
+      "parents": [
+       "resource"
+      ],
+      "description": "Raw stock material the shop cuts for jobs, identified by supplier and material rather than a part number."
+     },
+     {
+      "name": "coolant",
+      "parents": [
+       "resource"
+      ],
+      "description": "Cutting coolant mixed into a machine's sump, dosed by percent concentration."
+     },
+     {
+      "name": "department",
+      "parents": [
+       "agent"
+      ],
+      "description": "A named functional unit of a company, such as payroll or human resources."
+     },
+     {
+      "name": "mat",
+      "parents": [
+       "resource"
+      ],
+      "description": "A mat laid on the floor at a machine or workstation, such as an anti-fatigue mat."
+     }
+    ],
+    "instances": [
+     {
+      "id": "i1",
+      "names": [
+       "Vrothaerk Machining",
+       "the shop"
+      ],
+      "cls": "company",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i2",
+      "names": [
+       "year-end bonus pool",
+       "Trirniox"
+      ],
+      "cls": "resource",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i3",
+      "names": [
+       "Kvouskirk Metals"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i4",
+      "names": [
+       "Traernax Lindqvist"
+      ],
+      "cls": "person",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i5",
+      "names": [
+       "CNC 3"
+      ],
+      "cls": "machine",
+      "notes": 4,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "CNC 3"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i6",
+      "names": [
+       "Grazzalt"
+      ],
+      "cls": "person",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i7",
+      "names": [
+       "CNC 5"
+      ],
+      "cls": "machine",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "CNC 5"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i8",
+      "names": [
+       "Hyd-Mech blade"
+      ],
+      "cls": "saw blade",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Equipment",
+        "key": "SAW-BLADE"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i9",
+      "names": [
+       "Breskund"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i10",
+      "names": [
+       "Hyd-Mech",
+       "the saw",
+       "the Hyd-Mech"
+      ],
+      "cls": "machine",
+      "notes": 3,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "SAW"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i11",
+      "names": [
+       "Glioxiomb Instruments"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i12",
+      "names": [
+       "Exatron"
+      ],
+      "cls": "company",
+      "notes": 13,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "EXATRON"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i13",
+      "names": [
+       "3260356"
+      ],
+      "cls": "commitment",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260356"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i14",
+      "names": [
+       "inspect",
+       "the inspection step",
+       "FINAL INSP",
+       "INSPECT-2"
+      ],
+      "cls": "machine",
+      "notes": 5,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "INSPECT-2"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i15",
+      "names": [
+       "Alexander"
+      ],
+      "cls": "person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "ALEXR"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i16",
+      "names": [
+       "EPP-D98-1-A",
+       "COPPERHEAD SOCKET FLOATER"
+      ],
+      "cls": "part",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Material",
+        "key": "EPP-D98-1-A"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i17",
+      "names": [
+       "EPP-D98-2-B",
+       "COPPERHEAD SOCKET FLOATER",
+       "the floater",
+       "Exatron floaters",
+       "Exatron's floater"
+      ],
+      "cls": "part",
+      "notes": 5,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Material",
+        "key": "EPP-D98-2-B"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i18",
+      "names": [
+       "Darrin S."
+      ],
+      "cls": "person",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i19",
+      "names": [
+       "Lucas"
+      ],
+      "cls": "person",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "LUCASP"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i20",
+      "names": [
+       "Aetrium"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "AETRIUM"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i21",
+      "names": [
+       "Karl"
+      ],
+      "cls": "person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "KARLM"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i22",
+      "names": [
+       "bearing job"
+      ],
+      "cls": "bearing job",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i23",
+      "names": [
+       "break room fridge"
+      ],
+      "cls": "appliance",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i24",
+      "names": [
+       "holiday party"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i25",
+      "names": [
+       "John F."
+      ],
+      "cls": "person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "FRAJ"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i26",
+      "names": [
+       "assembly fixtures"
+      ],
+      "cls": "resource",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i27",
+      "names": [
+       "BSE"
+      ],
+      "cls": "company",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Sales_Order",
+        "key": "51019"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i28",
+      "names": [
+       "3260372"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260372"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i29",
+      "names": [
+       "Cohu"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "COHU-CA"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i30",
+      "names": [
+       "John Henry Foster"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Vendor",
+        "key": "JOHNH"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i31",
+      "names": [
+       "ux-z03"
+      ],
+      "cls": "machine",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i32",
+      "names": [
+       "Toro"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "TORO"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i33",
+      "names": [
+       "PO 4471"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Sales_Order",
+        "key": "51007"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i34",
+      "names": [
+       "HILL"
+      ],
+      "cls": "company",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Vendor",
+        "key": "HILL"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i35",
+      "names": [
+       "3260357",
+       "the repeat order"
+      ],
+      "cls": "commitment",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260357"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i36",
+      "names": [
+       "old pin gauge set"
+      ],
+      "cls": "gauge set",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Equipment",
+        "key": "GAGE-PIN-OLD"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i37",
+      "names": [
+       "HILL set"
+      ],
+      "cls": "gauge set",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i38",
+      "names": [
+       "thanksgiving closure"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i39",
+      "names": [
+       "CNC 1"
+      ],
+      "cls": "machine",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "CNC 1"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i40",
+      "names": [
+       "Toyota forklift",
+       "the forklift"
+      ],
+      "cls": "vehicle",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Equipment",
+        "key": "FL-TOYOTA"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i41",
+      "names": [
+       "forklift near miss"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i42",
+      "names": [
+       "Diep"
+      ],
+      "cls": "person",
+      "notes": 6,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "NGUD"
+       }
+      ],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i43",
+      "names": [
+       "CNC 2"
+      ],
+      "cls": "machine",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "CNC 2"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i44",
+      "names": [
+       "Marisol Vega"
+      ],
+      "cls": "person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "VEGM"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i45",
+      "names": [
+       "Brian"
+      ],
+      "cls": "person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "LOWB"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i46",
+      "names": [
+       "CNC 2 warm-up problem"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Maintenance",
+        "key": "1"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i47",
+      "names": [
+       "C1"
+      ],
+      "cls": "rack",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i48",
+      "names": [
+       "Brightline titanium bar"
+      ],
+      "cls": "bar stock",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Material",
+        "key": "TI-BAR-1"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i49",
+      "names": [
+       "Brightline"
+      ],
+      "cls": "company",
+      "notes": 4,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "BRIGHTLINE"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i50",
+      "names": [
+       "C2"
+      ],
+      "cls": "rack",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i51",
+      "names": [
+       "Tomas Reyes",
+       "Tomas"
+      ],
+      "cls": "person",
+      "notes": 4,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "REYT"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i52",
+      "names": [
+       "the new coolant"
+      ],
+      "cls": "coolant",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i53",
+      "names": [
+       "Exatron burr problem"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i54",
+      "names": [
+       "3260410"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260410"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i55",
+      "names": [
+       "brightline price hold"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i56",
+      "names": [
+       "Saturday overtime hours"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i57",
+      "names": [
+       "payroll"
+      ],
+      "cls": "department",
+      "notes": 2,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i58",
+      "names": [
+       "forklift tire leak"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Maintenance",
+        "key": "6"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i59",
+      "names": [
+       "90-day review"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i60",
+      "names": [
+       "Brightline's PO"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Sales_Order",
+        "key": "51036"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i61",
+      "names": [
+       "3260455"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260455"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i62",
+      "names": [
+       "Brightline blanks"
+      ],
+      "cls": "part",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Material",
+        "key": "BL-BLANK-100"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i63",
+      "names": [
+       "Andre"
+      ],
+      "cls": "person",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i64",
+      "names": [
+       "Staffmark"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i65",
+      "names": [
+       "Master Fluid"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i66",
+      "names": [
+       "Blaser"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i67",
+      "names": [
+       "Hangsterfer's"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i68",
+      "names": [
+       "tomas injury"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i69",
+      "names": [
+       "the deburr bench"
+      ],
+      "cls": "machine",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "DEBURR"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i70",
+      "names": [
+       "exatron price increase"
+      ],
+      "cls": "decision",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i71",
+      "names": [
+       "Kayla"
+      ],
+      "cls": "person",
+      "notes": 3,
+      "found": [],
+      "not_found": [
+       "people",
+       "people",
+       "people"
+      ]
+     },
+     {
+      "id": "i72",
+      "names": [
+       "Corvane Medical"
+      ],
+      "cls": "company",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i73",
+      "names": [
+       "the holiday schedule"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i74",
+      "names": [
+       "break room coffee maker"
+      ],
+      "cls": "appliance",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i75",
+      "names": [
+       "the permanent job"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i76",
+      "names": [
+       "the new mats"
+      ],
+      "cls": "mat",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i77",
+      "names": [
+       "no lifting over 20 pounds for two weeks"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     }
+    ]
+   },
+   "after": {
+    "classes": [
+     {
+      "name": "agent",
+      "parents": [],
+      "description": "A person, an organization or an AI agent."
+     },
+     {
+      "name": "commitment",
+      "parents": [],
+      "description": "An obligation one agent has to another to do or deliver something by some time: an order, a promise, a task, a need someone must meet."
+     },
+     {
+      "name": "event",
+      "parents": [],
+      "description": "Something that happened at a time."
+     },
+     {
+      "name": "resource",
+      "parents": [],
+      "description": "Anything of value the organization controls: a machine, a vehicle, a building, material, software."
+     },
+     {
+      "name": "decision",
+      "parents": [
+       "event"
+      ],
+      "description": "A decision someone made."
+     },
+     {
+      "name": "action",
+      "parents": [
+       "event"
+      ],
+      "description": "Something someone did."
+     },
+     {
+      "name": "person",
+      "parents": [
+       "agent"
+      ],
+      "description": "An individual person, as distinct from a company or other organization."
+     },
+     {
+      "name": "machine",
+      "parents": [
+       "resource"
+      ],
+      "description": "A piece of production equipment, such as a CNC machine."
+     },
+     {
+      "name": "saw blade",
+      "parents": [
+       "equipment"
+      ],
+      "description": "A saw blade for the shop's saw, sent out for resharpening."
+     },
+     {
+      "name": "company",
+      "parents": [
+       "agent"
+      ],
+      "description": "A company the shop does business with."
+     },
+     {
+      "name": "part",
+      "parents": [
+       "material"
+      ],
+      "description": "Parts and materials the shop makes or works on, identified by part number."
+     },
+     {
+      "name": "appliance",
+      "parents": [
+       "resource"
+      ],
+      "description": "Household-style appliances the shop keeps, such as a break room fridge."
+     },
+     {
+      "name": "gauge set",
+      "parents": [
+       "equipment"
+      ],
+      "description": "A set of pin gauges, a precision measuring tool kept for inspection work."
+     },
+     {
+      "name": "vehicle",
+      "parents": [
+       "equipment"
+      ],
+      "description": "A vehicle the shop controls, such as a forklift or truck; not production equipment."
+     },
+     {
+      "name": "rack",
+      "parents": [
+       "resource"
+      ],
+      "description": "Racks the shop stores stock and parts on, labeled by what they hold."
+     },
+     {
+      "name": "bar stock",
+      "parents": [
+       "material"
+      ],
+      "description": "Raw stock material the shop cuts for jobs, identified by supplier and material rather than a part number."
+     },
+     {
+      "name": "coolant",
+      "parents": [
+       "resource"
+      ],
+      "description": "Cutting coolant mixed into a machine's sump, dosed by percent concentration."
+     },
+     {
+      "name": "department",
+      "parents": [
+       "agent"
+      ],
+      "description": "A named functional unit of a company, such as payroll or human resources."
+     },
+     {
+      "name": "mat",
+      "parents": [
+       "resource"
+      ],
+      "description": "A mat laid on the floor at a machine or workstation, such as an anti-fatigue mat."
+     },
+     {
+      "name": "job",
+      "parents": [
+       "commitment"
+      ],
+      "description": "A production job the shop runs, identified by a job number.",
+      "by_review": true
+     },
+     {
+      "name": "purchase order",
+      "parents": [
+       "commitment"
+      ],
+      "description": "A customer purchase order committing the shop to deliver parts by a date.",
+      "by_review": true
+     },
+     {
+      "name": "incident",
+      "parents": [
+       "event"
+      ],
+      "description": "An unplanned problem or safety event at the shop, such as a near miss, a machine problem or an injury.",
+      "by_review": true
+     },
+     {
+      "name": "work station",
+      "parents": [
+       "machine"
+      ],
+      "description": "A production work center that is a bench or an inspection step rather than a machine.",
+      "by_review": true
+     },
+     {
+      "name": "equipment",
+      "parents": [
+       "resource"
+      ],
+      "description": "Shop equipment tracked in the equipment list, such as saw blades, measuring tools and vehicles.",
+      "by_review": true
+     },
+     {
+      "name": "material",
+      "parents": [
+       "resource"
+      ],
+      "description": "Stock and parts the shop buys and works on, tracked in the material list.",
+      "by_review": true
+     }
+    ],
+    "instances": [
+     {
+      "id": "i1",
+      "names": [
+       "Vrothaerk Machining",
+       "the shop"
+      ],
+      "cls": "company",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i2",
+      "names": [
+       "year-end bonus pool",
+       "Trirniox"
+      ],
+      "cls": "resource",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i3",
+      "names": [
+       "Kvouskirk Metals"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i4",
+      "names": [
+       "Traernax Lindqvist"
+      ],
+      "cls": "person",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i5",
+      "names": [
+       "CNC 3"
+      ],
+      "cls": "machine",
+      "notes": 4,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "CNC 3"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i6",
+      "names": [
+       "Grazzalt"
+      ],
+      "cls": "person",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i7",
+      "names": [
+       "CNC 5"
+      ],
+      "cls": "machine",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "CNC 5"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i8",
+      "names": [
+       "Hyd-Mech blade"
+      ],
+      "cls": "saw blade",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Equipment",
+        "key": "SAW-BLADE"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i9",
+      "names": [
+       "Breskund"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i10",
+      "names": [
+       "Hyd-Mech",
+       "the saw",
+       "the Hyd-Mech"
+      ],
+      "cls": "machine",
+      "notes": 3,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "SAW"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i11",
+      "names": [
+       "Glioxiomb Instruments"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i12",
+      "names": [
+       "Exatron"
+      ],
+      "cls": "company",
+      "notes": 13,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "EXATRON"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i13",
+      "names": [
+       "3260356"
+      ],
+      "cls": "job",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260356"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i14",
+      "names": [
+       "inspect",
+       "the inspection step",
+       "FINAL INSP",
+       "INSPECT-2"
+      ],
+      "cls": "work station",
+      "notes": 5,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "INSPECT-2"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i15",
+      "names": [
+       "Alexander"
+      ],
+      "cls": "person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "ALEXR"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i16",
+      "names": [
+       "EPP-D98-1-A",
+       "COPPERHEAD SOCKET FLOATER"
+      ],
+      "cls": "part",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Material",
+        "key": "EPP-D98-1-A"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i17",
+      "names": [
+       "EPP-D98-2-B",
+       "COPPERHEAD SOCKET FLOATER",
+       "the floater",
+       "Exatron floaters",
+       "Exatron's floater"
+      ],
+      "cls": "part",
+      "notes": 5,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Material",
+        "key": "EPP-D98-2-B"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i18",
+      "names": [
+       "Darrin S."
+      ],
+      "cls": "person",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i19",
+      "names": [
+       "Lucas"
+      ],
+      "cls": "person",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "LUCASP"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i20",
+      "names": [
+       "Aetrium"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "AETRIUM"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i21",
+      "names": [
+       "Karl"
+      ],
+      "cls": "person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "KARLM"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i22",
+      "names": [
+       "bearing job"
+      ],
+      "cls": "job",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i23",
+      "names": [
+       "break room fridge"
+      ],
+      "cls": "appliance",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i24",
+      "names": [
+       "holiday party"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i25",
+      "names": [
+       "John F."
+      ],
+      "cls": "person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "FRAJ"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i26",
+      "names": [
+       "assembly fixtures"
+      ],
+      "cls": "equipment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i27",
+      "names": [
+       "BSE"
+      ],
+      "cls": "company",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Sales_Order",
+        "key": "51019"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i28",
+      "names": [
+       "3260372"
+      ],
+      "cls": "job",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260372"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i29",
+      "names": [
+       "Cohu"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "COHU-CA"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i30",
+      "names": [
+       "John Henry Foster"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Vendor",
+        "key": "JOHNH"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i31",
+      "names": [
+       "ux-z03"
+      ],
+      "cls": "machine",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i32",
+      "names": [
+       "Toro"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "TORO"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i33",
+      "names": [
+       "PO 4471"
+      ],
+      "cls": "purchase order",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Sales_Order",
+        "key": "51007"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i34",
+      "names": [
+       "HILL"
+      ],
+      "cls": "company",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Vendor",
+        "key": "HILL"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i35",
+      "names": [
+       "3260357",
+       "the repeat order"
+      ],
+      "cls": "job",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260357"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i36",
+      "names": [
+       "old pin gauge set"
+      ],
+      "cls": "gauge set",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Equipment",
+        "key": "GAGE-PIN-OLD"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i37",
+      "names": [
+       "HILL set"
+      ],
+      "cls": "gauge set",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i38",
+      "names": [
+       "thanksgiving closure"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i39",
+      "names": [
+       "CNC 1"
+      ],
+      "cls": "machine",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "CNC 1"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i40",
+      "names": [
+       "Toyota forklift",
+       "the forklift"
+      ],
+      "cls": "vehicle",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Equipment",
+        "key": "FL-TOYOTA"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i41",
+      "names": [
+       "forklift near miss"
+      ],
+      "cls": "incident",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i42",
+      "names": [
+       "Diep"
+      ],
+      "cls": "person",
+      "notes": 6,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "NGUD"
+       }
+      ],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i43",
+      "names": [
+       "CNC 2"
+      ],
+      "cls": "machine",
+      "notes": 2,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "CNC 2"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i44",
+      "names": [
+       "Marisol Vega"
+      ],
+      "cls": "person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "VEGM"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i45",
+      "names": [
+       "Brian"
+      ],
+      "cls": "person",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "LOWB"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i46",
+      "names": [
+       "CNC 2 warm-up problem"
+      ],
+      "cls": "incident",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Maintenance",
+        "key": "1"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i47",
+      "names": [
+       "C1"
+      ],
+      "cls": "rack",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i48",
+      "names": [
+       "Brightline titanium bar"
+      ],
+      "cls": "bar stock",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Material",
+        "key": "TI-BAR-1"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i49",
+      "names": [
+       "Brightline"
+      ],
+      "cls": "company",
+      "notes": 4,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Customer",
+        "key": "BRIGHTLINE"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i50",
+      "names": [
+       "C2"
+      ],
+      "cls": "rack",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i51",
+      "names": [
+       "Tomas Reyes",
+       "Tomas"
+      ],
+      "cls": "person",
+      "notes": 4,
+      "found": [
+       {
+        "oracle": "people",
+        "table": "dbo_Employee",
+        "key": "REYT"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i52",
+      "names": [
+       "the new coolant"
+      ],
+      "cls": "coolant",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i53",
+      "names": [
+       "Exatron burr problem"
+      ],
+      "cls": "incident",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i54",
+      "names": [
+       "3260410"
+      ],
+      "cls": "job",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260410"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i55",
+      "names": [
+       "brightline price hold"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i56",
+      "names": [
+       "Saturday overtime hours"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i57",
+      "names": [
+       "payroll"
+      ],
+      "cls": "department",
+      "notes": 2,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i58",
+      "names": [
+       "forklift tire leak"
+      ],
+      "cls": "incident",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Maintenance",
+        "key": "6"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i59",
+      "names": [
+       "90-day review"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i60",
+      "names": [
+       "Brightline's PO"
+      ],
+      "cls": "purchase order",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "trade",
+        "table": "dbo_Sales_Order",
+        "key": "51036"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i61",
+      "names": [
+       "3260455"
+      ],
+      "cls": "job",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Job",
+        "key": "3260455"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i62",
+      "names": [
+       "Brightline blanks"
+      ],
+      "cls": "part",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Material",
+        "key": "BL-BLANK-100"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i63",
+      "names": [
+       "Andre"
+      ],
+      "cls": "person",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "people"
+      ]
+     },
+     {
+      "id": "i64",
+      "names": [
+       "Staffmark"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i65",
+      "names": [
+       "Master Fluid"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i66",
+      "names": [
+       "Blaser"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i67",
+      "names": [
+       "Hangsterfer's"
+      ],
+      "cls": "company",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i68",
+      "names": [
+       "tomas injury"
+      ],
+      "cls": "incident",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i69",
+      "names": [
+       "the deburr bench"
+      ],
+      "cls": "work station",
+      "notes": 1,
+      "found": [
+       {
+        "oracle": "production",
+        "table": "dbo_Work_Center",
+        "key": "DEBURR"
+       }
+      ],
+      "not_found": []
+     },
+     {
+      "id": "i70",
+      "names": [
+       "exatron price increase"
+      ],
+      "cls": "decision",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i71",
+      "names": [
+       "Kayla"
+      ],
+      "cls": "person",
+      "notes": 3,
+      "found": [],
+      "not_found": [
+       "people",
+       "people",
+       "people"
+      ]
+     },
+     {
+      "id": "i72",
+      "names": [
+       "Corvane Medical"
+      ],
+      "cls": "company",
+      "notes": 2,
+      "found": [],
+      "not_found": [
+       "trade"
+      ]
+     },
+     {
+      "id": "i73",
+      "names": [
+       "the holiday schedule"
+      ],
+      "cls": "event",
+      "notes": 1,
+      "found": [],
+      "not_found": []
+     },
+     {
+      "id": "i74",
+      "names": [
+       "break room coffee maker"
+      ],
+      "cls": "appliance",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i75",
+      "names": [
+       "the permanent job"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i76",
+      "names": [
+       "the new mats"
+      ],
+      "cls": "mat",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     },
+     {
+      "id": "i77",
+      "names": [
+       "no lifting over 20 pounds for two weeks"
+      ],
+      "cls": "commitment",
+      "notes": 1,
+      "found": [],
+      "not_found": [
+       "production"
+      ]
+     }
+    ]
+   },
+   "prompt_chars": 7837,
+   "calls": 1,
+   "asked_again": 0,
+   "failed_calls": 0,
+   "providers": {
+    "Cohere": 1
+   },
+   "tokens": {
+    "in": 2904,
+    "out": 6414
+   },
+   "cost": 0.001346,
+   "ms": 27182
+  }
+ ]
+}

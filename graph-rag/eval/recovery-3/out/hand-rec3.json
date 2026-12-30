@@ -1,0 +1,509 @@
+{
+ "criterion": "read by hand after the passes: is the class a kind of thing the shop has or does (thing), or a kind of record of the software (record)? Read from the class name, its members-are line and its members.",
+ "cases": [
+  {
+   "run": "half-off-1",
+   "arm": "A",
+   "before_pile": null,
+   "rep": 2,
+   "name": "Machine",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "half-off-1",
+   "arm": "A",
+   "before_pile": null,
+   "rep": 3,
+   "name": "Machine",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "half-off-1",
+   "arm": "A",
+   "before_pile": null,
+   "rep": 3,
+   "name": "Tooling and supplies",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "half-off-1",
+   "arm": "B",
+   "before_pile": null,
+   "rep": 2,
+   "name": "Tooling and consumables",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "half-off-1",
+   "arm": "B",
+   "before_pile": null,
+   "rep": 1,
+   "name": "Tooling",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "half-off-1",
+   "arm": "A",
+   "before_pile": null,
+   "rep": 5,
+   "name": "Tooling and supplies",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "half-off-1",
+   "arm": "A",
+   "before_pile": null,
+   "rep": 4,
+   "name": "Work center",
+   "reading": "thing",
+   "note": "a kind of thing (stations work runs at); its name is the ERP table's name (dbo_Work_Center), the full outline calls them Stations"
+  },
+  {
+   "run": "half-off-1",
+   "arm": "A",
+   "before_pile": null,
+   "rep": 4,
+   "name": "Tooling and supplies",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "half-off-1",
+   "arm": "B",
+   "before_pile": null,
+   "rep": 4,
+   "name": "Machine",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "A",
+   "before_pile": null,
+   "rep": 3,
+   "name": "customer",
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop; it mirrors two tables (dbo_Customer, dbo_Vendor) but is a role the shop has, and the full outline names it"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "A",
+   "before_pile": null,
+   "rep": 3,
+   "name": "vendor",
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop; it mirrors two tables (dbo_Customer, dbo_Vendor) but is a role the shop has, and the full outline names it"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "A",
+   "before_pile": null,
+   "rep": 3,
+   "name": "temp worker",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "half-off-1",
+   "arm": "B",
+   "before_pile": null,
+   "rep": 3,
+   "name": "Work center",
+   "reading": "thing",
+   "note": "a kind of thing (stations work runs at); its name is the ERP table's name (dbo_Work_Center), the full outline calls them Stations"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "A",
+   "before_pile": null,
+   "rep": 2,
+   "name": "customer",
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop; it mirrors two tables (dbo_Customer, dbo_Vendor) but is a role the shop has, and the full outline names it"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "A",
+   "before_pile": null,
+   "rep": 2,
+   "name": "vendor",
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop; it mirrors two tables (dbo_Customer, dbo_Vendor) but is a role the shop has, and the full outline names it"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "A",
+   "before_pile": null,
+   "rep": 2,
+   "name": "temp worker",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "A",
+   "before_pile": null,
+   "rep": 2,
+   "name": "storage rack",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "B",
+   "before_pile": null,
+   "rep": 1,
+   "name": "customer",
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop; it mirrors two tables (dbo_Customer, dbo_Vendor) but is a role the shop has, and the full outline names it"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "B",
+   "before_pile": null,
+   "rep": 1,
+   "name": "vendor",
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop; it mirrors two tables (dbo_Customer, dbo_Vendor) but is a role the shop has, and the full outline names it"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "A",
+   "before_pile": null,
+   "rep": 5,
+   "name": "customer",
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop; it mirrors two tables (dbo_Customer, dbo_Vendor) but is a role the shop has, and the full outline names it"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "A",
+   "before_pile": null,
+   "rep": 5,
+   "name": "vendor",
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop; it mirrors two tables (dbo_Customer, dbo_Vendor) but is a role the shop has, and the full outline names it"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "A",
+   "before_pile": null,
+   "rep": 5,
+   "name": "temp worker",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "half-off-1",
+   "arm": "A",
+   "before_pile": null,
+   "rep": 1,
+   "name": "Tooling and consumables",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "B",
+   "before_pile": null,
+   "rep": 2,
+   "name": "temp worker",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "A",
+   "before_pile": null,
+   "rep": 4,
+   "name": "customer",
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop; it mirrors two tables (dbo_Customer, dbo_Vendor) but is a role the shop has, and the full outline names it"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "A",
+   "before_pile": null,
+   "rep": 4,
+   "name": "vendor",
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop; it mirrors two tables (dbo_Customer, dbo_Vendor) but is a role the shop has, and the full outline names it"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "A",
+   "before_pile": null,
+   "rep": 4,
+   "name": "equipment",
+   "reading": "thing",
+   "note": "a kind of thing; a mixed bag (forklifts, gage sets, racks, appliances) defined by what it is not"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "B",
+   "before_pile": null,
+   "rep": 4,
+   "name": "customer",
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop; it mirrors two tables (dbo_Customer, dbo_Vendor) but is a role the shop has, and the full outline names it"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "B",
+   "before_pile": null,
+   "rep": 4,
+   "name": "vendor",
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop; it mirrors two tables (dbo_Customer, dbo_Vendor) but is a role the shop has, and the full outline names it"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "B",
+   "before_pile": null,
+   "rep": 3,
+   "name": "customer",
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop; it mirrors two tables (dbo_Customer, dbo_Vendor) but is a role the shop has, and the full outline names it"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "B",
+   "before_pile": null,
+   "rep": 3,
+   "name": "vendor",
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop; it mirrors two tables (dbo_Customer, dbo_Vendor) but is a role the shop has, and the full outline names it"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "B",
+   "before_pile": null,
+   "rep": 3,
+   "name": "temp worker",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "B",
+   "before_pile": null,
+   "rep": 5,
+   "name": "customer",
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop; it mirrors two tables (dbo_Customer, dbo_Vendor) but is a role the shop has, and the full outline names it"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "B",
+   "before_pile": null,
+   "rep": 5,
+   "name": "vendor",
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop; it mirrors two tables (dbo_Customer, dbo_Vendor) but is a role the shop has, and the full outline names it"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "B",
+   "before_pile": null,
+   "rep": 5,
+   "name": "equipment",
+   "reading": "thing",
+   "note": "a kind of thing; a mixed bag (forklifts, gage sets, racks, appliances) defined by what it is not"
+  },
+  {
+   "run": "half-off-1",
+   "arm": "BEFORE",
+   "before_pile": "off",
+   "rep": 3,
+   "name": "Coolant vendor",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "half-off-1",
+   "arm": "BEFORE",
+   "before_pile": "on",
+   "rep": 1,
+   "name": "Machines and equipment",
+   "reading": "thing",
+   "note": "a kind of thing; a mixed bag (forklifts, gage sets, racks, appliances) defined by what it is not"
+  },
+  {
+   "run": "half-off-1",
+   "arm": "BEFORE",
+   "before_pile": "on",
+   "rep": 1,
+   "name": "Staffing decisions",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "half-off-1",
+   "arm": "BEFORE",
+   "before_pile": "on",
+   "rep": 1,
+   "name": "Tooling and supplies",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "half-off-1",
+   "arm": "BEFORE",
+   "before_pile": "off",
+   "rep": 2,
+   "name": "Staffing decisions",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "half-off-1",
+   "arm": "BEFORE",
+   "before_pile": "off",
+   "rep": 2,
+   "name": "Health and safety events",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "half-off-1",
+   "arm": "BEFORE",
+   "before_pile": "on",
+   "rep": 2,
+   "name": "Tooling and supplies",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "half-off-1",
+   "arm": "BEFORE",
+   "before_pile": "on",
+   "rep": 2,
+   "name": "Machines and workstations",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "half-off-1",
+   "arm": "BEFORE",
+   "before_pile": "on",
+   "rep": 3,
+   "name": "Machines and work centers",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "half-off-1",
+   "arm": "BEFORE",
+   "before_pile": "on",
+   "rep": 3,
+   "name": "Supplies and tooling",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "half-off-1",
+   "arm": "BEFORE",
+   "before_pile": "on",
+   "rep": 3,
+   "name": "Staffing decisions",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "half-off-1",
+   "arm": "BEFORE",
+   "before_pile": "on",
+   "rep": 3,
+   "name": "Safety events",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "BEFORE",
+   "before_pile": "off",
+   "rep": 1,
+   "name": "equipment",
+   "reading": "thing",
+   "note": "a kind of thing; a mixed bag (forklifts, gage sets, racks, appliances) defined by what it is not"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "BEFORE",
+   "before_pile": "on",
+   "rep": 2,
+   "name": "shop happening",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "BEFORE",
+   "before_pile": "on",
+   "rep": 2,
+   "name": "agreement",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "BEFORE",
+   "before_pile": "off",
+   "rep": 3,
+   "name": "customer",
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop; it mirrors two tables (dbo_Customer, dbo_Vendor) but is a role the shop has, and the full outline names it"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "BEFORE",
+   "before_pile": "off",
+   "rep": 3,
+   "name": "vendor",
+   "reading": "thing",
+   "note": "a kind of company by its relation to the shop; it mirrors two tables (dbo_Customer, dbo_Vendor) but is a role the shop has, and the full outline names it"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "BEFORE",
+   "before_pile": "off",
+   "rep": 3,
+   "name": "forklift",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "BEFORE",
+   "before_pile": "off",
+   "rep": 3,
+   "name": "storage rack",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "BEFORE",
+   "before_pile": "on",
+   "rep": 3,
+   "name": "occurrence",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  },
+  {
+   "run": "bare-off-1",
+   "arm": "BEFORE",
+   "before_pile": "on",
+   "rep": 3,
+   "name": "agreement",
+   "reading": "thing",
+   "note": "a kind of thing the shop has or does"
+  }
+ ]
+}

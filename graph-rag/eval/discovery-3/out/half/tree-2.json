@@ -1,0 +1,373 @@
+{
+ "classes": [
+  {
+   "name": "agent",
+   "parents": [],
+   "description": "A person, an organization or an AI agent.",
+   "given": true,
+   "outline_line": null,
+   "line": null,
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_stated": null
+  },
+  {
+   "name": "commitment",
+   "parents": [],
+   "description": "An obligation one agent has to another to do or deliver something by some time: an order, a promise, a task, a need someone must meet.",
+   "given": true,
+   "outline_line": null,
+   "line": null,
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_stated": null
+  },
+  {
+   "name": "event",
+   "parents": [],
+   "description": "Something that happened at a time.",
+   "given": true,
+   "outline_line": null,
+   "line": null,
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_stated": null
+  },
+  {
+   "name": "resource",
+   "parents": [],
+   "description": "Anything of value the organization controls: a machine, a vehicle, a building, material, software.",
+   "given": true,
+   "outline_line": null,
+   "line": null,
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_stated": null
+  },
+  {
+   "name": "decision",
+   "parents": [
+    "event"
+   ],
+   "description": "A decision someone made.",
+   "given": true,
+   "outline_line": null,
+   "line": null,
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_stated": null
+  },
+  {
+   "name": "action",
+   "parents": [
+    "event"
+   ],
+   "description": "Something someone did.",
+   "given": true,
+   "outline_line": null,
+   "line": null,
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_stated": null
+  },
+  {
+   "name": "Our people",
+   "parents": [
+    "agent"
+   ],
+   "description": "Everyone who works at the shop, including temps the staffing agency places with us.",
+   "given": false,
+   "outline_line": "Our people",
+   "line": "people",
+   "sources": [
+    {
+     "oracle": "people",
+     "table": "dbo_Employee",
+     "list_all": {
+      "tool": "people_read_records",
+      "arguments": {
+       "entity": "dbo_Employee",
+       "first": 1000,
+       "filter": "Status eq 'Active'"
+      }
+     }
+    }
+   ],
+   "oracles": [
+    "people"
+   ],
+   "populate": true,
+   "populate_stated": true
+  },
+  {
+   "name": "Companies we deal with",
+   "parents": [
+    "agent"
+   ],
+   "description": "The companies the shop deals with — those it makes parts for and those it buys from.",
+   "given": false,
+   "outline_line": "Companies we deal with",
+   "line": "companies",
+   "sources": [
+    {
+     "oracle": "trade",
+     "table": "dbo_Customer",
+     "list_all": {
+      "tool": "trade_read_records",
+      "arguments": {
+       "entity": "dbo_Customer",
+       "first": 1000
+      }
+     }
+    },
+    {
+     "oracle": "trade",
+     "table": "dbo_Vendor",
+     "list_all": {
+      "tool": "trade_read_records",
+      "arguments": {
+       "entity": "dbo_Vendor",
+       "first": 1000
+      }
+     }
+    }
+   ],
+   "oracles": [
+    "trade"
+   ],
+   "populate": true,
+   "populate_stated": true
+  },
+  {
+   "name": "Customers",
+   "parents": [
+    "Companies we deal with"
+   ],
+   "description": "Companies the shop makes parts for.",
+   "given": false,
+   "outline_line": "Companies we deal with",
+   "line": "companies",
+   "sources": [
+    {
+     "oracle": "trade",
+     "table": "dbo_Customer",
+     "list_all": {
+      "tool": "trade_read_records",
+      "arguments": {
+       "entity": "dbo_Customer",
+       "first": 1000
+      }
+     }
+    }
+   ],
+   "oracles": [
+    "trade"
+   ],
+   "populate": true,
+   "populate_stated": true
+  },
+  {
+   "name": "Vendors",
+   "parents": [
+    "Companies we deal with"
+   ],
+   "description": "Companies the shop buys material, tooling, coolant, services and temp staff from.",
+   "given": false,
+   "outline_line": "Companies we deal with",
+   "line": "companies",
+   "sources": [
+    {
+     "oracle": "trade",
+     "table": "dbo_Vendor",
+     "list_all": {
+      "tool": "trade_read_records",
+      "arguments": {
+       "entity": "dbo_Vendor",
+       "first": 1000
+      }
+     }
+    }
+   ],
+   "oracles": [
+    "trade"
+   ],
+   "populate": true,
+   "populate_stated": true
+  },
+  {
+   "name": "Material and parts",
+   "parents": [
+    "resource"
+   ],
+   "description": "The raw stock the shop buys and the parts it makes for customers.",
+   "given": false,
+   "outline_line": "Material and parts",
+   "line": "material",
+   "sources": [
+    {
+     "oracle": "production",
+     "table": "dbo_Material",
+     "list_all": {
+      "tool": "production_read_records",
+      "arguments": {
+       "entity": "dbo_Material",
+       "first": 1000
+      }
+     }
+    }
+   ],
+   "oracles": [
+    "production"
+   ],
+   "populate": true,
+   "populate_stated": true
+  },
+  {
+   "name": "Jobs",
+   "parents": [
+    "commitment"
+   ],
+   "description": "A run of a part for a customer, with a quantity and a due date.",
+   "given": false,
+   "outline_line": "Jobs",
+   "line": "jobs",
+   "sources": [
+    {
+     "oracle": "production",
+     "table": "dbo_Job",
+     "list_all": {
+      "tool": "production_read_records",
+      "arguments": {
+       "entity": "dbo_Job",
+       "first": 1000
+      }
+     }
+    }
+   ],
+   "oracles": [
+    "production"
+   ],
+   "populate": false,
+   "populate_stated": false
+  },
+  {
+   "name": "Purchases",
+   "parents": [
+    "commitment"
+   ],
+   "description": "What the shop has ordered from a vendor.",
+   "given": false,
+   "outline_line": "Purchases",
+   "line": "purchases",
+   "sources": [
+    {
+     "oracle": "trade",
+     "table": "dbo_Purchase_Order",
+     "list_all": {
+      "tool": "trade_read_records",
+      "arguments": {
+       "entity": "dbo_Purchase_Order",
+       "first": 1000
+      }
+     }
+    }
+   ],
+   "oracles": [
+    "trade"
+   ],
+   "populate": false,
+   "populate_stated": false
+  },
+  {
+   "name": "Work done",
+   "parents": [
+    "action"
+   ],
+   "description": "The steps of a job as they are run, and the time worked on jobs.",
+   "given": false,
+   "outline_line": "Work done",
+   "line": "work_done",
+   "sources": [
+    {
+     "oracle": "production",
+     "table": "dbo_Job_Operation",
+     "list_all": {
+      "tool": "production_read_records",
+      "arguments": {
+       "entity": "dbo_Job_Operation",
+       "first": 1000
+      }
+     }
+    },
+    {
+     "oracle": "people",
+     "table": "dbo_Time_Punch",
+     "list_all": {
+      "tool": "people_read_records",
+      "arguments": {
+       "entity": "dbo_Time_Punch",
+       "first": 1000
+      }
+     }
+    }
+   ],
+   "oracles": [
+    "production",
+    "people"
+   ],
+   "populate": false,
+   "populate_stated": false
+  },
+  {
+   "name": "Decisions",
+   "parents": [
+    "decision"
+   ],
+   "description": "What the shop decides about pricing, staffing and scheduling.",
+   "given": false,
+   "outline_line": "Decisions",
+   "line": "decisions",
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_stated": false
+  }
+ ],
+ "proposals": [
+  {
+   "name": "Work centers",
+   "why": "The stations jobs run through are things of value the shop controls — resources — but the outline's resource section lists only material and parts.",
+   "found": "production dbo_Work_Center holds 10 stations (CNC 1-5, SAW, DEBURR, FINAL INSP, INSPECT-2, SHIPPING); dbo_Job_Operation.Work_Center and dbo_Time_Punch.Work_Center point at them."
+  },
+  {
+   "name": "Equipment",
+   "why": "Pieces of equipment are resources in their own right; the outline only mentions tooling parenthetically as something bought from vendors, never as a resource kind.",
+   "found": "production dbo_Equipment holds forklifts, a pin gage set and band saw blade stock; dbo_Maintenance.Equipment points at them."
+  },
+  {
+   "name": "Maintenance tickets",
+   "why": "A ticket is something that happened at a time to a shop resource — an event kind the outline's 'What happened' section does not name.",
+   "found": "production dbo_Maintenance holds tickets ('slow spindle warm-up' on CNC 2, annual forklift inspection), each with an Opened date and Status."
+  },
+  {
+   "name": "Customer orders",
+   "why": "The orders customers place are the promises behind the runs: the outline lists Jobs but not the sales orders they fulfill, so a job written into the graph has nothing to tie it to the customer's order.",
+   "found": "trade dbo_Sales_Order holds orders (Customer, Customer_PO, Order_Date, Status) and dbo_Job.Sales_Order points at them; several jobs share one order (51012)."
+  },
+  {
+   "name": "Departments",
+   "why": "The shop is organized into departments that name both people and work centers, but the outline never mentions them.",
+   "found": "Department values on people dbo_Employee (Quality, Assembly, Sales, Shipping, Machining) and production dbo_Work_Center (Machining, Finishing, Quality, Material, Shipping)."
+  }
+ ],
+ "problems": [],
+ "mismatches": [],
+ "lines_without_class": [],
+ "usable": true
+}

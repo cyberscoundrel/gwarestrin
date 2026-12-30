@@ -10,6 +10,6 @@
     "zod": "^3.24.0"
   },
   "scripts": {
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js && node eval/connect-1/selftest-disc.mjs --outline full && node eval/oracle/selftest.mjs"
   }
 }

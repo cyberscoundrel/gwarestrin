@@ -17,11 +17,31 @@ import { answerQuestions, claimThreads, createTask, enqueue, finishThread, JOB_I
 import { decideProposal, masterStatus } from "./master-tools.js";
 import { pruneExpired, prunePreview } from "./pruning.js";
 import { canEditPolicy, policy, policyDefaults, policyMeta, savePolicy } from "./org-policy.js";
+import { tighteningRunning } from "./tightening.js";
 import { createServer } from "./server.js";
+import { isOffRecord, OFF_RECORD_REFUSAL } from "./record-state.js";
+import { registerClassRoutes } from "./routes-classes.js";
+import { withDiscoveryRole } from "./classes.js";
 
 /** ---- http ---- */
 export const app = express();
 app.use(express.json({ limit: "2mb" }));
+// an off-record chat agent's token changes nothing over HTTP, whichever route is added here (/mcp is decided per tool)
+app.use((req, res, next) => {
+  if (req.method === "GET" || req.method === "HEAD" || req.path === "/mcp") return next();
+  const identity = resolveIdentity(req.headers.authorization);
+  if (identity && isOffRecord(identity)) return res.status(403).json({ error: OFF_RECORD_REFUSAL });
+  next();
+});
+
+// a graph worker's token reads nothing over HTTP: every /api route resolves an identity's own scope, which for a
+// worker is the delegating admin's whole view, and a worker sees only its audience (R11). Its tools (/mcp) are
+// scoped to that audience (server.js readScope); the workspace drives the pool with its own token, never a worker's.
+app.use("/api", (req, res, next) => {
+  const identity = resolveIdentity(req.headers.authorization);
+  if (identity?.role?.kind === "worker") return res.status(403).json({ error: "a graph worker reads only through its tools, which see only its audience" });
+  next();
+});
 
 app.post("/mcp", async (req, res) => {
   const identity = resolveIdentity(req.headers.authorization);
@@ -35,6 +55,12 @@ app.post("/mcp", async (req, res) => {
   });
   res.on("close", () => transport.close());
   try {
+    await withDiscoveryRole(identity); // a discovery part's worker is held to its run's tools (classes.js)
+    // a filing worker is offered refiles only when it has something to re-file (filing.js refileOffered, I-41)
+    if (identity.role?.kind === "worker" && !identity.role.discovery) {
+      const { liveEnv, refileOffered } = await import("./filing.js");
+      identity.refiling = await refileOffered(identity, await liveEnv()).catch(() => false);
+    }
     await createServer(identity).connect(transport);
     await transport.handleRequest(req, res, req.body);
   } catch (err) {
@@ -46,6 +72,7 @@ app.post("/mcp", async (req, res) => {
 
 app.get("/mcp", (_req, res) => res.status(405).json({ error: "POST only (stateless)" }));
 app.get("/health", (_req, res) => res.json({ ok: true, facets_indexed: [...knownIndexes] }));
+registerClassRoutes(app);
 
 /** write-approval queue HTTP (for review UIs); approve-capability required */
 function queueIdentity(req) {
@@ -103,7 +130,7 @@ app.get("/api/policy", (req, res) => {
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   const scope = scopeOf(identity);
   void Promise.all([
-    adbQuery("SELECT changed_at, changed_by, prev_json, next_json FROM PolicyChange ORDER BY changed_at DESC LIMIT 10").catch(() => []),
+    adbQuery("SELECT changed_at, changed_by, prev_json, next_json, rehome_status, rehome_moved FROM PolicyChange WHERE rehome_status IS NULL OR rehome_status <> 'baseline' ORDER BY changed_at DESC LIMIT 10").catch(() => []),
     canEditPolicy(identity, scope) ? prunePreview() : null,
   ])
     .then(([history, pruning]) =>
@@ -198,14 +225,35 @@ app.post("/api/worker/threads/:id/finish", (req, res) => {
   if (!rootOnly(req, res)) return;
   void finishThread(req.params.id, req.body ?? {}).then((r) => res.json(r), (e) => httpError(res, e));
 });
+/** R15's floor: every open kick-back whose signal the master was given (delivered) is Kept as it stands */
+async function floorDeliveredKickbacks() {
+  const { floorUnsettled, liveEnv } = await import("./filing.js");
+  const env = await liveEnv();
+  const open = await env.store.requests({ status: "open", raised_by: "graph-rag" }).catch(() => []);
+  const seen = [];
+  for (const r of open) {
+    const sig = (await adbQuery("SELECT status FROM Signal WHERE kind = 'request' AND data LIKE :d LIMIT 1", { d: `%${r.id}%` }).catch(() => []))[0];
+    if (sig?.status === "delivered") seen.push(r.id);
+  }
+  return seen.length ? floorUnsettled(seen, env) : [];
+}
 /** the master's inbox: new signals (the workspace delivers them to the master thread) */
 app.get("/api/worker/signals", (req, res) => {
   if (!rootOnly(req, res)) return;
   void (async () => {
+    // R15: the master asks for signals only once its last turn has ended (graph-pool.ts masterTurn; the eval driver
+    // likewise), so a kick-back whose signal was delivered and is still open was left open by that turn: Kept now
+    const floored = await floorDeliveredKickbacks();
     const rows = await adbQuery("SELECT id, kind, job_id, batch_id, data, created_at FROM Signal WHERE status = 'new' ORDER BY created_at ASC LIMIT 50");
     const signals = rows.map((r) => ({ ...r, data: JSON.parse(r.data || "{}") }));
+    // each request by the handle the orchestrator answers it with (r1, r2 ...: the order requests were raised)
+    if (signals.some((x) => x.kind === "request")) {
+      const { liveEnv, requestHandle, requestList } = await import("./filing.js");
+      const order = (await requestList(await liveEnv())).map((r) => r.id);
+      for (const x of signals) if (x.kind === "request" && order.includes(x.data?.request)) x.data.handle = requestHandle(order.indexOf(x.data.request));
+    }
     const status = await masterStatus();
-    return { signals, status, message: signals.length ? signalsMessage(signals, status) : "" };
+    return { signals, status, message: signals.length ? signalsMessage(signals, status) : "", ...(floored.length ? { kept_by_graph_rag: floored } : {}) };
   })().then((r) => res.json(r), (e) => httpError(res, e));
 });
 app.post("/api/worker/signals/ack", (req, res) => {
@@ -313,6 +361,17 @@ app.post("/api/worker/proposals/:id", (req, res) => {
   void decideProposal(req.params.id, req.body?.approve === true, typeof req.body?.reason === "string" ? req.body.reason.slice(0, 1000) : "", identity).then((r) => res.json(r), (e) => httpError(res, e));
 });
 
+/** R16: a person with authority for the class undoes a Filed write (filing.js undoFiled); never an agent */
+app.post("/api/filing/entries/:id/undo", (req, res) => {
+  const identity = resolveIdentity(req.headers.authorization);
+  if (!identity) return res.status(401).json({ error: "unauthenticated" });
+  if (identity.role || identity.agent || /\/agent:/.test(String(identity.user))) return res.status(403).json({ error: "a person with authority for the class undoes a write, never an agent" });
+  void (async () => {
+    const { liveEnv, undoFiled } = await import("./filing.js");
+    return undoFiled(req.params.id, identity.user, await liveEnv());
+  })().then((r) => res.json(r), (e) => (e?.refused ? res.status(409).json({ error: String(e.message) }) : httpError(res, e)));
+});
+
 /** queue the entries saved before the worker existed (newest first; demand still goes first) */
 app.post("/api/worker/backfill", (req, res) => {
   const identity = resolveIdentity(req.headers.authorization);
@@ -320,13 +379,45 @@ app.post("/api/worker/backfill", (req, res) => {
   if (!canEditPolicy(identity, scopeOf(identity))) return res.status(403).json({ error: "only the organization's root runs a backfill" });
   void (async () => {
     const kind = firstJob(worker.pool);
-    const rows = await adbQuery(`SELECT @rid AS rid FROM ${ENTITY_LABEL} WHERE ${kind === "mentions" ? "_mentions_at" : "_reviewed_at"} IS NULL AND embed_identity IS NOT NULL${ASSERTIONS}${liveClause()} ORDER BY updated_at DESC LIMIT 500`);
+    if (!kind) return { queued: 0, note: "the pool has no threads" };
+    const rows = await adbQuery(`SELECT @rid AS rid FROM ${ENTITY_LABEL} WHERE _reviewed_at IS NULL AND embed_identity IS NOT NULL${ASSERTIONS}${liveClause()} ORDER BY updated_at DESC LIMIT 500`);
     for (const r of rows) await enqueue(kind, { rid: String(r.rid) }, { key: `${kind}:${r.rid}` });
     return { queued: rows.length };
   })().then((r) => res.json(r), (e) => httpError(res, e));
 });
 
 /** the pruning record: what was removed, when (names only, never content; the root only) */
+/**
+ * Which database each declared write source holds, read live through graph-rag's own guard (data-entry.js
+ * checkGuard: the write connection's identity view). For the root's admin only. A script that drives writes (the
+ * evaluation's seeder) asks this before anything, so it checks the connection graph-rag will actually write
+ * through, not one it was told about. It reads one identity row per source and writes nothing.
+ */
+app.get("/api/sources/guard", (req, res) => {
+  const identity = resolveIdentity(req.headers.authorization);
+  if (!identity) return res.status(401).json({ error: "unauthenticated" });
+  if (!canEditPolicy(identity, scopeOf(identity))) return res.status(403).json({ error: "only the organization's root sees the sources' guard" });
+  void (async () => {
+    const [{ loadSources }, { checkGuard }] = await Promise.all([import("./sources.js"), import("./data-entry.js")]);
+    const out = [];
+    for (const decl of Object.values(await loadSources(undefined, { ttlMs: 0 }))) {
+      if (!decl || decl.commit?.via === "none") {
+        out.push({ system: decl?.system ?? null, writable: false });
+        continue;
+      }
+      const g = decl.commit.guard ?? null;
+      const live = await checkGuard(decl).catch((e) => ({ ok: false, why: String(e?.message ?? e).slice(0, 300) }));
+      out.push({
+        system: decl.system,
+        writable: true,
+        declared: g ? { server: g.server ?? null, database: g.database ?? null, login: g.login ?? null } : null,
+        live: { ok: Boolean(live.ok), status: live.status ?? null, server: live.server ?? null, database: live.database ?? null, login: live.login ?? null, why: live.why ?? null },
+      });
+    }
+    res.json({ sources: out });
+  })().catch((e) => res.status(500).json({ error: String(e?.message ?? e).slice(0, 300) }));
+});
+
 app.get("/api/pruned", (req, res) => {
   const identity = resolveIdentity(req.headers.authorization);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
@@ -347,7 +438,7 @@ app.put("/api/policy", (req, res) => {
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   if (!canEditPolicy(identity, scopeOf(identity))) return res.status(403).json({ error: "only the organization's root can change these settings" });
   void savePolicy(req.body, identity).then(
-    (p) => res.json({ policy: p, ...policyMeta }),
+    (p) => res.json({ policy: p, ...policyMeta, rehoming: tighteningRunning() }),
     (e) => res.status(400).json({ error: String(e instanceof Error ? e.message : e).slice(0, 300) }),
   );
 });

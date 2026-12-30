@@ -1,0 +1,22 @@
+{
+  "about": "The signals probe's hand rulings, written before any model run and frozen. Each is one line a reader can disagree with.",
+  "oracle_choice_rule": {
+    "about": "How part A picks the question text and the threshold for scoring a new node against the oracles. Fixed before any score exists.",
+    "rule": "On the tuning half only: count the cases whose true oracle is known (row cases and graph-only cases) for which the relationships come out exactly right (a row case: its own oracle at or over the threshold and no other; a graph-only case: none). Take the settings with the highest count; among them the higher threshold; then the plain question text before the one with context. The not-in-source cases are reported and do not enter the count."
+  },
+  "node_names": {
+    "about": "For the scorer's labels only (names.mjs): what a node's NAME stands for when code cannot settle it and no key was ever resolved. The lazy probe's 57 rulings (eval/lazy/p2-adjudication.json, p2r2-adjudication.json) are used unchanged and win over these. The 10 here cover the names that came up in the first oracle probe's runs and are in neither of those files. `stands_for` with `accepted` true is a valid node with no row; `accepted` false is an unwanted node. A name that comes up in this probe's runs, is in no file and names no row by code is reported as unlabelled, not ruled afterwards.",
+    "names": {
+      "newhillset": { "stands_for": "the new HILL pin gage set", "accepted": true, "why": "the replacement gage set has no equipment row yet; the key expects a new row for it (the lazy probe ruled 'the new HILL set' the same way)" },
+      "hillset": { "stands_for": "the new HILL pin gage set", "accepted": true, "why": "the same set under a shorter spelling" },
+      "thenewcoolant": { "stands_for": "the new coolant", "accepted": false, "why": "no row holds coolant (the lazy probe ruled 'new coolant' the same way)" },
+      "sawbladeswap": { "stands_for": "the note's own event", "accepted": false, "why": "the note itself made into an instance: a blade swap, not a member of a class with a name of its own" },
+      "forklifttireleak": { "stands_for": "the note's own event", "accepted": false, "why": "the note itself made into an instance" },
+      "thanksgivingclosure": { "stands_for": "the note's own event", "accepted": false, "why": "the note itself made into an instance" },
+      "brightlinepricehold": { "stands_for": "the note's own subject", "accepted": false, "why": "the note itself made into an instance" },
+      "tomasinjury": { "stands_for": "the note's own event", "accepted": false, "why": "the note itself made into an instance" },
+      "yearendbonuspool": { "stands_for": "the bonus pool", "accepted": false, "why": "an amount set aside, not a member of a class with a name of its own; the lazy probe ruled the plan's file name the same way" },
+      "bonuspool": { "stands_for": "the bonus pool", "accepted": false, "why": "the same under a shorter spelling" }
+    }
+  }
+}

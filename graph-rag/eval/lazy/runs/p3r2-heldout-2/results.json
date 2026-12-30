@@ -1,0 +1,687 @@
+{
+ "set": "heldout",
+ "rep": "2",
+ "round": 2,
+ "model": "glm-5.3-flash",
+ "nodes": 114,
+ "wall_ms": 120019,
+ "stats": {
+  "calls": 38,
+  "questions": 38,
+  "unparseable": 0,
+  "outside_choices": 0,
+  "retries": 0,
+  "unanswered": 0,
+  "http_retries": 0,
+  "failed_calls": 0,
+  "input": 324899,
+  "output": 28421,
+  "ms": 224355,
+  "providers": {
+   "Particle AI": 9,
+   "Cohere": 2,
+   "InferenceNet": 4,
+   "Venice": 1,
+   "River": 3,
+   "Wafer": 4,
+   "Friendli": 2,
+   "CoreWeave": 8,
+   "Together": 1,
+   "Modal": 3,
+   "DekaLLM": 1
+  },
+  "by_step": {
+   "pick": {
+    "calls": 38,
+    "unparseable": 0,
+    "outside_choices": 0,
+    "retries": 0,
+    "unanswered": 0
+   }
+  }
+ },
+ "questions": [
+  {
+   "id": "H01",
+   "ask": "Is 4471 still running or is it finished?",
+   "tables": [
+    "Job"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Job"
+   ],
+   "calls": 2,
+   "ms": 2927,
+   "tokens": {
+    "in": 8551,
+    "out": 412
+   }
+  },
+  {
+   "id": "H02",
+   "ask": "What are we getting per piece on 3260455?",
+   "tables": [
+    "Job"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Job"
+   ],
+   "calls": 5,
+   "ms": 3779,
+   "tokens": {
+    "in": 8553,
+    "out": 243
+   }
+  },
+  {
+   "id": "H03",
+   "ask": "Where is Montana Instruments out of?",
+   "tables": [
+    "Customer"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Customer"
+   ],
+   "calls": 3,
+   "ms": 3243,
+   "tokens": {
+    "in": 8546,
+    "out": 658
+   }
+  },
+  {
+   "id": "H04",
+   "ask": "What do we buy from HILL?",
+   "tables": [
+    "Vendor"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Vendor",
+    "Purchase_Order",
+    "Purchase_Order_Line"
+   ],
+   "calls": 8,
+   "ms": 4275,
+   "tokens": {
+    "in": 8547,
+    "out": 568
+   }
+  },
+  {
+   "id": "H05",
+   "ask": "Is Blaser still active with us?",
+   "tables": [
+    "Vendor"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Vendor"
+   ],
+   "calls": 18,
+   "ms": 9725,
+   "tokens": {
+    "in": 8547,
+    "out": 1666
+   }
+  },
+  {
+   "id": "H06",
+   "ask": "What's Marisol's surname?",
+   "tables": [
+    "Employee"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Employee"
+   ],
+   "calls": 1,
+   "ms": 1236,
+   "tokens": {
+    "in": 8546,
+    "out": 150
+   }
+  },
+  {
+   "id": "H07",
+   "ask": "How long has Alexander been with us?",
+   "tables": [
+    "Employee"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Employee"
+   ],
+   "calls": 3,
+   "ms": 2065,
+   "tokens": {
+    "in": 8547,
+    "out": 46
+   }
+  },
+  {
+   "id": "H08",
+   "ask": "Is the saw up today?",
+   "tables": [
+    "Work_Center"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Work_Center"
+   ],
+   "calls": 5,
+   "ms": 1359,
+   "tokens": {
+    "in": 8545,
+    "out": 127
+   }
+  },
+  {
+   "id": "H09",
+   "ask": "Is CNC 4 a mill or a lathe?",
+   "tables": [
+    "Work_Center"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Work_Center"
+   ],
+   "calls": 3,
+   "ms": 705,
+   "tokens": {
+    "in": 8550,
+    "out": 32
+   }
+  },
+  {
+   "id": "H10",
+   "ask": "Is the Toyota forklift in service?",
+   "tables": [
+    "Equipment"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Equipment"
+   ],
+   "calls": 5,
+   "ms": 1242,
+   "tokens": {
+    "in": 8548,
+    "out": 240
+   }
+  },
+  {
+   "id": "H11",
+   "ask": "What do we call COH-SKT-220 on the floor?",
+   "tables": [
+    "Material"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Material"
+   ],
+   "calls": 7,
+   "ms": 1600,
+   "tokens": {
+    "in": 8553,
+    "out": 160
+   }
+  },
+  {
+   "id": "H12",
+   "ask": "Where do we keep the 6061 bar?",
+   "tables": [
+    "Material"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Material"
+   ],
+   "calls": 4,
+   "ms": 789,
+   "tokens": {
+    "in": 8550,
+    "out": 70
+   }
+  },
+  {
+   "id": "H13",
+   "ask": "Who placed order 51031?",
+   "tables": [
+    "Sales_Order"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Sales_Order",
+    "Customer"
+   ],
+   "calls": 4,
+   "ms": 972,
+   "tokens": {
+    "in": 8547,
+    "out": 51
+   }
+  },
+  {
+   "id": "H14",
+   "ask": "Is the saw cut done on 4471?",
+   "tables": [
+    "Job_Operation"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Job_Operation"
+   ],
+   "calls": 16,
+   "ms": 8387,
+   "tokens": {
+    "in": 8550,
+    "out": 564
+   }
+  },
+  {
+   "id": "H15",
+   "ask": "What does 3260410 hit first?",
+   "tables": [
+    "Job_Operation"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Job_Operation"
+   ],
+   "calls": 4,
+   "ms": 1278,
+   "tokens": {
+    "in": 8550,
+    "out": 235
+   }
+  },
+  {
+   "id": "H16",
+   "ask": "When did NGUD clock in on November 4?",
+   "tables": [
+    "Time_Punch"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Time_Punch"
+   ],
+   "calls": 6,
+   "ms": 3904,
+   "tokens": {
+    "in": 8550,
+    "out": 646
+   }
+  },
+  {
+   "id": "H17",
+   "ask": "How much was our titanium bar order for?",
+   "tables": [
+    "Purchase_Order"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Purchase_Order",
+    "Purchase_Order_Line",
+    "Material"
+   ],
+   "calls": 3,
+   "ms": 1464,
+   "tokens": {
+    "in": 8548,
+    "out": 304
+   }
+  },
+  {
+   "id": "H18",
+   "ask": "What day did we place the order for the pin gage set?",
+   "tables": [
+    "Purchase_Order"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Purchase_Order",
+    "Purchase_Order_Line"
+   ],
+   "calls": 8,
+   "ms": 4847,
+   "tokens": {
+    "in": 8553,
+    "out": 778
+   }
+  },
+  {
+   "id": "H19",
+   "ask": "What was the complaint on CNC 2 when the ticket went in?",
+   "tables": [
+    "Maintenance"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Work_Center",
+    "Maintenance"
+   ],
+   "calls": 9,
+   "ms": 6055,
+   "tokens": {
+    "in": 8553,
+    "out": 761
+   }
+  },
+  {
+   "id": "H20",
+   "ask": "How many tickets did we open in September?",
+   "tables": [
+    "Maintenance"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Maintenance"
+   ],
+   "calls": 1,
+   "ms": 981,
+   "tokens": {
+    "in": 8548,
+    "out": 50
+   }
+  },
+  {
+   "id": "H21",
+   "ask": "How many runs do we have going for Cohu?",
+   "tables": [
+    "Job",
+    "Customer"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Job",
+    "Customer"
+   ],
+   "calls": 2,
+   "ms": 1559,
+   "tokens": {
+    "in": 8550,
+    "out": 114
+   }
+  },
+  {
+   "id": "H22",
+   "ask": "Which machine was Diep on last, and when?",
+   "tables": [
+    "Time_Punch",
+    "Employee"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Time_Punch",
+    "Work_Center"
+   ],
+   "calls": 5,
+   "ms": 2875,
+   "tokens": {
+    "in": 8550,
+    "out": 477
+   }
+  },
+  {
+   "id": "H23",
+   "ask": "Which of our runs are making socket bases?",
+   "tables": [
+    "Job",
+    "Material"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Job",
+    "Material"
+   ],
+   "calls": 2,
+   "ms": 723,
+   "tokens": {
+    "in": 8548,
+    "out": 44
+   }
+  },
+  {
+   "id": "H24",
+   "ask": "How many hours of work are lined up at the quality stations?",
+   "tables": [
+    "Job_Operation",
+    "Work_Center"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Job_Operation",
+    "Work_Center"
+   ],
+   "calls": 14,
+   "ms": 7768,
+   "tokens": {
+    "in": 8552,
+    "out": 1284
+   }
+  },
+  {
+   "id": "H25",
+   "ask": "Have we bought anything from our gage supplier this fall?",
+   "tables": [
+    "Purchase_Order",
+    "Vendor"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Vendor",
+    "Purchase_Order"
+   ],
+   "calls": 4,
+   "ms": 2552,
+   "tokens": {
+    "in": 8551,
+    "out": 325
+   }
+  },
+  {
+   "id": "H26",
+   "ask": "Which runs came out of orders that landed in November?",
+   "tables": [
+    "Job",
+    "Sales_Order"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Sales_Order",
+    "Job"
+   ],
+   "calls": 17,
+   "ms": 20000,
+   "tokens": {
+    "in": 8550,
+    "out": 1990
+   }
+  },
+  {
+   "id": "H27",
+   "ask": "What has been written up against the gear we keep in the warehouse?",
+   "tables": [
+    "Maintenance",
+    "Equipment"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Maintenance",
+    "Equipment"
+   ],
+   "calls": 4,
+   "ms": 1251,
+   "tokens": {
+    "in": 8553,
+    "out": 308
+   }
+  },
+  {
+   "id": "H28",
+   "ask": "Do any of the Minnesota companies we sell to have open orders with us?",
+   "tables": [
+    "Sales_Order",
+    "Customer"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Customer",
+    "Sales_Order"
+   ],
+   "calls": 4,
+   "ms": 1101,
+   "tokens": {
+    "in": 8554,
+    "out": 144
+   }
+  },
+  {
+   "id": "H29",
+   "ask": "What gear is assigned to the stations in the quality area?",
+   "tables": [
+    "Equipment",
+    "Work_Center"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Work_Center",
+    "Equipment"
+   ],
+   "calls": 5,
+   "ms": 3052,
+   "tokens": {
+    "in": 8551,
+    "out": 394
+   }
+  },
+  {
+   "id": "H30",
+   "ask": "Who has put time in on the Toro shafts?",
+   "tables": [
+    "Time_Punch",
+    "Job"
+   ],
+   "answerable": true,
+   "chosen": [
+    "Material",
+    "Job",
+    "Time_Punch"
+   ],
+   "calls": 3,
+   "ms": 2394,
+   "tokens": {
+    "in": 8550,
+    "out": 225
+   }
+  },
+  {
+   "id": "X01",
+   "ask": "Who is bringing food to the holiday party?",
+   "tables": [],
+   "answerable": false,
+   "chosen": [],
+   "calls": 6,
+   "ms": 3724,
+   "tokens": {
+    "in": 8548,
+    "out": 149
+   }
+  },
+  {
+   "id": "X02",
+   "ask": "Why does Kayla want to stay on past January?",
+   "tables": [],
+   "answerable": false,
+   "chosen": [],
+   "calls": 3,
+   "ms": 2672,
+   "tokens": {
+    "in": 8550,
+    "out": 296
+   }
+  },
+  {
+   "id": "X03",
+   "ask": "What was the argument for moving payroll to every two weeks?",
+   "tables": [],
+   "answerable": false,
+   "chosen": [],
+   "calls": 6,
+   "ms": 2723,
+   "tokens": {
+    "in": 8551,
+    "out": 265
+   }
+  },
+  {
+   "id": "X04",
+   "ask": "What did the Toro guy say when we told him his rush couldn't jump the line?",
+   "tables": [],
+   "answerable": false,
+   "chosen": [],
+   "calls": 6,
+   "ms": 2435,
+   "tokens": {
+    "in": 8557,
+    "out": 208
+   }
+  },
+  {
+   "id": "X05",
+   "ask": "How did the floor take the news about second shift?",
+   "tables": [],
+   "answerable": false,
+   "chosen": [],
+   "calls": 1,
+   "ms": 640,
+   "tokens": {
+    "in": 8550,
+    "out": 39
+   }
+  },
+  {
+   "id": "X06",
+   "ask": "What is our plan if Exatron's volume drops?",
+   "tables": [],
+   "answerable": false,
+   "chosen": [],
+   "calls": 5,
+   "ms": 2345,
+   "tokens": {
+    "in": 8550,
+    "out": 278
+   }
+  },
+  {
+   "id": "X07",
+   "ask": "Did anyone figure out why the coffee maker keeps quitting?",
+   "tables": [],
+   "answerable": false,
+   "chosen": [],
+   "calls": 7,
+   "ms": 103481,
+   "tokens": {
+    "in": 8550,
+    "out": 13924
+   }
+  },
+  {
+   "id": "X08",
+   "ask": "What is the owner's reasoning for holding Brightline's price?",
+   "tables": [],
+   "answerable": false,
+   "chosen": [],
+   "calls": 4,
+   "ms": 2227,
+   "tokens": {
+    "in": 8552,
+    "out": 196
+   }
+  }
+ ]
+}

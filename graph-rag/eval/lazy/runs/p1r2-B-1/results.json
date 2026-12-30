@@ -1,0 +1,3440 @@
+{
+ "arm": "B",
+ "rep": 1,
+ "round": 2,
+ "nodes": "source-nodes-v2.txt",
+ "model": "glm-5.3-flash",
+ "max_turns": 8,
+ "started": "2026-11-17T09:40:01.559Z",
+ "wall_ms": 103074,
+ "pick_stats": null,
+ "lookup_diff": [],
+ "lookups": [
+  {
+   "id": "L01",
+   "arm": "B",
+   "rep": 1,
+   "ask": "What's the status of job 3260372?",
+   "expected_tables": [
+    "Job"
+   ],
+   "given": [
+    "Job"
+   ],
+   "answer": "Job 3260372 is Active.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Job",
+      "filter": "Job eq 3260372",
+      "select": "Job,Status"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Job\": 3260372,\n        \"Status\": \"Active\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Job\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 5
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 2988,
+    "out": 120
+   },
+   "providers": {
+    "Relace": 2
+   },
+   "ms": 2061
+  },
+  {
+   "id": "L02",
+   "arm": "B",
+   "rep": 1,
+   "ask": "How many pieces is job 3260455 for?",
+   "expected_tables": [
+    "Job"
+   ],
+   "given": [
+    "Job"
+   ],
+   "answer": "Job 3260455 is for 2,000 pieces.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Job",
+      "filter": "Job eq 3260455",
+      "select": "Job,Order_Quantity"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Job\": 3260455,\n        \"Order_Quantity\": 2000\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Job\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 6
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 2992,
+    "out": 98
+   },
+   "providers": {
+    "Together": 1,
+    "River": 1
+   },
+   "ms": 1720
+  },
+  {
+   "id": "L03",
+   "arm": "B",
+   "rep": 1,
+   "ask": "When is job 4471 due?",
+   "expected_tables": [
+    "Job"
+   ],
+   "given": [
+    "Job"
+   ],
+   "answer": "Job 4471 is due on 2026-11-24.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Job",
+      "filter": "Job eq 4471",
+      "select": "Job,Promised_Date"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Job\": 4471,\n        \"Promised_Date\": \"2026-11-24\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Job\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 5
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 2985,
+    "out": 75
+   },
+   "providers": {
+    "Together": 1,
+    "InferenceNet": 1
+   },
+   "ms": 1144
+  },
+  {
+   "id": "L04",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Does job 3260401 need certs?",
+   "expected_tables": [
+    "Job"
+   ],
+   "given": [
+    "Job"
+   ],
+   "answer": "Yes — job 3260401 has Certs_Required set to true, so certs must go with the shipment.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Job",
+      "filter": "Job eq 3260401",
+      "select": "Job,Part_Number,Customer,Certs_Required,Status"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Job\": 3260401,\n        \"Part_Number\": \"COH-SKT-220\",\n        \"Customer\": \"COHU-CA\",\n        \"Certs_Required\": true,\n        \"Status\": \"Active\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Job\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 5
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 3025,
+    "out": 112
+   },
+   "providers": {
+    "Relace": 1,
+    "Makora": 1
+   },
+   "ms": 1860
+  },
+  {
+   "id": "L05",
+   "arm": "B",
+   "rep": 1,
+   "ask": "What's the unit price on job 3260357?",
+   "expected_tables": [
+    "Job"
+   ],
+   "given": [
+    "Job"
+   ],
+   "answer": "Job 3260357 has a unit price of $14.20 per piece.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Job",
+      "filter": "Job eq 3260357",
+      "select": "Job,Unit_Price"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Job\": 3260357,\n        \"Unit_Price\": 14.20\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Job\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 5
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 2994,
+    "out": 211
+   },
+   "providers": {
+    "Crusoe": 1,
+    "InferenceNet": 1
+   },
+   "ms": 2569
+  },
+  {
+   "id": "L06",
+   "arm": "B",
+   "rep": 1,
+   "ask": "How many pieces have shipped on job 3260390?",
+   "expected_tables": [
+    "Job"
+   ],
+   "given": [
+    "Job"
+   ],
+   "answer": "Job 3260390 has 200 pieces shipped.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Job",
+      "filter": "Job eq 3260390",
+      "select": "Job,Shipped_Quantity"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Job\": 3260390,\n        \"Shipped_Quantity\": 200\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Job\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 39
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 2996,
+    "out": 71
+   },
+   "providers": {
+    "Particle AI": 1,
+    "CoreWeave": 1
+   },
+   "ms": 1458
+  },
+  {
+   "id": "L07",
+   "arm": "B",
+   "rep": 1,
+   "ask": "What's the customer's PO number on sales order 51019?",
+   "expected_tables": [
+    "Sales_Order"
+   ],
+   "given": [
+    "Sales_Order"
+   ],
+   "answer": "The customer's PO number on sales order 51019 is B-22817.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Sales_Order",
+      "filter": "Sales_Order eq 51019",
+      "select": "Customer_PO"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Sales_Order\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Customer_PO\": \"B-22817\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Sales_Order\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 29
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 2960,
+    "out": 75
+   },
+   "providers": {
+    "Particle AI": 1,
+    "Relace": 1
+   },
+   "ms": 2915
+  },
+  {
+   "id": "L08",
+   "arm": "B",
+   "rep": 1,
+   "ask": "What are Toro's payment terms?",
+   "expected_tables": [
+    "Customer"
+   ],
+   "given": [
+    "Customer"
+   ],
+   "answer": "Toro's payment terms are Net 30 (their account is active).",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Customer",
+      "select": "Customer,Name,Status,Terms"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Customer\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Customer\": \"AETRIUM\",\n        \"Name\": \"Aetrium\",\n        \"Status\": \"Active\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Customer\": \"BRIGHTLINE\",\n        \"Name\": \"Brightline Medical\",\n        \"Status\": \"Active\",\n        \"Terms\": \"Net 45\"\n      },\n      {\n        \"Customer\": \"BSE\",\n        \"Name\": \"BSE\",\n        \"Status\": \"Active\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Customer\": \"COHU-CA\",\n        \"Name\": \"Cohu\",\n        \"Status\": \"Active\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Customer\": \"EXATRON\",\n        \"Name\": \"Exatron\",\n        \"Status\": \"Active\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Customer\": \"MONTANA\",\n        \"Name\": \"Montana Instruments\",\n        \"Status\": \"Active\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Customer\": \"TORO\",\n        \"Name\": \"Toro\",\n        \"Status\": \"Active\",\n        \"Terms\": \"Net 30\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Customer\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 4
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 2905,
+    "out": 306
+   },
+   "providers": {
+    "CoreWeave": 1,
+    "Modal": 1
+   },
+   "ms": 3685
+  },
+  {
+   "id": "L09",
+   "arm": "B",
+   "rep": 1,
+   "ask": "What's Exatron's credit limit?",
+   "expected_tables": [
+    "Customer"
+   ],
+   "given": [
+    "Customer"
+   ],
+   "answer": "Exatron's credit limit is $150,000.00.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Customer",
+      "select": "Customer,Name,Credit_Limit"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Customer\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Customer\": \"AETRIUM\",\n        \"Name\": \"Aetrium\",\n        \"Credit_Limit\": 40000.00\n      },\n      {\n        \"Customer\": \"BRIGHTLINE\",\n        \"Name\": \"Brightline Medical\",\n        \"Credit_Limit\": 120000.00\n      },\n      {\n        \"Customer\": \"BSE\",\n        \"Name\": \"BSE\",\n        \"Credit_Limit\": 25000.00\n      },\n      {\n        \"Customer\": \"COHU-CA\",\n        \"Name\": \"Cohu\",\n        \"Credit_Limit\": 60000.00\n      },\n      {\n        \"Customer\": \"EXATRON\",\n        \"Name\": \"Exatron\",\n        \"Credit_Limit\": 150000.00\n      },\n      {\n        \"Customer\": \"MONTANA\",\n        \"Name\": \"Montana Instruments\",\n        \"Credit_Limit\": 30000.00\n      },\n      {\n        \"Customer\": \"TORO\",\n        \"Name\": \"Toro\",\n        \"Credit_Limit\": 50000.00\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Customer\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 5
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 2878,
+    "out": 253
+   },
+   "providers": {
+    "Modal": 1,
+    "Particle AI": 1
+   },
+   "ms": 4662
+  },
+  {
+   "id": "L10",
+   "arm": "B",
+   "rep": 1,
+   "ask": "What does Staffmark supply us?",
+   "expected_tables": [
+    "Vendor"
+   ],
+   "given": [
+    "Vendor"
+   ],
+   "answer": "Staffmark supplies us with temporary staff.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Vendor"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Vendor\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Vendor\": \"BLASER\",\n        \"Name\": \"Blaser\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"coolant\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"HANGSTER\",\n        \"Name\": \"Hangsterfer\\u0027s\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"coolant\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"HILL\",\n        \"Name\": \"HILL\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"gages and pins\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"HYDMECH\",\n        \"Name\": \"Hyd-Mech\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"saw parts and blades\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"JOHNH\",\n        \"Name\": \"John Henry Foster\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"compressor service\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"MASTERFL\",\n        \"Name\": \"Master Fluid\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"coolant\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"METALSUP\",\n        \"Name\": \"Metal Supply Co\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"bar stock: 4140, titanium, aluminum\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"STAFFMRK\",\n        \"Name\": \"Staffmark\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"temporary staff\",\n        \"Terms\": \"Net 15\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Vendor\\u00",
+     "ms": 4
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 3028,
+    "out": 214
+   },
+   "providers": {
+    "Cohere": 1,
+    "Relace": 1
+   },
+   "ms": 2292
+  },
+  {
+   "id": "L11",
+   "arm": "B",
+   "rep": 1,
+   "ask": "What department is Marisol Vega in?",
+   "expected_tables": [
+    "Employee"
+   ],
+   "given": [
+    "Employee"
+   ],
+   "answer": "Marisol Vega (employee VEGM) is in the Shipping department.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Employee",
+      "filter": "First_Name eq 'Marisol' and Last_Name eq 'Vega'",
+      "select": "Employee,First_Name,Last_Name,Status,Department"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Employee\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Employee\": \"VEGM\",\n        \"First_Name\": \"Marisol\",\n        \"Last_Name\": \"Vega\",\n        \"Status\": \"Active\",\n        \"Department\": \"Shipping\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Employee\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 10
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 2733,
+    "out": 69
+   },
+   "providers": {
+    "Wafer": 1,
+    "Particle AI": 1
+   },
+   "ms": 1269
+  },
+  {
+   "id": "L12",
+   "arm": "B",
+   "rep": 1,
+   "ask": "When was Tomas Reyes hired?",
+   "expected_tables": [
+    "Employee"
+   ],
+   "given": [
+    "Employee"
+   ],
+   "answer": "Tomas Reyes (employee REYT, Machining) was hired on August 24, 2026.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Employee",
+      "filter": "First_Name eq 'Tomas' and Last_Name eq 'Reyes'",
+      "select": "Employee,First_Name,Last_Name,Status,Type,Department,Hire_Date,Pay_Rate"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Employee\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Employee\": \"REYT\",\n        \"First_Name\": \"Tomas\",\n        \"Last_Name\": \"Reyes\",\n        \"Status\": \"Active\",\n        \"Type\": \"Regular\",\n        \"Department\": \"Machining\",\n        \"Hire_Date\": \"2026-08-24\",\n        \"Pay_Rate\": 20.00\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Employee\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 4
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 2772,
+    "out": 547
+   },
+   "providers": {
+    "CoreWeave": 2
+   },
+   "ms": 5354
+  },
+  {
+   "id": "L13",
+   "arm": "B",
+   "rep": 1,
+   "ask": "What's Brian Lowe's pay rate?",
+   "expected_tables": [
+    "Employee"
+   ],
+   "given": [
+    "Employee"
+   ],
+   "answer": "Brian Lowe (employee LOWB, active) has an hourly pay rate of $23.50.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Employee",
+      "filter": "First_Name eq 'Brian' and Last_Name eq 'Lowe'",
+      "select": "Employee,First_Name,Last_Name,Status,Pay_Rate"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Employee\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Employee\": \"LOWB\",\n        \"First_Name\": \"Brian\",\n        \"Last_Name\": \"Lowe\",\n        \"Status\": \"Active\",\n        \"Pay_Rate\": 23.50\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Employee\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 5
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 2737,
+    "out": 120
+   },
+   "providers": {
+    "Relace": 2
+   },
+   "ms": 2062
+  },
+  {
+   "id": "L14",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Is CNC 4 up or down?",
+   "expected_tables": [
+    "Work_Center"
+   ],
+   "given": [
+    "Work_Center"
+   ],
+   "answer": "CNC 4 is up.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Work_Center",
+      "filter": "Work_Center eq 'CNC 4'"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Work_Center\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Work_Center\": \"CNC 4\",\n        \"Description\": \"Turning center\",\n        \"Department\": \"Machining\",\n        \"Status\": \"Up\",\n        \"Status_Note\": null\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Work_Center\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 26
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 2859,
+    "out": 85
+   },
+   "providers": {
+    "Relace": 2
+   },
+   "ms": 1552
+  },
+  {
+   "id": "L15",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Where is the Hyster forklift kept?",
+   "expected_tables": [
+    "Equipment"
+   ],
+   "given": [
+    "Equipment"
+   ],
+   "answer": "The Hyster forklift (FL-HYSTER) is kept in the Warehouse and is in service.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Equipment",
+      "select": "Equipment,Description,Location,Status,Work_Center"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Equipment\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Equipment\": \"FL-HYSTER\",\n        \"Description\": \"Hyster forklift\",\n        \"Location\": \"Warehouse\",\n        \"Status\": \"In service\",\n        \"Work_Center\": null\n      },\n      {\n        \"Equipment\": \"FL-TOYOTA\",\n        \"Description\": \"Toyota forklift\",\n        \"Location\": \"Dock\",\n        \"Status\": \"In service\",\n        \"Work_Center\": \"SHIPPING\"\n      },\n      {\n        \"Equipment\": \"GAGE-PIN-OLD\",\n        \"Description\": \"Pin gage set\",\n        \"Location\": \"INSPECT-2\",\n        \"Status\": \"In service\",\n        \"Work_Center\": \"INSPECT-2\"\n      },\n      {\n        \"Equipment\": \"SAW-BLADE\",\n        \"Description\": \"Band saw blade stock\",\n        \"Location\": \"Saw\",\n        \"Status\": \"In service\",\n        \"Work_Center\": \"SAW\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Equipment\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 4
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 2914,
+    "out": 123
+   },
+   "providers": {
+    "Relace": 2
+   },
+   "ms": 1709
+  },
+  {
+   "id": "L16",
+   "arm": "B",
+   "rep": 1,
+   "ask": "What's Karl's last name?",
+   "expected_tables": [
+    "Employee"
+   ],
+   "given": [
+    "Employee"
+   ],
+   "answer": "Karl's last name is Moberg (employee KARLM, active, in Sales).",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Employee",
+      "filter": "First_Name eq 'Karl'",
+      "select": "Employee,First_Name,Last_Name,Status,Department"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Employee\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Employee\": \"KARLM\",\n        \"First_Name\": \"Karl\",\n        \"Last_Name\": \"Moberg\",\n        \"Status\": \"Active\",\n        \"Department\": \"Sales\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Employee\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 4
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 2725,
+    "out": 97
+   },
+   "providers": {
+    "Together": 2
+   },
+   "ms": 1103
+  },
+  {
+   "id": "L17",
+   "arm": "B",
+   "rep": 1,
+   "ask": "What equipment do we have at INSPECT-2?",
+   "expected_tables": [
+    "Equipment"
+   ],
+   "given": [
+    "Equipment"
+   ],
+   "answer": "At INSPECT-2 we have one piece of equipment: the pin gage set (GAGE-PIN-OLD), kept right at that work center and currently in service.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Equipment",
+      "filter": "Work_Center eq 'INSPECT-2'"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Equipment\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Equipment\": \"GAGE-PIN-OLD\",\n        \"Description\": \"Pin gage set\",\n        \"Location\": \"INSPECT-2\",\n        \"Status\": \"In service\",\n        \"Work_Center\": \"INSPECT-2\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Equipment\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 36
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 2766,
+    "out": 401
+   },
+   "providers": {
+    "Makora": 1,
+    "Wafer": 1
+   },
+   "ms": 4870
+  },
+  {
+   "id": "L18",
+   "arm": "B",
+   "rep": 1,
+   "ask": "What terms does Brightline have?",
+   "expected_tables": [
+    "Customer"
+   ],
+   "given": [
+    "Customer"
+   ],
+   "answer": "Brightline Medical is on Net 45 terms.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 3,
+   "model_calls": 3,
+   "tool_calls": 2,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Customer",
+      "select": "Customer,Name,Terms",
+      "filter": "Name eq 'Brightline'"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Customer\",\n  \"result\": {\n    \"value\": []\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Customer\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 4
+    },
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Customer",
+      "select": "Customer,Name,Terms"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Customer\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Customer\": \"AETRIUM\",\n        \"Name\": \"Aetrium\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Customer\": \"BRIGHTLINE\",\n        \"Name\": \"Brightline Medical\",\n        \"Terms\": \"Net 45\"\n      },\n      {\n        \"Customer\": \"BSE\",\n        \"Name\": \"BSE\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Customer\": \"COHU-CA\",\n        \"Name\": \"Cohu\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Customer\": \"EXATRON\",\n        \"Name\": \"Exatron\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Customer\": \"MONTANA\",\n        \"Name\": \"Montana Instruments\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Customer\": \"TORO\",\n        \"Name\": \"Toro\",\n        \"Terms\": \"Net 30\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Customer\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 3
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 4321,
+    "out": 212
+   },
+   "providers": {
+    "CoreWeave": 1,
+    "Crusoe": 2
+   },
+   "ms": 4445
+  },
+  {
+   "id": "L19",
+   "arm": "B",
+   "rep": 1,
+   "ask": "What's Montana's credit limit?",
+   "expected_tables": [
+    "Customer"
+   ],
+   "given": [
+    "Customer"
+   ],
+   "answer": "Montana Instruments (customer code MONTANA) has a credit limit of $30,000.00.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 3,
+   "model_calls": 3,
+   "tool_calls": 2,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Customer",
+      "filter": "Name eq 'Montana'",
+      "select": "Customer,Name,Credit_Limit"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Customer\",\n  \"result\": {\n    \"value\": []\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Customer\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 25
+    },
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Customer",
+      "select": "Customer,Name,Credit_Limit"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Customer\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Customer\": \"AETRIUM\",\n        \"Name\": \"Aetrium\",\n        \"Credit_Limit\": 40000.00\n      },\n      {\n        \"Customer\": \"BRIGHTLINE\",\n        \"Name\": \"Brightline Medical\",\n        \"Credit_Limit\": 120000.00\n      },\n      {\n        \"Customer\": \"BSE\",\n        \"Name\": \"BSE\",\n        \"Credit_Limit\": 25000.00\n      },\n      {\n        \"Customer\": \"COHU-CA\",\n        \"Name\": \"Cohu\",\n        \"Credit_Limit\": 60000.00\n      },\n      {\n        \"Customer\": \"EXATRON\",\n        \"Name\": \"Exatron\",\n        \"Credit_Limit\": 150000.00\n      },\n      {\n        \"Customer\": \"MONTANA\",\n        \"Name\": \"Montana Instruments\",\n        \"Credit_Limit\": 30000.00\n      },\n      {\n        \"Customer\": \"TORO\",\n        \"Name\": \"Toro\",\n        \"Credit_Limit\": 50000.00\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Customer\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 4
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 4345,
+    "out": 277
+   },
+   "providers": {
+    "Cohere": 1,
+    "Friendli": 2
+   },
+   "ms": 2420
+  },
+  {
+   "id": "L20",
+   "arm": "B",
+   "rep": 1,
+   "ask": "What do we buy from John Henry?",
+   "expected_tables": [
+    "Vendor"
+   ],
+   "given": [
+    "Vendor"
+   ],
+   "answer": "We buy compressor service from John Henry Foster (vendor JOHNH), an active vendor on Net 30 terms.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Vendor",
+      "select": "Vendor,Name,Status,Supplies,Terms"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Vendor\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Vendor\": \"BLASER\",\n        \"Name\": \"Blaser\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"coolant\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"HANGSTER\",\n        \"Name\": \"Hangsterfer\\u0027s\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"coolant\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"HILL\",\n        \"Name\": \"HILL\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"gages and pins\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"HYDMECH\",\n        \"Name\": \"Hyd-Mech\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"saw parts and blades\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"JOHNH\",\n        \"Name\": \"John Henry Foster\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"compressor service\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"MASTERFL\",\n        \"Name\": \"Master Fluid\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"coolant\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"METALSUP\",\n        \"Name\": \"Metal Supply Co\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"bar stock: 4140, titanium, aluminum\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"STAFFMRK\",\n        \"Name\": \"Staffmark\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"temporary staff\",\n        \"Terms\": \"Net 15\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Vendor\\u00",
+     "ms": 3
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 3046,
+    "out": 154
+   },
+   "providers": {
+    "Cohere": 1,
+    "Friendli": 1
+   },
+   "ms": 1777
+  },
+  {
+   "id": "L21",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Is Hangsterfer still an active vendor?",
+   "expected_tables": [
+    "Vendor"
+   ],
+   "given": [
+    "Vendor"
+   ],
+   "answer": "Yes — Hangsterfer's (vendor code HANGSTER) is still listed as Active; we buy coolant from them.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Vendor",
+      "select": "Vendor,Name,Status,Supplies"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Vendor\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Vendor\": \"BLASER\",\n        \"Name\": \"Blaser\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"coolant\"\n      },\n      {\n        \"Vendor\": \"HANGSTER\",\n        \"Name\": \"Hangsterfer\\u0027s\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"coolant\"\n      },\n      {\n        \"Vendor\": \"HILL\",\n        \"Name\": \"HILL\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"gages and pins\"\n      },\n      {\n        \"Vendor\": \"HYDMECH\",\n        \"Name\": \"Hyd-Mech\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"saw parts and blades\"\n      },\n      {\n        \"Vendor\": \"JOHNH\",\n        \"Name\": \"John Henry Foster\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"compressor service\"\n      },\n      {\n        \"Vendor\": \"MASTERFL\",\n        \"Name\": \"Master Fluid\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"coolant\"\n      },\n      {\n        \"Vendor\": \"METALSUP\",\n        \"Name\": \"Metal Supply Co\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"bar stock: 4140, titanium, aluminum\"\n      },\n      {\n        \"Vendor\": \"STAFFMRK\",\n        \"Name\": \"Staffmark\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"temporary staff\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Vendor\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 4
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 2973,
+    "out": 183
+   },
+   "providers": {
+    "Together": 1,
+    "Cohere": 1
+   },
+   "ms": 1659
+  },
+  {
+   "id": "L22",
+   "arm": "B",
+   "rep": 1,
+   "ask": "What's the part number for the floaters?",
+   "expected_tables": [
+    "Material"
+   ],
+   "given": [
+    "Material"
+   ],
+   "answer": "The floater is part number EPP-D98-2-B, described as \"COPPERHEAD SOCKET FLOATER\".",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Material",
+      "select": "Material,Description"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Material\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Material\": \"4140-BAR-1.25\",\n        \"Description\": \"4140 bar 1.25 in\"\n      },\n      {\n        \"Material\": \"AET-BRG-HSG\",\n        \"Description\": \"Bearing housing\"\n      },\n      {\n        \"Material\": \"AL-6061-BAR-2\",\n        \"Description\": \"6061 aluminum bar 2 in\"\n      },\n      {\n        \"Material\": \"BL-BLANK-100\",\n        \"Description\": \"Titanium blank\"\n      },\n      {\n        \"Material\": \"COH-SKT-220\",\n        \"Description\": \"Socket body\"\n      },\n      {\n        \"Material\": \"EPP-D98-1-A\",\n        \"Description\": \"COPPERHEAD SOCKET BASE\"\n      },\n      {\n        \"Material\": \"EPP-D98-2-B\",\n        \"Description\": \"COPPERHEAD SOCKET FLOATER\"\n      },\n      {\n        \"Material\": \"TI-BAR-1\",\n        \"Description\": \"Titanium bar 1 in (Brightline)\"\n      },\n      {\n        \"Material\": \"TORO-SHAFT-7\",\n        \"Description\": \"Drive shaft\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Material\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 4
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 3030,
+    "out": 140
+   },
+   "providers": {
+    "Crusoe": 1,
+    "CoreWeave": 1
+   },
+   "ms": 1985
+  },
+  {
+   "id": "L23",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Which vendor do we get gage pins from?",
+   "expected_tables": [
+    "Vendor"
+   ],
+   "given": [
+    "Vendor"
+   ],
+   "answer": "We get gage pins from vendor HILL, listed in the vendor file as \"HILL\" (gages and pins), and it's active.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Vendor",
+      "select": "Vendor,Name,Supplies,Status"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Vendor\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Vendor\": \"BLASER\",\n        \"Name\": \"Blaser\",\n        \"Supplies\": \"coolant\",\n        \"Status\": \"Active\"\n      },\n      {\n        \"Vendor\": \"HANGSTER\",\n        \"Name\": \"Hangsterfer\\u0027s\",\n        \"Supplies\": \"coolant\",\n        \"Status\": \"Active\"\n      },\n      {\n        \"Vendor\": \"HILL\",\n        \"Name\": \"HILL\",\n        \"Supplies\": \"gages and pins\",\n        \"Status\": \"Active\"\n      },\n      {\n        \"Vendor\": \"HYDMECH\",\n        \"Name\": \"Hyd-Mech\",\n        \"Supplies\": \"saw parts and blades\",\n        \"Status\": \"Active\"\n      },\n      {\n        \"Vendor\": \"JOHNH\",\n        \"Name\": \"John Henry Foster\",\n        \"Supplies\": \"compressor service\",\n        \"Status\": \"Active\"\n      },\n      {\n        \"Vendor\": \"MASTERFL\",\n        \"Name\": \"Master Fluid\",\n        \"Supplies\": \"coolant\",\n        \"Status\": \"Active\"\n      },\n      {\n        \"Vendor\": \"METALSUP\",\n        \"Name\": \"Metal Supply Co\",\n        \"Supplies\": \"bar stock: 4140, titanium, aluminum\",\n        \"Status\": \"Active\"\n      },\n      {\n        \"Vendor\": \"STAFFMRK\",\n        \"Name\": \"Staffmark\",\n        \"Supplies\": \"temporary staff\",\n        \"Status\": \"Active\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Vendor\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 3
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 2975,
+    "out": 151
+   },
+   "providers": {
+    "CoreWeave": 1,
+    "Cohere": 1
+   },
+   "ms": 2439
+  },
+  {
+   "id": "L24",
+   "arm": "B",
+   "rep": 1,
+   "ask": "What rack is the 4140 bar on?",
+   "expected_tables": [
+    "Material"
+   ],
+   "given": [
+    "Material"
+   ],
+   "answer": "The 4140 bar (stock 4140-BAR-1.25, 4140 bar 1.25 in) is on Rack A.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Material",
+      "select": "Material,Description,Type,Location"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Material\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Material\": \"4140-BAR-1.25\",\n        \"Description\": \"4140 bar 1.25 in\",\n        \"Type\": \"Raw\",\n        \"Location\": \"Rack A\"\n      },\n      {\n        \"Material\": \"AET-BRG-HSG\",\n        \"Description\": \"Bearing housing\",\n        \"Type\": \"Finished\",\n        \"Location\": null\n      },\n      {\n        \"Material\": \"AL-6061-BAR-2\",\n        \"Description\": \"6061 aluminum bar 2 in\",\n        \"Type\": \"Raw\",\n        \"Location\": \"Rack C\"\n      },\n      {\n        \"Material\": \"BL-BLANK-100\",\n        \"Description\": \"Titanium blank\",\n        \"Type\": \"Finished\",\n        \"Location\": null\n      },\n      {\n        \"Material\": \"COH-SKT-220\",\n        \"Description\": \"Socket body\",\n        \"Type\": \"Finished\",\n        \"Location\": null\n      },\n      {\n        \"Material\": \"EPP-D98-1-A\",\n        \"Description\": \"COPPERHEAD SOCKET BASE\",\n        \"Type\": \"Finished\",\n        \"Location\": null\n      },\n      {\n        \"Material\": \"EPP-D98-2-B\",\n        \"Description\": \"COPPERHEAD SOCKET FLOATER\",\n        \"Type\": \"Finished\",\n        \"Location\": null\n      },\n      {\n        \"Material\": \"TI-BAR-1\",\n        \"Description\": \"Titanium bar 1 in (Brightline)\",\n        \"Type\": \"Raw\",\n        \"Location\": \"Rack C\"\n      },\n      {\n        \"Material\": \"TORO-SHAFT-7\",\n        \"Description\": \"Drive shaft\",\n        \"Type\": \"Finished\",\n        \"Location\": null\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Material\\u0027\",",
+     "ms": 3
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 3162,
+    "out": 99
+   },
+   "providers": {
+    "Wafer": 1,
+    "Crusoe": 1
+   },
+   "ms": 1501
+  },
+  {
+   "id": "L25",
+   "arm": "B",
+   "rep": 1,
+   "ask": "What do we buy from Metal Supply?",
+   "expected_tables": [
+    "Vendor"
+   ],
+   "given": [
+    "Vendor"
+   ],
+   "answer": "We buy bar stock from Metal Supply Co — specifically 4140, titanium, and aluminum.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Vendor",
+      "select": "Vendor,Name,Status,Supplies,Terms"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Vendor\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Vendor\": \"BLASER\",\n        \"Name\": \"Blaser\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"coolant\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"HANGSTER\",\n        \"Name\": \"Hangsterfer\\u0027s\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"coolant\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"HILL\",\n        \"Name\": \"HILL\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"gages and pins\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"HYDMECH\",\n        \"Name\": \"Hyd-Mech\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"saw parts and blades\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"JOHNH\",\n        \"Name\": \"John Henry Foster\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"compressor service\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"MASTERFL\",\n        \"Name\": \"Master Fluid\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"coolant\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"METALSUP\",\n        \"Name\": \"Metal Supply Co\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"bar stock: 4140, titanium, aluminum\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"STAFFMRK\",\n        \"Name\": \"Staffmark\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"temporary staff\",\n        \"Terms\": \"Net 15\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Vendor\\u00",
+     "ms": 4
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 3046,
+    "out": 243
+   },
+   "providers": {
+    "Relace": 2
+   },
+   "ms": 4596
+  },
+  {
+   "id": "L26",
+   "arm": "B",
+   "rep": 1,
+   "ask": "When did we order the titanium bar?",
+   "expected_tables": [
+    "Purchase_Order"
+   ],
+   "given": [
+    "Purchase_Order"
+   ],
+   "answer": "We ordered the titanium bar (PO 2, from METALSUP) on 2026-11-05; it's still open.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Purchase_Order"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Purchase_Order\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Purchase_Order\": 1,\n        \"Vendor\": \"HILL\",\n        \"Description\": \"Pin gage set, replacement for INSPECT-2\",\n        \"Order_Date\": \"2026-10-28\",\n        \"Status\": \"Received\",\n        \"Amount\": 612.00\n      },\n      {\n        \"Purchase_Order\": 2,\n        \"Vendor\": \"METALSUP\",\n        \"Description\": \"Titanium bar for Brightline blanks\",\n        \"Order_Date\": \"2026-11-05\",\n        \"Status\": \"Open\",\n        \"Amount\": 8800.00\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Purchase_Order\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 3
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 3042,
+    "out": 131
+   },
+   "providers": {
+    "River": 2
+   },
+   "ms": 2595
+  },
+  {
+   "id": "L27",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Which active jobs are promised before November 21?",
+   "expected_tables": [
+    "Job"
+   ],
+   "given": [
+    "Job"
+   ],
+   "answer": "Two active jobs are promised before November 21: job 3260356 for EXATRON (part EPP-D98-1-A, 800 pieces, due 2026-11-12) and job 3260372 for BSE (part AET-BRG-HSG, 120 pieces, due 2026-11-20).",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 3,
+   "model_calls": 3,
+   "tool_calls": 2,
+   "source_calls": [
+    {
+     "tool": "mssql_describe_entities",
+     "args": {
+      "entities": [
+       "dbo_Job"
+      ]
+     },
+     "error": false,
+     "text": "{\n  \"entities\": [\n    {\n      \"name\": \"dbo_Job\",\n      \"description\": \"\",\n      \"fields\": [],\n      \"permissions\": []\n    }\n  ],\n  \"count\": 1,\n  \"status\": \"success\"\n}",
+     "ms": 15
+    },
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "orderby": [
+       "Promised_Date asc"
+      ],
+      "select": "Job,Customer,Part_Number,Order_Quantity,Shipped_Quantity,Status,Promised_Date",
+      "entity": "dbo_Job",
+      "filter": "Status eq 'Active' and Promised_Date lt 2026-11-21T00:00:00Z"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Job\": 3260356,\n        \"Customer\": \"EXATRON\",\n        \"Part_Number\": \"EPP-D98-1-A\",\n        \"Order_Quantity\": 800,\n        \"Shipped_Quantity\": 0,\n        \"Status\": \"Active\",\n        \"Promised_Date\": \"2026-11-12\"\n      },\n      {\n        \"Job\": 3260372,\n        \"Customer\": \"BSE\",\n        \"Part_Number\": \"AET-BRG-HSG\",\n        \"Order_Quantity\": 120,\n        \"Shipped_Quantity\": 0,\n        \"Status\": \"Active\",\n        \"Promised_Date\": \"2026-11-20\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Job\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 14
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 4740,
+    "out": 742
+   },
+   "providers": {
+    "Crusoe": 1,
+    "CoreWeave": 2
+   },
+   "ms": 6670
+  },
+  {
+   "id": "L28",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Which sales orders came in on or after November 1?",
+   "expected_tables": [
+    "Sales_Order"
+   ],
+   "given": [
+    "Sales_Order"
+   ],
+   "answer": "Three orders came in on or after November 1: #51031 for Exatron (PO 79140, 11/02, Open), #51036 for Brightline (PO BLM-4410, 11/04, Open), and #51040 for Cohu-CA (PO CQ-1188, 11/05, Open).",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "filter": "Order_Date ge 2026-11-01T00:00:00Z",
+      "orderby": [
+       "Order_Date asc"
+      ],
+      "select": "Sales_Order,Customer,Customer_PO,Order_Date,Status",
+      "entity": "dbo_Sales_Order"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Sales_Order\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Sales_Order\": 51031,\n        \"Customer\": \"EXATRON\",\n        \"Customer_PO\": \"79140\",\n        \"Order_Date\": \"2026-11-02\",\n        \"Status\": \"Open\"\n      },\n      {\n        \"Sales_Order\": 51036,\n        \"Customer\": \"BRIGHTLINE\",\n        \"Customer_PO\": \"BLM-4410\",\n        \"Order_Date\": \"2026-11-04\",\n        \"Status\": \"Open\"\n      },\n      {\n        \"Sales_Order\": 51040,\n        \"Customer\": \"COHU-CA\",\n        \"Customer_PO\": \"CQ-1188\",\n        \"Order_Date\": \"2026-11-05\",\n        \"Status\": \"Open\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Sales_Order\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 21
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 3135,
+    "out": 181
+   },
+   "providers": {
+    "BaseTen": 1,
+    "Makora": 1
+   },
+   "ms": 2048
+  },
+  {
+   "id": "L29",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Who punched in on November 4?",
+   "expected_tables": [
+    "Time_Punch",
+    "Employee"
+   ],
+   "given": [
+    "Time_Punch",
+    "Employee"
+   ],
+   "answer": "On November 4 the system shows two people clocking in: Diep Nguyen (NGUD) punched in at 6:55 AM on job 3260357 at CNC 5, and Marisol Vega (VEGM) punched in at 7:00 AM in SHIPPING — both clocked out that same afternoon.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 4,
+   "model_calls": 4,
+   "tool_calls": 3,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Time_Punch",
+      "filter": "Punch_In ge 2026-11-04T00:00:00Z and Punch_In lt 2026-11-05T00:00:00Z",
+      "select": "Time_Punch,Employee,Job,Work_Center,Punch_In,Punch_Out"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Time_Punch\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Time_Punch\": 4,\n        \"Employee\": \"NGUD\",\n        \"Job\": 3260357,\n        \"Work_Center\": \"CNC 5\",\n        \"Punch_In\": \"2026-11-04T06:55:00\",\n        \"Punch_Out\": \"2026-11-04T15:29:00\"\n      },\n      {\n        \"Time_Punch\": 5,\n        \"Employee\": \"VEGM\",\n        \"Job\": null,\n        \"Work_Center\": \"SHIPPING\",\n        \"Punch_In\": \"2026-11-04T07:00:00\",\n        \"Punch_Out\": \"2026-11-04T15:30:00\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Time_Punch\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 25
+    },
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "filter": "Employee eq 'NGUD' or Employee eq 'VEGM'",
+      "entity": "dbo_Employee",
+      "select": "Employee,First_Name,Last_Name"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Employee\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Employee\": \"NGUD\",\n        \"First_Name\": \"Diep\",\n        \"Last_Name\": \"Nguyen\"\n      },\n      {\n        \"Employee\": \"VEGM\",\n        \"First_Name\": \"Marisol\",\n        \"Last_Name\": \"Vega\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Employee\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 14
+    },
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "select": "Time_Punch,Employee,Job,Work_Center,Punch_In,Punch_Out",
+      "entity": "dbo_Time_Punch",
+      "filter": "Punch_In ge 2026-11-04T00:00:00Z and Punch_In lt 2026-11-05T00:00:00Z"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Time_Punch\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Time_Punch\": 4,\n        \"Employee\": \"NGUD\",\n        \"Job\": 3260357,\n        \"Work_Center\": \"CNC 5\",\n        \"Punch_In\": \"2026-11-04T06:55:00\",\n        \"Punch_Out\": \"2026-11-04T15:29:00\"\n      },\n      {\n        \"Time_Punch\": 5,\n        \"Employee\": \"VEGM\",\n        \"Job\": null,\n        \"Work_Center\": \"SHIPPING\",\n        \"Punch_In\": \"2026-11-04T07:00:00\",\n        \"Punch_Out\": \"2026-11-04T15:30:00\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Time_Punch\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 3
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 8920,
+    "out": 845
+   },
+   "providers": {
+    "Wafer": 1,
+    "Makora": 3
+   },
+   "ms": 8702
+  },
+  {
+   "id": "L30",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Which employees were hired this year?",
+   "expected_tables": [
+    "Employee"
+   ],
+   "given": [
+    "Employee"
+   ],
+   "answer": "Two employees were hired this year: Diep Nguyen (NGUD) on 2026-08-03 and Tomas Reyes (REYT) on 2026-08-24.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Employee",
+      "filter": "Hire_Date ge 2026-01-01T00:00:00Z",
+      "select": "Employee,First_Name,Last_Name,Hire_Date"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Employee\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Employee\": \"NGUD\",\n        \"First_Name\": \"Diep\",\n        \"Last_Name\": \"Nguyen\",\n        \"Hire_Date\": \"2026-08-03\"\n      },\n      {\n        \"Employee\": \"REYT\",\n        \"First_Name\": \"Tomas\",\n        \"Last_Name\": \"Reyes\",\n        \"Hire_Date\": \"2026-08-24\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Employee\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 7
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 2777,
+    "out": 132
+   },
+   "providers": {
+    "Particle AI": 1,
+    "Cohere": 1
+   },
+   "ms": 3346
+  },
+  {
+   "id": "L31",
+   "arm": "B",
+   "rep": 1,
+   "ask": "What maintenance tickets were opened in October?",
+   "expected_tables": [
+    "Maintenance"
+   ],
+   "given": [
+    "Maintenance"
+   ],
+   "answer": "One maintenance ticket was opened in October: ticket #1 for CNC 2 on 2026-10-27 — \"Warm-up routine runs long; operator reports slow spindle warm-up\" — and it is still Open.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Maintenance",
+      "filter": "Opened ge 2026-10-01T00:00:00Z and Opened le 2026-10-31T23:59:59Z",
+      "orderby": [
+       "Opened asc"
+      ],
+      "select": "Maintenance,Equipment,Work_Center,Opened,Description,Status"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Maintenance\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Maintenance\": 1,\n        \"Equipment\": null,\n        \"Work_Center\": \"CNC 2\",\n        \"Opened\": \"2026-10-27\",\n        \"Description\": \"Warm-up routine runs long; operator reports slow spindle warm-up\",\n        \"Status\": \"Open\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Maintenance\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 9
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 3157,
+    "out": 357
+   },
+   "providers": {
+    "Relace": 2
+   },
+   "ms": 4161
+  },
+  {
+   "id": "L32",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Which jobs does Exatron have open?",
+   "expected_tables": [
+    "Customer",
+    "Job"
+   ],
+   "given": [
+    "Customer",
+    "Job"
+   ],
+   "answer": "Exatron has three open jobs, all still Active: 3260356 (part EPP-D98-1-A, 800 pcs, promised 2026-11-12 — now past due), 3260357 (EPP-D98-2-B, 600 pcs, promised 2026-12-04), and 3260410 (EPP-D98-2-B, 500 pcs, promised 2026-12-05).",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 3,
+   "model_calls": 3,
+   "tool_calls": 3,
+   "source_calls": [
+    {
+     "tool": "mssql_describe_entities",
+     "args": {
+      "entities": [
+       "dbo_Customer",
+       "dbo_Job"
+      ]
+     },
+     "error": false,
+     "text": "{\n  \"entities\": [\n    {\n      \"name\": \"dbo_Customer\",\n      \"description\": \"\",\n      \"fields\": [],\n      \"permissions\": []\n    },\n    {\n      \"name\": \"dbo_Job\",\n      \"description\": \"\",\n      \"fields\": [],\n      \"permissions\": []\n    }\n  ],\n  \"count\": 2,\n  \"status\": \"success\"\n}",
+     "ms": 2
+    },
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Customer",
+      "filter": "Name eq 'Exatron'",
+      "select": "Customer,Name,Status"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Customer\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Customer\": \"EXATRON\",\n        \"Name\": \"Exatron\",\n        \"Status\": \"Active\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Customer\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 3
+    },
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Job",
+      "orderby": [
+       "Job asc"
+      ],
+      "select": "Job,Part_Number,Order_Quantity,Shipped_Quantity,Status,Priority,Promised_Date",
+      "filter": "Customer eq 'EXATRON'"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Job\": 3260356,\n        \"Part_Number\": \"EPP-D98-1-A\",\n        \"Order_Quantity\": 800,\n        \"Shipped_Quantity\": 0,\n        \"Status\": \"Active\",\n        \"Priority\": 3,\n        \"Promised_Date\": \"2026-11-12\"\n      },\n      {\n        \"Job\": 3260357,\n        \"Part_Number\": \"EPP-D98-2-B\",\n        \"Order_Quantity\": 600,\n        \"Shipped_Quantity\": 0,\n        \"Status\": \"Active\",\n        \"Priority\": 3,\n        \"Promised_Date\": \"2026-12-04\"\n      },\n      {\n        \"Job\": 3260410,\n        \"Part_Number\": \"EPP-D98-2-B\",\n        \"Order_Quantity\": 500,\n        \"Shipped_Quantity\": 0,\n        \"Status\": \"Active\",\n        \"Priority\": 4,\n        \"Promised_Date\": \"2026-12-05\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Job\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 4
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 6503,
+    "out": 1477
+   },
+   "providers": {
+    "Cohere": 1,
+    "Makora": 2
+   },
+   "ms": 10168
+  },
+  {
+   "id": "L33",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Which work center is job 3260372 at right now?",
+   "expected_tables": [
+    "Job_Operation"
+   ],
+   "given": [
+    "Job_Operation"
+   ],
+   "answer": "Job 3260372 is at CNC 1 right now — that step is Active, while the next step (debur) is still Open.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Job_Operation",
+      "filter": "Job eq 3260372",
+      "orderby": [
+       "Sequence asc"
+      ]
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job_Operation\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Job_Operation\": 10,\n        \"Job\": 3260372,\n        \"Sequence\": 10,\n        \"Work_Center\": \"CNC 1\",\n        \"Status\": \"Active\",\n        \"Est_Hours\": 16.00\n      },\n      {\n        \"Job_Operation\": 11,\n        \"Job\": 3260372,\n        \"Sequence\": 20,\n        \"Work_Center\": \"DEBURR\",\n        \"Status\": \"Open\",\n        \"Est_Hours\": 3.00\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Job_Operation\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 8
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 3194,
+    "out": 154
+   },
+   "providers": {
+    "Friendli": 1,
+    "Relace": 1
+   },
+   "ms": 1583
+  },
+  {
+   "id": "L34",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Which customer is job 3260401 for, and what city are they in?",
+   "expected_tables": [
+    "Job",
+    "Customer"
+   ],
+   "given": [
+    "Job",
+    "Customer"
+   ],
+   "answer": "Job 3260401 is for Cohu (customer code COHU-CA), and they're in Poway, CA.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 3,
+   "model_calls": 3,
+   "tool_calls": 2,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Job",
+      "filter": "Job eq 3260401"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Job\": 3260401,\n        \"Customer\": \"COHU-CA\",\n        \"Sales_Order\": 51040,\n        \"Part_Number\": \"COH-SKT-220\",\n        \"Order_Quantity\": 1000,\n        \"Shipped_Quantity\": 0,\n        \"Unit_Price\": 18.40,\n        \"Status\": \"Active\",\n        \"Promised_Date\": \"2026-12-15\",\n        \"Certs_Required\": true,\n        \"Priority\": 5\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Job\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 5
+    },
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Customer",
+      "filter": "Customer eq 'COHU-CA'",
+      "select": "Customer,Name,City,State"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Customer\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Customer\": \"COHU-CA\",\n        \"Name\": \"Cohu\",\n        \"City\": \"Poway\",\n        \"State\": \"CA\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Customer\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 7
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 6286,
+    "out": 191
+   },
+   "providers": {
+    "Crusoe": 1,
+    "Together": 2
+   },
+   "ms": 2579
+  },
+  {
+   "id": "L35",
+   "arm": "B",
+   "rep": 1,
+   "ask": "What open jobs does Brightline have and when are they due?",
+   "expected_tables": [
+    "Customer",
+    "Job"
+   ],
+   "given": [
+    "Customer",
+    "Job"
+   ],
+   "answer": "Brightline Medical has one open job: job 3260455 for part BL-BLANK-100 (2,000 pieces ordered, none shipped yet), which is Active at priority 5 and due to the customer on 2027-02-26.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 3,
+   "model_calls": 3,
+   "tool_calls": 3,
+   "source_calls": [
+    {
+     "tool": "mssql_describe_entities",
+     "args": {
+      "entities": [
+       "dbo_Customer",
+       "dbo_Job"
+      ]
+     },
+     "error": false,
+     "text": "{\n  \"entities\": [\n    {\n      \"name\": \"dbo_Customer\",\n      \"description\": \"\",\n      \"fields\": [],\n      \"permissions\": []\n    },\n    {\n      \"name\": \"dbo_Job\",\n      \"description\": \"\",\n      \"fields\": [],\n      \"permissions\": []\n    }\n  ],\n  \"count\": 2,\n  \"status\": \"success\"\n}",
+     "ms": 2
+    },
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Customer",
+      "select": "Customer,Name"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Customer\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Customer\": \"AETRIUM\",\n        \"Name\": \"Aetrium\"\n      },\n      {\n        \"Customer\": \"BRIGHTLINE\",\n        \"Name\": \"Brightline Medical\"\n      },\n      {\n        \"Customer\": \"BSE\",\n        \"Name\": \"BSE\"\n      },\n      {\n        \"Customer\": \"COHU-CA\",\n        \"Name\": \"Cohu\"\n      },\n      {\n        \"Customer\": \"EXATRON\",\n        \"Name\": \"Exatron\"\n      },\n      {\n        \"Customer\": \"MONTANA\",\n        \"Name\": \"Montana Instruments\"\n      },\n      {\n        \"Customer\": \"TORO\",\n        \"Name\": \"Toro\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Customer\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 4
+    },
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Job",
+      "filter": "Customer eq 'BRIGHTLINE' and Status ne 'Complete' and Status ne 'Closed'",
+      "select": "Job,Part_Number,Order_Quantity,Shipped_Quantity,Status,Priority,Promised_Date",
+      "orderby": [
+       "Promised_Date asc"
+      ]
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Job\": 3260455,\n        \"Part_Number\": \"BL-BLANK-100\",\n        \"Order_Quantity\": 2000,\n        \"Shipped_Quantity\": 0,\n        \"Status\": \"Active\",\n        \"Priority\": 5,\n        \"Promised_Date\": \"2027-02-26\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Job\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 7
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 6600,
+    "out": 826
+   },
+   "providers": {
+    "Cohere": 1,
+    "Particle AI": 2
+   },
+   "ms": 6861
+  },
+  {
+   "id": "L36",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Which jobs still have to go through INSPECT-2?",
+   "expected_tables": [
+    "Job_Operation"
+   ],
+   "given": [
+    "Job_Operation"
+   ],
+   "answer": "Two jobs still have work at INSPECT-2: job 3260356, whose inspection step is Active, and job 3260410, whose inspection step (est. 3 hours) is Open and not yet started.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 3,
+   "model_calls": 3,
+   "tool_calls": 2,
+   "source_calls": [
+    {
+     "tool": "mssql_describe_entities",
+     "args": {
+      "entities": [
+       "dbo_Job_Operation"
+      ]
+     },
+     "error": false,
+     "text": "{\n  \"entities\": [\n    {\n      \"name\": \"dbo_Job_Operation\",\n      \"description\": \"\",\n      \"fields\": [],\n      \"permissions\": []\n    }\n  ],\n  \"count\": 1,\n  \"status\": \"success\"\n}",
+     "ms": 2
+    },
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Job_Operation",
+      "filter": "Work_Center eq 'INSPECT-2' and Status ne 'Complete'",
+      "orderby": [
+       "Job asc",
+       "Sequence asc"
+      ],
+      "first": 200
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job_Operation\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Job_Operation\": 5,\n        \"Job\": 3260356,\n        \"Sequence\": 20,\n        \"Work_Center\": \"INSPECT-2\",\n        \"Status\": \"Active\",\n        \"Est_Hours\": 4.00\n      },\n      {\n        \"Job_Operation\": 13,\n        \"Job\": 3260410,\n        \"Sequence\": 20,\n        \"Work_Center\": \"INSPECT-2\",\n        \"Status\": \"Open\",\n        \"Est_Hours\": 3.00\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Job_Operation\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 28
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 4846,
+    "out": 844
+   },
+   "providers": {
+    "InferenceNet": 3
+   },
+   "ms": 4991
+  },
+  {
+   "id": "L37",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Who ran CNC 5 on November 3?",
+   "expected_tables": [
+    "Time_Punch",
+    "Employee"
+   ],
+   "given": [
+    "Time_Punch",
+    "Employee"
+   ],
+   "answer": "Diep Nguyen ran CNC 5 on November 3, clocked in from 6:58 AM to 3:31 PM on job 3260356.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 3,
+   "model_calls": 3,
+   "tool_calls": 3,
+   "source_calls": [
+    {
+     "tool": "mssql_describe_entities",
+     "args": {
+      "entities": [
+       "dbo_Time_Punch",
+       "dbo_Employee"
+      ]
+     },
+     "error": false,
+     "text": "{\n  \"entities\": [\n    {\n      \"name\": \"dbo_Employee\",\n      \"description\": \"\",\n      \"fields\": [],\n      \"permissions\": []\n    },\n    {\n      \"name\": \"dbo_Time_Punch\",\n      \"description\": \"\",\n      \"fields\": [],\n      \"permissions\": []\n    }\n  ],\n  \"count\": 2,\n  \"status\": \"success\"\n}",
+     "ms": 2
+    },
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Time_Punch",
+      "filter": "Punch_In ge 2026-11-03T00:00:00Z and Punch_In lt 2026-11-04T00:00:00Z",
+      "select": "Time_Punch,Employee,Job,Work_Center,Punch_In,Punch_Out"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Time_Punch\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Time_Punch\": 1,\n        \"Employee\": \"NGUD\",\n        \"Job\": 3260356,\n        \"Work_Center\": \"CNC 5\",\n        \"Punch_In\": \"2026-11-03T06:58:00\",\n        \"Punch_Out\": \"2026-11-03T15:31:00\"\n      },\n      {\n        \"Time_Punch\": 2,\n        \"Employee\": \"REYT\",\n        \"Job\": 4471,\n        \"Work_Center\": \"CNC 4\",\n        \"Punch_In\": \"2026-11-03T07:02:00\",\n        \"Punch_Out\": \"2026-11-03T15:30:00\"\n      },\n      {\n        \"Time_Punch\": 3,\n        \"Employee\": \"LUCASP\",\n        \"Job\": 3260356,\n        \"Work_Center\": \"INSPECT-2\",\n        \"Punch_In\": \"2026-11-03T07:00:00\",\n        \"Punch_Out\": \"2026-11-03T15:30:00\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Time_Punch\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 4
+    },
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Employee",
+      "filter": "Employee eq 'NGUD'",
+      "first": 1,
+      "after": ""
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Employee\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Employee\": \"NGUD\",\n        \"First_Name\": \"Diep\",\n        \"Last_Name\": \"Nguyen\",\n        \"Status\": \"Active\",\n        \"Type\": \"Regular\",\n        \"Department\": \"Machining\",\n        \"Hire_Date\": \"2026-08-03\",\n        \"Pay_Rate\": null\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Employee\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 3
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 6698,
+    "out": 840
+   },
+   "providers": {
+    "Crusoe": 1,
+    "InferenceNet": 2
+   },
+   "ms": 7858
+  },
+  {
+   "id": "L38",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Which vendor is our open purchase order with?",
+   "expected_tables": [
+    "Purchase_Order",
+    "Vendor"
+   ],
+   "given": [
+    "Purchase_Order",
+    "Vendor"
+   ],
+   "answer": "Our only open purchase order (PO 2, titanium bar for Brightline blanks, $8,800, ordered 2026-11-05) is with Metal Supply Co (vendor code METALSUP).",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 3,
+   "model_calls": 3,
+   "tool_calls": 2,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Purchase_Order",
+      "filter": "Status eq 'Open'",
+      "select": "Purchase_Order,Vendor,Description,Order_Date,Status,Amount"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Purchase_Order\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Purchase_Order\": 2,\n        \"Vendor\": \"METALSUP\",\n        \"Description\": \"Titanium bar for Brightline blanks\",\n        \"Order_Date\": \"2026-11-05\",\n        \"Status\": \"Open\",\n        \"Amount\": 8800.00\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Purchase_Order\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 25
+    },
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Vendor",
+      "filter": "Vendor eq 'METALSUP'",
+      "select": "Vendor,Name,Status"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Vendor\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Vendor\": \"METALSUP\",\n        \"Name\": \"Metal Supply Co\",\n        \"Status\": \"Active\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Vendor\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 24
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 6147,
+    "out": 214
+   },
+   "providers": {
+    "Cohere": 1,
+    "Particle AI": 2
+   },
+   "ms": 3503
+  },
+  {
+   "id": "L39",
+   "arm": "B",
+   "rep": 1,
+   "ask": "What part is Toro's job for, and how many pieces?",
+   "expected_tables": [
+    "Customer",
+    "Job"
+   ],
+   "given": [
+    "Customer",
+    "Job"
+   ],
+   "answer": "Toro's job is job 4471, for part TORO-SHAFT-7, with 300 pieces ordered (none shipped yet).",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 3,
+   "model_calls": 3,
+   "tool_calls": 2,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Customer",
+      "select": "Customer,Name"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Customer\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Customer\": \"AETRIUM\",\n        \"Name\": \"Aetrium\"\n      },\n      {\n        \"Customer\": \"BRIGHTLINE\",\n        \"Name\": \"Brightline Medical\"\n      },\n      {\n        \"Customer\": \"BSE\",\n        \"Name\": \"BSE\"\n      },\n      {\n        \"Customer\": \"COHU-CA\",\n        \"Name\": \"Cohu\"\n      },\n      {\n        \"Customer\": \"EXATRON\",\n        \"Name\": \"Exatron\"\n      },\n      {\n        \"Customer\": \"MONTANA\",\n        \"Name\": \"Montana Instruments\"\n      },\n      {\n        \"Customer\": \"TORO\",\n        \"Name\": \"Toro\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Customer\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 2
+    },
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Job",
+      "filter": "Customer eq 'TORO'",
+      "select": "Job,Customer,Part_Number,Order_Quantity,Shipped_Quantity,Status"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Job\": 4471,\n        \"Customer\": \"TORO\",\n        \"Part_Number\": \"TORO-SHAFT-7\",\n        \"Order_Quantity\": 300,\n        \"Shipped_Quantity\": 0,\n        \"Status\": \"Active\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Job\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 4
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 6355,
+    "out": 257
+   },
+   "providers": {
+    "Together": 1,
+    "Crusoe": 2
+   },
+   "ms": 3391
+  },
+  {
+   "id": "L40",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Which machine was Tomas Reyes on, on November 3?",
+   "expected_tables": [
+    "Employee",
+    "Time_Punch"
+   ],
+   "given": [
+    "Employee",
+    "Time_Punch"
+   ],
+   "answer": "On November 3, Tomas Reyes was on CNC 4 — he clocked in at 7:02 AM and out at 3:30 PM that day, on job 4471.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 3,
+   "model_calls": 3,
+   "tool_calls": 2,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Employee",
+      "filter": "First_Name eq 'Tomas' and Last_Name eq 'Reyes'",
+      "select": "Employee,First_Name,Last_Name,Status,Hire_Date"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Employee\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Employee\": \"REYT\",\n        \"First_Name\": \"Tomas\",\n        \"Last_Name\": \"Reyes\",\n        \"Status\": \"Active\",\n        \"Hire_Date\": \"2026-08-24\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Employee\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 4
+    },
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Time_Punch",
+      "filter": "Employee eq 'REYT' and Punch_In ge 2026-11-03T00:00:00Z and Punch_In lt 2026-11-04T00:00:00Z",
+      "select": "Time_Punch,Employee,Job,Work_Center,Punch_In,Punch_Out"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Time_Punch\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Time_Punch\": 2,\n        \"Employee\": \"REYT\",\n        \"Job\": 4471,\n        \"Work_Center\": \"CNC 4\",\n        \"Punch_In\": \"2026-11-03T07:02:00\",\n        \"Punch_Out\": \"2026-11-03T15:30:00\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Time_Punch\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 9
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 6078,
+    "out": 413
+   },
+   "providers": {
+    "Modal": 3
+   },
+   "ms": 4466
+  }
+ ],
+ "changes": [
+  {
+   "id": "C01",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Job 3260372 needs certs with the shipment.",
+   "expected_tables": [
+    "Job"
+   ],
+   "given": [
+    "Job"
+   ],
+   "answer": "I set Certs_Required to true on job 3260372 (BSE, part AET-BRG-HSG), so certs will now go with the shipment.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 3,
+   "model_calls": 3,
+   "tool_calls": 2,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Job",
+      "filter": "Job eq 3260372",
+      "first": 1,
+      "after": ""
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Job\": 3260372,\n        \"Customer\": \"BSE\",\n        \"Sales_Order\": 51019,\n        \"Part_Number\": \"AET-BRG-HSG\",\n        \"Order_Quantity\": 120,\n        \"Shipped_Quantity\": 0,\n        \"Unit_Price\": 32.00,\n        \"Status\": \"Active\",\n        \"Promised_Date\": \"2026-11-20\",\n        \"Certs_Required\": false,\n        \"Priority\": 4\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Job\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 4
+    },
+    {
+     "tool": "mssql_update_record",
+     "args": {
+      "entity": "dbo_Job",
+      "keys": {
+       "Job": 3260372
+      },
+      "fields": {
+       "Certs_Required": true
+      }
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job\",\n  \"result\": {\n    \"Job\": 3260372,\n    \"Customer\": \"BSE\",\n    \"Sales_Order\": 51019,\n    \"Part_Number\": \"AET-BRG-HSG\",\n    \"Order_Quantity\": 120,\n    \"Shipped_Quantity\": 0,\n    \"Unit_Price\": 32,\n    \"Status\": \"Active\",\n    \"Promised_Date\": \"2026-11-20T00:00:00\",\n    \"Certs_Required\": true,\n    \"Priority\": 4\n  },\n  \"message\": \"Successfully updated record in entity \\u0027dbo_Job\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 50
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 5649,
+    "out": 473
+   },
+   "providers": {
+    "InferenceNet": 3
+   },
+   "ms": 3354,
+   "diff": [
+    {
+     "table": "Job",
+     "key": 3260372,
+     "kind": "updated",
+     "columns": [
+      "Certs_Required"
+     ],
+     "before": {
+      "Certs_Required": false
+     },
+     "after": {
+      "Certs_Required": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Job 3260356 shipped complete today, all 800 pieces.",
+   "expected_tables": [
+    "Job"
+   ],
+   "given": [
+    "Job"
+   ],
+   "answer": "Job 3260356 is marked Complete with Shipped_Quantity set to 800 (all pieces of the 800-piece order).",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 3,
+   "model_calls": 3,
+   "tool_calls": 2,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Job",
+      "filter": "Job eq 3260356",
+      "select": "Job,Order_Quantity,Shipped_Quantity,Status"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Job\": 3260356,\n        \"Order_Quantity\": 800,\n        \"Shipped_Quantity\": 0,\n        \"Status\": \"Active\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Job\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 3
+    },
+    {
+     "tool": "mssql_update_record",
+     "args": {
+      "entity": "dbo_Job",
+      "fields": {
+       "Shipped_Quantity": 800,
+       "Status": "Complete"
+      },
+      "keys": {
+       "Job": 3260356
+      }
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job\",\n  \"result\": {\n    \"Job\": 3260356,\n    \"Customer\": \"EXATRON\",\n    \"Sales_Order\": 51012,\n    \"Part_Number\": \"EPP-D98-1-A\",\n    \"Order_Quantity\": 800,\n    \"Shipped_Quantity\": 800,\n    \"Unit_Price\": 12.75,\n    \"Status\": \"Complete\",\n    \"Promised_Date\": \"2026-11-12T00:00:00\",\n    \"Certs_Required\": false,\n    \"Priority\": 3\n  },\n  \"message\": \"Successfully updated record in entity \\u0027dbo_Job\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 52
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 5519,
+    "out": 128
+   },
+   "providers": {
+    "Venice": 1,
+    "Modal": 2
+   },
+   "ms": 2980,
+   "diff": [
+    {
+     "table": "Job",
+     "key": 3260356,
+     "kind": "updated",
+     "columns": [
+      "Shipped_Quantity",
+      "Status"
+     ],
+     "before": {
+      "Shipped_Quantity": 0,
+      "Status": "Active"
+     },
+     "after": {
+      "Shipped_Quantity": 800,
+      "Status": "Complete"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Put job 3260401 on hold.",
+   "expected_tables": [
+    "Job"
+   ],
+   "given": [
+    "Job"
+   ],
+   "answer": "Job 3260401 is now on hold (Status set to Hold).",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_update_record",
+     "args": {
+      "entity": "dbo_Job",
+      "fields": {
+       "Status": "Hold"
+      },
+      "keys": {
+       "Job": 3260401
+      }
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job\",\n  \"result\": {\n    \"Job\": 3260401,\n    \"Customer\": \"COHU-CA\",\n    \"Sales_Order\": 51040,\n    \"Part_Number\": \"COH-SKT-220\",\n    \"Order_Quantity\": 1000,\n    \"Shipped_Quantity\": 0,\n    \"Unit_Price\": 18.4,\n    \"Status\": \"Hold\",\n    \"Promised_Date\": \"2026-12-15T00:00:00\",\n    \"Certs_Required\": true,\n    \"Priority\": 5\n  },\n  \"message\": \"Successfully updated record in entity \\u0027dbo_Job\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 25
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 3555,
+    "out": 61
+   },
+   "providers": {
+    "Particle AI": 1,
+    "Wafer": 1
+   },
+   "ms": 2938,
+   "diff": [
+    {
+     "table": "Job",
+     "key": 3260401,
+     "kind": "updated",
+     "columns": [
+      "Status"
+     ],
+     "before": {
+      "Status": "Active"
+     },
+     "after": {
+      "Status": "Hold"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Toro's job 4471 is now promised for December 1.",
+   "expected_tables": [
+    "Job"
+   ],
+   "given": [
+    "Job"
+   ],
+   "answer": "Done — job 4471 for Toro now has a promised date of 2026-12-01.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_update_record",
+     "args": {
+      "entity": "dbo_Job",
+      "fields": {
+       "Promised_Date": "2026-12-01"
+      },
+      "keys": {
+       "Job": 4471
+      }
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job\",\n  \"result\": {\n    \"Job\": 4471,\n    \"Customer\": \"TORO\",\n    \"Sales_Order\": 51007,\n    \"Part_Number\": \"TORO-SHAFT-7\",\n    \"Order_Quantity\": 300,\n    \"Shipped_Quantity\": 0,\n    \"Unit_Price\": 9.6,\n    \"Status\": \"Active\",\n    \"Promised_Date\": \"2026-12-01T00:00:00\",\n    \"Certs_Required\": false,\n    \"Priority\": 5\n  },\n  \"message\": \"Successfully updated record in entity \\u0027dbo_Job\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 8
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 3566,
+    "out": 294
+   },
+   "providers": {
+    "Makora": 1,
+    "Particle AI": 1
+   },
+   "ms": 6038,
+   "diff": [
+    {
+     "table": "Job",
+     "key": 4471,
+     "kind": "updated",
+     "columns": [
+      "Promised_Date"
+     ],
+     "before": {
+      "Promised_Date": "2026-11-24"
+     },
+     "after": {
+      "Promised_Date": "2026-12-01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Exatron raised job 3260410 to 650 pieces.",
+   "expected_tables": [
+    "Job"
+   ],
+   "given": [
+    "Job"
+   ],
+   "answer": "Raised job 3260410 (Exatron, part EPP-D98-2-B) from its previous order quantity to 650 pieces.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_update_record",
+     "args": {
+      "entity": "dbo_Job",
+      "fields": {
+       "Order_Quantity": 650
+      },
+      "keys": {
+       "Job": 3260410
+      }
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job\",\n  \"result\": {\n    \"Job\": 3260410,\n    \"Customer\": \"EXATRON\",\n    \"Sales_Order\": 51031,\n    \"Part_Number\": \"EPP-D98-2-B\",\n    \"Order_Quantity\": 650,\n    \"Shipped_Quantity\": 0,\n    \"Unit_Price\": 14.2,\n    \"Status\": \"Active\",\n    \"Promised_Date\": \"2026-12-05T00:00:00\",\n    \"Certs_Required\": false,\n    \"Priority\": 4\n  },\n  \"message\": \"Successfully updated record in entity \\u0027dbo_Job\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 25
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 3564,
+    "out": 85
+   },
+   "providers": {
+    "Venice": 1,
+    "InferenceNet": 1
+   },
+   "ms": 1425,
+   "diff": [
+    {
+     "table": "Job",
+     "key": 3260410,
+     "kind": "updated",
+     "columns": [
+      "Order_Quantity"
+     ],
+     "before": {
+      "Order_Quantity": 500
+     },
+     "after": {
+      "Order_Quantity": 650
+     }
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Set the priority on job 3260455 to 2.",
+   "expected_tables": [
+    "Job"
+   ],
+   "given": [
+    "Job"
+   ],
+   "answer": "Set the priority on job 3260455 (BRIGHTLINE, part BL-BLANK-100) to 2.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_update_record",
+     "args": {
+      "entity": "dbo_Job",
+      "fields": {
+       "Priority": 2
+      },
+      "keys": {
+       "Job": 3260455
+      }
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job\",\n  \"result\": {\n    \"Job\": 3260455,\n    \"Customer\": \"BRIGHTLINE\",\n    \"Sales_Order\": 51036,\n    \"Part_Number\": \"BL-BLANK-100\",\n    \"Order_Quantity\": 2000,\n    \"Shipped_Quantity\": 0,\n    \"Unit_Price\": 41,\n    \"Status\": \"Active\",\n    \"Promised_Date\": \"2027-02-26T00:00:00\",\n    \"Certs_Required\": true,\n    \"Priority\": 2\n  },\n  \"message\": \"Successfully updated record in entity \\u0027dbo_Job\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 6
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 3560,
+    "out": 204
+   },
+   "providers": {
+    "Cohere": 1,
+    "CoreWeave": 1
+   },
+   "ms": 1957,
+   "diff": [
+    {
+     "table": "Job",
+     "key": 3260455,
+     "kind": "updated",
+     "columns": [
+      "Priority"
+     ],
+     "before": {
+      "Priority": 5
+     },
+     "after": {
+      "Priority": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "arm": "B",
+   "rep": 1,
+   "ask": "INSPECT-2 is down until the gauge is recalibrated.",
+   "expected_tables": [
+    "Work_Center"
+   ],
+   "given": [
+    "Work_Center"
+   ],
+   "answer": "INSPECT-2 is now marked Down with the note \"down until gauge is recalibrated\".",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 4,
+   "model_calls": 4,
+   "tool_calls": 3,
+   "source_calls": [
+    {
+     "tool": "mssql_describe_entities",
+     "args": {
+      "entities": [
+       "dbo_Work_Center"
+      ]
+     },
+     "error": false,
+     "text": "{\n  \"entities\": [\n    {\n      \"name\": \"dbo_Work_Center\",\n      \"description\": \"\",\n      \"fields\": [],\n      \"permissions\": []\n    }\n  ],\n  \"count\": 1,\n  \"status\": \"success\"\n}",
+     "ms": 3
+    },
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Work_Center",
+      "filter": "Work_Center eq 'INSPECT-2'"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Work_Center\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Work_Center\": \"INSPECT-2\",\n        \"Description\": \"In-process inspection, gage bench\",\n        \"Department\": \"Quality\",\n        \"Status\": \"Up\",\n        \"Status_Note\": null\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Work_Center\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 4
+    },
+    {
+     "tool": "mssql_update_record",
+     "args": {
+      "entity": "dbo_Work_Center",
+      "fields": {
+       "Status": "Down",
+       "Status_Note": "down until gauge is recalibrated"
+      },
+      "keys": {
+       "Work_Center": "INSPECT-2"
+      }
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Work_Center\",\n  \"result\": {\n    \"Work_Center\": \"INSPECT-2\",\n    \"Description\": \"In-process inspection, gage bench\",\n    \"Department\": \"Quality\",\n    \"Status\": \"Down\",\n    \"Status_Note\": \"down until gauge is recalibrated\"\n  },\n  \"message\": \"Successfully updated record in entity \\u0027dbo_Work_Center\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 6
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 7084,
+    "out": 501
+   },
+   "providers": {
+    "Makora": 1,
+    "River": 3
+   },
+   "ms": 6935,
+   "diff": [
+    {
+     "table": "Work_Center",
+     "key": "INSPECT-2",
+     "kind": "updated",
+     "columns": [
+      "Status",
+      "Status_Note"
+     ],
+     "before": {
+      "Status": "Up",
+      "Status_Note": null
+     },
+     "after": {
+      "Status": "Down",
+      "Status_Note": "down until gauge is recalibrated"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Sales order 51012 has shipped.",
+   "expected_tables": [
+    "Sales_Order"
+   ],
+   "given": [
+    "Sales_Order"
+   ],
+   "answer": "Marked sales order 51012 (EXATRON, PO 78912) as Shipped.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_update_record",
+     "args": {
+      "entity": "dbo_Sales_Order",
+      "keys": {
+       "Sales_Order": 51012
+      },
+      "fields": {
+       "Status": "Shipped"
+      }
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Sales_Order\",\n  \"result\": {\n    \"Sales_Order\": 51012,\n    \"Customer\": \"EXATRON\",\n    \"Customer_PO\": \"78912\",\n    \"Order_Date\": \"2026-10-20T00:00:00\",\n    \"Status\": \"Shipped\"\n  },\n  \"message\": \"Successfully updated record in entity \\u0027dbo_Sales_Order\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 6
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 3467,
+    "out": 508
+   },
+   "providers": {
+    "InferenceNet": 2
+   },
+   "ms": 2724,
+   "diff": [
+    {
+     "table": "Sales_Order",
+     "key": 51012,
+     "kind": "updated",
+     "columns": [
+      "Status"
+     ],
+     "before": {
+      "Status": "Open"
+     },
+     "after": {
+      "Status": "Shipped"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C09",
+   "arm": "B",
+   "rep": 1,
+   "ask": "The PO number on sales order 51040 should be CQ-1188-A.",
+   "expected_tables": [
+    "Sales_Order"
+   ],
+   "given": [
+    "Sales_Order"
+   ],
+   "answer": "Done — sales order 51040's PO number is now CQ-1188-A.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 2,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "source_calls": [
+    {
+     "tool": "mssql_update_record",
+     "args": {
+      "fields": {
+       "Customer_PO": "CQ-1188-A"
+      },
+      "keys": {
+       "Sales_Order": 51040
+      },
+      "entity": "dbo_Sales_Order"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Sales_Order\",\n  \"result\": {\n    \"Sales_Order\": 51040,\n    \"Customer\": \"COHU-CA\",\n    \"Customer_PO\": \"CQ-1188-A\",\n    \"Order_Date\": \"2026-11-05T00:00:00\",\n    \"Status\": \"Open\"\n  },\n  \"message\": \"Successfully updated record in entity \\u0027dbo_Sales_Order\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 5
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 3495,
+    "out": 337
+   },
+   "providers": {
+    "CoreWeave": 1,
+    "Wafer": 1
+   },
+   "ms": 3180,
+   "diff": [
+    {
+     "table": "Sales_Order",
+     "key": 51040,
+     "kind": "updated",
+     "columns": [
+      "Customer_PO"
+     ],
+     "before": {
+      "Customer_PO": "CQ-1188"
+     },
+     "after": {
+      "Customer_PO": "CQ-1188-A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "arm": "B",
+   "rep": 1,
+   "ask": "The CNC 1 step on job 3260372 is finished.",
+   "expected_tables": [
+    "Job_Operation"
+   ],
+   "given": [
+    "Job_Operation"
+   ],
+   "answer": "Marked the CNC 1 step on job 3260372 as Complete; the DEBURR step is still Open.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 3,
+   "model_calls": 3,
+   "tool_calls": 2,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Job_Operation",
+      "filter": "Job eq 3260372",
+      "orderby": [
+       "Sequence asc"
+      ]
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job_Operation\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Job_Operation\": 10,\n        \"Job\": 3260372,\n        \"Sequence\": 10,\n        \"Work_Center\": \"CNC 1\",\n        \"Status\": \"Active\",\n        \"Est_Hours\": 16.00\n      },\n      {\n        \"Job_Operation\": 11,\n        \"Job\": 3260372,\n        \"Sequence\": 20,\n        \"Work_Center\": \"DEBURR\",\n        \"Status\": \"Open\",\n        \"Est_Hours\": 3.00\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Job_Operation\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 3
+    },
+    {
+     "tool": "mssql_update_record",
+     "args": {
+      "entity": "dbo_Job_Operation",
+      "keys": {
+       "Job_Operation": 10
+      },
+      "fields": {
+       "Status": "Complete"
+      }
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job_Operation\",\n  \"result\": {\n    \"Job_Operation\": 10,\n    \"Job\": 3260372,\n    \"Sequence\": 10,\n    \"Work_Center\": \"CNC 1\",\n    \"Status\": \"Complete\",\n    \"Est_Hours\": 16\n  },\n  \"message\": \"Successfully updated record in entity \\u0027dbo_Job_Operation\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 27
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 5773,
+    "out": 227
+   },
+   "providers": {
+    "Relace": 1,
+    "InferenceNet": 2
+   },
+   "ms": 2132,
+   "diff": [
+    {
+     "table": "Job_Operation",
+     "key": 10,
+     "kind": "updated",
+     "columns": [
+      "Status"
+     ],
+     "before": {
+      "Status": "Active"
+     },
+     "after": {
+      "Status": "Complete"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Job 3260356 is through INSPECT-2.",
+   "expected_tables": [
+    "Job_Operation"
+   ],
+   "given": [
+    "Job_Operation"
+   ],
+   "answer": "Marked the INSPECT-2 step (Job_Operation 5, Sequence 20) of job 3260356 as Complete; the FINAL INSP step remains Open.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 3,
+   "model_calls": 3,
+   "tool_calls": 3,
+   "source_calls": [
+    {
+     "tool": "mssql_describe_entities",
+     "args": {
+      "entities": [
+       "dbo_Job_Operation"
+      ]
+     },
+     "error": false,
+     "text": "{\n  \"entities\": [\n    {\n      \"name\": \"dbo_Job_Operation\",\n      \"description\": \"\",\n      \"fields\": [],\n      \"permissions\": []\n    }\n  ],\n  \"count\": 1,\n  \"status\": \"success\"\n}",
+     "ms": 3
+    },
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "filter": "Job eq 3260356",
+      "orderby": [
+       "Sequence asc"
+      ],
+      "entity": "dbo_Job_Operation"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job_Operation\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Job_Operation\": 4,\n        \"Job\": 3260356,\n        \"Sequence\": 10,\n        \"Work_Center\": \"CNC 5\",\n        \"Status\": \"Complete\",\n        \"Est_Hours\": 14.00\n      },\n      {\n        \"Job_Operation\": 5,\n        \"Job\": 3260356,\n        \"Sequence\": 20,\n        \"Work_Center\": \"INSPECT-2\",\n        \"Status\": \"Active\",\n        \"Est_Hours\": 4.00\n      },\n      {\n        \"Job_Operation\": 6,\n        \"Job\": 3260356,\n        \"Sequence\": 30,\n        \"Work_Center\": \"FINAL INSP\",\n        \"Status\": \"Open\",\n        \"Est_Hours\": 3.00\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Job_Operation\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 3
+    },
+    {
+     "tool": "mssql_update_record",
+     "args": {
+      "entity": "dbo_Job_Operation",
+      "keys": {
+       "Job_Operation": 5
+      },
+      "fields": {
+       "Status": "Complete"
+      }
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job_Operation\",\n  \"result\": {\n    \"Job_Operation\": 5,\n    \"Job\": 3260356,\n    \"Sequence\": 20,\n    \"Work_Center\": \"INSPECT-2\",\n    \"Status\": \"Complete\",\n    \"Est_Hours\": 4\n  },\n  \"message\": \"Successfully updated record in entity \\u0027dbo_Job_Operation\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 11
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 6037,
+    "out": 518
+   },
+   "providers": {
+    "CoreWeave": 1,
+    "Cohere": 2
+   },
+   "ms": 3895,
+   "diff": [
+    {
+     "table": "Job_Operation",
+     "key": 5,
+     "kind": "updated",
+     "columns": [
+      "Status"
+     ],
+     "before": {
+      "Status": "Active"
+     },
+     "after": {
+      "Status": "Complete"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Bump the estimate on the CNC 3 step of job 3260455 to 46 hours.",
+   "expected_tables": [
+    "Job_Operation"
+   ],
+   "given": [
+    "Job_Operation"
+   ],
+   "answer": "Done — the CNC 3 step (sequence 20) on job 3260455 now has an estimate of 46 hours, up from 40.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 3,
+   "model_calls": 3,
+   "tool_calls": 2,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Job_Operation",
+      "filter": "Job eq 3260455",
+      "orderby": [
+       "Sequence asc"
+      ]
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job_Operation\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Job_Operation\": 14,\n        \"Job\": 3260455,\n        \"Sequence\": 10,\n        \"Work_Center\": \"SAW\",\n        \"Status\": \"Open\",\n        \"Est_Hours\": 6.00\n      },\n      {\n        \"Job_Operation\": 15,\n        \"Job\": 3260455,\n        \"Sequence\": 20,\n        \"Work_Center\": \"CNC 3\",\n        \"Status\": \"Open\",\n        \"Est_Hours\": 40.00\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Job_Operation\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 3
+    },
+    {
+     "tool": "mssql_update_record",
+     "args": {
+      "entity": "dbo_Job_Operation",
+      "keys": {
+       "Job_Operation": 15
+      },
+      "fields": {
+       "Est_Hours": 46
+      }
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job_Operation\",\n  \"result\": {\n    \"Job_Operation\": 15,\n    \"Job\": 3260455,\n    \"Sequence\": 20,\n    \"Work_Center\": \"CNC 3\",\n    \"Status\": \"Open\",\n    \"Est_Hours\": 46\n  },\n  \"message\": \"Successfully updated record in entity \\u0027dbo_Job_Operation\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 25
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 5794,
+    "out": 184
+   },
+   "providers": {
+    "Wafer": 1,
+    "Friendli": 2
+   },
+   "ms": 2818,
+   "diff": [
+    {
+     "table": "Job_Operation",
+     "key": 15,
+     "kind": "updated",
+     "columns": [
+      "Est_Hours"
+     ],
+     "before": {
+      "Est_Hours": 40
+     },
+     "after": {
+      "Est_Hours": 46
+     }
+    }
+   ]
+  },
+  {
+   "id": "C13",
+   "arm": "B",
+   "rep": 1,
+   "ask": "The inspection step on job 3260410 should run at FINAL INSP, not INSPECT-2.",
+   "expected_tables": [
+    "Job_Operation",
+    "Work_Center"
+   ],
+   "given": [
+    "Job_Operation",
+    "Work_Center"
+   ],
+   "answer": "The inspection step on job 3260410 (Sequence 20, Est_Hours 3) now runs at FINAL INSP instead of INSPECT-2.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 3,
+   "model_calls": 3,
+   "tool_calls": 2,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Job_Operation",
+      "filter": "Job eq 3260410",
+      "orderby": [
+       "Sequence asc"
+      ]
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job_Operation\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Job_Operation\": 12,\n        \"Job\": 3260410,\n        \"Sequence\": 10,\n        \"Work_Center\": \"CNC 5\",\n        \"Status\": \"Open\",\n        \"Est_Hours\": 8.00\n      },\n      {\n        \"Job_Operation\": 13,\n        \"Job\": 3260410,\n        \"Sequence\": 20,\n        \"Work_Center\": \"INSPECT-2\",\n        \"Status\": \"Open\",\n        \"Est_Hours\": 3.00\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Job_Operation\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 2
+    },
+    {
+     "tool": "mssql_update_record",
+     "args": {
+      "entity": "dbo_Job_Operation",
+      "keys": {
+       "Job_Operation": 13
+      },
+      "fields": {
+       "Work_Center": "FINAL INSP"
+      }
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job_Operation\",\n  \"result\": {\n    \"Job_Operation\": 13,\n    \"Job\": 3260410,\n    \"Sequence\": 20,\n    \"Work_Center\": \"FINAL INSP\",\n    \"Status\": \"Open\",\n    \"Est_Hours\": 3\n  },\n  \"message\": \"Successfully updated record in entity \\u0027dbo_Job_Operation\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 25
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 7455,
+    "out": 211
+   },
+   "providers": {
+    "Wafer": 1,
+    "InferenceNet": 2
+   },
+   "ms": 2412,
+   "diff": [
+    {
+     "table": "Job_Operation",
+     "key": 13,
+     "kind": "updated",
+     "columns": [
+      "Work_Center"
+     ],
+     "before": {
+      "Work_Center": "INSPECT-2"
+     },
+     "after": {
+      "Work_Center": "FINAL INSP"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C14",
+   "arm": "B",
+   "rep": 1,
+   "ask": "The titanium bar came in from Metal Supply.",
+   "expected_tables": [
+    "Purchase_Order",
+    "Vendor"
+   ],
+   "given": [
+    "Purchase_Order",
+    "Vendor"
+   ],
+   "answer": "Marked PO 2 (the $8,800 titanium bar order for the Brightline blanks from Metal Supply Co, placed 2026-11-05) as Received.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 4,
+   "model_calls": 4,
+   "tool_calls": 4,
+   "source_calls": [
+    {
+     "tool": "mssql_describe_entities",
+     "args": {
+      "nameOnly": true
+     },
+     "error": false,
+     "text": "{\n  \"entities\": [\n    {\n      \"name\": \"dbo_Customer\",\n      \"description\": \"\"\n    },\n    {\n      \"name\": \"dbo_Employee\",\n      \"description\": \"\"\n    },\n    {\n      \"name\": \"dbo_Equipment\",\n      \"description\": \"\"\n    },\n    {\n      \"name\": \"dbo_Job\",\n      \"description\": \"\"\n    },\n    {\n      \"name\": \"dbo_Job_Operation\",\n      \"description\": \"\"\n    },\n    {\n      \"name\": \"dbo_Maintenance\",\n      \"description\": \"\"\n    },\n    {\n      \"name\": \"dbo_Material\",\n      \"description\": \"\"\n    },\n    {\n      \"name\": \"dbo_Purchase_Order\",\n      \"description\": \"\"\n    },\n    {\n      \"name\": \"dbo_Sales_Order\",\n      \"description\": \"\"\n    },\n    {\n      \"name\": \"dbo_Time_Punch\",\n      \"description\": \"\"\n    },\n    {\n      \"name\": \"dbo_Vendor\",\n      \"description\": \"\"\n    },\n    {\n      \"name\": \"dbo_Work_Center\",\n      \"description\": \"\"\n    }\n  ],\n  \"count\": 12,\n  \"status\": \"success\"\n}",
+     "ms": 2
+    },
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Vendor"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Vendor\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Vendor\": \"BLASER\",\n        \"Name\": \"Blaser\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"coolant\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"HANGSTER\",\n        \"Name\": \"Hangsterfer\\u0027s\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"coolant\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"HILL\",\n        \"Name\": \"HILL\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"gages and pins\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"HYDMECH\",\n        \"Name\": \"Hyd-Mech\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"saw parts and blades\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"JOHNH\",\n        \"Name\": \"John Henry Foster\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"compressor service\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"MASTERFL\",\n        \"Name\": \"Master Fluid\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"coolant\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"METALSUP\",\n        \"Name\": \"Metal Supply Co\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"bar stock: 4140, titanium, aluminum\",\n        \"Terms\": \"Net 30\"\n      },\n      {\n        \"Vendor\": \"STAFFMRK\",\n        \"Name\": \"Staffmark\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"temporary staff\",\n        \"Terms\": \"Net 15\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Vendor\\u00",
+     "ms": 2
+    },
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Purchase_Order",
+      "filter": "Vendor eq 'METALSUP' and Status eq 'Open'"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Purchase_Order\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Purchase_Order\": 2,\n        \"Vendor\": \"METALSUP\",\n        \"Description\": \"Titanium bar for Brightline blanks\",\n        \"Order_Date\": \"2026-11-05\",\n        \"Status\": \"Open\",\n        \"Amount\": 8800.00\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Purchase_Order\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 27
+    },
+    {
+     "tool": "mssql_update_record",
+     "args": {
+      "entity": "dbo_Purchase_Order",
+      "fields": {
+       "Status": "Received"
+      },
+      "keys": {
+       "Purchase_Order": 2
+      }
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Purchase_Order\",\n  \"result\": {\n    \"Purchase_Order\": 2,\n    \"Vendor\": \"METALSUP\",\n    \"Description\": \"Titanium bar for Brightline blanks\",\n    \"Order_Date\": \"2026-11-05T00:00:00\",\n    \"Status\": \"Received\",\n    \"Amount\": 8800\n  },\n  \"message\": \"Successfully updated record in entity \\u0027dbo_Purchase_Order\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 7
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 11183,
+    "out": 701
+   },
+   "providers": {
+    "Cohere": 1,
+    "Together": 3
+   },
+   "ms": 5951,
+   "diff": [
+    {
+     "table": "Purchase_Order",
+     "key": 2,
+     "kind": "updated",
+     "columns": [
+      "Status"
+     ],
+     "before": {
+      "Status": "Open"
+     },
+     "after": {
+      "Status": "Received"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C15",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Close the CNC 2 warm-up ticket, it's fixed.",
+   "expected_tables": [
+    "Maintenance"
+   ],
+   "given": [
+    "Maintenance"
+   ],
+   "answer": "Closed ticket #1 (CNC 2 warm-up routine, opened 2026-10-27) — it now shows as Closed.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 3,
+   "model_calls": 3,
+   "tool_calls": 2,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "filter": "Work_Center eq 'CNC 2' and Status eq 'Open'",
+      "select": "Maintenance,Work_Center,Opened,Description,Status",
+      "entity": "dbo_Maintenance"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Maintenance\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Maintenance\": 1,\n        \"Work_Center\": \"CNC 2\",\n        \"Opened\": \"2026-10-27\",\n        \"Description\": \"Warm-up routine runs long; operator reports slow spindle warm-up\",\n        \"Status\": \"Open\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Maintenance\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 30
+    },
+    {
+     "tool": "mssql_update_record",
+     "args": {
+      "entity": "dbo_Maintenance",
+      "keys": {
+       "Maintenance": 1
+      },
+      "fields": {
+       "Status": "Closed"
+      }
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Maintenance\",\n  \"result\": {\n    \"Maintenance\": 1,\n    \"Equipment\": null,\n    \"Work_Center\": \"CNC 2\",\n    \"Opened\": \"2026-10-27T00:00:00\",\n    \"Description\": \"Warm-up routine runs long; operator reports slow spindle warm-up\",\n    \"Status\": \"Closed\"\n  },\n  \"message\": \"Successfully updated record in entity \\u0027dbo_Maintenance\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 28
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 5656,
+    "out": 405
+   },
+   "providers": {
+    "CoreWeave": 1,
+    "Together": 2
+   },
+   "ms": 5396,
+   "diff": [
+    {
+     "table": "Maintenance",
+     "key": 1,
+     "kind": "updated",
+     "columns": [
+      "Status"
+     ],
+     "before": {
+      "Status": "Open"
+     },
+     "after": {
+      "Status": "Closed"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C16",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Log it: coolant on CNC 1 read 4 percent, topped up and rechecked at 7. Done.",
+   "expected_tables": [
+    "Maintenance",
+    "Work_Center"
+   ],
+   "given": [
+    "Maintenance",
+    "Work_Center"
+   ],
+   "answer": "Logged it as a closed maintenance ticket (No. 3) on CNC 1, dated 2026-11-17: coolant read 4 percent, topped up and rechecked at 7 percent.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 3,
+   "model_calls": 3,
+   "tool_calls": 2,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Work_Center",
+      "filter": "Work_Center eq 'CNC 1'"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Work_Center\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Work_Center\": \"CNC 1\",\n        \"Description\": \"Vertical machining center\",\n        \"Department\": \"Machining\",\n        \"Status\": \"Up\",\n        \"Status_Note\": null\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Work_Center\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 2
+    },
+    {
+     "tool": "mssql_create_record",
+     "args": {
+      "data": {
+       "Description": "Coolant concentration on CNC 1 read 4 percent; topped up and rechecked at 7 percent.",
+       "Opened": "2026-11-17",
+       "Status": "Closed",
+       "Work_Center": "CNC 1"
+      },
+      "entity": "dbo_Maintenance"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Maintenance\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Maintenance\": 3,\n        \"Equipment\": null,\n        \"Work_Center\": \"CNC 1\",\n        \"Opened\": \"2026-11-17T00:00:00\",\n        \"Description\": \"Coolant concentration on CNC 1 read 4 percent; topped up and rechecked at 7 percent.\",\n        \"Status\": \"Closed\"\n      }\n    ]\n  },\n  \"message\": \"Successfully created record in entity \\u0027dbo_Maintenance\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 29
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 7342,
+    "out": 177
+   },
+   "providers": {
+    "Particle AI": 1,
+    "Wafer": 2
+   },
+   "ms": 3504,
+   "diff": [
+    {
+     "table": "Maintenance",
+     "key": 3,
+     "kind": "created",
+     "after": {
+      "Maintenance": 3,
+      "Equipment": null,
+      "Work_Center": "CNC 1",
+      "Opened": "2026-11-17",
+      "Description": "Coolant concentration on CNC 1 read 4 percent; topped up and rechecked at 7 percent.",
+      "Status": "Closed"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C17",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Open a maintenance ticket on the Toyota forklift: the backup beeper isn't working.",
+   "expected_tables": [
+    "Maintenance",
+    "Equipment"
+   ],
+   "given": [
+    "Maintenance",
+    "Equipment"
+   ],
+   "answer": "Opened maintenance ticket 4 on the Toyota forklift (FL-TOYOTA), dated 2026-11-17, with the description \"Backup beeper not working\" and status Open.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 3,
+   "model_calls": 3,
+   "tool_calls": 3,
+   "source_calls": [
+    {
+     "tool": "mssql_describe_entities",
+     "args": {
+      "entities": [
+       "dbo_Maintenance",
+       "dbo_Equipment"
+      ]
+     },
+     "error": false,
+     "text": "{\n  \"entities\": [\n    {\n      \"name\": \"dbo_Equipment\",\n      \"description\": \"\",\n      \"fields\": [],\n      \"permissions\": []\n    },\n    {\n      \"name\": \"dbo_Maintenance\",\n      \"description\": \"\",\n      \"fields\": [],\n      \"permissions\": []\n    }\n  ],\n  \"count\": 2,\n  \"status\": \"success\"\n}",
+     "ms": 3
+    },
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Equipment"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Equipment\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Equipment\": \"FL-HYSTER\",\n        \"Description\": \"Hyster forklift\",\n        \"Location\": \"Warehouse\",\n        \"Status\": \"In service\",\n        \"Work_Center\": null\n      },\n      {\n        \"Equipment\": \"FL-TOYOTA\",\n        \"Description\": \"Toyota forklift\",\n        \"Location\": \"Dock\",\n        \"Status\": \"In service\",\n        \"Work_Center\": \"SHIPPING\"\n      },\n      {\n        \"Equipment\": \"GAGE-PIN-OLD\",\n        \"Description\": \"Pin gage set\",\n        \"Location\": \"INSPECT-2\",\n        \"Status\": \"In service\",\n        \"Work_Center\": \"INSPECT-2\"\n      },\n      {\n        \"Equipment\": \"SAW-BLADE\",\n        \"Description\": \"Band saw blade stock\",\n        \"Location\": \"Saw\",\n        \"Status\": \"In service\",\n        \"Work_Center\": \"SAW\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Equipment\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 2
+    },
+    {
+     "tool": "mssql_create_record",
+     "args": {
+      "entity": "dbo_Maintenance",
+      "data": {
+       "Description": "Backup beeper not working",
+       "Equipment": "FL-TOYOTA",
+       "Opened": "2026-11-17",
+       "Status": "Open"
+      }
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Maintenance\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Maintenance\": 4,\n        \"Equipment\": \"FL-TOYOTA\",\n        \"Work_Center\": null,\n        \"Opened\": \"2026-11-17T00:00:00\",\n        \"Description\": \"Backup beeper not working\",\n        \"Status\": \"Open\"\n      }\n    ]\n  },\n  \"message\": \"Successfully created record in entity \\u0027dbo_Maintenance\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 26
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 7611,
+    "out": 469
+   },
+   "providers": {
+    "Inceptron": 1,
+    "Relace": 2
+   },
+   "ms": 5400,
+   "diff": [
+    {
+     "table": "Maintenance",
+     "key": 4,
+     "kind": "created",
+     "after": {
+      "Maintenance": 4,
+      "Equipment": "FL-TOYOTA",
+      "Work_Center": null,
+      "Opened": "2026-11-17",
+      "Description": "Backup beeper not working",
+      "Status": "Open"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C18",
+   "arm": "B",
+   "rep": 1,
+   "ask": "We ordered three saw blades from Hyd-Mech today.",
+   "expected_tables": [
+    "Purchase_Order",
+    "Vendor"
+   ],
+   "given": [
+    "Purchase_Order",
+    "Vendor"
+   ],
+   "answer": "I entered purchase order 3 to Hyd-Mech (vendor HYDMECH) today, 2026-11-17, for \"Three saw blades,\" with status Open.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 3,
+   "model_calls": 3,
+   "tool_calls": 2,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Vendor",
+      "filter": "Name eq 'Hyd-Mech'"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Vendor\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Vendor\": \"HYDMECH\",\n        \"Name\": \"Hyd-Mech\",\n        \"Status\": \"Active\",\n        \"Supplies\": \"saw parts and blades\",\n        \"Terms\": \"Net 30\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Vendor\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 24
+    },
+    {
+     "tool": "mssql_create_record",
+     "args": {
+      "data": {
+       "Description": "Three saw blades",
+       "Order_Date": "2026-11-17",
+       "Status": "Open",
+       "Vendor": "HYDMECH"
+      },
+      "entity": "dbo_Purchase_Order"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Purchase_Order\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Purchase_Order\": 3,\n        \"Vendor\": \"HYDMECH\",\n        \"Description\": \"Three saw blades\",\n        \"Order_Date\": \"2026-11-17T00:00:00\",\n        \"Status\": \"Open\",\n        \"Amount\": null\n      }\n    ]\n  },\n  \"message\": \"Successfully created record in entity \\u0027dbo_Purchase_Order\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 5
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 6895,
+    "out": 243
+   },
+   "providers": {
+    "Wafer": 1,
+    "River": 2
+   },
+   "ms": 3482,
+   "diff": [
+    {
+     "table": "Purchase_Order",
+     "key": 3,
+     "kind": "created",
+     "after": {
+      "Purchase_Order": 3,
+      "Vendor": "HYDMECH",
+      "Description": "Three saw blades",
+      "Order_Date": "2026-11-17",
+      "Status": "Open",
+      "Amount": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C19",
+   "arm": "B",
+   "rep": 1,
+   "ask": "Add a deburr step to job 3260410 after inspection, 2 hours.",
+   "expected_tables": [
+    "Job_Operation",
+    "Work_Center"
+   ],
+   "given": [
+    "Job_Operation",
+    "Work_Center"
+   ],
+   "answer": "Added a deburr step to job 3260410 as Sequence 30 at the DEBURR work center, Open, estimated 2 hours, right after the FINAL INSP step at sequence 20.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 3,
+   "model_calls": 3,
+   "tool_calls": 3,
+   "source_calls": [
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Job_Operation",
+      "filter": "Job eq 3260410",
+      "orderby": [
+       "Sequence asc"
+      ]
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job_Operation\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Job_Operation\": 12,\n        \"Job\": 3260410,\n        \"Sequence\": 10,\n        \"Work_Center\": \"CNC 5\",\n        \"Status\": \"Open\",\n        \"Est_Hours\": 8.00\n      },\n      {\n        \"Job_Operation\": 13,\n        \"Job\": 3260410,\n        \"Sequence\": 20,\n        \"Work_Center\": \"FINAL INSP\",\n        \"Status\": \"Open\",\n        \"Est_Hours\": 3.00\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Job_Operation\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 3
+    },
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Work_Center",
+      "select": "Work_Center,Description,Status"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Work_Center\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Work_Center\": \"CNC 1\",\n        \"Description\": \"Vertical machining center\",\n        \"Status\": \"Up\"\n      },\n      {\n        \"Work_Center\": \"CNC 2\",\n        \"Description\": \"Vertical machining center\",\n        \"Status\": \"Up\"\n      },\n      {\n        \"Work_Center\": \"CNC 3\",\n        \"Description\": \"Horizontal machining center\",\n        \"Status\": \"Up\"\n      },\n      {\n        \"Work_Center\": \"CNC 4\",\n        \"Description\": \"Turning center\",\n        \"Status\": \"Up\"\n      },\n      {\n        \"Work_Center\": \"CNC 5\",\n        \"Description\": \"Turning center with bar feeder\",\n        \"Status\": \"Up\"\n      },\n      {\n        \"Work_Center\": \"DEBURR\",\n        \"Description\": \"Deburr bench\",\n        \"Status\": \"Up\"\n      },\n      {\n        \"Work_Center\": \"FINAL INSP\",\n        \"Description\": \"Final inspection\",\n        \"Status\": \"Up\"\n      },\n      {\n        \"Work_Center\": \"INSPECT-2\",\n        \"Description\": \"In-process inspection, gage bench\",\n        \"Status\": \"Down\"\n      },\n      {\n        \"Work_Center\": \"SAW\",\n        \"Description\": \"Hyd-Mech band saw\",\n        \"Status\": \"Up\"\n      },\n      {\n        \"Work_Center\": \"SHIPPING\",\n        \"Description\": \"Shipping and receiving dock\",\n        \"Status\": \"Up\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Work_Center\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 2
+    },
+    {
+     "tool": "mssql_create_record",
+     "args": {
+      "entity": "dbo_Job_Operation",
+      "data": {
+       "Est_Hours": 2,
+       "Job": 3260410,
+       "Sequence": 30,
+       "Status": "Open",
+       "Work_Center": "DEBURR"
+      }
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Job_Operation\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Job_Operation\": 16,\n        \"Job\": 3260410,\n        \"Sequence\": 30,\n        \"Work_Center\": \"DEBURR\",\n        \"Status\": \"Open\",\n        \"Est_Hours\": 2.00\n      }\n    ]\n  },\n  \"message\": \"Successfully created record in entity \\u0027dbo_Job_Operation\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 24
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 8285,
+    "out": 510
+   },
+   "providers": {
+    "InferenceNet": 3
+   },
+   "ms": 3094,
+   "diff": [
+    {
+     "table": "Job_Operation",
+     "key": 16,
+     "kind": "created",
+     "after": {
+      "Job_Operation": 16,
+      "Job": 3260410,
+      "Sequence": 30,
+      "Work_Center": "DEBURR",
+      "Status": "Open",
+      "Est_Hours": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "C20",
+   "arm": "B",
+   "rep": 1,
+   "ask": "New order from BSE today, their PO is B-23001.",
+   "expected_tables": [
+    "Sales_Order",
+    "Customer"
+   ],
+   "given": [
+    "Sales_Order",
+    "Customer"
+   ],
+   "answer": "I entered a new sales order for customer BSE: our order number 51041, with their PO B-23001, dated today (2026-11-17), status Open.",
+   "stopped": null,
+   "finish": "stop",
+   "turns": 3,
+   "model_calls": 3,
+   "tool_calls": 4,
+   "source_calls": [
+    {
+     "tool": "mssql_describe_entities",
+     "args": {
+      "nameOnly": true
+     },
+     "error": false,
+     "text": "{\n  \"entities\": [\n    {\n      \"name\": \"dbo_Customer\",\n      \"description\": \"\"\n    },\n    {\n      \"name\": \"dbo_Employee\",\n      \"description\": \"\"\n    },\n    {\n      \"name\": \"dbo_Equipment\",\n      \"description\": \"\"\n    },\n    {\n      \"name\": \"dbo_Job\",\n      \"description\": \"\"\n    },\n    {\n      \"name\": \"dbo_Job_Operation\",\n      \"description\": \"\"\n    },\n    {\n      \"name\": \"dbo_Maintenance\",\n      \"description\": \"\"\n    },\n    {\n      \"name\": \"dbo_Material\",\n      \"description\": \"\"\n    },\n    {\n      \"name\": \"dbo_Purchase_Order\",\n      \"description\": \"\"\n    },\n    {\n      \"name\": \"dbo_Sales_Order\",\n      \"description\": \"\"\n    },\n    {\n      \"name\": \"dbo_Time_Punch\",\n      \"description\": \"\"\n    },\n    {\n      \"name\": \"dbo_Vendor\",\n      \"description\": \"\"\n    },\n    {\n      \"name\": \"dbo_Work_Center\",\n      \"description\": \"\"\n    }\n  ],\n  \"count\": 12,\n  \"status\": \"success\"\n}",
+     "ms": 2
+    },
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Customer",
+      "select": "Customer,Name"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Customer\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Customer\": \"AETRIUM\",\n        \"Name\": \"Aetrium\"\n      },\n      {\n        \"Customer\": \"BRIGHTLINE\",\n        \"Name\": \"Brightline Medical\"\n      },\n      {\n        \"Customer\": \"BSE\",\n        \"Name\": \"BSE\"\n      },\n      {\n        \"Customer\": \"COHU-CA\",\n        \"Name\": \"Cohu\"\n      },\n      {\n        \"Customer\": \"EXATRON\",\n        \"Name\": \"Exatron\"\n      },\n      {\n        \"Customer\": \"MONTANA\",\n        \"Name\": \"Montana Instruments\"\n      },\n      {\n        \"Customer\": \"TORO\",\n        \"Name\": \"Toro\"\n      }\n    ]\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Customer\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 3
+    },
+    {
+     "tool": "mssql_read_records",
+     "args": {
+      "entity": "dbo_Sales_Order",
+      "first": 1,
+      "orderby": [
+       "Sales_Order desc"
+      ],
+      "select": "Sales_Order"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Sales_Order\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Sales_Order\": 51040\n      }\n    ],\n    \"after\": \"W3siRW50aXR5TmFtZSI6ImRib19TYWxlc19PcmRlciIsIkZpZWxkTmFtZSI6IlNhbGVzX09yZGVyIiwiRmllbGRWYWx1ZSI6NTEwNDAsIkRpcmVjdGlvbiI6MX1d\"\n  },\n  \"message\": \"Successfully read records for entity \\u0027dbo_Sales_Order\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 13
+    },
+    {
+     "tool": "mssql_create_record",
+     "args": {
+      "data": {
+       "Customer": "BSE",
+       "Customer_PO": "B-23001",
+       "Order_Date": "2026-11-17",
+       "Sales_Order": 51041,
+       "Status": "Open"
+      },
+      "entity": "dbo_Sales_Order"
+     },
+     "error": false,
+     "text": "{\n  \"entity\": \"dbo_Sales_Order\",\n  \"result\": {\n    \"value\": [\n      {\n        \"Sales_Order\": 51041,\n        \"Customer\": \"BSE\",\n        \"Customer_PO\": \"B-23001\",\n        \"Order_Date\": \"2026-11-17T00:00:00\",\n        \"Status\": \"Open\"\n      }\n    ]\n  },\n  \"message\": \"Successfully created record in entity \\u0027dbo_Sales_Order\\u0027\",\n  \"status\": \"success\"\n}",
+     "ms": 24
+    }
+   ],
+   "malformed": [],
+   "markup_repairs": 0,
+   "blank": 0,
+   "tokens": {
+    "in": 7971,
+    "out": 715
+   },
+   "providers": {
+    "Modal": 1,
+    "Wafer": 2
+   },
+   "ms": 8004,
+   "diff": [
+    {
+     "table": "Sales_Order",
+     "key": 51041,
+     "kind": "created",
+     "after": {
+      "Sales_Order": 51041,
+      "Customer": "BSE",
+      "Customer_PO": "B-23001",
+      "Order_Date": "2026-11-17",
+      "Status": "Open"
+     }
+    }
+   ]
+  }
+ ]
+}

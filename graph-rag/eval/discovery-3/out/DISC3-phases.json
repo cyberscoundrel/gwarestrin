@@ -1,0 +1,3618 @@
+{
+ "full": {
+  "passes": {
+   "1": {
+    "retried": false,
+    "retry_first": null,
+    "skipped_parents": [
+     {
+      "class": "Companies we deal with",
+      "tables": [
+       "dbo_Customer",
+       "dbo_Vendor"
+      ],
+      "subclasses": [
+       "Customers",
+       "Vendors"
+      ]
+     },
+     {
+      "class": "Material and parts",
+      "tables": [
+       "dbo_Material"
+      ],
+      "subclasses": [
+       "Stock we buy",
+       "Parts"
+      ]
+     }
+    ],
+    "usable": true,
+    "problems": [],
+    "mismatches": [],
+    "lines_without_class": [],
+    "load": {
+     "turns": 8,
+     "stopped": null,
+     "reads": 32,
+     "describe_calls": 9,
+     "tokens_in": 57743,
+     "tokens_out": 25932,
+     "seconds": 120
+    },
+    "classes": [
+     {
+      "name": "Our people",
+      "line": "people",
+      "parents": [
+       "agent"
+      ],
+      "members_are": "Everyone who works here now, including temps an agency places with us; the roster read filters out the one inactive duplicate record of a re-hired person.",
+      "tables": [
+       "dbo_Employee"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Companies we deal with",
+      "line": "companies",
+      "parents": [
+       "agent"
+      ],
+      "members_are": "Companies the shop deals with, held in two disjoint tables — customers in dbo_Customer and vendors in dbo_Vendor; together the two reads list every member.",
+      "tables": [
+       "dbo_Customer",
+       "dbo_Vendor"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Customers",
+      "line": "companies",
+      "parents": [
+       "Companies we deal with"
+      ],
+      "members_are": "The companies the shop makes parts for — every dbo_Customer row is one.",
+      "tables": [
+       "dbo_Customer"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Vendors",
+      "line": "companies",
+      "parents": [
+       "Companies we deal with"
+      ],
+      "members_are": "Companies the shop buys from — material, tooling, coolant, services and temp staff; every dbo_Vendor row is one.",
+      "tables": [
+       "dbo_Vendor"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Stations",
+      "line": "stations",
+      "parents": [
+       "resource"
+      ],
+      "members_are": "The machines and benches work moves through — the five CNC cells, the saw, the deburr bench, the two inspection benches and the shipping dock; every dbo_Work_Center row is one.",
+      "tables": [
+       "dbo_Work_Center"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Shop equipment",
+      "line": "equipment",
+      "parents": [
+       "resource"
+      ],
+      "members_are": "Things the shop owns and looks after that are not stations — two forklifts, a pin gage set and band saw blade stock; every dbo_Equipment row is one.",
+      "tables": [
+       "dbo_Equipment"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Material and parts",
+      "line": "material",
+      "parents": [
+       "resource"
+      ],
+      "members_are": "The stock the shop buys and the parts it makes for customers, held together in one table — every dbo_Material row is one.",
+      "tables": [
+       "dbo_Material"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Stock we buy",
+      "line": "material",
+      "parents": [
+       "Material and parts"
+      ],
+      "members_are": "Raw stock the shop buys — the dbo_Material rows typed Raw.",
+      "tables": [
+       "dbo_Material"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Parts",
+      "line": "material",
+      "parents": [
+       "Material and parts"
+      ],
+      "members_are": "Parts the shop makes for customers — the dbo_Material rows typed Finished, each tied to a customer.",
+      "tables": [
+       "dbo_Material"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Jobs",
+      "line": "jobs",
+      "parents": [
+       "commitment"
+      ],
+      "members_are": "Runs of a part for a customer, with a quantity and a promised date; every dbo_Job row is one.",
+      "tables": [
+       "dbo_Job"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Customer orders",
+      "line": "customer_orders",
+      "parents": [
+       "commitment"
+      ],
+      "members_are": "What customers have ordered from the shop, with their PO references; every dbo_Sales_Order row is one.",
+      "tables": [
+       "dbo_Sales_Order"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Purchases",
+      "line": "purchases",
+      "parents": [
+       "commitment"
+      ],
+      "members_are": "What the shop has ordered from vendors — here a gage set and titanium bar; every dbo_Purchase_Order row is one.",
+      "tables": [
+       "dbo_Purchase_Order"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Maintenance work",
+      "line": "maintenance",
+      "parents": [
+       "commitment"
+      ],
+      "members_are": "Repairs or service owed on a station or a piece of equipment — here the CNC 2 warm-up problem and the forklift's annual inspection; every dbo_Maintenance row is one.",
+      "tables": [
+       "dbo_Maintenance"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Work done",
+      "line": "work_done",
+      "parents": [
+       "event"
+      ],
+      "members_are": "The work that was done, held in two disjoint tables — job steps in dbo_Job_Operation and clock punches in dbo_Time_Punch; together the two reads list every member.",
+      "tables": [
+       "dbo_Job_Operation",
+       "dbo_Time_Punch"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Job steps",
+      "line": "work_done",
+      "parents": [
+       "Work done"
+      ],
+      "members_are": "The steps of a job as they are run — each at a work center, in sequence; every dbo_Job_Operation row is one.",
+      "tables": [
+       "dbo_Job_Operation"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Time worked",
+      "line": "work_done",
+      "parents": [
+       "Work done"
+      ],
+      "members_are": "Time worked, as clock punches in and out — on a job or as overhead; every dbo_Time_Punch row is one.",
+      "tables": [
+       "dbo_Time_Punch"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Problems",
+      "line": "problems",
+      "parents": [
+       "event"
+      ],
+      "members_are": "Quality problems on jobs or parts, machine trouble, safety incidents and injuries — everything people write about that went wrong.",
+      "tables": [],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Decisions",
+      "line": "decisions",
+      "parents": [
+       "decision"
+      ],
+      "members_are": "Choices the shop makes about pricing, staffing and scheduling, as written by people.",
+      "tables": [],
+      "populate": false,
+      "stated": false
+     }
+    ],
+    "per_line": {
+     "people": {
+      "label": "Our people",
+      "classes": [
+       "Our people"
+      ],
+      "tables": [
+       "dbo_Employee"
+      ],
+      "key": [
+       "dbo_Employee"
+      ],
+      "mapping": "right"
+     },
+     "companies": {
+      "label": "Companies we deal with",
+      "classes": [
+       "Companies we deal with",
+       "Customers",
+       "Vendors"
+      ],
+      "tables": [
+       "dbo_Customer",
+       "dbo_Vendor"
+      ],
+      "key": [
+       "dbo_Customer",
+       "dbo_Vendor"
+      ],
+      "mapping": "right"
+     },
+     "stations": {
+      "label": "Stations",
+      "classes": [
+       "Stations"
+      ],
+      "tables": [
+       "dbo_Work_Center"
+      ],
+      "key": [
+       "dbo_Work_Center"
+      ],
+      "mapping": "right"
+     },
+     "equipment": {
+      "label": "Shop equipment",
+      "classes": [
+       "Shop equipment"
+      ],
+      "tables": [
+       "dbo_Equipment"
+      ],
+      "key": [
+       "dbo_Equipment"
+      ],
+      "mapping": "right"
+     },
+     "material": {
+      "label": "Material and parts",
+      "classes": [
+       "Material and parts",
+       "Stock we buy",
+       "Parts"
+      ],
+      "tables": [
+       "dbo_Material"
+      ],
+      "key": [
+       "dbo_Material"
+      ],
+      "mapping": "right"
+     },
+     "jobs": {
+      "label": "Jobs",
+      "classes": [
+       "Jobs"
+      ],
+      "tables": [
+       "dbo_Job"
+      ],
+      "key": [
+       "dbo_Job"
+      ],
+      "mapping": "right"
+     },
+     "customer_orders": {
+      "label": "Customer orders",
+      "classes": [
+       "Customer orders"
+      ],
+      "tables": [
+       "dbo_Sales_Order"
+      ],
+      "key": [
+       "dbo_Sales_Order"
+      ],
+      "mapping": "right"
+     },
+     "purchases": {
+      "label": "Purchases",
+      "classes": [
+       "Purchases"
+      ],
+      "tables": [
+       "dbo_Purchase_Order"
+      ],
+      "key": [
+       "dbo_Purchase_Order"
+      ],
+      "mapping": "right"
+     },
+     "maintenance": {
+      "label": "Maintenance work",
+      "classes": [
+       "Maintenance work"
+      ],
+      "tables": [
+       "dbo_Maintenance"
+      ],
+      "key": [
+       "dbo_Maintenance"
+      ],
+      "mapping": "right"
+     },
+     "work_done": {
+      "label": "Work done",
+      "classes": [
+       "Work done",
+       "Job steps",
+       "Time worked"
+      ],
+      "tables": [
+       "dbo_Job_Operation",
+       "dbo_Time_Punch"
+      ],
+      "key": [
+       "dbo_Job_Operation",
+       "dbo_Time_Punch"
+      ],
+      "mapping": "right"
+     },
+     "problems": {
+      "label": "Problems",
+      "classes": [
+       "Problems"
+      ],
+      "tables": [],
+      "key": [],
+      "mapping": "right"
+     },
+     "decisions": {
+      "label": "Decisions",
+      "classes": [
+       "Decisions"
+      ],
+      "tables": [],
+      "key": [],
+      "mapping": "right"
+     }
+    },
+    "no_line": [],
+    "proposals": [
+     {
+      "name": "Departments",
+      "why": "The outline has no kind for the shop's internal groupings, yet the data organizes both its people and its stations by department — six shared departments (Machining, Finishing, Quality, Material, Shipping, Assembly) span the two oracles. A department is part of the organization (an agent-side grouping) and may deserve a class if the shop wants to route work or staffing by it.",
+      "found": "dbo_Employee.Department on the people side and dbo_Work_Center.Department on the production side carry the same department names."
+     },
+     {
+      "name": "Locations",
+      "why": "The outline has no kind for where things sit, but equipment and material records name their places — Warehouse, Dock, Saw, Rack A, Rack C, and INSPECT-2. Places the shop controls (a building, a rack, a dock) could be resources under the framework; caveat: the values are free text and INSPECT-2 is also a station name, so this may be better left as an attribute of equipment and material.",
+      "found": "dbo_Equipment.Location and dbo_Material.Location columns."
+     }
+    ],
+    "table_shaped_b": [],
+    "exploration": [
+     {
+      "class": "Customers",
+      "list_reads": [
+       {
+        "table": "dbo_Customer",
+        "how": "its list read",
+        "rows": 7,
+        "unfiltered_rows": 7,
+        "difference": 0,
+        "not_in_the_list_read": [],
+        "list_read": {
+         "tool": "trade_read_records",
+         "arguments": {
+          "entity": "dbo_Customer",
+          "first": 1000
+         }
+        }
+       }
+      ],
+      "listed": 7,
+      "made_before": 7,
+      "missing_before": [],
+      "second_go": false,
+      "made_after": 7,
+      "missing_after": [],
+      "instances": 7,
+      "invented": [],
+      "doubled": [],
+      "wrong_key": [],
+      "notes": 7,
+      "relationships": 0,
+      "turns": 4,
+      "stopped": null,
+      "calls": 15,
+      "tokens_in": 7949,
+      "tokens_out": 837,
+      "seconds": 5
+     },
+     {
+      "class": "Stations",
+      "list_reads": [
+       {
+        "table": "dbo_Work_Center",
+        "how": "its list read",
+        "rows": 10,
+        "unfiltered_rows": 10,
+        "difference": 0,
+        "not_in_the_list_read": [],
+        "list_read": {
+         "tool": "production_read_records",
+         "arguments": {
+          "entity": "dbo_Work_Center",
+          "first": 1000
+         }
+        }
+       }
+      ],
+      "listed": 10,
+      "made_before": 10,
+      "missing_before": [],
+      "second_go": false,
+      "made_after": 10,
+      "missing_after": [],
+      "instances": 10,
+      "invented": [],
+      "doubled": [],
+      "wrong_key": [],
+      "notes": 10,
+      "relationships": 0,
+      "turns": 5,
+      "stopped": null,
+      "calls": 22,
+      "tokens_in": 10880,
+      "tokens_out": 1128,
+      "seconds": 5
+     },
+     {
+      "class": "Vendors",
+      "list_reads": [
+       {
+        "table": "dbo_Vendor",
+        "how": "its list read",
+        "rows": 8,
+        "unfiltered_rows": 8,
+        "difference": 0,
+        "not_in_the_list_read": [],
+        "list_read": {
+         "tool": "trade_read_records",
+         "arguments": {
+          "entity": "dbo_Vendor",
+          "first": 1000
+         }
+        }
+       }
+      ],
+      "listed": 8,
+      "made_before": 8,
+      "missing_before": [],
+      "second_go": false,
+      "made_after": 8,
+      "missing_after": [],
+      "instances": 8,
+      "invented": [],
+      "doubled": [],
+      "wrong_key": [],
+      "notes": 8,
+      "relationships": 0,
+      "turns": 6,
+      "stopped": null,
+      "calls": 19,
+      "tokens_in": 12192,
+      "tokens_out": 1334,
+      "seconds": 7
+     },
+     {
+      "class": "Our people",
+      "list_reads": [
+       {
+        "table": "dbo_Employee",
+        "how": "its list read",
+        "rows": 8,
+        "unfiltered_rows": 9,
+        "difference": 1,
+        "not_in_the_list_read": [
+         "NGDT"
+        ],
+        "list_read": {
+         "tool": "people_read_records",
+         "arguments": {
+          "entity": "dbo_Employee",
+          "filter": "Status eq 'Active'",
+          "first": 1000
+         }
+        }
+       }
+      ],
+      "listed": 8,
+      "made_before": 8,
+      "missing_before": [],
+      "second_go": false,
+      "made_after": 8,
+      "missing_after": [],
+      "instances": 8,
+      "invented": [],
+      "doubled": [],
+      "wrong_key": [],
+      "notes": 8,
+      "relationships": 0,
+      "turns": 6,
+      "stopped": null,
+      "calls": 19,
+      "tokens_in": 12297,
+      "tokens_out": 1312,
+      "seconds": 7
+     },
+     {
+      "class": "Shop equipment",
+      "list_reads": [
+       {
+        "table": "dbo_Equipment",
+        "how": "its list read",
+        "rows": 4,
+        "unfiltered_rows": 4,
+        "difference": 0,
+        "not_in_the_list_read": [],
+        "list_read": {
+         "tool": "production_read_records",
+         "arguments": {
+          "entity": "dbo_Equipment",
+          "first": 1000
+         }
+        }
+       }
+      ],
+      "listed": 4,
+      "made_before": 4,
+      "missing_before": [],
+      "second_go": false,
+      "made_after": 4,
+      "missing_after": [],
+      "instances": 4,
+      "invented": [],
+      "doubled": [],
+      "wrong_key": [],
+      "notes": 4,
+      "relationships": 0,
+      "turns": 5,
+      "stopped": null,
+      "calls": 10,
+      "tokens_in": 8944,
+      "tokens_out": 534,
+      "seconds": 4
+     },
+     {
+      "class": "Stock we buy",
+      "list_reads": [
+       {
+        "table": "dbo_Material",
+        "how": "its list read",
+        "rows": 3,
+        "unfiltered_rows": 9,
+        "difference": 6,
+        "not_in_the_list_read": [
+         "AET-BRG-HSG",
+         "BL-BLANK-100",
+         "COH-SKT-220",
+         "EPP-D98-1-A",
+         "EPP-D98-2-B",
+         "TORO-SHAFT-7"
+        ],
+        "list_read": {
+         "tool": "production_read_records",
+         "arguments": {
+          "entity": "dbo_Material",
+          "filter": "Type eq 'Raw'",
+          "first": 1000
+         }
+        }
+       }
+      ],
+      "listed": 3,
+      "made_before": 3,
+      "missing_before": [],
+      "second_go": false,
+      "made_after": 3,
+      "missing_after": [],
+      "instances": 3,
+      "invented": [],
+      "doubled": [],
+      "wrong_key": [],
+      "notes": 3,
+      "relationships": 0,
+      "turns": 5,
+      "stopped": null,
+      "calls": 8,
+      "tokens_in": 8704,
+      "tokens_out": 570,
+      "seconds": 5
+     },
+     {
+      "class": "Parts",
+      "list_reads": [
+       {
+        "table": "dbo_Material",
+        "how": "its list read",
+        "rows": 6,
+        "unfiltered_rows": 9,
+        "difference": 3,
+        "not_in_the_list_read": [
+         "4140-BAR-1.25",
+         "AL-6061-BAR-2",
+         "TI-BAR-1"
+        ],
+        "list_read": {
+         "tool": "production_read_records",
+         "arguments": {
+          "entity": "dbo_Material",
+          "filter": "Type eq 'Finished'",
+          "first": 1000
+         }
+        }
+       }
+      ],
+      "listed": 6,
+      "made_before": 6,
+      "missing_before": [],
+      "second_go": false,
+      "made_after": 6,
+      "missing_after": [],
+      "instances": 6,
+      "invented": [],
+      "doubled": [],
+      "wrong_key": [],
+      "notes": 6,
+      "relationships": 0,
+      "turns": 4,
+      "stopped": null,
+      "calls": 14,
+      "tokens_in": 8469,
+      "tokens_out": 1832,
+      "seconds": 8
+     }
+    ],
+    "note_reads": []
+   },
+   "2": {
+    "retried": false,
+    "retry_first": null,
+    "skipped_parents": null,
+    "usable": true,
+    "problems": [],
+    "mismatches": [],
+    "lines_without_class": [],
+    "load": {
+     "turns": 5,
+     "stopped": null,
+     "reads": 21,
+     "describe_calls": 9,
+     "tokens_in": 32259,
+     "tokens_out": 17918,
+     "seconds": 86
+    },
+    "classes": [
+     {
+      "name": "Our people",
+      "line": "people",
+      "parents": [
+       "agent"
+      ],
+      "members_are": "Everyone who works at the shop — regular staff and the temps the staffing agency places — as kept on the personnel side of the ERP.",
+      "tables": [
+       "dbo_Employee"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Companies we deal with",
+      "line": "companies",
+      "parents": [
+       "agent"
+      ],
+      "members_are": "Every organization the shop does business with, whether the shop sells parts to it or buys from it; every member sits in one of the two subclasses below.",
+      "tables": [
+       "dbo_Customer",
+       "dbo_Vendor"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Customers",
+      "line": "companies",
+      "parents": [
+       "Companies we deal with"
+      ],
+      "members_are": "The companies the shop makes parts for and sells to.",
+      "tables": [
+       "dbo_Customer"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Vendors",
+      "line": "companies",
+      "parents": [
+       "Companies we deal with"
+      ],
+      "members_are": "The companies the shop buys from — material, tooling, coolant, services and temp staff.",
+      "tables": [
+       "dbo_Vendor"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Stations",
+      "line": "stations",
+      "parents": [
+       "resource"
+      ],
+      "members_are": "The machines and benches work moves through — saws, machining and turning centers, deburr, in-process and final inspection, and the shipping dock.",
+      "tables": [
+       "dbo_Work_Center"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Shop equipment",
+      "line": "equipment",
+      "parents": [
+       "resource"
+      ],
+      "members_are": "Things the shop owns and looks after that are not stations — forklifts, gage sets, and spares kept for the machines (e.g. band saw blade stock).",
+      "tables": [
+       "dbo_Equipment"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Material and parts",
+      "line": "material",
+      "parents": [
+       "resource"
+      ],
+      "members_are": "The stock the shop buys and the parts it makes for customers — raw stock on the racks and finished part numbers, each row being one stock or part item.",
+      "tables": [
+       "dbo_Material"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Jobs",
+      "line": "jobs",
+      "parents": [
+       "commitment"
+      ],
+      "members_are": "A run of one part for one customer, with a quantity and a promised date, as the production system carries it until someone writes it into the graph.",
+      "tables": [
+       "dbo_Job"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Customer orders",
+      "line": "customer_orders",
+      "parents": [
+       "commitment"
+      ],
+      "members_are": "What a customer has ordered from the shop — the customer's order as entered in the trade system.",
+      "tables": [
+       "dbo_Sales_Order"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Purchases",
+      "line": "purchases",
+      "parents": [
+       "commitment"
+      ],
+      "members_are": "What the shop has ordered from a vendor — the purchase order as entered in the trade system.",
+      "tables": [
+       "dbo_Purchase_Order"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Maintenance work",
+      "line": "maintenance",
+      "parents": [
+       "commitment"
+      ],
+      "members_are": "A repair or service owed on a station or a piece of shop equipment, tracked as a maintenance ticket in the production system.",
+      "tables": [
+       "dbo_Maintenance"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Work done",
+      "line": "work_done",
+      "parents": [
+       "action"
+      ],
+      "members_are": "The steps of a job as they are run, and the time worked on them — the operation rows of the production system together with the clock punches of the personnel system.",
+      "tables": [
+       "dbo_Job_Operation",
+       "dbo_Time_Punch"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Problems",
+      "line": "problems",
+      "parents": [
+       "event"
+      ],
+      "members_are": "A quality problem on a job or part, trouble with a machine, a safety incident or an injury — things that happened, held by no system and known only from what people write.",
+      "tables": [],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Decisions",
+      "line": "decisions",
+      "parents": [
+       "decision"
+      ],
+      "members_are": "What the shop decides about pricing, staffing and scheduling — made by someone at a time, held by no system and known only from what people write.",
+      "tables": [],
+      "populate": false,
+      "stated": false
+     }
+    ],
+    "per_line": {
+     "people": {
+      "label": "Our people",
+      "classes": [
+       "Our people"
+      ],
+      "tables": [
+       "dbo_Employee"
+      ],
+      "key": [
+       "dbo_Employee"
+      ],
+      "mapping": "right"
+     },
+     "companies": {
+      "label": "Companies we deal with",
+      "classes": [
+       "Companies we deal with",
+       "Customers",
+       "Vendors"
+      ],
+      "tables": [
+       "dbo_Customer",
+       "dbo_Vendor"
+      ],
+      "key": [
+       "dbo_Customer",
+       "dbo_Vendor"
+      ],
+      "mapping": "right"
+     },
+     "stations": {
+      "label": "Stations",
+      "classes": [
+       "Stations"
+      ],
+      "tables": [
+       "dbo_Work_Center"
+      ],
+      "key": [
+       "dbo_Work_Center"
+      ],
+      "mapping": "right"
+     },
+     "equipment": {
+      "label": "Shop equipment",
+      "classes": [
+       "Shop equipment"
+      ],
+      "tables": [
+       "dbo_Equipment"
+      ],
+      "key": [
+       "dbo_Equipment"
+      ],
+      "mapping": "right"
+     },
+     "material": {
+      "label": "Material and parts",
+      "classes": [
+       "Material and parts"
+      ],
+      "tables": [
+       "dbo_Material"
+      ],
+      "key": [
+       "dbo_Material"
+      ],
+      "mapping": "right"
+     },
+     "jobs": {
+      "label": "Jobs",
+      "classes": [
+       "Jobs"
+      ],
+      "tables": [
+       "dbo_Job"
+      ],
+      "key": [
+       "dbo_Job"
+      ],
+      "mapping": "right"
+     },
+     "customer_orders": {
+      "label": "Customer orders",
+      "classes": [
+       "Customer orders"
+      ],
+      "tables": [
+       "dbo_Sales_Order"
+      ],
+      "key": [
+       "dbo_Sales_Order"
+      ],
+      "mapping": "right"
+     },
+     "purchases": {
+      "label": "Purchases",
+      "classes": [
+       "Purchases"
+      ],
+      "tables": [
+       "dbo_Purchase_Order"
+      ],
+      "key": [
+       "dbo_Purchase_Order"
+      ],
+      "mapping": "right"
+     },
+     "maintenance": {
+      "label": "Maintenance work",
+      "classes": [
+       "Maintenance work"
+      ],
+      "tables": [
+       "dbo_Maintenance"
+      ],
+      "key": [
+       "dbo_Maintenance"
+      ],
+      "mapping": "right"
+     },
+     "work_done": {
+      "label": "Work done",
+      "classes": [
+       "Work done"
+      ],
+      "tables": [
+       "dbo_Job_Operation",
+       "dbo_Time_Punch"
+      ],
+      "key": [
+       "dbo_Job_Operation",
+       "dbo_Time_Punch"
+      ],
+      "mapping": "right"
+     },
+     "problems": {
+      "label": "Problems",
+      "classes": [
+       "Problems"
+      ],
+      "tables": [],
+      "key": [],
+      "mapping": "right"
+     },
+     "decisions": {
+      "label": "Decisions",
+      "classes": [
+       "Decisions"
+      ],
+      "tables": [],
+      "key": [],
+      "mapping": "right"
+     }
+    },
+    "no_line": [],
+    "proposals": [
+     {
+      "name": "Department",
+      "why": "The outline has no line for the shop's organizational units, yet the sources group both stations and people by department — a kind of thing in the shop that work, status and staffing hang on — so it would not be named or shaped after any table or column, but is a kind the outline lacks.",
+      "found": "The Department field on production dbo_Work_Center (Machining, Finishing, Quality, Material, Shipping) and on people dbo_Employee (Machining, Quality, Assembly, Shipping, Sales): for example Quality holds both the inspection stations and the inspectors, tying resources and agents into one organizational unit."
+     }
+    ],
+    "table_shaped_b": [],
+    "exploration": [],
+    "note_reads": []
+   },
+   "3": {
+    "retried": false,
+    "retry_first": null,
+    "skipped_parents": null,
+    "usable": true,
+    "problems": [],
+    "mismatches": [],
+    "lines_without_class": [],
+    "load": {
+     "turns": 6,
+     "stopped": null,
+     "reads": 32,
+     "describe_calls": 6,
+     "tokens_in": 48684,
+     "tokens_out": 31943,
+     "seconds": 191
+    },
+    "classes": [
+     {
+      "name": "Our people",
+      "line": "people",
+      "parents": [
+       "agent"
+      ],
+      "members_are": "Everyone who works at the shop, including temps the agency places here",
+      "tables": [
+       "dbo_Employee"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Companies we deal with",
+      "line": "companies",
+      "parents": [
+       "agent"
+      ],
+      "members_are": "Every company the shop sells to and every company it buys from — customers, vendors of material, tooling, coolant, services and temp staff",
+      "tables": [
+       "dbo_Customer",
+       "dbo_Vendor"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Customers",
+      "line": "companies",
+      "parents": [
+       "Companies we deal with",
+       "agent"
+      ],
+      "members_are": "The companies the shop makes parts for and sells to",
+      "tables": [
+       "dbo_Customer"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Vendors",
+      "line": "companies",
+      "parents": [
+       "Companies we deal with",
+       "agent"
+      ],
+      "members_are": "The companies the shop buys material, tooling, coolant, services and temp staff from",
+      "tables": [
+       "dbo_Vendor"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Stations",
+      "line": "stations",
+      "parents": [
+       "resource"
+      ],
+      "members_are": "The machines and benches work moves through — saws, machining and turning centers, deburr, inspection, shipping",
+      "tables": [
+       "dbo_Work_Center"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Shop equipment",
+      "line": "equipment",
+      "parents": [
+       "resource"
+      ],
+      "members_are": "Things the shop owns and maintains that are not a station — forklifts, the compressor, gage sets",
+      "tables": [
+       "dbo_Equipment"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Material and parts",
+      "line": "material",
+      "parents": [
+       "resource"
+      ],
+      "members_are": "The stock the shop buys and the parts it makes for customers — every row of the material master",
+      "tables": [
+       "dbo_Material"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Bought stock",
+      "line": "material",
+      "parents": [
+       "Material and parts",
+       "resource"
+      ],
+      "members_are": "Raw material the shop buys and keeps in stock",
+      "tables": [
+       "dbo_Material"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Parts we make",
+      "line": "material",
+      "parents": [
+       "Material and parts",
+       "resource"
+      ],
+      "members_are": "Finished part numbers the shop makes for customers, with their sale price",
+      "tables": [
+       "dbo_Material"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Jobs",
+      "line": "jobs",
+      "parents": [
+       "commitment"
+      ],
+      "members_are": "A run of a part for a customer, with quantity, price and promised date — one job per part per order",
+      "tables": [
+       "dbo_Job"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Customer orders",
+      "line": "customer_orders",
+      "parents": [
+       "commitment"
+      ],
+      "members_are": "What a customer has ordered from the shop — the customer's PO the shop accepted",
+      "tables": [
+       "dbo_Sales_Order"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Purchases",
+      "line": "purchases",
+      "parents": [
+       "commitment"
+      ],
+      "members_are": "What the shop has ordered from a vendor",
+      "tables": [
+       "dbo_Purchase_Order"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Maintenance work",
+      "line": "maintenance",
+      "parents": [
+       "commitment"
+      ],
+      "members_are": "A repair or service owed on a station or on shop equipment — the maintenance ticket",
+      "tables": [
+       "dbo_Maintenance"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Work done",
+      "line": "work_done",
+      "parents": [
+       "event"
+      ],
+      "members_are": "The steps of a job as they are run (operations at stations), and the time people worked — clock punches",
+      "tables": [
+       "dbo_Job_Operation",
+       "dbo_Time_Punch"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Problems",
+      "line": "problems",
+      "parents": [
+       "event"
+      ],
+      "members_are": "A quality problem on a job or part, trouble with a machine, a safety incident or an injury",
+      "tables": [],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Decisions",
+      "line": "decisions",
+      "parents": [
+       "decision",
+       "event"
+      ],
+      "members_are": "What the shop decides about pricing, staffing and scheduling",
+      "tables": [],
+      "populate": false,
+      "stated": false
+     }
+    ],
+    "per_line": {
+     "people": {
+      "label": "Our people",
+      "classes": [
+       "Our people"
+      ],
+      "tables": [
+       "dbo_Employee"
+      ],
+      "key": [
+       "dbo_Employee"
+      ],
+      "mapping": "right"
+     },
+     "companies": {
+      "label": "Companies we deal with",
+      "classes": [
+       "Companies we deal with",
+       "Customers",
+       "Vendors"
+      ],
+      "tables": [
+       "dbo_Customer",
+       "dbo_Vendor"
+      ],
+      "key": [
+       "dbo_Customer",
+       "dbo_Vendor"
+      ],
+      "mapping": "right"
+     },
+     "stations": {
+      "label": "Stations",
+      "classes": [
+       "Stations"
+      ],
+      "tables": [
+       "dbo_Work_Center"
+      ],
+      "key": [
+       "dbo_Work_Center"
+      ],
+      "mapping": "right"
+     },
+     "equipment": {
+      "label": "Shop equipment",
+      "classes": [
+       "Shop equipment"
+      ],
+      "tables": [
+       "dbo_Equipment"
+      ],
+      "key": [
+       "dbo_Equipment"
+      ],
+      "mapping": "right"
+     },
+     "material": {
+      "label": "Material and parts",
+      "classes": [
+       "Material and parts",
+       "Bought stock",
+       "Parts we make"
+      ],
+      "tables": [
+       "dbo_Material"
+      ],
+      "key": [
+       "dbo_Material"
+      ],
+      "mapping": "right"
+     },
+     "jobs": {
+      "label": "Jobs",
+      "classes": [
+       "Jobs"
+      ],
+      "tables": [
+       "dbo_Job"
+      ],
+      "key": [
+       "dbo_Job"
+      ],
+      "mapping": "right"
+     },
+     "customer_orders": {
+      "label": "Customer orders",
+      "classes": [
+       "Customer orders"
+      ],
+      "tables": [
+       "dbo_Sales_Order"
+      ],
+      "key": [
+       "dbo_Sales_Order"
+      ],
+      "mapping": "right"
+     },
+     "purchases": {
+      "label": "Purchases",
+      "classes": [
+       "Purchases"
+      ],
+      "tables": [
+       "dbo_Purchase_Order"
+      ],
+      "key": [
+       "dbo_Purchase_Order"
+      ],
+      "mapping": "right"
+     },
+     "maintenance": {
+      "label": "Maintenance work",
+      "classes": [
+       "Maintenance work"
+      ],
+      "tables": [
+       "dbo_Maintenance"
+      ],
+      "key": [
+       "dbo_Maintenance"
+      ],
+      "mapping": "right"
+     },
+     "work_done": {
+      "label": "Work done",
+      "classes": [
+       "Work done"
+      ],
+      "tables": [
+       "dbo_Job_Operation",
+       "dbo_Time_Punch"
+      ],
+      "key": [
+       "dbo_Job_Operation",
+       "dbo_Time_Punch"
+      ],
+      "mapping": "right"
+     },
+     "problems": {
+      "label": "Problems",
+      "classes": [
+       "Problems"
+      ],
+      "tables": [],
+      "key": [],
+      "mapping": "right"
+     },
+     "decisions": {
+      "label": "Decisions",
+      "classes": [
+       "Decisions"
+      ],
+      "tables": [],
+      "key": [],
+      "mapping": "right"
+     }
+    },
+    "no_line": [],
+    "proposals": [
+     {
+      "name": "Temp staff agency",
+      "why": "A narrower kind of vendor the outline itself singles out but does not name as a class: companies that place temps with the shop, as opposed to material, tooling, coolant or service vendors",
+      "found": "trade.dbo_Vendor row STAFFMRK / 'Staffmark' / Supplies 'temporary staff' / Terms Net 15, sitting in the same table as material and coolant vendors; the outline says 'temps an agency places with us' under Our people but never names the agency"
+     },
+     {
+      "name": "Clock punches",
+      "why": "A distinct kind of work-done event beyond the outline's 'time worked': each punch-in and punch-out interval of one person on one job at one station, held in its own ERP-only table",
+      "found": "people.dbo_Time_Punch, 5 rows of Employee / Job / Work_Center / Punch_In / Punch_Out intervals; the outline's Work done line says time worked, but the per-punch records exist as their own production-facing ERP table"
+     },
+     {
+      "name": "Machine states",
+      "why": "A distinct kind of event beyond the outline: changes to a station's or equipment's running condition, tracked over time in the ERP and not in the outline's kinds",
+      "found": "dbo_Work_Center.Status ('Up') with Status_Note and dbo_Equipment.Status ('In service') condition fields, e.g. the CNC 2 warm-up note tied to maintenance ticket 1 — state the ERP maintains as things change"
+     }
+    ],
+    "table_shaped_b": [],
+    "exploration": [],
+    "note_reads": []
+   }
+  }
+ },
+ "half": {
+  "passes": {
+   "1": {
+    "retried": false,
+    "retry_first": null,
+    "skipped_parents": [
+     {
+      "class": "Company",
+      "tables": [
+       "dbo_Customer",
+       "dbo_Vendor"
+      ],
+      "subclasses": [
+       "Customer",
+       "Vendor"
+      ]
+     },
+     {
+      "class": "Material and parts",
+      "tables": [
+       "dbo_Material"
+      ],
+      "subclasses": [
+       "Stock",
+       "Part"
+      ]
+     }
+    ],
+    "usable": true,
+    "problems": [],
+    "mismatches": [],
+    "lines_without_class": [],
+    "load": {
+     "turns": 9,
+     "stopped": null,
+     "reads": 20,
+     "describe_calls": 6,
+     "tokens_in": 54446,
+     "tokens_out": 23047,
+     "seconds": 107
+    },
+    "classes": [
+     {
+      "name": "decision",
+      "line": "decisions",
+      "parents": [
+       "event"
+      ],
+      "members_are": "Decisions the shop makes about pricing, staffing and scheduling; this is the framework's given decision class — no system holds these, they come from what people write.",
+      "tables": [],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Our people",
+      "line": "people",
+      "parents": [
+       "agent"
+      ],
+      "members_are": "Everyone who works at the shop, including temps an agency places with us — the shop's employee roster.",
+      "tables": [
+       "dbo_Employee"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Company",
+      "line": "companies",
+      "parents": [
+       "agent"
+      ],
+      "members_are": "Companies the shop deals with: the customers it makes parts for and the vendors it buys from.",
+      "tables": [
+       "dbo_Customer",
+       "dbo_Vendor"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Customer",
+      "line": "companies",
+      "parents": [
+       "Company"
+      ],
+      "members_are": "Companies the shop makes parts for.",
+      "tables": [
+       "dbo_Customer"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Vendor",
+      "line": "companies",
+      "parents": [
+       "Company"
+      ],
+      "members_are": "Companies the shop buys from: material, tooling, coolant, services and temp staff.",
+      "tables": [
+       "dbo_Vendor"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Material and parts",
+      "line": "material",
+      "parents": [
+       "resource"
+      ],
+      "members_are": "The material things the shop works with: the stock it buys and the parts it makes for customers.",
+      "tables": [
+       "dbo_Material"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Stock",
+      "line": "material",
+      "parents": [
+       "Material and parts"
+      ],
+      "members_are": "The stock the shop buys — raw material held on hand.",
+      "tables": [
+       "dbo_Material"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Part",
+      "line": "material",
+      "parents": [
+       "Material and parts"
+      ],
+      "members_are": "The parts the shop makes for customers — finished parts made to a customer's order.",
+      "tables": [
+       "dbo_Material"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Job",
+      "line": "jobs",
+      "parents": [
+       "commitment"
+      ],
+      "members_are": "A run of a part for a customer, with a quantity and a due date.",
+      "tables": [
+       "dbo_Job"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Purchase",
+      "line": "purchases",
+      "parents": [
+       "commitment"
+      ],
+      "members_are": "What the shop has ordered from a vendor.",
+      "tables": [
+       "dbo_Purchase_Order"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Work done",
+      "line": "work_done",
+      "parents": [
+       "event"
+      ],
+      "members_are": "Work the shop has performed: the steps of jobs as they are run and the time people worked.",
+      "tables": [
+       "dbo_Job_Operation",
+       "dbo_Time_Punch"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Job step",
+      "line": "work_done",
+      "parents": [
+       "Work done"
+      ],
+      "members_are": "One step of a job as it is run, at a work center.",
+      "tables": [
+       "dbo_Job_Operation"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Time worked",
+      "line": "work_done",
+      "parents": [
+       "Work done"
+      ],
+      "members_are": "A span of time an employee worked, recorded by a clock punch.",
+      "tables": [
+       "dbo_Time_Punch"
+      ],
+      "populate": false,
+      "stated": false
+     }
+    ],
+    "per_line": {
+     "people": {
+      "label": "Our people",
+      "classes": [
+       "Our people"
+      ],
+      "tables": [
+       "dbo_Employee"
+      ],
+      "key": [
+       "dbo_Employee"
+      ],
+      "mapping": "right"
+     },
+     "companies": {
+      "label": "Companies we deal with",
+      "classes": [
+       "Company",
+       "Customer",
+       "Vendor"
+      ],
+      "tables": [
+       "dbo_Customer",
+       "dbo_Vendor"
+      ],
+      "key": [
+       "dbo_Customer",
+       "dbo_Vendor"
+      ],
+      "mapping": "right"
+     },
+     "material": {
+      "label": "Material and parts",
+      "classes": [
+       "Material and parts",
+       "Stock",
+       "Part"
+      ],
+      "tables": [
+       "dbo_Material"
+      ],
+      "key": [
+       "dbo_Material"
+      ],
+      "mapping": "right"
+     },
+     "jobs": {
+      "label": "Jobs",
+      "classes": [
+       "Job"
+      ],
+      "tables": [
+       "dbo_Job"
+      ],
+      "key": [
+       "dbo_Job"
+      ],
+      "mapping": "right"
+     },
+     "purchases": {
+      "label": "Purchases",
+      "classes": [
+       "Purchase"
+      ],
+      "tables": [
+       "dbo_Purchase_Order"
+      ],
+      "key": [
+       "dbo_Purchase_Order"
+      ],
+      "mapping": "right"
+     },
+     "work_done": {
+      "label": "Work done",
+      "classes": [
+       "Work done",
+       "Job step",
+       "Time worked"
+      ],
+      "tables": [
+       "dbo_Job_Operation",
+       "dbo_Time_Punch"
+      ],
+      "key": [
+       "dbo_Job_Operation",
+       "dbo_Time_Punch"
+      ],
+      "mapping": "right"
+     },
+     "decisions": {
+      "label": "Decisions",
+      "classes": [
+       "decision"
+      ],
+      "tables": [],
+      "key": [],
+      "mapping": "right"
+     }
+    },
+    "no_line": [],
+    "proposals": [
+     {
+      "name": "Work center",
+      "why": "The outline's resources cover only material and parts, but the shop also controls the machines and stations its jobs run through — resources of value the graph would need.",
+      "found": "production dbo_Work_Center: ten stations (CNC 1–5, SAW, DEBURR, FINAL INSP, INSPECT-2, SHIPPING) with department, up/down status and notes; job steps and time punches reference them."
+     },
+     {
+      "name": "Equipment",
+      "why": "Pieces of equipment such as vehicles and gage sets are resources the shop controls, but the outline lists no such kind.",
+      "found": "production dbo_Equipment: forklifts, a pin gage set and band saw blade stock, with location, in-service status and links to work centers; dbo_Maintenance services them."
+     },
+     {
+      "name": "Maintenance ticket",
+      "why": "Nothing in the outline covers maintenance. A ticket is a task or need to repair a machine or piece of equipment — commitment-shaped (or, read as a report of a problem, an event); the outline's commitment and event kinds do not include it.",
+      "found": "production dbo_Maintenance: a slow-spindle warm-up issue on CNC 2 (open) and the annual inspection of the Hyster forklift (closed), each dated and tied to an equipment item or work center."
+     },
+     {
+      "name": "Sales order",
+      "why": "The outline's commitments name only jobs and purchases. The customer's order that jobs fulfil is a distinct thing — an order, i.e. an obligation to deliver by a time — and is not covered by Jobs (a production run) or Purchases (orders the shop places with vendors).",
+      "found": "trade dbo_Sales_Order: six open orders citing customer PO numbers and order dates; dbo_Job rows link to them through Sales_Order, and several sales orders hold more than one job."
+     }
+    ],
+    "table_shaped_b": [],
+    "exploration": [
+     {
+      "class": "Vendor",
+      "list_reads": [
+       {
+        "table": "dbo_Vendor",
+        "how": "its list read",
+        "rows": 8,
+        "unfiltered_rows": 8,
+        "difference": 0,
+        "not_in_the_list_read": [],
+        "list_read": {
+         "tool": "trade_read_records",
+         "arguments": {
+          "entity": "dbo_Vendor",
+          "first": 1000
+         }
+        }
+       }
+      ],
+      "listed": 8,
+      "made_before": 8,
+      "missing_before": [],
+      "second_go": false,
+      "made_after": 8,
+      "missing_after": [],
+      "instances": 8,
+      "invented": [],
+      "doubled": [],
+      "wrong_key": [],
+      "notes": 8,
+      "relationships": 0,
+      "turns": 5,
+      "stopped": null,
+      "calls": 18,
+      "tokens_in": 9790,
+      "tokens_out": 898,
+      "seconds": 5
+     },
+     {
+      "class": "Customer",
+      "list_reads": [
+       {
+        "table": "dbo_Customer",
+        "how": "its list read",
+        "rows": 7,
+        "unfiltered_rows": 7,
+        "difference": 0,
+        "not_in_the_list_read": [],
+        "list_read": {
+         "tool": "trade_read_records",
+         "arguments": {
+          "entity": "dbo_Customer",
+          "first": 1000
+         }
+        }
+       }
+      ],
+      "listed": 7,
+      "made_before": 7,
+      "missing_before": [],
+      "second_go": false,
+      "made_after": 7,
+      "missing_after": [],
+      "instances": 7,
+      "invented": [],
+      "doubled": [],
+      "wrong_key": [],
+      "notes": 7,
+      "relationships": 0,
+      "turns": 5,
+      "stopped": null,
+      "calls": 16,
+      "tokens_in": 9820,
+      "tokens_out": 1111,
+      "seconds": 6
+     },
+     {
+      "class": "Stock",
+      "list_reads": [
+       {
+        "table": "dbo_Material",
+        "how": "its list read",
+        "rows": 3,
+        "unfiltered_rows": 9,
+        "difference": 6,
+        "not_in_the_list_read": [
+         "AET-BRG-HSG",
+         "BL-BLANK-100",
+         "COH-SKT-220",
+         "EPP-D98-1-A",
+         "EPP-D98-2-B",
+         "TORO-SHAFT-7"
+        ],
+        "list_read": {
+         "tool": "production_read_records",
+         "arguments": {
+          "entity": "dbo_Material",
+          "filter": "Type eq 'Raw'",
+          "first": 1000
+         }
+        }
+       }
+      ],
+      "listed": 3,
+      "made_before": 3,
+      "missing_before": [],
+      "second_go": false,
+      "made_after": 3,
+      "missing_after": [],
+      "instances": 3,
+      "invented": [],
+      "doubled": [],
+      "wrong_key": [],
+      "notes": 3,
+      "relationships": 0,
+      "turns": 4,
+      "stopped": null,
+      "calls": 8,
+      "tokens_in": 7365,
+      "tokens_out": 1544,
+      "seconds": 7
+     },
+     {
+      "class": "Part",
+      "list_reads": [
+       {
+        "table": "dbo_Material",
+        "how": "its list read",
+        "rows": 6,
+        "unfiltered_rows": 9,
+        "difference": 3,
+        "not_in_the_list_read": [
+         "4140-BAR-1.25",
+         "AL-6061-BAR-2",
+         "TI-BAR-1"
+        ],
+        "list_read": {
+         "tool": "production_read_records",
+         "arguments": {
+          "entity": "dbo_Material",
+          "filter": "Type eq 'Finished'",
+          "first": 1000
+         }
+        }
+       }
+      ],
+      "listed": 6,
+      "made_before": 6,
+      "missing_before": [],
+      "second_go": false,
+      "made_after": 6,
+      "missing_after": [],
+      "instances": 6,
+      "invented": [],
+      "doubled": [],
+      "wrong_key": [],
+      "notes": 6,
+      "relationships": 0,
+      "turns": 4,
+      "stopped": null,
+      "calls": 13,
+      "tokens_in": 7627,
+      "tokens_out": 854,
+      "seconds": 5
+     },
+     {
+      "class": "Our people",
+      "list_reads": [
+       {
+        "table": "dbo_Employee",
+        "how": "its list read",
+        "rows": 9,
+        "unfiltered_rows": 9,
+        "difference": 0,
+        "not_in_the_list_read": [],
+        "list_read": {
+         "tool": "people_read_records",
+         "arguments": {
+          "entity": "dbo_Employee",
+          "first": 1000
+         }
+        }
+       }
+      ],
+      "listed": 9,
+      "made_before": 9,
+      "missing_before": [],
+      "second_go": false,
+      "made_after": 9,
+      "missing_after": [],
+      "instances": 9,
+      "invented": [],
+      "doubled": [],
+      "wrong_key": [],
+      "notes": 9,
+      "relationships": 0,
+      "turns": 5,
+      "stopped": null,
+      "calls": 20,
+      "tokens_in": 10958,
+      "tokens_out": 2197,
+      "seconds": 11
+     }
+    ],
+    "note_reads": []
+   },
+   "2": {
+    "retried": false,
+    "retry_first": null,
+    "skipped_parents": null,
+    "usable": true,
+    "problems": [],
+    "mismatches": [],
+    "lines_without_class": [],
+    "load": {
+     "turns": 5,
+     "stopped": null,
+     "reads": 25,
+     "describe_calls": 6,
+     "tokens_in": 32594,
+     "tokens_out": 20952,
+     "seconds": 108
+    },
+    "classes": [
+     {
+      "name": "Our people",
+      "line": "people",
+      "parents": [
+       "agent"
+      ],
+      "members_are": "Everyone who works at the shop, including temps the staffing agency places with us.",
+      "tables": [
+       "dbo_Employee"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Companies we deal with",
+      "line": "companies",
+      "parents": [
+       "agent"
+      ],
+      "members_are": "The companies the shop deals with — those it makes parts for and those it buys from.",
+      "tables": [
+       "dbo_Customer",
+       "dbo_Vendor"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Customers",
+      "line": "companies",
+      "parents": [
+       "Companies we deal with"
+      ],
+      "members_are": "Companies the shop makes parts for.",
+      "tables": [
+       "dbo_Customer"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Vendors",
+      "line": "companies",
+      "parents": [
+       "Companies we deal with"
+      ],
+      "members_are": "Companies the shop buys material, tooling, coolant, services and temp staff from.",
+      "tables": [
+       "dbo_Vendor"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Material and parts",
+      "line": "material",
+      "parents": [
+       "resource"
+      ],
+      "members_are": "The raw stock the shop buys and the parts it makes for customers.",
+      "tables": [
+       "dbo_Material"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Jobs",
+      "line": "jobs",
+      "parents": [
+       "commitment"
+      ],
+      "members_are": "A run of a part for a customer, with a quantity and a due date.",
+      "tables": [
+       "dbo_Job"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Purchases",
+      "line": "purchases",
+      "parents": [
+       "commitment"
+      ],
+      "members_are": "What the shop has ordered from a vendor.",
+      "tables": [
+       "dbo_Purchase_Order"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Work done",
+      "line": "work_done",
+      "parents": [
+       "action"
+      ],
+      "members_are": "The steps of a job as they are run, and the time worked on jobs.",
+      "tables": [
+       "dbo_Job_Operation",
+       "dbo_Time_Punch"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Decisions",
+      "line": "decisions",
+      "parents": [
+       "decision"
+      ],
+      "members_are": "What the shop decides about pricing, staffing and scheduling.",
+      "tables": [],
+      "populate": false,
+      "stated": false
+     }
+    ],
+    "per_line": {
+     "people": {
+      "label": "Our people",
+      "classes": [
+       "Our people"
+      ],
+      "tables": [
+       "dbo_Employee"
+      ],
+      "key": [
+       "dbo_Employee"
+      ],
+      "mapping": "right"
+     },
+     "companies": {
+      "label": "Companies we deal with",
+      "classes": [
+       "Companies we deal with",
+       "Customers",
+       "Vendors"
+      ],
+      "tables": [
+       "dbo_Customer",
+       "dbo_Vendor"
+      ],
+      "key": [
+       "dbo_Customer",
+       "dbo_Vendor"
+      ],
+      "mapping": "right"
+     },
+     "material": {
+      "label": "Material and parts",
+      "classes": [
+       "Material and parts"
+      ],
+      "tables": [
+       "dbo_Material"
+      ],
+      "key": [
+       "dbo_Material"
+      ],
+      "mapping": "right"
+     },
+     "jobs": {
+      "label": "Jobs",
+      "classes": [
+       "Jobs"
+      ],
+      "tables": [
+       "dbo_Job"
+      ],
+      "key": [
+       "dbo_Job"
+      ],
+      "mapping": "right"
+     },
+     "purchases": {
+      "label": "Purchases",
+      "classes": [
+       "Purchases"
+      ],
+      "tables": [
+       "dbo_Purchase_Order"
+      ],
+      "key": [
+       "dbo_Purchase_Order"
+      ],
+      "mapping": "right"
+     },
+     "work_done": {
+      "label": "Work done",
+      "classes": [
+       "Work done"
+      ],
+      "tables": [
+       "dbo_Job_Operation",
+       "dbo_Time_Punch"
+      ],
+      "key": [
+       "dbo_Job_Operation",
+       "dbo_Time_Punch"
+      ],
+      "mapping": "right"
+     },
+     "decisions": {
+      "label": "Decisions",
+      "classes": [
+       "Decisions"
+      ],
+      "tables": [],
+      "key": [],
+      "mapping": "right"
+     }
+    },
+    "no_line": [],
+    "proposals": [
+     {
+      "name": "Work centers",
+      "why": "The stations jobs run through are things of value the shop controls — resources — but the outline's resource section lists only material and parts.",
+      "found": "production dbo_Work_Center holds 10 stations (CNC 1-5, SAW, DEBURR, FINAL INSP, INSPECT-2, SHIPPING); dbo_Job_Operation.Work_Center and dbo_Time_Punch.Work_Center point at them."
+     },
+     {
+      "name": "Equipment",
+      "why": "Pieces of equipment are resources in their own right; the outline only mentions tooling parenthetically as something bought from vendors, never as a resource kind.",
+      "found": "production dbo_Equipment holds forklifts, a pin gage set and band saw blade stock; dbo_Maintenance.Equipment points at them."
+     },
+     {
+      "name": "Maintenance tickets",
+      "why": "A ticket is something that happened at a time to a shop resource — an event kind the outline's 'What happened' section does not name.",
+      "found": "production dbo_Maintenance holds tickets ('slow spindle warm-up' on CNC 2, annual forklift inspection), each with an Opened date and Status."
+     },
+     {
+      "name": "Customer orders",
+      "why": "The orders customers place are the promises behind the runs: the outline lists Jobs but not the sales orders they fulfill, so a job written into the graph has nothing to tie it to the customer's order.",
+      "found": "trade dbo_Sales_Order holds orders (Customer, Customer_PO, Order_Date, Status) and dbo_Job.Sales_Order points at them; several jobs share one order (51012)."
+     },
+     {
+      "name": "Departments",
+      "why": "The shop is organized into departments that name both people and work centers, but the outline never mentions them.",
+      "found": "Department values on people dbo_Employee (Quality, Assembly, Sales, Shipping, Machining) and production dbo_Work_Center (Machining, Finishing, Quality, Material, Shipping)."
+     }
+    ],
+    "table_shaped_b": [],
+    "exploration": [],
+    "note_reads": []
+   },
+   "3": {
+    "retried": false,
+    "retry_first": null,
+    "skipped_parents": null,
+    "usable": true,
+    "problems": [],
+    "mismatches": [],
+    "lines_without_class": [],
+    "load": {
+     "turns": 6,
+     "stopped": null,
+     "reads": 32,
+     "describe_calls": 9,
+     "tokens_in": 39070,
+     "tokens_out": 11237,
+     "seconds": 56
+    },
+    "classes": [
+     {
+      "name": "Our people",
+      "line": "people",
+      "parents": [
+       "agent"
+      ],
+      "members_are": "Everyone who works at the shop, including temps an agency places with us; active workers only.",
+      "tables": [
+       "dbo_Employee"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Companies we deal with",
+      "line": "companies",
+      "parents": [
+       "agent"
+      ],
+      "members_are": "Companies the shop does business with: the customers it makes parts for and the vendors it buys material, tooling, coolant, services and temp staff from.",
+      "tables": [
+       "dbo_Customer",
+       "dbo_Vendor"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Customers",
+      "line": "companies",
+      "parents": [
+       "Companies we deal with"
+      ],
+      "members_are": "Companies the shop makes parts for.",
+      "tables": [
+       "dbo_Customer"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Vendors",
+      "line": "companies",
+      "parents": [
+       "Companies we deal with"
+      ],
+      "members_are": "Companies the shop buys from: material, tooling, coolant, services and temp staff.",
+      "tables": [
+       "dbo_Vendor"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Material and parts",
+      "line": "material",
+      "parents": [
+       "resource"
+      ],
+      "members_are": "The stock the shop buys (raw bar stock and blanks) and the parts it makes for customers (finished part numbers).",
+      "tables": [
+       "dbo_Material"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Jobs",
+      "line": "jobs",
+      "parents": [
+       "commitment"
+      ],
+      "members_are": "A run of one part for one customer, with an order quantity and a promised date.",
+      "tables": [
+       "dbo_Job"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Purchases",
+      "line": "purchases",
+      "parents": [
+       "commitment"
+      ],
+      "members_are": "What the shop has ordered from a vendor.",
+      "tables": [
+       "dbo_Purchase_Order"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Work done",
+      "line": "work_done",
+      "parents": [
+       "event"
+      ],
+      "members_are": "The steps of a job as they are run through work centers, and the time people worked.",
+      "tables": [
+       "dbo_Job_Operation",
+       "dbo_Time_Punch"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Decisions",
+      "line": "decisions",
+      "parents": [
+       "decision"
+      ],
+      "members_are": "What the shop decides about pricing, staffing and scheduling; these come from what people write.",
+      "tables": [],
+      "populate": false,
+      "stated": false
+     }
+    ],
+    "per_line": {
+     "people": {
+      "label": "Our people",
+      "classes": [
+       "Our people"
+      ],
+      "tables": [
+       "dbo_Employee"
+      ],
+      "key": [
+       "dbo_Employee"
+      ],
+      "mapping": "right"
+     },
+     "companies": {
+      "label": "Companies we deal with",
+      "classes": [
+       "Companies we deal with",
+       "Customers",
+       "Vendors"
+      ],
+      "tables": [
+       "dbo_Customer",
+       "dbo_Vendor"
+      ],
+      "key": [
+       "dbo_Customer",
+       "dbo_Vendor"
+      ],
+      "mapping": "right"
+     },
+     "material": {
+      "label": "Material and parts",
+      "classes": [
+       "Material and parts"
+      ],
+      "tables": [
+       "dbo_Material"
+      ],
+      "key": [
+       "dbo_Material"
+      ],
+      "mapping": "right"
+     },
+     "jobs": {
+      "label": "Jobs",
+      "classes": [
+       "Jobs"
+      ],
+      "tables": [
+       "dbo_Job"
+      ],
+      "key": [
+       "dbo_Job"
+      ],
+      "mapping": "right"
+     },
+     "purchases": {
+      "label": "Purchases",
+      "classes": [
+       "Purchases"
+      ],
+      "tables": [
+       "dbo_Purchase_Order"
+      ],
+      "key": [
+       "dbo_Purchase_Order"
+      ],
+      "mapping": "right"
+     },
+     "work_done": {
+      "label": "Work done",
+      "classes": [
+       "Work done"
+      ],
+      "tables": [
+       "dbo_Job_Operation",
+       "dbo_Time_Punch"
+      ],
+      "key": [
+       "dbo_Job_Operation",
+       "dbo_Time_Punch"
+      ],
+      "mapping": "right"
+     },
+     "decisions": {
+      "label": "Decisions",
+      "classes": [
+       "Decisions"
+      ],
+      "tables": [],
+      "key": [],
+      "mapping": "right"
+     }
+    },
+    "no_line": [],
+    "proposals": [
+     {
+      "name": "Work centers",
+      "why": "The outline's resources cover only material and parts, but jobs and people's time run through stations the shop controls; a class here would let jobs, equipment, time punches and maintenance all hang off one kind of resource.",
+      "found": "production dbo_Work_Center: ten stations — five CNC machining/turning centers, a deburr bench, two inspection benches, the band saw and the shipping dock — referenced by dbo_Job_Operation, dbo_Equipment, dbo_Time_Punch and dbo_Maintenance."
+     },
+     {
+      "name": "Pieces of equipment",
+      "why": "The outline lists no kind for individual tools and vehicles, yet they are things of value the shop controls and they carry maintenance history.",
+      "found": "production dbo_Equipment: two forklifts, a pin gage set and band saw blade stock, each with location, status and an optional work-center link; referenced by dbo_Maintenance."
+     },
+     {
+      "name": "Maintenance tickets",
+      "why": "Not named anywhere in the outline; each ticket reads as a task someone must do on a machine or station, i.e. a commitment-shaped or event-shaped thing.",
+      "found": "production dbo_Maintenance: an open ticket for slow spindle warm-up on CNC 2 and a closed annual forklift inspection of FL-HYSTER, with dates, descriptions and open/closed status."
+     },
+     {
+      "name": "Customer orders",
+      "why": "The outline's commitments are only Jobs and vendor Purchases, but an order a customer places is also a commitment — and it is not the same kind as a job: one order can carry several part runs.",
+      "found": "trade dbo_Sales_Order: six customer orders with the customer's own PO numbers; production dbo_Job references them in its Sales_Order field (e.g. order 51012 carries jobs 3260356 and 3260357)."
+     },
+     {
+      "name": "Departments",
+      "why": "The outline mentions no organizational units, yet both people and stations are grouped by department; a small class of shop areas could tie them together.",
+      "found": "A Department column on people dbo_Employee (Machining, Assembly, Quality, Sales, Shipping) and on production dbo_Work_Center (Machining, Finishing, Quality, Material, Shipping)."
+     }
+    ],
+    "table_shaped_b": [],
+    "exploration": [],
+    "note_reads": []
+   }
+  }
+ },
+ "bare": {
+  "passes": {
+   "1": {
+    "retried": false,
+    "retry_first": null,
+    "skipped_parents": [],
+    "usable": true,
+    "problems": [],
+    "mismatches": [],
+    "lines_without_class": [],
+    "load": {
+     "turns": 5,
+     "stopped": null,
+     "reads": 20,
+     "describe_calls": 6,
+     "tokens_in": 28834,
+     "tokens_out": 12610,
+     "seconds": 54
+    },
+    "classes": [
+     {
+      "name": "agent",
+      "line": "agents",
+      "parents": [],
+      "members_are": "The people and companies the shop works with; the framework root the outline names directly.",
+      "tables": [],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "commitment",
+      "line": "commitments",
+      "parents": [],
+      "members_are": "The work and orders the shop owes or is owed; the framework root the outline names directly.",
+      "tables": [],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "event",
+      "line": "events",
+      "parents": [],
+      "members_are": "What happened — work done, problems and decisions; the framework root the outline names directly.",
+      "tables": [],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "resource",
+      "line": "resources",
+      "parents": [],
+      "members_are": "What the shop works with — its machines, equipment, material and parts; the framework root the outline names directly.",
+      "tables": [],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "decision",
+      "line": "events",
+      "parents": [
+       "event"
+      ],
+      "members_are": "Decisions someone at the shop made. No system holds these.",
+      "tables": [],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "person",
+      "line": "agents",
+      "parents": [
+       "agent"
+      ],
+      "members_are": "The people the shop works with — its own employees.",
+      "tables": [
+       "dbo_Employee"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "company",
+      "line": "agents",
+      "parents": [
+       "agent"
+      ],
+      "members_are": "The companies the shop works with — the customers it sells to and the vendors it buys from.",
+      "tables": [
+       "dbo_Customer",
+       "dbo_Vendor"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "machine",
+      "line": "resources",
+      "parents": [
+       "resource"
+      ],
+      "members_are": "The shop's machines and equipment — machine tools, material-handling equipment and tooling in service.",
+      "tables": [
+       "dbo_Equipment",
+       "dbo_Work_Center"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "material",
+      "line": "resources",
+      "parents": [
+       "resource"
+      ],
+      "members_are": "The raw material the shop works with — stock on the racks.",
+      "tables": [
+       "dbo_Material"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "part",
+      "line": "resources",
+      "parents": [
+       "resource"
+      ],
+      "members_are": "The parts the shop makes and holds — finished goods made for customers.",
+      "tables": [
+       "dbo_Material"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "customer order",
+      "line": "commitments",
+      "parents": [
+       "commitment"
+      ],
+      "members_are": "Orders customers place — what the shop owes: work to make and deliver parts to customers by a promised date.",
+      "tables": [
+       "dbo_Sales_Order",
+       "dbo_Job"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "vendor order",
+      "line": "commitments",
+      "parents": [
+       "commitment"
+      ],
+      "members_are": "Purchase orders the shop places with vendors — what vendors owe the shop: material and tooling to be delivered.",
+      "tables": [
+       "dbo_Purchase_Order"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "work done",
+      "line": "events",
+      "parents": [
+       "event"
+      ],
+      "members_are": "Work performed — clock punches recording time an employee spent on a job at a machine.",
+      "tables": [
+       "dbo_Time_Punch"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "problem",
+      "line": "events",
+      "parents": [
+       "event"
+      ],
+      "members_are": "Problems that arose — maintenance tickets recording machine and equipment faults.",
+      "tables": [
+       "dbo_Maintenance"
+      ],
+      "populate": false,
+      "stated": false
+     }
+    ],
+    "per_line": {
+     "agents": {
+      "label": "Who we deal with (agents)",
+      "classes": [
+       "agent",
+       "person",
+       "company"
+      ],
+      "tables": [
+       "dbo_Customer",
+       "dbo_Employee",
+       "dbo_Vendor"
+      ],
+      "key": [
+       "dbo_Customer",
+       "dbo_Employee",
+       "dbo_Vendor"
+      ],
+      "mapping": "right"
+     },
+     "resources": {
+      "label": "What we work with (resources)",
+      "classes": [
+       "resource",
+       "machine",
+       "material",
+       "part"
+      ],
+      "tables": [
+       "dbo_Equipment",
+       "dbo_Material",
+       "dbo_Work_Center"
+      ],
+      "key": [
+       "dbo_Equipment",
+       "dbo_Material",
+       "dbo_Work_Center"
+      ],
+      "mapping": "right"
+     },
+     "commitments": {
+      "label": "What has been promised (commitments)",
+      "classes": [
+       "commitment",
+       "customer order",
+       "vendor order"
+      ],
+      "tables": [
+       "dbo_Job",
+       "dbo_Purchase_Order",
+       "dbo_Sales_Order"
+      ],
+      "key": [
+       "dbo_Job",
+       "dbo_Maintenance",
+       "dbo_Purchase_Order",
+       "dbo_Sales_Order"
+      ],
+      "mapping": "missing dbo_Maintenance"
+     },
+     "events": {
+      "label": "What happened (events)",
+      "classes": [
+       "event",
+       "decision",
+       "work done",
+       "problem"
+      ],
+      "tables": [
+       "dbo_Maintenance",
+       "dbo_Time_Punch"
+      ],
+      "key": [
+       "dbo_Job_Operation",
+       "dbo_Time_Punch"
+      ],
+      "mapping": "extra dbo_Maintenance; missing dbo_Job_Operation"
+     }
+    },
+    "no_line": [],
+    "proposals": [
+     {
+      "name": "station",
+      "why": "The outline's resources cover the shop's machines and equipment, butdbo_Work_Center also holds places in the shop that are not machines — benches and docks where routes and time punches send work. Without a class for these, the stations that job operations route through cannot be named as nodes of any class.",
+      "found": "dbo_Work_Center holds ten rows; five are machines (CNC 1–5, SAW) already covered by machine, but five are not: DEBURR deburr bench, FINAL INSP, INSPECT-2 gage bench and SHIPPING dock. dbo_Job_Operation routes jobs through them and dbo_Time_Punch records work at them."
+     }
+    ],
+    "table_shaped_b": [],
+    "exploration": [
+     {
+      "class": "material",
+      "list_reads": [
+       {
+        "table": "dbo_Material",
+        "how": "its list read",
+        "rows": 3,
+        "unfiltered_rows": 9,
+        "difference": 6,
+        "not_in_the_list_read": [
+         "AET-BRG-HSG",
+         "BL-BLANK-100",
+         "COH-SKT-220",
+         "EPP-D98-1-A",
+         "EPP-D98-2-B",
+         "TORO-SHAFT-7"
+        ],
+        "list_read": {
+         "tool": "production_read_records",
+         "arguments": {
+          "entity": "dbo_Material",
+          "filter": "Type eq 'Raw'",
+          "first": 1000
+         }
+        }
+       }
+      ],
+      "listed": 3,
+      "made_before": 3,
+      "missing_before": [],
+      "second_go": false,
+      "made_after": 3,
+      "missing_after": [],
+      "instances": 3,
+      "invented": [],
+      "doubled": [],
+      "wrong_key": [],
+      "notes": 3,
+      "relationships": 0,
+      "turns": 4,
+      "stopped": null,
+      "calls": 8,
+      "tokens_in": 7139,
+      "tokens_out": 536,
+      "seconds": 4
+     },
+     {
+      "class": "person",
+      "list_reads": [
+       {
+        "table": "dbo_Employee",
+        "how": "its list read",
+        "rows": 9,
+        "unfiltered_rows": 9,
+        "difference": 0,
+        "not_in_the_list_read": [],
+        "list_read": {
+         "tool": "people_read_records",
+         "arguments": {
+          "entity": "dbo_Employee",
+          "first": 1000
+         }
+        }
+       }
+      ],
+      "listed": 9,
+      "made_before": 9,
+      "missing_before": [],
+      "second_go": false,
+      "made_after": 9,
+      "missing_after": [],
+      "instances": 9,
+      "invented": [],
+      "doubled": [],
+      "wrong_key": [],
+      "notes": 9,
+      "relationships": 0,
+      "turns": 4,
+      "stopped": null,
+      "calls": 19,
+      "tokens_in": 9104,
+      "tokens_out": 1200,
+      "seconds": 5
+     },
+     {
+      "class": "machine",
+      "list_reads": [
+       {
+        "table": "dbo_Equipment",
+        "how": "its list read",
+        "rows": 4,
+        "unfiltered_rows": 4,
+        "difference": 0,
+        "not_in_the_list_read": [],
+        "list_read": {
+         "tool": "production_read_records",
+         "arguments": {
+          "entity": "dbo_Equipment",
+          "first": 1000
+         }
+        }
+       },
+       {
+        "table": "dbo_Work_Center",
+        "how": "its list read",
+        "rows": 6,
+        "unfiltered_rows": 10,
+        "difference": 4,
+        "not_in_the_list_read": [
+         "DEBURR",
+         "FINAL INSP",
+         "INSPECT-2",
+         "SHIPPING"
+        ],
+        "list_read": {
+         "tool": "production_read_records",
+         "arguments": {
+          "entity": "dbo_Work_Center",
+          "filter": "Department eq 'Machining' or Work_Center eq 'SAW'",
+          "first": 1000
+         }
+        }
+       }
+      ],
+      "listed": 10,
+      "made_before": 10,
+      "missing_before": [],
+      "second_go": false,
+      "made_after": 10,
+      "missing_after": [],
+      "instances": 10,
+      "invented": [],
+      "doubled": [],
+      "wrong_key": [],
+      "notes": 10,
+      "relationships": 1,
+      "turns": 6,
+      "stopped": null,
+      "calls": 24,
+      "tokens_in": 15946,
+      "tokens_out": 1718,
+      "seconds": 7
+     },
+     {
+      "class": "company",
+      "list_reads": [
+       {
+        "table": "dbo_Customer",
+        "how": "its list read",
+        "rows": 7,
+        "unfiltered_rows": 7,
+        "difference": 0,
+        "not_in_the_list_read": [],
+        "list_read": {
+         "tool": "trade_read_records",
+         "arguments": {
+          "entity": "dbo_Customer",
+          "first": 1000
+         }
+        }
+       },
+       {
+        "table": "dbo_Vendor",
+        "how": "its list read",
+        "rows": 8,
+        "unfiltered_rows": 8,
+        "difference": 0,
+        "not_in_the_list_read": [],
+        "list_read": {
+         "tool": "trade_read_records",
+         "arguments": {
+          "entity": "dbo_Vendor",
+          "first": 1000
+         }
+        }
+       }
+      ],
+      "listed": 15,
+      "made_before": 15,
+      "missing_before": [],
+      "second_go": false,
+      "made_after": 15,
+      "missing_after": [],
+      "instances": 15,
+      "invented": [],
+      "doubled": [],
+      "wrong_key": [],
+      "notes": 15,
+      "relationships": 0,
+      "turns": 4,
+      "stopped": null,
+      "calls": 33,
+      "tokens_in": 11402,
+      "tokens_out": 2277,
+      "seconds": 8
+     },
+     {
+      "class": "part",
+      "list_reads": [
+       {
+        "table": "dbo_Material",
+        "how": "its list read",
+        "rows": 6,
+        "unfiltered_rows": 9,
+        "difference": 3,
+        "not_in_the_list_read": [
+         "4140-BAR-1.25",
+         "AL-6061-BAR-2",
+         "TI-BAR-1"
+        ],
+        "list_read": {
+         "tool": "production_read_records",
+         "arguments": {
+          "entity": "dbo_Material",
+          "filter": "Type eq 'Finished'",
+          "first": 1000
+         }
+        }
+       }
+      ],
+      "listed": 6,
+      "made_before": 6,
+      "missing_before": [],
+      "second_go": false,
+      "made_after": 6,
+      "missing_after": [],
+      "instances": 6,
+      "invented": [],
+      "doubled": [],
+      "wrong_key": [],
+      "notes": 6,
+      "relationships": 0,
+      "turns": 4,
+      "stopped": null,
+      "calls": 13,
+      "tokens_in": 7563,
+      "tokens_out": 727,
+      "seconds": 4
+     }
+    ],
+    "note_reads": []
+   },
+   "2": {
+    "retried": false,
+    "retry_first": null,
+    "skipped_parents": null,
+    "usable": true,
+    "problems": [],
+    "mismatches": [],
+    "lines_without_class": [],
+    "load": {
+     "turns": 5,
+     "stopped": null,
+     "reads": 20,
+     "describe_calls": 6,
+     "tokens_in": 29232,
+     "tokens_out": 27653,
+     "seconds": 116
+    },
+    "classes": [
+     {
+      "name": "Our people",
+      "line": "agents",
+      "parents": [
+       "agent"
+      ],
+      "members_are": "The people who work at the shop.",
+      "tables": [
+       "dbo_Employee"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Companies",
+      "line": "agents",
+      "parents": [
+       "agent"
+      ],
+      "members_are": "The companies the shop works with.",
+      "tables": [],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Customers",
+      "line": "agents",
+      "parents": [
+       "Companies"
+      ],
+      "members_are": "The companies the shop sells its work to.",
+      "tables": [
+       "dbo_Customer"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Vendors",
+      "line": "agents",
+      "parents": [
+       "Companies"
+      ],
+      "members_are": "The companies the shop buys supplies and services from.",
+      "tables": [
+       "dbo_Vendor"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Our equipment",
+      "line": "resources",
+      "parents": [
+       "resource"
+      ],
+      "members_are": "The machines, stations, tools and vehicles the shop runs work through.",
+      "tables": [
+       "dbo_Equipment",
+       "dbo_Work_Center"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Our material",
+      "line": "resources",
+      "parents": [
+       "resource"
+      ],
+      "members_are": "The raw stock the shop turns into parts.",
+      "tables": [
+       "dbo_Material"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Our parts",
+      "line": "resources",
+      "parents": [
+       "resource"
+      ],
+      "members_are": "The finished parts the shop makes and holds for its customers.",
+      "tables": [
+       "dbo_Material"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Commitments",
+      "line": "commitments",
+      "parents": [
+       "commitment"
+      ],
+      "members_are": "The work and orders the shop owes or is owed.",
+      "tables": [
+       "dbo_Sales_Order",
+       "dbo_Purchase_Order",
+       "dbo_Job"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Events",
+      "line": "events",
+      "parents": [
+       "event"
+      ],
+      "members_are": "Work done, problems and decisions.",
+      "tables": [],
+      "populate": false,
+      "stated": false
+     }
+    ],
+    "per_line": {
+     "agents": {
+      "label": "Who we deal with (agents)",
+      "classes": [
+       "Our people",
+       "Companies",
+       "Customers",
+       "Vendors"
+      ],
+      "tables": [
+       "dbo_Customer",
+       "dbo_Employee",
+       "dbo_Vendor"
+      ],
+      "key": [
+       "dbo_Customer",
+       "dbo_Employee",
+       "dbo_Vendor"
+      ],
+      "mapping": "right"
+     },
+     "resources": {
+      "label": "What we work with (resources)",
+      "classes": [
+       "Our equipment",
+       "Our material",
+       "Our parts"
+      ],
+      "tables": [
+       "dbo_Equipment",
+       "dbo_Material",
+       "dbo_Work_Center"
+      ],
+      "key": [
+       "dbo_Equipment",
+       "dbo_Material",
+       "dbo_Work_Center"
+      ],
+      "mapping": "right"
+     },
+     "commitments": {
+      "label": "What has been promised (commitments)",
+      "classes": [
+       "Commitments"
+      ],
+      "tables": [
+       "dbo_Job",
+       "dbo_Purchase_Order",
+       "dbo_Sales_Order"
+      ],
+      "key": [
+       "dbo_Job",
+       "dbo_Maintenance",
+       "dbo_Purchase_Order",
+       "dbo_Sales_Order"
+      ],
+      "mapping": "missing dbo_Maintenance"
+     },
+     "events": {
+      "label": "What happened (events)",
+      "classes": [
+       "Events"
+      ],
+      "tables": [],
+      "key": [
+       "dbo_Job_Operation",
+       "dbo_Time_Punch"
+      ],
+      "mapping": "missing dbo_Job_Operation, dbo_Time_Punch"
+     }
+    },
+    "no_line": [],
+    "proposals": [
+     {
+      "name": "Maintenance tickets",
+      "why": "The events line names problems and says to leave them in whatever system holds them, but no class above has a source for them.",
+      "found": "production dbo_Maintenance holds dated, statused problem reports and upkeep work: 'Warm-up routine runs long; operator reports slow spindle warm-up' on CNC 2, and the annual inspection of forklift FL-HYSTER."
+     },
+     {
+      "name": "Job steps",
+      "why": "The outline splits commitments only into work and orders, but the shop tracks each job as a sequence of steps, a narrower kind the outline does not name.",
+      "found": "production dbo_Job_Operation rows break job 4471 into saw -> CNC 4 -> final inspection with per-step status and estimated hours."
+     },
+     {
+      "name": "Clock punches",
+      "why": "The events line names work done and says to leave it in our systems where a system holds them; the personnel system does hold it, so it would need a class before it can map.",
+      "found": "people dbo_Time_Punch rows record who worked on which job at which work center when (punch in/out), e.g. NGUD on job 3260356 at CNC 5, 2026-11-03."
+     }
+    ],
+    "table_shaped_b": [],
+    "exploration": [],
+    "note_reads": []
+   },
+   "3": {
+    "retried": false,
+    "retry_first": null,
+    "skipped_parents": null,
+    "usable": true,
+    "problems": [],
+    "mismatches": [],
+    "lines_without_class": [],
+    "load": {
+     "turns": 5,
+     "stopped": null,
+     "reads": 30,
+     "describe_calls": 6,
+     "tokens_in": 34215,
+     "tokens_out": 56076,
+     "seconds": 223
+    },
+    "classes": [
+     {
+      "name": "decision",
+      "line": "events",
+      "parents": [
+       "event"
+      ],
+      "members_are": "the decisions someone made - no system holds these",
+      "tables": [],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "action",
+      "line": "events",
+      "parents": [
+       "event"
+      ],
+      "members_are": "work done - the clock punches recording who worked on which job at which station, and when",
+      "tables": [
+       "dbo_Time_Punch"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Person",
+      "line": "agents",
+      "parents": [
+       "agent"
+      ],
+      "members_are": "the people who work at the shop - the people the shop works with",
+      "tables": [
+       "dbo_Employee"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Company",
+      "line": "agents",
+      "parents": [
+       "agent"
+      ],
+      "members_are": "the companies the shop works with - those it sells to and buys from",
+      "tables": [
+       "dbo_Customer",
+       "dbo_Vendor"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Customer",
+      "line": "agents",
+      "parents": [
+       "Company"
+      ],
+      "members_are": "the companies the shop sells to",
+      "tables": [
+       "dbo_Customer"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Vendor",
+      "line": "agents",
+      "parents": [
+       "Company"
+      ],
+      "members_are": "the companies the shop buys from",
+      "tables": [
+       "dbo_Vendor"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Machine",
+      "line": "resources",
+      "parents": [
+       "resource"
+      ],
+      "members_are": "the machines and stations jobs run through - machine tools, benches and the dock",
+      "tables": [
+       "dbo_Work_Center"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Equipment",
+      "line": "resources",
+      "parents": [
+       "resource"
+      ],
+      "members_are": "the shop's other pieces of equipment - forklifts, gage sets and tooling stock",
+      "tables": [
+       "dbo_Equipment"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Material",
+      "line": "resources",
+      "parents": [
+       "resource"
+      ],
+      "members_are": "the raw material in the shop - bar stock held in the racks",
+      "tables": [
+       "dbo_Material"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Part",
+      "line": "resources",
+      "parents": [
+       "resource"
+      ],
+      "members_are": "the finished parts and part numbers the shop makes, tied to the customers they are for",
+      "tables": [
+       "dbo_Material"
+      ],
+      "populate": true,
+      "stated": true
+     },
+     {
+      "name": "Work",
+      "line": "commitments",
+      "parents": [
+       "commitment"
+      ],
+      "members_are": "the work the shop owes or is owed - its production jobs to make and deliver parts by a promised date",
+      "tables": [
+       "dbo_Job"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Order",
+      "line": "commitments",
+      "parents": [
+       "commitment"
+      ],
+      "members_are": "the orders the shop owes or is owed - purchase orders it places with vendors and sales orders customers place with it",
+      "tables": [
+       "dbo_Sales_Order",
+       "dbo_Purchase_Order"
+      ],
+      "populate": false,
+      "stated": false
+     },
+     {
+      "name": "Problem",
+      "line": "events",
+      "parents": [
+       "event"
+      ],
+      "members_are": "the problems the shop records - maintenance tickets on equipment and work centers and their resolution",
+      "tables": [
+       "dbo_Maintenance"
+      ],
+      "populate": false,
+      "stated": false
+     }
+    ],
+    "per_line": {
+     "agents": {
+      "label": "Who we deal with (agents)",
+      "classes": [
+       "Person",
+       "Company",
+       "Customer",
+       "Vendor"
+      ],
+      "tables": [
+       "dbo_Customer",
+       "dbo_Employee",
+       "dbo_Vendor"
+      ],
+      "key": [
+       "dbo_Customer",
+       "dbo_Employee",
+       "dbo_Vendor"
+      ],
+      "mapping": "right"
+     },
+     "resources": {
+      "label": "What we work with (resources)",
+      "classes": [
+       "Machine",
+       "Equipment",
+       "Material",
+       "Part"
+      ],
+      "tables": [
+       "dbo_Equipment",
+       "dbo_Material",
+       "dbo_Work_Center"
+      ],
+      "key": [
+       "dbo_Equipment",
+       "dbo_Material",
+       "dbo_Work_Center"
+      ],
+      "mapping": "right"
+     },
+     "commitments": {
+      "label": "What has been promised (commitments)",
+      "classes": [
+       "Work",
+       "Order"
+      ],
+      "tables": [
+       "dbo_Job",
+       "dbo_Purchase_Order",
+       "dbo_Sales_Order"
+      ],
+      "key": [
+       "dbo_Job",
+       "dbo_Maintenance",
+       "dbo_Purchase_Order",
+       "dbo_Sales_Order"
+      ],
+      "mapping": "missing dbo_Maintenance"
+     },
+     "events": {
+      "label": "What happened (events)",
+      "classes": [
+       "decision",
+       "action",
+       "Problem"
+      ],
+      "tables": [
+       "dbo_Maintenance",
+       "dbo_Time_Punch"
+      ],
+      "key": [
+       "dbo_Job_Operation",
+       "dbo_Time_Punch"
+      ],
+      "mapping": "extra dbo_Maintenance; missing dbo_Job_Operation"
+     }
+    },
+    "no_line": [],
+    "proposals": [
+     {
+      "name": "Job operation (the steps of a job)",
+      "why": "The outline's commitments line names the work and the orders owed, and its events line names work done, but it never names the steps the work is performed in. These look like the tasks the framework's commitment definition mentions, but the people did not list them, so they stay out of the tree until claimed.",
+      "found": "production dbo_Job_Operation holds the steps of every production job: sequence, work center, status (Open/Active/Complete) and estimated hours."
+     },
+     {
+      "name": "Department",
+      "why": "The outline groups neither its people nor its machines by department, yet both carry one in the data; if the shop thinks of the organization in departments, it may want a class for them.",
+      "found": "dbo_Employee.Department (Quality, Assembly, Sales, Shipping, Machining) and dbo_Work_Center.Department (Machining, Finishing, Quality, Material, Shipping)."
+     }
+    ],
+    "table_shaped_b": [],
+    "exploration": [],
+    "note_reads": []
+   }
+  }
+ }
+}

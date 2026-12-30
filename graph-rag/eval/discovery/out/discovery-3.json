@@ -1,0 +1,474 @@
+{
+ "pass": 3,
+ "ms": 40321,
+ "turns": 4,
+ "stopped": null,
+ "usage": {
+  "input": 19193,
+  "output": 9172,
+  "calls": 4
+ },
+ "read_calls": [
+  {
+   "tool": "production_describe_entities",
+   "args": {},
+   "error": false,
+   "chars": 738
+  },
+  {
+   "tool": "people_describe_entities",
+   "args": {},
+   "error": false,
+   "chars": 285
+  },
+  {
+   "tool": "trade_describe_entities",
+   "args": {},
+   "error": false,
+   "chars": 514
+  },
+  {
+   "tool": "production_describe_entities",
+   "args": {
+    "entities": [
+     "dbo_Equipment",
+     "dbo_Job",
+     "dbo_Job_Operation",
+     "dbo_Maintenance",
+     "dbo_Material",
+     "dbo_Work_Center"
+    ]
+   },
+   "error": false,
+   "chars": 738
+  },
+  {
+   "tool": "people_describe_entities",
+   "args": {
+    "entities": [
+     "dbo_Employee",
+     "dbo_Time_Punch"
+    ]
+   },
+   "error": false,
+   "chars": 285
+  },
+  {
+   "tool": "trade_describe_entities",
+   "args": {
+    "entities": [
+     "dbo_Customer",
+     "dbo_Purchase_Order",
+     "dbo_Sales_Order",
+     "dbo_Vendor"
+    ]
+   },
+   "error": false,
+   "chars": 514
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "entity": "dbo_Equipment",
+    "first": 10
+   },
+   "error": false,
+   "chars": 934
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "entity": "dbo_Work_Center",
+    "first": 10
+   },
+   "error": false,
+   "chars": 2047
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "entity": "dbo_Job",
+    "first": 10
+   },
+   "error": false,
+   "chars": 2978
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "entity": "dbo_Job_Operation",
+    "first": 10
+   },
+   "error": false,
+   "chars": 2115
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "entity": "dbo_Material",
+    "first": 10
+   },
+   "error": false,
+   "chars": 2046
+  },
+  {
+   "tool": "production_read_records",
+   "args": {
+    "entity": "dbo_Maintenance",
+    "first": 10
+   },
+   "error": false,
+   "chars": 645
+  },
+  {
+   "tool": "people_read_records",
+   "args": {
+    "entity": "dbo_Employee",
+    "first": 10
+   },
+   "error": false,
+   "chars": 2476
+  },
+  {
+   "tool": "people_read_records",
+   "args": {
+    "entity": "dbo_Time_Punch",
+    "first": 10
+   },
+   "error": false,
+   "chars": 1247
+  },
+  {
+   "tool": "trade_read_records",
+   "args": {
+    "entity": "dbo_Customer",
+    "first": 10
+   },
+   "error": false,
+   "chars": 1668
+  },
+  {
+   "tool": "trade_read_records",
+   "args": {
+    "entity": "dbo_Vendor",
+    "first": 10
+   },
+   "error": false,
+   "chars": 1534
+  },
+  {
+   "tool": "trade_read_records",
+   "args": {
+    "entity": "dbo_Sales_Order",
+    "first": 10
+   },
+   "error": false,
+   "chars": 1215
+  },
+  {
+   "tool": "trade_read_records",
+   "args": {
+    "entity": "dbo_Purchase_Order",
+    "first": 10
+   },
+   "error": false,
+   "chars": 641
+  }
+ ],
+ "text": "I've surveyed all three oracles and read every table. Here is the structure I'll give the graph:\n\n- **Resources (naturally finite, hoisted):** work centers and the equipment fleet from `production`; raw stock vs. finished part numbers are two kinds hiding in `dbo_Material` (split by `Type`).\n- **Agents:** employees from `people`; customers and vendors from `trade` are both trading companies (grouped under one class so the graph generalizes if a company is ever both).\n- **Commitments:** sales and purchase orders are two directions of one \"order\" kind; jobs, job operations, and maintenance tickets are the shop-side promises and tasks; time punches are actions (someone's clocked work session).\n\nNo table is pure ERP bookkeeping — every one backs at least one real kind.\n\n```json\n{\"classes\": [\n  {\"name\": \"employee\", \"parents\": [\"agent\"], \"members_are\": \"a person on the shop's payroll\",\n   \"sources\": [{\"oracle\": \"people\", \"table\": \"dbo_Employee\", \"how_members_are_told_apart\": \"one row per Employee code (e.g. NGUD); duplicates like NGDT/NGUD are distinct employment records\", \"find_one\": \"people_read_records {entity: 'dbo_Employee', filter: \\\"Employee eq 'NGUD'\\\"}\"}],\n   \"populate\": true, \"populate_why\": \"The roster of workers is naturally finite and every punch, job, and ticket references one, so hoisting them unclutters the graph.\"},\n  {\"name\": \"trading_company\", \"parents\": [\"agent\"], \"members_are\": \"a company the shop buys from or sells to\",\n   \"sources\": [{\"oracle\": \"trade\", \"table\": \"dbo_Customer\", \"how_members_are_told_apart\": \"one row per Customer code; members reached via subclass customer\", \"find_one\": \"trade_read_records {entity: 'dbo_Customer', filter: \\\"Customer eq 'EXATRON'\\\"}\"}, {\"oracle\": \"trade\", \"table\": \"dbo_Vendor\", \"how_members_are_told_apart\": \"one row per Vendor code; members reached via subclass vendor\", \"find_one\": \"trade_read_records {entity: 'dbo_Vendor', filter: \\\"Vendor eq 'METALSUP'\\\"}\"}],\n   \"populate\": false, \"populate_why\": \"No instances at this depth: its members are hoisted through its subclasses customer and vendor.\"},\n  {\"name\": \"customer\", \"parents\": [\"trading_company\"], \"members_are\": \"a company the shop sells parts to\",\n   \"sources\": [{\"oracle\": \"trade\", \"table\": \"dbo_Customer\", \"how_members_are_told_apart\": \"one row per Customer code (e.g. EXATRON)\", \"find_one\": \"trade_read_records {entity: 'dbo_Customer', filter: \\\"Customer eq 'EXATRON'\\\"}\"}],\n   \"populate\": true, \"populate_why\": \"A small shop's customer list is naturally finite (a bounded set of companies) and is referenced by orders, jobs, and parts.\"},\n  {\"name\": \"vendor\", \"parents\": [\"trading_company\"], \"members_are\": \"a supplier company the shop buys material, tooling, or services from\",\n   \"sources\": [{\"oracle\": \"trade\", \"table\": \"dbo_Vendor\", \"how_members_are_told_apart\": \"one row per Vendor code (e.g. METALSUP)\", \"find_one\": \"trade_read_records {entity: 'dbo_Vendor', filter: \\\"Vendor eq 'METALSUP'\\\"}\"}],\n   \"populate\": true, \"populate_why\": \"The supplier list is naturally finite and each purchase order points at one.\"},\n  {\"name\": \"work_center\", \"parents\": [\"resource\"], \"members_are\": \"a machine or station on the shop floor that operations run through\",\n   \"sources\": [{\"oracle\": \"production\", \"table\": \"dbo_Work_Center\", \"how_members_are_told_apart\": \"one row per Work_Center code (e.g. 'CNC 1', 'FINAL INSP')\", \"find_one\": \"production_read_records {entity: 'dbo_Work_Center', filter: \\\"Work_Center eq 'CNC 1'\\\"}\"}],\n   \"populate\": true, \"populate_why\": \"A machine shop's floor has a naturally finite set of stations; operations, time punches, equipment, and maintenance all point at them.\"},\n  {\"name\": \"equipment\", \"parents\": [\"resource\"], \"members_are\": \"a piece of plant equipment such as a forklift, gage set, or tooling\",\n   \"sources\": [{\"oracle\": \"production\", \"table\": \"dbo_Equipment\", \"how_members_are_told_apart\": \"one row per Equipment code (e.g. FL-HYSTER); some rows link to a work center they serve\", \"find_one\": \"production_read_records {entity: 'dbo_Equipment', filter: \\\"Equipment eq 'FL-HYSTER'\\\"}\"}],\n   \"populate\": true, \"populate_why\": \"The fleet of lifts, gages, and tooling is naturally finite and is the target of maintenance tickets.\"},\n  {\"name\": \"raw_material\", \"parents\": [\"resource\"], \"members_are\": \"stock material the shop buys and consumes (bar stock, blades)\",\n   \"sources\": [{\"oracle\": \"production\", \"table\": \"dbo_Material\", \"how_members_are_told_apart\": \"rows with Type='Raw'; keyed by Material code (e.g. 4140-BAR-1.25), with a Location bin\", \"find_one\": \"production_read_records {entity: 'dbo_Material', filter: \\\"Material eq '4140-BAR-1.25'\\\"}\"}],\n   \"populate\": false, \"populate_why\": \"Stock items grow with every purchase and new job, not a naturally finite set.\"},\n  {\"name\": \"part\", \"parents\": [\"resource\"], \"members_are\": \"a part number of a finished item the shop makes and sells to a customer\",\n   \"sources\": [{\"oracle\": \"production\", \"table\": \"dbo_Material\", \"how_members_are_told_apart\": \"rows with Type='Finished'; keyed by Material code, carrying a Customer and Unit_Price\", \"find_one\": \"production_read_records {entity: 'dbo_Material', filter: \\\"Material eq 'EPP-D98-1-A'\\\"}\"}],\n   \"populate\": false, \"populate_why\": \"The part catalog grows with every new customer order; only work centers, equipment, people, and trading partners are worth hoisting.\"},\n  {\"name\": \"order\", \"parents\": [\"commitment\"], \"members_are\": \"a commercial commitment between the shop and another company to buy or sell goods\",\n   \"sources\": [{\"oracle\": \"trade\", \"table\": \"dbo_Sales_Order\", \"how_members_are_told_apart\": \"incoming orders; members reached via subclass customer_order\", \"find_one\": \"trade_read_records {entity: 'dbo_Sales_Order', filter: \\\"Sales_Order eq 51012\\\"}\"}, {\"oracle\": \"trade\", \"table\": \"dbo_Purchase_Order\", \"how_members_are_told_apart\": \"outgoing orders; members reached via subclass vendor_order\", \"find_one\": \"trade_read_records {entity: 'dbo_Purchase_Order', filter: \\\"Purchase_Order eq 2\\\"}\"}],\n   \"populate\": false, \"populate_why\": \"No instances at this depth: its members are hoisted through its subclasses customer_order and vendor_order.\"},\n  {\"name\": \"customer_order\", \"parents\": [\"order\"], \"members_are\": \"a sales order a customer placed with the shop, referencing the customer's PO\",\n   \"sources\": [{\"oracle\": \"trade\", \"table\": \"dbo_Sales_Order\", \"how_members_are_told_apart\": \"one row per Sales_Order number\", \"find_one\": \"trade_read_records {entity: 'dbo_Sales_Order', filter: \\\"Sales_Order eq 51012\\\"}\"}],\n   \"populate\": false, \"populate_why\": \"Orders grow with every transaction.\"},\n  {\"name\": \"vendor_order\", \"parents\": [\"order\"], \"members_are\": \"a purchase order the shop placed with a vendor\",\n   \"sources\": [{\"oracle\": \"trade\", \"table\": \"dbo_Purchase_Order\", \"how_members_are_told_apart\": \"one row per Purchase_Order number\", \"find_one\": \"trade_read_records {entity: 'dbo_Purchase_Order', filter: \\\"Purchase_Order eq 2\\\"}\"}],\n   \"populate\": false, \"populate_why\": \"Orders grow with every transaction.\"},\n  {\"name\": \"production_job\", \"parents\": [\"commitment\"], \"members_are\": \"the shop's obligation to produce a quantity of a part by a promised date\",\n   \"sources\": [{\"oracle\": \"production\", \"table\": \"dbo_Job\", \"how_members_are_told_apart\": \"one row per Job number; usually traces to a sales order via Sales_Order\", \"find_one\": \"production_read_records {entity: 'dbo_Job', filter: \\\"Job eq 4471\\\"}\"}],\n   \"populate\": false, \"populate_why\": \"Jobs are raised for every order line and grow without bound.\"},\n  {\"name\": \"task\", \"parents\": [\"commitment\"], \"members_are\": \"a unit of work someone or some station must perform\",\n   \"sources\": [{\"oracle\": \"production\", \"table\": \"dbo_Job_Operation\", \"how_members_are_told_apart\": \"steps of jobs; members reached via subclass job_operation\", \"find_one\": \"production_read_records {entity: 'dbo_Job_Operation', filter: \\\"Job_Operation eq 2\\\"}\"}, {\"oracle\": \"production\", \"table\": \"dbo_Maintenance\", \"how_members_are_told_apart\": \"service needs; members reached via subclass maintenance_ticket\", \"find_one\": \"production_read_records {entity: 'dbo_Maintenance', filter: \\\"Maintenance eq 1\\\"}\"}],\n   \"populate\": false, \"populate_why\": \"No instances at this depth: its members are hoisted through its subclasses job_operation and maintenance_ticket.\"},\n  {\"name\": \"job_operation\", \"parents\": [\"task\"], \"members_are\": \"one sequenced step of a production job at a work center\",\n   \"sources\": [{\"oracle\": \"production\", \"table\": \"dbo_Job_Operation\", \"how_members_are_told_apart\": \"one row per Job_Operation id; belongs to a Job via the Job field\", \"find_one\": \"production_read_records {entity: 'dbo_Job_Operation', filter: \\\"Job_Operation eq 2\\\"}\"}],\n   \"populate\": false, \"populate_why\": \"Operations are generated for every job's routing and grow without bound.\"},\n  {\"name\": \"maintenance_ticket\", \"parents\": [\"task\"], \"members_are\": \"a need to service a work center or piece of equipment\",\n   \"sources\": [{\"oracle\": \"production\", \"table\": \"dbo_Maintenance\", \"how_members_are_told_apart\": \"one row per Maintenance id; points at exactly one of Equipment or Work_Center\", \"find_one\": \"production_read_records {entity: 'dbo_Maintenance', filter: \\\"Maintenance eq 1\\\"}\"}],\n   \"populate\": false, \"populate_why\": \"Tickets accrue with every breakdown and inspection; only the machines they target are hoisted.\"},\n  {\"name\": \"time_punch\", \"parents\": [\"action\"], \"members_are\": \"an employee's clocked work session at a work center, from punch-in to punch-out\",\n   \"sources\": [{\"oracle\": \"people\", \"table\": \"dbo_Time_Punch\", \"how_members_are_told_apart\": \"one row per Time_Punch id; references Employee, Work_Center, and optionally Job\", \"find_one\": \"people_read_records {entity: 'dbo_Time_Punch', filter: \\\"Time_Punch eq 1\\\"}\"}],\n   \"populate\": false, \"populate_why\": \"Punches occur many times per day per worker; they are events to record, not kinds to hoist.\"}\n ],\n \"tables_without_class\": []}\n```",
+ "answer": {
+  "classes": [
+   {
+    "name": "employee",
+    "parents": [
+     "agent"
+    ],
+    "members_are": "a person on the shop's payroll",
+    "sources": [
+     {
+      "oracle": "people",
+      "table": "dbo_Employee",
+      "how_members_are_told_apart": "one row per Employee code (e.g. NGUD); duplicates like NGDT/NGUD are distinct employment records",
+      "find_one": "people_read_records {entity: 'dbo_Employee', filter: \"Employee eq 'NGUD'\"}"
+     }
+    ],
+    "populate": true,
+    "populate_why": "The roster of workers is naturally finite and every punch, job, and ticket references one, so hoisting them unclutters the graph."
+   },
+   {
+    "name": "trading_company",
+    "parents": [
+     "agent"
+    ],
+    "members_are": "a company the shop buys from or sells to",
+    "sources": [
+     {
+      "oracle": "trade",
+      "table": "dbo_Customer",
+      "how_members_are_told_apart": "one row per Customer code; members reached via subclass customer",
+      "find_one": "trade_read_records {entity: 'dbo_Customer', filter: \"Customer eq 'EXATRON'\"}"
+     },
+     {
+      "oracle": "trade",
+      "table": "dbo_Vendor",
+      "how_members_are_told_apart": "one row per Vendor code; members reached via subclass vendor",
+      "find_one": "trade_read_records {entity: 'dbo_Vendor', filter: \"Vendor eq 'METALSUP'\"}"
+     }
+    ],
+    "populate": false,
+    "populate_why": "No instances at this depth: its members are hoisted through its subclasses customer and vendor."
+   },
+   {
+    "name": "customer",
+    "parents": [
+     "trading_company"
+    ],
+    "members_are": "a company the shop sells parts to",
+    "sources": [
+     {
+      "oracle": "trade",
+      "table": "dbo_Customer",
+      "how_members_are_told_apart": "one row per Customer code (e.g. EXATRON)",
+      "find_one": "trade_read_records {entity: 'dbo_Customer', filter: \"Customer eq 'EXATRON'\"}"
+     }
+    ],
+    "populate": true,
+    "populate_why": "A small shop's customer list is naturally finite (a bounded set of companies) and is referenced by orders, jobs, and parts."
+   },
+   {
+    "name": "vendor",
+    "parents": [
+     "trading_company"
+    ],
+    "members_are": "a supplier company the shop buys material, tooling, or services from",
+    "sources": [
+     {
+      "oracle": "trade",
+      "table": "dbo_Vendor",
+      "how_members_are_told_apart": "one row per Vendor code (e.g. METALSUP)",
+      "find_one": "trade_read_records {entity: 'dbo_Vendor', filter: \"Vendor eq 'METALSUP'\"}"
+     }
+    ],
+    "populate": true,
+    "populate_why": "The supplier list is naturally finite and each purchase order points at one."
+   },
+   {
+    "name": "work_center",
+    "parents": [
+     "resource"
+    ],
+    "members_are": "a machine or station on the shop floor that operations run through",
+    "sources": [
+     {
+      "oracle": "production",
+      "table": "dbo_Work_Center",
+      "how_members_are_told_apart": "one row per Work_Center code (e.g. 'CNC 1', 'FINAL INSP')",
+      "find_one": "production_read_records {entity: 'dbo_Work_Center', filter: \"Work_Center eq 'CNC 1'\"}"
+     }
+    ],
+    "populate": true,
+    "populate_why": "A machine shop's floor has a naturally finite set of stations; operations, time punches, equipment, and maintenance all point at them."
+   },
+   {
+    "name": "equipment",
+    "parents": [
+     "resource"
+    ],
+    "members_are": "a piece of plant equipment such as a forklift, gage set, or tooling",
+    "sources": [
+     {
+      "oracle": "production",
+      "table": "dbo_Equipment",
+      "how_members_are_told_apart": "one row per Equipment code (e.g. FL-HYSTER); some rows link to a work center they serve",
+      "find_one": "production_read_records {entity: 'dbo_Equipment', filter: \"Equipment eq 'FL-HYSTER'\"}"
+     }
+    ],
+    "populate": true,
+    "populate_why": "The fleet of lifts, gages, and tooling is naturally finite and is the target of maintenance tickets."
+   },
+   {
+    "name": "raw_material",
+    "parents": [
+     "resource"
+    ],
+    "members_are": "stock material the shop buys and consumes (bar stock, blades)",
+    "sources": [
+     {
+      "oracle": "production",
+      "table": "dbo_Material",
+      "how_members_are_told_apart": "rows with Type='Raw'; keyed by Material code (e.g. 4140-BAR-1.25), with a Location bin",
+      "find_one": "production_read_records {entity: 'dbo_Material', filter: \"Material eq '4140-BAR-1.25'\"}"
+     }
+    ],
+    "populate": false,
+    "populate_why": "Stock items grow with every purchase and new job, not a naturally finite set."
+   },
+   {
+    "name": "part",
+    "parents": [
+     "resource"
+    ],
+    "members_are": "a part number of a finished item the shop makes and sells to a customer",
+    "sources": [
+     {
+      "oracle": "production",
+      "table": "dbo_Material",
+      "how_members_are_told_apart": "rows with Type='Finished'; keyed by Material code, carrying a Customer and Unit_Price",
+      "find_one": "production_read_records {entity: 'dbo_Material', filter: \"Material eq 'EPP-D98-1-A'\"}"
+     }
+    ],
+    "populate": false,
+    "populate_why": "The part catalog grows with every new customer order; only work centers, equipment, people, and trading partners are worth hoisting."
+   },
+   {
+    "name": "order",
+    "parents": [
+     "commitment"
+    ],
+    "members_are": "a commercial commitment between the shop and another company to buy or sell goods",
+    "sources": [
+     {
+      "oracle": "trade",
+      "table": "dbo_Sales_Order",
+      "how_members_are_told_apart": "incoming orders; members reached via subclass customer_order",
+      "find_one": "trade_read_records {entity: 'dbo_Sales_Order', filter: \"Sales_Order eq 51012\"}"
+     },
+     {
+      "oracle": "trade",
+      "table": "dbo_Purchase_Order",
+      "how_members_are_told_apart": "outgoing orders; members reached via subclass vendor_order",
+      "find_one": "trade_read_records {entity: 'dbo_Purchase_Order', filter: \"Purchase_Order eq 2\"}"
+     }
+    ],
+    "populate": false,
+    "populate_why": "No instances at this depth: its members are hoisted through its subclasses customer_order and vendor_order."
+   },
+   {
+    "name": "customer_order",
+    "parents": [
+     "order"
+    ],
+    "members_are": "a sales order a customer placed with the shop, referencing the customer's PO",
+    "sources": [
+     {
+      "oracle": "trade",
+      "table": "dbo_Sales_Order",
+      "how_members_are_told_apart": "one row per Sales_Order number",
+      "find_one": "trade_read_records {entity: 'dbo_Sales_Order', filter: \"Sales_Order eq 51012\"}"
+     }
+    ],
+    "populate": false,
+    "populate_why": "Orders grow with every transaction."
+   },
+   {
+    "name": "vendor_order",
+    "parents": [
+     "order"
+    ],
+    "members_are": "a purchase order the shop placed with a vendor",
+    "sources": [
+     {
+      "oracle": "trade",
+      "table": "dbo_Purchase_Order",
+      "how_members_are_told_apart": "one row per Purchase_Order number",
+      "find_one": "trade_read_records {entity: 'dbo_Purchase_Order', filter: \"Purchase_Order eq 2\"}"
+     }
+    ],
+    "populate": false,
+    "populate_why": "Orders grow with every transaction."
+   },
+   {
+    "name": "production_job",
+    "parents": [
+     "commitment"
+    ],
+    "members_are": "the shop's obligation to produce a quantity of a part by a promised date",
+    "sources": [
+     {
+      "oracle": "production",
+      "table": "dbo_Job",
+      "how_members_are_told_apart": "one row per Job number; usually traces to a sales order via Sales_Order",
+      "find_one": "production_read_records {entity: 'dbo_Job', filter: \"Job eq 4471\"}"
+     }
+    ],
+    "populate": false,
+    "populate_why": "Jobs are raised for every order line and grow without bound."
+   },
+   {
+    "name": "task",
+    "parents": [
+     "commitment"
+    ],
+    "members_are": "a unit of work someone or some station must perform",
+    "sources": [
+     {
+      "oracle": "production",
+      "table": "dbo_Job_Operation",
+      "how_members_are_told_apart": "steps of jobs; members reached via subclass job_operation",
+      "find_one": "production_read_records {entity: 'dbo_Job_Operation', filter: \"Job_Operation eq 2\"}"
+     },
+     {
+      "oracle": "production",
+      "table": "dbo_Maintenance",
+      "how_members_are_told_apart": "service needs; members reached via subclass maintenance_ticket",
+      "find_one": "production_read_records {entity: 'dbo_Maintenance', filter: \"Maintenance eq 1\"}"
+     }
+    ],
+    "populate": false,
+    "populate_why": "No instances at this depth: its members are hoisted through its subclasses job_operation and maintenance_ticket."
+   },
+   {
+    "name": "job_operation",
+    "parents": [
+     "task"
+    ],
+    "members_are": "one sequenced step of a production job at a work center",
+    "sources": [
+     {
+      "oracle": "production",
+      "table": "dbo_Job_Operation",
+      "how_members_are_told_apart": "one row per Job_Operation id; belongs to a Job via the Job field",
+      "find_one": "production_read_records {entity: 'dbo_Job_Operation', filter: \"Job_Operation eq 2\"}"
+     }
+    ],
+    "populate": false,
+    "populate_why": "Operations are generated for every job's routing and grow without bound."
+   },
+   {
+    "name": "maintenance_ticket",
+    "parents": [
+     "task"
+    ],
+    "members_are": "a need to service a work center or piece of equipment",
+    "sources": [
+     {
+      "oracle": "production",
+      "table": "dbo_Maintenance",
+      "how_members_are_told_apart": "one row per Maintenance id; points at exactly one of Equipment or Work_Center",
+      "find_one": "production_read_records {entity: 'dbo_Maintenance', filter: \"Maintenance eq 1\"}"
+     }
+    ],
+    "populate": false,
+    "populate_why": "Tickets accrue with every breakdown and inspection; only the machines they target are hoisted."
+   },
+   {
+    "name": "time_punch",
+    "parents": [
+     "action"
+    ],
+    "members_are": "an employee's clocked work session at a work center, from punch-in to punch-out",
+    "sources": [
+     {
+      "oracle": "people",
+      "table": "dbo_Time_Punch",
+      "how_members_are_told_apart": "one row per Time_Punch id; references Employee, Work_Center, and optionally Job",
+      "find_one": "people_read_records {entity: 'dbo_Time_Punch', filter: \"Time_Punch eq 1\"}"
+     }
+    ],
+    "populate": false,
+    "populate_why": "Punches occur many times per day per worker; they are events to record, not kinds to hoist."
+   }
+  ],
+  "tables_without_class": []
+ }
+}

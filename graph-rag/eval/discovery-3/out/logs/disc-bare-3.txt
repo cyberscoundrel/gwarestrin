@@ -1,0 +1,1 @@
+discovery bare 3: 5 turns, 30 reads, 17 classes (8 to populate), 2 proposals, usable true; outline lines with no class: none; mark mismatches: none; problems: none

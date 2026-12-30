@@ -1,0 +1,2451 @@
+[
+ {
+  "class": "Customers",
+  "oracles": [
+   "trade"
+  ],
+  "ms": 5919,
+  "turns": 5,
+  "stopped": null,
+  "usage": {
+   "input": 9862,
+   "output": 946,
+   "calls": 5
+  },
+  "calls": [
+   {
+    "tool": "trade_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Customer"
+     ]
+    },
+    "error": false,
+    "chars": 514
+   },
+   {
+    "tool": "trade_read_records",
+    "args": {
+     "entity": "dbo_Customer",
+     "first": 1000
+    },
+    "error": false,
+    "chars": 1668
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Aetrium",
+      "AETRIUM"
+     ],
+     "table": "dbo_Customer",
+     "key": "AETRIUM"
+    },
+    "error": false,
+    "chars": 57
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Brightline Medical",
+      "BRIGHTLINE"
+     ],
+     "table": "dbo_Customer",
+     "key": "BRIGHTLINE"
+    },
+    "error": false,
+    "chars": 71
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "BSE",
+      "BSE"
+     ],
+     "table": "dbo_Customer",
+     "key": "BSE"
+    },
+    "error": false,
+    "chars": 43
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Cohu",
+      "COHU-CA"
+     ],
+     "table": "dbo_Customer",
+     "key": "COHU-CA"
+    },
+    "error": false,
+    "chars": 54
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Exatron",
+      "EXATRON"
+     ],
+     "table": "dbo_Customer",
+     "key": "EXATRON"
+    },
+    "error": false,
+    "chars": 57
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Montana Instruments",
+      "MONTANA"
+     ],
+     "table": "dbo_Customer",
+     "key": "MONTANA"
+    },
+    "error": false,
+    "chars": 69
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Toro",
+      "TORO"
+     ],
+     "table": "dbo_Customer",
+     "key": "TORO"
+    },
+    "error": false,
+    "chars": 51
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i1",
+     "text": "Aetrium (code AETRIUM) is an active customer based in North Branch, MN. Terms are Net 30 with a credit limit of $40,000."
+    },
+    "error": false,
+    "chars": 26
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i2",
+     "text": "Brightline Medical (code BRIGHTLINE) is an active customer based in Plymouth, MN. Terms are Net 45 with a credit limit of $120,000."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i3",
+     "text": "BSE (code BSE) is an active customer based in Eagan, MN. Terms are Net 30 with a credit limit of $25,000."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i4",
+     "text": "Cohu (code COHU-CA) is an active customer based in Poway, CA — the only California customer, so the code distinguishes it from any other Cohu site. Terms are Net 30 with a credit limit of $60,000."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i5",
+     "text": "Exatron (code EXATRON) is an active customer based in San Jose, CA. Terms are Net 30 and it carries the highest credit limit in the list, $150,000."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i6",
+     "text": "Montana Instruments (code MONTANA) is an active customer based in Bozeman, MT — the only out-of-MN-and-CA state besides Cohu. Terms are Net 30 with a credit limit of $30,000."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i7",
+     "text": "Toro (code TORO) is an active customer based in Bloomington, MN. Terms are Net 30 with a credit limit of $50,000."
+    },
+    "error": false,
+    "chars": 27
+   }
+  ],
+  "made": [
+   "i1",
+   "i2",
+   "i3",
+   "i4",
+   "i5",
+   "i6",
+   "i7"
+  ],
+  "said": "Created all 7 customers from dbo_Customer (Aetrium, Brightline Medical, BSE, Cohu, Exatron, Montana Instruments, Toro), each with a note covering its status, location, terms, and credit limit; the rows state no relationships between them.",
+  "completeness": {
+   "list_reads": [
+    {
+     "table": "dbo_Customer",
+     "how": "its list read",
+     "rows": 7
+    }
+   ],
+   "listed": 7,
+   "made_before": 7,
+   "missing_before": [],
+   "second_go": false,
+   "made_after": 7,
+   "missing_after": []
+  }
+ },
+ {
+  "class": "Vendors",
+  "oracles": [
+   "trade"
+  ],
+  "ms": 6115,
+  "turns": 4,
+  "stopped": null,
+  "usage": {
+   "input": 8391,
+   "output": 1056,
+   "calls": 4
+  },
+  "calls": [
+   {
+    "tool": "trade_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Vendor"
+     ]
+    },
+    "error": false,
+    "chars": 514
+   },
+   {
+    "tool": "trade_read_records",
+    "args": {
+     "entity": "dbo_Vendor",
+     "first": 1000
+    },
+    "error": false,
+    "chars": 1533
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "BLASER",
+     "names": [
+      "Blaser",
+      "BLASER"
+     ],
+     "table": "dbo_Vendor"
+    },
+    "error": false,
+    "chars": 55
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "HANGSTER",
+     "names": [
+      "Hangsterfer's",
+      "HANGSTER"
+     ],
+     "table": "dbo_Vendor"
+    },
+    "error": false,
+    "chars": 64
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "HILL",
+     "names": [
+      "HILL",
+      "HILL"
+     ],
+     "table": "dbo_Vendor"
+    },
+    "error": false,
+    "chars": 45
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "HYDMECH",
+     "names": [
+      "Hyd-Mech",
+      "HYDMECH"
+     ],
+     "table": "dbo_Vendor"
+    },
+    "error": false,
+    "chars": 59
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "JOHNH",
+     "names": [
+      "John Henry Foster",
+      "JOHNH"
+     ],
+     "table": "dbo_Vendor"
+    },
+    "error": false,
+    "chars": 66
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "MASTERFL",
+     "names": [
+      "Master Fluid",
+      "MASTERFL"
+     ],
+     "table": "dbo_Vendor"
+    },
+    "error": false,
+    "chars": 64
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "METALSUP",
+     "names": [
+      "Metal Supply Co",
+      "METALSUP"
+     ],
+     "table": "dbo_Vendor"
+    },
+    "error": false,
+    "chars": 67
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "STAFFMRK",
+     "names": [
+      "Staffmark",
+      "STAFFMRK"
+     ],
+     "table": "dbo_Vendor"
+    },
+    "error": false,
+    "chars": 61
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i8",
+     "text": "Blaser is an active vendor supplying coolant on Net 30 terms."
+    },
+    "error": false,
+    "chars": 26
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i9",
+     "text": "Hangsterfer's is an active vendor supplying coolant on Net 30 terms."
+    },
+    "error": false,
+    "chars": 26
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i10",
+     "text": "HILL is an active vendor supplying gages and pins on Net 30 terms."
+    },
+    "error": false,
+    "chars": 26
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i11",
+     "text": "Hyd-Mech is an active vendor supplying saw parts and blades on Net 30 terms."
+    },
+    "error": false,
+    "chars": 26
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i12",
+     "text": "John Henry Foster is an active vendor providing compressor service on Net 30 terms."
+    },
+    "error": false,
+    "chars": 26
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i13",
+     "text": "Master Fluid is an active vendor supplying coolant on Net 30 terms."
+    },
+    "error": false,
+    "chars": 26
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i14",
+     "text": "Metal Supply Co is an active vendor supplying bar stock (4140, titanium, aluminum) on Net 30 terms."
+    },
+    "error": false,
+    "chars": 26
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i15",
+     "text": "Staffmark is an active vendor supplying temporary staff on Net 15 terms."
+    },
+    "error": false,
+    "chars": 26
+   }
+  ],
+  "made": [
+   "i8",
+   "i9",
+   "i10",
+   "i11",
+   "i12",
+   "i13",
+   "i14",
+   "i15"
+  ],
+  "said": "All 8 vendors from dbo_Vendor (Blaser, Hangsterfer's, HILL, Hyd-Mech, John Henry Foster, Master Fluid, Metal Supply Co, and Staffmark) are now in the graph as Vendors instances with their notes; the rows state no vendor-to-vendor relationships, so none were related.",
+  "completeness": {
+   "list_reads": [
+    {
+     "table": "dbo_Vendor",
+     "how": "its list read",
+     "rows": 8
+    }
+   ],
+   "listed": 8,
+   "made_before": 8,
+   "missing_before": [],
+   "second_go": false,
+   "made_after": 8,
+   "missing_after": []
+  }
+ },
+ {
+  "class": "Our people",
+  "oracles": [
+   "people"
+  ],
+  "ms": 6901,
+  "turns": 5,
+  "stopped": null,
+  "usage": {
+   "input": 10755,
+   "output": 1428,
+   "calls": 5
+  },
+  "calls": [
+   {
+    "tool": "people_describe_entities",
+    "args": {},
+    "error": false,
+    "chars": 285
+   },
+   {
+    "tool": "people_read_records",
+    "args": {
+     "entity": "dbo_Employee",
+     "first": 1000
+    },
+    "error": false,
+    "chars": 2476
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Alexander Ruiz",
+      "ALEXR"
+     ],
+     "table": "dbo_Employee",
+     "key": "ALEXR"
+    },
+    "error": false,
+    "chars": 63
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "John Fraley",
+      "FRAJ"
+     ],
+     "table": "dbo_Employee",
+     "key": "FRAJ"
+    },
+    "error": false,
+    "chars": 59
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "KARLM",
+     "names": [
+      "Karl Moberg",
+      "KARLM"
+     ],
+     "table": "dbo_Employee"
+    },
+    "error": false,
+    "chars": 60
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "table": "dbo_Employee",
+     "key": "LOWB",
+     "names": [
+      "Brian Lowe",
+      "LOWB"
+     ]
+    },
+    "error": false,
+    "chars": 58
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Lucas Petit",
+      "LUCASP"
+     ],
+     "table": "dbo_Employee",
+     "key": "LUCASP"
+    },
+    "error": false,
+    "chars": 61
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "NGDT",
+     "table": "dbo_Employee",
+     "names": [
+      "Diep Nguyen",
+      "NGDT"
+     ]
+    },
+    "error": false,
+    "chars": 59
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Diep Nguyen",
+      "NGUD"
+     ],
+     "table": "dbo_Employee",
+     "key": "NGUD"
+    },
+    "error": false,
+    "chars": 59
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "REYT",
+     "names": [
+      "Tomas Reyes",
+      "REYT"
+     ],
+     "table": "dbo_Employee"
+    },
+    "error": false,
+    "chars": 59
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "VEGM",
+     "table": "dbo_Employee",
+     "names": [
+      "Marisol Vega",
+      "VEGM"
+     ]
+    },
+    "error": false,
+    "chars": 60
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i16",
+     "text": "Alexander Ruiz (ALEXR) is an active regular employee in the Quality department, hired 2019-04-15 at a pay rate of 27."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i17",
+     "text": "John Fraley (FRAJ) is an active regular employee in the Assembly department, hired 2016-09-06 at a pay rate of 29.25."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "text": "Karl Moberg (KARLM) is an active regular employee in the Sales department, hired 2012-01-09; the row lists no pay rate.",
+     "instance": "i18"
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i19",
+     "text": "Brian Lowe (LOWB) is an active regular employee in the Shipping department, hired 2020-06-01 at a pay rate of 23.5."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "text": "Lucas Petit (LUCASP) is an active regular employee in the Quality department, hired 2021-03-22 at a pay rate of 25.75.",
+     "instance": "i20"
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "text": "Diep Nguyen (NGDT) is an inactive regular employee in the Machining department, hired 2014-05-12 at a pay rate of 22; a same-named active record NGUD hired 2026-08-03 also exists.",
+     "instance": "i21"
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "text": "Diep Nguyen (NGUD) is an active regular employee in the Machining department, hired 2026-08-03; the row lists no pay rate, and an older inactive same-named record NGDT from 2014 exists.",
+     "instance": "i22"
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "text": "Tomas Reyes (REYT) is an active regular employee in the Machining department, hired 2026-08-24 at a pay rate of 20.",
+     "instance": "i23"
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "text": "Marisol Vega (VEGM) is an active regular employee in the Shipping department, hired 2017-11-13 at a pay rate of 26.",
+     "instance": "i24"
+    },
+    "error": false,
+    "chars": 27
+   }
+  ],
+  "made": [
+   "i16",
+   "i17",
+   "i18",
+   "i19",
+   "i20",
+   "i21",
+   "i22",
+   "i23",
+   "i24"
+  ],
+  "said": "All 9 dbo_Employee rows (ALEXR, FRAJ, KARLM, LOWB, LUCASP, NGDT, NGUD, REYT, VEGM) now have one instance and one note each, with no inter-row relationships stated in the source to relate.",
+  "completeness": {
+   "list_reads": [
+    {
+     "table": "dbo_Employee",
+     "how": "its list read",
+     "rows": 9
+    }
+   ],
+   "listed": 9,
+   "made_before": 9,
+   "missing_before": [],
+   "second_go": false,
+   "made_after": 9,
+   "missing_after": []
+  }
+ },
+ {
+  "class": "Shop equipment",
+  "oracles": [
+   "production"
+  ],
+  "ms": 5400,
+  "turns": 4,
+  "stopped": null,
+  "usage": {
+   "input": 6821,
+   "output": 754,
+   "calls": 4
+  },
+  "calls": [
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Equipment",
+     "first": 1000
+    },
+    "error": false,
+    "chars": 934
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "FL-HYSTER",
+     "names": [
+      "Hyster forklift",
+      "FL-HYSTER"
+     ],
+     "table": "dbo_Equipment"
+    },
+    "error": false,
+    "chars": 68
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "FL-TOYOTA",
+     "names": [
+      "Toyota forklift",
+      "FL-TOYOTA"
+     ],
+     "table": "dbo_Equipment"
+    },
+    "error": false,
+    "chars": 68
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "GAGE-PIN-OLD",
+     "names": [
+      "Pin gage set",
+      "GAGE-PIN-OLD"
+     ],
+     "table": "dbo_Equipment"
+    },
+    "error": false,
+    "chars": 68
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "SAW-BLADE",
+     "names": [
+      "Band saw blade stock",
+      "SAW-BLADE"
+     ],
+     "table": "dbo_Equipment"
+    },
+    "error": false,
+    "chars": 73
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i25",
+     "text": "A Hyster forklift kept at the Warehouse location, status \"In service\". Its Work_Center is blank, so it is not tied to any work center."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i26",
+     "text": "A Toyota forklift kept at the Dock, status \"In service\", assigned to the SHIPPING work center."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i27",
+     "text": "A pin gage set located at INSPECT-2, status \"In service\", and also assigned to the INSPECT-2 work center."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i28",
+     "text": "Band saw blade stock stored at the Saw location, status \"In service\", assigned to the SAW work center."
+    },
+    "error": false,
+    "chars": 27
+   }
+  ],
+  "made": [
+   "i25",
+   "i26",
+   "i27",
+   "i28"
+  ],
+  "said": "The Shop equipment class is populated from dbo_Equipment with all four members: Hyster forklift (FL-HYSTER, warehouse), Toyota forklift (FL-TOYOTA, dock/shipping), pin gage set (GAGE-PIN-OLD, INSPECT-2), and band saw blade stock (SAW-BLADE, saw), each noted with its location, status, and work center; no inter-equipment relationships are stated in the rows.",
+  "completeness": {
+   "list_reads": [
+    {
+     "table": "dbo_Equipment",
+     "how": "its list read",
+     "rows": 4
+    }
+   ],
+   "listed": 4,
+   "made_before": 4,
+   "missing_before": [],
+   "second_go": false,
+   "made_after": 4,
+   "missing_after": []
+  }
+ },
+ {
+  "class": "Stock we buy",
+  "oracles": [
+   "production"
+  ],
+  "ms": 3267,
+  "turns": 4,
+  "stopped": null,
+  "usage": {
+   "input": 6561,
+   "output": 383,
+   "calls": 4
+  },
+  "calls": [
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Material",
+     "filter": "Type eq 'Raw'",
+     "first": 1000
+    },
+    "error": false,
+    "chars": 804
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "4140-BAR-1.25",
+     "names": [
+      "4140-BAR-1.25"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": false,
+    "chars": 54
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "AL-6061-BAR-2",
+     "names": [
+      "AL-6061-BAR-2"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": false,
+    "chars": 54
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "TI-BAR-1",
+     "names": [
+      "TI-BAR-1"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": false,
+    "chars": 49
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i39",
+     "text": "Raw 4140 steel bar, 1.25 inch, stocked at Rack A. No customer or unit price listed."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i40",
+     "text": "Raw 6061 aluminum bar, 2 inch, stocked at Rack C. No customer or unit price listed."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i41",
+     "text": "Raw titanium bar, 1 inch, from Brightline, stocked at Rack C. No customer or unit price listed."
+    },
+    "error": false,
+    "chars": 27
+   }
+  ],
+  "made": [
+   "i39",
+   "i40",
+   "i41"
+  ],
+  "said": "Created three Stock we buy instances from dbo_Material (Type 'Raw'): 4140-BAR-1.25 on Rack A, AL-6061-BAR-2 on Rack C, and TI-BAR-1 (Brightline titanium) on Rack C, each with a descriptive note; no relations were stated between them since no row links them.",
+  "completeness": {
+   "list_reads": [
+    {
+     "table": "dbo_Material",
+     "how": "its list read",
+     "rows": 3
+    }
+   ],
+   "listed": 3,
+   "made_before": 3,
+   "missing_before": [],
+   "second_go": false,
+   "made_after": 3,
+   "missing_after": []
+  }
+ },
+ {
+  "class": "Stations",
+  "oracles": [
+   "production"
+  ],
+  "ms": 10079,
+  "turns": 5,
+  "stopped": null,
+  "usage": {
+   "input": 10971,
+   "output": 1669,
+   "calls": 5
+  },
+  "calls": [
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Work_Center"
+     ]
+    },
+    "error": false,
+    "chars": 738
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Work_Center",
+     "first": 1000
+    },
+    "error": false,
+    "chars": 2047
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "CNC 1",
+     "names": [
+      "CNC 1",
+      "Vertical machining center"
+     ],
+     "table": "dbo_Work_Center"
+    },
+    "error": false,
+    "chars": 74
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "CNC 2",
+     "names": [
+      "CNC 2",
+      "Vertical machining center"
+     ],
+     "table": "dbo_Work_Center"
+    },
+    "error": false,
+    "chars": 74
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "CNC 3",
+     "names": [
+      "CNC 3",
+      "Horizontal machining center"
+     ],
+     "table": "dbo_Work_Center"
+    },
+    "error": false,
+    "chars": 76
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "CNC 4",
+     "names": [
+      "CNC 4",
+      "Turning center"
+     ],
+     "table": "dbo_Work_Center"
+    },
+    "error": false,
+    "chars": 63
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "CNC 5",
+     "names": [
+      "CNC 5",
+      "Turning center with bar feeder"
+     ],
+     "table": "dbo_Work_Center"
+    },
+    "error": false,
+    "chars": 79
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "DEBURR",
+     "names": [
+      "DEBURR",
+      "Deburr bench"
+     ],
+     "table": "dbo_Work_Center"
+    },
+    "error": false,
+    "chars": 62
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "FINAL INSP",
+     "names": [
+      "FINAL INSP",
+      "Final inspection"
+     ],
+     "table": "dbo_Work_Center"
+    },
+    "error": false,
+    "chars": 70
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "INSPECT-2",
+     "names": [
+      "INSPECT-2",
+      "In-process inspection, gage bench"
+     ],
+     "table": "dbo_Work_Center"
+    },
+    "error": false,
+    "chars": 86
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "SAW",
+     "names": [
+      "SAW",
+      "Hyd-Mech band saw"
+     ],
+     "table": "dbo_Work_Center"
+    },
+    "error": false,
+    "chars": 64
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "SHIPPING",
+     "names": [
+      "SHIPPING",
+      "Shipping and receiving dock"
+     ],
+     "table": "dbo_Work_Center"
+    },
+    "error": false,
+    "chars": 79
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i29",
+     "text": "CNC 1 is a vertical machining center in the Machining department. Its status is Up, with no status note."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i30",
+     "text": "CNC 2 is a vertical machining center in the Machining department. Its status is Up, with no status note; distinguish it from CNC 1 by its work-center code."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i31",
+     "text": "CNC 3 is a horizontal machining center in the Machining department, unlike the vertical centers CNC 1 and CNC 2. Its status is Up, with no status note."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i32",
+     "text": "CNC 4 is a turning center in the Machining department. Its status is Up, with no status note; it is the turning center without a bar feeder, unlike CNC 5."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i33",
+     "text": "CNC 5 is a turning center with a bar feeder in the Machining department. Its status is Up, with no status note."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i34",
+     "text": "DEBURR is the deburr bench in the Finishing department. Its status is Up, with no status note."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i35",
+     "text": "FINAL INSP is the final inspection station in the Quality department. Its status is Up, with no status note; it is the final check, unlike the in-process gage bench INSPECT-2."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i36",
+     "text": "INSPECT-2 is the in-process inspection gage bench in the Quality department. Its status is Up, with no status note; it is distinct from the final inspection station FINAL INSP."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i37",
+     "text": "SAW is a Hyd-Mech band saw in the Material department. Its status is Up, with no status note."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i38",
+     "text": "SHIPPING is the shipping and receiving dock in the Shipping department. Its status is Up, with no status note."
+    },
+    "error": false,
+    "chars": 27
+   }
+  ],
+  "made": [
+   "i29",
+   "i30",
+   "i31",
+   "i32",
+   "i33",
+   "i34",
+   "i35",
+   "i36",
+   "i37",
+   "i38"
+  ],
+  "said": "All ten work centers in dbo_Work_Center — CNC 1–5 (machining), DEBURR (finishing), FINAL INSP and INSPECT-2 (quality), SAW (material), and SHIPPING — are now instances in Stations with distinguishing notes; the rows state no relations between them, so none were linked.",
+  "completeness": {
+   "list_reads": [
+    {
+     "table": "dbo_Work_Center",
+     "how": "its list read",
+     "rows": 10
+    }
+   ],
+   "listed": 10,
+   "made_before": 10,
+   "missing_before": [],
+   "second_go": false,
+   "made_after": 10,
+   "missing_after": []
+  }
+ },
+ {
+  "class": "Companies we deal with",
+  "oracles": [
+   "trade"
+  ],
+  "ms": 18665,
+  "turns": 7,
+  "stopped": null,
+  "usage": {
+   "input": 22790,
+   "output": 3038,
+   "calls": 7
+  },
+  "calls": [
+   {
+    "tool": "trade_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Customer",
+      "dbo_Vendor"
+     ]
+    },
+    "error": false,
+    "chars": 514
+   },
+   {
+    "tool": "trade_read_records",
+    "args": {
+     "entity": "dbo_Customer",
+     "first": 1000
+    },
+    "error": false,
+    "chars": 1668
+   },
+   {
+    "tool": "trade_read_records",
+    "args": {
+     "entity": "dbo_Vendor",
+     "first": 1000
+    },
+    "error": false,
+    "chars": 1533
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Aetrium",
+      "AETRIUM"
+     ],
+     "table": "dbo_Customer",
+     "key": "AETRIUM"
+    },
+    "error": true,
+    "chars": 71
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Brightline Medical",
+      "BRIGHTLINE"
+     ],
+     "table": "dbo_Customer",
+     "key": "BRIGHTLINE"
+    },
+    "error": true,
+    "chars": 74
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "BSE"
+     ],
+     "table": "dbo_Customer",
+     "key": "BSE"
+    },
+    "error": true,
+    "chars": 67
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Cohu",
+      "COHU-CA"
+     ],
+     "table": "dbo_Customer",
+     "key": "COHU-CA"
+    },
+    "error": true,
+    "chars": 71
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Exatron",
+      "EXATRON"
+     ],
+     "table": "dbo_Customer",
+     "key": "EXATRON"
+    },
+    "error": true,
+    "chars": 71
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Montana Instruments",
+      "MONTANA"
+     ],
+     "table": "dbo_Customer",
+     "key": "MONTANA"
+    },
+    "error": true,
+    "chars": 71
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Toro",
+      "TORO"
+     ],
+     "table": "dbo_Customer",
+     "key": "TORO"
+    },
+    "error": true,
+    "chars": 68
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Blaser",
+      "BLASER"
+     ],
+     "table": "dbo_Vendor",
+     "key": "BLASER"
+    },
+    "error": true,
+    "chars": 68
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Hangsterfer's",
+      "HANGSTER"
+     ],
+     "table": "dbo_Vendor",
+     "key": "HANGSTER"
+    },
+    "error": true,
+    "chars": 70
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "HILL"
+     ],
+     "table": "dbo_Vendor",
+     "key": "HILL"
+    },
+    "error": true,
+    "chars": 67
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Hyd-Mech",
+      "HYDMECH"
+     ],
+     "table": "dbo_Vendor",
+     "key": "HYDMECH"
+    },
+    "error": true,
+    "chars": 70
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "John Henry Foster",
+      "JOHNH"
+     ],
+     "table": "dbo_Vendor",
+     "key": "JOHNH"
+    },
+    "error": true,
+    "chars": 68
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Master Fluid",
+      "MASTERFL"
+     ],
+     "table": "dbo_Vendor",
+     "key": "MASTERFL"
+    },
+    "error": true,
+    "chars": 71
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Metal Supply Co",
+      "METALSUP"
+     ],
+     "table": "dbo_Vendor",
+     "key": "METALSUP"
+    },
+    "error": true,
+    "chars": 71
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Staffmark",
+      "STAFFMRK"
+     ],
+     "table": "dbo_Vendor",
+     "key": "STAFFMRK"
+    },
+    "error": true,
+    "chars": 71
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "text": "Aetrium is an active customer located in North Branch, MN, with Net 30 payment terms and a $40,000 credit limit.",
+     "instance": "i1"
+    },
+    "error": true,
+    "chars": 48
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "text": "Brightline Medical is an active customer located in Plymouth, MN, with Net 45 payment terms and the shop's highest customer credit limit at $120,000.",
+     "instance": "i2"
+    },
+    "error": true,
+    "chars": 48
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "text": "BSE is an active customer located in Eagan, MN, with Net 30 payment terms and a $25,000 credit limit, the lowest of the customers.",
+     "instance": "i3"
+    },
+    "error": true,
+    "chars": 48
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "text": "Cohu is an active customer located in Poway, CA, with Net 30 payment terms and a $60,000 credit limit; its key \"COHU-CA\" distinguishes it as the California site.",
+     "instance": "i4"
+    },
+    "error": true,
+    "chars": 48
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i5",
+     "text": "Exatron is an active customer located in San Jose, CA, with Net 30 payment terms and a $150,000 credit limit."
+    },
+    "error": true,
+    "chars": 48
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "text": "Montana Instruments is an active customer located in Bozeman, MT, with Net 30 payment terms and a $30,000 credit limit.",
+     "instance": "i6"
+    },
+    "error": true,
+    "chars": 48
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i7",
+     "text": "Toro is an active customer located in Bloomington, MN, with Net 30 payment terms and a $50,000 credit limit."
+    },
+    "error": true,
+    "chars": 48
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i8",
+     "text": "Blaser is an active vendor that supplies coolant on Net 30 terms."
+    },
+    "error": true,
+    "chars": 48
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "text": "Hangsterfer's is an active vendor that supplies coolant on Net 30 terms.",
+     "instance": "i9"
+    },
+    "error": true,
+    "chars": 48
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i10",
+     "text": "HILL is an active vendor that supplies gages and pins on Net 30 terms."
+    },
+    "error": true,
+    "chars": 48
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i11",
+     "text": "Hyd-Mech is an active vendor that supplies saw parts and blades on Net 30 terms."
+    },
+    "error": true,
+    "chars": 48
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i12",
+     "text": "John Henry Foster is an active vendor that provides compressor service on Net 30 terms."
+    },
+    "error": true,
+    "chars": 48
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "text": "Master Fluid is an active vendor that supplies coolant on Net 30 terms.",
+     "instance": "i13"
+    },
+    "error": true,
+    "chars": 48
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i14",
+     "text": "Metal Supply Co is an active vendor that supplies bar stock — 4140, titanium, and aluminum — on Net 30 terms."
+    },
+    "error": true,
+    "chars": 48
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i15",
+     "text": "Staffmark is an active vendor that supplies temporary staff on Net 15 terms, the only vendor on terms other than Net 30."
+    },
+    "error": true,
+    "chars": 48
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Aetrium",
+      "AETRIUM"
+     ],
+     "table": "dbo_Customer",
+     "key": "AETRIUM"
+    },
+    "error": true,
+    "chars": 71
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Brightline Medical",
+      "BRIGHTLINE"
+     ],
+     "table": "dbo_Customer",
+     "key": "BRIGHTLINE"
+    },
+    "error": true,
+    "chars": 74
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "BSE"
+     ],
+     "table": "dbo_Customer",
+     "key": "BSE"
+    },
+    "error": true,
+    "chars": 67
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Cohu",
+      "COHU-CA"
+     ],
+     "table": "dbo_Customer",
+     "key": "COHU-CA"
+    },
+    "error": true,
+    "chars": 71
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Exatron",
+      "EXATRON"
+     ],
+     "table": "dbo_Customer",
+     "key": "EXATRON"
+    },
+    "error": true,
+    "chars": 71
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Montana Instruments",
+      "MONTANA"
+     ],
+     "table": "dbo_Customer",
+     "key": "MONTANA"
+    },
+    "error": true,
+    "chars": 71
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Toro",
+      "TORO"
+     ],
+     "table": "dbo_Customer",
+     "key": "TORO"
+    },
+    "error": true,
+    "chars": 68
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Blaser",
+      "BLASER"
+     ],
+     "table": "dbo_Vendor",
+     "key": "BLASER"
+    },
+    "error": true,
+    "chars": 68
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Hangsterfer's",
+      "HANGSTER"
+     ],
+     "table": "dbo_Vendor",
+     "key": "HANGSTER"
+    },
+    "error": true,
+    "chars": 70
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "HILL"
+     ],
+     "table": "dbo_Vendor",
+     "key": "HILL"
+    },
+    "error": true,
+    "chars": 67
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Hyd-Mech",
+      "HYDMECH"
+     ],
+     "table": "dbo_Vendor",
+     "key": "HYDMECH"
+    },
+    "error": true,
+    "chars": 70
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "John Henry Foster",
+      "JOHNH"
+     ],
+     "table": "dbo_Vendor",
+     "key": "JOHNH"
+    },
+    "error": true,
+    "chars": 68
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Master Fluid",
+      "MASTERFL"
+     ],
+     "table": "dbo_Vendor",
+     "key": "MASTERFL"
+    },
+    "error": true,
+    "chars": 71
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Metal Supply Co",
+      "METALSUP"
+     ],
+     "table": "dbo_Vendor",
+     "key": "METALSUP"
+    },
+    "error": true,
+    "chars": 71
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "names": [
+      "Staffmark",
+      "STAFFMRK"
+     ],
+     "table": "dbo_Vendor",
+     "key": "STAFFMRK"
+    },
+    "error": true,
+    "chars": 71
+   }
+  ],
+  "made": [],
+  "said": "All 15 rows are confirmed members of my class — 7 dbo_Customer rows (companies the shop makes parts for) and 8 dbo_Vendor rows (companies it buys from), none excluded — and each row already stands for exactly one instance of the class (i1–i15), so the class list is fully and uniquely covered.",
+  "completeness": {
+   "list_reads": [
+    {
+     "table": "dbo_Customer",
+     "how": "its list read",
+     "rows": 7
+    },
+    {
+     "table": "dbo_Vendor",
+     "how": "its list read",
+     "rows": 8
+    }
+   ],
+   "listed": 15,
+   "made_before": 0,
+   "missing_before": [
+    "dbo_Customer AETRIUM",
+    "dbo_Customer BRIGHTLINE",
+    "dbo_Customer BSE",
+    "dbo_Customer COHU-CA",
+    "dbo_Customer EXATRON",
+    "dbo_Customer MONTANA",
+    "dbo_Customer TORO",
+    "dbo_Vendor BLASER",
+    "dbo_Vendor HANGSTER",
+    "dbo_Vendor HILL",
+    "dbo_Vendor HYDMECH",
+    "dbo_Vendor JOHNH",
+    "dbo_Vendor MASTERFL",
+    "dbo_Vendor METALSUP",
+    "dbo_Vendor STAFFMRK"
+   ],
+   "second_go": true,
+   "made_after": 0,
+   "missing_after": [
+    "dbo_Customer AETRIUM",
+    "dbo_Customer BRIGHTLINE",
+    "dbo_Customer BSE",
+    "dbo_Customer COHU-CA",
+    "dbo_Customer EXATRON",
+    "dbo_Customer MONTANA",
+    "dbo_Customer TORO",
+    "dbo_Vendor BLASER",
+    "dbo_Vendor HANGSTER",
+    "dbo_Vendor HILL",
+    "dbo_Vendor HYDMECH",
+    "dbo_Vendor JOHNH",
+    "dbo_Vendor MASTERFL",
+    "dbo_Vendor METALSUP",
+    "dbo_Vendor STAFFMRK"
+   ]
+  }
+ },
+ {
+  "class": "Material and parts",
+  "oracles": [
+   "production"
+  ],
+  "ms": 18653,
+  "turns": 9,
+  "stopped": null,
+  "usage": {
+   "input": 24248,
+   "output": 3106,
+   "calls": 9
+  },
+  "calls": [
+   {
+    "tool": "production_describe_entities",
+    "args": {},
+    "error": false,
+    "chars": 738
+   },
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Material"
+     ]
+    },
+    "error": false,
+    "chars": 738
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Material",
+     "first": 1000
+    },
+    "error": false,
+    "chars": 2046
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "4140-BAR-1.25",
+     "names": [
+      "4140-BAR-1.25"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": true,
+    "chars": 83
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "AET-BRG-HSG",
+     "names": [
+      "AET-BRG-HSG"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": false,
+    "chars": 52
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "AL-6061-BAR-2",
+     "names": [
+      "AL-6061-BAR-2"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": true,
+    "chars": 83
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "BL-BLANK-100",
+     "names": [
+      "BL-BLANK-100"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": false,
+    "chars": 53
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "COH-SKT-220",
+     "names": [
+      "COH-SKT-220"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": false,
+    "chars": 52
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "EPP-D98-1-A",
+     "names": [
+      "EPP-D98-1-A"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": false,
+    "chars": 52
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "EPP-D98-2-B",
+     "names": [
+      "EPP-D98-2-B"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": false,
+    "chars": 52
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "TI-BAR-1",
+     "names": [
+      "TI-BAR-1"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": true,
+    "chars": 78
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "TORO-SHAFT-7",
+     "names": [
+      "TORO-SHAFT-7"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": false,
+    "chars": 53
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i39",
+     "text": "Raw stock: 4140 bar, 1.25 in diameter, stored at Rack A. Bought material, not tied to any customer."
+    },
+    "error": true,
+    "chars": 48
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i42",
+     "text": "Finished part made for customer AETRIUM: a bearing housing, unit price 32.00."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i40",
+     "text": "Raw stock: 2 in 6061 aluminum bar, stored at Rack C. Bought material, not tied to any customer."
+    },
+    "error": true,
+    "chars": 48
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i43",
+     "text": "Finished part made for customer BRIGHTLINE: a titanium blank, unit price 41.00."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i44",
+     "text": "Finished part made for customer COHU-CA: a socket body, unit price 18.40."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i45",
+     "text": "Finished part made for customer EXATRON: the Copperhead socket base, unit price 12.75."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i46",
+     "text": "Finished part made for customer EXATRON: the Copperhead socket floater, unit price 14.20 — a companion piece to the socket base."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i41",
+     "text": "Raw stock: 1 in titanium bar, noted as (Brightline), stored at Rack C. Bought material, not tied to any customer."
+    },
+    "error": true,
+    "chars": 48
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i47",
+     "text": "Finished part made for customer TORO: a drive shaft, unit price 9.60."
+    },
+    "error": false,
+    "chars": 27
+   },
+   {
+    "tool": "explore_relate",
+    "args": {
+     "a": "i45",
+     "b": "i46",
+     "how": "matching Copperhead socket parts for, made with"
+    },
+    "error": false,
+    "chars": 31
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "4140-BAR-1.25",
+     "names": [
+      "4140-BAR-1.25"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": true,
+    "chars": 83
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "AL-6061-BAR-2",
+     "names": [
+      "AL-6061-BAR-2"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": true,
+    "chars": 83
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "TI-BAR-1",
+     "names": [
+      "TI-BAR-1"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": true,
+    "chars": 78
+   }
+  ],
+  "made": [
+   "i42",
+   "i43",
+   "i44",
+   "i45",
+   "i46",
+   "i47"
+  ],
+  "said": "All three rows are members of the class — they are bought raw stock (4140 bar at Rack A, 6061 aluminum bar and Brightline-noted titanium bar at Rack C) — but each already has an instance standing for it (i39, i40, i41), which the system blocks me from duplicating, and those pre-existing instances are not mine to note.",
+  "completeness": {
+   "list_reads": [
+    {
+     "table": "dbo_Material",
+     "how": "its list read",
+     "rows": 9
+    }
+   ],
+   "listed": 9,
+   "made_before": 6,
+   "missing_before": [
+    "dbo_Material 4140-BAR-1.25",
+    "dbo_Material AL-6061-BAR-2",
+    "dbo_Material TI-BAR-1"
+   ],
+   "second_go": true,
+   "made_after": 6,
+   "missing_after": [
+    "dbo_Material 4140-BAR-1.25",
+    "dbo_Material AL-6061-BAR-2",
+    "dbo_Material TI-BAR-1"
+   ]
+  }
+ },
+ {
+  "class": "Parts we make for customers",
+  "oracles": [
+   "production"
+  ],
+  "ms": 19122,
+  "turns": 7,
+  "stopped": null,
+  "usage": {
+   "input": 18744,
+   "output": 2369,
+   "calls": 7
+  },
+  "calls": [
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Material"
+     ]
+    },
+    "error": false,
+    "chars": 738
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Material",
+     "filter": "Type eq 'Finished'",
+     "first": 1000
+    },
+    "error": false,
+    "chars": 1422
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "AET-BRG-HSG",
+     "names": [
+      "Bearing housing",
+      "AET-BRG-HSG"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": true,
+    "chars": 81
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "BL-BLANK-100",
+     "names": [
+      "Titanium blank",
+      "BL-BLANK-100"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": true,
+    "chars": 82
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "COH-SKT-220",
+     "names": [
+      "Socket body",
+      "COH-SKT-220"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": true,
+    "chars": 81
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "EPP-D98-1-A",
+     "names": [
+      "COPPERHEAD SOCKET BASE",
+      "EPP-D98-1-A"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": true,
+    "chars": 81
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "EPP-D98-2-B",
+     "names": [
+      "COPPERHEAD SOCKET FLOATER",
+      "EPP-D98-2-B"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": true,
+    "chars": 81
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "TORO-SHAFT-7",
+     "names": [
+      "Drive shaft",
+      "TORO-SHAFT-7"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": true,
+    "chars": 82
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i42",
+     "text": "Bearing housing (AET-BRG-HSG) is a finished part made for customer AETRIUM, priced at 32 per unit. Its location is not set."
+    },
+    "error": true,
+    "chars": 48
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i43",
+     "text": "Titanium blank (BL-BLANK-100) is a finished part made for customer BRIGHTLINE, priced at 41 per unit. Its location is not set."
+    },
+    "error": true,
+    "chars": 48
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i44",
+     "text": "Socket body (COH-SKT-220) is a finished part made for customer COHU-CA, priced at 18.40 per unit. Its location is not set."
+    },
+    "error": true,
+    "chars": 48
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i45",
+     "text": "COPPERHEAD SOCKET BASE (EPP-D98-1-A) is a finished part made for customer EXATRON, priced at 12.75 per unit. Its location is not set."
+    },
+    "error": true,
+    "chars": 48
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i46",
+     "text": "COPPERHEAD SOCKET FLOATER (EPP-D98-2-B) is a finished part made for customer EXATRON, priced at 14.20 per unit. Its location is not set."
+    },
+    "error": true,
+    "chars": 48
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i47",
+     "text": "Drive shaft (TORO-SHAFT-7) is a finished part made for customer TORO, priced at 9.60 per unit. Its location is not set."
+    },
+    "error": true,
+    "chars": 48
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "AET-BRG-HSG",
+     "names": [
+      "Bearing housing",
+      "AET-BRG-HSG"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": true,
+    "chars": 81
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "BL-BLANK-100",
+     "names": [
+      "Titanium blank",
+      "BL-BLANK-100"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": true,
+    "chars": 82
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "COH-SKT-220",
+     "names": [
+      "Socket body",
+      "COH-SKT-220"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": true,
+    "chars": 81
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "EPP-D98-1-A",
+     "names": [
+      "COPPERHEAD SOCKET BASE",
+      "EPP-D98-1-A"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": true,
+    "chars": 81
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "EPP-D98-2-B",
+     "names": [
+      "COPPERHEAD SOCKET FLOATER",
+      "EPP-D98-2-B"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": true,
+    "chars": 81
+   },
+   {
+    "tool": "explore_new_instance",
+    "args": {
+     "key": "TORO-SHAFT-7",
+     "names": [
+      "Drive shaft",
+      "TORO-SHAFT-7"
+     ],
+     "table": "dbo_Material"
+    },
+    "error": true,
+    "chars": 82
+   },
+   {
+    "tool": "explore_note",
+    "args": {
+     "instance": "i42",
+     "text": "Bearing housing (AET-BRG-HSG) is a finished part made for customer AETRIUM, priced at 32 per unit; its location is not set."
+    },
+    "error": true,
+    "chars": 48
+   }
+  ],
+  "made": [],
+  "said": "All six rows are members (Type 'Finished') and already stand as instances i42–i47 — AET-BRG-HSG (AETRIUM bearing housing), BL-BLANK-100 (BRIGHTLINE titanium blank), COH-SKT-220 (COHU-CA socket body), EPP-D98-1-A and EPP-D98-2-B (EXATRON Copperhead socket base and floater), and TORO-SHAFT-7 (TORO drive shaft) — so no new instances could be created, and the note tool refused to annotate them as \"not an instance I made,\" leaving the class fully covered but without my notes.",
+  "completeness": {
+   "list_reads": [
+    {
+     "table": "dbo_Material",
+     "how": "its list read",
+     "rows": 6
+    }
+   ],
+   "listed": 6,
+   "made_before": 0,
+   "missing_before": [
+    "dbo_Material AET-BRG-HSG",
+    "dbo_Material BL-BLANK-100",
+    "dbo_Material COH-SKT-220",
+    "dbo_Material EPP-D98-1-A",
+    "dbo_Material EPP-D98-2-B",
+    "dbo_Material TORO-SHAFT-7"
+   ],
+   "second_go": true,
+   "made_after": 0,
+   "missing_after": [
+    "dbo_Material AET-BRG-HSG",
+    "dbo_Material BL-BLANK-100",
+    "dbo_Material COH-SKT-220",
+    "dbo_Material EPP-D98-1-A",
+    "dbo_Material EPP-D98-2-B",
+    "dbo_Material TORO-SHAFT-7"
+   ]
+  }
+ }
+]

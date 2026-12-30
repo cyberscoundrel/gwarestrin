@@ -1,0 +1,42 @@
+{
+ "run": "1",
+ "set": "first22",
+ "model": "glm-5.3-flash",
+ "records": 22,
+ "wall_ms": 633048,
+ "stats": {
+  "calls": 22,
+  "questions": 22,
+  "unparseable": 0,
+  "outside_choices": 0,
+  "retries": 0,
+  "unanswered": 0,
+  "http_retries": 0,
+  "failed_calls": 0,
+  "input": 41938,
+  "output": 83445,
+  "ms": 633032,
+  "providers": {
+   "Friendli": 2,
+   "InferenceNet": 4,
+   "River": 3,
+   "BaseTen": 1,
+   "Cohere": 1,
+   "Modal": 2,
+   "Crusoe": 3,
+   "Reka": 2,
+   "CoreWeave": 2,
+   "Makora": 1,
+   "Together": 1
+  },
+  "by_step": {
+   "decide": {
+    "calls": 22,
+    "unparseable": 0,
+    "outside_choices": 0,
+    "retries": 0,
+    "unanswered": 0
+   }
+  }
+ }
+}

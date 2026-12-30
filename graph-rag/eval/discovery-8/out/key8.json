@@ -1,0 +1,38 @@
+{
+ "by": "this agent, read from the 68 notes before any run; not the user's and not the coordinator's. Pairs are unordered; the later note in the set's order is the one that can link.",
+ "strong": [
+  ["ux-ac13", "ux-ad15", "corrects (which rack holds titanium and which aluminum)"],
+  ["ux-note 13", "ux-z01", "follows up (job 3260356 slipping, then: only 3260356 shipped)"],
+  ["ux-note 13", "ux-m01", "same matter (inspection backed up / INSPECT-2 down, Exatron parts wait)"],
+  ["ux-m01", "ux-z04", "follows up (INSPECT-2 down until the gauge is recalibrated, then the new gauge set in use)"],
+  ["ux-ab05", "ux-aj02", "follows up (repeat order due mid December, then the floater due date moved to December 12)"],
+  ["ux-aj02", "ux-ak03", "follows up (partial shipments allowed, then the first 250 floaters shipped)"],
+  ["ux-am12", "ux-am15", "follows up (Tomas on light duty, then on the deburr bench instead of the saw)"],
+  ["ux-ao04", "ux-au04", "follows up (Kayla's temp assignment extended, then she accepted the permanent job)"],
+  ["ux-aq12", "ux-ar02", "follows up (meeting Corvane about a possible order, then they want sample parts first)"],
+  ["ux-ai04", "ux-al04", "follows up (Brightline price hold if blanks by March, then Brightline's PO at the 41 price)"],
+  ["ux-al04", "ux-am02", "same matter (Brightline blanks at 41)"],
+  ["ux-af04", "ux-aq10", "same matter (layoffs after the Exatron trouble: none planned, then a contingency to lay off two)"],
+  ["marker-4", "ux-ab06", "same matter (second-shift hire and second-shift operator openings for CNC 3)"]
+ ],
+ "weak": [
+  ["ux-y02", "ux-z04", "HILL gage pins"],
+  ["ux-z01", "ux-ab05", "job 3260357"],
+  ["ux-note 14", "ux-ab05", "Exatron wants the next floater batch earlier, then the repeat order"],
+  ["ux-ag03", "ux-ak03", "Exatron floaters"],
+  ["ux-ag03", "ux-an02", "Exatron floaters, price"],
+  ["ux-ad03", "ux-aj10", "Tomas's progress"],
+  ["ux-aa07", "ux-ab06", "Diep (starting rate; will train the new hires)"],
+  ["ux-an15", "ux-ao04", "Kayla"],
+  ["ux-an15", "ux-au04", "Kayla"],
+  ["ux-w05", "ux-ai06", "Saturday overtime"],
+  ["ux-ai06", "ux-ak06", "payroll"],
+  ["ux-z05", "ux-as08", "holiday schedule"],
+  ["ux-t07", "ux-m03", "pricing below cost / thin margins"],
+  ["ux-aa05", "ux-aj09", "the forklift"],
+  ["ux-aa03", "ux-ae15", "coolant concentration and dosing"],
+  ["ux-ae15", "ux-am10", "the new coolant and coolant quotes"],
+  ["ux-ai04", "ux-am02", "Brightline blanks"],
+  ["marker-3", "ux-ab05", "bar stock purchases"]
+ ]
+}

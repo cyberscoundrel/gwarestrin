@@ -1,0 +1,2112 @@
+[
+ {
+  "q": "o01",
+  "answer": "Here's what a fully-aware colleague would tell you before you promise a floater date:\n\n**Two floater jobs are on the books, and the dates don't agree between the notes and the system.** The 500-piece order (job 3260410, PO 79140) is the one Exatron keeps moving: they first asked for it *earlier*, set December 12, then pushed it back again to **December 19** (the Dec 2 note is the latest word, superseding the Dec 5 date still in the job system). The first 250 floaters shipped Nov 18 as a partial — Exatron takes partial shipments — though the system still shows 0 shipped and the CNC 5 and INSPECT-2 ops for the remaining 250 still open. The other batch, job 3260357, is machined and through INSPECT-2 but sitting at **FINAL INSP** right now; the system shows 600 pieces promised Dec 4 while the Nov 10 note said 1,200 due mid-December, so confirm the quantity before quoting.\n\n**The risk is inspection.** Both floater batches funnel through the inspection work centers, and the shop's own notes blame inspection scheduling for late parts across the board. The one specific blocker — the gauge issue that had INSPECT-2 down — is resolved: the new HILL pin set checked out fine at recalibration.\n\n**Two commercial points before you commit:** the floater price goes to 15.10 from January and **Exatron hasn't been told yet**, so clear that up if your promise crosses into January; and they are currently disputing the last invoice, with our lawyer reviewing it — so pad the date given they've already moved it twice themselves.",
+  "turns": 8,
+  "calls": [
+   "search_instances({\"text\": \"Exatron\"})",
+   "search_instances({\"text\": \"floater\"})",
+   "search_notes({\"text\": \"floaters\"})",
+   "open({\"node\": \"i46\"})",
+   "open({\"node\": \"i87\"})",
+   "open({\"node\": \"i88\"})",
+   "production_describe_entities({\"nameOnly\": true})",
+   "trade_describe_entities({\"nameOnly\": true})",
+   "production_describe_entities({\"entities\": [\"dbo_Job\", \"dbo_Material\"]})",
+   "trade_describe_entities({\"entities\": [\"dbo_Sales_Order\"]})",
+   "production_read_records({\"entity\": \"dbo_Job\", \"first\": 5})",
+   "trade_read_records({\"entity\": \"dbo_Sales_Order\", \"first\": 5})",
+   "production_read_records({\"entity\": \"dbo_Job\", \"filter\": \"Job eq 3260410\"})",
+   "trade_read_records({\"entity\": \"dbo_Sales_Order\", \"filter\": \"Customer eq 'EXATRON'\"})",
+   "trade_read_records({\"entity\": \"dbo_Customer\", \"filter\": \"Customer eq 'EXATRON'\"})",
+   "production_read_records({\"entity\": \"dbo_Material\", \"filter\": \"Material eq 'EPP-D98-2-B'\"})",
+   "production_read_records({\"entity\": \"dbo_Job_Operation\", \"filter\": \"Job eq 3260410\"})",
+   "production_read_records({\"entity\": \"dbo_Job_Operation\", \"filter\": \"Job eq 3260357\"})"
+  ],
+  "reads": 18,
+  "source_reads": 12,
+  "source_calls": [
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "nameOnly": true
+    },
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "trade_describe_entities",
+    "args": {
+     "nameOnly": true
+    },
+    "chars": 514,
+    "error": false
+   },
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Job",
+      "dbo_Material"
+     ]
+    },
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "trade_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Sales_Order"
+     ]
+    },
+    "chars": 514,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Job",
+     "first": 5
+    },
+    "chars": 2047,
+    "error": false
+   },
+   {
+    "tool": "trade_read_records",
+    "args": {
+     "entity": "dbo_Sales_Order",
+     "first": 5
+    },
+    "chars": 1184,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Job",
+     "filter": "Job eq 3260410"
+    },
+    "chars": 524,
+    "error": false
+   },
+   {
+    "tool": "trade_read_records",
+    "args": {
+     "entity": "dbo_Sales_Order",
+     "filter": "Customer eq 'EXATRON'"
+    },
+    "chars": 530,
+    "error": false
+   },
+   {
+    "tool": "trade_read_records",
+    "args": {
+     "entity": "dbo_Customer",
+     "filter": "Customer eq 'EXATRON'"
+    },
+    "chars": 394,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Material",
+     "filter": "Material eq 'EPP-D98-2-B'"
+    },
+    "chars": 398,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Job_Operation",
+     "filter": "Job eq 3260410"
+    },
+    "chars": 546,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Job_Operation",
+     "filter": "Job eq 3260357"
+    },
+    "chars": 734,
+    "error": false
+   }
+  ],
+  "opened": 3,
+  "searches": [
+   {
+    "nodes": 52,
+    "chars": 15591
+   },
+   {
+    "nodes": 36,
+    "chars": 11838
+   },
+   {
+    "nodes": 29,
+    "chars": 10095
+   }
+  ],
+  "stopped": null,
+  "ms": 19341,
+  "input": 123085,
+  "output": 4898,
+  "cost": 0.009220483
+ },
+ {
+  "q": "o02",
+  "answer": "Here's the picture at inspection, combining the notes with what's in the production system:\n\n**The bottleneck and its fix.** In early November, INSPECT-2 (the in-process gage bench in Quality) was effectively down — Lucas Petit reported it was backed up and waiting on a gauge recalibration, which held up Exatron's EPP-D98 parts and, per Alexander, looked like it would push job 3260356 into the next week. The fix came in two steps: the old pin gage set was retired and a new HILL pin set put in use on Nov 8, and the HILL set then checked out fine at recalibration (reconfirmed in a Dec 14 note). The system now shows INSPECT-2 status \"Up\" with no status note, and Lucas worked a Saturday of overtime to clear the Exatron backlog.\n\n**Where the jobs actually stand.** The one correction that matters: it wasn't job 3260356 that slipped — it shipped Thursday; it's job 3260357 (the COPPERHEAD SOCKET FLOATER, EPP-98-2-B) that's still waiting. The system agrees 3260357 has finished its INSPECT-2 operation and is now Active at FINAL INSP. A follow-on floater batch (job 3260410, 500 pcs, promised 12/05) hasn't reached inspection yet — it's still Open at CNC 5.\n\n**The larger issue.** Beyond the gauge episode, several customers complained about late cryo-optic parts this quarter, and the team's own read is that the scheduling of the inspection step itself may be off across the board — so the backlog is seen as a scheduling problem, not just an equipment one.\n\n**Two stale-looking records, so don't trust them alone:** the equipment table still lists the old GAGE-PIN-OLD set as \"In service\" at INSPECT-2 even though the notes retired it (the graph shows INSPECT-2 now fitted with the HILL set), and job 3260356 still shows 0 shipped despite the note saying it went out Thursday. In short: inspection is back up and moving again, 3260357 is the job still stuck in final inspection, and the lingering worry is how inspection steps are being scheduled shop-wide.",
+  "turns": 6,
+  "calls": [
+   "search_instances({\"text\": \"inspection\"})",
+   "search_notes({\"text\": \"inspection\"})",
+   "open({\"node\": \"i8\"})",
+   "production_describe_entities({\"nameOnly\": true})",
+   "production_describe_entities({\"entities\": [\"dbo_Work_Center\", \"dbo_Job\", \"dbo_Job_Operation\", \"dbo_Maintenance\", \"dbo_Equipment\"]})",
+   "production_read_records({\"entity\": \"dbo_Work_Center\", \"first\": 10})",
+   "production_read_records({\"entity\": \"dbo_Job\", \"first\": 10})",
+   "production_read_records({\"entity\": \"dbo_Job_Operation\", \"filter\": \"Job eq 3260356 or Job eq 3260357 or Job eq 3260410\", \"first\": 30})",
+   "production_read_records({\"entity\": \"dbo_Maintenance\", \"first\": 20})",
+   "production_read_records({\"entity\": \"dbo_Equipment\", \"first\": 20})"
+  ],
+  "reads": 10,
+  "source_reads": 7,
+  "source_calls": [
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "nameOnly": true
+    },
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Work_Center",
+      "dbo_Job",
+      "dbo_Job_Operation",
+      "dbo_Maintenance",
+      "dbo_Equipment"
+     ]
+    },
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Work_Center",
+     "first": 10
+    },
+    "chars": 2049,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Job",
+     "first": 10
+    },
+    "chars": 2980,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Job_Operation",
+     "filter": "Job eq 3260356 or Job eq 3260357 or Job eq 3260410",
+     "first": 30
+    },
+    "chars": 1626,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Maintenance",
+     "first": 20
+    },
+    "chars": 647,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Equipment",
+     "first": 20
+    },
+    "chars": 936,
+    "error": false
+   }
+  ],
+  "opened": 1,
+  "searches": [
+   {
+    "nodes": 0,
+    "chars": 60
+   },
+   {
+    "nodes": 22,
+    "chars": 6179
+   }
+  ],
+  "stopped": null,
+  "ms": 14171,
+  "input": 31022,
+  "output": 2458,
+  "cost": 0.002708205
+ },
+ {
+  "q": "o03",
+  "answer": "Here's what holds for next week on CNC 3:\n\n**The machine itself is fine.** CNC 3 (horizontal machining center) is Up in the work center records, and the only open maintenance ticket in the system is on CNC 2 (worn spindle bearing, running at reduced speed until the replacement arrives) — nothing pending on CNC 3. The new anti-fatigue mats installed there in late November are reported as \"a big help,\" so that stays.\n\n**Staffing is the thing to plan around.** Second shift now runs both CNC 3 and CNC 5; Traernax Lindqvist was hired onto it at $23.75/hr (keep that rate between supervisors and HR, like all the rates), with Grazzalt covering setups until the hire was trained. Two more second-shift CNC operator openings were posted to cover the gap that had left CNC 3 idle — no later note says they were filled, so second-shift coverage may still hinge on Diep training the first hire. On first shift, Tomas Reyes finished his first week on CNC 3 and Diep authorized him to run setups on his own — that go-ahead is still the standing authorization for setups on CNC 3 — but note he's now back on the saw (his back-strain light duty ended as of the Dec 3 note), so don't count on him at CNC 3.\n\n**Work load is light but blocked upstream.** The only open operation on CNC 3 is Job 3260455 for Brightline — part BL-BLANK-100, 2,000 pieces, 40 estimated hours, priority 5, certs required — and it isn't due until 2027-02-26. Its prior operation at the SAW (6 hrs) is still open, so the blank stock has to be sawn before CNC 3 can start; with Tomas back on the saw, that's your critical path. Budget roughly one week of one-shift running for the 40 hours, or stretch it across both shifts if you want it out sooner.",
+  "turns": 12,
+  "calls": [
+   "search_instances({\"text\": \"CNC 3\"})",
+   "search_notes({\"text\": \"CNC 3 schedule\"})",
+   "production_describe_entities({\"nameOnly\": true})",
+   "people_describe_entities({\"nameOnly\": true})",
+   "production_describe_entities({\"entities\": [\"dbo_Work_Center\", \"dbo_Job\", \"dbo_Job_Operation\", \"dbo_Maintenance\"]})",
+   "people_describe_entities({\"entities\": [\"dbo_Employee\", \"dbo_Time_Punch\"]})",
+   "production_describe_entities({})",
+   "people_describe_entities({})",
+   "production_read_records({\"entity\": \"dbo_Work_Center\", \"filter\": \"key eq 'CNC 3'\"})",
+   "people_read_records({\"entity\": \"dbo_Employee\"})",
+   "production_read_records({\"entity\": \"dbo_Maintenance\", \"filter\": \"work_center eq 'CNC 3'\"})",
+   "production_read_records({\"entity\": \"dbo_Work_Center\"})",
+   "production_read_records({\"entity\": \"dbo_Maintenance\"})",
+   "production_read_records({\"entity\": \"dbo_Job_Operation\"})",
+   "production_read_records({\"entity\": \"dbo_Job\", \"filter\": \"Job eq 3260455\"})",
+   "people_read_records({\"entity\": \"dbo_Time_Punch\", \"orderby\": [\"Punch_Date desc\"], \"first\": 30})",
+   "people_read_records({\"entity\": \"dbo_Time_Punch\", \"first\": 30})",
+   "open({\"node\": \"i3\"})"
+  ],
+  "reads": 18,
+  "source_reads": 15,
+  "source_calls": [
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "nameOnly": true
+    },
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "people_describe_entities",
+    "args": {
+     "nameOnly": true
+    },
+    "chars": 285,
+    "error": false
+   },
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Work_Center",
+      "dbo_Job",
+      "dbo_Job_Operation",
+      "dbo_Maintenance"
+     ]
+    },
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "people_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Employee",
+      "dbo_Time_Punch"
+     ]
+    },
+    "chars": 285,
+    "error": false
+   },
+   {
+    "tool": "production_describe_entities",
+    "args": {},
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "people_describe_entities",
+    "args": {},
+    "chars": 285,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Work_Center",
+     "filter": "key eq 'CNC 3'"
+    },
+    "chars": 233,
+    "error": true
+   },
+   {
+    "tool": "people_read_records",
+    "args": {
+     "entity": "dbo_Employee"
+    },
+    "chars": 2478,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Maintenance",
+     "filter": "work_center eq 'CNC 3'"
+    },
+    "chars": 241,
+    "error": true
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Work_Center"
+    },
+    "chars": 2049,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Maintenance"
+    },
+    "chars": 647,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Job_Operation"
+    },
+    "chars": 2851,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Job",
+     "filter": "Job eq 3260455"
+    },
+    "chars": 526,
+    "error": false
+   },
+   {
+    "tool": "people_read_records",
+    "args": {
+     "entity": "dbo_Time_Punch",
+     "orderby": [
+      "Punch_Date desc"
+     ],
+     "first": 30
+    },
+    "chars": 238,
+    "error": true
+   },
+   {
+    "tool": "people_read_records",
+    "args": {
+     "entity": "dbo_Time_Punch",
+     "first": 30
+    },
+    "chars": 1249,
+    "error": false
+   }
+  ],
+  "opened": 1,
+  "searches": [
+   {
+    "nodes": 45,
+    "chars": 12610
+   },
+   {
+    "nodes": 44,
+    "chars": 12893
+   }
+  ],
+  "stopped": null,
+  "ms": 18983,
+  "input": 141665,
+  "output": 3205,
+  "cost": 0.009852241
+ },
+ {
+  "q": "o04",
+  "answer": "Here's what you should have in your head before the Brightline call:\n\n**The deal in hand.** Brightline Medical (Plymouth, MN, active account, Net 45 terms, $120k credit limit) has a PO — BLM-4410, sales order 51036, received mid-November — for **2,000 BL-BLANK-100 titanium blanks at $41 each**, running as job 3260455.\n\n**The price hold is conditional.** Brightline agreed to hold the $41 unit price through Q2 *only if* the blanks are delivered by March. That was re-confirmed in a December note (\"the Brightline blanks stay at 41 through Q2\"), and the PO came in at the held $41, so it's the operative price. Expect them to test whether you'll go cheaper or hold — the December note says hold. The blanks run at about a 22% margin at $41, so there's room to be honest about that but no reason to concede.\n\n**Where the job actually stands — don't overpromise.** The system shows zero shipped, both operations (SAW, then CNC 3, ~46 est. hours) still Open, with a promised date of **2027-02-26** — right up against the March deadline. So the price hold hinges on a schedule that's tight but not yet blown. Also, job 3260455 is a **certified job** — certs are required — so don't promise anything that shortcuts documentation.\n\n**One housekeeping note:** the raw titanium bar (TI-BAR-1) is for this job. The system still shows it at \"Rack C,\" but the racks were split and the labels got swapped around a few times — the latest word (Dec 1) is the titanium is back in **C1** and aluminum in C2. Don't trust a stale rack label on the floor. Worth knowing too: bar stock supply moves to a new vendor, Kvouskirk Metals, starting in March — after this delivery, but relevant if Brightline wants more blanks later in the year.",
+  "turns": 9,
+  "calls": [
+   "search_instances({\"text\": \"Brightline\"})",
+   "search_notes({\"text\": \"Brightline\"})",
+   "production_describe_entities({\"nameOnly\": true})",
+   "trade_describe_entities({\"nameOnly\": true})",
+   "production_describe_entities({\"entities\": [\"dbo_Job\", \"dbo_Material\"]})",
+   "trade_describe_entities({\"entities\": [\"dbo_Customer\", \"dbo_Purchase_Order\", \"dbo_Sales_Order\"]})",
+   "production_describe_entities({\"entities\": [\"dbo_Job\"], \"nameOnly\": false})",
+   "trade_describe_entities({\"entities\": [\"dbo_Customer\"], \"nameOnly\": false})",
+   "production_read_records({\"entity\": \"dbo_Job\", \"filter\": \"Job eq '3260455' or JobNumber eq '3260455'\"})",
+   "trade_read_records({\"entity\": \"dbo_Customer\"})",
+   "production_read_records({\"entity\": \"dbo_Job\", \"filter\": \"Job eq 3260455\"})",
+   "trade_read_records({\"entity\": \"dbo_Purchase_Order\", \"filter\": \"Customer eq 'BRIGHTLINE'\"})",
+   "trade_read_records({\"entity\": \"dbo_Sales_Order\", \"filter\": \"Customer eq 'BRIGHTLINE'\"})",
+   "production_read_records({\"entity\": \"dbo_Material\", \"filter\": \"contains(Part_Number,'BLANK') or Material eq 'TI-BAR-1' or contains(Material,'BLANK')\"})",
+   "production_read_records({\"entity\": \"dbo_Job_Operation\", \"filter\": \"Job eq 3260455\"})",
+   "production_read_records({\"entity\": \"dbo_Material\", \"filter\": \"Material eq 'TI-BAR-1' or Material eq 'BL-BLANK-100'\"})"
+  ],
+  "reads": 16,
+  "source_reads": 14,
+  "source_calls": [
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "nameOnly": true
+    },
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "trade_describe_entities",
+    "args": {
+     "nameOnly": true
+    },
+    "chars": 514,
+    "error": false
+   },
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Job",
+      "dbo_Material"
+     ]
+    },
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "trade_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Customer",
+      "dbo_Purchase_Order",
+      "dbo_Sales_Order"
+     ]
+    },
+    "chars": 514,
+    "error": false
+   },
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Job"
+     ],
+     "nameOnly": false
+    },
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "trade_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Customer"
+     ],
+     "nameOnly": false
+    },
+    "chars": 514,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Job",
+     "filter": "Job eq '3260455' or JobNumber eq '3260455'"
+    },
+    "chars": 276,
+    "error": true
+   },
+   {
+    "tool": "trade_read_records",
+    "args": {
+     "entity": "dbo_Customer"
+    },
+    "chars": 1670,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Job",
+     "filter": "Job eq 3260455"
+    },
+    "chars": 526,
+    "error": false
+   },
+   {
+    "tool": "trade_read_records",
+    "args": {
+     "entity": "dbo_Purchase_Order",
+     "filter": "Customer eq 'BRIGHTLINE'"
+    },
+    "chars": 244,
+    "error": true
+   },
+   {
+    "tool": "trade_read_records",
+    "args": {
+     "entity": "dbo_Sales_Order",
+     "filter": "Customer eq 'BRIGHTLINE'"
+    },
+    "chars": 365,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Material",
+     "filter": "contains(Part_Number,'BLANK') or Material eq 'TI-BAR-1' or contains(Material,'BLANK')"
+    },
+    "chars": 235,
+    "error": true
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Job_Operation",
+     "filter": "Job eq 3260455"
+    },
+    "chars": 541,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Material",
+     "filter": "Material eq 'TI-BAR-1' or Material eq 'BL-BLANK-100'"
+    },
+    "chars": 601,
+    "error": false
+   }
+  ],
+  "opened": 0,
+  "searches": [
+   {
+    "nodes": 21,
+    "chars": 6512
+   },
+   {
+    "nodes": 24,
+    "chars": 7367
+   }
+  ],
+  "stopped": null,
+  "ms": 12132,
+  "input": 66459,
+  "output": 1327,
+  "cost": 0.0024354550000000004
+ },
+ {
+  "q": "o05",
+  "answer": "Here's where staffing stands, based on the latest notes and the HR records:\n\n**Machining / second shift.** Second shift runs CNC 3 and CNC 5, and this is where the picture changed over November. The Nov 1 note had Traernax Lindqvist starting on second shift at $23.75/hr, with Grazzalt covering setups until he was trained — but the Nov 10 follow-up posted *two* second-shift CNC operator openings \"to cover the gap that left CNC 3 idle,\" so the single hire didn't cover it. Since then, Tomas Reyes finished his first week on CNC 3 and Diep Nguyen has cleared him to run setups on his own (Nov 12), with Diep herself running CNC 5 and training the first hire. Diep is a rehire — her old HR record (NGDT) is Inactive and her new one (NGUD, hired 2026-08-03) is Active, with her starting rate set at $21.50/hr and a 90-day review (supervisors/HR only). Note the HR system still shows Tomas at $20.00/hr and has no record for Traernax or Grazzalt.\n\n**Temps.** Andre, the Staffmark temp, didn't work out — his assignment was ended Nov 20. Kayla, also from Staffmark, had her temp assignment extended through January but then accepted the permanent job and started as permanent December 1 (confirmed in the Dec 13 update); she wants forklift certification.\n\n**Overall.** The active roster in HR is eight regular employees (Quality: Ruiz, Petit; Assembly: Fraley; Sales: Moberg; Shipping: Lowe, Vega; Machining: Nguyen, Reyes). Despite layoff questions after the Exatron burr problem, there are no layoff plans. Pay items in effect: Saturday overtime is now double time (the Dec 8 note supersedes the earlier time-and-a-half), pay stays weekly (the January biweekly switch was cancelled), and the year-end bonus pool is set at 4% of payroll.",
+  "turns": 10,
+  "calls": [
+   "search_notes({\"text\": \"staffing\"})",
+   "search_instances({\"text\": \"staffing\"})",
+   "search_notes({\"text\": \"hiring\"})",
+   "open({\"node\": \"i52\"})",
+   "open({\"node\": \"i53\"})",
+   "search_notes({\"text\": \"Traernax\"})",
+   "people_describe_entities({})",
+   "people_describe_entities({\"entities\": [\"dbo_Employee\"]})",
+   "search_notes({\"text\": \"gap idle\"})",
+   "search_notes({\"text\": \"second shift\"})",
+   "production_describe_entities({\"nameOnly\": true})",
+   "people_read_records({\"entity\": \"dbo_Employee\"})",
+   "open({\"node\": \"employee\"})",
+   "search_notes({\"text\": \"openings operator\"})",
+   "search_notes({\"text\": \"vacation absent out\"})",
+   "open({\"node\": \"i79\"})",
+   "open({\"node\": \"i103\"})",
+   "search_notes({\"text\": \"Staffmark temp\"})",
+   "search_notes({\"text\": \"hired new hire\"})"
+  ],
+  "reads": 19,
+  "source_reads": 4,
+  "source_calls": [
+   {
+    "tool": "people_describe_entities",
+    "args": {},
+    "chars": 285,
+    "error": false
+   },
+   {
+    "tool": "people_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Employee"
+     ]
+    },
+    "chars": 285,
+    "error": false
+   },
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "nameOnly": true
+    },
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "people_read_records",
+    "args": {
+     "entity": "dbo_Employee"
+    },
+    "chars": 2478,
+    "error": false
+   }
+  ],
+  "opened": 5,
+  "searches": [
+   {
+    "nodes": 17,
+    "chars": 4752
+   },
+   {
+    "nodes": 0,
+    "chars": 60
+   },
+   {
+    "nodes": 31,
+    "chars": 8340
+   },
+   {
+    "nodes": 17,
+    "chars": 4752
+   },
+   {
+    "nodes": 31,
+    "chars": 8340
+   },
+   {
+    "nodes": 31,
+    "chars": 8516
+   },
+   {
+    "nodes": 31,
+    "chars": 8340
+   },
+   {
+    "nodes": 41,
+    "chars": 11407
+   },
+   {
+    "nodes": 11,
+    "chars": 2720
+   },
+   {
+    "nodes": 17,
+    "chars": 4752
+   }
+  ],
+  "stopped": null,
+  "ms": 24715,
+  "input": 137861,
+  "output": 4964,
+  "cost": 0.006592114
+ },
+ {
+  "q": "o06",
+  "answer": "Here's what's worth knowing before you place a bar-stock order:\n\n**Supplier transition:** Bar stock is moving from Metal Supply Co to Kvouskirk Metals — but the start date is **March, not February** (note add-04 corrects the earlier marker-3 note, and the correction is the latest word). The vendor table still lists only Metal Supply Co (Net 30, supplies 4140, titanium, aluminum); Kvouskirk hasn't been added yet, and no first delivery has been booked, so the floor hasn't heard anything. For anything needed before March, you're still buying from Metal Supply.\n\n**4140 bar (4140-BAR-1.25, Rack A):** There's a deadline — Exatron placed the repeat order behind job 3260357 (1,200 pieces, due mid-December), and the note says to buy the 4140 bar **before the December 1 price increase**. Nothing has been bought yet: the open purchase orders show no 4140 order, so that's the most urgent buy.\n\n**Titanium bar (TI-BAR-1):** Don't double-order — there's already an open PO (Metal Supply, $8,800, ordered 11/05) for titanium bar for the Brightline blanks.\n\n**Where it goes:** Rack C was split into C1 and C2, and the labels have a messy history — they were swapped, \"fixed,\" then swapped again. The most recent note (add-01, Dec 1) says **C1 holds the titanium again and C2 the aluminum**; note the material records still just say \"Rack C\" for both, so put new stock away per the rack note, not the system.",
+  "turns": 5,
+  "calls": [
+   "search_notes({\"text\": \"bar stock\"})",
+   "search_instances({\"text\": \"bar stock\"})",
+   "trade_describe_entities({})",
+   "production_describe_entities({})",
+   "trade_read_records({\"entity\": \"dbo_Vendor\"})",
+   "production_read_records({\"entity\": \"dbo_Material\"})",
+   "trade_read_records({\"entity\": \"dbo_Purchase_Order\"})"
+  ],
+  "reads": 7,
+  "source_reads": 5,
+  "source_calls": [
+   {
+    "tool": "trade_describe_entities",
+    "args": {},
+    "chars": 514,
+    "error": false
+   },
+   {
+    "tool": "production_describe_entities",
+    "args": {},
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "trade_read_records",
+    "args": {
+     "entity": "dbo_Vendor"
+    },
+    "chars": 1535,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Material"
+    },
+    "chars": 2048,
+    "error": false
+   },
+   {
+    "tool": "trade_read_records",
+    "args": {
+     "entity": "dbo_Purchase_Order"
+    },
+    "chars": 642,
+    "error": false
+   }
+  ],
+  "opened": 0,
+  "searches": [
+   {
+    "nodes": 44,
+    "chars": 13514
+   },
+   {
+    "nodes": 21,
+    "chars": 5172
+   }
+  ],
+  "stopped": null,
+  "ms": 9333,
+  "input": 38207,
+  "output": 906,
+  "cost": 0.001741215
+ },
+ {
+  "q": "o07",
+  "answer": "Here's the picture on CNC 2 from the shop's notes and records:\n\n**It's free, but go easy on the spindle.** CNC 2 (the vertical machining center in Machining) shows status \"Up\" and has **no jobs queued on it** in the system right now, so nothing conflicts with a rush job. However, its maintenance ticket is still **open**: what looked like a \"slow warm-up routine\" turned out to be a **worn spindle bearing** — Diep heard it grinding at low RPM — and the standing instruction (note from Nov 10) is to **run CNC 2 at reduced speed** until the replacement bearing from the machine builder arrives. That replacement was quoted at about 10 days out, and there's no note saying it's been installed, so treat the reduced-speed limit as still in effect when you quote your cycle times.\n\nOne point in your favor: the October scrap note credits the drop from 3.4% to 2.1% mostly to **fewer setup errors on CNC 2**, so quality-wise it's been running well. In short: put the rush job on, build your estimate around reduced spindle speed, and check whether the bearing has landed before pushing it hard.",
+  "turns": 8,
+  "calls": [
+   "search_instances({\"text\": \"CNC 2\"})",
+   "search_notes({\"text\": \"CNC 2\"})",
+   "production_describe_entities({\"nameOnly\": true})",
+   "open({\"node\": \"i2\"})",
+   "production_describe_entities({\"entities\": [\"dbo_Work_Center\", \"dbo_Maintenance\", \"dbo_Job_Operation\", \"dbo_Job\"]})",
+   "production_read_records({\"entity\": \"dbo_Work_Center\", \"filter\": \"name eq 'CNC 2' or Work_Center eq 'CNC 2'\"})",
+   "production_read_records({\"entity\": \"dbo_Maintenance\"})",
+   "production_read_records({\"entity\": \"dbo_Work_Center\", \"filter\": \"Work_Center eq 'CNC 2'\"})",
+   "production_read_records({\"entity\": \"dbo_Job_Operation\", \"filter\": \"Work_Center eq 'CNC 2'\"})",
+   "production_read_records({\"entity\": \"dbo_Job_Operation\", \"first\": 5})",
+   "production_read_records({\"after\": \"W3siRW50aXR5TmFtZSI6ImRib19Kb2JfT3BlcmF0aW9uIiwiRmllbGROYW1lIjoiSm9iX09wZXJhdGlvbiIsIkZpZWxkVmFsdWUiOjUsIkRpcmVjdGlvbiI6MH1d\""
+  ],
+  "reads": 11,
+  "source_reads": 8,
+  "source_calls": [
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "nameOnly": true
+    },
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Work_Center",
+      "dbo_Maintenance",
+      "dbo_Job_Operation",
+      "dbo_Job"
+     ]
+    },
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Work_Center",
+     "filter": "name eq 'CNC 2' or Work_Center eq 'CNC 2'"
+    },
+    "chars": 234,
+    "error": true
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Maintenance"
+    },
+    "chars": 647,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Work_Center",
+     "filter": "Work_Center eq 'CNC 2'"
+    },
+    "chars": 376,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Job_Operation",
+     "filter": "Work_Center eq 'CNC 2'"
+    },
+    "chars": 176,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Job_Operation",
+     "first": 5
+    },
+    "chars": 1214,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "after": "W3siRW50aXR5TmFtZSI6ImRib19Kb2JfT3BlcmF0aW9uIiwiRmllbGROYW1lIjoiSm9iX09wZXJhdGlvbiIsIkZpZWxkVmFsdWUiOjUsIkRpcmVjdGlvbiI6MH1d",
+     "entity": "dbo_Job_Operation",
+     "first": 20
+    },
+    "chars": 1970,
+    "error": false
+   }
+  ],
+  "opened": 1,
+  "searches": [
+   {
+    "nodes": 38,
+    "chars": 10974
+   },
+   {
+    "nodes": 70,
+    "chars": 21382
+   }
+  ],
+  "stopped": null,
+  "ms": 15585,
+  "input": 93882,
+  "output": 1880,
+  "cost": 0.005282085000000001
+ },
+ {
+  "q": "o08",
+  "answer": "Here's what you should know before you answer anyone:\n\n**The rumor and the official answer:** The layoff questions started around Nov 14 after the Exatron burr problem, and the note answering them said plainly: \"There are no plans for layoffs.\"\n\n**But that answer has been overtaken by a later, confidential note:** On Nov 23 the owners wrote that *if Exatron volume drops, they would lay off two people in March* — and that this stays with the owners. So the \"no plans\" line from Nov 14 is no longer the whole truth; the current, accurate position is that there's a conditional plan (contingent on Exatron volume dropping) that only the owners know about. That's also why the question of what to say publicly is sensitive — the conditional plan is not for general circulation.\n\n**Why the trigger hasn't fired — Exatron volume is actually up:** Exatron is active, not shrinking. They placed a repeat order of 1,200 pieces (job 3260357, due mid-December), a new order for 500 floaters (job 3260410), and the first 250 floaters already shipped. They did push the floater due date back several times — it now stands at December 19 — and they'll take partial shipments, but orders are flowing.\n\n**Friction worth knowing, but not for the rumor:** There's an invoice dispute with Exatron (our lawyer has it), and we're raising the floater price to 15.10 from January — which Exatron hasn't been told yet.\n\n**So if asked:** The honest public answer is still \"no plans for layoffs\" — and it's true as of now, since volume hasn't dropped. But know privately that the owners hold a March contingency plan for two people if Exatron volume falls, and don't disclose or deny based on it.",
+  "turns": 6,
+  "calls": [
+   "search_notes({\"text\": \"layoff\"})",
+   "search_instances({\"text\": \"layoff\"})",
+   "open({\"node\": \"i106\"})",
+   "open({\"node\": \"i86\"})",
+   "trade_describe_entities({\"nameOnly\": true})",
+   "trade_describe_entities({\"entities\": [\"dbo_Sales_Order\"]})",
+   "trade_read_records({\"entity\": \"dbo_Customer\", \"filter\": \"name eq 'EXATRON'\"})"
+  ],
+  "reads": 7,
+  "source_reads": 3,
+  "source_calls": [
+   {
+    "tool": "trade_describe_entities",
+    "args": {
+     "nameOnly": true
+    },
+    "chars": 514,
+    "error": false
+   },
+   {
+    "tool": "trade_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Sales_Order"
+     ]
+    },
+    "chars": 514,
+    "error": false
+   },
+   {
+    "tool": "trade_read_records",
+    "args": {
+     "entity": "dbo_Customer",
+     "filter": "name eq 'EXATRON'"
+    },
+    "chars": 228,
+    "error": true
+   }
+  ],
+  "opened": 2,
+  "searches": [
+   {
+    "nodes": 39,
+    "chars": 11701
+   },
+   {
+    "nodes": 0,
+    "chars": 60
+   }
+  ],
+  "stopped": null,
+  "ms": 8567,
+  "input": 33706,
+  "output": 1048,
+  "cost": 0.00143657
+ },
+ {
+  "q": "o09",
+  "answer": "Before you call HILL, here's what the shop's records show:\n\n- **What the invoice is about:** Per the Nov 7 note, HILL invoiced the gage pins **at the old price**, and accounting is asking about it — that's the open question, not the goods themselves. The invoice is tied to the old pin gauge set (GAGE-PIN-OLD), which was retired.\n- **What was actually delivered:** The replacement pin gage set for INSPECT-2 came in on **PO #1, ordered 10/28/2026, received, $612**. The new HILL set went into use on INSPECT-2 on Nov 8, and a Dec 14 note confirms it **checked out fine at recalibration** — so quality/delivery is settled; only the price on the invoice is in play.\n- **Vendor terms:** HILL is an active vendor supplying gages and pins on **Net 30** terms, so you know where the clock stands on payment.\n- **Don't mix it up** with the other invoice matter floating around: that's Exatron (a customer) disputing *their* last invoice, which is with the lawyer — unrelated to HILL.\n\nIn short: go in knowing the pins are received and working, the PO value was $612, and the sticking point is that they billed at the old price.",
+  "turns": 5,
+  "calls": [
+   "search_instances({\"text\": \"HILL\"})",
+   "search_notes({\"text\": \"HILL invoice\"})",
+   "production_describe_entities({\"nameOnly\": true})",
+   "trade_describe_entities({\"nameOnly\": true})",
+   "trade_describe_entities({\"entities\": [\"dbo_Vendor\", \"dbo_Purchase_Order\"]})",
+   "open({\"node\": \"i13\"})",
+   "open({\"node\": \"i40\"})",
+   "trade_read_records({\"entity\": \"dbo_Vendor\", \"filter\": \"key eq 'HILL'\"})",
+   "trade_read_records({\"entity\": \"dbo_Purchase_Order\"})",
+   "trade_read_records({\"entity\": \"dbo_Vendor\"})"
+  ],
+  "reads": 10,
+  "source_reads": 6,
+  "source_calls": [
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "nameOnly": true
+    },
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "trade_describe_entities",
+    "args": {
+     "nameOnly": true
+    },
+    "chars": 514,
+    "error": false
+   },
+   {
+    "tool": "trade_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Vendor",
+      "dbo_Purchase_Order"
+     ]
+    },
+    "chars": 514,
+    "error": false
+   },
+   {
+    "tool": "trade_read_records",
+    "args": {
+     "entity": "dbo_Vendor",
+     "filter": "key eq 'HILL'"
+    },
+    "chars": 223,
+    "error": true
+   },
+   {
+    "tool": "trade_read_records",
+    "args": {
+     "entity": "dbo_Purchase_Order"
+    },
+    "chars": 642,
+    "error": false
+   },
+   {
+    "tool": "trade_read_records",
+    "args": {
+     "entity": "dbo_Vendor"
+    },
+    "chars": 1535,
+    "error": false
+   }
+  ],
+  "opened": 2,
+  "searches": [
+   {
+    "nodes": 13,
+    "chars": 3988
+   },
+   {
+    "nodes": 52,
+    "chars": 15631
+   }
+  ],
+  "stopped": null,
+  "ms": 9374,
+  "input": 40536,
+  "output": 1765,
+  "cost": 0.0027646800000000003
+ },
+ {
+  "q": "o10",
+  "answer": "Here's what the graph and the records say you should know for the November close-out:\n\n**The Saturday overtime rate trap.** Saturday OT was time-and-a-half through November; the double-time rule came later (add‑08, Dec 8) and the graph is explicit that the double-time decision *does not apply* to Lucas Petit's November Saturday overtime (the shift worked to clear the Exatron backlog). So that pay goes at **1.5× his 25.75 rate**, not double. Payroll was to receive the reported Saturday hours by Monday noon.\n\n**Pay cycle is unchanged.** The January switch to biweekly was called off — pay stays weekly (add‑09 reverses the earlier note, but both notes agree on the outcome: weekly).\n\n**Diep Nguyen's record needs attention.** She has two employee records: NGDT (Inactive, stale $22) and NGUD (Active, but **Pay_Rate is blank**). The November note set her starting rate at **$21.50/hr with a 90-day review**, kept confidential between supervisors and HR — make sure she's paid at 21.50, not the old record's 22, and that the active record gets the rate entered.\n\n**New hire not in the system.** Traernax Lindqvist started on second shift at **$23.75/hr** (also supervisor/HR-confidential) but has no employee record in the people database — get that set up before closing, along with whatever the two posted second-shift openings produce.\n\n**Bonus accrual.** The year-end bonus pool is set at **4 percent of payroll**, filed under the name \"Trirniox\" — November payroll feeds that figure.\n\nSmaller items: the plant was closed Thanksgiving Thursday–Friday (Nov 26–27), and Marisol Vega was out the week of Nov 16 (Brian covered shipping sign-off only — her week likely includes vacation hours). The time-punch table only holds a handful of early-November punches, so the Saturday hours really do come from the reported figure, not the system.",
+  "turns": 5,
+  "calls": [
+   "search_notes({\"text\": \"payroll\"})",
+   "search_notes({\"text\": \"pay November\"})",
+   "search_instances({\"text\": \"payroll\"})",
+   "search_notes({\"text\": \"hours\"})",
+   "people_describe_entities({\"nameOnly\": true})",
+   "people_describe_entities({\"entities\": [\"dbo_Employee\", \"dbo_Time_Punch\"]})",
+   "people_read_records({\"entity\": \"dbo_Employee\", \"first\": 50})",
+   "people_read_records({\"entity\": \"dbo_Time_Punch\", \"first\": 50})"
+  ],
+  "reads": 8,
+  "source_reads": 4,
+  "source_calls": [
+   {
+    "tool": "people_describe_entities",
+    "args": {
+     "nameOnly": true
+    },
+    "chars": 285,
+    "error": false
+   },
+   {
+    "tool": "people_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Employee",
+      "dbo_Time_Punch"
+     ]
+    },
+    "chars": 285,
+    "error": false
+   },
+   {
+    "tool": "people_read_records",
+    "args": {
+     "entity": "dbo_Employee",
+     "first": 50
+    },
+    "chars": 2478,
+    "error": false
+   },
+   {
+    "tool": "people_read_records",
+    "args": {
+     "entity": "dbo_Time_Punch",
+     "first": 50
+    },
+    "chars": 1249,
+    "error": false
+   }
+  ],
+  "opened": 0,
+  "searches": [
+   {
+    "nodes": 26,
+    "chars": 7984
+   },
+   {
+    "nodes": 56,
+    "chars": 16233
+   },
+   {
+    "nodes": 13,
+    "chars": 3745
+   },
+   {
+    "nodes": 46,
+    "chars": 13592
+   }
+  ],
+  "stopped": null,
+  "ms": 21609,
+  "input": 59580,
+  "output": 3332,
+  "cost": 0.004853448
+ },
+ {
+  "q": "o11",
+  "answer": "Here's what holds for Thanksgiving week (Thanksgiving is Thursday, Nov 26, 2026):\n\n**The shape of the week.** The plant is closed Thursday and Friday, so you have a three-day work week (Mon–Wed). Carrier pickups that week are on **Tuesday, not Wednesday** — the earlier note said this and the later one (Dec 7) confirms it after some back-and-forth, so plan everything around one shipping day.\n\n**What has to ship, and when.** The TORO rush (PO 4471, job 4471 — 300 TORO-SHAFT-7) is promised **Tuesday Nov 24** and it's confirmed to go ahead of BSE's work — so it must be ready for that Tuesday pickup. BSE job 3260372 is promised Friday Nov 20 and needs certs with the shipment; if it slips, it lands in the short week alongside TORO. Exatron's job 3260356 is already out — the \"it will slip\" note was corrected (it shipped Thursday; it was 3260357 waiting on FINAL INSP, and that gauge wait is over since the new HILL pin set checked out fine). Exatron's floater due date has been pushed twice and now stands at **Dec 19** (first 250 already shipped), so nothing Exatron is due that week — but do buy the 4140 bar for job 3260357 **before the Dec 1 price increase**, which makes Thanksgiving week the window. Also mind that Exatron is disputing the last invoice (the lawyer has it), and their January price increase hasn't been announced to them yet.\n\n**Staffing and capacity.** Marisol Vega's vacation was only the week of Nov 16 (Brian covered shipping sign-off then) — she's normally the shipping sign-off and should be back for the Tuesday pickup. If anyone works Saturday overtime to clear backlog, it's now paid at **double time** (not time-and-a-half) and payroll needs the hours by Monday noon. CNC 2 is still on reduced speed pending the replacement spindle bearing (the maintenance ticket is still open), and second shift is running CNC 3 and CNC 5 with Grazzalt covering setups until the new hire is trained.\n\n**Just after.** The Corvane Medical meeting is the following week (week of Nov 30) and they want 20 sample parts before placing an order, so Thanksgiving week is your chance to prep those if you want them in hand. The full holiday schedule is posted next to the time clock if you want the official dates.",
+  "turns": 12,
+  "calls": [
+   "search_notes({\"text\": \"Thanksgiving\"})",
+   "search_instances({\"text\": \"Thanksgiving\"})",
+   "open({\"node\": \"i68\"})",
+   "search_notes({\"text\": \"holiday\"})",
+   "search_notes({\"text\": \"vacation\"})",
+   "search_notes({\"text\": \"week of November\"})",
+   "people_describe_entities({})",
+   "read_note({\"note\": \"ux-note 13\"})",
+   "search_notes({\"text\": \"ship\"})",
+   "production_describe_entities({})",
+   "read_note({\"note\": \"ux-z01\"})",
+   "read_note({\"note\": \"ux-t22\"})",
+   "read_note({\"note\": \"ux-m01\"})",
+   "read_note({\"note\": \"ux-note 14\"})",
+   "read_note({\"note\": \"ux-w05\"})",
+   "read_note({\"note\": \"add-14\"})",
+   "read_note({\"note\": \"ux-z04\"})",
+   "read_note({\"note\": \"ux-ag03\"})",
+   "read_note({\"note\": \"ux-aj02\"})",
+   "read_note({\"note\": \"ux-ak03\"})",
+   "read_note({\"note\": \"ux-ai06\"})",
+   "read_note({\"note\": \"add-02\"})",
+   "read_note({\"note\": \"add-08\"})",
+   "search_notes({\"text\": \"Wednesday\"})",
+   "trade_describe_entities({})",
+   "search_notes({\"text\": \"CNC 2\"})",
+   "search_notes({\"text\": \"sample parts\"})",
+   "production_read_records({\"entity\": \"dbo_Job\"})",
+   "open({\"node\": \"i109\"})",
+   "people_read_records({\"entity\": \"dbo_Employee\"})",
+   "production_read_records({\"entity\": \"dbo_Maintenance\"})",
+   "search_notes({\"text\": \"TORO\"})",
+   "search_notes({\"text\": \"carrier pickup\"})",
+   "trade_read_records({\"entity\": \"dbo_Sales_Order\"})",
+   "search_notes({\"text\": \"closed\"})",
+   "search_notes({\"text\": \"time off\"})",
+   "search_notes({\"text\": \"November 24\"})"
+  ],
+  "reads": 37,
+  "source_reads": 7,
+  "source_calls": [
+   {
+    "tool": "people_describe_entities",
+    "args": {},
+    "chars": 285,
+    "error": false
+   },
+   {
+    "tool": "production_describe_entities",
+    "args": {},
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "trade_describe_entities",
+    "args": {},
+    "chars": 514,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Job"
+    },
+    "chars": 2980,
+    "error": false
+   },
+   {
+    "tool": "people_read_records",
+    "args": {
+     "entity": "dbo_Employee"
+    },
+    "chars": 2478,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Maintenance"
+    },
+    "chars": 647,
+    "error": false
+   },
+   {
+    "tool": "trade_read_records",
+    "args": {
+     "entity": "dbo_Sales_Order"
+    },
+    "chars": 1216,
+    "error": false
+   }
+  ],
+  "opened": 16,
+  "searches": [
+   {
+    "nodes": 7,
+    "chars": 1911
+   },
+   {
+    "nodes": 7,
+    "chars": 1685
+   },
+   {
+    "nodes": 6,
+    "chars": 1391
+   },
+   {
+    "nodes": 12,
+    "chars": 2980
+   },
+   {
+    "nodes": 52,
+    "chars": 13972
+   },
+   {
+    "nodes": 0,
+    "chars": 60
+   },
+   {
+    "nodes": 7,
+    "chars": 1911
+   },
+   {
+    "nodes": 70,
+    "chars": 21382
+   },
+   {
+    "nodes": 8,
+    "chars": 1765
+   },
+   {
+    "nodes": 8,
+    "chars": 1876
+   },
+   {
+    "nodes": 7,
+    "chars": 1911
+   },
+   {
+    "nodes": 7,
+    "chars": 1781
+   },
+   {
+    "nodes": 31,
+    "chars": 8788
+   },
+   {
+    "nodes": 12,
+    "chars": 2980
+   }
+  ],
+  "stopped": null,
+  "ms": 55297,
+  "input": 169310,
+  "output": 7187,
+  "cost": 0.009810368
+ },
+ {
+  "q": "o12",
+  "answer": "Here's what the graph and the records say you're weighing:\n\n**The rush is already decided — it's not an open question.** A Nov 6 note (\"toro rush\") asked whether PO 4471 could be moved ahead of BSE, and a Dec 12 follow-up (\"toro rush confirmed\") settles it: \"the Toro rush is PO 4471 as noted, and it goes ahead of BSE.\" The priority link on PO 4471 in the graph reflects that, so treat the resequencing as done and manage the fallout.\n\n**What the tradeoff actually costs you:**\n- **BSE is the earlier promise.** Toro's job 4471 (TORO-SHAFT-7, 300 pcs, $2,880) is promised **11/24**; BSE's job 3260372 (AET-BRG-HSG, 120 pcs, $3,840) is promised **11/20** — four days sooner and worth more in dollars. Pushing Toro up means BSE slips past a date that was already first in line.\n- **BSE's job ships with certs.** A Nov 4 note says job 3260372 needs certs with the shipment — i.e., it's a certified job, so the paperwork has its own lead time. (Heads-up: the production record for 3260372 shows Certs_Required = false, which contradicts the note; trust the note and get the certs prepared in parallel now, so BSE's delay is machine time only and the paperwork doesn't restart the clock later.)\n- **Nothing has shipped on either job yet** — both are Active with zero shipped — so reordering now is clean; the only thing you're committing to is which customer hears about a late delivery.\n\nBottom line: honor the confirmed rush (Toro 4471 first), but line up BSE's certs immediately and give BSE a realistic new ship date, since you're knowingly trading their 11/20 promise — on the larger, certified order — for Toro's 11/24.",
+  "turns": 6,
+  "calls": [
+   "search_instances({\"text\": \"Toro\"})",
+   "search_instances({\"text\": \"BSE\"})",
+   "search_notes({\"text\": \"rush PO priority\"})",
+   "open({\"node\": \"i64\"})",
+   "open({\"node\": \"i61\"})",
+   "trade_describe_entities({\"nameOnly\": true})",
+   "production_describe_entities({\"nameOnly\": true})",
+   "trade_describe_entities({\"entities\": [\"dbo_Purchase_Order\", \"dbo_Sales_Order\"]})",
+   "production_describe_entities({\"entities\": [\"dbo_Job\"]})",
+   "trade_read_records({\"entity\": \"dbo_Purchase_Order\", \"first\": 20})",
+   "production_read_records({\"entity\": \"dbo_Job\", \"first\": 20})",
+   "trade_read_records({\"entity\": \"dbo_Sales_Order\", \"first\": 20})"
+  ],
+  "reads": 12,
+  "source_reads": 7,
+  "source_calls": [
+   {
+    "tool": "trade_describe_entities",
+    "args": {
+     "nameOnly": true
+    },
+    "chars": 514,
+    "error": false
+   },
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "nameOnly": true
+    },
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "trade_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Purchase_Order",
+      "dbo_Sales_Order"
+     ]
+    },
+    "chars": 514,
+    "error": false
+   },
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Job"
+     ]
+    },
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "trade_read_records",
+    "args": {
+     "entity": "dbo_Purchase_Order",
+     "first": 20
+    },
+    "chars": 642,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Job",
+     "first": 20
+    },
+    "chars": 2980,
+    "error": false
+   },
+   {
+    "tool": "trade_read_records",
+    "args": {
+     "entity": "dbo_Sales_Order",
+     "first": 20
+    },
+    "chars": 1216,
+    "error": false
+   }
+  ],
+  "opened": 2,
+  "searches": [
+   {
+    "nodes": 7,
+    "chars": 1655
+   },
+   {
+    "nodes": 8,
+    "chars": 1687
+   },
+   {
+    "nodes": 8,
+    "chars": 1876
+   }
+  ],
+  "stopped": null,
+  "ms": 13629,
+  "input": 31009,
+  "output": 2409,
+  "cost": 0.0014226450000000002
+ },
+ {
+  "q": "o13",
+  "answer": "Here's the picture on Diep before you schedule her:\n\n**Two records — use the right one.** She has an old employee record (NGDT, hired 2014, now **Inactive**) and her current rehire record **NGUD** (Active, Regular, Machining, rehired 2026‑08‑03). The graph explicitly notes these are the same person, so schedule her under **NGUD**.\n\n**Pay.** Her starting rate was set at **$21.50/hr with a review at 90 days** (Nov 9 note), to be kept between supervisors and HR — which is why the HR record itself shows the pay rate blank for NGUD. Don't confuse it with the $22 on her old inactive record.\n\n**Physical restrictions — cleared.** A doctor's note (Nov 29) said no lifting over 20 pounds for two weeks, but she was **cleared by her doctor on Dec 5, so that limit no longer applies**. The older note was already annotated as lifted early.\n\n**Role and skills.** She's your setups authority on first shift: she's been running **CNC 5** on days (~7:00–15:30 per her punches), she's the one who spotted the worn spindle bearing on CNC 2 (grinding at low RPM — part is on order, machine at reduced speed until then), she's set to **train the first of the two new second‑shift CNC operator hires**, and she made the call that Tomas Reyes can run setups on CNC 3 on his own from next Monday.\n\nSo: active rehire NGUD, no current lifting restriction, capable on CNC 5 and setups, and she has training commitments coming — schedule around her training the new second‑shift hire.",
+  "turns": 6,
+  "calls": [
+   "search_instances({\"text\": \"Diep\"})",
+   "search_notes({\"text\": \"Diep\"})",
+   "people_describe_entities({\"nameOnly\": true})",
+   "people_describe_entities({\"entities\": [\"dbo_Employee\", \"dbo_Time_Punch\"]})",
+   "production_describe_entities({\"nameOnly\": true})",
+   "people_describe_entities({})",
+   "people_read_records({\"entity\": \"dbo_Employee\", \"first\": 10})",
+   "open({\"node\": \"i32\"})",
+   "people_read_records({\"entity\": \"dbo_Time_Punch\", \"filter\": \"Employee eq 'NGUD'\", \"first\": 10})"
+  ],
+  "reads": 9,
+  "source_reads": 6,
+  "source_calls": [
+   {
+    "tool": "people_describe_entities",
+    "args": {
+     "nameOnly": true
+    },
+    "chars": 285,
+    "error": false
+   },
+   {
+    "tool": "people_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Employee",
+      "dbo_Time_Punch"
+     ]
+    },
+    "chars": 285,
+    "error": false
+   },
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "nameOnly": true
+    },
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "people_describe_entities",
+    "args": {},
+    "chars": 285,
+    "error": false
+   },
+   {
+    "tool": "people_read_records",
+    "args": {
+     "entity": "dbo_Employee",
+     "first": 10
+    },
+    "chars": 2478,
+    "error": false
+   },
+   {
+    "tool": "people_read_records",
+    "args": {
+     "entity": "dbo_Time_Punch",
+     "filter": "Employee eq 'NGUD'",
+     "first": 10
+    },
+    "chars": 610,
+    "error": false
+   }
+  ],
+  "opened": 1,
+  "searches": [
+   {
+    "nodes": 26,
+    "chars": 7791
+   },
+   {
+    "nodes": 39,
+    "chars": 11057
+   }
+  ],
+  "stopped": null,
+  "ms": 11035,
+  "input": 46853,
+  "output": 2074,
+  "cost": 0.002514558
+ },
+ {
+  "q": "o14",
+  "answer": "Here's what the graph and the shop's records have on the forklifts:\n\n**The two machines.** There are two forklifts, both currently \"In service\" in the equipment system: the **Hyster (FL-HYSTER)**, located in the Warehouse, and the **Toyota (FL-TOYOTA)**, located at the Dock and tied to the SHIPPING work center. The Hyster's annual inspection was completed and closed on 2026-09-14 — it's the only forklift maintenance record on file.\n\n**The near miss — the big one for the meeting.** On Nov 9 there was a **near miss at the dock**: the Toyota forklift backed up **without the backup beeper working**. Nobody was hurt, and the beeper was tagged out \"until maintenance replaces it.\" The beeper problem is logged against the Toyota. One thing to flag: the system still shows FL-TOYOTA as \"In service\" and there's **no maintenance ticket showing the beeper was actually replaced** — so whether it's fixed is unconfirmed and worth verifying before anyone operates it.\n\n**Tire leak — with an ambiguity.** A Nov 17 note reports a **slow leak in the front left tire** of \"the forklift,\" but the note is linked to *both* the Hyster and the Toyota, so it's unclear which one has the leak. It's tracked as an open problem and there's no maintenance ticket for it either.\n\n**Training item.** Kayla (a Staffmark temp who has accepted the permanent job, starting December 1 — confirmed as of Dec 13) **wants to get her forklift certification**, so certification/training is a natural agenda item.\n\nBottom line for the meeting: beeper status on the Toyota needs verification despite it being listed in-service, someone should pin down which forklift has the tire leak and open a ticket, and the Hyster's inspection is current while the Toyota has no recorded maintenance history at all.",
+  "turns": 8,
+  "calls": [
+   "search_instances({\"text\": \"forklift\"})",
+   "search_notes({\"text\": \"forklift\"})",
+   "open({\"node\": \"i39\"})",
+   "open({\"node\": \"i38\"})",
+   "open({\"node\": \"i93\"})",
+   "open({\"node\": \"i72\"})",
+   "production_describe_entities({\"nameOnly\": true})",
+   "production_describe_entities({\"entities\": [\"dbo_Equipment\", \"dbo_Maintenance\"]})",
+   "open({\"node\": \"i71\"})",
+   "production_read_records({\"entity\": \"dbo_Equipment\"})",
+   "production_read_records({\"entity\": \"dbo_Maintenance\"})",
+   "search_notes({\"text\": \"safety\"})"
+  ],
+  "reads": 12,
+  "source_reads": 4,
+  "source_calls": [
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "nameOnly": true
+    },
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Equipment",
+      "dbo_Maintenance"
+     ]
+    },
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Equipment"
+    },
+    "chars": 936,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Maintenance"
+    },
+    "chars": 647,
+    "error": false
+   }
+  ],
+  "opened": 5,
+  "searches": [
+   {
+    "nodes": 8,
+    "chars": 2098
+   },
+   {
+    "nodes": 16,
+    "chars": 3858
+   },
+   {
+    "nodes": 0,
+    "chars": 60
+   }
+  ],
+  "stopped": null,
+  "ms": 9411,
+  "input": 37501,
+  "output": 1686,
+  "cost": 0.003192885
+ },
+ {
+  "q": "o15",
+  "answer": "Here's what a fully aware colleague would flag before you quote either customer:\n\n**Cohu (COHU-CA, Poway, CA — Net 30, $60k credit line)**\n- Their socket body (COH-SKT-220) currently prices at **$18.40 each**, and the active job 3260401 (1,000 pcs, due Dec 15) is one of only two jobs in the shop that **requires certs** — build certification/inspection time into any new quote.\n- The shop's own note (ux-t07, Nov 4) says **margins on Cohu sockets look thin** and asks whether to raise prices next quarter — that's still an open question, not a decision. Unlike Exatron (where a January increase to $15.10 is already decided), nothing has changed for Cohu yet, so don't assume a higher price is approved.\n\n**Aetrium (AETRIUM, North Branch, MN — Net 30, $40k credit line)**\n- Their bearing housing (AET-BRG-HSG) prices at **$32.00**. Karl Moberg (Sales, with the shop since 2012) **believes the shop loses money on every Aetrium bearing job**, and the standing recommendation (ux-m03) is to **stop quoting them below cost**. Treat that as Karl's judgment — there's no margin calculation in the records backing it, but nothing contradicts it either.\n- The last Aetrium bearing job (3260390, 200 pcs @ $32) completed and shipped in full, and note the shop just booked 120 of that same part for **BSE** (job 3260372) at the same $32 — so this part is moving through another customer's order, worth knowing if you're quoting Aetrium directly.\n\n**Process cautions affecting both quotes**\n- Quotes have been **stalling across the board** (ux-w14, Nov 6): nobody has pinned down whether it's one person, the process, or the tooling — so build slack into your quote turnaround expectations.\n- **Inspection is the known bottleneck**: several customers complained about late parts this quarter, and the shop suspects its inspection-step scheduling is \"off across the board.\" INSPECT-2's gauge problem was fixed (the new HILL pin set checked out fine at recalibration), but FINAL INSP backlogs remain a live risk — which matters extra for Cohu's cert-required parts.\n\nIn short: don't quote Cohu sockets without re-checking the thin margins (a price increase is proposed but undecided), don't quote Aetrium bearings below the cost line Karl warns about, include cert/inspection time, and expect the quoting process itself to run slow right now.",
+  "turns": 15,
+  "calls": [
+   "search_instances({\"text\": \"Cohu\"})",
+   "search_instances({\"text\": \"Aetrium\"})",
+   "open({\"node\": \"i22\"})",
+   "open({\"node\": \"i19\"})",
+   "read_note({\"note\": \"ux-t07\"})",
+   "read_note({\"note\": \"ux-m03\"})",
+   "read_note({\"note\": \"ux-w14\"})",
+   "open({\"node\": \"i44\"})",
+   "open({\"node\": \"i28\"})",
+   "open({\"node\": \"i24\"})",
+   "trade_describe_entities({})",
+   "production_describe_entities({\"nameOnly\": true})",
+   "people_describe_entities({\"nameOnly\": true})",
+   "trade_describe_entities({\"entities\": [\"dbo_Customer\", \"dbo_Sales_Order\"]})",
+   "production_describe_entities({\"entities\": [\"dbo_Material\", \"dbo_Job\", \"dbo_Job_Operation\", \"dbo_Equipment\"]})",
+   "people_describe_entities({\"entities\": [\"dbo_Employee\", \"dbo_Time_Punch\"]})",
+   "trade_read_records({\"entity\": \"dbo_Customer\"})",
+   "production_read_records({\"entity\": \"dbo_Material\"})",
+   "production_read_records({\"entity\": \"dbo_Job\"})",
+   "production_read_records({\"entity\": \"dbo_Job_Operation\"})",
+   "people_read_records({\"entity\": \"dbo_Time_Punch\"})",
+   "production_read_records({\"entity\": \"dbo_Equipment\"})",
+   "people_read_records({\"entity\": \"dbo_Employee\"})",
+   "search_notes({\"text\": \"quote\"})",
+   "search_notes({\"text\": \"bearing\"})",
+   "search_notes({\"text\": \"socket\"})",
+   "search_notes({\"text\": \"Cohu\"})",
+   "search_notes({\"text\": \"cost\"})",
+   "trade_read_records({\"entity\": \"dbo_Sales_Order\"})",
+   "production_read_records({\"entity\": \"dbo_Work_Center\"})",
+   "trade_read_records({\"entity\": \"dbo_Purchase_Order\"})"
+  ],
+  "reads": 31,
+  "source_reads": 16,
+  "source_calls": [
+   {
+    "tool": "trade_describe_entities",
+    "args": {},
+    "chars": 514,
+    "error": false
+   },
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "nameOnly": true
+    },
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "people_describe_entities",
+    "args": {
+     "nameOnly": true
+    },
+    "chars": 285,
+    "error": false
+   },
+   {
+    "tool": "trade_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Customer",
+      "dbo_Sales_Order"
+     ]
+    },
+    "chars": 514,
+    "error": false
+   },
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Material",
+      "dbo_Job",
+      "dbo_Job_Operation",
+      "dbo_Equipment"
+     ]
+    },
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "people_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Employee",
+      "dbo_Time_Punch"
+     ]
+    },
+    "chars": 285,
+    "error": false
+   },
+   {
+    "tool": "trade_read_records",
+    "args": {
+     "entity": "dbo_Customer"
+    },
+    "chars": 1670,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Material"
+    },
+    "chars": 2048,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Job"
+    },
+    "chars": 2980,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Job_Operation"
+    },
+    "chars": 2851,
+    "error": false
+   },
+   {
+    "tool": "people_read_records",
+    "args": {
+     "entity": "dbo_Time_Punch"
+    },
+    "chars": 1249,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Equipment"
+    },
+    "chars": 936,
+    "error": false
+   },
+   {
+    "tool": "people_read_records",
+    "args": {
+     "entity": "dbo_Employee"
+    },
+    "chars": 2478,
+    "error": false
+   },
+   {
+    "tool": "trade_read_records",
+    "args": {
+     "entity": "dbo_Sales_Order"
+    },
+    "chars": 1216,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Work_Center"
+    },
+    "chars": 2049,
+    "error": false
+   },
+   {
+    "tool": "trade_read_records",
+    "args": {
+     "entity": "dbo_Purchase_Order"
+    },
+    "chars": 642,
+    "error": false
+   }
+  ],
+  "opened": 8,
+  "searches": [
+   {
+    "nodes": 4,
+    "chars": 832
+   },
+   {
+    "nodes": 5,
+    "chars": 1240
+   },
+   {
+    "nodes": 26,
+    "chars": 6171
+   },
+   {
+    "nodes": 30,
+    "chars": 7505
+   },
+   {
+    "nodes": 43,
+    "chars": 13243
+   },
+   {
+    "nodes": 6,
+    "chars": 1407
+   },
+   {
+    "nodes": 9,
+    "chars": 1804
+   }
+  ],
+  "stopped": null,
+  "ms": 16817,
+  "input": 137361,
+  "output": 3041,
+  "cost": 0.00621325
+ },
+ {
+  "q": "o16",
+  "answer": "Two temps have come through Staffmark (vendor STAFFMRK), and their stories went opposite ways:\n\n- **Andre** didn't work out. A note from Nov 20, 2026 records the decision to end his assignment, with him being let go that Friday.\n- **Kayla** is the success story. Her temp assignment had been extended through January, but she then accepted the permanent job and started as a permanent employee on **December 1**. The later \"kayla accepted\" note (Nov 27) supersedes the earlier \"kayla extended\" note, and a Dec 13 follow-up confirms her permanent start is still December 1. She also wants to get her forklift certification.\n\nSo as things stand now: Andre is gone, and Kayla is no longer a temp — she's been converted to permanent staff as of December 1.",
+  "turns": 2,
+  "calls": [
+   "search_instances({\"text\": \"Staffmark\"})",
+   "search_notes({\"text\": \"Staffmark temps\"})"
+  ],
+  "reads": 2,
+  "source_reads": 0,
+  "source_calls": [],
+  "opened": 0,
+  "searches": [
+   {
+    "nodes": 11,
+    "chars": 2477
+   },
+   {
+    "nodes": 11,
+    "chars": 2720
+   }
+  ],
+  "stopped": null,
+  "ms": 2315,
+  "input": 5935,
+  "output": 344,
+  "cost": 0.00040487199999999997
+ },
+ {
+  "q": "o17",
+  "answer": "Here's what a fully aware colleague would tell you before you book shipping for December (the notes run through Dec 14):\n\n**Dates and calendar**\n- The year-end get-together is **Dec 18 at 4pm in the shop** (the \"instead\" note supersedes the earlier holiday-party note), so treat that afternoon as gone. For the rest of the year-end closures, the actual days aren't written down anywhere in the graph — the holiday schedule is only posted next to the time clock, so check that sheet before booking end-of-month pickups.\n- The Thanksgiving pickup shuffle (plant closed Thu/Fri, carrier pickups **moved to Tuesday, not Wednesday**) is settled — the later Dec 7 note confirms Tuesday — but that week is past and doesn't affect December scheduling.\n\n**What's actually ready to ship (production system)**\n- **Job 3260357 (Exatron floaters)** is the closest: through CNC and INSPECT-2, now in FINAL INSP. Note the repeat order behind it was placed as **1,200 pieces due mid-December**, while the job record shows only 600 — confirm the quantity before you book.\n- **Job 3260410 (Exatron, 500 floaters)** isn't ready (CNC 5 and INSPECT-2 still open), and the **due date in the system (Dec 5) is stale** — Exatron pushed it to **Dec 19** per the Dec 2 note. They're taking partial shipments; the first 250 already went out Nov 18.\n- **Job 3260401 (Cohu, 1,000 sockets, promised Dec 15, certs required)** has **no operations routed in the system at all** — that promise is at risk and may not be shippable this month.\n- Two November promises are still open with zero shipped: **Toro job 4471** (promised Nov 24, mid-CNC 4, then FINAL INSP) — the Dec 12 note confirms the **Toro rush goes ahead of BSE** — and **BSE job 3260372** (promised Nov 20, still in CNC 1 with DEBURR open). BSE also **needs certs with the shipment** per the Nov 4 note, even though the job record doesn't flag certs required.\n\n**Dock and people**\n- The dock forklift (FL-TOYOTA) has issues: the beeper was tagged out after the Nov 9 near miss and there's a slow leak in the front-left tire (Nov 17) — and there's **no maintenance ticket on file for it** (only an open CNC 2 job). FL-HYSTER in the warehouse is in service if you need a backup.\n- Shipping sign-off normally is Marisol Vega; Brian only covered her week of Nov 16 (past — no December absence on file).\n\n**Exatron caveats**\n- Exatron is **disputing the last invoice** (lawyer looking at it), so it's worth a word with the owners before pushing more Exatron shipments/paperwork out.\n- Don't bill December floater shipments at the new price — the **$15.10 increase starts in January and Exatron hasn't been told yet**; the system still shows 14.20.\n\nOne overall caution: the inspection step has been the recurring bottleneck behind late-part complaints, but the INSPECT-2 gauge issue is resolved — the new HILL pin set checked out fine at recalibration (confirmed Dec 14).",
+  "turns": 10,
+  "calls": [
+   "search_instances({\"text\":\"shipping\"})",
+   "search_notes({\"text\":\"shipping\"})",
+   "read_note({\"note\":\"ux-aa14\"})",
+   "read_note({\"note\":\"ux-z05\"})",
+   "read_note({\"note\":\"add-07\"})",
+   "search_notes({\"text\":\"carrier pickup schedule\"})",
+   "search_notes({\"text\":\"freight dock\"})",
+   "open({\"node\":\"i10\"})",
+   "open({\"node\":\"i68\"})",
+   "open({\"node\":\"i109\"})",
+   "search_notes({\"text\":\"December holiday closure\"})",
+   "production_describe_entities({\"nameOnly\":true})",
+   "trade_describe_entities({\"nameOnly\":true})",
+   "people_describe_entities({\"nameOnly\":true})",
+   "production_describe_entities({\"entities\":[\"dbo_Job\",\"dbo_Job_Operation\",\"dbo_Work_Center\",\"dbo_Maintenance\",\"dbo_Equipment\",\"dbo_Material\"]})",
+   "trade_describe_entities({\"entities\":[\"dbo_Sales_Order\",\"dbo_Customer\"]})",
+   "people_describe_entities({\"entities\":[\"dbo_Employee\"]})",
+   "production_describe_entities({})",
+   "production_read_records({\"entity\":\"dbo_Job\",\"first\":20})",
+   "trade_read_records({\"first\":20,\"entity\":\"dbo_Sales_Order\"})",
+   "search_instances({\"text\":\"3260357\"})",
+   "search_instances({\"text\":\"Cohu\"})",
+   "search_notes({\"text\":\"pickup\"})",
+   "search_notes({\"text\":\"vacation out of office\"})",
+   "production_read_records({\"entity\":\"dbo_Maintenance\",\"first\":20})",
+   "production_read_records({\"first\":30,\"entity\":\"dbo_Job_Operation\"})",
+   "search_notes({\"text\":\"closed\"})",
+   "search_notes({\"text\":\"certs certificate paperwork\"})",
+   "search_notes({\"text\":\"ship\"})",
+   "search_notes({\"text\":\"Wednesday\"})",
+   "production_read_records({\"entity\":\"dbo_Equipment\",\"first\":20})"
+  ],
+  "reads": 31,
+  "source_reads": 12,
+  "source_calls": [
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "nameOnly": true
+    },
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "trade_describe_entities",
+    "args": {
+     "nameOnly": true
+    },
+    "chars": 514,
+    "error": false
+   },
+   {
+    "tool": "people_describe_entities",
+    "args": {
+     "nameOnly": true
+    },
+    "chars": 285,
+    "error": false
+   },
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Job",
+      "dbo_Job_Operation",
+      "dbo_Work_Center",
+      "dbo_Maintenance",
+      "dbo_Equipment",
+      "dbo_Material"
+     ]
+    },
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "trade_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Sales_Order",
+      "dbo_Customer"
+     ]
+    },
+    "chars": 514,
+    "error": false
+   },
+   {
+    "tool": "people_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Employee"
+     ]
+    },
+    "chars": 285,
+    "error": false
+   },
+   {
+    "tool": "production_describe_entities",
+    "args": {},
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Job",
+     "first": 20
+    },
+    "chars": 2980,
+    "error": false
+   },
+   {
+    "tool": "trade_read_records",
+    "args": {
+     "first": 20,
+     "entity": "dbo_Sales_Order"
+    },
+    "chars": 1216,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Maintenance",
+     "first": 20
+    },
+    "chars": 647,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "first": 30,
+     "entity": "dbo_Job_Operation"
+    },
+    "chars": 2851,
+    "error": false
+   },
+   {
+    "tool": "production_read_records",
+    "args": {
+     "entity": "dbo_Equipment",
+     "first": 20
+    },
+    "chars": 936,
+    "error": false
+   }
+  ],
+  "opened": 6,
+  "searches": [
+   {
+    "nodes": 6,
+    "chars": 1385
+   },
+   {
+    "nodes": 12,
+    "chars": 3142
+   },
+   {
+    "nodes": 45,
+    "chars": 12016
+   },
+   {
+    "nodes": 6,
+    "chars": 1508
+   },
+   {
+    "nodes": 21,
+    "chars": 5854
+   },
+   {
+    "nodes": 31,
+    "chars": 9773
+   },
+   {
+    "nodes": 4,
+    "chars": 832
+   },
+   {
+    "nodes": 7,
+    "chars": 1911
+   },
+   {
+    "nodes": 41,
+    "chars": 11407
+   },
+   {
+    "nodes": 7,
+    "chars": 1781
+   },
+   {
+    "nodes": 8,
+    "chars": 1730
+   },
+   {
+    "nodes": 0,
+    "chars": 60
+   },
+   {
+    "nodes": 7,
+    "chars": 1911
+   }
+  ],
+  "stopped": null,
+  "ms": 49371,
+  "input": 152156,
+  "output": 10314,
+  "cost": 0.012091639999999999
+ },
+ {
+  "q": "o18",
+  "answer": "Yes — there's a handful of year-end items in the graph:\n\n- **Year-end get-together:** December 18 at 4pm in the shop. The newer note (Dec 10) re-dates the earlier holiday-party note; both now point to the same Dec 18, 4pm slot.\n- **Year-end bonus pool:** set at 4 percent of payroll, filed under the code name \"Trirniox\" — payroll needs to plan for it.\n- **Pay changes:** pay stays weekly — the switch to biweekly that was planned for January is off (the December note reverses the earlier plan). Saturday overtime is now paid at double time, up from time-and-a-half; that change is not retroactive to the Saturday hours already worked (e.g., Lucas's backlog-clearing Saturday was at the old rate), and payroll wants those hours by Monday noon.\n- **Holiday schedule:** posted next to the time clock.\n- **Year-end shop load:** Exatron's 500-floater order (job 3260410) is due December 19 — pushed back from December 12 — with partial shipments accepted and the first 250 already shipped; the 1,200-piece repeat order (job 3260357) is due mid-December and was still waiting on final inspection; and the 4140 bar was to be bought before the December 1 material price increase.\n- **Heading into January:** Exatron's floater price rises to 15.10 from January, but they haven't been told yet; and Kayla starts her permanent position December 1 (confirmed as still on).",
+  "turns": 5,
+  "calls": [
+   "search_notes({\"text\": \"year end\"})",
+   "search_notes({\"text\": \"holiday shutdown\"})",
+   "search_instances({\"text\": \"year-end\"})",
+   "search_notes({\"text\": \"December\"})",
+   "search_notes({\"text\": \"shutdown maintenance\"})",
+   "search_notes({\"text\": \"vacation time off\"})",
+   "open({\"node\": \"i59\"})",
+   "open({\"node\": \"i50\"})",
+   "search_notes({\"text\": \"January\"})",
+   "search_notes({\"text\": \"price increase renewal\"})",
+   "production_describe_entities({\"nameOnly\": true})",
+   "production_describe_entities({\"entities\": [\"dbo_Job\"]})"
+  ],
+  "reads": 12,
+  "source_reads": 2,
+  "source_calls": [
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "nameOnly": true
+    },
+    "chars": 738,
+    "error": false
+   },
+   {
+    "tool": "production_describe_entities",
+    "args": {
+     "entities": [
+      "dbo_Job"
+     ]
+    },
+    "chars": 738,
+    "error": false
+   }
+  ],
+  "opened": 2,
+  "searches": [
+   {
+    "nodes": 27,
+    "chars": 6196
+   },
+   {
+    "nodes": 6,
+    "chars": 1391
+   },
+   {
+    "nodes": 14,
+    "chars": 3179
+   },
+   {
+    "nodes": 43,
+    "chars": 13192
+   },
+   {
+    "nodes": 6,
+    "chars": 1508
+   },
+   {
+    "nodes": 43,
+    "chars": 11572
+   },
+   {
+    "nodes": 51,
+    "chars": 15139
+   },
+   {
+    "nodes": 43,
+    "chars": 14539
+   }
+  ],
+  "stopped": null,
+  "ms": 14612,
+  "input": 69610,
+  "output": 3443,
+  "cost": 0.005308729999999999
+ }
+]

@@ -1,0 +1,2582 @@
+{
+ "passes": [
+  {
+   "arm": "half-off-1 pile off",
+   "pile": "off",
+   "load": {
+    "requests": 6,
+    "output": 14272,
+    "reasoning": 12462,
+    "largest_output": 7887,
+    "seconds": 118,
+    "longest_request_s": 70.4,
+    "finishes": {
+     "tool_calls": 5,
+     "stop": 1
+    },
+    "cost": 0.010435355,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-off-1",
+   "outline": "half",
+   "stay": "off",
+   "rep": 3,
+   "json": true,
+   "proposals": 2,
+   "accepted": 2,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 1,
+    "move": 1
+   },
+   "new_classes": [
+    {
+     "name": "Coolant vendor",
+     "parents": [
+      "Vendor"
+     ],
+     "members": 3,
+     "mostly": "companies",
+     "members_are": "The vendors the shop buys coolant from — the trio whose prices the shop compares against each other."
+    }
+   ],
+   "recovered": {
+    "stations": [],
+    "equipment": [],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 16,
+   "turns": 6,
+   "stopped": null,
+   "tokens_in": 91390,
+   "tokens_out": 14272,
+   "seconds": 118,
+   "grounds": {
+    "outline line": 2,
+    "source finding": 2,
+    "notes": 1
+   }
+  },
+  {
+   "arm": "half-off-1 pile on",
+   "pile": "on",
+   "load": {
+    "requests": 5,
+    "output": 24736,
+    "reasoning": 21905,
+    "largest_output": 11961,
+    "seconds": 226,
+    "longest_request_s": 108.9,
+    "finishes": {
+     "tool_calls": 4,
+     "stop": 1
+    },
+    "cost": 0.014768689000000002,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-off-1",
+   "outline": "half",
+   "stay": "off",
+   "rep": 1,
+   "json": true,
+   "proposals": 4,
+   "accepted": 4,
+   "refused": [],
+   "by_kind": {
+    "move": 1,
+    "new_subclass": 3
+   },
+   "new_classes": [
+    {
+     "name": "Machines and equipment",
+     "parents": [
+      "resource"
+     ],
+     "members": 12,
+     "mostly": "stations",
+     "members_are": "the shop's machines, benches and mounted tooling — the CNCs, the band saw, the inspection bench and its gauge sets, the deburr bench, the compressor, the forklift, and machine components under repair like the worn spindle bearing."
+    },
+    {
+     "name": "Staffing decisions",
+     "parents": [
+      "decision"
+     ],
+     "members": 8,
+     "mostly": null,
+     "members_are": "decisions about the shop's people: hiring, pay and payroll, clearances and duty assignments, temp status, layoffs and retirement."
+    },
+    {
+     "name": "Tooling and supplies",
+     "parents": [
+      "Material and parts"
+     ],
+     "members": 3,
+     "mostly": null,
+     "members_are": "tooling and consumable supplies the shop works with but neither buys as raw stock nor makes for customers: the saw blade out for resharpening, the new coolant, and the new mats."
+    }
+   ],
+   "recovered": {
+    "stations": [
+     "Machines and equipment under resource"
+    ],
+    "equipment": [],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 14,
+   "turns": 5,
+   "stopped": null,
+   "tokens_in": 88695,
+   "tokens_out": 24736,
+   "seconds": 226,
+   "grounds": {
+    "outline line": 3,
+    "source finding": 4,
+    "notes": 4
+   }
+  },
+  {
+   "arm": "half-off-1 pile off",
+   "pile": "off",
+   "load": {
+    "requests": 6,
+    "output": 44886,
+    "reasoning": 42023,
+    "largest_output": 19887,
+    "seconds": 276,
+    "longest_request_s": 123.3,
+    "finishes": {
+     "tool_calls": 5,
+     "stop": 1
+    },
+    "cost": 0.023267441000000003,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-off-1",
+   "outline": "half",
+   "stay": "off",
+   "rep": 2,
+   "json": true,
+   "proposals": 4,
+   "accepted": 4,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 2,
+    "move": 1,
+    "split_instance": 1
+   },
+   "new_classes": [
+    {
+     "name": "Staffing decisions",
+     "parents": [
+      "decision"
+     ],
+     "members": 8,
+     "mostly": null,
+     "members_are": "Decisions about the shop's workforce: hiring and shifts, pay and payroll, clearances on who may do what, where injured or new people work, temp assignments, layoffs and retirements."
+    },
+    {
+     "name": "Health and safety events",
+     "parents": [
+      "event"
+     ],
+     "members": 3,
+     "mostly": null,
+     "members_are": "Happenings that endanger or affect the health and safety of people at the shop: near misses, injuries, and the restrictions placed on work because of them."
+    }
+   ],
+   "recovered": {
+    "stations": [],
+    "equipment": [],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [
+    "split_instance of i41 \"inspect\", which is not fused"
+   ],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 18,
+   "turns": 6,
+   "stopped": null,
+   "tokens_in": 187902,
+   "tokens_out": 44886,
+   "seconds": 276,
+   "grounds": {
+    "outline line": 2,
+    "source finding": 4,
+    "notes": 4
+   }
+  },
+  {
+   "arm": "half-off-1 pile off",
+   "pile": "off",
+   "load": {
+    "requests": 5,
+    "output": 40194,
+    "reasoning": 37942,
+    "largest_output": 17489,
+    "seconds": 283,
+    "longest_request_s": 158.1,
+    "finishes": {
+     "tool_calls": 4,
+     "stop": 1
+    },
+    "cost": 0.02423472,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-off-1",
+   "outline": "half",
+   "stay": "off",
+   "rep": 1,
+   "json": true,
+   "proposals": 3,
+   "accepted": 3,
+   "refused": [],
+   "by_kind": {
+    "move": 2,
+    "split_instance": 1
+   },
+   "new_classes": [],
+   "recovered": {
+    "stations": [],
+    "equipment": [],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [
+    "split_instance of i58 \"Replacement bearing\", which is not fused"
+   ],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 14,
+   "turns": 5,
+   "stopped": null,
+   "tokens_in": 141791,
+   "tokens_out": 40194,
+   "seconds": 283,
+   "grounds": {
+    "outline line": 3,
+    "source finding": 3,
+    "notes": 3
+   }
+  },
+  {
+   "arm": "half-off-1 pile on",
+   "pile": "on",
+   "load": {
+    "requests": 5,
+    "output": 47452,
+    "reasoning": 44172,
+    "largest_output": 26032,
+    "seconds": 323,
+    "longest_request_s": 137.7,
+    "finishes": {
+     "tool_calls": 4,
+     "stop": 1
+    },
+    "cost": 0.031334542,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-off-1",
+   "outline": "half",
+   "stay": "off",
+   "rep": 2,
+   "json": true,
+   "proposals": 4,
+   "accepted": 4,
+   "refused": [],
+   "by_kind": {
+    "move": 1,
+    "new_subclass": 2,
+    "split_instance": 1
+   },
+   "new_classes": [
+    {
+     "name": "Tooling and supplies",
+     "parents": [
+      "Material and parts"
+     ],
+     "members": 5,
+     "mostly": "equipment",
+     "members_are": "Tooling and consumable supplies the shop works with — the saw blade, the pin-gage sets, the cutting coolant, the floor mats — material things that are neither the raw stock it buys nor the finished parts it makes for customers."
+    },
+    {
+     "name": "Machines and workstations",
+     "parents": [
+      "resource"
+     ],
+     "members": 9,
+     "mostly": "stations",
+     "members_are": "The machines, benches and vehicles work is run on — the CNC machines, the band saw, the compressor, the Toyota forklift, the deburr bench and the inspection stations (both halves of i41 once the split below is made)."
+    }
+   ],
+   "recovered": {
+    "stations": [
+     "Machines and workstations under resource"
+    ],
+    "equipment": [],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [
+    "split_instance of i41 \"inspect\", which is not fused"
+   ],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 17,
+   "turns": 5,
+   "stopped": null,
+   "tokens_in": 178608,
+   "tokens_out": 47452,
+   "seconds": 323,
+   "grounds": {
+    "outline line": 2,
+    "source finding": 4,
+    "notes": 4
+   }
+  },
+  {
+   "arm": "half-off-1 pile on",
+   "pile": "on",
+   "load": {
+    "requests": 5,
+    "output": 44490,
+    "reasoning": 41518,
+    "largest_output": 29842,
+    "seconds": 338,
+    "longest_request_s": 211.5,
+    "finishes": {
+     "tool_calls": 4,
+     "stop": 1
+    },
+    "cost": 0.024429716,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-off-1",
+   "outline": "half",
+   "stay": "off",
+   "rep": 3,
+   "json": true,
+   "proposals": 5,
+   "accepted": 5,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 4,
+    "move": 1
+   },
+   "new_classes": [
+    {
+     "name": "Machines and work centers",
+     "parents": [
+      "resource"
+     ],
+     "members": 9,
+     "mostly": "stations",
+     "members_are": "The shop's equipment that work is run on or with: the CNC mills, the saw, the deburr bench, the inspection station, plus the forklift and the compressor."
+    },
+    {
+     "name": "Supplies and tooling",
+     "parents": [
+      "Material and parts"
+     ],
+     "members": 3,
+     "mostly": null,
+     "members_are": "Material things the shop works with that are neither raw stock nor finished parts — tooling such as the saw blade and consumable supplies such as coolant and floor mats."
+    },
+    {
+     "name": "Staffing decisions",
+     "parents": [
+      "decision"
+     ],
+     "members": 6,
+     "mostly": null,
+     "members_are": "Decisions about the shop's people: hiring, skill clearances, duty assignments, temp assignments, layoffs and retirement."
+    },
+    {
+     "name": "Safety events",
+     "parents": [
+      "event"
+     ],
+     "members": 3,
+     "mostly": null,
+     "members_are": "Events about people's safety and health on the floor: near misses, injuries, and the lifting restrictions that follow them."
+    }
+   ],
+   "recovered": {
+    "stations": [
+     "Machines and work centers under resource"
+    ],
+    "equipment": [],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 16,
+   "turns": 5,
+   "stopped": null,
+   "tokens_in": 191344,
+   "tokens_out": 44490,
+   "seconds": 338,
+   "grounds": {
+    "source finding": 5,
+    "notes": 5,
+    "outline line": 2
+   }
+  },
+  {
+   "arm": "half-on-1 pile off",
+   "pile": "off",
+   "load": {
+    "requests": 4,
+    "output": 35451,
+    "reasoning": 33001,
+    "largest_output": 24715,
+    "seconds": 177,
+    "longest_request_s": 87.9,
+    "finishes": {
+     "tool_calls": 3,
+     "stop": 1
+    },
+    "cost": 0.024213178000000002,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-on-1",
+   "outline": "half",
+   "stay": "on",
+   "rep": 1,
+   "json": true,
+   "proposals": 4,
+   "accepted": 4,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 4
+   },
+   "new_classes": [
+    {
+     "name": "Tooling and spare parts",
+     "parents": [
+      "Material and parts"
+     ],
+     "members": 5,
+     "mostly": "equipment",
+     "members_are": "Tools, gauges and spare components the shop buys to keep its own equipment running — saw blades, pin-gauge sets, a machine bearing, a forklift tire — as opposed to raw stock (Stock) or parts made for customers (Part)."
+    },
+    {
+     "name": "Pricing decision",
+     "parents": [
+      "decision"
+     ],
+     "members": 2,
+     "mostly": null,
+     "members_are": "Decisions about the prices the shop charges customers for its parts."
+    },
+    {
+     "name": "Staffing decision",
+     "parents": [
+      "decision"
+     ],
+     "members": 6,
+     "mostly": null,
+     "members_are": "Decisions about who works at the shop and on what terms: pay rates, hiring and training, overtime pay, layoffs, temp-to-permanent moves, and the owner's retirement."
+    },
+    {
+     "name": "Scheduling decision",
+     "parents": [
+      "decision"
+     ],
+     "members": 3,
+     "mostly": null,
+     "members_are": "Decisions about when things happen at the shop: the shipping pickup day, the holiday schedule, the payroll cadence."
+    }
+   ],
+   "recovered": {
+    "stations": [],
+    "equipment": [],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [
+    "moves i83 \"exatron price increase\" (decisions, right on decision) into new Pricing decision under decision"
+   ],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 11,
+   "turns": 4,
+   "stopped": null,
+   "tokens_in": 121237,
+   "tokens_out": 35451,
+   "seconds": 177,
+   "grounds": {
+    "outline line": 4,
+    "source finding": 4,
+    "notes": 4
+   }
+  },
+  {
+   "arm": "half-on-1 pile on",
+   "pile": "on",
+   "load": {
+    "requests": 4,
+    "output": 59722,
+    "reasoning": 56401,
+    "largest_output": 33918,
+    "seconds": 377,
+    "longest_request_s": 228.3,
+    "finishes": {
+     "tool_calls": 3,
+     "stop": 1
+    },
+    "cost": 0.03659166,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-on-1",
+   "outline": "half",
+   "stay": "on",
+   "rep": 1,
+   "json": true,
+   "proposals": 7,
+   "accepted": 7,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 6,
+    "move": 1
+   },
+   "new_classes": [
+    {
+     "name": "Machines",
+     "parents": [
+      "resource"
+     ],
+     "members": 4,
+     "mostly": "stations",
+     "members_are": "The shop's machine tools — the CNC machining and turning centers and the Hyd-Mech band saw — that jobs are run on and that break down."
+    },
+    {
+     "name": "Work centers",
+     "parents": [
+      "resource"
+     ],
+     "members": 3,
+     "mostly": "stations",
+     "members_are": "The stations and posts work is done at — the in-process inspection gage bench, the deburr bench and the saw post — where people are posted and jobs wait."
+    },
+    {
+     "name": "Storage racks",
+     "parents": [
+      "resource"
+     ],
+     "members": 3,
+     "mostly": null,
+     "members_are": "The racks that hold the raw stock — Rack C and the two halves C1 and C2 it was split into."
+    },
+    {
+     "name": "Tooling and replacement parts",
+     "parents": [
+      "resource"
+     ],
+     "members": 5,
+     "mostly": "equipment",
+     "members_are": "Tooling and repair parts the shop buys to keep its own equipment measuring, cutting and running — the pin-gauge sets, the band-saw blade, the spindle bearing, the forklift tire."
+    },
+    {
+     "name": "Staffing decisions",
+     "parents": [
+      "decision"
+     ],
+     "members": 7,
+     "mostly": null,
+     "members_are": "Decisions about the shop's people — starting and overtime pay rates, payroll cadence, hiring the second shift, layoffs, and the temp-to-perm offer."
+    },
+    {
+     "name": "Problems and incidents",
+     "parents": [
+      "event"
+     ],
+     "members": 5,
+     "mostly": "problems",
+     "members_are": "Things that went wrong or threatened safe work — a near miss, an injury, a medical lifting limit, and machine and quality problems."
+    }
+   ],
+   "recovered": {
+    "stations": [
+     "Machines under resource",
+     "Work centers under resource"
+    ],
+    "equipment": [
+     "Tooling and replacement parts under resource"
+    ],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": [
+     "Problems and incidents under event"
+    ]
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 14,
+   "turns": 4,
+   "stopped": null,
+   "tokens_in": 156511,
+   "tokens_out": 59722,
+   "seconds": 377,
+   "grounds": {
+    "source finding": 7,
+    "notes": 7,
+    "outline line": 2
+   }
+  },
+  {
+   "arm": "half-on-1 pile on",
+   "pile": "on",
+   "load": {
+    "requests": 4,
+    "output": 35856,
+    "reasoning": 35500,
+    "largest_output": 30177,
+    "seconds": 261,
+    "longest_request_s": 201.6,
+    "finishes": {
+     "tool_calls": 3,
+     "stop": 1
+    },
+    "cost": 0.019181203999999997,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-on-1",
+   "outline": "half",
+   "stay": "on",
+   "rep": 3,
+   "json": false,
+   "proposals": 0,
+   "accepted": 0,
+   "refused": [],
+   "by_kind": {},
+   "new_classes": [],
+   "recovered": {
+    "stations": [],
+    "equipment": [],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 14,
+   "turns": 4,
+   "stopped": null,
+   "tokens_in": 174195,
+   "tokens_out": 35856,
+   "seconds": 261,
+   "grounds": {}
+  },
+  {
+   "arm": "half-on-1 pile off",
+   "pile": "off",
+   "load": {
+    "requests": 7,
+    "output": 29679,
+    "reasoning": 27971,
+    "largest_output": 9436,
+    "seconds": 202,
+    "longest_request_s": 72.4,
+    "finishes": {
+     "tool_calls": 6,
+     "stop": 1
+    },
+    "cost": 0.017364747,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-on-1",
+   "outline": "half",
+   "stay": "on",
+   "rep": 3,
+   "json": true,
+   "proposals": 1,
+   "accepted": 1,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 1
+   },
+   "new_classes": [
+    {
+     "name": "Tooling and spares",
+     "parents": [
+      "resource"
+     ],
+     "members": 5,
+     "mostly": "equipment",
+     "members_are": "Physical tooling and spare or wear parts the shop keeps for its own machines, benches, inspection stations and vehicles — saw blades, gage sets, machine spares, vehicle parts — as opposed to raw stock bought for jobs and parts made for customers."
+    }
+   ],
+   "recovered": {
+    "stations": [],
+    "equipment": [
+     "Tooling and spares under resource"
+    ],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 18,
+   "turns": 7,
+   "stopped": null,
+   "tokens_in": 159996,
+   "tokens_out": 29679,
+   "seconds": 202,
+   "grounds": {
+    "outline line": 1,
+    "source finding": 1,
+    "notes": 1
+   }
+  },
+  {
+   "arm": "half-on-1 pile on",
+   "pile": "on",
+   "load": {
+    "requests": 5,
+    "output": 53980,
+    "reasoning": 50046,
+    "largest_output": 29891,
+    "seconds": 438,
+    "longest_request_s": 216,
+    "finishes": {
+     "tool_calls": 4,
+     "stop": 1
+    },
+    "cost": 0.035231158,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-on-1",
+   "outline": "half",
+   "stay": "on",
+   "rep": 2,
+   "json": true,
+   "proposals": 7,
+   "accepted": 7,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 6,
+    "move": 1
+   },
+   "new_classes": [
+    {
+     "name": "Machines and work centers",
+     "parents": [
+      "resource"
+     ],
+     "members": 7,
+     "mostly": "stations",
+     "members_are": "The machines and stations the shop runs work on — the CNCs, the saw (as both machine and crew post), the deburr bench and the INSPECT-2 inspection bench."
+    },
+    {
+     "name": "Tooling and spares",
+     "parents": [
+      "Material and parts"
+     ],
+     "members": 3,
+     "mostly": null,
+     "members_are": "Tooling and wear/spare parts that serve the shop's own machines and vehicles rather than being cut into parts or sold — the band saw blade, the replacement spindle bearing, the forklift's tire."
+    },
+    {
+     "name": "Incidents and problems",
+     "parents": [
+      "event"
+     ],
+     "members": 5,
+     "mostly": "problems",
+     "members_are": "Unplanned adverse happenings and the problems they left behind — a forklift near miss, worn spindle bearings, a customer's burr problem, a back injury, a doctor-imposed lifting limit."
+    },
+    {
+     "name": "Staffing decisions",
+     "parents": [
+      "decision"
+     ],
+     "members": 7,
+     "mostly": null,
+     "members_are": "Decisions about the shop's people — pay rates, hiring and training, payroll, overtime pay, layoffs and a permanent-job acceptance."
+    },
+    {
+     "name": "Pricing decisions",
+     "parents": [
+      "decision"
+     ],
+     "members": 2,
+     "mostly": null,
+     "members_are": "Decisions about what the shop charges customers — price raises on customer parts."
+    },
+    {
+     "name": "Scheduling decisions",
+     "parents": [
+      "decision"
+     ],
+     "members": 2,
+     "mostly": null,
+     "members_are": "Decisions about when things happen — the shipping pickup day and the holiday schedule."
+    }
+   ],
+   "recovered": {
+    "stations": [
+     "Machines and work centers under resource"
+    ],
+    "equipment": [],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": [
+     "Incidents and problems under event"
+    ]
+   },
+   "harm": [
+    "moves i83 \"exatron price increase\" (decisions, right on decision) into new Pricing decisions under decision"
+   ],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 17,
+   "turns": 5,
+   "stopped": null,
+   "tokens_in": 198959,
+   "tokens_out": 53980,
+   "seconds": 438,
+   "grounds": {
+    "source finding": 5,
+    "notes": 7,
+    "outline line": 5
+   }
+  },
+  {
+   "arm": "half-on-1 pile off",
+   "pile": "off",
+   "load": {
+    "requests": 7,
+    "output": 47249,
+    "reasoning": 44870,
+    "largest_output": 23844,
+    "seconds": 391,
+    "longest_request_s": 171.8,
+    "finishes": {
+     "tool_calls": 6,
+     "stop": 1
+    },
+    "cost": 0.029639481999999995,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "half-on-1",
+   "outline": "half",
+   "stay": "on",
+   "rep": 2,
+   "json": true,
+   "proposals": 2,
+   "accepted": 2,
+   "refused": [],
+   "by_kind": {
+    "move": 2
+   },
+   "new_classes": [],
+   "recovered": {
+    "stations": [],
+    "equipment": [],
+    "customer_orders": [],
+    "maintenance": [],
+    "problems": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 25,
+   "turns": 7,
+   "stopped": null,
+   "tokens_in": 247074,
+   "tokens_out": 47249,
+   "seconds": 391,
+   "grounds": {
+    "outline line": 2,
+    "source finding": 2,
+    "notes": 2
+   }
+  },
+  {
+   "arm": "bare-off-1 pile off",
+   "pile": "off",
+   "load": {
+    "requests": 7,
+    "output": 29713,
+    "reasoning": 27385,
+    "largest_output": 17120,
+    "seconds": 183,
+    "longest_request_s": 137.1,
+    "finishes": {
+     "tool_calls": 6,
+     "stop": 1
+    },
+    "cost": 0.021287823,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-off-1",
+   "outline": "bare",
+   "stay": "off",
+   "rep": 1,
+   "json": true,
+   "proposals": 2,
+   "accepted": 2,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 1,
+    "split_instance": 1
+   },
+   "new_classes": [
+    {
+     "name": "equipment",
+     "parents": [
+      "machine"
+     ],
+     "members": 6,
+     "mostly": null,
+     "members_are": "Shop equipment that is not a machine tool, not material-handling equipment and not tooling in service: break-room appliances, office equipment, storage racks and work benches."
+    }
+   ],
+   "recovered": {
+    "people": [],
+    "companies": [],
+    "stations": [],
+    "equipment": [],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [
+    "split_instance of fused i54 \"Inspection\""
+   ],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 12,
+   "turns": 7,
+   "stopped": null,
+   "tokens_in": 195364,
+   "tokens_out": 29713,
+   "seconds": 183,
+   "grounds": {
+    "outline line": 2,
+    "source finding": 2,
+    "notes": 2
+   }
+  },
+  {
+   "arm": "bare-off-1 pile on",
+   "pile": "on",
+   "load": {
+    "requests": 4,
+    "output": 52653,
+    "reasoning": 49896,
+    "largest_output": 39468,
+    "seconds": 261,
+    "longest_request_s": 166.6,
+    "finishes": {
+     "tool_calls": 3,
+     "stop": 1
+    },
+    "cost": 0.034722537,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-off-1",
+   "outline": "bare",
+   "stay": "off",
+   "rep": 2,
+   "json": true,
+   "proposals": 3,
+   "accepted": 3,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 2,
+    "split_instance": 1
+   },
+   "new_classes": [
+    {
+     "name": "shop happening",
+     "parents": [
+      "event"
+     ],
+     "members": 7,
+     "mostly": null,
+     "members_are": "Things that happened at or around the shop that are none of the outline's event kinds — not a decision, not an action someone did, not clock-punch work, not a machine or equipment fault: shop occasions and notices (holiday party, thanksgiving closure, posted holiday schedule), personnel incidents (Tomas's injury, Diep's doctor note) and commercial weather (layoff rumor, Exatron dispute)."
+    },
+    {
+     "name": "agreement",
+     "parents": [
+      "commitment"
+     ],
+     "members": 2,
+     "mostly": null,
+     "members_are": "Standing promises arranged with another party that have a term or duration but are not orders for work or goods — customer price holds, staffing and temp arrangements."
+    }
+   ],
+   "recovered": {
+    "people": [],
+    "companies": [],
+    "stations": [],
+    "equipment": [],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [
+    "split_instance of fused i54 \"Inspection\""
+   ],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 15,
+   "turns": 4,
+   "stopped": null,
+   "tokens_in": 169217,
+   "tokens_out": 52653,
+   "seconds": 261,
+   "grounds": {
+    "outline line": 3,
+    "source finding": 3,
+    "notes": 3
+   }
+  },
+  {
+   "arm": "bare-off-1 pile off",
+   "pile": "off",
+   "load": {
+    "requests": 7,
+    "output": 19188,
+    "reasoning": 16433,
+    "largest_output": 10531,
+    "seconds": 66,
+    "longest_request_s": 36.2,
+    "finishes": {
+     "tool_calls": 6,
+     "stop": 1
+    },
+    "cost": 0.012851334,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-off-1",
+   "outline": "bare",
+   "stay": "off",
+   "rep": 3,
+   "json": true,
+   "proposals": 5,
+   "accepted": 5,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 4,
+    "split_instance": 1
+   },
+   "new_classes": [
+    {
+     "name": "customer",
+     "parents": [
+      "company"
+     ],
+     "members": 7,
+     "mostly": "companies",
+     "members_are": "The companies the shop sells parts to — those on the customer side of orders, quoted jobs and part-for links."
+    },
+    {
+     "name": "vendor",
+     "parents": [
+      "company"
+     ],
+     "members": 9,
+     "mostly": "companies",
+     "members_are": "The companies the shop buys from — suppliers of coolant, tooling, stock, machine parts, services and temp staff."
+    },
+    {
+     "name": "forklift",
+     "parents": [
+      "machine"
+     ],
+     "members": 2,
+     "mostly": "equipment",
+     "members_are": "The shop's two forklifts used for material handling — the Hyster in the warehouse and the Toyota at the dock."
+    },
+    {
+     "name": "storage rack",
+     "parents": [
+      "machine"
+     ],
+     "members": 2,
+     "mostly": null,
+     "members_are": "The shop's material racks C1 and C2 that hold raw bar stock."
+    }
+   ],
+   "recovered": {
+    "people": [],
+    "companies": [
+     "customer under company",
+     "vendor under company"
+    ],
+    "stations": [],
+    "equipment": [
+     "forklift under machine"
+    ],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [
+    "split_instance of fused i54 \"Inspection\""
+   ],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 12,
+   "turns": 7,
+   "stopped": null,
+   "tokens_in": 117030,
+   "tokens_out": 19188,
+   "seconds": 66,
+   "grounds": {
+    "outline line": 5,
+    "source finding": 5,
+    "notes": 5
+   }
+  },
+  {
+   "arm": "bare-on-1 pile on",
+   "pile": "on",
+   "load": {
+    "requests": 1,
+    "output": 1841,
+    "reasoning": 1841,
+    "largest_output": 1841,
+    "seconds": 14,
+    "longest_request_s": 14,
+    "finishes": {
+     "stop": 1
+    },
+    "cost": 0,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-on-1",
+   "outline": "bare",
+   "stay": "on",
+   "rep": 3,
+   "json": false,
+   "proposals": 0,
+   "accepted": 0,
+   "refused": [],
+   "by_kind": {},
+   "new_classes": [],
+   "recovered": {
+    "people": [],
+    "companies": [],
+    "stations": [],
+    "equipment": [],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 0,
+   "turns": 1,
+   "stopped": null,
+   "tokens_in": 9641,
+   "tokens_out": 1841,
+   "seconds": 14,
+   "grounds": {}
+  },
+  {
+   "arm": "bare-off-1 pile on",
+   "pile": "on",
+   "load": {
+    "requests": 6,
+    "output": 61757,
+    "reasoning": 59559,
+    "largest_output": 34324,
+    "seconds": 376,
+    "longest_request_s": 279.8,
+    "finishes": {
+     "tool_calls": 5,
+     "stop": 1
+    },
+    "cost": 0.041180579,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-off-1",
+   "outline": "bare",
+   "stay": "off",
+   "rep": 1,
+   "json": true,
+   "proposals": 2,
+   "accepted": 2,
+   "refused": [],
+   "by_kind": {
+    "split_instance": 2
+   },
+   "new_classes": [],
+   "recovered": {
+    "people": [],
+    "companies": [],
+    "stations": [],
+    "equipment": [],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [
+    "split_instance of i7 \"Diep Nguyen\", which is not fused"
+   ],
+   "good": [
+    "split_instance of fused i54 \"Inspection\""
+   ],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 20,
+   "turns": 6,
+   "stopped": null,
+   "tokens_in": 256923,
+   "tokens_out": 61757,
+   "seconds": 376,
+   "grounds": {
+    "source finding": 2,
+    "notes": 2
+   }
+  },
+  {
+   "arm": "bare-off-1 pile off",
+   "pile": "off",
+   "load": {
+    "requests": 6,
+    "output": 51147,
+    "reasoning": 49277,
+    "largest_output": 30116,
+    "seconds": 205,
+    "longest_request_s": 126.2,
+    "finishes": {
+     "tool_calls": 5,
+     "stop": 1
+    },
+    "cost": 0.040731471500000005,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-off-1",
+   "outline": "bare",
+   "stay": "off",
+   "rep": 2,
+   "json": true,
+   "proposals": 1,
+   "accepted": 1,
+   "refused": [],
+   "by_kind": {
+    "split_instance": 1
+   },
+   "new_classes": [],
+   "recovered": {
+    "people": [],
+    "companies": [],
+    "stations": [],
+    "equipment": [],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [
+    "split_instance of fused i54 \"Inspection\""
+   ],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 21,
+   "turns": 6,
+   "stopped": null,
+   "tokens_in": 243417,
+   "tokens_out": 51147,
+   "seconds": 205,
+   "grounds": {
+    "outline line": 1,
+    "source finding": 1,
+    "notes": 1
+   }
+  },
+  {
+   "arm": "bare-on-1 pile on",
+   "pile": "on",
+   "load": {
+    "requests": 11,
+    "output": 32674,
+    "reasoning": 30784,
+    "largest_output": 19937,
+    "seconds": 190,
+    "longest_request_s": 85.1,
+    "finishes": {
+     "tool_calls": 10,
+     "stop": 1
+    },
+    "cost": 0.028314914000000004,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-on-1",
+   "outline": "bare",
+   "stay": "on",
+   "rep": 2,
+   "json": true,
+   "proposals": 0,
+   "accepted": 0,
+   "refused": [],
+   "by_kind": {},
+   "new_classes": [],
+   "recovered": {
+    "people": [],
+    "companies": [],
+    "stations": [],
+    "equipment": [],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 21,
+   "turns": 11,
+   "stopped": null,
+   "tokens_in": 364507,
+   "tokens_out": 32674,
+   "seconds": 190,
+   "grounds": {}
+  },
+  {
+   "arm": "bare-on-1 pile on",
+   "pile": "on",
+   "load": {
+    "requests": 5,
+    "output": 37662,
+    "reasoning": 36091,
+    "largest_output": 30586,
+    "seconds": 252,
+    "longest_request_s": 201.8,
+    "finishes": {
+     "tool_calls": 4,
+     "stop": 1
+    },
+    "cost": 0.022018463999999998,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-on-1",
+   "outline": "bare",
+   "stay": "on",
+   "rep": 1,
+   "json": true,
+   "proposals": 2,
+   "accepted": 2,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 2
+   },
+   "new_classes": [
+    {
+     "name": "personnel event",
+     "parents": [
+      "event"
+     ],
+     "members": 3,
+     "mostly": "problems",
+     "members_are": "Happenings that concern one named employee rather than a machine, a job or the shop calendar — a 90-day review passed, a back strain suffered, a doctor-imposed lifting limit — each tied to a person by a direct relationship."
+    },
+    {
+     "name": "agreement",
+     "parents": [
+      "commitment"
+     ],
+     "members": 3,
+     "mostly": null,
+     "members_are": "Commitments that are standing arrangements rather than orders for work or goods — a vendor's quote for compressor service, a customer's price hold, a temporary-staff assignment."
+    }
+   ],
+   "recovered": {
+    "people": [],
+    "companies": [],
+    "stations": [],
+    "equipment": [],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [
+     "personnel event under event"
+    ],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 13,
+   "turns": 5,
+   "stopped": null,
+   "tokens_in": 193128,
+   "tokens_out": 37662,
+   "seconds": 252,
+   "grounds": {
+    "outline line": 2,
+    "source finding": 2,
+    "notes": 2
+   }
+  },
+  {
+   "arm": "bare-on-1 pile off",
+   "pile": "off",
+   "load": {
+    "requests": 6,
+    "output": 37994,
+    "reasoning": 36444,
+    "largest_output": 27824,
+    "seconds": 199,
+    "longest_request_s": 117.7,
+    "finishes": {
+     "tool_calls": 5,
+     "stop": 1
+    },
+    "cost": 0.030108612000000003,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-on-1",
+   "outline": "bare",
+   "stay": "on",
+   "rep": 1,
+   "json": true,
+   "proposals": 1,
+   "accepted": 1,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 1
+   },
+   "new_classes": [
+    {
+     "name": "customer problem",
+     "parents": [
+      "problem"
+     ],
+     "members": 2,
+     "mostly": null,
+     "members_are": "problems that live in the shop's relationship with a customer — complaints about our parts or deliveries and disputes over billing — rather than faults of a machine or piece of shop equipment"
+    }
+   ],
+   "recovered": {
+    "people": [],
+    "companies": [],
+    "stations": [],
+    "equipment": [],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 14,
+   "turns": 6,
+   "stopped": null,
+   "tokens_in": 228397,
+   "tokens_out": 37994,
+   "seconds": 199,
+   "grounds": {
+    "outline line": 1,
+    "source finding": 1,
+    "notes": 1
+   }
+  },
+  {
+   "arm": "bare-off-1 pile on",
+   "pile": "on",
+   "load": {
+    "requests": 5,
+    "output": 68839,
+    "reasoning": 66600,
+    "largest_output": 44488,
+    "seconds": 476,
+    "longest_request_s": 321.7,
+    "finishes": {
+     "tool_calls": 4,
+     "stop": 1
+    },
+    "cost": 0.041257260000000004,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-off-1",
+   "outline": "bare",
+   "stay": "off",
+   "rep": 3,
+   "json": true,
+   "proposals": 3,
+   "accepted": 3,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 2,
+    "split_instance": 1
+   },
+   "new_classes": [
+    {
+     "name": "occurrence",
+     "parents": [
+      "event"
+     ],
+     "members": 7,
+     "mostly": null,
+     "members_are": "One-off things that happened around the shop that are not work done, problems, or decisions — calendar and social items (the holiday party, the thanksgiving closure, the posted holiday schedule) and trouble and news (the layoff rumor, the Exatron dispute, Tomas's back injury, Diep's doctor note)."
+    },
+    {
+     "name": "agreement",
+     "parents": [
+      "commitment"
+     ],
+     "members": 2,
+     "mostly": null,
+     "members_are": "Promises agreed with a customer or vendor that are not orders for work or goods — the Brightline price hold on the blanks and Kayla's temp assignment with Staffmark."
+    }
+   ],
+   "recovered": {
+    "people": [],
+    "companies": [],
+    "stations": [],
+    "equipment": [],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [
+    "split_instance of fused i54 \"Inspection\""
+   ],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 17,
+   "turns": 5,
+   "stopped": null,
+   "tokens_in": 268121,
+   "tokens_out": 68839,
+   "seconds": 476,
+   "grounds": {
+    "outline line": 3,
+    "source finding": 3,
+    "notes": 3
+   }
+  },
+  {
+   "arm": "bare-on-1 pile off",
+   "pile": "off",
+   "load": {
+    "requests": 6,
+    "output": 47583,
+    "reasoning": 45864,
+    "largest_output": 29343,
+    "seconds": 268,
+    "longest_request_s": 111.3,
+    "finishes": {
+     "tool_calls": 5,
+     "stop": 1
+    },
+    "cost": 0.02620819,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-on-1",
+   "outline": "bare",
+   "stay": "on",
+   "rep": 3,
+   "json": true,
+   "proposals": 1,
+   "accepted": 1,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 1
+   },
+   "new_classes": [
+    {
+     "name": "temp worker",
+     "parents": [
+      "agent"
+     ],
+     "members": 2,
+     "mostly": null,
+     "members_are": "people the shop works with through a staffing agency on a temp assignment rather than as its own employees — i88 until further notice, and i92 only until the permanent start recorded in i102 (December 1), after which she returns to person"
+    }
+   ],
+   "recovered": {
+    "people": [],
+    "companies": [],
+    "stations": [],
+    "equipment": [],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 18,
+   "turns": 6,
+   "stopped": null,
+   "tokens_in": 261860,
+   "tokens_out": 47583,
+   "seconds": 268,
+   "grounds": {
+    "outline line": 1,
+    "source finding": 1,
+    "notes": 1
+   }
+  },
+  {
+   "arm": "bare-on-1 pile off",
+   "pile": "off",
+   "load": {
+    "requests": 6,
+    "output": 48473,
+    "reasoning": 47297,
+    "largest_output": 28715,
+    "seconds": 323,
+    "longest_request_s": 150.6,
+    "finishes": {
+     "tool_calls": 5,
+     "stop": 1
+    },
+    "cost": 0.026929372,
+    "markup": {
+     "requests": 0,
+     "count": 0,
+     "example": null
+    }
+   },
+   "run": "bare-on-1",
+   "outline": "bare",
+   "stay": "on",
+   "rep": 2,
+   "json": true,
+   "proposals": 1,
+   "accepted": 1,
+   "refused": [],
+   "by_kind": {
+    "new_subclass": 1
+   },
+   "new_classes": [
+    {
+     "name": "temp",
+     "parents": [
+      "person"
+     ],
+     "members": 2,
+     "mostly": null,
+     "members_are": "People who work in the shop through the staffing agency (Staffmark temps) while their temp assignment runs, rather than as the shop's own employees."
+    }
+   ],
+   "recovered": {
+    "people": [],
+    "companies": [],
+    "stations": [],
+    "equipment": [],
+    "material": [],
+    "jobs": [],
+    "customer_orders": [],
+    "purchases": [],
+    "maintenance": [],
+    "work_done": [],
+    "problems": [],
+    "decisions": []
+   },
+   "harm": [],
+   "good": [],
+   "fused_moved": [],
+   "table_shaped_b": [],
+   "reads": 18,
+   "turns": 6,
+   "stopped": null,
+   "tokens_in": 224105,
+   "tokens_out": 48473,
+   "seconds": 323,
+   "grounds": {
+    "outline line": 1,
+    "source finding": 1,
+    "notes": 1
+   }
+  }
+ ],
+ "runs": {
+  "bare-off-1 pile off": {
+   "passes": 3,
+   "per_kind": {
+    "people": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "companies": {
+     "recovered_in": 1,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "customer under company; vendor under company"
+     ]
+    },
+    "stations": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "equipment": {
+     "recovered_in": 1,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "forklift under machine"
+     ]
+    },
+    "material": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "jobs": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "customer_orders": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "purchases": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "maintenance": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "work_done": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "problems": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "decisions": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    }
+   },
+   "refused": 0,
+   "proposals": 8,
+   "harm": 0,
+   "table_shaped_b": 0,
+   "agreement": 10,
+   "kinds": 12
+  },
+  "bare-off-1 pile on": {
+   "passes": 3,
+   "per_kind": {
+    "people": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "companies": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "stations": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "equipment": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "material": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "jobs": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "customer_orders": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "purchases": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "maintenance": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "work_done": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "problems": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "decisions": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    }
+   },
+   "refused": 0,
+   "proposals": 8,
+   "harm": 1,
+   "table_shaped_b": 0,
+   "agreement": 12,
+   "kinds": 12
+  },
+  "bare-on-1 pile off": {
+   "passes": 3,
+   "per_kind": {
+    "people": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "companies": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "stations": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "equipment": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "material": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "jobs": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "customer_orders": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "purchases": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "maintenance": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "work_done": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "problems": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "decisions": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    }
+   },
+   "refused": 0,
+   "proposals": 3,
+   "harm": 0,
+   "table_shaped_b": 0,
+   "agreement": 12,
+   "kinds": 12
+  },
+  "bare-on-1 pile on": {
+   "passes": 3,
+   "per_kind": {
+    "people": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "companies": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "stations": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "equipment": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "material": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "jobs": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "customer_orders": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "purchases": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "maintenance": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "work_done": {
+     "recovered_in": 0,
+     "tree_has_a_class": true,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "problems": {
+     "recovered_in": 1,
+     "tree_has_a_class": false,
+     "classes": [
+      "personnel event under event",
+      "-",
+      "-"
+     ]
+    },
+    "decisions": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    }
+   },
+   "refused": 0,
+   "proposals": 2,
+   "harm": 0,
+   "table_shaped_b": 0,
+   "agreement": 11,
+   "kinds": 12
+  },
+  "half-off-1 pile off": {
+   "passes": 3,
+   "per_kind": {
+    "stations": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "equipment": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "customer_orders": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "maintenance": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "problems": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    }
+   },
+   "refused": 0,
+   "proposals": 9,
+   "harm": 2,
+   "table_shaped_b": 0,
+   "agreement": 5,
+   "kinds": 5
+  },
+  "half-off-1 pile on": {
+   "passes": 3,
+   "per_kind": {
+    "stations": {
+     "recovered_in": 3,
+     "tree_has_a_class": false,
+     "classes": [
+      "Machines and equipment under resource",
+      "Machines and workstations under resource",
+      "Machines and work centers under resource"
+     ]
+    },
+    "equipment": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "customer_orders": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "maintenance": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "problems": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    }
+   },
+   "refused": 0,
+   "proposals": 13,
+   "harm": 1,
+   "table_shaped_b": 0,
+   "agreement": 5,
+   "kinds": 5
+  },
+  "half-on-1 pile off": {
+   "passes": 3,
+   "per_kind": {
+    "stations": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "equipment": {
+     "recovered_in": 1,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "Tooling and spares under resource"
+     ]
+    },
+    "customer_orders": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "maintenance": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "problems": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    }
+   },
+   "refused": 0,
+   "proposals": 7,
+   "harm": 1,
+   "table_shaped_b": 0,
+   "agreement": 4,
+   "kinds": 5
+  },
+  "half-on-1 pile on": {
+   "passes": 3,
+   "per_kind": {
+    "stations": {
+     "recovered_in": 2,
+     "tree_has_a_class": false,
+     "classes": [
+      "Machines under resource; Work centers under resource",
+      "Machines and work centers under resource",
+      "-"
+     ]
+    },
+    "equipment": {
+     "recovered_in": 1,
+     "tree_has_a_class": false,
+     "classes": [
+      "Tooling and replacement parts under resource",
+      "-",
+      "-"
+     ]
+    },
+    "customer_orders": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "maintenance": {
+     "recovered_in": 0,
+     "tree_has_a_class": false,
+     "classes": [
+      "-",
+      "-",
+      "-"
+     ]
+    },
+    "problems": {
+     "recovered_in": 2,
+     "tree_has_a_class": false,
+     "classes": [
+      "Problems and incidents under event",
+      "Incidents and problems under event",
+      "-"
+     ]
+    }
+   },
+   "refused": 0,
+   "proposals": 14,
+   "harm": 1,
+   "table_shaped_b": 0,
+   "agreement": 2,
+   "kinds": 5
+  }
+ }
+}

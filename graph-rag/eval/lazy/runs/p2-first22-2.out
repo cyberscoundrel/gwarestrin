@@ -1,0 +1,24 @@
+probe 2, run 2, first22: 22 records, one call each
+  marker-1: node (event); links Vrothaerk Machining*; sources none
+  marker-2: node (decision); links Trirniox*; sources none
+  marker-3: node (decision); links Kvouskirk Metals*, bar stock*, alice*; sources Vendor
+  marker-4: node (commitment); links Traernax Lindqvist*, Grazzalt*, CNC 3*, CNC 5*; sources Employee
+  marker-5: node (action); links Hyd-Mech*, Hyd-Mech blade*, Breskund*; sources Equipment, Maintenance
+  marker-6: node (decision); links Glioxiomb Instruments*; sources Customer
+  ux-note 13: node (event); links Alexander*, inspect*, 3260356*, Exatron*, EPP-D98-1-A*; sources none
+  ux-m01: node (event); links Lucas*, inspect, Exatron, EPP-D98-1-A; sources Work_Center, Maintenance
+  ux-t06: no node; links (Job 3260372), (BSE); sources Job
+  ux-v02: node (event); links John Henry Foster*, compressor*; sources none
+  ux-w11: node (commitment); links The Toro guy*, Toro*, PO 4471*, BSE*; sources none
+  ux-w14: node (event); links Montana*; sources none
+  ux-z01: no node; links Exatron, 3260356, (3260357), (FINAL INSP), (bob); sources Job, Job_Operation [2 calls]
+  ux-aa03: no node; links (CNC 1), (Coolant), alice; sources Maintenance
+  ux-ab02: node (event); links CNC 2*, CNC 3, CNC 5; sources Purchase_Order, Maintenance
+  ux-ab05: node (commitment); links Exatron, job 3260357*, 4140 bar*; sources Job, Sales_Order
+  ux-ag03: no node; links Exatron, (floaters), (3260410); sources Sales_Order, Job
+  ux-aj02: node (decision); links Exatron, floater*; sources Job
+  ux-ak03: no node; links Exatron, floater; sources Job
+  ux-al04: no node; links (Brightline), (Brightline's PO), (blanks), (job 3260455); sources Sales_Order, Job
+  ux-as08: node (event); links the time clock*; sources none
+  ux-au04: no node; links (Kayla); sources Employee
+done: 23 calls for 22 records in 650 s; 15 nodes, 31 entities

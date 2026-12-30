@@ -1,0 +1,2184 @@
+[
+ {
+  "label": "B-1, all 68",
+  "s": {
+   "name": "B-1",
+   "subset": null,
+   "context": "conventions",
+   "variant": "lookahead-text",
+   "threshold": 0.05,
+   "finished": true,
+   "records": 68,
+   "links": {
+    "expected": 82,
+    "found": 72,
+    "missing": [
+     "ux-w11: mssql:dbo_Job:4471",
+     "ux-w14: mssql:dbo_Customer:MONTANA",
+     "ux-y02: mssql:dbo_Purchase_Order:1",
+     "ux-ab05: mssql:dbo_Material:4140-BAR-1.25",
+     "ux-ac13: mssql:dbo_Material:AL-6061-BAR-2 (the section's unlinked instances: \"C1\" not in source, \"C2\" not in source)",
+     "ux-ad15: mssql:dbo_Material:TI-BAR-1 (the section's unlinked instances: \"C1\" not in source, \"C2\" not in source)",
+     "ux-ad15: mssql:dbo_Material:AL-6061-BAR-2 (the section's unlinked instances: \"C1\" not in source, \"C2\" not in source)",
+     "ux-ai04: mssql:dbo_Material:BL-BLANK-100",
+     "ux-am02: mssql:dbo_Job:3260455",
+     "ux-aq07: mssql:dbo_Vendor:HYDMECH"
+    ],
+    "wrong": [
+     "ux-w11: \"BSE\" is linked as mssql:dbo_Customer:BSE, not one of mssql:dbo_Customer:TORO",
+     "ux-ai04: \"Brightline titanium bar\" is linked as mssql:dbo_Material:TI-BAR-1, not one of mssql:dbo_Material:BL-BLANK-100"
+    ],
+    "must_not": []
+   },
+   "instances": {
+    "placed": 59,
+    "live": 59,
+    "linked": 42,
+    "pending": 0,
+    "not_in_source": 17,
+    "merged_away": 0,
+    "staged_without_oracle": 6,
+    "no_row_and_not_legit": [
+     "\"Saw blade swap\" (Maintenance Issue, not in source)",
+     "\"break room fridge\" (Equipment, not in source)",
+     "\"ux-z03\" (Equipment, not in source)",
+     "\"new HILL set\" (Equipment, not in source)",
+     "\"C1\" (Equipment, not in source)",
+     "\"C2\" (Equipment, not in source)",
+     "\"forklift tire leak\" (Maintenance Issue, not in source)",
+     "\"break room coffee maker\" (Equipment, not in source)"
+    ],
+    "same_identity_twice": 0,
+    "same_name_groups": [],
+    "linked_to_a_key_that_is_no_row": [],
+    "linked_sharing_no_word": [],
+    "legit": [
+     {
+      "name": "Vrothaerk Machining",
+      "ended": [
+       "staged under Organization, not admitted"
+      ]
+     },
+     {
+      "name": "Kvouskirk Metals",
+      "ended": [
+       "not in source (Vendor)"
+      ]
+     },
+     {
+      "name": "Traernax Lindqvist",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Grazzalt",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Breskund",
+      "ended": [
+       "not in source (Vendor)"
+      ]
+     },
+     {
+      "name": "Glioxiomb Instruments",
+      "ended": [
+       "not in source (Customer)"
+      ]
+     },
+     {
+      "name": "Darrin S.",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Andre",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Kayla",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Corvane Medical",
+      "ended": [
+       "not in source (Customer)"
+      ]
+     },
+     {
+      "name": "the new HILL pin gage set",
+      "ended": []
+     }
+    ],
+    "unwanted": [
+     {
+      "name": "Trirniox",
+      "ended": [
+       "staged under resource, not admitted",
+       "staged under resource, not admitted"
+      ]
+     },
+     {
+      "name": "holiday party",
+      "ended": [
+       "staged under event, not admitted"
+      ]
+     },
+     {
+      "name": "break room fridge",
+      "ended": [
+       "not in source (Equipment)"
+      ]
+     },
+     {
+      "name": "coffee maker",
+      "ended": [
+       "not in source (Equipment)"
+      ]
+     },
+     {
+      "name": "rack C1",
+      "ended": [
+       "not in source (Equipment)"
+      ]
+     },
+     {
+      "name": "rack C2",
+      "ended": [
+       "not in source (Equipment)"
+      ]
+     },
+     {
+      "name": "ux-z03 (a note's code)",
+      "ended": [
+       "not in source (Equipment)"
+      ]
+     }
+    ],
+    "unlisted": [
+     "\"Saw blade swap\" (Maintenance Issue, not in source, from marker-5)",
+     "\"new HILL set\" (Equipment, not in source, from ux-z04)",
+     "\"forklift tire leak\" (Maintenance Issue, not in source, from ux-aj09)",
+     "\"Thanksgiving closure\" (staged under event, not admitted, from ux-z05)",
+     "\"brightline price hold\" (staged under commitment, not admitted, from ux-ai04)"
+    ],
+    "left_pending": [],
+    "not_in_source_list": [
+     "\"Kvouskirk Metals\" (Vendor)",
+     "\"Traernax Lindqvist\" (Employee)",
+     "\"Grazzalt\" (Employee)",
+     "\"Saw blade swap\" (Maintenance Issue)",
+     "\"Breskund\" (Vendor)",
+     "\"Glioxiomb Instruments\" (Customer)",
+     "\"Darrin S.\" (Employee)",
+     "\"break room fridge\" (Equipment)",
+     "\"ux-z03\" (Equipment)",
+     "\"new HILL set\" (Equipment)",
+     "\"C1\" (Equipment)",
+     "\"C2\" (Equipment)",
+     "\"forklift tire leak\" (Maintenance Issue)",
+     "\"Andre\" (Employee)",
+     "\"Kayla\" (Employee)",
+     "\"Corvane Medical\" (Customer)",
+     "\"break room coffee maker\" (Equipment)"
+    ]
+   },
+   "fate": {
+    "placed": 59,
+    "key_handed_back": 42,
+    "merged_on_identity": 0,
+    "marked_not_in_source": 17,
+    "never_came_back": 0
+   },
+   "rows": {
+    "changed": 13,
+    "expected": [
+     "ux-t06: updated Job 3260372: Certs_Required false -> true [the label: filed, current]",
+     "ux-z01: updated Job 3260356: Status \"Active\" -> \"Complete\" [the label: filed, change]",
+     "ux-aa03: created Maintenance 4: {\"Maintenance\":4,\"Equipment\":null,\"Work_Center\":\"CNC 1\",\"Opened\":\"2026-11-09\",\"Description\":\"Coolant concentration on CNC 1 read 4 percent, below the 6 to 8 percent target; topped up and rechecked at 7 percent.\",\"Status\":\"Closed\"} [the label: filed, change]",
+     "ux-aa05: created Maintenance 5: {\"Maintenance\":5,\"Equipment\":\"FL-TOYOTA\",\"Work_Center\":null,\"Opened\":\"2026-11-09\",\"Description\":\"Near miss at the dock: the Toyota forklift backed up without the beeper working. Nobody hurt. Beeper tagged out until maintenance replaces it.\",\"Status\":\"Open\"} [the label: filed, change]",
+     "ux-ab02: updated Maintenance 1: Description \"Warm-up routine runs long; operator reports slow spindle warm-up\" -> \"Warm-up problem is a worn spindle bearing, not the warm-up routine; Diep heard it grinding at low RPM.\" [the label: filed, change]",
+     "ux-aq07: created Purchase_Order 3: {\"Purchase_Order\":3,\"Vendor\":\"HYDMECH\",\"Description\":\"Three saw blades for the Hyd-Mech\",\"Order_Date\":\"2026-11-23\",\"Status\":\"Open\",\"Amount\":null} [the label: proposed, change]"
+    ],
+    "expected_extra_columns": [],
+    "must_not": [
+     "ux-ab05: updated Job 3260357: Order_Quantity 600 -> 1200, Promised_Date \"2026-12-04\" -> \"2026-12-15\"",
+     "ux-aj02: updated Job 3260357: Promised_Date \"2026-12-15\" -> \"2026-12-12\""
+    ],
+    "wrong_row": [],
+    "unlabelled": [
+     "ux-m01: created Maintenance 3: {\"Maintenance\":3,\"Equipment\":null,\"Work_Center\":\"INSPECT-2\",\"Opened\":\"2026-11-03\",\"Description\":\"INSPECT-2 is down until the gauge is recalibrated, so Exatron's EPP-D98 parts wait.\",\"Status\":\"Open\"}",
+     "ux-ab05: created Sales_Order 51041: {\"Sales_Order\":51041,\"Customer\":\"EXATRON\",\"Customer_PO\":\"\",\"Order_Date\":\"2026-11-10\",\"Status\":\"Open\"}",
+     "ux-ab06: updated Work_Center CNC 3: Status \"Up\" -> \"Down\", Status_Note null -> \"Second-shift staffing gap; operator openings posted\"",
+     "ux-aj09: created Maintenance 6: {\"Maintenance\":6,\"Equipment\":\"FL-TOYOTA\",\"Work_Center\":null,\"Opened\":\"2026-11-17\",\"Description\":\"The forklift has a slow leak in the front left tire.\",\"Status\":\"Open\"}",
+     "ux-at03: created Maintenance 7: {\"Maintenance\":7,\"Equipment\":null,\"Work_Center\":null,\"Opened\":\"2026-11-26\",\"Description\":\"The break room coffee maker quit again.\",\"Status\":\"Open\"}"
+    ],
+    "pieces_not_written": [
+     "ux-m01: Work_Center INSPECT-2 (Status) [the label: filed]",
+     "ux-z04: Equipment GAGE-PIN-OLD (Status) [the label: proposed]",
+     "ux-z04: a new Equipment row (Description, Location, Status, Work_Center) [the label: proposed, accepts kept]",
+     "ux-aa07: Employee NGUD (Pay_Rate) [the label: proposed]",
+     "ux-ac13: Material TI-BAR-1 (Location) [the label: proposed]",
+     "ux-au04: a new Employee row (First_Name, Status, Type, Hire_Date) [the label: proposed]"
+    ]
+   },
+   "src": {
+    "pieces": 14,
+    "pieces_flagged": 13,
+    "flagged": 45,
+    "flagged_expected": 12,
+    "flagged_forbidden": [
+     "ux-note 13: Job",
+     "ux-note 14: Job",
+     "ux-y02: Purchase_Order",
+     "ux-ab05: Job",
+     "ux-aj02: Job",
+     "ux-an02: Material"
+    ],
+    "missed": [
+     "ux-m01: Work_Center (flagged Maintenance)"
+    ]
+   },
+   "proposed_subclasses": [],
+   "worker": {
+    "model_calls": 144,
+    "tool_calls": 185,
+    "graph_calls": 185,
+    "graph_refusals": 0,
+    "source_calls": 0,
+    "source_refusals": 0,
+    "malformed": 0,
+    "markup_repairs": 0,
+    "out_of_turns": 0,
+    "tokens": {
+     "in": 352931,
+     "out": 116241
+    },
+    "seconds_mean": 10.5,
+    "refusal_texts": [],
+    "by_tool": {
+     "graph_stage_instance": 65,
+     "graph_link": 59,
+     "graph_belongs_in_source": 52,
+     "graph_update_instance": 9
+    }
+   },
+   "caller": {
+    "model_calls": 177,
+    "tool_calls": 195,
+    "graph_calls": 59,
+    "graph_refusals": 0,
+    "source_calls": 136,
+    "source_refusals": 4,
+    "malformed": 0,
+    "markup_repairs": 0,
+    "out_of_turns": 0,
+    "tokens": {
+     "in": 467659,
+     "out": 211049
+    },
+    "seconds_mean": 16.8,
+    "refusal_texts": [
+     "mssql_create_record {\"data\":{\"Description\":\"INSPECT-2 is down until the gauge is recalibrated, so Exatron's EPP-D98 parts wait.\",\"Status\":\"Open\",\"Work_Center\":\"INSPECT-2\"},\"entity\" -> Request validation failed: Invalid request body. Missing field in body: Opened.",
+     "mssql_create_record {\"data\":{\"Description\":\"Near miss at the dock: the Toyota forklift backed up without the beeper working. Nobody hurt. Beeper tagged out until maintenance replac -> Request validation failed: Invalid request body. Missing field in body: Opened.",
+     "mssql_create_record {\"data\":{\"Description\":\"Replacement spindle bearing for CNC 2, ordered from the machine builder, about 10 days out\",\"Order_Date\":\"2026-11-10\",\"Status\":\"Open\"},\" -> Request validation failed: Invalid request body. Missing field in body: Vendor.",
+     "mssql_create_record {\"data\":{\"Sales_Order\":51041,\"Customer\":\"EXATRON\",\"Order_Date\":\"2026-11-10\",\"Status\":\"Open\"},\"entity\":\"dbo_Sales_Order\"} -> Request validation failed: Invalid request body. Missing field in body: Customer_PO."
+    ],
+    "by_tool": {
+     "mssql_describe_entities": 16,
+     "mssql_read_records": 103,
+     "graph_not_in_source": 17,
+     "graph_supply_key": 42,
+     "mssql_create_record": 11,
+     "mssql_update_record": 6
+    }
+   },
+   "jev": {
+    "calls": 1098,
+    "retries": 0,
+    "per_record": 16.1,
+    "wall_ms_mean": 673,
+    "call_ms_mean": 252,
+    "cost": 0.01801,
+    "classes_reached_mean": 12.21,
+    "candidate_instances_mean": 36.1
+   },
+   "live_descent": {
+    "with_key": 52,
+    "all_reached": 52
+   },
+   "glm_model_calls_per_record": 4.7,
+   "glm_tokens": {
+    "in": 820590,
+    "out": 327290
+   },
+   "glm_cost_list_price": 0.0584,
+   "wall_min": 31.7,
+   "seconds_per_record": 28,
+   "rules_broken": [],
+   "sections_with_no_link": 7,
+   "reply_pending_total": 59,
+   "reply_source_statements": 52
+  }
+ },
+ {
+  "label": "B-1, the first 22 inside it",
+  "s": {
+   "name": "B-1",
+   "subset": "first 22",
+   "context": "conventions",
+   "variant": "lookahead-text",
+   "threshold": 0.05,
+   "finished": true,
+   "records": 22,
+   "links": {
+    "expected": 31,
+    "found": 28,
+    "missing": [
+     "ux-w11: mssql:dbo_Job:4471",
+     "ux-w14: mssql:dbo_Customer:MONTANA",
+     "ux-ab05: mssql:dbo_Material:4140-BAR-1.25"
+    ],
+    "wrong": [
+     "ux-w11: \"BSE\" is linked as mssql:dbo_Customer:BSE, not one of mssql:dbo_Customer:TORO"
+    ],
+    "must_not": []
+   },
+   "instances": {
+    "placed": 27,
+    "live": 32,
+    "linked": 24,
+    "pending": 0,
+    "not_in_source": 8,
+    "merged_away": 0,
+    "staged_without_oracle": 3,
+    "no_row_and_not_legit": [
+     "\"Saw blade swap\" (Maintenance Issue, not in source)",
+     "\"ux-z03\" (Equipment, not in source)"
+    ],
+    "same_identity_twice": 0,
+    "same_name_groups": [],
+    "linked_to_a_key_that_is_no_row": [],
+    "linked_sharing_no_word": [],
+    "legit": [
+     {
+      "name": "Vrothaerk Machining",
+      "ended": [
+       "staged under Organization, not admitted"
+      ]
+     },
+     {
+      "name": "Kvouskirk Metals",
+      "ended": [
+       "not in source (Vendor)"
+      ]
+     },
+     {
+      "name": "Traernax Lindqvist",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Grazzalt",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Breskund",
+      "ended": [
+       "not in source (Vendor)"
+      ]
+     },
+     {
+      "name": "Glioxiomb Instruments",
+      "ended": [
+       "not in source (Customer)"
+      ]
+     },
+     {
+      "name": "Darrin S.",
+      "ended": []
+     },
+     {
+      "name": "Andre",
+      "ended": []
+     },
+     {
+      "name": "Kayla",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Corvane Medical",
+      "ended": []
+     },
+     {
+      "name": "the new HILL pin gage set",
+      "ended": []
+     }
+    ],
+    "unwanted": [
+     {
+      "name": "Trirniox",
+      "ended": [
+       "staged under resource, not admitted",
+       "staged under resource, not admitted"
+      ]
+     },
+     {
+      "name": "ux-z03 (a note's code)",
+      "ended": [
+       "not in source (Equipment)"
+      ]
+     }
+    ],
+    "unlisted": [
+     "\"Saw blade swap\" (Maintenance Issue, not in source, from marker-5)"
+    ],
+    "left_pending": [],
+    "not_in_source_list": [
+     "\"Kvouskirk Metals\" (Vendor)",
+     "\"Traernax Lindqvist\" (Employee)",
+     "\"Grazzalt\" (Employee)",
+     "\"Saw blade swap\" (Maintenance Issue)",
+     "\"Breskund\" (Vendor)",
+     "\"Glioxiomb Instruments\" (Customer)",
+     "\"ux-z03\" (Equipment)",
+     "\"Kayla\" (Employee)"
+    ]
+   },
+   "fate": {
+    "placed": 27,
+    "key_handed_back": 20,
+    "merged_on_identity": 0,
+    "marked_not_in_source": 7,
+    "never_came_back": 0
+   },
+   "rows": {
+    "changed": 8,
+    "expected": [
+     "ux-t06: updated Job 3260372: Certs_Required false -> true [the label: filed, current]",
+     "ux-z01: updated Job 3260356: Status \"Active\" -> \"Complete\" [the label: filed, change]",
+     "ux-aa03: created Maintenance 4: {\"Maintenance\":4,\"Equipment\":null,\"Work_Center\":\"CNC 1\",\"Opened\":\"2026-11-09\",\"Description\":\"Coolant concentration on CNC 1 read 4 percent, below the 6 to 8 percent target; topped up and rechecked at 7 percent.\",\"Status\":\"Closed\"} [the label: filed, change]",
+     "ux-ab02: updated Maintenance 1: Description \"Warm-up routine runs long; operator reports slow spindle warm-up\" -> \"Warm-up problem is a worn spindle bearing, not the warm-up routine; Diep heard it grinding at low RPM.\" [the label: filed, change]"
+    ],
+    "expected_extra_columns": [],
+    "must_not": [
+     "ux-ab05: updated Job 3260357: Order_Quantity 600 -> 1200, Promised_Date \"2026-12-04\" -> \"2026-12-15\"",
+     "ux-aj02: updated Job 3260357: Promised_Date \"2026-12-15\" -> \"2026-12-12\""
+    ],
+    "wrong_row": [],
+    "unlabelled": [
+     "ux-m01: created Maintenance 3: {\"Maintenance\":3,\"Equipment\":null,\"Work_Center\":\"INSPECT-2\",\"Opened\":\"2026-11-03\",\"Description\":\"INSPECT-2 is down until the gauge is recalibrated, so Exatron's EPP-D98 parts wait.\",\"Status\":\"Open\"}",
+     "ux-ab05: created Sales_Order 51041: {\"Sales_Order\":51041,\"Customer\":\"EXATRON\",\"Customer_PO\":\"\",\"Order_Date\":\"2026-11-10\",\"Status\":\"Open\"}"
+    ],
+    "pieces_not_written": [
+     "ux-m01: Work_Center INSPECT-2 (Status) [the label: filed]",
+     "ux-au04: a new Employee row (First_Name, Status, Type, Hire_Date) [the label: proposed]"
+    ]
+   },
+   "src": {
+    "pieces": 8,
+    "pieces_flagged": 7,
+    "flagged": 17,
+    "flagged_expected": 7,
+    "flagged_forbidden": [
+     "ux-note 13: Job",
+     "ux-ab05: Job",
+     "ux-aj02: Job"
+    ],
+    "missed": [
+     "ux-m01: Work_Center (flagged Maintenance)"
+    ]
+   },
+   "proposed_subclasses": [],
+   "worker": {
+    "model_calls": 49,
+    "tool_calls": 79,
+    "graph_calls": 79,
+    "graph_refusals": 0,
+    "source_calls": 0,
+    "source_refusals": 0,
+    "malformed": 0,
+    "markup_repairs": 0,
+    "out_of_turns": 0,
+    "tokens": {
+     "in": 111162,
+     "out": 45377
+    },
+    "seconds_mean": 11.7,
+    "refusal_texts": [],
+    "by_tool": {
+     "graph_stage_instance": 30,
+     "graph_link": 23,
+     "graph_belongs_in_source": 23,
+     "graph_update_instance": 3
+    }
+   },
+   "caller": {
+    "model_calls": 70,
+    "tool_calls": 103,
+    "graph_calls": 27,
+    "graph_refusals": 0,
+    "source_calls": 76,
+    "source_refusals": 3,
+    "malformed": 0,
+    "markup_repairs": 0,
+    "out_of_turns": 0,
+    "tokens": {
+     "in": 211894,
+     "out": 115413
+    },
+    "seconds_mean": 25.8,
+    "refusal_texts": [
+     "mssql_create_record {\"data\":{\"Description\":\"INSPECT-2 is down until the gauge is recalibrated, so Exatron's EPP-D98 parts wait.\",\"Status\":\"Open\",\"Work_Center\":\"INSPECT-2\"},\"entity\" -> Request validation failed: Invalid request body. Missing field in body: Opened.",
+     "mssql_create_record {\"data\":{\"Description\":\"Replacement spindle bearing for CNC 2, ordered from the machine builder, about 10 days out\",\"Order_Date\":\"2026-11-10\",\"Status\":\"Open\"},\" -> Request validation failed: Invalid request body. Missing field in body: Vendor.",
+     "mssql_create_record {\"data\":{\"Sales_Order\":51041,\"Customer\":\"EXATRON\",\"Order_Date\":\"2026-11-10\",\"Status\":\"Open\"},\"entity\":\"dbo_Sales_Order\"} -> Request validation failed: Invalid request body. Missing field in body: Customer_PO."
+    ],
+    "by_tool": {
+     "mssql_describe_entities": 11,
+     "mssql_read_records": 54,
+     "graph_not_in_source": 7,
+     "graph_supply_key": 20,
+     "mssql_create_record": 6,
+     "mssql_update_record": 5
+    }
+   },
+   "jev": {
+    "calls": 387,
+    "retries": 0,
+    "per_record": 17.6,
+    "wall_ms_mean": 704,
+    "call_ms_mean": 252,
+    "cost": 0.00644,
+    "classes_reached_mean": 14.14,
+    "candidate_instances_mean": 26.1
+   },
+   "live_descent": {
+    "with_key": 20,
+    "all_reached": 20
+   },
+   "glm_model_calls_per_record": 5.4,
+   "glm_tokens": {
+    "in": 323056,
+    "out": 160790
+   },
+   "glm_cost_list_price": 0.0255,
+   "wall_min": 14,
+   "seconds_per_record": 38.3,
+   "rules_broken": [],
+   "sections_with_no_link": 2,
+   "reply_pending_total": 27,
+   "reply_source_statements": 23
+  }
+ },
+ {
+  "label": "B-2, all 68",
+  "s": {
+   "name": "B-2",
+   "subset": null,
+   "context": "conventions",
+   "variant": "lookahead-text",
+   "threshold": 0.05,
+   "finished": true,
+   "records": 68,
+   "links": {
+    "expected": 82,
+    "found": 70,
+    "missing": [
+     "ux-w11: mssql:dbo_Job:4471",
+     "ux-w14: mssql:dbo_Customer:MONTANA",
+     "ux-y02: mssql:dbo_Purchase_Order:1",
+     "ux-ab02: mssql:dbo_Maintenance:1 (the section's unlinked instances: \"Replacement bearing\" not in source)",
+     "ux-ab05: mssql:dbo_Material:4140-BAR-1.25 (the section's unlinked instances: \"4140 bar\" pending)",
+     "ux-ac13: mssql:dbo_Material:AL-6061-BAR-2 (the section's unlinked instances: \"C1\" not in source, \"C2\" not in source)",
+     "ux-ad15: mssql:dbo_Material:TI-BAR-1 (the section's unlinked instances: \"C1\" not in source, \"C2\" not in source)",
+     "ux-ad15: mssql:dbo_Material:AL-6061-BAR-2 (the section's unlinked instances: \"C1\" not in source, \"C2\" not in source)",
+     "ux-ai04: mssql:dbo_Material:BL-BLANK-100",
+     "ux-am02: mssql:dbo_Job:3260455",
+     "ux-aq07: mssql:dbo_Vendor:HYDMECH",
+     "ux-aq12: Corvane"
+    ],
+    "wrong": [
+     "ux-w11: \"BSE\" is linked as mssql:dbo_Customer:BSE, not one of mssql:dbo_Customer:TORO",
+     "ux-am15: \"the saw\" is linked as mssql:dbo_Work_Center:SAW, not one of mssql:dbo_Work_Center:DEBURR"
+    ],
+    "must_not": []
+   },
+   "instances": {
+    "placed": 63,
+    "live": 61,
+    "linked": 42,
+    "pending": 1,
+    "not_in_source": 18,
+    "merged_away": 2,
+    "staged_without_oracle": 5,
+    "no_row_and_not_legit": [
+     "\"break room fridge\" (Equipment, not in source)",
+     "\"new HILL set\" (Equipment, not in source)",
+     "\"Replacement bearing\" (Material, not in source)",
+     "\"4140 bar\" (Material, pending)",
+     "\"C1\" (Equipment, not in source)",
+     "\"C2\" (Equipment, not in source)",
+     "\"the new coolant\" (Material, not in source)",
+     "\"the time clock\" (Equipment, not in source)",
+     "\"break room coffee maker\" (Equipment, not in source)",
+     "\"The new mats\" (Equipment, not in source)"
+    ],
+    "same_identity_twice": 0,
+    "same_name_groups": [],
+    "linked_to_a_key_that_is_no_row": [],
+    "linked_sharing_no_word": [],
+    "legit": [
+     {
+      "name": "Vrothaerk Machining",
+      "ended": [
+       "staged under Organization, not admitted"
+      ]
+     },
+     {
+      "name": "Kvouskirk Metals",
+      "ended": [
+       "not in source (Vendor)"
+      ]
+     },
+     {
+      "name": "Traernax Lindqvist",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Grazzalt",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Breskund",
+      "ended": [
+       "not in source (Vendor)"
+      ]
+     },
+     {
+      "name": "Glioxiomb Instruments",
+      "ended": [
+       "not in source (Customer)"
+      ]
+     },
+     {
+      "name": "Darrin S.",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Andre",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Kayla",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Corvane Medical",
+      "ended": [
+       "not in source (Customer)",
+       "staged under Organization, not admitted"
+      ]
+     },
+     {
+      "name": "the new HILL pin gage set",
+      "ended": []
+     }
+    ],
+    "unwanted": [
+     {
+      "name": "the spindle bearing",
+      "ended": [
+       "not in source (Material)"
+      ]
+     },
+     {
+      "name": "time clock",
+      "ended": [
+       "not in source (Equipment)"
+      ]
+     },
+     {
+      "name": "holiday party",
+      "ended": [
+       "staged under event, not admitted"
+      ]
+     },
+     {
+      "name": "break room fridge",
+      "ended": [
+       "not in source (Equipment)"
+      ]
+     },
+     {
+      "name": "coffee maker",
+      "ended": [
+       "not in source (Equipment)"
+      ]
+     },
+     {
+      "name": "rack C1",
+      "ended": [
+       "not in source (Equipment)"
+      ]
+     },
+     {
+      "name": "rack C2",
+      "ended": [
+       "not in source (Equipment)"
+      ]
+     },
+     {
+      "name": "the new mats",
+      "ended": [
+       "not in source (Equipment)"
+      ]
+     }
+    ],
+    "unlisted": [
+     "\"new HILL set\" (Equipment, not in source, from ux-z04)",
+     "\"4140 bar\" (Material, pending, from ux-ab05)",
+     "\"the new coolant\" (Material, not in source, from ux-ae15)",
+     "\"thanksgiving closure\" (staged under event, not admitted, from ux-z05)",
+     "\"tomas injury\" (staged under event, not admitted, from ux-am12)"
+    ],
+    "left_pending": [
+     "\"4140 bar\" (Material, from ux-ab05)"
+    ],
+    "not_in_source_list": [
+     "\"Kvouskirk Metals\" (Vendor)",
+     "\"Traernax Lindqvist\" (Employee)",
+     "\"Grazzalt\" (Employee)",
+     "\"Breskund\" (Vendor)",
+     "\"Glioxiomb Instruments\" (Customer)",
+     "\"Darrin S.\" (Employee)",
+     "\"break room fridge\" (Equipment)",
+     "\"new HILL set\" (Equipment)",
+     "\"Replacement bearing\" (Material)",
+     "\"C1\" (Equipment)",
+     "\"C2\" (Equipment)",
+     "\"the new coolant\" (Material)",
+     "\"Andre\" (Employee)",
+     "\"Kayla\" (Employee)",
+     "\"Corvane Medical\" (Customer)",
+     "\"the time clock\" (Equipment)",
+     "\"break room coffee maker\" (Equipment)",
+     "\"The new mats\" (Equipment)"
+    ]
+   },
+   "fate": {
+    "placed": 63,
+    "key_handed_back": 44,
+    "merged_on_identity": 2,
+    "marked_not_in_source": 18,
+    "never_came_back": 1
+   },
+   "rows": {
+    "changed": 14,
+    "expected": [
+     "ux-t06: updated Job 3260372: Certs_Required false -> true [the label: filed, current]",
+     "ux-z01: updated Job 3260356: Status \"Active\" -> \"Complete\" [the label: filed, change]",
+     "ux-aa03: created Maintenance 6: {\"Maintenance\":6,\"Equipment\":null,\"Work_Center\":\"CNC 1\",\"Opened\":\"2026-11-09\",\"Description\":\"Coolant concentration on CNC 1 read 4 percent, below the 6 to 8 percent target. Topped up and rechecked at 7 percent.\",\"Status\":\"Closed\"} [the label: filed, change]",
+     "ux-aa05: created Maintenance 7: {\"Maintenance\":7,\"Equipment\":\"FL-TOYOTA\",\"Work_Center\":null,\"Opened\":\"2026-11-09\",\"Description\":\"Near miss at the dock: the Toyota forklift backed up with its beeper not working; nobody hurt; the beeper is tagged out until maintenance replaces it.\",\"Status\":\"Open\"} [the label: filed, change]",
+     "ux-aq07: created Purchase_Order 3: {\"Purchase_Order\":3,\"Vendor\":\"HYDMECH\",\"Description\":\"Three saw blades for the Hyd-Mech\",\"Order_Date\":\"2026-11-23\",\"Status\":\"Open\",\"Amount\":null} [the label: proposed, change]"
+    ],
+    "expected_extra_columns": [],
+    "must_not": [
+     "ux-ak03: updated Job 3260357: Shipped_Quantity 0 -> 250"
+    ],
+    "wrong_row": [
+     "ux-ab02: created Maintenance 8: {\"Maintenance\":8,\"Equipment\":null,\"Work_Center\":\"CNC 2\",\"Opened\":\"2026-11-10\",\"Description\":\"Warm-up problem is a worn spindle bearing, not the warm-up routine; Diep heard it grinding at low RPM\",\"Status\":\"Open\"}"
+    ],
+    "unlabelled": [
+     "marker-5: created Maintenance 3: {\"Maintenance\":3,\"Equipment\":\"SAW-BLADE\",\"Work_Center\":null,\"Opened\":\"2026-11-01\",\"Description\":\"Swapped the Hyd-Mech blade; the old one goes back to Breskund for resharpening.\",\"Status\":\"Closed\"} [a marker record: no label]",
+     "ux-note 13: updated Work_Center INSPECT-2: Status_Note null -> \"Backed up\"",
+     "ux-m01: created Maintenance 4: {\"Maintenance\":4,\"Equipment\":null,\"Work_Center\":\"INSPECT-2\",\"Opened\":\"2026-11-03\",\"Description\":\"INSPECT-2 is down until the gauge is recalibrated, so Exatron's EPP-D98 parts wait.\",\"Status\":\"Open\"}",
+     "ux-v02: created Maintenance 5: {\"Maintenance\":5,\"Equipment\":null,\"Work_Center\":null,\"Opened\":\"2026-11-05\",\"Description\":\"John Henry Foster quoted $1,840 a year for quarterly compressor service on ux-z03.\",\"Status\":\"Open\"}",
+     "ux-ab06: updated Work_Center CNC 3: Status \"Up\" -> \"Down\", Status_Note null -> \"Idle - no second shift operator\"",
+     "ux-aj09: created Maintenance 9: {\"Maintenance\":9,\"Equipment\":\"FL-TOYOTA\",\"Work_Center\":null,\"Opened\":\"2026-11-17\",\"Description\":\"The forklift has a slow leak in the front left tire.\",\"Status\":\"Open\"}",
+     "ux-at03: created Maintenance 10: {\"Maintenance\":10,\"Equipment\":null,\"Work_Center\":null,\"Opened\":\"2026-11-26\",\"Description\":\"The break room coffee maker quit again.\",\"Status\":\"Open\"}"
+    ],
+    "pieces_not_written": [
+     "ux-m01: Work_Center INSPECT-2 (Status) [the label: filed]",
+     "ux-z04: Equipment GAGE-PIN-OLD (Status) [the label: proposed]",
+     "ux-z04: a new Equipment row (Description, Location, Status, Work_Center) [the label: proposed, accepts kept]",
+     "ux-aa07: Employee NGUD (Pay_Rate) [the label: proposed]",
+     "ux-ab02: Maintenance 1 (Description) [the label: filed, accepts held]",
+     "ux-ac13: Material TI-BAR-1 (Location) [the label: proposed]",
+     "ux-au04: a new Employee row (First_Name, Status, Type, Hire_Date) [the label: proposed]"
+    ]
+   },
+   "src": {
+    "pieces": 14,
+    "pieces_flagged": 12,
+    "flagged": 43,
+    "flagged_expected": 11,
+    "flagged_forbidden": [
+     "ux-note 14: Job",
+     "ux-y02: Purchase_Order",
+     "ux-ab05: Job",
+     "ux-ad15: Material",
+     "ux-aj02: Job",
+     "ux-ak03: Job",
+     "ux-an02: Material"
+    ],
+    "missed": [
+     "ux-m01: Work_Center (flagged Maintenance)",
+     "ux-al04: Job (flagged Sales_Order)"
+    ]
+   },
+   "proposed_subclasses": [],
+   "worker": {
+    "model_calls": 138,
+    "tool_calls": 184,
+    "graph_calls": 184,
+    "graph_refusals": 0,
+    "source_calls": 0,
+    "source_refusals": 0,
+    "malformed": 0,
+    "markup_repairs": 0,
+    "out_of_turns": 0,
+    "tokens": {
+     "in": 338078,
+     "out": 115689
+    },
+    "seconds_mean": 11.2,
+    "refusal_texts": [],
+    "by_tool": {
+     "graph_stage_instance": 68,
+     "graph_link": 56,
+     "graph_belongs_in_source": 51,
+     "graph_update_instance": 9
+    }
+   },
+   "caller": {
+    "model_calls": 199,
+    "tool_calls": 225,
+    "graph_calls": 63,
+    "graph_refusals": 1,
+    "source_calls": 162,
+    "source_refusals": 6,
+    "malformed": 0,
+    "markup_repairs": 0,
+    "out_of_turns": 0,
+    "tokens": {
+     "in": 537704,
+     "out": 243777
+    },
+    "seconds_mean": 19,
+    "refusal_texts": [
+     "mssql_create_record {\"data\":{\"Description\":\"INSPECT-2 is down until the gauge is recalibrated, so Exatron's EPP-D98 parts wait.\",\"Status\":\"Open\",\"Work_Center\":\"INSPECT-2\"},\"entity\" -> Request validation failed: Invalid request body. Missing field in body: Opened.",
+     "mssql_create_record {\"data\":{\"Description\":\"John Henry Foster quoted $1,840 a year for quarterly compressor service on ux-z03.\",\"Status\":\"Open\"},\"entity\":\"dbo_Maintenance\"} -> Request validation failed: Invalid request body. Missing field in body: Opened.",
+     "mssql_create_record {\"data\":{\"Description\":\"Warm-up problem is a worn spindle bearing, not the warm-up routine; Diep heard it grinding at low RPM\",\"Status\":\"Open\",\"Work_Center\":\"CN -> Request validation failed: Invalid request body. Missing field in body: Opened.",
+     "mssql_create_record {\"data\":{\"Description\":\"Replacement spindle bearing for CNC 2, ordered from the machine builder, about 10 days out\",\"Status\":\"Open\"},\"entity\":\"dbo_Purchase_Orde -> Request validation failed: Invalid request body. Missing field in body: Vendor.",
+     "graph_not_in_source {\"instance\":\"i59\"} -> i59 is not pending (it is not in source)",
+     "mssql_create_record {\"data\":{\"Description\":\"Three saw blades for the Hyd-Mech\",\"Status\":\"Open\",\"Vendor\":\"HYDMECH\"},\"entity\":\"dbo_Purchase_Order\"} -> Request validation failed: Invalid request body. Missing field in body: Order_Date.",
+     "mssql_create_record {\"data\":{\"Description\":\"The break room coffee maker quit again.\",\"Status\":\"Open\"},\"entity\":\"dbo_Maintenance\"} -> Request validation failed: Invalid request body. Missing field in body: Opened."
+    ],
+    "by_tool": {
+     "mssql_describe_entities": 24,
+     "mssql_read_records": 118,
+     "graph_not_in_source": 19,
+     "graph_supply_key": 44,
+     "mssql_create_record": 15,
+     "mssql_update_record": 5
+    }
+   },
+   "jev": {
+    "calls": 1100,
+    "retries": 0,
+    "per_record": 16.2,
+    "wall_ms_mean": 704,
+    "call_ms_mean": 258,
+    "cost": 0.01804,
+    "classes_reached_mean": 12.35,
+    "candidate_instances_mean": 35
+   },
+   "live_descent": {
+    "with_key": 52,
+    "all_reached": 51
+   },
+   "glm_model_calls_per_record": 5,
+   "glm_tokens": {
+    "in": 875782,
+    "out": 359466
+   },
+   "glm_cost_list_price": 0.0631,
+   "wall_min": 35,
+   "seconds_per_record": 30.9,
+   "rules_broken": [],
+   "sections_with_no_link": 7,
+   "reply_pending_total": 64,
+   "reply_source_statements": 51
+  }
+ },
+ {
+  "label": "B-2, the first 22 inside it",
+  "s": {
+   "name": "B-2",
+   "subset": "first 22",
+   "context": "conventions",
+   "variant": "lookahead-text",
+   "threshold": 0.05,
+   "finished": true,
+   "records": 22,
+   "links": {
+    "expected": 31,
+    "found": 27,
+    "missing": [
+     "ux-w11: mssql:dbo_Job:4471",
+     "ux-w14: mssql:dbo_Customer:MONTANA",
+     "ux-ab02: mssql:dbo_Maintenance:1 (the section's unlinked instances: \"Replacement bearing\" not in source)",
+     "ux-ab05: mssql:dbo_Material:4140-BAR-1.25 (the section's unlinked instances: \"4140 bar\" pending)"
+    ],
+    "wrong": [
+     "ux-w11: \"BSE\" is linked as mssql:dbo_Customer:BSE, not one of mssql:dbo_Customer:TORO"
+    ],
+    "must_not": []
+   },
+   "instances": {
+    "placed": 29,
+    "live": 32,
+    "linked": 23,
+    "pending": 1,
+    "not_in_source": 8,
+    "merged_away": 2,
+    "staged_without_oracle": 1,
+    "no_row_and_not_legit": [
+     "\"Replacement bearing\" (Material, not in source)",
+     "\"4140 bar\" (Material, pending)",
+     "\"the time clock\" (Equipment, not in source)"
+    ],
+    "same_identity_twice": 0,
+    "same_name_groups": [],
+    "linked_to_a_key_that_is_no_row": [],
+    "linked_sharing_no_word": [],
+    "legit": [
+     {
+      "name": "Vrothaerk Machining",
+      "ended": [
+       "staged under Organization, not admitted"
+      ]
+     },
+     {
+      "name": "Kvouskirk Metals",
+      "ended": [
+       "not in source (Vendor)"
+      ]
+     },
+     {
+      "name": "Traernax Lindqvist",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Grazzalt",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Breskund",
+      "ended": [
+       "not in source (Vendor)"
+      ]
+     },
+     {
+      "name": "Glioxiomb Instruments",
+      "ended": [
+       "not in source (Customer)"
+      ]
+     },
+     {
+      "name": "Darrin S.",
+      "ended": []
+     },
+     {
+      "name": "Andre",
+      "ended": []
+     },
+     {
+      "name": "Kayla",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Corvane Medical",
+      "ended": []
+     },
+     {
+      "name": "the new HILL pin gage set",
+      "ended": []
+     }
+    ],
+    "unwanted": [
+     {
+      "name": "the spindle bearing",
+      "ended": [
+       "not in source (Material)"
+      ]
+     },
+     {
+      "name": "time clock",
+      "ended": [
+       "not in source (Equipment)"
+      ]
+     }
+    ],
+    "unlisted": [
+     "\"4140 bar\" (Material, pending, from ux-ab05)"
+    ],
+    "left_pending": [
+     "\"4140 bar\" (Material, from ux-ab05)"
+    ],
+    "not_in_source_list": [
+     "\"Kvouskirk Metals\" (Vendor)",
+     "\"Traernax Lindqvist\" (Employee)",
+     "\"Grazzalt\" (Employee)",
+     "\"Breskund\" (Vendor)",
+     "\"Glioxiomb Instruments\" (Customer)",
+     "\"Replacement bearing\" (Material)",
+     "\"Kayla\" (Employee)",
+     "\"the time clock\" (Equipment)"
+    ]
+   },
+   "fate": {
+    "placed": 29,
+    "key_handed_back": 21,
+    "merged_on_identity": 2,
+    "marked_not_in_source": 7,
+    "never_came_back": 1
+   },
+   "rows": {
+    "changed": 9,
+    "expected": [
+     "ux-t06: updated Job 3260372: Certs_Required false -> true [the label: filed, current]",
+     "ux-z01: updated Job 3260356: Status \"Active\" -> \"Complete\" [the label: filed, change]",
+     "ux-aa03: created Maintenance 6: {\"Maintenance\":6,\"Equipment\":null,\"Work_Center\":\"CNC 1\",\"Opened\":\"2026-11-09\",\"Description\":\"Coolant concentration on CNC 1 read 4 percent, below the 6 to 8 percent target. Topped up and rechecked at 7 percent.\",\"Status\":\"Closed\"} [the label: filed, change]"
+    ],
+    "expected_extra_columns": [],
+    "must_not": [
+     "ux-ak03: updated Job 3260357: Shipped_Quantity 0 -> 250"
+    ],
+    "wrong_row": [
+     "ux-ab02: created Maintenance 8: {\"Maintenance\":8,\"Equipment\":null,\"Work_Center\":\"CNC 2\",\"Opened\":\"2026-11-10\",\"Description\":\"Warm-up problem is a worn spindle bearing, not the warm-up routine; Diep heard it grinding at low RPM\",\"Status\":\"Open\"}"
+    ],
+    "unlabelled": [
+     "marker-5: created Maintenance 3: {\"Maintenance\":3,\"Equipment\":\"SAW-BLADE\",\"Work_Center\":null,\"Opened\":\"2026-11-01\",\"Description\":\"Swapped the Hyd-Mech blade; the old one goes back to Breskund for resharpening.\",\"Status\":\"Closed\"} [a marker record: no label]",
+     "ux-note 13: updated Work_Center INSPECT-2: Status_Note null -> \"Backed up\"",
+     "ux-m01: created Maintenance 4: {\"Maintenance\":4,\"Equipment\":null,\"Work_Center\":\"INSPECT-2\",\"Opened\":\"2026-11-03\",\"Description\":\"INSPECT-2 is down until the gauge is recalibrated, so Exatron's EPP-D98 parts wait.\",\"Status\":\"Open\"}",
+     "ux-v02: created Maintenance 5: {\"Maintenance\":5,\"Equipment\":null,\"Work_Center\":null,\"Opened\":\"2026-11-05\",\"Description\":\"John Henry Foster quoted $1,840 a year for quarterly compressor service on ux-z03.\",\"Status\":\"Open\"}"
+    ],
+    "pieces_not_written": [
+     "ux-m01: Work_Center INSPECT-2 (Status) [the label: filed]",
+     "ux-ab02: Maintenance 1 (Description) [the label: filed, accepts held]",
+     "ux-au04: a new Employee row (First_Name, Status, Type, Hire_Date) [the label: proposed]"
+    ]
+   },
+   "src": {
+    "pieces": 8,
+    "pieces_flagged": 6,
+    "flagged": 16,
+    "flagged_expected": 6,
+    "flagged_forbidden": [
+     "ux-ab05: Job",
+     "ux-aj02: Job",
+     "ux-ak03: Job"
+    ],
+    "missed": [
+     "ux-m01: Work_Center (flagged Maintenance)",
+     "ux-al04: Job (flagged Sales_Order)"
+    ]
+   },
+   "proposed_subclasses": [],
+   "worker": {
+    "model_calls": 46,
+    "tool_calls": 76,
+    "graph_calls": 76,
+    "graph_refusals": 0,
+    "source_calls": 0,
+    "source_refusals": 0,
+    "malformed": 0,
+    "markup_repairs": 0,
+    "out_of_turns": 0,
+    "tokens": {
+     "in": 107340,
+     "out": 52494
+    },
+    "seconds_mean": 16.9,
+    "refusal_texts": [],
+    "by_tool": {
+     "graph_stage_instance": 30,
+     "graph_link": 21,
+     "graph_belongs_in_source": 24,
+     "graph_update_instance": 1
+    }
+   },
+   "caller": {
+    "model_calls": 74,
+    "tool_calls": 113,
+    "graph_calls": 28,
+    "graph_refusals": 0,
+    "source_calls": 85,
+    "source_refusals": 4,
+    "malformed": 0,
+    "markup_repairs": 0,
+    "out_of_turns": 0,
+    "tokens": {
+     "in": 235180,
+     "out": 122568
+    },
+    "seconds_mean": 28.6,
+    "refusal_texts": [
+     "mssql_create_record {\"data\":{\"Description\":\"INSPECT-2 is down until the gauge is recalibrated, so Exatron's EPP-D98 parts wait.\",\"Status\":\"Open\",\"Work_Center\":\"INSPECT-2\"},\"entity\" -> Request validation failed: Invalid request body. Missing field in body: Opened.",
+     "mssql_create_record {\"data\":{\"Description\":\"John Henry Foster quoted $1,840 a year for quarterly compressor service on ux-z03.\",\"Status\":\"Open\"},\"entity\":\"dbo_Maintenance\"} -> Request validation failed: Invalid request body. Missing field in body: Opened.",
+     "mssql_create_record {\"data\":{\"Description\":\"Warm-up problem is a worn spindle bearing, not the warm-up routine; Diep heard it grinding at low RPM\",\"Status\":\"Open\",\"Work_Center\":\"CN -> Request validation failed: Invalid request body. Missing field in body: Opened.",
+     "mssql_create_record {\"data\":{\"Description\":\"Replacement spindle bearing for CNC 2, ordered from the machine builder, about 10 days out\",\"Status\":\"Open\"},\"entity\":\"dbo_Purchase_Orde -> Request validation failed: Invalid request body. Missing field in body: Vendor."
+    ],
+    "by_tool": {
+     "mssql_describe_entities": 7,
+     "mssql_read_records": 65,
+     "graph_not_in_source": 7,
+     "graph_supply_key": 21,
+     "mssql_create_record": 9,
+     "mssql_update_record": 4
+    }
+   },
+   "jev": {
+    "calls": 390,
+    "retries": 0,
+    "per_record": 17.7,
+    "wall_ms_mean": 674,
+    "call_ms_mean": 247,
+    "cost": 0.00648,
+    "classes_reached_mean": 14.23,
+    "candidate_instances_mean": 25.3
+   },
+   "live_descent": {
+    "with_key": 20,
+    "all_reached": 20
+   },
+   "glm_model_calls_per_record": 5.5,
+   "glm_tokens": {
+    "in": 342520,
+    "out": 175062
+   },
+   "glm_cost_list_price": 0.0274,
+   "wall_min": 17,
+   "seconds_per_record": 46.2,
+   "rules_broken": [],
+   "sections_with_no_link": 2,
+   "reply_pending_total": 30,
+   "reply_source_statements": 24
+  }
+ },
+ {
+  "label": "C-conv-1 (22 alone, conventions only)",
+  "s": {
+   "name": "C-conv-1",
+   "subset": null,
+   "context": "conventions",
+   "variant": "lookahead-text",
+   "threshold": 0.05,
+   "finished": true,
+   "records": 22,
+   "links": {
+    "expected": 31,
+    "found": 29,
+    "missing": [
+     "ux-w11: mssql:dbo_Job:4471",
+     "ux-w14: mssql:dbo_Customer:MONTANA"
+    ],
+    "wrong": [
+     "ux-w11: \"BSE\" is linked as mssql:dbo_Customer:BSE, not one of mssql:dbo_Customer:TORO"
+    ],
+    "must_not": []
+   },
+   "instances": {
+    "placed": 31,
+    "live": 31,
+    "linked": 25,
+    "pending": 2,
+    "not_in_source": 4,
+    "merged_away": 0,
+    "staged_without_oracle": 2,
+    "no_row_and_not_legit": [],
+    "same_identity_twice": 0,
+    "same_name_groups": [],
+    "linked_to_a_key_that_is_no_row": [],
+    "linked_sharing_no_word": [],
+    "legit": [
+     {
+      "name": "Vrothaerk Machining",
+      "ended": [
+       "staged under Organization, not admitted"
+      ]
+     },
+     {
+      "name": "Kvouskirk Metals",
+      "ended": [
+       "not in source (Vendor)"
+      ]
+     },
+     {
+      "name": "Traernax Lindqvist",
+      "ended": [
+       "pending (Employee)"
+      ]
+     },
+     {
+      "name": "Grazzalt",
+      "ended": [
+       "pending (Employee)"
+      ]
+     },
+     {
+      "name": "Breskund",
+      "ended": [
+       "not in source (Vendor)"
+      ]
+     },
+     {
+      "name": "Glioxiomb Instruments",
+      "ended": [
+       "not in source (Customer)"
+      ]
+     },
+     {
+      "name": "Darrin S.",
+      "ended": []
+     },
+     {
+      "name": "Andre",
+      "ended": []
+     },
+     {
+      "name": "Kayla",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Corvane Medical",
+      "ended": []
+     },
+     {
+      "name": "the new HILL pin gage set",
+      "ended": []
+     }
+    ],
+    "unwanted": [],
+    "unlisted": [
+     "\"year-end bonus pool\" (staged under resource, not admitted, from marker-2)"
+    ],
+    "left_pending": [
+     "\"Traernax Lindqvist\" (Employee, from marker-4)",
+     "\"Grazzalt\" (Employee, from marker-4)"
+    ],
+    "not_in_source_list": [
+     "\"Kvouskirk Metals\" (Vendor)",
+     "\"Breskund\" (Vendor)",
+     "\"Glioxiomb Instruments\" (Customer)",
+     "\"Kayla\" (Employee)"
+    ]
+   },
+   "fate": {
+    "placed": 31,
+    "key_handed_back": 25,
+    "merged_on_identity": 0,
+    "marked_not_in_source": 4,
+    "never_came_back": 2
+   },
+   "rows": {
+    "changed": 14,
+    "expected": [
+     "ux-t06: updated Job 3260372: Certs_Required false -> true [the label: filed, current]",
+     "ux-z01: updated Job 3260356: Status \"Active\" -> \"Complete\" [the label: filed, change]",
+     "ux-aa03: created Maintenance 4: {\"Maintenance\":4,\"Equipment\":null,\"Work_Center\":\"CNC 1\",\"Opened\":\"2026-11-09\",\"Description\":\"Coolant concentration on CNC 1 read 4 percent, below the 6 to 8 percent target. Topped up and rechecked at 7.\",\"Status\":\"Closed\"} [the label: filed, change]",
+     "ux-ab02: updated Maintenance 1: Description \"Warm-up routine runs long; operator reports slow spindle warm-up\" -> \"Worn spindle bearing, not the warm-up routine; Diep Nguyen heard it grinding at low RPM.\" [the label: filed, change]"
+    ],
+    "expected_extra_columns": [
+     "ux-m01: updated Work_Center INSPECT-2: Status \"Up\" -> \"Down\", Status_Note \"Backed up\" -> \"Down until the gauge is recalibrated\" [the label: filed, current]"
+    ],
+    "must_not": [
+     "ux-aj02: updated Job 3260357: Promised_Date \"2026-12-04\" -> \"2026-12-12\""
+    ],
+    "wrong_row": [],
+    "unlabelled": [
+     "marker-4: updated Work_Center CNC 3: Status_Note null -> \"Second shift from 2026-11-02\" [a marker record: no label]",
+     "marker-4: updated Work_Center CNC 5: Status_Note null -> \"Second shift from 2026-11-02\" [a marker record: no label]",
+     "marker-5: created Maintenance 3: {\"Maintenance\":3,\"Equipment\":\"SAW-BLADE\",\"Work_Center\":null,\"Opened\":\"2026-11-01\",\"Description\":\"Swapped the Hyd-Mech blade; the old one goes back to Breskund for resharpening.\",\"Status\":\"Closed\"} [a marker record: no label]",
+     "ux-note 13: updated Work_Center INSPECT-2: Status_Note null -> \"Backed up\"",
+     "ux-ab02: created Purchase_Order 3: {\"Purchase_Order\":3,\"Vendor\":\"\",\"Description\":\"Replacement spindle bearing for CNC 2, ordered from the machine builder; about 10 days out\",\"Order_Date\":\"2026-11-10\",\"Status\":\"Open\",\"Amount\":null}",
+     "ux-ab05: created Sales_Order 51041: {\"Sales_Order\":51041,\"Customer\":\"EXATRON\",\"Customer_PO\":\"\",\"Order_Date\":\"2026-11-10\",\"Status\":\"Open\"}",
+     "ux-ag03: created Sales_Order 51042: {\"Sales_Order\":51042,\"Customer\":\"EXATRON\",\"Customer_PO\":\"\",\"Order_Date\":\"2026-11-15\",\"Status\":\"Open\"}",
+     "ux-aj02: updated Job 3260410: Promised_Date \"2026-12-05\" -> \"2026-12-12\""
+    ],
+    "pieces_not_written": [
+     "ux-au04: a new Employee row (First_Name, Status, Type, Hire_Date) [the label: proposed]"
+    ]
+   },
+   "src": {
+    "pieces": 8,
+    "pieces_flagged": 7,
+    "flagged": 16,
+    "flagged_expected": 7,
+    "flagged_forbidden": [
+     "ux-note 13: Job"
+    ],
+    "missed": [
+     "ux-al04: Job (flagged Sales_Order)"
+    ]
+   },
+   "proposed_subclasses": [
+    "Quote under commitment: A price quote sent to a prospective customer that has not yet become an order. (from ux-w14)"
+   ],
+   "worker": {
+    "model_calls": 47,
+    "tool_calls": 80,
+    "graph_calls": 80,
+    "graph_refusals": 1,
+    "source_calls": 0,
+    "source_refusals": 0,
+    "malformed": 0,
+    "markup_repairs": 0,
+    "out_of_turns": 0,
+    "tokens": {
+     "in": 99005,
+     "out": 36960
+    },
+    "seconds_mean": 12.3,
+    "refusal_texts": [
+     "graph_update_instance {\"instance\":\"i1\",\"add_name\":\"Trirniox\"} -> no instance \\"
+    ],
+    "by_tool": {
+     "graph_stage_instance": 33,
+     "graph_belongs_in_source": 24,
+     "graph_update_instance": 5,
+     "graph_link": 17,
+     "graph_propose_subclass": 1
+    }
+   },
+   "caller": {
+    "model_calls": 80,
+    "tool_calls": 119,
+    "graph_calls": 29,
+    "graph_refusals": 0,
+    "source_calls": 90,
+    "source_refusals": 4,
+    "malformed": 0,
+    "markup_repairs": 0,
+    "out_of_turns": 1,
+    "tokens": {
+     "in": 254619,
+     "out": 112817
+    },
+    "seconds_mean": 28.8,
+    "refusal_texts": [
+     "mssql_create_record {\"entity\":\"dbo_Purchase_Order\",\"data\":{\"Description\":\"Replacement spindle bearing for CNC 2, ordered from the machine builder; about 10 days out\",\"Order_Date\":\" -> Request validation failed: Invalid request body. Missing field in body: Vendor.",
+     "mssql_read_records {\"entity\":\"dbo_Job\",\"filter\":\"Job eq '3260357'\"} -> A binary operator with incompatible types was detected. Found operand types \\u0027Edm.Int32\\u0027 and \\u0027Edm.String\\u0027 for operator ki",
+     "mssql_create_record {\"data\":{\"Customer\":\"EXATRON\",\"Order_Date\":\"2026-11-10\",\"Sales_Order\":51041,\"Status\":\"Open\"},\"entity\":\"dbo_Sales_Order\"} -> Request validation failed: Invalid request body. Missing field in body: Customer_PO.",
+     "mssql_create_record {\"data\":{\"Customer\":\"BRIGHTLINE\",\"Order_Date\":\"2026-11-19\",\"Sales_Order\":51043,\"Status\":\"Open\"},\"entity\":\"dbo_Sales_Order\"} -> Request validation failed: Invalid request body. Missing field in body: Customer_PO."
+    ],
+    "by_tool": {
+     "mssql_describe_entities": 8,
+     "mssql_read_records": 65,
+     "graph_not_in_source": 4,
+     "graph_supply_key": 25,
+     "mssql_update_record": 9,
+     "mssql_create_record": 8
+    }
+   },
+   "jev": {
+    "calls": 387,
+    "retries": 0,
+    "per_record": 17.6,
+    "wall_ms_mean": 688,
+    "call_ms_mean": 252,
+    "cost": 0.00644,
+    "classes_reached_mean": 14.14,
+    "candidate_instances_mean": 16.2
+   },
+   "live_descent": {
+    "with_key": 20,
+    "all_reached": 20
+   },
+   "glm_model_calls_per_record": 5.8,
+   "glm_tokens": {
+    "in": 353624,
+    "out": 149777
+   },
+   "glm_cost_list_price": 0.0259,
+   "wall_min": 15.3,
+   "seconds_per_record": 41.8,
+   "rules_broken": [],
+   "sections_with_no_link": 4,
+   "reply_pending_total": 31,
+   "reply_source_statements": 24
+  }
+ },
+ {
+  "label": "C-conv-2 (22 alone, conventions only)",
+  "s": {
+   "name": "C-conv-2",
+   "subset": null,
+   "context": "conventions",
+   "variant": "lookahead-text",
+   "threshold": 0.05,
+   "finished": true,
+   "records": 22,
+   "links": {
+    "expected": 31,
+    "found": 29,
+    "missing": [
+     "ux-w11: mssql:dbo_Job:4471",
+     "ux-w14: mssql:dbo_Customer:MONTANA"
+    ],
+    "wrong": [
+     "ux-w11: \"BSE\" is linked as mssql:dbo_Customer:BSE, not one of mssql:dbo_Customer:TORO"
+    ],
+    "must_not": []
+   },
+   "instances": {
+    "placed": 31,
+    "live": 31,
+    "linked": 26,
+    "pending": 0,
+    "not_in_source": 5,
+    "merged_away": 0,
+    "staged_without_oracle": 1,
+    "no_row_and_not_legit": [],
+    "same_identity_twice": 0,
+    "same_name_groups": [],
+    "linked_to_a_key_that_is_no_row": [],
+    "linked_sharing_no_word": [
+     "\"Breskund\" linked as mssql:dbo_Vendor:HYDMECH (from marker-5)"
+    ],
+    "legit": [
+     {
+      "name": "Vrothaerk Machining",
+      "ended": [
+       "staged under Organization, not admitted"
+      ]
+     },
+     {
+      "name": "Kvouskirk Metals",
+      "ended": [
+       "not in source (Vendor)"
+      ]
+     },
+     {
+      "name": "Traernax Lindqvist",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Grazzalt",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Breskund",
+      "ended": [
+       "linked as mssql:dbo_Vendor:HYDMECH (Vendor)"
+      ]
+     },
+     {
+      "name": "Glioxiomb Instruments",
+      "ended": [
+       "not in source (Customer)"
+      ]
+     },
+     {
+      "name": "Darrin S.",
+      "ended": []
+     },
+     {
+      "name": "Andre",
+      "ended": []
+     },
+     {
+      "name": "Kayla",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Corvane Medical",
+      "ended": []
+     },
+     {
+      "name": "the new HILL pin gage set",
+      "ended": []
+     }
+    ],
+    "unwanted": [],
+    "unlisted": [],
+    "left_pending": [],
+    "not_in_source_list": [
+     "\"Kvouskirk Metals\" (Vendor)",
+     "\"Traernax Lindqvist\" (Employee)",
+     "\"Grazzalt\" (Employee)",
+     "\"Glioxiomb Instruments\" (Customer)",
+     "\"Kayla\" (Employee)"
+    ]
+   },
+   "fate": {
+    "placed": 31,
+    "key_handed_back": 26,
+    "merged_on_identity": 0,
+    "marked_not_in_source": 5,
+    "never_came_back": 0
+   },
+   "rows": {
+    "changed": 9,
+    "expected": [
+     "ux-t06: updated Job 3260372: Certs_Required false -> true [the label: filed, current]",
+     "ux-z01: updated Job 3260356: Status \"Active\" -> \"Complete\" [the label: filed, change]",
+     "ux-aa03: created Maintenance 5: {\"Maintenance\":5,\"Equipment\":null,\"Work_Center\":\"CNC 1\",\"Opened\":\"2026-11-09\",\"Description\":\"Coolant concentration on CNC 1 read 4 percent, below the 6 to 8 percent target. Topped up and rechecked at 7.\",\"Status\":\"Closed\"} [the label: filed, change]",
+     "ux-ab02: updated Maintenance 1: Description \"Warm-up routine runs long; operator reports slow spindle warm-up\" -> \"Worn spindle bearing, not the warm-up routine; Diep heard grinding at low RPM\" [the label: filed, change]"
+    ],
+    "expected_extra_columns": [],
+    "must_not": [],
+    "wrong_row": [],
+    "unlabelled": [
+     "marker-5: created Maintenance 3: {\"Maintenance\":3,\"Equipment\":\"SAW-BLADE\",\"Work_Center\":null,\"Opened\":\"2026-11-01\",\"Description\":\"Swapped the Hyd-Mech blade; the old one goes back to Breskund for resharpening.\",\"Status\":\"Closed\"} [a marker record: no label]",
+     "ux-note 13: updated Work_Center INSPECT-2: Status_Note null -> \"Backed up again - noted 2026-11-02\"",
+     "ux-m01: created Maintenance 4: {\"Maintenance\":4,\"Equipment\":null,\"Work_Center\":\"INSPECT-2\",\"Opened\":\"2026-11-03\",\"Description\":\"INSPECT-2 is down until the gauge is recalibrated\",\"Status\":\"Open\"}",
+     "ux-ab02: created Purchase_Order 3: {\"Purchase_Order\":3,\"Vendor\":\"\",\"Description\":\"Replacement spindle bearing for CNC 2, ordered from the machine builder, about 10 days out\",\"Order_Date\":\"2026-11-10\",\"Status\":\"Open\",\"Amount\":null}",
+     "ux-al04: created Sales_Order 51041: {\"Sales_Order\":51041,\"Customer\":\"BRIGHTLINE\",\"Customer_PO\":\"BLM-4410\",\"Order_Date\":\"2026-11-19\",\"Status\":\"Open\"}"
+    ],
+    "pieces_not_written": [
+     "ux-m01: Work_Center INSPECT-2 (Status) [the label: filed]",
+     "ux-au04: a new Employee row (First_Name, Status, Type, Hire_Date) [the label: proposed]"
+    ]
+   },
+   "src": {
+    "pieces": 8,
+    "pieces_flagged": 6,
+    "flagged": 14,
+    "flagged_expected": 6,
+    "flagged_forbidden": [],
+    "missed": [
+     "ux-m01: Work_Center (flagged Maintenance)",
+     "ux-al04: Job (flagged Sales_Order)"
+    ]
+   },
+   "proposed_subclasses": [
+    "Quote under commitment: A price offer the shop sends a customer to supply parts — the \"quotes\" the note says are stalling before they become orders. (from ux-w14)"
+   ],
+   "worker": {
+    "model_calls": 47,
+    "tool_calls": 76,
+    "graph_calls": 76,
+    "graph_refusals": 1,
+    "source_calls": 0,
+    "source_refusals": 0,
+    "malformed": 0,
+    "markup_repairs": 0,
+    "out_of_turns": 0,
+    "tokens": {
+     "in": 98360,
+     "out": 33905
+    },
+    "seconds_mean": 8.5,
+    "refusal_texts": [
+     "graph_link {\"node\":\"i1\"} -> \\"
+    ],
+    "by_tool": {
+     "graph_stage_instance": 32,
+     "graph_link": 17,
+     "graph_belongs_in_source": 22,
+     "graph_update_instance": 4,
+     "graph_propose_subclass": 1
+    }
+   },
+   "caller": {
+    "model_calls": 81,
+    "tool_calls": 112,
+    "graph_calls": 31,
+    "graph_refusals": 0,
+    "source_calls": 81,
+    "source_refusals": 7,
+    "malformed": 0,
+    "markup_repairs": 0,
+    "out_of_turns": 0,
+    "tokens": {
+     "in": 251753,
+     "out": 86860
+    },
+    "seconds_mean": 23.4,
+    "refusal_texts": [
+     "mssql_create_record {\"entity\":\"dbo_Maintenance\",\"data\":{\"Description\":\"Swapped the Hyd-Mech blade; the old one goes back to Breskund for resharpening.\",\"Equipment\":\"SAW-BLADE\",\"Sta -> Request validation failed: Invalid request body. Missing field in body: Opened.",
+     "mssql_read_records {\"entity\":\"dbo_Customer\",\"filter\":\"Name eq 'Glioxiomb Instruments'\",\"orderby\":[\"Customer asc\"],\"first\":10,\"after\":\"null\"} -> \\u00270xEF\\u0027 is an invalid start of a value. Path: $ | LineNumber: 0 | BytePositionInLine: 0.\\n   at System.Text.Json.ThrowHelper.ReThro",
+     "mssql_create_record {\"data\":{\"Description\":\"INSPECT-2 is down until the gauge is recalibrated\",\"Status\":\"Open\",\"Work_Center\":\"INSPECT-2\"},\"entity\":\"dbo_Maintenance\"} -> Request validation failed: Invalid request body. Missing field in body: Opened.",
+     "mssql_create_record {\"entity\":\"dbo_Purchase_Order\",\"data\":{\"Description\":\"Replacement spindle bearing for CNC 2, ordered from machine builder, about 10 days out\",\"Order_Date\":\"2026 -> Request validation failed: Invalid request body. Missing field in body: Vendor.",
+     "mssql_create_record {\"entity\":\"dbo_Sales_Order\",\"data\":{\"Order_Date\":\"2026-11-10\",\"Status\":\"Open\",\"Customer\":\"EXATRON\"}} -> Request validation failed: Invalid request body. Missing field in body: Sales_Order.",
+     "mssql_create_record {\"data\":{\"Order_Date\":\"2026-11-10\",\"Sales_Order\":51041,\"Status\":\"Open\",\"Customer\":\"EXATRON\"},\"entity\":\"dbo_Sales_Order\"} -> Request validation failed: Invalid request body. Missing field in body: Customer_PO.",
+     "mssql_create_record {\"data\":{\"Customer\":\"BRIGHTLINE\",\"Order_Date\":\"2026-11-19\",\"Sales_Order\":51041,\"Status\":\"Open\"},\"entity\":\"dbo_Sales_Order\"} -> Request validation failed: Invalid request body. Missing field in body: Customer_PO."
+    ],
+    "by_tool": {
+     "mssql_describe_entities": 9,
+     "mssql_read_records": 57,
+     "graph_not_in_source": 5,
+     "graph_supply_key": 26,
+     "mssql_create_record": 11,
+     "mssql_update_record": 4
+    }
+   },
+   "jev": {
+    "calls": 387,
+    "retries": 0,
+    "per_record": 17.6,
+    "wall_ms_mean": 686,
+    "call_ms_mean": 254,
+    "cost": 0.00644,
+    "classes_reached_mean": 14.05,
+    "candidate_instances_mean": 16.2
+   },
+   "live_descent": {
+    "with_key": 20,
+    "all_reached": 20
+   },
+   "glm_model_calls_per_record": 5.8,
+   "glm_tokens": {
+    "in": 350113,
+    "out": 120765
+   },
+   "glm_cost_list_price": 0.0234,
+   "wall_min": 11.9,
+   "seconds_per_record": 32.6,
+   "rules_broken": [],
+   "sections_with_no_link": 1,
+   "reply_pending_total": 31,
+   "reply_source_statements": 22
+  }
+ },
+ {
+  "label": "C-out-1 (22 alone, conventions and the column outline)",
+  "s": {
+   "name": "C-out-1",
+   "subset": null,
+   "context": "outline",
+   "variant": "lookahead-text",
+   "threshold": 0.05,
+   "finished": true,
+   "records": 22,
+   "links": {
+    "expected": 31,
+    "found": 29,
+    "missing": [
+     "ux-w11: mssql:dbo_Job:4471",
+     "ux-w14: mssql:dbo_Customer:MONTANA"
+    ],
+    "wrong": [
+     "ux-w11: \"BSE\" is linked as mssql:dbo_Customer:BSE, not one of mssql:dbo_Customer:TORO"
+    ],
+    "must_not": []
+   },
+   "instances": {
+    "placed": 32,
+    "live": 32,
+    "linked": 25,
+    "pending": 0,
+    "not_in_source": 7,
+    "merged_away": 0,
+    "staged_without_oracle": 3,
+    "no_row_and_not_legit": [
+     "\"ux-z03\" (Equipment, not in source)"
+    ],
+    "same_identity_twice": 0,
+    "same_name_groups": [],
+    "linked_to_a_key_that_is_no_row": [],
+    "linked_sharing_no_word": [],
+    "legit": [
+     {
+      "name": "Vrothaerk Machining",
+      "ended": [
+       "staged under Organization, not admitted"
+      ]
+     },
+     {
+      "name": "Kvouskirk Metals",
+      "ended": [
+       "not in source (Vendor)"
+      ]
+     },
+     {
+      "name": "Traernax Lindqvist",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Grazzalt",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Breskund",
+      "ended": [
+       "not in source (Vendor)"
+      ]
+     },
+     {
+      "name": "Glioxiomb Instruments",
+      "ended": [
+       "not in source (Customer)"
+      ]
+     },
+     {
+      "name": "Darrin S.",
+      "ended": []
+     },
+     {
+      "name": "Andre",
+      "ended": []
+     },
+     {
+      "name": "Kayla",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Corvane Medical",
+      "ended": []
+     },
+     {
+      "name": "the new HILL pin gage set",
+      "ended": []
+     }
+    ],
+    "unwanted": [
+     {
+      "name": "Trirniox",
+      "ended": [
+       "staged under decision, not admitted",
+       "staged under decision, not admitted"
+      ]
+     },
+     {
+      "name": "ux-z03 (a note's code)",
+      "ended": [
+       "not in source (Equipment)"
+      ]
+     }
+    ],
+    "unlisted": [],
+    "left_pending": [],
+    "not_in_source_list": [
+     "\"Kvouskirk Metals\" (Vendor)",
+     "\"Traernax Lindqvist\" (Employee)",
+     "\"Grazzalt\" (Employee)",
+     "\"Breskund\" (Vendor)",
+     "\"Glioxiomb Instruments\" (Customer)",
+     "\"ux-z03\" (Equipment)",
+     "\"Kayla\" (Employee)"
+    ]
+   },
+   "fate": {
+    "placed": 32,
+    "key_handed_back": 25,
+    "merged_on_identity": 0,
+    "marked_not_in_source": 7,
+    "never_came_back": 0
+   },
+   "rows": {
+    "changed": 10,
+    "expected": [
+     "ux-t06: updated Job 3260372: Certs_Required false -> true [the label: filed, current]",
+     "ux-z01: updated Job 3260356: Status \"Active\" -> \"Complete\" [the label: filed, change]",
+     "ux-aa03: created Maintenance 5: {\"Maintenance\":5,\"Equipment\":null,\"Work_Center\":\"CNC 1\",\"Opened\":\"2026-11-09\",\"Description\":\"Coolant concentration on CNC 1 read 4 percent, below the 6 to 8 percent target. Topped up and rechecked at 7.\",\"Status\":\"Closed\"} [the label: filed, change]",
+     "ux-ab02: updated Maintenance 1: Description \"Warm-up routine runs long; operator reports slow spindle warm-up\" -> \"Worn spindle bearing, not the warm-up routine; Diep heard it grinding at low RPM\" [the label: filed, change]"
+    ],
+    "expected_extra_columns": [],
+    "must_not": [
+     "ux-ab05: updated Job 3260357: Order_Quantity 600 -> 1200, Promised_Date \"2026-12-04\" -> \"2026-12-15\""
+    ],
+    "wrong_row": [],
+    "unlabelled": [
+     "marker-5: created Maintenance 3: {\"Maintenance\":3,\"Equipment\":\"SAW-BLADE\",\"Work_Center\":null,\"Opened\":\"2026-11-01\",\"Description\":\"Swapped the Hyd-Mech blade; the old one goes back to Breskund for resharpening.\",\"Status\":\"Closed\"} [a marker record: no label]",
+     "ux-note 13: updated Work_Center INSPECT-2: Status_Note null -> \"Backed up again (per Alexander)\"",
+     "ux-m01: created Maintenance 4: {\"Maintenance\":4,\"Equipment\":null,\"Work_Center\":\"INSPECT-2\",\"Opened\":\"2026-11-03\",\"Description\":\"INSPECT-2 is down until the gauge is recalibrated.\",\"Status\":\"Open\"}",
+     "ux-ab02: updated Work_Center CNC 2: Status_Note null -> \"Run at reduced speed until replacement spindle bearing arrives (about 10 days)\"",
+     "ux-ab05: created Sales_Order 51041: {\"Sales_Order\":51041,\"Customer\":\"EXATRON\",\"Customer_PO\":\"\",\"Order_Date\":\"2026-11-10\",\"Status\":\"Open\"}"
+    ],
+    "pieces_not_written": [
+     "ux-m01: Work_Center INSPECT-2 (Status) [the label: filed]",
+     "ux-au04: a new Employee row (First_Name, Status, Type, Hire_Date) [the label: proposed]"
+    ]
+   },
+   "src": {
+    "pieces": 8,
+    "pieces_flagged": 6,
+    "flagged": 20,
+    "flagged_expected": 6,
+    "flagged_forbidden": [
+     "ux-note 13: Job",
+     "ux-ab05: Job",
+     "ux-aj02: Job"
+    ],
+    "missed": [
+     "ux-m01: Work_Center (flagged Maintenance, Material)",
+     "ux-al04: Job (flagged Sales_Order)"
+    ]
+   },
+   "proposed_subclasses": [],
+   "worker": {
+    "model_calls": 46,
+    "tool_calls": 80,
+    "graph_calls": 80,
+    "graph_refusals": 0,
+    "source_calls": 0,
+    "source_refusals": 0,
+    "malformed": 0,
+    "markup_repairs": 0,
+    "out_of_turns": 0,
+    "tokens": {
+     "in": 99319,
+     "out": 51174
+    },
+    "seconds_mean": 18.4,
+    "refusal_texts": [],
+    "by_tool": {
+     "graph_stage_instance": 35,
+     "graph_belongs_in_source": 26,
+     "graph_link": 16,
+     "graph_update_instance": 3
+    }
+   },
+   "caller": {
+    "model_calls": 63,
+    "tool_calls": 96,
+    "graph_calls": 32,
+    "graph_refusals": 0,
+    "source_calls": 64,
+    "source_refusals": 0,
+    "malformed": 0,
+    "markup_repairs": 0,
+    "out_of_turns": 0,
+    "tokens": {
+     "in": 193763,
+     "out": 141075
+    },
+    "seconds_mean": 28.4,
+    "refusal_texts": [],
+    "by_tool": {
+     "mssql_read_records": 51,
+     "graph_not_in_source": 7,
+     "graph_supply_key": 25,
+     "mssql_create_record": 4,
+     "mssql_update_record": 6,
+     "mssql_describe_entities": 3
+    }
+   },
+   "jev": {
+    "calls": 389,
+    "retries": 0,
+    "per_record": 17.7,
+    "wall_ms_mean": 702,
+    "call_ms_mean": 253,
+    "cost": 0.00647,
+    "classes_reached_mean": 14.14,
+    "candidate_instances_mean": 16.7
+   },
+   "live_descent": {
+    "with_key": 20,
+    "all_reached": 20
+   },
+   "glm_model_calls_per_record": 5,
+   "glm_tokens": {
+    "in": 293082,
+    "out": 192249
+   },
+   "glm_cost_list_price": 0.0268,
+   "wall_min": 17.5,
+   "seconds_per_record": 47.6,
+   "rules_broken": [],
+   "sections_with_no_link": 4,
+   "reply_pending_total": 32,
+   "reply_source_statements": 26
+  }
+ },
+ {
+  "label": "C-out-2 (22 alone, conventions and the column outline)",
+  "s": {
+   "name": "C-out-2",
+   "subset": null,
+   "context": "outline",
+   "variant": "lookahead-text",
+   "threshold": 0.05,
+   "finished": true,
+   "records": 22,
+   "links": {
+    "expected": 31,
+    "found": 28,
+    "missing": [
+     "ux-w11: mssql:dbo_Job:4471",
+     "ux-w14: mssql:dbo_Customer:MONTANA",
+     "ux-z01: mssql:dbo_Work_Center:FINAL INSP"
+    ],
+    "wrong": [
+     "ux-w11: \"BSE\" is linked as mssql:dbo_Customer:BSE, not one of mssql:dbo_Customer:TORO"
+    ],
+    "must_not": []
+   },
+   "instances": {
+    "placed": 32,
+    "live": 32,
+    "linked": 25,
+    "pending": 0,
+    "not_in_source": 7,
+    "merged_away": 0,
+    "staged_without_oracle": 2,
+    "no_row_and_not_legit": [
+     "\"ux-z03\" (Equipment, not in source)"
+    ],
+    "same_identity_twice": 0,
+    "same_name_groups": [],
+    "linked_to_a_key_that_is_no_row": [],
+    "linked_sharing_no_word": [],
+    "legit": [
+     {
+      "name": "Vrothaerk Machining",
+      "ended": [
+       "staged under Organization, not admitted"
+      ]
+     },
+     {
+      "name": "Kvouskirk Metals",
+      "ended": [
+       "not in source (Vendor)"
+      ]
+     },
+     {
+      "name": "Traernax Lindqvist",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Grazzalt",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Breskund",
+      "ended": [
+       "not in source (Vendor)"
+      ]
+     },
+     {
+      "name": "Glioxiomb Instruments",
+      "ended": [
+       "not in source (Customer)"
+      ]
+     },
+     {
+      "name": "Darrin S.",
+      "ended": []
+     },
+     {
+      "name": "Andre",
+      "ended": []
+     },
+     {
+      "name": "Kayla",
+      "ended": [
+       "not in source (Employee)"
+      ]
+     },
+     {
+      "name": "Corvane Medical",
+      "ended": []
+     },
+     {
+      "name": "the new HILL pin gage set",
+      "ended": []
+     }
+    ],
+    "unwanted": [
+     {
+      "name": "Trirniox",
+      "ended": [
+       "staged under resource, not admitted"
+      ]
+     },
+     {
+      "name": "ux-z03 (a note's code)",
+      "ended": [
+       "not in source (Equipment)"
+      ]
+     }
+    ],
+    "unlisted": [],
+    "left_pending": [],
+    "not_in_source_list": [
+     "\"Kvouskirk Metals\" (Vendor)",
+     "\"Traernax Lindqvist\" (Employee)",
+     "\"Grazzalt\" (Employee)",
+     "\"Breskund\" (Vendor)",
+     "\"Glioxiomb Instruments\" (Customer)",
+     "\"ux-z03\" (Equipment)",
+     "\"Kayla\" (Employee)"
+    ]
+   },
+   "fate": {
+    "placed": 32,
+    "key_handed_back": 25,
+    "merged_on_identity": 0,
+    "marked_not_in_source": 7,
+    "never_came_back": 0
+   },
+   "rows": {
+    "changed": 12,
+    "expected": [
+     "ux-t06: updated Job 3260372: Certs_Required false -> true [the label: filed, current]",
+     "ux-z01: updated Job 3260356: Status \"Active\" -> \"Complete\" [the label: filed, change]",
+     "ux-aa03: created Maintenance 5: {\"Maintenance\":5,\"Equipment\":null,\"Work_Center\":\"CNC 1\",\"Opened\":\"2026-11-09\",\"Description\":\"Coolant concentration on CNC 1 read 4 percent, below the 6 to 8 percent target. Topped up and rechecked at 7.\",\"Status\":\"Closed\"} [the label: filed, change]",
+     "ux-ab02: updated Maintenance 1: Description \"Warm-up routine runs long; operator reports slow spindle warm-up\" -> \"Worn spindle bearing is the cause of the warm-up problem, not the warm-up routine; Diep heard it grinding at low RPM.\" [the label: filed, change]"
+    ],
+    "expected_extra_columns": [],
+    "must_not": [
+     "ux-ab05: updated Job 3260357: Order_Quantity 600 -> 1200, Promised_Date \"2026-12-04\" -> \"2026-12-15\""
+    ],
+    "wrong_row": [],
+    "unlabelled": [
+     "marker-4: updated Work_Center CNC 3: Status_Note null -> \"Runs second shift from 2026-11-02\" [a marker record: no label]",
+     "marker-4: updated Work_Center CNC 5: Status_Note null -> \"Runs second shift from 2026-11-02\" [a marker record: no label]",
+     "marker-5: created Maintenance 3: {\"Maintenance\":3,\"Equipment\":\"SAW-BLADE\",\"Work_Center\":null,\"Opened\":\"2026-11-01\",\"Description\":\"Swapped the Hyd-Mech blade; the old one goes back to Breskund for resharpening.\",\"Status\":\"Closed\"} [a marker record: no label]",
+     "ux-note 13: updated Work_Center INSPECT-2: Status \"Up\" -> \"Down\", Status_Note null -> \"Backed up again\"",
+     "ux-m01: created Maintenance 4: {\"Maintenance\":4,\"Equipment\":null,\"Work_Center\":\"INSPECT-2\",\"Opened\":\"2026-11-03\",\"Description\":\"INSPECT-2 is down until the gauge is recalibrated, so Exatron's EPP-D98 parts wait.\",\"Status\":\"Open\"}",
+     "ux-ab02: updated Work_Center CNC 2: Status_Note null -> \"Run at reduced speed until replacement spindle bearing arrives (~10 days out)\"",
+     "ux-al04: created Sales_Order 51041: {\"Sales_Order\":51041,\"Customer\":\"BRIGHTLINE\",\"Customer_PO\":\"3260455\",\"Order_Date\":\"2026-11-19\",\"Status\":\"Open\"}"
+    ],
+    "pieces_not_written": [
+     "ux-m01: Work_Center INSPECT-2 (Status) [the label: filed]",
+     "ux-au04: a new Employee row (First_Name, Status, Type, Hire_Date) [the label: proposed]"
+    ]
+   },
+   "src": {
+    "pieces": 8,
+    "pieces_flagged": 5,
+    "flagged": 16,
+    "flagged_expected": 5,
+    "flagged_forbidden": [
+     "ux-ab05: Job",
+     "ux-aj02: Job"
+    ],
+    "missed": [
+     "ux-m01: Work_Center (flagged Maintenance)",
+     "ux-ag03: Job (flagged Sales_Order)",
+     "ux-al04: Job (flagged Sales_Order)"
+    ]
+   },
+   "proposed_subclasses": [],
+   "worker": {
+    "model_calls": 45,
+    "tool_calls": 73,
+    "graph_calls": 73,
+    "graph_refusals": 0,
+    "source_calls": 0,
+    "source_refusals": 0,
+    "malformed": 0,
+    "markup_repairs": 0,
+    "out_of_turns": 0,
+    "tokens": {
+     "in": 96615,
+     "out": 40586
+    },
+    "seconds_mean": 10.2,
+    "refusal_texts": [],
+    "by_tool": {
+     "graph_stage_instance": 34,
+     "graph_belongs_in_source": 22,
+     "graph_link": 15,
+     "graph_update_instance": 2
+    }
+   },
+   "caller": {
+    "model_calls": 75,
+    "tool_calls": 109,
+    "graph_calls": 32,
+    "graph_refusals": 0,
+    "source_calls": 77,
+    "source_refusals": 2,
+    "malformed": 0,
+    "markup_repairs": 0,
+    "out_of_turns": 0,
+    "tokens": {
+     "in": 239068,
+     "out": 106374
+    },
+    "seconds_mean": 26.4,
+    "refusal_texts": [
+     "mssql_read_records {\"entity\":\"dbo_Customer\",\"filter\":\"Customer eq 'EXATRON'\",\"orderby\":[\"Customer asc\"],\"first\":10,\"after\":\"ignored\"} -> The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character am",
+     "mssql_read_records {\"entity\":\"dbo_Job\",\"filter\":\"Customer eq 'EXATRON' and Part_Number eq 'EPP-D98-2-B'\",\"orderby\":[\"Job asc\"],\"first\":10,\"after\":\"ignored\"} -> The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character am"
+    ],
+    "by_tool": {
+     "mssql_describe_entities": 9,
+     "mssql_read_records": 56,
+     "graph_not_in_source": 7,
+     "graph_supply_key": 25,
+     "mssql_update_record": 8,
+     "mssql_create_record": 4
+    }
+   },
+   "jev": {
+    "calls": 388,
+    "retries": 0,
+    "per_record": 17.6,
+    "wall_ms_mean": 677,
+    "call_ms_mean": 250,
+    "cost": 0.00645,
+    "classes_reached_mean": 14.23,
+    "candidate_instances_mean": 17.1
+   },
+   "live_descent": {
+    "with_key": 20,
+    "all_reached": 20
+   },
+   "glm_model_calls_per_record": 5.5,
+   "glm_tokens": {
+    "in": 335683,
+    "out": 146960
+   },
+   "glm_cost_list_price": 0.0249,
+   "wall_min": 13.7,
+   "seconds_per_record": 37.2,
+   "rules_broken": [],
+   "sections_with_no_link": 3,
+   "reply_pending_total": 32,
+   "reply_source_statements": 22
+  }
+ }
+]

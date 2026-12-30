@@ -1,0 +1,12 @@
+{
+ "turns": [
+  732,
+  226
+ ],
+ "variants": {
+  "none": 828,
+  "last_only": 1053,
+  "both": 1785,
+  "both_with_thinking_param": 1785
+ }
+}

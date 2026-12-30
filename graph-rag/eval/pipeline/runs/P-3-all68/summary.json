@@ -1,0 +1,401 @@
+{
+  "run": 3,
+  "records": 68,
+  "pieces": {
+    "pieces": 75,
+    "exact": 57,
+    "accepted": 4,
+    "wrong": 14,
+    "missing": 0,
+    "wrongTarget": 3,
+    "wrongRule": 11,
+    "extra": 14,
+    "extraWrites": 0
+  },
+  "links": {
+    "expected": 82,
+    "found": 70,
+    "wrong": 2
+  },
+  "must_not": [],
+  "rows_gate": true,
+  "changes": [
+    {
+      "kind": "updated",
+      "key": "mssql:dbo_Job:3260356",
+      "columns": [
+        "Status"
+      ],
+      "before": {
+        "Job": 3260356,
+        "Customer": "EXATRON",
+        "Sales_Order": 51012,
+        "Part_Number": "EPP-D98-1-A",
+        "Order_Quantity": 800,
+        "Shipped_Quantity": 0,
+        "Unit_Price": 12.75,
+        "Status": "Active",
+        "Promised_Date": "2026-11-12",
+        "Certs_Required": false,
+        "Priority": 3
+      },
+      "after": {
+        "Job": 3260356,
+        "Customer": "EXATRON",
+        "Sales_Order": 51012,
+        "Part_Number": "EPP-D98-1-A",
+        "Order_Quantity": 800,
+        "Shipped_Quantity": 0,
+        "Unit_Price": 12.75,
+        "Status": "Complete",
+        "Promised_Date": "2026-11-12",
+        "Certs_Required": false,
+        "Priority": 3
+      }
+    },
+    {
+      "kind": "updated",
+      "key": "mssql:dbo_Job:3260372",
+      "columns": [
+        "Certs_Required"
+      ],
+      "before": {
+        "Job": 3260372,
+        "Customer": "BSE",
+        "Sales_Order": 51019,
+        "Part_Number": "AET-BRG-HSG",
+        "Order_Quantity": 120,
+        "Shipped_Quantity": 0,
+        "Unit_Price": 32,
+        "Status": "Active",
+        "Promised_Date": "2026-11-20",
+        "Certs_Required": false,
+        "Priority": 4
+      },
+      "after": {
+        "Job": 3260372,
+        "Customer": "BSE",
+        "Sales_Order": 51019,
+        "Part_Number": "AET-BRG-HSG",
+        "Order_Quantity": 120,
+        "Shipped_Quantity": 0,
+        "Unit_Price": 32,
+        "Status": "Active",
+        "Promised_Date": "2026-11-20",
+        "Certs_Required": true,
+        "Priority": 4
+      }
+    },
+    {
+      "kind": "created",
+      "key": "mssql:dbo_Maintenance:3",
+      "columns": [
+        "Opened",
+        "Description",
+        "Status"
+      ],
+      "before": null,
+      "after": {
+        "Maintenance": 3,
+        "Equipment": null,
+        "Work_Center": null,
+        "Opened": "2026-11-01",
+        "Description": "Swapped the Hyd-Mech blade",
+        "Status": "Closed"
+      }
+    },
+    {
+      "kind": "created",
+      "key": "mssql:dbo_Maintenance:4",
+      "columns": [
+        "Work_Center",
+        "Opened",
+        "Description",
+        "Status"
+      ],
+      "before": null,
+      "after": {
+        "Maintenance": 4,
+        "Equipment": null,
+        "Work_Center": "CNC 1",
+        "Opened": "2026-11-09",
+        "Description": "Topped up and rechecked at 7.",
+        "Status": "Closed"
+      }
+    },
+    {
+      "kind": "updated",
+      "key": "mssql:dbo_Work_Center:INSPECT-2",
+      "columns": [
+        "Status",
+        "Status_Note"
+      ],
+      "before": {
+        "Work_Center": "INSPECT-2",
+        "Description": "In-process inspection, gage bench",
+        "Department": "Quality",
+        "Status": "Up",
+        "Status_Note": null
+      },
+      "after": {
+        "Work_Center": "INSPECT-2",
+        "Description": "In-process inspection, gage bench",
+        "Department": "Quality",
+        "Status": "Down",
+        "Status_Note": "Lucas says INSPECT-2 is down until the gauge is recalibrated"
+      }
+    }
+  ],
+  "entries": {
+    "total": 102,
+    "by_outcome": {
+      "kept": 68,
+      "proposed": 3,
+      "held": 26,
+      "filed": 5
+    },
+    "by_kind": {
+      "kept:graph-note": 65,
+      "proposed:needs-rights": 3,
+      "held:fields-disagreed": 2,
+      "filed:add": 2,
+      "held:destination": 8,
+      "held:class": 7,
+      "filed:update": 3,
+      "held:row-not-named": 2,
+      "kept:graph-part-disagreed": 1,
+      "held:target": 2,
+      "kept:neither": 2,
+      "held:unreadable": 2,
+      "held:target-unclear": 3
+    },
+    "scored_notes": 89
+  },
+  "model": {
+    "calls": 453,
+    "questions_asked": 439,
+    "per_record": 6.7,
+    "by_step": {
+      "split": {
+        "calls": 69,
+        "unparseable": 0,
+        "outside_choices": 1,
+        "retries": 1,
+        "unanswered": 0
+      },
+      "choose": {
+        "calls": 212,
+        "unparseable": 7,
+        "outside_choices": 5,
+        "retries": 10,
+        "unanswered": 2
+      },
+      "fill": {
+        "calls": 172,
+        "unparseable": 2,
+        "outside_choices": 1,
+        "retries": 3,
+        "unanswered": 0
+      }
+    },
+    "unparseable": 9,
+    "outside_choices": 7,
+    "retries": 14,
+    "unanswered": 2,
+    "failed_calls": 0,
+    "http_retries": 2,
+    "form_corrections": 3,
+    "tokens_in": 408086,
+    "tokens_out": 569288,
+    "providers": {
+      "Wafer": 26,
+      "Cohere": 37,
+      "Makora": 26,
+      "Venice": 19,
+      "Friendli": 22,
+      "Crusoe": 17,
+      "Together": 45,
+      "DigitalOcean": 38,
+      "InferenceNet": 79,
+      "Particle AI": 37,
+      "River": 27,
+      "Reka": 31,
+      "Fireworks": 5,
+      "BaseTen": 23,
+      "Inceptron": 9,
+      "DekaLLM": 5,
+      "DeepInfra": 2,
+      "Parasail": 3,
+      "NextBit": 2
+    }
+  },
+  "form_errors": {
+    "total": 5,
+    "by_kind": {
+      "value": 5
+    }
+  },
+  "disagreements": {
+    "total": 43,
+    "by_kind": {
+      "weak-mention": 5,
+      "new-thing-class": 1,
+      "class-settled-by-ancestor": 8,
+      "field": 2,
+      "destination": 8,
+      "class": 7,
+      "graph-part": 4,
+      "mention": 6,
+      "target": 2
+    },
+    "pieces": 99,
+    "pieces_with_step3": 19
+  },
+  "questions": {
+    "total": 34,
+    "by_kind": {
+      "fields-disagreed": 2,
+      "destination": 8,
+      "class": 7,
+      "mention": 8,
+      "row-not-named": 2,
+      "target": 2,
+      "unreadable": 2,
+      "target-unclear": 3
+    },
+    "to": {
+      "alice": 20,
+      "bob": 14
+    }
+  },
+  "split": {
+    "records": 68,
+    "pieces": 101,
+    "not_verbatim": 0,
+    "fallback": 0,
+    "uncovered_words": 21
+  },
+  "created": {
+    "things": [
+      {
+        "note": "marker-1",
+        "piece": 0,
+        "name": "Vrothaerk Machining",
+        "class": "organization",
+        "rid": "#1:36"
+      },
+      {
+        "note": "marker-4",
+        "piece": 0,
+        "name": "Traernax Lindqvist",
+        "class": "employee",
+        "rid": "#1:37"
+      },
+      {
+        "note": "marker-3",
+        "piece": 0,
+        "name": "Kvouskirk Metals",
+        "class": "vendor",
+        "rid": "#1:39"
+      },
+      {
+        "note": "marker-5",
+        "piece": 1,
+        "name": "Breskund",
+        "class": "vendor",
+        "rid": "#1:48"
+      },
+      {
+        "note": "marker-6",
+        "piece": 0,
+        "name": "Glioxiomb Instruments",
+        "class": "customer",
+        "rid": "#1:2053"
+      },
+      {
+        "note": "marker-4",
+        "piece": 3,
+        "name": "Grazzalt",
+        "class": "employee",
+        "rid": "#1:2069"
+      },
+      {
+        "note": "ux-note 14",
+        "piece": 1,
+        "name": "Darrin S",
+        "class": "employee",
+        "rid": "#1:2082"
+      },
+      {
+        "note": "ux-am06",
+        "piece": 0,
+        "name": "Andre",
+        "class": "employee",
+        "rid": "#1:10241"
+      },
+      {
+        "note": "ux-an15",
+        "piece": 0,
+        "name": "Kayla",
+        "class": "employee",
+        "rid": "#1:10260"
+      },
+      {
+        "note": "ux-aq12",
+        "piece": 0,
+        "name": "Corvane Medical",
+        "class": "customer",
+        "rid": "#1:10280"
+      }
+    ],
+    "classes": [
+      {
+        "note": "ux-w14",
+        "piece": 1,
+        "name": "question",
+        "parent": "event",
+        "key": "question"
+      },
+      {
+        "note": "ux-af04",
+        "piece": 1,
+        "name": "statement",
+        "parent": "event",
+        "key": "statement"
+      }
+    ],
+    "notes": 67
+  },
+  "graph_errors": 0,
+  "proposals": {
+    "add:needs_rights": 2,
+    "add:written": 2,
+    "update:written": 3,
+    "update:needs_rights": 1
+  },
+  "other": {
+    "duplicates_refused": 0,
+    "source_errors": 0,
+    "pipeline_errors": 0,
+    "record_errors": 0,
+    "content_replaced": 0,
+    "graph_note_skipped": 0
+  },
+  "wall": {
+    "filing_s": 1101,
+    "total_s": 1106,
+    "model_s": 4680
+  },
+  "pieces_main_only": {
+    "pieces": 75,
+    "exact": 57,
+    "accepted": 4,
+    "wrong": 14,
+    "missing": 0,
+    "wrongTarget": 3,
+    "wrongRule": 11,
+    "extra": 14,
+    "extraWrites": 0
+  },
+  "main_only_differs": []
+}

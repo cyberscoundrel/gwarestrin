@@ -1,0 +1,283 @@
+=== Customer ===
+Holds: The companies we make parts for, one row each: the company's name, whether the account is active, the city and state they are in, their payment terms and their credit limit. What people mean by "the customer", "their terms", "are they on credit hold", "where are they located".
+Where: MCP "mssql" (Data API builder), entity dbo_Customer. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: Customer (text; a short upper-case code for the company, not its full name).
+Columns:
+- Customer: text, the key. Other tables point at a customer by this code.
+- Name: text. The company's name as written on paperwork; it can be longer than what people say on the floor.
+- Status: text. Whether the account is active.
+- City: text.
+- State: text, two letters.
+- Terms: text. Payment terms.
+- Credit_Limit: decimal, dollars.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Customer, never Customer.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- If you have only part of a name, or eq on Name finds nothing, read the table with "select": "Customer,Name" and no filter, then pick the row.
+- Leave "after" out of a read unless a previous reply gave you a cursor to pass back; never send a placeholder such as "null" or "0".
+- Write "select" with no spaces after the commas: "A,B,C", never "A, B, C".
+Lookup example: mssql_read_records {"entity": "dbo_Customer", "filter": "Name eq 'Acme Tool'"}
+Changes: not accepted here.
+
+=== Vendor ===
+Holds: The companies we buy from, one row each: the supplier's name, whether they are active, what they supply us (coolant, metal, gages, blades, repair service, agency help and so on) and their payment terms. What people mean by "the supplier", "who do we get it from", "the agency".
+Where: MCP "mssql" (Data API builder), entity dbo_Vendor. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: Vendor (text; a short upper-case code for the supplier, not its full name).
+Columns:
+- Vendor: text, the key. Other tables point at a vendor by this code.
+- Name: text. The supplier's name; it can be longer than what people say on the floor.
+- Status: text. Whether the vendor is active.
+- Supplies: text. A few words on what we buy from them.
+- Terms: text. Payment terms.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Vendor, never Vendor.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- If you have only part of a name, or you are looking for who supplies something, read the table with no filter and pick the row: Supplies is free text and cannot be searched inside.
+- Leave "after" out of a read unless a previous reply gave you a cursor to pass back; never send a placeholder such as "null" or "0".
+- Write "select" with no spaces after the commas: "A,B,C", never "A, B, C".
+Lookup example: mssql_read_records {"entity": "dbo_Vendor", "filter": "Name eq 'Acme Supply'"}
+Changes: not accepted here.
+
+=== Employee ===
+Holds: The people who work here, one row each: first and last name, whether they are active, whether they are regular staff, their department, the day they were hired and their hourly pay rate. What people mean by "is she permanent", "when did he start", "what is his rate", "who is in shipping".
+Where: MCP "mssql" (Data API builder), entity dbo_Employee. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: Employee (text; a short upper-case code for the person, not their name).
+Columns:
+- Employee: text, the key. Other tables point at a person by this code.
+- First_Name: text.
+- Last_Name: text.
+- Status: text. Whether the person is active.
+- Type: text. The kind of employment.
+- Department: text.
+- Hire_Date: date.
+- Pay_Rate: decimal or empty. Dollars an hour.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Employee, never Employee.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused. There is no Name column: filter on First_Name, Last_Name or both.
+- Two people can share a name. When more than one row comes back, look at Status and Hire_Date before picking one.
+- Leave "after" out of a read unless a previous reply gave you a cursor to pass back; never send a placeholder such as "null" or "0".
+- Write "select" with no spaces after the commas: "A,B,C", never "A, B, C".
+Lookup example: mssql_read_records {"entity": "dbo_Employee", "filter": "First_Name eq 'Pat' and Last_Name eq 'Doe'"}
+Changes: not accepted here.
+
+=== Work_Center ===
+Holds: The machines and stations jobs run through, one row each: the CNC machines, the saw, the deburr bench, the inspection benches, shipping. For each: what kind of machine or station it is, its department, whether it is up or down, and a note on why it is down or until when. What people mean by "is it running", "the machine is down", "which station".
+Where: MCP "mssql" (Data API builder), entity dbo_Work_Center. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Work_Center (text; the station's name exactly as the floor writes it, in upper case, which may hold a space or a hyphen).
+Columns:
+- Work_Center: text, the key. Other tables point at a station by this name.
+- Description: text. What kind of machine or station it is.
+- Department: text.
+- Status: text, one of Up, Down.
+- Status_Note: text or empty. Why it is down, or until when.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Work_Center, never Work_Center.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- A space or hyphen inside the key matters. If eq on the key finds nothing, read the table with no filter (it is short) and pick the row.
+- Leave "after" out of a read unless a previous reply gave you a cursor to pass back; never send a placeholder such as "null" or "0".
+- Write "select" with no spaces after the commas: "A,B,C", never "A, B, C".
+Lookup example: mssql_read_records {"entity": "dbo_Work_Center", "filter": "Work_Center eq 'MILL 9'"}
+Update example: mssql_update_record {"entity": "dbo_Work_Center", "keys": {"Work_Center": "MILL 9"}, "fields": {"Status": "Down", "Status_Note": "waiting on a drive belt"}}
+
+=== Equipment ===
+Holds: Pieces of equipment that are not themselves a work center, one row each: forklifts, gage sets, saw blade stock and the like. For each: what it is, where it is kept, whether it is in service, and the work center it belongs to if any. What people mean by "the forklift", "the pin gages", "is it in service", "where is it kept".
+Where: MCP "mssql" (Data API builder), entity dbo_Equipment. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: Equipment (text; a short upper-case code for the item).
+Columns:
+- Equipment: text, the key. Other tables point at an item by this code.
+- Description: text. What the item is, in a few words (the maker's name is here when there is one).
+- Location: text. Where it is kept.
+- Status: text. Whether it is in service.
+- Work_Center: text or empty. The work center it belongs to, as dbo_Work_Center.Work_Center writes it.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Equipment, never Equipment.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- People name an item by what it is, not by its code. Read the table with no filter (it is short) and pick the row by Description.
+- Leave "after" out of a read unless a previous reply gave you a cursor to pass back; never send a placeholder such as "null" or "0".
+- Write "select" with no spaces after the commas: "A,B,C", never "A, B, C".
+Lookup example: mssql_read_records {"entity": "dbo_Equipment", "filter": "Equipment eq 'CRANE-1'"}
+Changes: not accepted here.
+
+=== Material ===
+Holds: Everything with a part number or stock id, one row each: the raw stock we buy (bar by alloy and size) and the finished parts we make for customers. For each: a description, whether it is raw or finished, the customer a finished part belongs to, its unit price, and the rack where raw stock is kept. What people mean by a part number, by a part's nickname, "the bar", "the blanks", "which rack is it on".
+Where: MCP "mssql" (Data API builder), entity dbo_Material. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: Material (text; the part number or stock id, in upper case with hyphens).
+Columns:
+- Material: text, the key. A job points at its part by this id.
+- Description: text. What it is; a part's nickname on the floor is usually a word from here.
+- Type: text. Raw stock or a finished part.
+- Customer: text or empty. For a finished part, the customer's code as dbo_Customer.Customer holds it.
+- Unit_Price: decimal or empty. Price per piece of a finished part.
+- Location: text or empty. The rack raw stock is kept on.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Material, never Material.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- When you have a nickname or part of a description and not the id, read the table with "select": "Material,Description" and no filter, then pick the row.
+- Leave "after" out of a read unless a previous reply gave you a cursor to pass back; never send a placeholder such as "null" or "0".
+- Write "select" with no spaces after the commas: "A,B,C", never "A, B, C".
+Lookup example: mssql_read_records {"entity": "dbo_Material", "filter": "Material eq 'ACM-PIN-01'"}
+Changes: not accepted here.
+
+=== Sales_Order ===
+Holds: Customer orders, one row each: which customer placed it, the customer's own PO number, the day the order came in, and whether it is open, shipped or closed. What people mean by "their PO", "the order came in", "the sales order", "is the order closed".
+Where: MCP "mssql" (Data API builder), entity dbo_Sales_Order. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Sales_Order (whole number; our own order number, not the customer's PO number).
+Columns:
+- Sales_Order: int, the key. Not numbered for you: a new row must give a number that is not in use (read the highest and add one).
+- Customer: text. The customer's code as dbo_Customer.Customer holds it, not the company's name.
+- Customer_PO: text. The customer's own PO number. It is text even when it looks like a number.
+- Order_Date: date.
+- Status: text, one of Open, Shipped, Closed.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Sales_Order, never Sales_Order.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes. Sales_Order is a number (Sales_Order eq 70001); Customer_PO is text (Customer_PO eq '70001').
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- To find a customer's orders, look the customer's code up in dbo_Customer first, then filter Customer eq '<code>'.
+- Leave "after" out of a read unless a previous reply gave you a cursor to pass back; never send a placeholder such as "null" or "0".
+- Write "select" with no spaces after the commas: "A,B,C", never "A, B, C".
+Lookup example: mssql_read_records {"entity": "dbo_Sales_Order", "filter": "Sales_Order eq 70001"}
+Update example: mssql_update_record {"entity": "dbo_Sales_Order", "keys": {"Sales_Order": 70001}, "fields": {"Status": "Closed"}}
+New row example: mssql_create_record {"entity": "dbo_Sales_Order", "data": {"Sales_Order": 70002, "Customer": "ACME", "Customer_PO": "PO-555", "Order_Date": "2026-01-31", "Status": "Open"}}
+
+=== Job ===
+Holds: Production jobs, one row each. A job is a run of one part for one customer: how many pieces were ordered, how many have shipped, the unit price, the date promised to the customer, whether certs must go with the shipment, its priority, and whether it is active, on hold, complete or closed. What people mean by a job number, "is it shipped", "when is it due", "does it need certs", "put it on hold".
+Where: MCP "mssql" (Data API builder), entity dbo_Job. Read with mssql_read_records. Change a row with mssql_update_record. New rows are not accepted.
+Row key: Job (whole number; the job number as people say it).
+Columns:
+- Job: int, the key.
+- Customer: text. The customer's code as dbo_Customer.Customer holds it, not the company's name.
+- Sales_Order: int or empty. The order the job belongs to, as dbo_Sales_Order.Sales_Order.
+- Part_Number: text. The part's id as dbo_Material.Material holds it.
+- Order_Quantity: int. Pieces ordered.
+- Shipped_Quantity: int. Pieces shipped so far.
+- Unit_Price: decimal. Price per piece.
+- Status: text, one of Active, Hold, Complete, Closed. A job that has shipped in full is Complete.
+- Promised_Date: date. The due date promised to the customer.
+- Certs_Required: yes/no (true or false).
+- Priority: int.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Job, never Job.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted (Job eq 1234567, Certs_Required eq true); text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- To find a customer's jobs, look the customer's code up in dbo_Customer first, then filter Customer eq '<code>'.
+- Leave "after" out of a read unless a previous reply gave you a cursor to pass back; never send a placeholder such as "null" or "0".
+- Write "select" with no spaces after the commas: "A,B,C", never "A, B, C".
+Lookup example: mssql_read_records {"entity": "dbo_Job", "filter": "Job eq 1234567"}
+Update example: mssql_update_record {"entity": "dbo_Job", "keys": {"Job": 1234567}, "fields": {"Status": "Hold"}}
+
+=== Job_Operation ===
+Holds: The steps of each job, one row per step: which job, the step's place in the order of work, the work center it runs at, whether the step is open, active or complete, and the hours estimated for it. What people mean by "where is the job sitting", "it is waiting on final inspection", "the saw step is done", "what is left on it".
+Where: MCP "mssql" (Data API builder), entity dbo_Job_Operation. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Job_Operation (whole number; numbered by the database, it means nothing on the floor).
+Columns:
+- Job_Operation: int, the key. Numbered for you: never give it in a new row.
+- Job: int. The job number, as dbo_Job.Job.
+- Sequence: int. The step's place in the order of work; a lower number runs first, and steps are numbered in tens.
+- Work_Center: text. The station's name exactly as dbo_Work_Center.Work_Center writes it.
+- Status: text, one of Open, Active, Complete. Open is not started, Active is where the job is now.
+- Est_Hours: decimal. Hours estimated for the step.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Job_Operation, never Job_Operation.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted (Job eq 1234567); text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Nobody knows a step by its key. Read the job's steps with Job eq <number>, pick the step by Work_Center or Sequence, then use its Job_Operation as the key.
+- Leave "after" out of a read unless a previous reply gave you a cursor to pass back; never send a placeholder such as "null" or "0".
+- Write "select" with no spaces after the commas: "A,B,C", never "A, B, C".
+Lookup example: mssql_read_records {"entity": "dbo_Job_Operation", "filter": "Job eq 1234567", "orderby": ["Sequence asc"]}
+Update example: mssql_update_record {"entity": "dbo_Job_Operation", "keys": {"Job_Operation": 901}, "fields": {"Status": "Complete"}}
+New row example: mssql_create_record {"entity": "dbo_Job_Operation", "data": {"Job": 1234567, "Sequence": 40, "Work_Center": "MILL 9", "Status": "Open", "Est_Hours": 1.5}}
+
+=== Time_Punch ===
+Holds: Clock punches, one row each time someone clocks in: who, which job they were on if any, which work center, when they punched in and when they punched out. What people mean by "who was on that machine", "was she clocked in", "hours on the job", "who ran it yesterday".
+Where: MCP "mssql" (Data API builder), entity dbo_Time_Punch. Read with mssql_read_records. This table takes no changes through this MCP.
+Row key: Time_Punch (whole number; numbered by the database, it means nothing on the floor).
+Columns:
+- Time_Punch: int, the key.
+- Employee: text. The person's code as dbo_Employee.Employee holds it, not their name.
+- Job: int or empty. The job number, as dbo_Job.Job.
+- Work_Center: text. The station's name exactly as dbo_Work_Center.Work_Center writes it.
+- Punch_In: date and time.
+- Punch_Out: date and time, or empty while the person is still clocked in.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Time_Punch, never Time_Punch.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date or time in a filter is written 2026-01-31T00:00:00Z, unquoted. For one day, ask for Punch_In ge that day at T00:00:00Z and Punch_In lt the next day at T00:00:00Z.
+- Use only the column names above; any other name is refused.
+- To find a person's punches, look their code up in dbo_Employee first, then filter Employee eq '<code>'. To name the person on a punch, look the code up in dbo_Employee.
+- Leave "after" out of a read unless a previous reply gave you a cursor to pass back; never send a placeholder such as "null" or "0".
+- Write "select" with no spaces after the commas: "A,B,C", never "A, B, C".
+Lookup example: mssql_read_records {"entity": "dbo_Time_Punch", "filter": "Punch_In ge 2026-01-31T00:00:00Z and Punch_In lt 2026-02-01T00:00:00Z"}
+Changes: not accepted here.
+
+=== Purchase_Order ===
+Holds: Orders we place with suppliers, one row each: which vendor, a line on what was ordered, the day it was ordered, whether it is open, received or closed, and the dollar amount. What people mean by "we ordered it", "our PO to them", "did it come in", "what did it cost".
+Where: MCP "mssql" (Data API builder), entity dbo_Purchase_Order. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Purchase_Order (whole number; our PO number, numbered by the database).
+Columns:
+- Purchase_Order: int, the key. Numbered for you: never give it in a new row.
+- Vendor: text. The vendor's code as dbo_Vendor.Vendor holds it, not the supplier's name.
+- Description: text. What was ordered, in a line.
+- Order_Date: date.
+- Status: text, one of Open, Received, Closed. An order that has come in is Received.
+- Amount: decimal or empty. Dollars.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Purchase_Order, never Purchase_Order.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Description is free text and cannot be searched inside. To find the order for something, filter by Vendor or Status, or read the table with no filter, and pick the row by its Description. For a new row, look the vendor's code up in dbo_Vendor first.
+- Leave "after" out of a read unless a previous reply gave you a cursor to pass back; never send a placeholder such as "null" or "0".
+- Write "select" with no spaces after the commas: "A,B,C", never "A, B, C".
+Lookup example: mssql_read_records {"entity": "dbo_Purchase_Order", "filter": "Vendor eq 'ACME' and Status eq 'Open'"}
+Update example: mssql_update_record {"entity": "dbo_Purchase_Order", "keys": {"Purchase_Order": 901}, "fields": {"Status": "Received"}}
+New row example: mssql_create_record {"entity": "dbo_Purchase_Order", "data": {"Vendor": "ACME", "Description": "Two drive belts", "Order_Date": "2026-01-31", "Status": "Open"}}
+
+=== Maintenance ===
+Holds: Maintenance tickets, one row each: a fault, a repair, a top-up or an inspection on a machine or a piece of equipment. For each: the equipment or the work center it is about, the day it was opened, a description of the problem or the work, and whether it is open or closed. What people mean by "the ticket", "maintenance is looking at it", "it was fixed", "tagged out until it is repaired".
+Where: MCP "mssql" (Data API builder), entity dbo_Maintenance. Read with mssql_read_records. Change a row with mssql_update_record. Add a row with mssql_create_record.
+Row key: Maintenance (whole number; the ticket number, numbered by the database).
+Columns:
+- Maintenance: int, the key. Numbered for you: never give it in a new row.
+- Equipment: text or empty. The item's code as dbo_Equipment.Equipment holds it, when the ticket is about a piece of equipment.
+- Work_Center: text or empty. The station's name exactly as dbo_Work_Center.Work_Center writes it, when the ticket is about a machine or station.
+- Opened: date.
+- Description: text. The problem or the work done.
+- Status: text, one of Open, Closed. Work that is already done is Closed.
+Query hints:
+- Entity names carry the dbo_ prefix: dbo_Maintenance, never Maintenance.
+- Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq (letter case does not matter).
+- Numbers and true/false are unquoted; text is in single quotes.
+- A date in a filter is written 2026-01-31T00:00:00Z, unquoted; in a new or changed row it is "2026-01-31".
+- Use only the column names above; any other name is refused.
+- Description is free text and cannot be searched inside. To find a ticket, filter by Work_Center, Equipment or Status and pick the row by its Description. A ticket about a piece of equipment gives Equipment (look its code up in dbo_Equipment); one about a machine gives Work_Center.
+- Leave "after" out of a read unless a previous reply gave you a cursor to pass back; never send a placeholder such as "null" or "0".
+- Write "select" with no spaces after the commas: "A,B,C", never "A, B, C".
+Lookup example: mssql_read_records {"entity": "dbo_Maintenance", "filter": "Work_Center eq 'MILL 9' and Status eq 'Open'"}
+Update example: mssql_update_record {"entity": "dbo_Maintenance", "keys": {"Maintenance": 901}, "fields": {"Status": "Closed"}}
+New row example: mssql_create_record {"entity": "dbo_Maintenance", "data": {"Work_Center": "MILL 9", "Opened": "2026-01-31", "Description": "Replaced the drive belt", "Status": "Closed"}}

@@ -1,0 +1,371 @@
+{
+  "run": 1,
+  "records": 22,
+  "pieces": {
+    "pieces": 22,
+    "exact": 18,
+    "accepted": 1,
+    "wrong": 2,
+    "missing": 1,
+    "wrongTarget": 1,
+    "wrongRule": 1,
+    "extra": 11,
+    "extraWrites": 0
+  },
+  "links": {
+    "expected": 31,
+    "found": 29,
+    "wrong": 1
+  },
+  "must_not": [],
+  "rows_gate": true,
+  "changes": [
+    {
+      "kind": "updated",
+      "key": "mssql:dbo_Job:3260356",
+      "columns": [
+        "Status"
+      ],
+      "before": {
+        "Job": 3260356,
+        "Customer": "EXATRON",
+        "Sales_Order": 51012,
+        "Part_Number": "EPP-D98-1-A",
+        "Order_Quantity": 800,
+        "Shipped_Quantity": 0,
+        "Unit_Price": 12.75,
+        "Status": "Active",
+        "Promised_Date": "2026-11-12",
+        "Certs_Required": false,
+        "Priority": 3
+      },
+      "after": {
+        "Job": 3260356,
+        "Customer": "EXATRON",
+        "Sales_Order": 51012,
+        "Part_Number": "EPP-D98-1-A",
+        "Order_Quantity": 800,
+        "Shipped_Quantity": 0,
+        "Unit_Price": 12.75,
+        "Status": "Complete",
+        "Promised_Date": "2026-11-12",
+        "Certs_Required": false,
+        "Priority": 3
+      }
+    },
+    {
+      "kind": "updated",
+      "key": "mssql:dbo_Job:3260372",
+      "columns": [
+        "Certs_Required"
+      ],
+      "before": {
+        "Job": 3260372,
+        "Customer": "BSE",
+        "Sales_Order": 51019,
+        "Part_Number": "AET-BRG-HSG",
+        "Order_Quantity": 120,
+        "Shipped_Quantity": 0,
+        "Unit_Price": 32,
+        "Status": "Active",
+        "Promised_Date": "2026-11-20",
+        "Certs_Required": false,
+        "Priority": 4
+      },
+      "after": {
+        "Job": 3260372,
+        "Customer": "BSE",
+        "Sales_Order": 51019,
+        "Part_Number": "AET-BRG-HSG",
+        "Order_Quantity": 120,
+        "Shipped_Quantity": 0,
+        "Unit_Price": 32,
+        "Status": "Active",
+        "Promised_Date": "2026-11-20",
+        "Certs_Required": true,
+        "Priority": 4
+      }
+    },
+    {
+      "kind": "created",
+      "key": "mssql:dbo_Maintenance:3",
+      "columns": [
+        "Opened",
+        "Description",
+        "Status"
+      ],
+      "before": null,
+      "after": {
+        "Maintenance": 3,
+        "Equipment": null,
+        "Work_Center": null,
+        "Opened": "2026-11-01",
+        "Description": "Swapped the Hyd-Mech blade; the old one goes back to Breskund for resharpening.",
+        "Status": "Closed"
+      }
+    },
+    {
+      "kind": "created",
+      "key": "mssql:dbo_Maintenance:4",
+      "columns": [
+        "Opened",
+        "Description",
+        "Status"
+      ],
+      "before": null,
+      "after": {
+        "Maintenance": 4,
+        "Equipment": null,
+        "Work_Center": null,
+        "Opened": "2026-11-09",
+        "Description": "Topped up and rechecked at 7.",
+        "Status": "Closed"
+      }
+    },
+    {
+      "kind": "updated",
+      "key": "mssql:dbo_Work_Center:INSPECT-2",
+      "columns": [
+        "Status",
+        "Status_Note"
+      ],
+      "before": {
+        "Work_Center": "INSPECT-2",
+        "Description": "In-process inspection, gage bench",
+        "Department": "Quality",
+        "Status": "Up",
+        "Status_Note": null
+      },
+      "after": {
+        "Work_Center": "INSPECT-2",
+        "Description": "In-process inspection, gage bench",
+        "Department": "Quality",
+        "Status": "Down",
+        "Status_Note": "Lucas says INSPECT-2 is down until the gauge is recalibrated, so Exatron's EPP-D98 parts wait."
+      }
+    }
+  ],
+  "entries": {
+    "total": 45,
+    "by_outcome": {
+      "kept": 24,
+      "proposed": 4,
+      "held": 12,
+      "filed": 5
+    },
+    "by_kind": {
+      "kept:graph-note": 21,
+      "proposed:needs-rights": 4,
+      "held:fields-disagreed": 5,
+      "filed:add": 2,
+      "held:class": 1,
+      "filed:update": 3,
+      "held:destination": 2,
+      "kept:neither": 2,
+      "held:target-unclear": 3,
+      "kept:graph-part-disagreed": 1,
+      "held:target": 1
+    },
+    "scored_notes": 32
+  },
+  "model": {
+    "calls": 177,
+    "questions_asked": 174,
+    "per_record": 8,
+    "by_step": {
+      "split": {
+        "calls": 22,
+        "unparseable": 0,
+        "outside_choices": 0,
+        "retries": 0,
+        "unanswered": 0
+      },
+      "choose": {
+        "calls": 84,
+        "unparseable": 1,
+        "outside_choices": 1,
+        "retries": 2,
+        "unanswered": 0
+      },
+      "fill": {
+        "calls": 71,
+        "unparseable": 1,
+        "outside_choices": 0,
+        "retries": 1,
+        "unanswered": 0
+      }
+    },
+    "unparseable": 2,
+    "outside_choices": 1,
+    "retries": 3,
+    "unanswered": 0,
+    "failed_calls": 0,
+    "http_retries": 0,
+    "form_corrections": 6,
+    "tokens_in": 167214,
+    "tokens_out": 300341,
+    "providers": {
+      "Venice": 6,
+      "Cohere": 14,
+      "Fireworks": 2,
+      "Wafer": 20,
+      "Particle AI": 22,
+      "Together": 23,
+      "Crusoe": 8,
+      "InferenceNet": 24,
+      "BaseTen": 7,
+      "Friendli": 10,
+      "Inceptron": 2,
+      "Reka": 13,
+      "DigitalOcean": 13,
+      "NextBit": 1,
+      "River": 2,
+      "Makora": 8,
+      "DeepInfra": 1,
+      "DekaLLM": 1
+    }
+  },
+  "form_errors": {
+    "total": 12,
+    "by_kind": {
+      "value": 6,
+      "required": 2,
+      "required (after the correction)": 4
+    }
+  },
+  "disagreements": {
+    "total": 23,
+    "by_kind": {
+      "graph-part": 9,
+      "class-settled-by-ancestor": 2,
+      "field": 7,
+      "class": 1,
+      "destination": 2,
+      "mention": 1,
+      "target": 1
+    },
+    "pieces": 41,
+    "pieces_with_step3": 11
+  },
+  "questions": {
+    "total": 13,
+    "by_kind": {
+      "fields-disagreed": 5,
+      "class": 1,
+      "destination": 2,
+      "target-unclear": 3,
+      "mention": 1,
+      "target": 1
+    },
+    "to": {
+      "alice": 8,
+      "bob": 5
+    }
+  },
+  "split": {
+    "records": 22,
+    "pieces": 41,
+    "not_verbatim": 4,
+    "fallback": 0,
+    "uncovered_words": 5
+  },
+  "created": {
+    "things": [
+      {
+        "note": "marker-1",
+        "piece": 0,
+        "name": "Vrothaerk Machining",
+        "class": "organization",
+        "rid": "#1:36"
+      },
+      {
+        "note": "marker-4",
+        "piece": 0,
+        "name": "Traernax Lindqvist",
+        "class": "employee",
+        "rid": "#1:41"
+      },
+      {
+        "note": "marker-2",
+        "piece": 1,
+        "name": "Trirniox",
+        "class": "resource",
+        "rid": "#1:42"
+      },
+      {
+        "note": "marker-3",
+        "piece": 0,
+        "name": "Kvouskirk Metals",
+        "class": "vendor",
+        "rid": "#1:43"
+      },
+      {
+        "note": "marker-6",
+        "piece": 0,
+        "name": "Glioxiomb Instruments",
+        "class": "customer",
+        "rid": "#1:2051"
+      },
+      {
+        "note": "marker-4",
+        "piece": 3,
+        "name": "Grazzalt",
+        "class": "employee",
+        "rid": "#1:2076"
+      },
+      {
+        "note": "ux-au04",
+        "piece": 0,
+        "name": "Kayla",
+        "class": "employee",
+        "rid": "#1:4125"
+      }
+    ],
+    "classes": [],
+    "notes": 21
+  },
+  "graph_errors": 0,
+  "proposals": {
+    "add:needs_rights": 4,
+    "add:written": 2,
+    "update:written": 3
+  },
+  "other": {
+    "duplicates_refused": 0,
+    "source_errors": 0,
+    "pipeline_errors": 0,
+    "record_errors": 0,
+    "content_replaced": 0,
+    "graph_note_skipped": 0
+  },
+  "wall": {
+    "filing_s": 521,
+    "total_s": 526,
+    "model_s": 2174
+  },
+  "pieces_main_only": {
+    "pieces": 22,
+    "exact": 17,
+    "accepted": 2,
+    "wrong": 2,
+    "missing": 1,
+    "wrongTarget": 1,
+    "wrongRule": 1,
+    "extra": 8,
+    "extraWrites": 0
+  },
+  "main_only_differs": [
+    {
+      "note": "ux-ab05",
+      "about": "Exatron's repeat order of 3260357, 1,200 pieces, due mid December",
+      "with": [
+        "held",
+        "exact"
+      ],
+      "without": [
+        "proposed",
+        "accepted"
+      ]
+    }
+  ]
+}

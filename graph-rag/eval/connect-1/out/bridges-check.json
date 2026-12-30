@@ -1,0 +1,644 @@
+[
+ {
+  "q": "o01",
+  "fact": "a new HILL pin gauge set is in use on INSPECT-2",
+  "record": "dbo_Job_Operation:13",
+  "found": true,
+  "row": {
+   "Job_Operation": 13,
+   "Job": 3260410,
+   "Sequence": 20,
+   "Work_Center": "INSPECT-2",
+   "Status": "Open",
+   "Est_Hours": 3
+  }
+ },
+ {
+  "q": "o01",
+  "fact": "a new HILL pin gauge set is in use on INSPECT-2",
+  "record": "dbo_Job_Operation:8",
+  "found": true,
+  "row": {
+   "Job_Operation": 8,
+   "Job": 3260357,
+   "Sequence": 20,
+   "Work_Center": "INSPECT-2",
+   "Status": "Complete",
+   "Est_Hours": 3
+  }
+ },
+ {
+  "q": "o01",
+  "fact": "a new HILL pin gauge set is in use on INSPECT-2",
+  "record": "dbo_Purchase_Order:1",
+  "found": true,
+  "row": {
+   "Purchase_Order": 1,
+   "Vendor": "HILL",
+   "Description": "Pin gage set, replacement for INSPECT-2",
+   "Order_Date": "2026-10-28",
+   "Status": "Received",
+   "Amount": 612
+  }
+ },
+ {
+  "q": "o01",
+  "fact": "the new pin set checked out fine at recalibration",
+  "record": "dbo_Job_Operation:13",
+  "found": true,
+  "row": {
+   "Job_Operation": 13,
+   "Job": 3260410,
+   "Sequence": 20,
+   "Work_Center": "INSPECT-2",
+   "Status": "Open",
+   "Est_Hours": 3
+  }
+ },
+ {
+  "q": "o01",
+  "fact": "the new pin set checked out fine at recalibration",
+  "record": "dbo_Purchase_Order:1",
+  "found": true,
+  "row": {
+   "Purchase_Order": 1,
+   "Vendor": "HILL",
+   "Description": "Pin gage set, replacement for INSPECT-2",
+   "Order_Date": "2026-10-28",
+   "Status": "Received",
+   "Amount": 612
+  }
+ },
+ {
+  "q": "o02",
+  "fact": "HILL invoiced the gage pins at the old price",
+  "record": "dbo_Purchase_Order:1",
+  "found": true,
+  "row": {
+   "Purchase_Order": 1,
+   "Vendor": "HILL",
+   "Description": "Pin gage set, replacement for INSPECT-2",
+   "Order_Date": "2026-10-28",
+   "Status": "Received",
+   "Amount": 612
+  }
+ },
+ {
+  "q": "o02",
+  "fact": "Lucas is on Saturday overtime to clear the Exatron backlog",
+  "record": "dbo_Time_Punch:3",
+  "found": true,
+  "row": {
+   "Time_Punch": 3,
+   "Employee": "LUCASP",
+   "Job": 3260356,
+   "Work_Center": "INSPECT-2",
+   "Punch_In": "2026-11-03T07:00:00",
+   "Punch_Out": "2026-11-03T15:30:00"
+  }
+ },
+ {
+  "q": "o02",
+  "fact": "the repeat order for job 3260357 is 1,200 pieces",
+  "record": "dbo_Job_Operation:9",
+  "found": true,
+  "row": {
+   "Job_Operation": 9,
+   "Job": 3260357,
+   "Sequence": 30,
+   "Work_Center": "FINAL INSP",
+   "Status": "Active",
+   "Est_Hours": 3
+  }
+ },
+ {
+  "q": "o02",
+  "fact": "Exatron's floater due date is December 19",
+  "record": "dbo_Job_Operation:13",
+  "found": true,
+  "row": {
+   "Job_Operation": 13,
+   "Job": 3260410,
+   "Sequence": 20,
+   "Work_Center": "INSPECT-2",
+   "Status": "Open",
+   "Est_Hours": 3
+  }
+ },
+ {
+  "q": "o04",
+  "fact": "C1 holds titanium, C2 aluminum (labels fixed)",
+  "record": "dbo_Material:TI-BAR-1",
+  "found": true,
+  "row": {
+   "Material": "TI-BAR-1",
+   "Description": "Titanium bar 1 in (Brightline)",
+   "Type": "Raw",
+   "Customer": null,
+   "Unit_Price": null,
+   "Location": "Rack C"
+  }
+ },
+ {
+  "q": "o04",
+  "fact": "C1 holds titanium, C2 aluminum (labels fixed)",
+  "record": "dbo_Material:AL-6061-BAR-2",
+  "found": true,
+  "row": {
+   "Material": "AL-6061-BAR-2",
+   "Description": "6061 aluminum bar 2 in",
+   "Type": "Raw",
+   "Customer": null,
+   "Unit_Price": null,
+   "Location": "Rack C"
+  }
+ },
+ {
+  "q": "o04",
+  "fact": "Rack C was split into C1 and C2",
+  "record": "dbo_Material:TI-BAR-1",
+  "found": true,
+  "row": {
+   "Material": "TI-BAR-1",
+   "Description": "Titanium bar 1 in (Brightline)",
+   "Type": "Raw",
+   "Customer": null,
+   "Unit_Price": null,
+   "Location": "Rack C"
+  }
+ },
+ {
+  "q": "o04",
+  "fact": "bar stock moves to Kvouskirk from March",
+  "record": "dbo_Purchase_Order:2",
+  "found": true,
+  "row": {
+   "Purchase_Order": 2,
+   "Vendor": "METALSUP",
+   "Description": "Titanium bar for Brightline blanks",
+   "Order_Date": "2026-11-05",
+   "Status": "Open",
+   "Amount": 8800
+  }
+ },
+ {
+  "q": "o04",
+  "fact": "bar stock moves to Kvouskirk from March",
+  "record": "dbo_Vendor:METALSUP",
+  "found": true,
+  "row": {
+   "Vendor": "METALSUP",
+   "Name": "Metal Supply Co",
+   "Status": "Active",
+   "Supplies": "bar stock: 4140, titanium, aluminum",
+   "Terms": "Net 30"
+  }
+ },
+ {
+  "q": "o04",
+  "fact": "buy the 4140 bar before the December 1 price increase",
+  "record": "dbo_Purchase_Order:2",
+  "found": true,
+  "row": {
+   "Purchase_Order": 2,
+   "Vendor": "METALSUP",
+   "Description": "Titanium bar for Brightline blanks",
+   "Order_Date": "2026-11-05",
+   "Status": "Open",
+   "Amount": 8800
+  }
+ },
+ {
+  "q": "o04",
+  "fact": "buy the 4140 bar before the December 1 price increase",
+  "record": "dbo_Vendor:METALSUP",
+  "found": true,
+  "row": {
+   "Vendor": "METALSUP",
+   "Name": "Metal Supply Co",
+   "Status": "Active",
+   "Supplies": "bar stock: 4140, titanium, aluminum",
+   "Terms": "Net 30"
+  }
+ },
+ {
+  "q": "o05",
+  "fact": "Diep is cleared; no lifting limit",
+  "record": "dbo_Employee:NGUD",
+  "found": true,
+  "row": {
+   "Employee": "NGUD",
+   "First_Name": "Diep",
+   "Last_Name": "Nguyen",
+   "Status": "Active",
+   "Type": "Regular",
+   "Department": "Machining",
+   "Hire_Date": "2026-08-03",
+   "Pay_Rate": null
+  }
+ },
+ {
+  "q": "o05",
+  "fact": "Tomas is back on the saw",
+  "record": "dbo_Employee:REYT",
+  "found": true,
+  "row": {
+   "Employee": "REYT",
+   "First_Name": "Tomas",
+   "Last_Name": "Reyes",
+   "Status": "Active",
+   "Type": "Regular",
+   "Department": "Machining",
+   "Hire_Date": "2026-08-24",
+   "Pay_Rate": 20
+  }
+ },
+ {
+  "q": "o05",
+  "fact": "Marisol out the week of November 16; Brian covers shipping sign-off",
+  "record": "dbo_Employee:VEGM",
+  "found": true,
+  "row": {
+   "Employee": "VEGM",
+   "First_Name": "Marisol",
+   "Last_Name": "Vega",
+   "Status": "Active",
+   "Type": "Regular",
+   "Department": "Shipping",
+   "Hire_Date": "2017-11-13",
+   "Pay_Rate": 26
+  }
+ },
+ {
+  "q": "o05",
+  "fact": "Marisol out the week of November 16; Brian covers shipping sign-off",
+  "record": "dbo_Employee:LOWB",
+  "found": true,
+  "row": {
+   "Employee": "LOWB",
+   "First_Name": "Brian",
+   "Last_Name": "Lowe",
+   "Status": "Active",
+   "Type": "Regular",
+   "Department": "Shipping",
+   "Hire_Date": "2020-06-01",
+   "Pay_Rate": 23.5
+  }
+ },
+ {
+  "q": "o06",
+  "fact": "C1 holds titanium, C2 aluminum",
+  "record": "dbo_Material:TI-BAR-1",
+  "found": true,
+  "row": {
+   "Material": "TI-BAR-1",
+   "Description": "Titanium bar 1 in (Brightline)",
+   "Type": "Raw",
+   "Customer": null,
+   "Unit_Price": null,
+   "Location": "Rack C"
+  }
+ },
+ {
+  "q": "o06",
+  "fact": "C1 holds titanium, C2 aluminum",
+  "record": "dbo_Material:AL-6061-BAR-2",
+  "found": true,
+  "row": {
+   "Material": "AL-6061-BAR-2",
+   "Description": "6061 aluminum bar 2 in",
+   "Type": "Raw",
+   "Customer": null,
+   "Unit_Price": null,
+   "Location": "Rack C"
+  }
+ },
+ {
+  "q": "o06",
+  "fact": "Brightline's titanium bar is in C1",
+  "record": "dbo_Material:TI-BAR-1",
+  "found": true,
+  "row": {
+   "Material": "TI-BAR-1",
+   "Description": "Titanium bar 1 in (Brightline)",
+   "Type": "Raw",
+   "Customer": null,
+   "Unit_Price": null,
+   "Location": "Rack C"
+  }
+ },
+ {
+  "q": "o08",
+  "fact": "Exatron sent a new order for 500 floaters",
+  "record": "dbo_Job:3260410",
+  "found": true,
+  "row": {
+   "Job": 3260410,
+   "Customer": "EXATRON",
+   "Sales_Order": 51031,
+   "Part_Number": "EPP-D98-2-B",
+   "Order_Quantity": 500,
+   "Shipped_Quantity": 0,
+   "Unit_Price": 14.2,
+   "Status": "Active",
+   "Promised_Date": "2026-12-05",
+   "Certs_Required": false,
+   "Priority": 4
+  }
+ },
+ {
+  "q": "o08",
+  "fact": "Exatron repeat order of 1,200 pieces",
+  "record": "dbo_Job:3260357",
+  "found": true,
+  "row": {
+   "Job": 3260357,
+   "Customer": "EXATRON",
+   "Sales_Order": 51012,
+   "Part_Number": "EPP-D98-2-B",
+   "Order_Quantity": 600,
+   "Shipped_Quantity": 0,
+   "Unit_Price": 14.2,
+   "Status": "Active",
+   "Promised_Date": "2026-12-04",
+   "Certs_Required": false,
+   "Priority": 3
+  }
+ },
+ {
+  "q": "o08",
+  "fact": "Exatron's floater price rises to 15.10 from January",
+  "record": "dbo_Material:EPP-D98-2-B",
+  "found": true,
+  "row": {
+   "Material": "EPP-D98-2-B",
+   "Description": "COPPERHEAD SOCKET FLOATER",
+   "Type": "Finished",
+   "Customer": "EXATRON",
+   "Unit_Price": 14.2,
+   "Location": null
+  }
+ },
+ {
+  "q": "o09",
+  "fact": "INSPECT-2 had been down until the gauge was recalibrated",
+  "record": "dbo_Purchase_Order:1",
+  "found": true,
+  "row": {
+   "Purchase_Order": 1,
+   "Vendor": "HILL",
+   "Description": "Pin gage set, replacement for INSPECT-2",
+   "Order_Date": "2026-10-28",
+   "Status": "Received",
+   "Amount": 612
+  }
+ },
+ {
+  "q": "o09",
+  "fact": "INSPECT-2 had been down until the gauge was recalibrated",
+  "record": "dbo_Equipment:GAGE-PIN-OLD",
+  "found": true,
+  "row": {
+   "Equipment": "GAGE-PIN-OLD",
+   "Description": "Pin gage set",
+   "Location": "INSPECT-2",
+   "Status": "In service",
+   "Work_Center": "INSPECT-2"
+  }
+ },
+ {
+  "q": "o09",
+  "fact": "Exatron's EPP-D98 parts waited on it",
+  "record": "dbo_Job_Operation:5",
+  "found": true,
+  "row": {
+   "Job_Operation": 5,
+   "Job": 3260356,
+   "Sequence": 20,
+   "Work_Center": "INSPECT-2",
+   "Status": "Active",
+   "Est_Hours": 4
+  }
+ },
+ {
+  "q": "o09",
+  "fact": "Lucas reported INSPECT-2 down",
+  "record": "dbo_Time_Punch:3",
+  "found": true,
+  "row": {
+   "Time_Punch": 3,
+   "Employee": "LUCASP",
+   "Job": 3260356,
+   "Work_Center": "INSPECT-2",
+   "Punch_In": "2026-11-03T07:00:00",
+   "Punch_Out": "2026-11-03T15:30:00"
+  }
+ },
+ {
+  "q": "o10",
+  "fact": "Diep's starting rate 21.50",
+  "record": "dbo_Employee:NGUD",
+  "found": true,
+  "row": {
+   "Employee": "NGUD",
+   "First_Name": "Diep",
+   "Last_Name": "Nguyen",
+   "Status": "Active",
+   "Type": "Regular",
+   "Department": "Machining",
+   "Hire_Date": "2026-08-03",
+   "Pay_Rate": null
+  }
+ },
+ {
+  "q": "o10",
+  "fact": "Lucas on overtime Saturday",
+  "record": "dbo_Employee:LUCASP",
+  "found": true,
+  "row": {
+   "Employee": "LUCASP",
+   "First_Name": "Lucas",
+   "Last_Name": "Petit",
+   "Status": "Active",
+   "Type": "Regular",
+   "Department": "Quality",
+   "Hire_Date": "2021-03-22",
+   "Pay_Rate": 25.75
+  }
+ },
+ {
+  "q": "o10",
+  "fact": "Lucas on overtime Saturday",
+  "record": "dbo_Time_Punch:3",
+  "found": true,
+  "row": {
+   "Time_Punch": 3,
+   "Employee": "LUCASP",
+   "Job": 3260356,
+   "Work_Center": "INSPECT-2",
+   "Punch_In": "2026-11-03T07:00:00",
+   "Punch_Out": "2026-11-03T15:30:00"
+  }
+ },
+ {
+  "q": "o10",
+  "fact": "Marisol out the week of November 16",
+  "record": "dbo_Employee:VEGM",
+  "found": true,
+  "row": {
+   "Employee": "VEGM",
+   "First_Name": "Marisol",
+   "Last_Name": "Vega",
+   "Status": "Active",
+   "Type": "Regular",
+   "Department": "Shipping",
+   "Hire_Date": "2017-11-13",
+   "Pay_Rate": 26
+  }
+ },
+ {
+  "q": "o12",
+  "fact": "job 3260372 for BSE needs certs with the shipment",
+  "record": "dbo_Job:3260372",
+  "found": true,
+  "row": {
+   "Job": 3260372,
+   "Customer": "BSE",
+   "Sales_Order": 51019,
+   "Part_Number": "AET-BRG-HSG",
+   "Order_Quantity": 120,
+   "Shipped_Quantity": 0,
+   "Unit_Price": 32,
+   "Status": "Active",
+   "Promised_Date": "2026-11-20",
+   "Certs_Required": false,
+   "Priority": 4
+  }
+ },
+ {
+  "q": "o12",
+  "fact": "inspection has been backed up",
+  "record": "dbo_Job_Operation:3",
+  "found": true,
+  "row": {
+   "Job_Operation": 3,
+   "Job": 4471,
+   "Sequence": 30,
+   "Work_Center": "FINAL INSP",
+   "Status": "Open",
+   "Est_Hours": 2
+  }
+ },
+ {
+  "q": "o12",
+  "fact": "inspection has been backed up",
+  "record": "dbo_Job_Operation:9",
+  "found": true,
+  "row": {
+   "Job_Operation": 9,
+   "Job": 3260357,
+   "Sequence": 30,
+   "Work_Center": "FINAL INSP",
+   "Status": "Active",
+   "Est_Hours": 3
+  }
+ },
+ {
+  "q": "o13",
+  "fact": "second shift runs CNC 3 and CNC 5 from next Monday",
+  "record": "dbo_Time_Punch:1",
+  "found": true,
+  "row": {
+   "Time_Punch": 1,
+   "Employee": "NGUD",
+   "Job": 3260356,
+   "Work_Center": "CNC 5",
+   "Punch_In": "2026-11-03T06:58:00",
+   "Punch_Out": "2026-11-03T15:31:00"
+  }
+ },
+ {
+  "q": "o17",
+  "fact": "first 250 Exatron floaters shipped; partial shipments accepted",
+  "record": "dbo_Job:3260410",
+  "found": true,
+  "row": {
+   "Job": 3260410,
+   "Customer": "EXATRON",
+   "Sales_Order": 51031,
+   "Part_Number": "EPP-D98-2-B",
+   "Order_Quantity": 500,
+   "Shipped_Quantity": 0,
+   "Unit_Price": 14.2,
+   "Status": "Active",
+   "Promised_Date": "2026-12-05",
+   "Certs_Required": false,
+   "Priority": 4
+  }
+ },
+ {
+  "q": "o17",
+  "fact": "job 3260372 for BSE needs certs with the shipment",
+  "record": "dbo_Job:3260372",
+  "found": true,
+  "row": {
+   "Job": 3260372,
+   "Customer": "BSE",
+   "Sales_Order": 51019,
+   "Part_Number": "AET-BRG-HSG",
+   "Order_Quantity": 120,
+   "Shipped_Quantity": 0,
+   "Unit_Price": 32,
+   "Status": "Active",
+   "Promised_Date": "2026-11-20",
+   "Certs_Required": false,
+   "Priority": 4
+  }
+ },
+ {
+  "q": "o17",
+  "fact": "3260357 still waiting on FINAL INSP",
+  "record": "dbo_Job_Operation:9",
+  "found": true,
+  "row": {
+   "Job_Operation": 9,
+   "Job": 3260357,
+   "Sequence": 30,
+   "Work_Center": "FINAL INSP",
+   "Status": "Active",
+   "Est_Hours": 3
+  }
+ },
+ {
+  "q": "o17",
+  "fact": "Toro wants PO 4471 rushed",
+  "record": "dbo_Job:4471",
+  "found": true,
+  "row": {
+   "Job": 4471,
+   "Customer": "TORO",
+   "Sales_Order": 51007,
+   "Part_Number": "TORO-SHAFT-7",
+   "Order_Quantity": 300,
+   "Shipped_Quantity": 0,
+   "Unit_Price": 9.6,
+   "Status": "Active",
+   "Promised_Date": "2026-11-24",
+   "Certs_Required": false,
+   "Priority": 5
+  }
+ },
+ {
+  "q": "o17",
+  "fact": "Toro wants PO 4471 rushed",
+  "record": "dbo_Sales_Order:51007",
+  "found": true,
+  "row": {
+   "Sales_Order": 51007,
+   "Customer": "TORO",
+   "Customer_PO": "4471",
+   "Order_Date": "2026-10-12",
+   "Status": "Open"
+  }
+ }
+]

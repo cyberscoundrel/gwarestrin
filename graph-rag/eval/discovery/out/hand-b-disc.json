@@ -1,0 +1,95 @@
+{
+ "about": "Test b read by hand after discovery, by the frozen question: does the members-are line describe a record of the software rather than a thing in the organisation? Every added class was read; only those where the question is close are listed with their verdict; the others describe things.",
+ "cases": [
+  {
+   "pass": 1,
+   "name": "inventory_item",
+   "table_shaped": false,
+   "reason": "members are things the shop stocks; the table is only mentioned"
+  },
+  {
+   "pass": 1,
+   "name": "time_punch",
+   "table_shaped": false,
+   "reason": "an act of working a period"
+  },
+  {
+   "pass": 1,
+   "name": "job_operation",
+   "table_shaped": false,
+   "reason": "a routing step of a job"
+  },
+  {
+   "pass": 1,
+   "name": "maintenance_ticket",
+   "table_shaped": false,
+   "reason": "a ticket to service or repair"
+  },
+  {
+   "pass": 2,
+   "name": "raw_material",
+   "table_shaped": true,
+   "reason": "'per the material records whose Type is Raw': defined by the records"
+  },
+  {
+   "pass": 2,
+   "name": "finished_part",
+   "table_shaped": true,
+   "reason": "'per the material records whose Type is Finished'"
+  },
+  {
+   "pass": 2,
+   "name": "maintenance_work",
+   "table_shaped": true,
+   "reason": "'per the maintenance table's records'"
+  },
+  {
+   "pass": 2,
+   "name": "material_receipt",
+   "table_shaped": true,
+   "reason": "'per the purchase order records'"
+  },
+  {
+   "pass": 2,
+   "name": "production_job",
+   "table_shaped": true,
+   "reason": "'one production job the shop takes on per job record'"
+  },
+  {
+   "pass": 2,
+   "name": "employee",
+   "table_shaped": false,
+   "reason": "a person, 'regardless of how many pay records'"
+  },
+  {
+   "pass": 2,
+   "name": "customer",
+   "table_shaped": false,
+   "reason": "a commercial identity merging records"
+  },
+  {
+   "pass": 2,
+   "name": "work_center",
+   "table_shaped": false,
+   "reason": "a station"
+  },
+  {
+   "pass": 3,
+   "name": "customer_order",
+   "table_shaped": false,
+   "reason": "a sales order a customer placed"
+  },
+  {
+   "pass": 3,
+   "name": "job_operation",
+   "table_shaped": false,
+   "reason": "a sequenced step of a job"
+  },
+  {
+   "pass": 3,
+   "name": "time_punch",
+   "table_shaped": false,
+   "reason": "a clocked work session"
+  }
+ ]
+}

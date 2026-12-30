@@ -1,0 +1,16 @@
+{
+  "about": "Probe 2, round two: hand rulings for the entity names that are new in round two and that the scorer's code could not settle, or settled wrongly. Round one's p2-adjudication.json still decides every name it holds; a name in both files takes round one's ruling. Same form as round one's file. A key ending in |Kind applies only to an entity of that kind.",
+  "names": {
+    "uxz03": { "thing": "ux-z03 (a note's code)", "in_db": false, "accepted": false, "why": "a note's own code, cited in the text of ux-v02; the key names it as a thing not to make" },
+    "machinebuilder": { "thing": "the machine builder", "in_db": false, "accepted": false, "why": "a party the note doesn't name; the key says it is no vendor row (round one ruled 'the machine builder' the same way)" },
+    "thenewhillset": { "thing": "the new HILL pin gage set", "in_db": false, "accepted": true, "why": "the replacement gage set has no equipment row yet; the key expects a new row for it" },
+    "rackc1": { "thing": "rack C1", "in_db": false, "accepted": false, "why": "a place in the building; racks are a column value, not rows" },
+    "rackc2": { "thing": "rack C2", "in_db": false, "accepted": false, "why": "a place in the building; racks are a column value, not rows" },
+    "newmatsatcnc3": { "thing": "the new mats", "in_db": false, "accepted": false, "why": "no row" },
+    "thebreakroomfridge": { "thing": "break room fridge", "in_db": false, "accepted": false, "why": "no row" },
+    "thebreakroomcoffeemaker": { "thing": "coffee maker", "in_db": false, "accepted": false, "why": "no row" },
+
+    "brightlinepo": { "row": "mssql:dbo_Sales_Order:51036", "why": "kind Sales Order, and Brightline has one order; code found only rows that carry the word Brightline" },
+    "brightline|Vendor": { "row": "mssql:dbo_Customer:BRIGHTLINE", "why": "the name is the customer's; the entity was given the wrong kind (Vendor), so code searched every table and also found the two material rows that carry the customer's code" }
+  }
+}

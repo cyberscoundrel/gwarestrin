@@ -15,6 +15,8 @@
 //
 // NEAR edges (need -> assertion, { score, state }) record the meetings; they
 // show in traversal only to those who see both ends, like every edge.
+// Questions stay as one kind of need (R9). Organizational needs, unfulfilled commitments with dependency
+// edges, are instances of commitment classes (model/classes.js), not entries here.
 // Pure functions; the server stores needs and edges and runs the searches.
 import { ancestors } from "./positions.js";
 
@@ -90,11 +92,13 @@ export function askerView(need, edges, now = Date.now()) {
   const status =
     need.status === "proposed" || need.status === "joined" || need.status === "withdrawn"
       ? need.status
-      : ended
-        ? "expired"
-        : shared.length
-          ? "shared"
-          : "asked";
+      : need.status === "met"
+        ? "answered" // met: nobody else needed asking
+        : ended
+          ? "expired"
+          : shared.length
+            ? "shared"
+            : "asked";
   return {
     id: need.qid,
     question: need.question,

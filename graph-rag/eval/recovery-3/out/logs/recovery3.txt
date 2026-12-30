@@ -1,0 +1,146 @@
+half-off-1-A-5: started
+half-off-1-A-3: started
+half-off-1-A-1: started
+half-off-1-B-1: started
+half-off-1-A-4: started
+half-off-1-A-2: started
+half-off-1-A-3 turn 1: 7.2 s, out 1309 (reasoning 1256), tool_calls, 3 tool calls
+half-off-1-A-2 turn 1: 8 s, out 1593 (reasoning 1552), tool_calls, 3 tool calls
+half-off-1-A-2 turn 2: 1.2 s, out 139 (reasoning 51), tool_calls, 3 tool calls
+half-off-1-A-3 turn 2: 2.4 s, out 262 (reasoning 160), tool_calls, 3 tool calls
+half-off-1-A-2 turn 3: 1.5 s, out 143 (reasoning 35), tool_calls, 3 tool calls
+half-off-1-A-3 turn 3: 1.3 s, out 168 (reasoning 85), tool_calls, 3 tool calls
+half-off-1-A-3 turn 4: 3.6 s, out 884 (reasoning 757), tool_calls, 3 tool calls
+half-off-1-A-2 turn 4: 7.5 s, out 2025 (reasoning 1886), tool_calls, 4 tool calls
+half-off-1-A-3 turn 5: 6.7 s, out 1468 (reasoning 1349), tool_calls, 3 tool calls
+half-off-1-A-2 turn 5: 15.4 s, out 4223 (reasoning 4158), tool_calls, 2 tool calls
+half-off-1-A-3 turn 6: 18.1 s, out 5499 (reasoning 5399), tool_calls, 3 tool calls
+half-off-1-A-2 turn 6: 13.6 s, out 4094 (reasoning 2664), stop, 0 tool calls
+half-off-1-A-2: DONE 6 turns, 15 reads, 2 proposals, 0 refused, 47 s
+half-off-1-B-2: started
+half-off-1-A-3 turn 7: 17.8 s, out 5591 (reasoning 3373), stop, 0 tool calls
+half-off-1-A-3: DONE 7 turns, 18 reads, 5 proposals, 0 refused, 57 s
+half-off-1-B-3: started
+half-off-1-B-1 turn 1: 69.7 s, out 17867 (reasoning 17801), tool_calls, 3 tool calls
+half-off-1-B-1 turn 2: 1.8 s, out 124 (reasoning 62), tool_calls, 3 tool calls
+half-off-1-B-1 turn 3: 1.9 s, out 296 (reasoning 216), tool_calls, 4 tool calls
+half-off-1-B-1 turn 4: 5.8 s, out 1683 (reasoning 1535), tool_calls, 7 tool calls
+half-off-1-A-4 turn 1: 84.1 s, out 25520 (reasoning 25480), tool_calls, 3 tool calls
+half-off-1-A-4 turn 2: 2.1 s, out 130 (reasoning 30), tool_calls, 3 tool calls
+half-off-1-A-4 turn 3: 1.7 s, out 106 (reasoning 30), tool_calls, 3 tool calls
+half-off-1-A-5 turn 1: 88.1 s, out 15757 (reasoning 15721), tool_calls, 3 tool calls
+half-off-1-A-5 turn 2: 1.7 s, out 142 (reasoning 77), tool_calls, 3 tool calls
+half-off-1-A-5 turn 3: 1.5 s, out 198 (reasoning 79), tool_calls, 5 tool calls
+half-off-1-A-4 turn 4: 7.7 s, out 1824 (reasoning 1621), tool_calls, 7 tool calls
+half-off-1-A-5 turn 4: 9.4 s, out 2394 (reasoning 2233), tool_calls, 4 tool calls
+half-off-1-B-2 turn 1: 60.5 s, out 8819 (reasoning 8778), tool_calls, 3 tool calls
+half-off-1-B-2 turn 2: 1.5 s, out 121 (reasoning 56), tool_calls, 3 tool calls
+half-off-1-B-2 turn 3: 1.3 s, out 149 (reasoning 96), tool_calls, 4 tool calls
+half-off-1-B-2 turn 4: 3.8 s, out 824 (reasoning 782), tool_calls, 3 tool calls
+half-off-1-B-2 turn 5: 1.5 s, out 233 (reasoning 203), tool_calls, 2 tool calls
+half-off-1-B-3 turn 1: 67.9 s, out 19766 (reasoning 19700), tool_calls, 3 tool calls
+half-off-1-B-3 turn 2: 1.1 s, out 224 (reasoning 105), tool_calls, 3 tool calls
+half-off-1-B-2 turn 6: 10.5 s, out 3316 (reasoning 2399), stop, 0 tool calls
+half-off-1-B-2: DONE 6 turns, 15 reads, 1 proposals, 0 refused, 79 s
+half-off-1-B-4: started
+half-off-1-B-3 turn 3: 2.1 s, out 118 (reasoning 81), tool_calls, 3 tool calls
+half-off-1-A-5 turn 5: 27.7 s, out 7479 (reasoning 7392), tool_calls, 2 tool calls
+half-off-1-B-3 turn 4: 2.7 s, out 399 (reasoning 241), tool_calls, 5 tool calls
+half-off-1-B-1 turn 5: 65 s, out 19229 (reasoning 17021), stop, 0 tool calls
+half-off-1-B-1: DONE 5 turns, 17 reads, 3 proposals, 0 refused, 144 s
+half-off-1-B-5: started
+half-off-1-A-4 turn 5: 50.2 s, out 13921 (reasoning 13842), tool_calls, 1 tool calls
+half-off-1-B-3 turn 5: 16.5 s, out 4845 (reasoning 4614), tool_calls, 6 tool calls
+half-off-1-A-5 turn 6: 23.6 s, out 6842 (reasoning 5323), stop, 0 tool calls
+half-off-1-A-5: DONE 6 turns, 17 reads, 3 proposals, 0 refused, 152 s
+bare-off-1-A-1: started
+half-off-1-B-5 turn 1: 8.8 s, out 2100 (reasoning 2100), stop, 0 tool calls
+half-off-1-B-5: DONE 1 turns, 0 reads, no JSON proposals, 0 refused, 9 s
+bare-off-1-A-2: started
+half-off-1-A-4 turn 6: 8.8 s, out 2778 (reasoning 276), stop, 0 tool calls
+half-off-1-A-4: DONE 6 turns, 17 reads, 5 proposals, 0 refused, 155 s
+bare-off-1-A-3: started
+bare-off-1-A-3 turn 1: 5.1 s, out 1130 (reasoning 1089), tool_calls, 3 tool calls
+bare-off-1-A-3 turn 2: 0.9 s, out 62 (reasoning 24), tool_calls, 2 tool calls
+bare-off-1-A-3 turn 3: 0.8 s, out 72 (reasoning 14), tool_calls, 3 tool calls
+bare-off-1-A-2 turn 1: 12.8 s, out 3459 (reasoning 3418), tool_calls, 3 tool calls
+half-off-1-B-4 turn 1: 39.5 s, out 13152 (reasoning 13113), tool_calls, 3 tool calls
+bare-off-1-A-2 turn 2: 1.2 s, out 117 (reasoning 57), tool_calls, 3 tool calls
+bare-off-1-A-2 turn 3: 1.2 s, out 128 (reasoning 29), tool_calls, 4 tool calls
+half-off-1-B-4 turn 2: 3.2 s, out 602 (reasoning 460), tool_calls, 4 tool calls
+bare-off-1-A-3 turn 4: 8.6 s, out 2453 (reasoning 2389), tool_calls, 3 tool calls
+bare-off-1-A-3 turn 5: 1 s, out 41 (reasoning 0), tool_calls, 2 tool calls
+half-off-1-B-4 turn 3: 3.6 s, out 743 (reasoning 615), tool_calls, 2 tool calls
+bare-off-1-A-3 turn 6: 4.5 s, out 1125 (reasoning 1104), tool_calls, 1 tool calls
+bare-off-1-A-2 turn 4: 8.7 s, out 2157 (reasoning 2076), tool_calls, 4 tool calls
+half-off-1-A-1 turn 1: 178.3 s, out 31032 (reasoning 30991), tool_calls, 3 tool calls
+half-off-1-A-1 turn 2: 2.3 s, out 139 (reasoning 62), tool_calls, 3 tool calls
+half-off-1-B-4 turn 4: 11.1 s, out 3229 (reasoning 1921), stop, 0 tool calls
+half-off-1-B-4: DONE 4 turns, 9 reads, 1 proposals, 0 refused, 57 s
+bare-off-1-A-4: started
+half-off-1-A-1 turn 3: 4.7 s, out 362 (reasoning 205), tool_calls, 8 tool calls
+bare-off-1-A-3 turn 7: 10.5 s, out 3680 (reasoning 1881), stop, 0 tool calls
+bare-off-1-A-3: DONE 7 turns, 14 reads, 4 proposals, 0 refused, 31 s
+bare-off-1-A-5: started
+half-off-1-B-3 turn 6: 47.3 s, out 13972 (reasoning 12350), stop, 0 tool calls
+half-off-1-B-3: DONE 6 turns, 20 reads, 2 proposals, 0 refused, 138 s
+bare-off-1-B-1: started
+bare-off-1-A-2 turn 5: 21.1 s, out 6106 (reasoning 4046), stop, 0 tool calls
+bare-off-1-A-2: DONE 5 turns, 14 reads, 4 proposals, 0 refused, 45 s
+bare-off-1-B-2: started
+bare-off-1-B-1 turn 1: 13.8 s, out 3576 (reasoning 3535), tool_calls, 3 tool calls
+bare-off-1-B-1 turn 2: 1.1 s, out 142 (reasoning 52), tool_calls, 3 tool calls
+bare-off-1-B-1 turn 3: 9.1 s, out 2540 (reasoning 1608), stop, 0 tool calls
+bare-off-1-B-1: DONE 3 turns, 6 reads, 2 proposals, 0 refused, 24 s
+bare-off-1-B-3: started
+bare-off-1-A-5 turn 1: 37.5 s, out 8492 (reasoning 8452), tool_calls, 3 tool calls
+bare-off-1-A-1 turn 1: 72.6 s, out 19352 (reasoning 19294), tool_calls, 3 tool calls
+bare-off-1-A-5 turn 2: 1.2 s, out 119 (reasoning 55), tool_calls, 3 tool calls
+bare-off-1-A-5 turn 3: 2.1 s, out 312 (reasoning 194), tool_calls, 5 tool calls
+bare-off-1-A-1 turn 2: 3 s, out 366 (reasoning 231), tool_calls, 3 tool calls
+bare-off-1-A-1 turn 3: 2.5 s, out 432 (reasoning 194), tool_calls, 8 tool calls
+half-off-1-A-1 turn 4: 61 s, out 7488 (reasoning 7303), tool_calls, 4 tool calls
+bare-off-1-A-1 turn 4: 22.4 s, out 3958 (reasoning 3958), stop, 0 tool calls
+bare-off-1-A-1: DONE 4 turns, 14 reads, no JSON proposals, 0 refused, 100 s
+bare-off-1-B-4: started
+bare-off-1-A-5 turn 4: 39 s, out 8528 (reasoning 8401), tool_calls, 5 tool calls
+bare-off-1-B-2 turn 1: 96.3 s, out 15381 (reasoning 15321), tool_calls, 3 tool calls
+bare-off-1-A-4 turn 1: 111.4 s, out 23928 (reasoning 23888), tool_calls, 3 tool calls
+bare-off-1-B-2 turn 2: 2.2 s, out 300 (reasoning 196), tool_calls, 3 tool calls
+bare-off-1-A-5 turn 5: 31.8 s, out 8515 (reasoning 6914), stop, 0 tool calls
+bare-off-1-A-5: DONE 5 turns, 16 reads, 3 proposals, 0 refused, 112 s
+bare-off-1-B-5: started
+bare-off-1-B-2 turn 3: 1.2 s, out 100 (reasoning 54), tool_calls, 3 tool calls
+bare-off-1-A-4 turn 2: 2.8 s, out 451 (reasoning 364), tool_calls, 3 tool calls
+bare-off-1-A-4 turn 3: 1.5 s, out 213 (reasoning 161), tool_calls, 4 tool calls
+bare-off-1-B-2 turn 4: 2 s, out 268 (reasoning 154), tool_calls, 5 tool calls
+half-off-1-A-1 turn 5: 62.5 s, out 14377 (reasoning 11762), stop, 0 tool calls
+half-off-1-A-1: DONE 5 turns, 18 reads, 4 proposals, 0 refused, 309 s
+bare-off-1-A-4 turn 4: 18 s, out 5107 (reasoning 4949), tool_calls, 6 tool calls
+bare-off-1-B-2 turn 5: 21.5 s, out 4597 (reasoning 4411), tool_calls, 6 tool calls
+bare-off-1-B-4 turn 1: 91.9 s, out 22340 (reasoning 22282), tool_calls, 3 tool calls
+bare-off-1-B-4 turn 2: 1.9 s, out 366 (reasoning 223), tool_calls, 3 tool calls
+bare-off-1-B-4 turn 3: 1.3 s, out 192 (reasoning 91), tool_calls, 4 tool calls
+bare-off-1-B-2 turn 6: 46.9 s, out 12328 (reasoning 12181), tool_calls, 1 tool calls
+bare-off-1-B-4 turn 4: 34.7 s, out 9004 (reasoning 8849), tool_calls, 6 tool calls
+bare-off-1-B-2 turn 7: 38.4 s, out 11072 (reasoning 9097), stop, 0 tool calls
+bare-off-1-B-2: DONE 7 turns, 21 reads, 2 proposals, 0 refused, 209 s
+bare-off-1-A-4 turn 5: 93.1 s, out 23772 (reasoning 23580), tool_calls, 2 tool calls
+bare-off-1-A-4 turn 6: 23.5 s, out 7199 (reasoning 4395), stop, 0 tool calls
+bare-off-1-A-4: DONE 6 turns, 18 reads, 4 proposals, 0 refused, 250 s
+bare-off-1-B-4 turn 5: 54.6 s, out 16847 (reasoning 14852), stop, 0 tool calls
+bare-off-1-B-4: DONE 5 turns, 16 reads, 3 proposals, 0 refused, 185 s
+bare-off-1-B-5 turn 1: 224.1 s, out 18750 (reasoning 18709), tool_calls, 3 tool calls
+bare-off-1-B-5 turn 2: 3.9 s, out 623 (reasoning 502), tool_calls, 3 tool calls
+bare-off-1-B-3 turn 1: 307.2 s, out 25402 (reasoning 25361), tool_calls, 3 tool calls
+bare-off-1-B-3 turn 2: 7.8 s, out 258 (reasoning 170), tool_calls, 3 tool calls
+bare-off-1-B-5 turn 3: 8.4 s, out 360 (reasoning 189), tool_calls, 8 tool calls
+bare-off-1-B-3 turn 3: 2.9 s, out 124 (reasoning 81), tool_calls, 3 tool calls
+bare-off-1-B-3 turn 4: 1.8 s, out 167 (reasoning 92), tool_calls, 3 tool calls
+bare-off-1-B-3 turn 5: 17.2 s, out 2399 (reasoning 2304), tool_calls, 3 tool calls
+bare-off-1-B-5 turn 4: 52.6 s, out 8824 (reasoning 8679), tool_calls, 4 tool calls
+bare-off-1-B-3 turn 6: 55.2 s, out 8022 (reasoning 7945), tool_calls, 3 tool calls
+bare-off-1-B-3 turn 7: 85.2 s, out 11421 (reasoning 8957), stop, 0 tool calls
+bare-off-1-B-3: DONE 7 turns, 18 reads, 4 proposals, 0 refused, 477 s
+bare-off-1-B-5 turn 5: 167.6 s, out 25491 (reasoning 22630), stop, 0 tool calls
+bare-off-1-B-5: DONE 5 turns, 18 reads, 4 proposals, 0 refused, 457 s

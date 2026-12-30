@@ -10,7 +10,7 @@ import { adbCommand, adbQuery, ENTITY_LABEL, PENDING_ID_RE, RID_RE } from "./db.
 import { entriesByUser, homeFilter, ownsHome, peopleView, personOf, personScope, positionId, positionMap, positionName, SCOPED, scopeOf } from "./scope.js";
 import { searchGraph } from "./search.js";
 import { recordReads } from "./floor.js";
-import { queueWrite } from "./write.js";
+import { decideWrite, queueWrite } from "./write.js";
 import { ASSERTIONS, QUESTION_GRANTOR } from "./requests.js";
 import { expiryRules, policy } from "./org-policy.js";
 
@@ -89,7 +89,12 @@ function recipientOf({ to, person }, identity) {
 const recipientName = (g) => g.to_user ?? positionName(g.to_pos);
 const recipientKind = (g) => (g.to_user ? "person" : "position");
 
-/** does the recipient already see data homed at `home` by its own positions */
+/**
+ * Does the recipient already see data homed at `home` by its own positions (the visibility
+ * reading: a position sees the classes its authority covers, homed where it sees, plus what is
+ * granted). A grant is the "plus what is granted": it adds to a recipient's view, and is only
+ * needed where the recipient's own positions don't reach.
+ */
 function recipientSees(r, home) {
   // homes null = sees everything (the root)
   const homes = r.to_user ? personScope(r.to_user)?.homes : visibleHomes(positionMap, [r.to_pos]);
@@ -146,6 +151,9 @@ export async function grantAccess({ entities, subtree: subtreeRef, to, person, r
   const results = [];
   for (const t of targets) {
     const grant = { id: randomUUID(), ...base, ...t };
+    // people share what they own directly (it's theirs to share; time-limited and recorded) unless
+    // the organization routes shares through review; agents only propose, and a person confirms
+    const d = decideWrite(identity, { kind: "grant", lives: t.target_home }, { propose: Boolean(identity.agent) || !(policy.peopleShareDirectly || scope.root), reason });
     if (t.after) {
       // waits on the entity's pending write: a person's own share is confirmed
       // already (applies on approval); an agent's waits for the person too
@@ -154,19 +162,16 @@ export async function grantAccess({ entities, subtree: subtreeRef, to, person, r
         payload: JSON.stringify(grant),
         user: identity.user,
         home: t.target_home,
-        status: identity.agent || !(policy.peopleShareDirectly || scope.root) ? "waiting" : "confirmed",
+        status: d.action !== "direct" ? "waiting" : "confirmed",
       });
       results.push({ proposed: true, waits_for_write: t.after, target: t.target_name, to: who, to_kind: recipientKind(recipient), ...q });
       continue;
     }
-    // people share what they own directly (it's theirs to share; time-limited
-    // and recorded) unless the organization routes shares through review;
-    // agents only propose, and a person confirms
-    if (!identity.agent && (policy.peopleShareDirectly || scope.root)) {
+    if (d.action === "direct") {
       await storeGrant(grant);
       results.push({ granted: true, id: grant.id, target: t.target_name, to: who, to_kind: recipientKind(recipient), expires_at });
     } else {
-      const q = await queueWrite({ kind: "grant", payload: JSON.stringify(grant), user: identity.user, home: t.target_home });
+      const q = await queueWrite({ kind: "grant", payload: JSON.stringify(grant), user: identity.user, home: d.home ?? t.target_home });
       results.push({ proposed: true, target: t.target_name, to: who, to_kind: recipientKind(recipient), ...q });
     }
   }

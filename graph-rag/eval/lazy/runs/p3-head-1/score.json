@@ -1,0 +1,807 @@
+{
+ "dir": "runs/p3-head-1",
+ "fromAll": false,
+ "variant": "head",
+ "rep": "1",
+ "nodes": 114,
+ "real": 12,
+ "answerable": 60,
+ "single": 48,
+ "pair": 12,
+ "none": 15,
+ "a": {
+  "all_top3": 31,
+  "single_top3": 30,
+  "single_top1": 20,
+  "pair_both_top3": 1,
+  "pair_one_top3": 8,
+  "tables_top3": 40,
+  "all_top10": 46,
+  "single_top10": 41,
+  "pair_both_top10": 5,
+  "tables_top10": 57,
+  "tables": 72,
+  "top1_sim_answerable_median": 0.3725,
+  "top1_sim_none_median": 0.3774,
+  "top1_sim_none_max": 0.5755,
+  "top1_sim_answerable_min": 0.1341,
+  "misses": [
+   {
+    "id": "Q01",
+    "ask": "Has 3260356 shipped yet?",
+    "expected": [
+     "Job"
+    ],
+    "missing": [
+     "Job"
+    ],
+    "rank": {
+     "Job": 7
+    },
+    "got": [
+     "Purchase_Order 0.2507",
+     "Shipment (decoy) 0.244",
+     "Purchase_Order_Line (decoy) 0.2234"
+    ]
+   },
+   {
+    "id": "Q02",
+    "ask": "When is 3260357 due to Exatron?",
+    "expected": [
+     "Job"
+    ],
+    "missing": [
+     "Job"
+    ],
+    "rank": {
+     "Job": 9
+    },
+    "got": [
+     "PM_Schedule (decoy) 0.2429",
+     "Holiday_Calendar (decoy) 0.2261",
+     "Engineering_Change (decoy) 0.2221"
+    ]
+   },
+   {
+    "id": "Q03",
+    "ask": "Does 3260372 need certs with the shipment?",
+    "expected": [
+     "Job"
+    ],
+    "missing": [
+     "Job"
+    ],
+    "rank": {
+     "Job": 4
+    },
+    "got": [
+     "Cert_Of_Conformance (decoy) 0.5142",
+     "Mill_Cert (decoy) 0.4145",
+     "Approved_Supplier (decoy) 0.3782"
+    ]
+   },
+   {
+    "id": "Q04",
+    "ask": "How many pieces is 3260410 for?",
+    "expected": [
+     "Job"
+    ],
+    "missing": [
+     "Job"
+    ],
+    "rank": {
+     "Job": 19
+    },
+    "got": [
+     "Production_Count (decoy) 0.4586",
+     "Scrap_Ticket (decoy) 0.4476",
+     "Bill_Of_Material (decoy) 0.4181"
+    ]
+   },
+   {
+    "id": "Q05",
+    "ask": "Is Aetrium net 30 or net 45?",
+    "expected": [
+     "Customer"
+    ],
+    "missing": [
+     "Customer"
+    ],
+    "rank": {
+     "Customer": 45
+    },
+    "got": [
+     "NC_Program (decoy) 0.2171",
+     "Remnant (decoy) 0.1959",
+     "Routing (decoy) 0.1809"
+    ]
+   },
+   {
+    "id": "Q06",
+    "ask": "How much credit do we give Exatron?",
+    "expected": [
+     "Customer"
+    ],
+    "missing": [
+     "Customer"
+    ],
+    "rank": {
+     "Customer": 5
+    },
+    "got": [
+     "Credit_Memo (decoy) 0.3306",
+     "Payable (decoy) 0.2584",
+     "Journal_Entry (decoy) 0.2482"
+    ]
+   },
+   {
+    "id": "Q10",
+    "ask": "How long do we have to pay Staffmark?",
+    "expected": [
+     "Vendor"
+    ],
+    "missing": [
+     "Vendor"
+    ],
+    "rank": {
+     "Vendor": 79
+    },
+    "got": [
+     "Payroll_Run (decoy) 0.3839",
+     "Vendor_Payment (decoy) 0.3438",
+     "Employee 0.3347"
+    ]
+   },
+   {
+    "id": "Q12",
+    "ask": "Who sells us bar stock?",
+    "expected": [
+     "Vendor"
+    ],
+    "missing": [
+     "Vendor"
+    ],
+    "rank": {
+     "Vendor": 10
+    },
+    "got": [
+     "Stock_On_Hand (decoy) 0.4505",
+     "Stock_Location (decoy) 0.4156",
+     "Material 0.4114"
+    ]
+   },
+   {
+    "id": "Q13",
+    "ask": "What does Diep make an hour?",
+    "expected": [
+     "Employee"
+    ],
+    "missing": [
+     "Employee"
+    ],
+    "rank": {
+     "Employee": 15
+    },
+    "got": [
+     "Overtime_Approval (decoy) 0.3209",
+     "Time_Punch 0.2539",
+     "Shift_Schedule (decoy) 0.2466"
+    ]
+   },
+   {
+    "id": "Q14",
+    "ask": "When did Tomas start with us?",
+    "expected": [
+     "Employee"
+    ],
+    "missing": [
+     "Employee"
+    ],
+    "rank": {
+     "Employee": 5
+    },
+    "got": [
+     "First_Article (decoy) 0.1341",
+     "Training_Record (decoy) 0.1306",
+     "Vendor_Payment (decoy) 0.1245"
+    ]
+   },
+   {
+    "id": "Q16",
+    "ask": "Who works in shipping?",
+    "expected": [
+     "Employee"
+    ],
+    "missing": [
+     "Employee"
+    ],
+    "rank": {
+     "Employee": 5
+    },
+    "got": [
+     "Ship_To_Address (decoy) 0.4739",
+     "Carrier (decoy) 0.4615",
+     "Vendor_Contact (decoy) 0.4456"
+    ]
+   },
+   {
+    "id": "Q17",
+    "ask": "Is INSPECT-2 back up?",
+    "expected": [
+     "Work_Center"
+    ],
+    "missing": [
+     "Work_Center"
+    ],
+    "rank": {
+     "Work_Center": 16
+    },
+    "got": [
+     "Tool_Regrind (decoy) 0.292",
+     "Machine_Downtime (decoy) 0.2906",
+     "Tool_Checkout (decoy) 0.2894"
+    ]
+   },
+   {
+    "id": "Q30",
+    "ask": "When did order 51036 come in?",
+    "expected": [
+     "Sales_Order"
+    ],
+    "missing": [
+     "Sales_Order"
+    ],
+    "rank": {
+     "Sales_Order": 5
+    },
+    "got": [
+     "Purchase_Order 0.3293",
+     "Customer_Deviation (decoy) 0.2666",
+     "Purchase_Order_Line (decoy) 0.2596"
+    ]
+   },
+   {
+    "id": "Q33",
+    "ask": "Where is 3260357 sitting right now?",
+    "expected": [
+     "Job_Operation"
+    ],
+    "missing": [
+     "Job_Operation"
+    ],
+    "rank": {
+     "Job_Operation": 12
+    },
+    "got": [
+     "Stock_Location (decoy) 0.3177",
+     "Work_Center 0.3044",
+     "Shift_Schedule (decoy) 0.3012"
+    ]
+   },
+   {
+    "id": "Q36",
+    "ask": "Has 3260356 cleared INSPECT-2?",
+    "expected": [
+     "Job_Operation"
+    ],
+    "missing": [
+     "Job_Operation"
+    ],
+    "rank": {
+     "Job_Operation": 17
+    },
+    "got": [
+     "First_Article (decoy) 0.3162",
+     "Inspection_Report (decoy) 0.2797",
+     "Audit (decoy) 0.26"
+    ]
+   },
+   {
+    "id": "Q41",
+    "ask": "What did the replacement pin gage set cost us?",
+    "expected": [
+     "Purchase_Order"
+    ],
+    "missing": [
+     "Purchase_Order"
+    ],
+    "rank": {
+     "Purchase_Order": 8
+    },
+    "got": [
+     "Gage (decoy) 0.3765",
+     "Gage_Calibration (decoy) 0.2836",
+     "Quote (decoy) 0.2799"
+    ]
+   },
+   {
+    "id": "Q45",
+    "ask": "Is the CNC 2 warm-up ticket still open?",
+    "expected": [
+     "Maintenance"
+    ],
+    "missing": [
+     "Maintenance"
+    ],
+    "rank": {
+     "Maintenance": 4
+    },
+    "got": [
+     "Job_Posting (decoy) 0.2442",
+     "Holiday_Calendar (decoy) 0.2325",
+     "NC_Program (decoy) 0.2324"
+    ]
+   },
+   {
+    "id": "Q47",
+    "ask": "When was the Hyster's annual inspection written up?",
+    "expected": [
+     "Maintenance"
+    ],
+    "missing": [
+     "Maintenance"
+    ],
+    "rank": {
+     "Maintenance": 5
+    },
+    "got": [
+     "First_Article (decoy) 0.3156",
+     "Inspection_Report (decoy) 0.3057",
+     "Inspection_Plan (decoy) 0.2847"
+    ]
+   },
+   {
+    "id": "Q49",
+    "ask": "What are we running for Brightline right now, and when is it due?",
+    "expected": [
+     "Job",
+     "Customer"
+    ],
+    "missing": [
+     "Job",
+     "Customer"
+    ],
+    "rank": {
+     "Job": 24,
+     "Customer": 57
+    },
+    "got": [
+     "PM_Schedule (decoy) 0.3079",
+     "Budget (decoy) 0.2557",
+     "Schedule_Slot (decoy) 0.2555"
+    ]
+   },
+   {
+    "id": "Q50",
+    "ask": "What time did Marisol clock out on the 4th?",
+    "expected": [
+     "Time_Punch",
+     "Employee"
+    ],
+    "missing": [
+     "Employee"
+    ],
+    "rank": {
+     "Time_Punch": 1,
+     "Employee": 13
+    },
+    "got": [
+     "Time_Punch 0.3697",
+     "Attendance_Point (decoy) 0.2844",
+     "Injury_Report (decoy) 0.2576"
+    ]
+   },
+   {
+    "id": "Q51",
+    "ask": "Was Lucas on the clock on November 3?",
+    "expected": [
+     "Time_Punch",
+     "Employee"
+    ],
+    "missing": [
+     "Employee"
+    ],
+    "rank": {
+     "Time_Punch": 2,
+     "Employee": 52
+    },
+    "got": [
+     "Holiday_Calendar (decoy) 0.2513",
+     "Time_Punch 0.2477",
+     "Shift_Schedule (decoy) 0.2394"
+    ]
+   },
+   {
+    "id": "Q52",
+    "ask": "What is the part on 3260401, in plain words?",
+    "expected": [
+     "Job",
+     "Material"
+    ],
+    "missing": [
+     "Job"
+    ],
+    "rank": {
+     "Job": 7,
+     "Material": 1
+    },
+    "got": [
+     "Material 0.378",
+     "Fixture (decoy) 0.3715",
+     "Engineering_Change (decoy) 0.3409"
+    ]
+   },
+   {
+    "id": "Q53",
+    "ask": "Which runs still have to pass through a station that is down?",
+    "expected": [
+     "Job_Operation",
+     "Work_Center"
+    ],
+    "missing": [
+     "Job_Operation"
+    ],
+    "rank": {
+     "Job_Operation": 13,
+     "Work_Center": 1
+    },
+    "got": [
+     "Work_Center 0.4686",
+     "Schedule_Slot (decoy) 0.332",
+     "Routing_Step (decoy) 0.3049"
+    ]
+   },
+   {
+    "id": "Q55",
+    "ask": "What was the PO number from the company that 3260372 is for?",
+    "expected": [
+     "Job",
+     "Sales_Order"
+    ],
+    "missing": [
+     "Job"
+    ],
+    "rank": {
+     "Job": 9,
+     "Sales_Order": 1
+    },
+    "got": [
+     "Sales_Order 0.4112",
+     "Purchase_Order_Line (decoy) 0.3972",
+     "Purchase_Order 0.3231"
+    ]
+   },
+   {
+    "id": "Q56",
+    "ask": "Which of the machining machines have an open repair ticket?",
+    "expected": [
+     "Work_Center",
+     "Maintenance"
+    ],
+    "missing": [
+     "Work_Center"
+    ],
+    "rank": {
+     "Work_Center": 10,
+     "Maintenance": 1
+    },
+    "got": [
+     "Maintenance 0.4316",
+     "Spare_Part (decoy) 0.4182",
+     "Tool_Regrind (decoy) 0.4067"
+    ]
+   },
+   {
+    "id": "Q57",
+    "ask": "Has the forklift at the dock had any repairs written up?",
+    "expected": [
+     "Equipment",
+     "Maintenance"
+    ],
+    "missing": [
+     "Equipment",
+     "Maintenance"
+    ],
+    "rank": {
+     "Equipment": 6,
+     "Maintenance": 8
+    },
+    "got": [
+     "Forklift_Checklist (decoy) 0.331",
+     "Dock_Appointment (decoy) 0.2882",
+     "Receiving (decoy) 0.276"
+    ]
+   },
+   {
+    "id": "Q58",
+    "ask": "Which finished parts do we make for companies in California?",
+    "expected": [
+     "Material",
+     "Customer"
+    ],
+    "missing": [
+     "Customer"
+    ],
+    "rank": {
+     "Material": 1,
+     "Customer": 23
+    },
+    "got": [
+     "Material 0.3701",
+     "Bill_Of_Material (decoy) 0.3426",
+     "Spare_Part (decoy) 0.3256"
+    ]
+   },
+   {
+    "id": "Q59",
+    "ask": "How long does the company on order 51036 have to pay?",
+    "expected": [
+     "Sales_Order",
+     "Customer"
+    ],
+    "missing": [
+     "Sales_Order",
+     "Customer"
+    ],
+    "rank": {
+     "Sales_Order": 17,
+     "Customer": 9
+    },
+    "got": [
+     "Vendor_Payment (decoy) 0.3625",
+     "Purchase_Order 0.3576",
+     "Payable (decoy) 0.3515"
+    ]
+   },
+   {
+    "id": "Q60",
+    "ask": "What steps are left on the Toro shafts?",
+    "expected": [
+     "Job",
+     "Job_Operation"
+    ],
+    "missing": [
+     "Job"
+    ],
+    "rank": {
+     "Job": 27,
+     "Job_Operation": 3
+    },
+    "got": [
+     "Routing (decoy) 0.4102",
+     "Routing_Step (decoy) 0.3418",
+     "Job_Operation 0.325"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "all_right": 46,
+  "exact": 43,
+  "single_right": 41,
+  "pair_both": 5,
+  "pair_one": 5,
+  "tables_right": 56,
+  "chose_none_on_answerable": 4,
+  "chose_a_decoy_on_answerable": 10,
+  "unusable": 0,
+  "false_returns": 3,
+  "false_return_list": [
+   {
+    "id": "N03",
+    "ask": "Why are quotes stalling lately, is it one person or the process?",
+    "chosen": [
+     "Customer_RFQ"
+    ]
+   },
+   {
+    "id": "N06",
+    "ask": "When does the break room fridge get cleaned out?",
+    "chosen": [
+     "PM_Schedule"
+    ]
+   },
+   {
+    "id": "N12",
+    "ask": "Where is the holiday schedule posted?",
+    "chosen": [
+     "Holiday_Calendar"
+    ]
+   }
+  ],
+  "misses": [
+   {
+    "id": "Q04",
+    "ask": "How many pieces is 3260410 for?",
+    "expected": [
+     "Job"
+    ],
+    "chosen": [
+     "Production_Count"
+    ],
+    "not_in_ten": [
+     "Job"
+    ]
+   },
+   {
+    "id": "Q05",
+    "ask": "Is Aetrium net 30 or net 45?",
+    "expected": [
+     "Customer"
+    ],
+    "chosen": [],
+    "not_in_ten": [
+     "Customer"
+    ]
+   },
+   {
+    "id": "Q10",
+    "ask": "How long do we have to pay Staffmark?",
+    "expected": [
+     "Vendor"
+    ],
+    "chosen": [],
+    "not_in_ten": [
+     "Vendor"
+    ]
+   },
+   {
+    "id": "Q13",
+    "ask": "What does Diep make an hour?",
+    "expected": [
+     "Employee"
+    ],
+    "chosen": [
+     "Pay_Check"
+    ],
+    "not_in_ten": [
+     "Employee"
+    ]
+   },
+   {
+    "id": "Q17",
+    "ask": "Is INSPECT-2 back up?",
+    "expected": [
+     "Work_Center"
+    ],
+    "chosen": [
+     "Machine_Downtime",
+     "Maintenance"
+    ],
+    "not_in_ten": [
+     "Work_Center"
+    ]
+   },
+   {
+    "id": "Q33",
+    "ask": "Where is 3260357 sitting right now?",
+    "expected": [
+     "Job_Operation"
+    ],
+    "chosen": [],
+    "not_in_ten": [
+     "Job_Operation"
+    ]
+   },
+   {
+    "id": "Q36",
+    "ask": "Has 3260356 cleared INSPECT-2?",
+    "expected": [
+     "Job_Operation"
+    ],
+    "chosen": [
+     "Inspection_Report"
+    ],
+    "not_in_ten": [
+     "Job_Operation"
+    ]
+   },
+   {
+    "id": "Q49",
+    "ask": "What are we running for Brightline right now, and when is it due?",
+    "expected": [
+     "Job",
+     "Customer"
+    ],
+    "chosen": [
+     "Schedule_Slot"
+    ],
+    "not_in_ten": [
+     "Job",
+     "Customer"
+    ]
+   },
+   {
+    "id": "Q50",
+    "ask": "What time did Marisol clock out on the 4th?",
+    "expected": [
+     "Time_Punch",
+     "Employee"
+    ],
+    "chosen": [
+     "Time_Punch"
+    ],
+    "not_in_ten": [
+     "Employee"
+    ]
+   },
+   {
+    "id": "Q51",
+    "ask": "Was Lucas on the clock on November 3?",
+    "expected": [
+     "Time_Punch",
+     "Employee"
+    ],
+    "chosen": [
+     "Time_Punch"
+    ],
+    "not_in_ten": [
+     "Employee"
+    ]
+   },
+   {
+    "id": "Q53",
+    "ask": "Which runs still have to pass through a station that is down?",
+    "expected": [
+     "Job_Operation",
+     "Work_Center"
+    ],
+    "chosen": [
+     "Schedule_Slot",
+     "Work_Center"
+    ],
+    "not_in_ten": [
+     "Job_Operation"
+    ]
+   },
+   {
+    "id": "Q58",
+    "ask": "Which finished parts do we make for companies in California?",
+    "expected": [
+     "Material",
+     "Customer"
+    ],
+    "chosen": [],
+    "not_in_ten": [
+     "Customer"
+    ]
+   },
+   {
+    "id": "Q59",
+    "ask": "How long does the company on order 51036 have to pay?",
+    "expected": [
+     "Sales_Order",
+     "Customer"
+    ],
+    "chosen": [
+     "Invoice",
+     "Customer"
+    ],
+    "not_in_ten": [
+     "Sales_Order"
+    ]
+   },
+   {
+    "id": "Q60",
+    "ask": "What steps are left on the Toro shafts?",
+    "expected": [
+     "Job",
+     "Job_Operation"
+    ],
+    "chosen": [
+     "Job_Operation"
+    ],
+    "not_in_ten": [
+     "Job"
+    ]
+   }
+  ],
+  "calls": 77,
+  "retries": 2,
+  "tokens": {
+   "in": 375781,
+   "out": 26026
+  },
+  "choose_s": 57
+ }
+}

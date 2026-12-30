@@ -1,0 +1,24 @@
+{
+  "about": "The oracle probe's hand rulings, written before any model run and frozen. Everything else in the keys is derived by code (make-keys.mjs) from the pipeline probe's labels (eval/labels.mjs, label set r19) and the synthetic rows. Each ruling here is one line a reader can disagree with.",
+  "expected_class_of_a_name": {
+    "about": "Two expected links in the labels are names with no row (labels.mjs `resolves`). For the descent key they need a class. A list is a set of alternatives: reaching any one counts.",
+    "Kayla": ["Employee"],
+    "Corvane": ["Customer", "Organization"]
+  },
+  "marker_records": {
+    "about": "The six marker records have no labels. For the descent key only, the classes their made-up names belong under, so that all of the first 22 records carry a key. A list inside the list is a set of alternatives. They are not used for links, rows or anything else.",
+    "marker-1": [["Organization", "Customer", "Vendor"]],
+    "marker-2": [],
+    "marker-3": [["Vendor", "Organization"]],
+    "marker-4": [["Employee"], ["Work Center"]],
+    "marker-5": [["Equipment", "Work Center"], ["Vendor", "Organization"]],
+    "marker-6": [["Customer", "Organization"]]
+  },
+  "names": {
+    "about": "Which instance names are the 11 legitimately new ones and which are the previously unwanted ones is NOT ruled here: make-keys.mjs takes both lists from the hand rulings the lazy probe already made (eval/lazy/p2-adjudication.json and p2r2-adjudication.json: `accepted` true or false). An instance name is matched to a list by code: its letters and digits equal a listed name's, or contain a legitimately new name's. A name on neither list is reported as unlisted, for reading by hand."
+  },
+  "descent_choice_rule": {
+    "about": "How part A picks the variant and threshold the end-to-end runs use. Fixed before any score exists.",
+    "rule": "On the hand tree with the decision model's scores, over the first 22 records only: take the settings with the highest count of records whose every expected class is reached; among them the smallest mean candidate set; then the fewest scoring calls per note; then the higher threshold; then the order prune, lookahead-text, lookahead-child, all."
+  }
+}

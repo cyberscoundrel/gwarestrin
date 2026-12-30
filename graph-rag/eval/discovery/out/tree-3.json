@@ -1,0 +1,425 @@
+{
+ "classes": [
+  {
+   "name": "agent",
+   "parents": [],
+   "description": "A person, an organization or an AI agent.",
+   "given": true,
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_why": "given"
+  },
+  {
+   "name": "commitment",
+   "parents": [],
+   "description": "An obligation one agent has to another to do or deliver something by some time: an order, a promise, a task, a need someone must meet.",
+   "given": true,
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_why": "given"
+  },
+  {
+   "name": "event",
+   "parents": [],
+   "description": "Something that happened at a time.",
+   "given": true,
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_why": "given"
+  },
+  {
+   "name": "resource",
+   "parents": [],
+   "description": "Anything of value the organization controls: a machine, a vehicle, a building, material, software.",
+   "given": true,
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_why": "given"
+  },
+  {
+   "name": "decision",
+   "parents": [
+    "event"
+   ],
+   "description": "A decision someone made.",
+   "given": true,
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_why": "given"
+  },
+  {
+   "name": "action",
+   "parents": [
+    "event"
+   ],
+   "description": "Something someone did.",
+   "given": true,
+   "sources": [],
+   "oracles": [],
+   "populate": false,
+   "populate_why": "given"
+  },
+  {
+   "name": "employee",
+   "parents": [
+    "agent"
+   ],
+   "description": "a person on the shop's payroll",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "people",
+     "table": "dbo_Employee",
+     "how_members_are_told_apart": "one row per Employee code (e.g. NGUD); duplicates like NGDT/NGUD are distinct employment records",
+     "find_one": "people_read_records {entity: 'dbo_Employee', filter: \"Employee eq 'NGUD'\"}"
+    }
+   ],
+   "oracles": [
+    "people"
+   ],
+   "populate": true,
+   "populate_why": "The roster of workers is naturally finite and every punch, job, and ticket references one, so hoisting them unclutters the graph."
+  },
+  {
+   "name": "trading_company",
+   "parents": [
+    "agent"
+   ],
+   "description": "a company the shop buys from or sells to",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "trade",
+     "table": "dbo_Customer",
+     "how_members_are_told_apart": "one row per Customer code; members reached via subclass customer",
+     "find_one": "trade_read_records {entity: 'dbo_Customer', filter: \"Customer eq 'EXATRON'\"}"
+    },
+    {
+     "oracle": "trade",
+     "table": "dbo_Vendor",
+     "how_members_are_told_apart": "one row per Vendor code; members reached via subclass vendor",
+     "find_one": "trade_read_records {entity: 'dbo_Vendor', filter: \"Vendor eq 'METALSUP'\"}"
+    }
+   ],
+   "oracles": [
+    "trade"
+   ],
+   "populate": false,
+   "populate_why": "No instances at this depth: its members are hoisted through its subclasses customer and vendor."
+  },
+  {
+   "name": "customer",
+   "parents": [
+    "trading_company"
+   ],
+   "description": "a company the shop sells parts to",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "trade",
+     "table": "dbo_Customer",
+     "how_members_are_told_apart": "one row per Customer code (e.g. EXATRON)",
+     "find_one": "trade_read_records {entity: 'dbo_Customer', filter: \"Customer eq 'EXATRON'\"}"
+    }
+   ],
+   "oracles": [
+    "trade"
+   ],
+   "populate": true,
+   "populate_why": "A small shop's customer list is naturally finite (a bounded set of companies) and is referenced by orders, jobs, and parts."
+  },
+  {
+   "name": "vendor",
+   "parents": [
+    "trading_company"
+   ],
+   "description": "a supplier company the shop buys material, tooling, or services from",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "trade",
+     "table": "dbo_Vendor",
+     "how_members_are_told_apart": "one row per Vendor code (e.g. METALSUP)",
+     "find_one": "trade_read_records {entity: 'dbo_Vendor', filter: \"Vendor eq 'METALSUP'\"}"
+    }
+   ],
+   "oracles": [
+    "trade"
+   ],
+   "populate": true,
+   "populate_why": "The supplier list is naturally finite and each purchase order points at one."
+  },
+  {
+   "name": "work_center",
+   "parents": [
+    "resource"
+   ],
+   "description": "a machine or station on the shop floor that operations run through",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "production",
+     "table": "dbo_Work_Center",
+     "how_members_are_told_apart": "one row per Work_Center code (e.g. 'CNC 1', 'FINAL INSP')",
+     "find_one": "production_read_records {entity: 'dbo_Work_Center', filter: \"Work_Center eq 'CNC 1'\"}"
+    }
+   ],
+   "oracles": [
+    "production"
+   ],
+   "populate": true,
+   "populate_why": "A machine shop's floor has a naturally finite set of stations; operations, time punches, equipment, and maintenance all point at them."
+  },
+  {
+   "name": "equipment",
+   "parents": [
+    "resource"
+   ],
+   "description": "a piece of plant equipment such as a forklift, gage set, or tooling",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "production",
+     "table": "dbo_Equipment",
+     "how_members_are_told_apart": "one row per Equipment code (e.g. FL-HYSTER); some rows link to a work center they serve",
+     "find_one": "production_read_records {entity: 'dbo_Equipment', filter: \"Equipment eq 'FL-HYSTER'\"}"
+    }
+   ],
+   "oracles": [
+    "production"
+   ],
+   "populate": true,
+   "populate_why": "The fleet of lifts, gages, and tooling is naturally finite and is the target of maintenance tickets."
+  },
+  {
+   "name": "raw_material",
+   "parents": [
+    "resource"
+   ],
+   "description": "stock material the shop buys and consumes (bar stock, blades)",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "production",
+     "table": "dbo_Material",
+     "how_members_are_told_apart": "rows with Type='Raw'; keyed by Material code (e.g. 4140-BAR-1.25), with a Location bin",
+     "find_one": "production_read_records {entity: 'dbo_Material', filter: \"Material eq '4140-BAR-1.25'\"}"
+    }
+   ],
+   "oracles": [
+    "production"
+   ],
+   "populate": false,
+   "populate_why": "Stock items grow with every purchase and new job, not a naturally finite set."
+  },
+  {
+   "name": "part",
+   "parents": [
+    "resource"
+   ],
+   "description": "a part number of a finished item the shop makes and sells to a customer",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "production",
+     "table": "dbo_Material",
+     "how_members_are_told_apart": "rows with Type='Finished'; keyed by Material code, carrying a Customer and Unit_Price",
+     "find_one": "production_read_records {entity: 'dbo_Material', filter: \"Material eq 'EPP-D98-1-A'\"}"
+    }
+   ],
+   "oracles": [
+    "production"
+   ],
+   "populate": false,
+   "populate_why": "The part catalog grows with every new customer order; only work centers, equipment, people, and trading partners are worth hoisting."
+  },
+  {
+   "name": "order",
+   "parents": [
+    "commitment"
+   ],
+   "description": "a commercial commitment between the shop and another company to buy or sell goods",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "trade",
+     "table": "dbo_Sales_Order",
+     "how_members_are_told_apart": "incoming orders; members reached via subclass customer_order",
+     "find_one": "trade_read_records {entity: 'dbo_Sales_Order', filter: \"Sales_Order eq 51012\"}"
+    },
+    {
+     "oracle": "trade",
+     "table": "dbo_Purchase_Order",
+     "how_members_are_told_apart": "outgoing orders; members reached via subclass vendor_order",
+     "find_one": "trade_read_records {entity: 'dbo_Purchase_Order', filter: \"Purchase_Order eq 2\"}"
+    }
+   ],
+   "oracles": [
+    "trade"
+   ],
+   "populate": false,
+   "populate_why": "No instances at this depth: its members are hoisted through its subclasses customer_order and vendor_order."
+  },
+  {
+   "name": "customer_order",
+   "parents": [
+    "order"
+   ],
+   "description": "a sales order a customer placed with the shop, referencing the customer's PO",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "trade",
+     "table": "dbo_Sales_Order",
+     "how_members_are_told_apart": "one row per Sales_Order number",
+     "find_one": "trade_read_records {entity: 'dbo_Sales_Order', filter: \"Sales_Order eq 51012\"}"
+    }
+   ],
+   "oracles": [
+    "trade"
+   ],
+   "populate": false,
+   "populate_why": "Orders grow with every transaction."
+  },
+  {
+   "name": "vendor_order",
+   "parents": [
+    "order"
+   ],
+   "description": "a purchase order the shop placed with a vendor",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "trade",
+     "table": "dbo_Purchase_Order",
+     "how_members_are_told_apart": "one row per Purchase_Order number",
+     "find_one": "trade_read_records {entity: 'dbo_Purchase_Order', filter: \"Purchase_Order eq 2\"}"
+    }
+   ],
+   "oracles": [
+    "trade"
+   ],
+   "populate": false,
+   "populate_why": "Orders grow with every transaction."
+  },
+  {
+   "name": "production_job",
+   "parents": [
+    "commitment"
+   ],
+   "description": "the shop's obligation to produce a quantity of a part by a promised date",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "production",
+     "table": "dbo_Job",
+     "how_members_are_told_apart": "one row per Job number; usually traces to a sales order via Sales_Order",
+     "find_one": "production_read_records {entity: 'dbo_Job', filter: \"Job eq 4471\"}"
+    }
+   ],
+   "oracles": [
+    "production"
+   ],
+   "populate": false,
+   "populate_why": "Jobs are raised for every order line and grow without bound."
+  },
+  {
+   "name": "task",
+   "parents": [
+    "commitment"
+   ],
+   "description": "a unit of work someone or some station must perform",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "production",
+     "table": "dbo_Job_Operation",
+     "how_members_are_told_apart": "steps of jobs; members reached via subclass job_operation",
+     "find_one": "production_read_records {entity: 'dbo_Job_Operation', filter: \"Job_Operation eq 2\"}"
+    },
+    {
+     "oracle": "production",
+     "table": "dbo_Maintenance",
+     "how_members_are_told_apart": "service needs; members reached via subclass maintenance_ticket",
+     "find_one": "production_read_records {entity: 'dbo_Maintenance', filter: \"Maintenance eq 1\"}"
+    }
+   ],
+   "oracles": [
+    "production"
+   ],
+   "populate": false,
+   "populate_why": "No instances at this depth: its members are hoisted through its subclasses job_operation and maintenance_ticket."
+  },
+  {
+   "name": "job_operation",
+   "parents": [
+    "task"
+   ],
+   "description": "one sequenced step of a production job at a work center",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "production",
+     "table": "dbo_Job_Operation",
+     "how_members_are_told_apart": "one row per Job_Operation id; belongs to a Job via the Job field",
+     "find_one": "production_read_records {entity: 'dbo_Job_Operation', filter: \"Job_Operation eq 2\"}"
+    }
+   ],
+   "oracles": [
+    "production"
+   ],
+   "populate": false,
+   "populate_why": "Operations are generated for every job's routing and grow without bound."
+  },
+  {
+   "name": "maintenance_ticket",
+   "parents": [
+    "task"
+   ],
+   "description": "a need to service a work center or piece of equipment",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "production",
+     "table": "dbo_Maintenance",
+     "how_members_are_told_apart": "one row per Maintenance id; points at exactly one of Equipment or Work_Center",
+     "find_one": "production_read_records {entity: 'dbo_Maintenance', filter: \"Maintenance eq 1\"}"
+    }
+   ],
+   "oracles": [
+    "production"
+   ],
+   "populate": false,
+   "populate_why": "Tickets accrue with every breakdown and inspection; only the machines they target are hoisted."
+  },
+  {
+   "name": "time_punch",
+   "parents": [
+    "action"
+   ],
+   "description": "an employee's clocked work session at a work center, from punch-in to punch-out",
+   "given": false,
+   "sources": [
+    {
+     "oracle": "people",
+     "table": "dbo_Time_Punch",
+     "how_members_are_told_apart": "one row per Time_Punch id; references Employee, Work_Center, and optionally Job",
+     "find_one": "people_read_records {entity: 'dbo_Time_Punch', filter: \"Time_Punch eq 1\"}"
+    }
+   ],
+   "oracles": [
+    "people"
+   ],
+   "populate": false,
+   "populate_why": "Punches occur many times per day per worker; they are events to record, not kinds to hoist."
+  }
+ ],
+ "tables_without_class": [],
+ "problems": [],
+ "usable": true
+}

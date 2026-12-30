@@ -1,0 +1,23 @@
+{
+ "by": "this agent (discovery-7), read from the 68 notes before any run; not the user's and not the coordinator's",
+ "tree": "discovery-5 merge-D1-1 (out/bare/tree-1.json)",
+ "entries": [
+  {"note": "ux-t22", "kind": "class link", "class": "customer", "why": "\"Several customers complained\": customers as a kind"},
+  {"note": "ux-t22", "kind": "class link", "class": "job step", "why": "\"how we schedule the inspection step may be off across the board\""},
+  {"note": "ux-m03", "kind": "class link", "class": "production job", "why": "\"we lose money on every bearing job\""},
+  {"note": "ux-m03", "kind": "class relationship", "ends": ["Aetrium", "production job"], "why": "Aetrium's bearing jobs as a kind lose money"},
+  {"note": "ux-ab06", "kind": "class link", "class": "employee", "why": "\"two second-shift CNC operator openings\": positions, no member yet"},
+  {"note": "ux-ab06", "kind": "class relationship", "ends": ["Diep", "employee"], "dependency": false, "why": "\"Diep will train whoever starts first\": Diep to a kind, not one member"},
+  {"note": "ux-ai06", "kind": "class link", "class": "work done", "why": "overtime hours paid at time and a half, the time worked as a kind"},
+  {"note": "ux-ak06", "kind": "class link", "class": "employee", "why": "payroll for all staff switches to biweekly"},
+  {"note": "ux-ao04", "kind": "two memberships", "member": "Kayla", "classes": ["temporary worker"], "why": "Kayla's temp assignment: a temporary worker"},
+  {"note": "ux-au04", "kind": "two memberships", "member": "Kayla", "classes": ["temporary worker", "employee"], "why": "she accepted the permanent job: an employee from December 1, a temp until then"},
+  {"note": "ux-am06", "kind": "two memberships", "member": "Andre", "classes": ["temporary worker"], "why": "Andre from Staffmark is a temporary worker; I find no second class for him in this tree (he is not an employee)"},
+  {"note": "ux-t06", "kind": "placing", "member": "job 3260372", "classes": ["certified job"], "why": "\"needs certs with the shipment\": certified job, which sits under production job, so one class, not two"},
+  {"note": "ux-ac13", "kind": "class relationship", "ends": ["C1", "material"], "why": "\"C1 for titanium and C2 for aluminum\": racks hold kinds of material"},
+  {"note": "ux-aq12", "kind": "class relationship", "ends": ["Corvane Medical", "sales order"], "why": "\"a possible order\": an order not yet placed"},
+  {"note": "ux-ar02", "kind": "class relationship", "ends": ["Corvane Medical", "sales order"], "dependency": true, "why": "\"wants 20 sample parts before they place an order\": the order depends on the samples"},
+  {"note": "ux-ab05", "kind": "class relationship", "ends": ["this note", "purchase order"], "dependency": true, "why": "\"Buy the 4140 bar before the December 1 price increase\": a purchase to be made, timed on the price"},
+  {"note": "ux-w14", "kind": "class link", "class": "sales order", "why": "\"quotes stall everywhere lately\": quotes as a kind (the nearest class is sales order)"}
+ ]
+}

@@ -1,0 +1,334 @@
+{
+  "oracle": "mssql",
+  "description": "The shop's ERP database. The graph holds no connection to it. A node with a \"represented in\" link to this oracle stands for data there: the link's views say, in the source's own call form, how whoever holds the source's tools reads or writes it.",
+  "interfaces": {
+    "read": [
+      "mssql_read_records"
+    ],
+    "write": [
+      "mssql_update_record",
+      "mssql_create_record"
+    ]
+  },
+  "conventions": {
+    "source": [
+      "Entity names carry the dbo_ prefix: dbo_Job, never Job.",
+      "Text compares without regard to letter case.",
+      "One table points at a row of another by that row's key, which is a short code or a number, never the name people say. Look the key up first."
+    ],
+    "read": {
+      "interface": [
+        "Filters take eq, ne, gt, ge, lt, le, and, or, not. contains(), startswith() and endswith() are refused; match a whole value with eq.",
+        "Numbers and true/false are unquoted; text is in single quotes.",
+        "A date or time in a filter is written 2026-01-31T00:00:00Z, unquoted. For one day, ask for ge that day and lt the next day.",
+        "Leave \"after\" out of a read unless a previous reply gave you a cursor to pass back; never send a placeholder such as \"null\" or \"0\".",
+        "Write \"select\" with no spaces after the commas: \"A,B,C\", never \"A, B, C\".",
+        "A guessed column name is refused. describe_entities returns entity names only: to see an entity's columns, read one row of it."
+      ],
+      "entities": {
+        "dbo_Customer": {
+          "entity": [
+            "People name a customer by its company name, not by its key."
+          ],
+          "fields": {
+            "Customer": [
+              "The key: a short upper-case code for the company, not its full name."
+            ],
+            "Name": [
+              "The company's name as written on paperwork; it can be longer than what people say on the floor. If you have only part of a name, or eq on Name finds nothing, read the table with \"select\": \"Customer,Name\" and no filter, then pick the row."
+            ]
+          }
+        },
+        "dbo_Vendor": {
+          "entity": [
+            "People name a vendor by its company name, not by its key."
+          ],
+          "fields": {
+            "Vendor": [
+              "The key: a short upper-case code for the supplier, not its full name."
+            ],
+            "Name": [
+              "The supplier's name; it can be longer than what people say on the floor. If you have only part of a name, read the table with no filter and pick the row."
+            ],
+            "Supplies": [
+              "A few words on what we buy from them. It is free text and cannot be searched inside."
+            ]
+          }
+        },
+        "dbo_Employee": {
+          "entity": [
+            "There is no Name column: filter on First_Name, Last_Name or both.",
+            "Two people can share a name. When more than one row comes back, look at Status and Hire_Date before picking one."
+          ],
+          "fields": {
+            "Employee": [
+              "The key: a short upper-case code for the person, not their name."
+            ]
+          }
+        },
+        "dbo_Work_Center": {
+          "entity": [
+            "If eq on the key finds nothing, read the table with no filter (it is short) and pick the row."
+          ],
+          "fields": {
+            "Work_Center": [
+              "The key: the station's name exactly as the floor writes it, in upper case. A space or hyphen inside it matters."
+            ],
+            "Description": [
+              "What kind of machine or station it is."
+            ]
+          }
+        },
+        "dbo_Equipment": {
+          "entity": [
+            "People name an item by what it is, not by its code. Read the table with no filter (it is short) and pick the row by Description."
+          ],
+          "fields": {
+            "Equipment": [
+              "The key: a short upper-case code for the item."
+            ],
+            "Description": [
+              "What the item is, in a few words (the maker's name is here when there is one)."
+            ],
+            "Work_Center": [
+              "The work center it belongs to, as dbo_Work_Center.Work_Center writes it."
+            ]
+          }
+        },
+        "dbo_Material": {
+          "entity": [
+            "When you have a nickname or part of a description and not the id, read the table with \"select\": \"Material,Description\" and no filter, then pick the row."
+          ],
+          "fields": {
+            "Material": [
+              "The key: the part number or stock id, in upper case with hyphens."
+            ],
+            "Description": [
+              "What it is; a part's nickname on the floor is usually a word from here."
+            ],
+            "Customer": [
+              "For a finished part, the customer's code as dbo_Customer.Customer holds it."
+            ]
+          }
+        },
+        "dbo_Sales_Order": {
+          "entity": [
+            "To find a customer's orders, look the customer's code up in dbo_Customer first, then filter Customer eq '<code>'."
+          ],
+          "fields": {
+            "Sales_Order": [
+              "The key: our own order number, a whole number. It is not the customer's PO number."
+            ],
+            "Customer_PO": [
+              "The customer's own PO number. It is text even when it looks like a number: Customer_PO eq '70001'."
+            ],
+            "Customer": [
+              "The customer's code as dbo_Customer.Customer holds it, not the company's name."
+            ]
+          }
+        },
+        "dbo_Job": {
+          "entity": [
+            "To find a customer's jobs, look the customer's code up in dbo_Customer first, then filter Customer eq '<code>'."
+          ],
+          "fields": {
+            "Job": [
+              "The key: the job number as people say it, a whole number."
+            ],
+            "Customer": [
+              "The customer's code as dbo_Customer.Customer holds it, not the company's name."
+            ],
+            "Sales_Order": [
+              "The order the job belongs to, as dbo_Sales_Order.Sales_Order."
+            ],
+            "Part_Number": [
+              "The part's id as dbo_Material.Material holds it."
+            ]
+          }
+        },
+        "dbo_Job_Operation": {
+          "entity": [
+            "Nobody knows a step by its key. Read the job's steps with Job eq <number>, pick the step by Work_Center or Sequence, then use its Job_Operation as the key."
+          ],
+          "fields": {
+            "Job_Operation": [
+              "The key: a whole number given by the database; it means nothing on the floor."
+            ],
+            "Sequence": [
+              "The step's place in the order of work; a lower number runs first, and steps are numbered in tens."
+            ],
+            "Work_Center": [
+              "The station's name exactly as dbo_Work_Center.Work_Center writes it."
+            ],
+            "Status": [
+              "Open is not started, Active is where the job is now."
+            ]
+          }
+        },
+        "dbo_Time_Punch": {
+          "entity": [
+            "To find a person's punches, look their code up in dbo_Employee first, then filter Employee eq '<code>'."
+          ],
+          "fields": {
+            "Time_Punch": [
+              "The key: a whole number given by the database; it means nothing on the floor."
+            ],
+            "Punch_Out": [
+              "Empty while the person is still clocked in."
+            ]
+          }
+        },
+        "dbo_Purchase_Order": {
+          "entity": [
+            "To find the order for something, filter by Vendor or Status, or read the table with no filter, and pick the row by its Description."
+          ],
+          "fields": {
+            "Purchase_Order": [
+              "The key: our PO number, a whole number given by the database."
+            ],
+            "Vendor": [
+              "The vendor's code as dbo_Vendor.Vendor holds it, not the supplier's name."
+            ],
+            "Description": [
+              "What was ordered, in a line. It is free text and cannot be searched inside."
+            ]
+          }
+        },
+        "dbo_Maintenance": {
+          "entity": [
+            "To find a ticket, filter by Work_Center, Equipment or Status and pick the row by its Description."
+          ],
+          "fields": {
+            "Maintenance": [
+              "The key: the ticket number, a whole number given by the database."
+            ],
+            "Equipment": [
+              "The item's code as dbo_Equipment.Equipment holds it, when the ticket is about a piece of equipment."
+            ],
+            "Work_Center": [
+              "The station's name as dbo_Work_Center.Work_Center writes it, when the ticket is about a machine or station."
+            ],
+            "Description": [
+              "The problem or the work done. It is free text and cannot be searched inside."
+            ]
+          }
+        }
+      }
+    },
+    "write": {
+      "interface": [
+        "In a new or changed row a date is the string \"2026-01-31\".",
+        "A change names the row in \"keys\" and gives only the fields that change in \"fields\"."
+      ],
+      "entities": {
+        "dbo_Customer": {
+          "entity": [
+            "Takes no changes through this interface."
+          ]
+        },
+        "dbo_Vendor": {
+          "entity": [
+            "Takes no changes through this interface."
+          ]
+        },
+        "dbo_Employee": {
+          "entity": [
+            "Takes no changes through this interface."
+          ]
+        },
+        "dbo_Equipment": {
+          "entity": [
+            "Takes no changes through this interface."
+          ]
+        },
+        "dbo_Material": {
+          "entity": [
+            "Takes no changes through this interface."
+          ]
+        },
+        "dbo_Time_Punch": {
+          "entity": [
+            "Takes no changes through this interface."
+          ]
+        },
+        "dbo_Work_Center": {
+          "entity": [
+            "Rows can be changed. New rows are not accepted."
+          ],
+          "fields": {
+            "Status": [
+              "One of Up, Down."
+            ],
+            "Status_Note": [
+              "Why it is down, or until when."
+            ]
+          }
+        },
+        "dbo_Job": {
+          "entity": [
+            "Rows can be changed. New rows are not accepted."
+          ],
+          "fields": {
+            "Status": [
+              "One of Active, Hold, Complete, Closed. A job that has shipped in full is Complete."
+            ],
+            "Certs_Required": [
+              "true or false, unquoted."
+            ],
+            "Promised_Date": [
+              "The due date promised to the customer."
+            ]
+          }
+        },
+        "dbo_Job_Operation": {
+          "entity": [
+            "Rows can be changed and added. The key is numbered for you: never give it in a new row."
+          ],
+          "fields": {
+            "Status": [
+              "One of Open, Active, Complete."
+            ],
+            "Work_Center": [
+              "The station's name exactly as dbo_Work_Center.Work_Center writes it."
+            ]
+          }
+        },
+        "dbo_Sales_Order": {
+          "entity": [
+            "Rows can be changed and added. The key is not numbered for you: a new row must give a number that is not in use (read the highest and add one)."
+          ],
+          "fields": {
+            "Status": [
+              "One of Open, Shipped, Closed."
+            ],
+            "Customer": [
+              "The customer's code as dbo_Customer.Customer holds it, not the company's name."
+            ]
+          }
+        },
+        "dbo_Purchase_Order": {
+          "entity": [
+            "Rows can be changed and added. The key is numbered for you: never give it in a new row.",
+            "For a new row, look the vendor's code up in dbo_Vendor first."
+          ],
+          "fields": {
+            "Status": [
+              "One of Open, Received, Closed. An order that has come in is Received."
+            ]
+          }
+        },
+        "dbo_Maintenance": {
+          "entity": [
+            "Rows can be changed and added. The key is numbered for you: never give it in a new row.",
+            "A ticket about a piece of equipment gives Equipment (look its code up in dbo_Equipment); one about a machine gives Work_Center."
+          ],
+          "fields": {
+            "Status": [
+              "One of Open, Closed. Work that is already done is Closed."
+            ]
+          }
+        }
+      }
+    }
+  }
+}

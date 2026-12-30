@@ -1,0 +1,24 @@
+oracle flow C-conv-1: 22 records, descent lookahead-text at 0.05 (Jev), caller context conventions
+  marker-1: reached 11 classes in 15 calls; worker 1 calls (0 refused); caller 0 calls (0 refused); about nothing; rows changed 0; 7 s
+  marker-2: reached 6 classes in 13 calls; worker 3 calls (1 refused); caller 0 calls (0 refused); about nothing; rows changed 0; 20 s
+  marker-3: reached 16 classes in 19 calls; worker 2 calls (0 refused); caller 3 calls (0 refused); about Kvouskirk Metals[not_in_source]; rows changed 0; 30 s
+  marker-4: reached 12 classes in 17 calls; worker 11 calls (0 refused); caller 9 calls (0 refused); about Traernax Lindqvist[pending], Grazzalt[pending], CNC 3[CNC 3], CNC 5[CNC 5]; rows changed 2; 31 s
+  marker-5: reached 16 classes in 19 calls; worker 3 calls (0 refused); caller 7 calls (0 refused); about Hyd-Mech blade[SAW-BLADE], Breskund[not_in_source]; rows changed 1; 66 s
+  marker-6: reached 10 classes in 18 calls; worker 2 calls (0 refused); caller 3 calls (0 refused); about Glioxiomb Instruments[not_in_source]; rows changed 0; 17 s
+  ux-note 13: reached 18 classes in 19 calls; worker 7 calls (0 refused); caller 11 calls (0 refused); about Alexander[ALEXR], Inspect[INSPECT-2], 3260356[3260356], Exatron[EXATRON], EPP-D98-1-A[EPP-D98-1-A]; rows changed 1; 78 s
+  ux-m01: reached 18 classes in 19 calls; worker 7 calls (0 refused); caller 4 calls (0 refused); about Inspect[INSPECT-2], Exatron[EXATRON], EPP-D98-1-A[EPP-D98-1-A], Lucas[LUCASP]; rows changed 1; 45 s
+  ux-t06: reached 15 classes in 19 calls; worker 3 calls (0 refused); caller 5 calls (0 refused); about 3260372[3260372], BSE[BSE]; rows changed 1; 15 s
+  ux-v02: reached 16 classes in 18 calls; worker 2 calls (0 refused); caller 2 calls (0 refused); about John Henry Foster[JOHNH]; rows changed 0; 66 s
+  ux-w11: reached 17 classes in 19 calls; worker 3 calls (0 refused); caller 4 calls (0 refused); about Toro[TORO], PO 4471[51007], BSE[BSE]; rows changed 0; 28 s
+  ux-w14: reached 15 classes in 19 calls; worker 1 calls (0 refused); caller 0 calls (0 refused); about nothing; rows changed 0; 19 s
+  ux-z01: reached 15 classes in 19 calls; worker 6 calls (0 refused); caller 6 calls (0 refused); about Exatron[EXATRON], 3260356[3260356], 3260357[3260357], FINAL INSP[FINAL INSP]; rows changed 1; 15 s
+  ux-aa03: reached 10 classes in 13 calls; worker 2 calls (0 refused); caller 5 calls (0 refused); about CNC 1[CNC 1]; rows changed 1; 40 s
+  ux-ab02: reached 18 classes in 19 calls; worker 5 calls (0 refused); caller 13 calls (1 refused); about CNC 2[CNC 2], Diep[NGUD], CNC 2 warm-up problem[1]; rows changed 2; 91 s
+  ux-ab05: reached 16 classes in 19 calls; worker 4 calls (0 refused); caller 10 calls (2 refused); about Exatron[EXATRON], 3260357[3260357], 4140 bar[4140-BAR-1.25]; rows changed 1; 83 s
+  ux-ag03: reached 17 classes in 19 calls; worker 5 calls (0 refused); caller 9 calls (0 refused); about Exatron[EXATRON], 3260410[3260410], floaters[EPP-D98-2-B]; rows changed 1; 81 s
+  ux-aj02: reached 16 classes in 19 calls; worker 4 calls (0 refused); caller 13 calls (0 refused); about Exatron[EXATRON], floaters[EPP-D98-2-B]; rows changed 2; 94 s
+  ux-ak03: reached 16 classes in 19 calls; worker 4 calls (0 refused); caller 3 calls (0 refused); about Exatron[EXATRON], floaters[EPP-D98-2-B]; rows changed 0; 42 s
+  ux-al04: reached 16 classes in 19 calls; worker 3 calls (0 refused); caller 8 calls (1 refused); about Brightline[BRIGHTLINE], 3260455[3260455]; rows changed 0; 38 s
+  ux-as08: reached 9 classes in 13 calls; worker 0 calls (0 refused); caller 0 calls (0 refused); about nothing; rows changed 0; 8 s
+  ux-au04: reached 8 classes in 14 calls; worker 2 calls (0 refused); caller 4 calls (0 refused); about Kayla[not_in_source]; rows changed 0; 9 s
+done: 22 records in 921 s; 31 instances; -> /repo/graph-rag/eval/oracle/runs/C-conv-1/

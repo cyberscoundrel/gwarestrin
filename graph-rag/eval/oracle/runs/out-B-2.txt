@@ -1,0 +1,70 @@
+oracle flow B-2: 68 records, descent lookahead-text at 0.05 (Jev), caller context conventions
+  marker-1: reached 10 classes in 15 calls; worker 1 calls (0 refused); caller 0 calls (0 refused); about nothing; rows changed 0; 16 s
+  marker-2: reached 7 classes in 15 calls; worker 0 calls (0 refused); caller 1 calls (0 refused); about nothing; rows changed 0; 85 s
+  marker-3: reached 16 classes in 19 calls; worker 3 calls (0 refused); caller 2 calls (0 refused); about Kvouskirk Metals[not_in_source], class Material; rows changed 0; 32 s
+  marker-4: reached 12 classes in 17 calls; worker 7 calls (0 refused); caller 8 calls (0 refused); about Traernax Lindqvist[not_in_source], Grazzalt[not_in_source], CNC 3[CNC 3], CNC 5[CNC 5]; rows changed 0; 50 s
+  marker-5: reached 16 classes in 19 calls; worker 3 calls (0 refused); caller 7 calls (0 refused); about Hyd-Mech blade[SAW-BLADE], Breskund[not_in_source]; rows changed 1; 45 s
+  marker-6: reached 11 classes in 19 calls; worker 2 calls (0 refused); caller 3 calls (0 refused); about Glioxiomb Instruments[not_in_source]; rows changed 0; 9 s
+  ux-note 13: reached 18 classes in 19 calls; worker 6 calls (0 refused); caller 13 calls (0 refused); about Alexander[ALEXR], inspect[INSPECT-2], 3260356[3260356], Exatron[EXATRON], EPP-D98-1-A[EPP-D98-1-A]; rows changed 1; 105 s
+  ux-note 14: reached 17 classes in 19 calls; worker 4 calls (0 refused); caller 6 calls (0 refused); about Exatron[EXATRON], EPP-D98-2-B[EPP-D98-2-B], Darrin S.[not_in_source]; rows changed 0; 50 s
+  ux-m01: reached 18 classes in 19 calls; worker 7 calls (0 refused); caller 4 calls (1 refused); about inspect[INSPECT-2], Exatron[EXATRON], EPP-D98-1-A[EPP-D98-1-A], EPP-D98-2-B[EPP-D98-2-B], Lucas[LUCASP]; rows changed 1; 16 s
+  ux-m03: reached 17 classes in 19 calls; worker 3 calls (0 refused); caller 5 calls (0 refused); about Aetrium[AETRIUM], Karl[KARLM]; rows changed 0; 22 s
+  ux-t01: reached 9 classes in 13 calls; worker 1 calls (0 refused); caller 2 calls (0 refused); about break room fridge[not_in_source]; rows changed 0; 7 s
+  ux-t02: reached 7 classes in 13 calls; worker 1 calls (0 refused); caller 1 calls (0 refused); about nothing; rows changed 0; 17 s
+  ux-t03: reached 13 classes in 17 calls; worker 2 calls (0 refused); caller 2 calls (0 refused); about John F.[FRAJ], class Equipment; rows changed 0; 12 s
+  ux-t06: reached 15 classes in 19 calls; worker 5 calls (0 refused); caller 5 calls (0 refused); about 3260372[3260372], BSE[BSE]; rows changed 1; 16 s
+  ux-t07: reached 11 classes in 15 calls; worker 1 calls (0 refused); caller 2 calls (0 refused); about Cohu[COHU-CA]; rows changed 0; 24 s
+  ux-t22: reached 18 classes in 19 calls; worker 2 calls (0 refused); caller 0 calls (0 refused); about inspect[INSPECT-2]; rows changed 0; 15 s
+  ux-v02: reached 18 classes in 19 calls; worker 2 calls (0 refused); caller 6 calls (1 refused); about John Henry Foster[JOHNH]; rows changed 1; 134 s
+  ux-w05: reached 17 classes in 19 calls; worker 2 calls (0 refused); caller 0 calls (0 refused); about Lucas[LUCASP], Exatron[EXATRON]; rows changed 0; 12 s
+  ux-w11: reached 17 classes in 19 calls; worker 3 calls (0 refused); caller 4 calls (0 refused); about BSE[BSE], Toro[TORO], PO 4471[51007]; rows changed 0; 21 s
+  ux-w14: reached 15 classes in 19 calls; worker 1 calls (0 refused); caller 0 calls (0 refused); about class commitment; rows changed 0; 4 s
+  ux-y02: reached 17 classes in 19 calls; worker 2 calls (0 refused); caller 4 calls (0 refused); about HILL[HILL]; rows changed 0; 65 s
+  ux-z01: reached 16 classes in 19 calls; worker 6 calls (0 refused); caller 6 calls (0 refused); about 3260356[3260356], Exatron[EXATRON], 3260357[3260357], FINAL INSP[FINAL INSP]; rows changed 1; 36 s
+  ux-z04: reached 11 classes in 15 calls; worker 5 calls (0 refused); caller 3 calls (0 refused); about inspect[INSPECT-2], HILL[HILL], old pin gauge set[GAGE-PIN-OLD], new HILL set[not_in_source]; rows changed 0; 20 s
+  ux-z05: reached 11 classes in 17 calls; worker 1 calls (0 refused); caller 0 calls (0 refused); about nothing; rows changed 0; 9 s
+  ux-aa03: reached 10 classes in 13 calls; worker 2 calls (0 refused); caller 4 calls (0 refused); about CNC 1[CNC 1]; rows changed 1; 50 s
+  ux-aa05: reached 12 classes in 18 calls; worker 3 calls (0 refused); caller 5 calls (0 refused); about Toyota forklift[FL-TOYOTA], class event; rows changed 1; 37 s
+  ux-aa07: reached 6 classes in 10 calls; worker 2 calls (0 refused); caller 3 calls (0 refused); about Diep[NGUD]; rows changed 0; 26 s
+  ux-aa11: reached 14 classes in 17 calls; worker 0 calls (0 refused); caller 0 calls (0 refused); about nothing; rows changed 0; 9 s
+  ux-aa13: reached 10 classes in 13 calls; worker 1 calls (0 refused); caller 2 calls (0 refused); about CNC 2[CNC 2]; rows changed 0; 19 s
+  ux-aa14: reached 10 classes in 16 calls; worker 3 calls (0 refused); caller 5 calls (0 refused); about Marisol Vega[VEGM], Brian[LOWB]; rows changed 0; 12 s
+  ux-ab02: reached 16 classes in 18 calls; worker 5 calls (0 refused); caller 10 calls (2 refused); about CNC 2[CNC 2], Diep[NGUD], Replacement bearing[not_in_source]; rows changed 1; 74 s
+  ux-ab05: reached 16 classes in 19 calls; worker 5 calls (0 refused); caller 4 calls (0 refused); about Exatron[EXATRON], 3260357[3260357], 4140 bar[pending]; rows changed 0; 124 s
+  ux-ab06: reached 13 classes in 17 calls; worker 3 calls (0 refused); caller 2 calls (0 refused); about CNC 3[CNC 3], Diep[NGUD]; rows changed 1; 52 s
+  ux-ab11: reached 5 classes in 10 calls; worker 1 calls (0 refused); caller 0 calls (0 refused); about class event; rows changed 0; 5 s
+  ux-ac13: reached 12 classes in 15 calls; worker 5 calls (0 refused); caller 5 calls (0 refused); about C1[not_in_source], C2[not_in_source], Brightline titanium bar[TI-BAR-1]; rows changed 0; 19 s
+  ux-ad03: reached 12 classes in 17 calls; worker 3 calls (0 refused); caller 2 calls (0 refused); about CNC 3[CNC 3], Diep[NGUD], Tomas Reyes[REYT]; rows changed 0; 14 s
+  ux-ad15: reached 7 classes in 11 calls; worker 5 calls (0 refused); caller 4 calls (0 refused); about C1[not_in_source], C2[not_in_source]; rows changed 0; 72 s
+  ux-ae15: reached 7 classes in 11 calls; worker 2 calls (0 refused); caller 3 calls (0 refused); about the new coolant[not_in_source]; rows changed 0; 26 s
+  ux-af04: reached 13 classes in 15 calls; worker 1 calls (0 refused); caller 0 calls (0 refused); about Exatron[EXATRON]; rows changed 0; 27 s
+  ux-ag03: reached 17 classes in 19 calls; worker 4 calls (0 refused); caller 4 calls (0 refused); about Exatron[EXATRON], 3260410[3260410]; rows changed 0; 65 s
+  ux-ai04: reached 15 classes in 19 calls; worker 3 calls (0 refused); caller 3 calls (0 refused); about Brightline[BRIGHTLINE], class commitment; rows changed 0; 17 s
+  ux-ai06: reached 11 classes in 17 calls; worker 2 calls (0 refused); caller 0 calls (0 refused); about class Employee; rows changed 0; 26 s
+  ux-aj02: reached 16 classes in 19 calls; worker 4 calls (0 refused); caller 9 calls (0 refused); about Exatron[EXATRON], the floater[pending]; rows changed 0; 22 s
+  ux-aj09: reached 7 classes in 11 calls; worker 4 calls (0 refused); caller 7 calls (0 refused); about Toyota forklift[FL-TOYOTA], slow leak in the front left tire[9]; rows changed 1; 35 s
+  ux-aj10: reached 5 classes in 10 calls; worker 2 calls (0 refused); caller 2 calls (0 refused); about Tomas Reyes[REYT]; rows changed 0; 25 s
+  ux-ak03: reached 16 classes in 19 calls; worker 4 calls (0 refused); caller 15 calls (0 refused); about Exatron[EXATRON], 3260357[3260357], EPP-D98-2-B[EPP-D98-2-B]; rows changed 1; 54 s
+  ux-ak06: reached 6 classes in 10 calls; worker 2 calls (0 refused); caller 0 calls (0 refused); about class decision; rows changed 0; 9 s
+  ux-al04: reached 16 classes in 19 calls; worker 3 calls (0 refused); caller 6 calls (0 refused); about Brightline[BRIGHTLINE], 3260455[3260455]; rows changed 0; 34 s
+  ux-am02: reached 16 classes in 19 calls; worker 3 calls (0 refused); caller 5 calls (0 refused); about Brightline[BRIGHTLINE], Brightline blanks[BL-BLANK-100]; rows changed 0; 43 s
+  ux-am06: reached 12 classes in 16 calls; worker 2 calls (0 refused); caller 4 calls (0 refused); about Andre[not_in_source], Staffmark[STAFFMRK]; rows changed 0; 15 s
+  ux-am10: reached 17 classes in 19 calls; worker 3 calls (0 refused); caller 4 calls (0 refused); about Master Fluid[MASTERFL], Blaser[BLASER], Hangsterfer's[HANGSTER]; rows changed 0; 10 s
+  ux-am12: reached 7 classes in 13 calls; worker 4 calls (0 refused); caller 0 calls (0 refused); about Tomas Reyes[REYT]; rows changed 0; 46 s
+  ux-am15: reached 14 classes in 17 calls; worker 4 calls (0 refused); caller 4 calls (0 refused); about Tomas Reyes[REYT], the deburr bench[DEBURR], the saw[SAW]; rows changed 0; 16 s
+  ux-an02: reached 17 classes in 19 calls; worker 4 calls (0 refused); caller 2 calls (0 refused); about Exatron[EXATRON], EPP-D98-2-B[EPP-D98-2-B]; rows changed 0; 49 s
+  ux-an15: reached 8 classes in 13 calls; worker 1 calls (0 refused); caller 3 calls (0 refused); about Kayla[not_in_source]; rows changed 0; 9 s
+  ux-ao04: reached 9 classes in 14 calls; worker 2 calls (0 refused); caller 6 calls (1 refused); about Kayla[not_in_source]; rows changed 0; 44 s
+  ux-ao12: reached 16 classes in 19 calls; worker 2 calls (0 refused); caller 0 calls (0 refused); about Exatron[EXATRON]; rows changed 0; 16 s
+  ux-aq01: reached 14 classes in 19 calls; worker 3 calls (0 refused); caller 1 calls (0 refused); about Diep[NGUD], CNC 5[CNC 5]; rows changed 0; 36 s
+  ux-aq07: reached 16 classes in 19 calls; worker 5 calls (0 refused); caller 5 calls (1 refused); about Hyd-Mech blade[SAW-BLADE], the saw[SAW]; rows changed 1; 30 s
+  ux-aq10: reached 11 classes in 15 calls; worker 1 calls (0 refused); caller 0 calls (0 refused); about Exatron[EXATRON]; rows changed 0; 6 s
+  ux-aq12: reached 13 classes in 19 calls; worker 1 calls (0 refused); caller 0 calls (0 refused); about nothing; rows changed 0; 9 s
+  ux-ar02: reached 16 classes in 19 calls; worker 1 calls (0 refused); caller 3 calls (0 refused); about Corvane Medical[not_in_source]; rows changed 0; 12 s
+  ux-as08: reached 9 classes in 13 calls; worker 1 calls (0 refused); caller 2 calls (0 refused); about the time clock[not_in_source]; rows changed 0; 13 s
+  ux-at03: reached 6 classes in 11 calls; worker 2 calls (0 refused); caller 5 calls (1 refused); about break room coffee maker[not_in_source]; rows changed 1; 28 s
+  ux-au04: reached 8 classes in 14 calls; worker 2 calls (0 refused); caller 0 calls (0 refused); about Kayla[not_in_source]; rows changed 0; 12 s
+  ux-au13: reached 8 classes in 11 calls; worker 2 calls (0 refused); caller 2 calls (0 refused); about CNC 3[CNC 3], The new mats[not_in_source]; rows changed 0; 16 s
+  ux-av06: reached 7 classes in 13 calls; worker 0 calls (0 refused); caller 0 calls (0 refused); about nothing; rows changed 0; 6 s
+  ux-aw10: reached 7 classes in 13 calls; worker 2 calls (0 refused); caller 0 calls (0 refused); about Diep[NGUD]; rows changed 0; 9 s
+done: 68 records in 2102 s; 61 instances; -> /repo/graph-rag/eval/oracle/runs/B-2/

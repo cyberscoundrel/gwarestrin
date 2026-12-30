@@ -1,0 +1,3371 @@
+{
+ "about": "Frozen before any signal was computed. See truth.mjs for the rules.",
+ "runs": {
+  "roots-one-1": {
+   "kind": "coarse",
+   "classes": {
+    "agent": {
+     "grown": false,
+     "parents": [],
+     "instances": 29,
+     "with_a_row": 18,
+     "row_classes": {
+      "Customer": 5,
+      "Employee": 7,
+      "Vendor": 6
+     },
+     "split_needed": true,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "commitment": {
+     "grown": false,
+     "parents": [],
+     "instances": 11,
+     "with_a_row": 5,
+     "row_classes": {
+      "Job": 5
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "event": {
+     "grown": false,
+     "parents": [],
+     "instances": 6,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "resource": {
+     "grown": false,
+     "parents": [],
+     "instances": 31,
+     "with_a_row": 14,
+     "row_classes": {
+      "Work Center": 7,
+      "Equipment": 3,
+      "Material": 4
+     },
+     "split_needed": true,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "decision": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "action": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    }
+   }
+  },
+  "roots-one-2": {
+   "kind": "coarse",
+   "classes": {
+    "agent": {
+     "grown": false,
+     "parents": [],
+     "instances": 30,
+     "with_a_row": 18,
+     "row_classes": {
+      "Customer": 6,
+      "Employee": 6,
+      "Vendor": 6
+     },
+     "split_needed": true,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "commitment": {
+     "grown": false,
+     "parents": [],
+     "instances": 13,
+     "with_a_row": 5,
+     "row_classes": {
+      "Job": 5
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "event": {
+     "grown": false,
+     "parents": [],
+     "instances": 8,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "resource": {
+     "grown": false,
+     "parents": [],
+     "instances": 28,
+     "with_a_row": 14,
+     "row_classes": {
+      "Work Center": 6,
+      "Equipment": 2,
+      "Material": 6
+     },
+     "split_needed": true,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "decision": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 3,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "action": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    }
+   }
+  },
+  "roots-r3-1": {
+   "kind": "coarse",
+   "classes": {
+    "agent": {
+     "grown": false,
+     "parents": [],
+     "instances": 32,
+     "with_a_row": 19,
+     "row_classes": {
+      "Employee": 7,
+      "Customer": 6,
+      "Vendor": 6
+     },
+     "split_needed": true,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "commitment": {
+     "grown": false,
+     "parents": [],
+     "instances": 14,
+     "with_a_row": 5,
+     "row_classes": {
+      "Job": 5
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "event": {
+     "grown": false,
+     "parents": [],
+     "instances": 6,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "resource": {
+     "grown": false,
+     "parents": [],
+     "instances": 31,
+     "with_a_row": 17,
+     "row_classes": {
+      "Work Center": 8,
+      "Equipment": 3,
+      "Material": 5,
+      "Maintenance Issue": 1
+     },
+     "split_needed": true,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "decision": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "action": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    }
+   }
+  },
+  "roots-r3-2": {
+   "kind": "coarse",
+   "classes": {
+    "agent": {
+     "grown": false,
+     "parents": [],
+     "instances": 32,
+     "with_a_row": 20,
+     "row_classes": {
+      "Employee": 7,
+      "Customer": 7,
+      "Vendor": 6
+     },
+     "split_needed": true,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "commitment": {
+     "grown": false,
+     "parents": [],
+     "instances": 19,
+     "with_a_row": 6,
+     "row_classes": {
+      "Job": 5,
+      "Sales Order": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "event": {
+     "grown": false,
+     "parents": [],
+     "instances": 9,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "resource": {
+     "grown": false,
+     "parents": [],
+     "instances": 30,
+     "with_a_row": 15,
+     "row_classes": {
+      "Work Center": 6,
+      "Equipment": 3,
+      "Material": 6
+     },
+     "split_needed": true,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "decision": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 4,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "action": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    }
+   }
+  },
+  "hand-one-1": {
+   "kind": "fine",
+   "classes": {
+    "agent": {
+     "grown": false,
+     "parents": [],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "commitment": {
+     "grown": false,
+     "parents": [],
+     "instances": 4,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "event": {
+     "grown": false,
+     "parents": [],
+     "instances": 6,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "resource": {
+     "grown": false,
+     "parents": [],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "decision": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "action": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Organization": {
+     "grown": false,
+     "parents": [
+      "agent"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Customer": {
+     "grown": false,
+     "parents": [
+      "Organization"
+     ],
+     "instances": 8,
+     "with_a_row": 6,
+     "row_classes": {
+      "Customer": 6
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Vendor": {
+     "grown": false,
+     "parents": [
+      "Organization"
+     ],
+     "instances": 9,
+     "with_a_row": 7,
+     "row_classes": {
+      "Vendor": 6,
+      "Customer": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Employee": {
+     "grown": false,
+     "parents": [
+      "agent"
+     ],
+     "instances": 13,
+     "with_a_row": 7,
+     "row_classes": {
+      "Employee": 7
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Job": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 5,
+     "with_a_row": 5,
+     "row_classes": {
+      "Job": 5
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Job Operation": {
+     "grown": false,
+     "parents": [
+      "Job"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Sales Order": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 2,
+     "with_a_row": 2,
+     "row_classes": {
+      "Sales Order": 2
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Purchase Order": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Maintenance Issue": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 4,
+     "with_a_row": 1,
+     "row_classes": {
+      "Maintenance Issue": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Time Punch": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Equipment": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 14,
+     "with_a_row": 3,
+     "row_classes": {
+      "Equipment": 3
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Material": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 8,
+     "with_a_row": 5,
+     "row_classes": {
+      "Material": 5
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Work Center": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 7,
+     "with_a_row": 7,
+     "row_classes": {
+      "Work Center": 7
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    }
+   }
+  },
+  "hand-one-2": {
+   "kind": "fine",
+   "classes": {
+    "agent": {
+     "grown": false,
+     "parents": [],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "commitment": {
+     "grown": false,
+     "parents": [],
+     "instances": 4,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "event": {
+     "grown": false,
+     "parents": [],
+     "instances": 4,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "resource": {
+     "grown": false,
+     "parents": [],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "decision": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 3,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "action": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Organization": {
+     "grown": false,
+     "parents": [
+      "agent"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Customer": {
+     "grown": false,
+     "parents": [
+      "Organization"
+     ],
+     "instances": 9,
+     "with_a_row": 7,
+     "row_classes": {
+      "Customer": 7
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Vendor": {
+     "grown": false,
+     "parents": [
+      "Organization"
+     ],
+     "instances": 8,
+     "with_a_row": 6,
+     "row_classes": {
+      "Vendor": 6
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Employee": {
+     "grown": false,
+     "parents": [
+      "agent"
+     ],
+     "instances": 13,
+     "with_a_row": 7,
+     "row_classes": {
+      "Employee": 7
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Job": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 5,
+     "with_a_row": 5,
+     "row_classes": {
+      "Job": 5
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Job Operation": {
+     "grown": false,
+     "parents": [
+      "Job"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Sales Order": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 1,
+     "with_a_row": 1,
+     "row_classes": {
+      "Sales Order": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Purchase Order": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Maintenance Issue": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 3,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Time Punch": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Equipment": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 14,
+     "with_a_row": 2,
+     "row_classes": {
+      "Equipment": 2
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Material": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 7,
+     "with_a_row": 6,
+     "row_classes": {
+      "Material": 6
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Work Center": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 7,
+     "with_a_row": 7,
+     "row_classes": {
+      "Work Center": 7
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    }
+   }
+  },
+  "guard-on-1": {
+   "kind": "fine",
+   "classes": {
+    "agent": {
+     "grown": false,
+     "parents": [],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "commitment": {
+     "grown": false,
+     "parents": [],
+     "instances": 7,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "event": {
+     "grown": false,
+     "parents": [],
+     "instances": 7,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "resource": {
+     "grown": false,
+     "parents": [],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "decision": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 4,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "action": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Organization": {
+     "grown": false,
+     "parents": [
+      "agent"
+     ],
+     "instances": 3,
+     "with_a_row": 1,
+     "row_classes": {
+      "Vendor": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Customer": {
+     "grown": false,
+     "parents": [
+      "Organization"
+     ],
+     "instances": 8,
+     "with_a_row": 6,
+     "row_classes": {
+      "Customer": 6
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Vendor": {
+     "grown": false,
+     "parents": [
+      "Organization"
+     ],
+     "instances": 6,
+     "with_a_row": 4,
+     "row_classes": {
+      "Vendor": 4
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Employee": {
+     "grown": false,
+     "parents": [
+      "agent"
+     ],
+     "instances": 13,
+     "with_a_row": 7,
+     "row_classes": {
+      "Employee": 7
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Job": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 5,
+     "with_a_row": 5,
+     "row_classes": {
+      "Job": 5
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Job Operation": {
+     "grown": false,
+     "parents": [
+      "Job"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Sales Order": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 2,
+     "with_a_row": 2,
+     "row_classes": {
+      "Sales Order": 2
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Purchase Order": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Maintenance Issue": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 4,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Time Punch": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Equipment": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 12,
+     "with_a_row": 2,
+     "row_classes": {
+      "Equipment": 2
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Material": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 5,
+     "with_a_row": 4,
+     "row_classes": {
+      "Material": 4
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Work Center": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 7,
+     "with_a_row": 7,
+     "row_classes": {
+      "Work Center": 7
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    }
+   }
+  },
+  "guard-on-2": {
+   "kind": "fine",
+   "classes": {
+    "agent": {
+     "grown": false,
+     "parents": [],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "commitment": {
+     "grown": false,
+     "parents": [],
+     "instances": 3,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "event": {
+     "grown": false,
+     "parents": [],
+     "instances": 9,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "resource": {
+     "grown": false,
+     "parents": [],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "decision": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 7,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "action": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Organization": {
+     "grown": false,
+     "parents": [
+      "agent"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Customer": {
+     "grown": false,
+     "parents": [
+      "Organization"
+     ],
+     "instances": 8,
+     "with_a_row": 6,
+     "row_classes": {
+      "Customer": 6
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Vendor": {
+     "grown": false,
+     "parents": [
+      "Organization"
+     ],
+     "instances": 7,
+     "with_a_row": 5,
+     "row_classes": {
+      "Vendor": 5
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Employee": {
+     "grown": false,
+     "parents": [
+      "agent"
+     ],
+     "instances": 13,
+     "with_a_row": 7,
+     "row_classes": {
+      "Employee": 7
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Job": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 5,
+     "with_a_row": 5,
+     "row_classes": {
+      "Job": 5
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Job Operation": {
+     "grown": false,
+     "parents": [
+      "Job"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Sales Order": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 1,
+     "with_a_row": 1,
+     "row_classes": {
+      "Sales Order": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Purchase Order": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Maintenance Issue": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 7,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Time Punch": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Equipment": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 12,
+     "with_a_row": 2,
+     "row_classes": {
+      "Equipment": 2
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Material": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 4,
+     "with_a_row": 4,
+     "row_classes": {
+      "Material": 4
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Work Center": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 8,
+     "with_a_row": 8,
+     "row_classes": {
+      "Work Center": 8
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    }
+   }
+  },
+  "guard-off-1": {
+   "kind": "fine",
+   "classes": {
+    "agent": {
+     "grown": false,
+     "parents": [],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "commitment": {
+     "grown": false,
+     "parents": [],
+     "instances": 7,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "event": {
+     "grown": false,
+     "parents": [],
+     "instances": 8,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "resource": {
+     "grown": false,
+     "parents": [],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "decision": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 6,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "action": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Organization": {
+     "grown": false,
+     "parents": [
+      "agent"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Customer": {
+     "grown": false,
+     "parents": [
+      "Organization"
+     ],
+     "instances": 7,
+     "with_a_row": 5,
+     "row_classes": {
+      "Customer": 5
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Vendor": {
+     "grown": false,
+     "parents": [
+      "Organization"
+     ],
+     "instances": 9,
+     "with_a_row": 7,
+     "row_classes": {
+      "Vendor": 6,
+      "Customer": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Employee": {
+     "grown": false,
+     "parents": [
+      "agent"
+     ],
+     "instances": 13,
+     "with_a_row": 7,
+     "row_classes": {
+      "Employee": 7
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Job": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 5,
+     "with_a_row": 5,
+     "row_classes": {
+      "Job": 5
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Job Operation": {
+     "grown": false,
+     "parents": [
+      "Job"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Sales Order": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 1,
+     "with_a_row": 1,
+     "row_classes": {
+      "Sales Order": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Purchase Order": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Maintenance Issue": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 6,
+     "with_a_row": 1,
+     "row_classes": {
+      "Maintenance Issue": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Time Punch": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Equipment": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 13,
+     "with_a_row": 2,
+     "row_classes": {
+      "Equipment": 2
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Material": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 5,
+     "with_a_row": 4,
+     "row_classes": {
+      "Material": 4
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Work Center": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 7,
+     "with_a_row": 7,
+     "row_classes": {
+      "Work Center": 7
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    }
+   }
+  },
+  "guard-off-2": {
+   "kind": "fine",
+   "classes": {
+    "agent": {
+     "grown": false,
+     "parents": [],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "commitment": {
+     "grown": false,
+     "parents": [],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "event": {
+     "grown": false,
+     "parents": [],
+     "instances": 7,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "resource": {
+     "grown": false,
+     "parents": [],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "decision": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 13,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "action": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 3,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Organization": {
+     "grown": false,
+     "parents": [
+      "agent"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Customer": {
+     "grown": false,
+     "parents": [
+      "Organization"
+     ],
+     "instances": 8,
+     "with_a_row": 6,
+     "row_classes": {
+      "Customer": 6
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Vendor": {
+     "grown": false,
+     "parents": [
+      "Organization"
+     ],
+     "instances": 6,
+     "with_a_row": 4,
+     "row_classes": {
+      "Vendor": 4
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Employee": {
+     "grown": false,
+     "parents": [
+      "agent"
+     ],
+     "instances": 14,
+     "with_a_row": 8,
+     "row_classes": {
+      "Employee": 7,
+      "Vendor": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Job": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 5,
+     "with_a_row": 5,
+     "row_classes": {
+      "Job": 5
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Job Operation": {
+     "grown": false,
+     "parents": [
+      "Job"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Sales Order": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 2,
+     "with_a_row": 2,
+     "row_classes": {
+      "Sales Order": 2
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Purchase Order": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Maintenance Issue": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 4,
+     "with_a_row": 1,
+     "row_classes": {
+      "Maintenance Issue": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Time Punch": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Equipment": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 13,
+     "with_a_row": 2,
+     "row_classes": {
+      "Equipment": 2
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Material": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 9,
+     "with_a_row": 5,
+     "row_classes": {
+      "Material": 5
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Work Center": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 7,
+     "with_a_row": 7,
+     "row_classes": {
+      "Work Center": 7
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    }
+   }
+  },
+  "closing-1": {
+   "kind": "fine",
+   "classes": {
+    "agent": {
+     "grown": false,
+     "parents": [],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "commitment": {
+     "grown": false,
+     "parents": [],
+     "instances": 5,
+     "with_a_row": 1,
+     "row_classes": {
+      "Material": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "event": {
+     "grown": false,
+     "parents": [],
+     "instances": 8,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "resource": {
+     "grown": false,
+     "parents": [],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "decision": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 7,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "action": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Organization": {
+     "grown": false,
+     "parents": [
+      "agent"
+     ],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Customer": {
+     "grown": false,
+     "parents": [
+      "Organization"
+     ],
+     "instances": 7,
+     "with_a_row": 6,
+     "row_classes": {
+      "Customer": 6
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Vendor": {
+     "grown": false,
+     "parents": [
+      "Organization"
+     ],
+     "instances": 8,
+     "with_a_row": 6,
+     "row_classes": {
+      "Vendor": 6
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Employee": {
+     "grown": false,
+     "parents": [
+      "agent"
+     ],
+     "instances": 13,
+     "with_a_row": 7,
+     "row_classes": {
+      "Employee": 7
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Job": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 5,
+     "with_a_row": 5,
+     "row_classes": {
+      "Job": 5
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Job Operation": {
+     "grown": false,
+     "parents": [
+      "Job"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Sales Order": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 1,
+     "with_a_row": 1,
+     "row_classes": {
+      "Sales Order": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Purchase Order": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Maintenance Issue": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 4,
+     "with_a_row": 1,
+     "row_classes": {
+      "Maintenance Issue": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Time Punch": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Equipment": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 12,
+     "with_a_row": 3,
+     "row_classes": {
+      "Equipment": 3
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Material": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 6,
+     "with_a_row": 5,
+     "row_classes": {
+      "Material": 5
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Work Center": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 8,
+     "with_a_row": 8,
+     "row_classes": {
+      "Work Center": 8
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    }
+   }
+  },
+  "closing-2": {
+   "kind": "fine",
+   "classes": {
+    "agent": {
+     "grown": false,
+     "parents": [],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "commitment": {
+     "grown": false,
+     "parents": [],
+     "instances": 5,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "event": {
+     "grown": false,
+     "parents": [],
+     "instances": 7,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "resource": {
+     "grown": false,
+     "parents": [],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "decision": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 9,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "action": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Organization": {
+     "grown": false,
+     "parents": [
+      "agent"
+     ],
+     "instances": 3,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Customer": {
+     "grown": false,
+     "parents": [
+      "Organization"
+     ],
+     "instances": 7,
+     "with_a_row": 6,
+     "row_classes": {
+      "Customer": 6
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Vendor": {
+     "grown": false,
+     "parents": [
+      "Organization"
+     ],
+     "instances": 7,
+     "with_a_row": 5,
+     "row_classes": {
+      "Vendor": 5
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Employee": {
+     "grown": false,
+     "parents": [
+      "agent"
+     ],
+     "instances": 13,
+     "with_a_row": 7,
+     "row_classes": {
+      "Employee": 7
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Job": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 5,
+     "with_a_row": 5,
+     "row_classes": {
+      "Job": 5
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Job Operation": {
+     "grown": false,
+     "parents": [
+      "Job"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Sales Order": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 2,
+     "with_a_row": 2,
+     "row_classes": {
+      "Sales Order": 2
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Purchase Order": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Maintenance Issue": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 5,
+     "with_a_row": 1,
+     "row_classes": {
+      "Maintenance Issue": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Time Punch": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Equipment": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 13,
+     "with_a_row": 2,
+     "row_classes": {
+      "Equipment": 2
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Material": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 5,
+     "with_a_row": 4,
+     "row_classes": {
+      "Material": 4
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Work Center": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 8,
+     "with_a_row": 8,
+     "row_classes": {
+      "Work Center": 8
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    }
+   }
+  },
+  "r3-hand-1": {
+   "kind": "grown",
+   "classes": {
+    "agent": {
+     "grown": false,
+     "parents": [],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "commitment": {
+     "grown": false,
+     "parents": [],
+     "instances": 3,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "event": {
+     "grown": false,
+     "parents": [],
+     "instances": 10,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "resource": {
+     "grown": false,
+     "parents": [],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "decision": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 6,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "action": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Organization": {
+     "grown": false,
+     "parents": [
+      "agent"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Customer": {
+     "grown": false,
+     "parents": [
+      "Organization"
+     ],
+     "instances": 8,
+     "with_a_row": 6,
+     "row_classes": {
+      "Customer": 6
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Vendor": {
+     "grown": false,
+     "parents": [
+      "Organization"
+     ],
+     "instances": 8,
+     "with_a_row": 6,
+     "row_classes": {
+      "Vendor": 6
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Employee": {
+     "grown": false,
+     "parents": [
+      "agent"
+     ],
+     "instances": 13,
+     "with_a_row": 7,
+     "row_classes": {
+      "Employee": 7
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Job": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 5,
+     "with_a_row": 5,
+     "row_classes": {
+      "Job": 5
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Job Operation": {
+     "grown": false,
+     "parents": [
+      "Job"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Sales Order": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 2,
+     "with_a_row": 2,
+     "row_classes": {
+      "Sales Order": 2
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Purchase Order": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Maintenance Issue": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 4,
+     "with_a_row": 1,
+     "row_classes": {
+      "Maintenance Issue": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Time Punch": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Equipment": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 13,
+     "with_a_row": 2,
+     "row_classes": {
+      "Equipment": 2
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Material": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 7,
+     "with_a_row": 5,
+     "row_classes": {
+      "Material": 5
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Work Center": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 8,
+     "with_a_row": 8,
+     "row_classes": {
+      "Work Center": 8
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Fund": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Job Opening": {
+     "grown": true,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Schedule": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    }
+   }
+  },
+  "r3-hand-2": {
+   "kind": "grown",
+   "classes": {
+    "agent": {
+     "grown": false,
+     "parents": [],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "commitment": {
+     "grown": false,
+     "parents": [],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "event": {
+     "grown": false,
+     "parents": [],
+     "instances": 4,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "resource": {
+     "grown": false,
+     "parents": [],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "decision": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "action": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Organization": {
+     "grown": false,
+     "parents": [
+      "agent"
+     ],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Customer": {
+     "grown": false,
+     "parents": [
+      "Organization"
+     ],
+     "instances": 6,
+     "with_a_row": 5,
+     "row_classes": {
+      "Customer": 5
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Vendor": {
+     "grown": false,
+     "parents": [
+      "Organization"
+     ],
+     "instances": 9,
+     "with_a_row": 7,
+     "row_classes": {
+      "Vendor": 6,
+      "Customer": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Employee": {
+     "grown": false,
+     "parents": [
+      "agent"
+     ],
+     "instances": 13,
+     "with_a_row": 7,
+     "row_classes": {
+      "Employee": 7
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Job": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 5,
+     "with_a_row": 5,
+     "row_classes": {
+      "Job": 5
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Job Operation": {
+     "grown": false,
+     "parents": [
+      "Job"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Sales Order": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 1,
+     "with_a_row": 1,
+     "row_classes": {
+      "Sales Order": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Purchase Order": {
+     "grown": false,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 3,
+     "with_a_row": 1,
+     "row_classes": {
+      "Sales Order": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Maintenance Issue": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 3,
+     "with_a_row": 1,
+     "row_classes": {
+      "Maintenance Issue": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Time Punch": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Equipment": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 11,
+     "with_a_row": 3,
+     "row_classes": {
+      "Equipment": 3
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Material": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 8,
+     "with_a_row": 5,
+     "row_classes": {
+      "Material": 4,
+      "Equipment": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Work Center": {
+     "grown": false,
+     "parents": [
+      "resource"
+     ],
+     "instances": 9,
+     "with_a_row": 9,
+     "row_classes": {
+      "Work Center": 9
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Job opening": {
+     "grown": true,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Quality problem": {
+     "grown": true,
+     "parents": [
+      "event"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "document": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    }
+   }
+  },
+  "r3-roots-1": {
+   "kind": "grown",
+   "classes": {
+    "agent": {
+     "grown": false,
+     "parents": [],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "commitment": {
+     "grown": false,
+     "parents": [],
+     "instances": 13,
+     "with_a_row": 5,
+     "row_classes": {
+      "Job": 5
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "event": {
+     "grown": false,
+     "parents": [],
+     "instances": 5,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "resource": {
+     "grown": false,
+     "parents": [],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "decision": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "action": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 4,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "company": {
+     "grown": true,
+     "parents": [
+      "agent"
+     ],
+     "instances": 17,
+     "with_a_row": 12,
+     "row_classes": {
+      "Customer": 7,
+      "Vendor": 5
+     },
+     "split_needed": true,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Person": {
+     "grown": true,
+     "parents": [
+      "agent"
+     ],
+     "instances": 13,
+     "with_a_row": 7,
+     "row_classes": {
+      "Employee": 7
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Machine": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 8,
+     "with_a_row": 8,
+     "row_classes": {
+      "Work Center": 8
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Work shift": {
+     "grown": true,
+     "parents": [
+      "event"
+     ],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Saw blade": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 2,
+     "with_a_row": 1,
+     "row_classes": {
+      "Equipment": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Part": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 2,
+     "with_a_row": 2,
+     "row_classes": {
+      "Material": 2
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Appliance": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Assembly fixture": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Gage pin": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 2,
+     "with_a_row": 1,
+     "row_classes": {
+      "Equipment": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Vehicle": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 1,
+     "with_a_row": 1,
+     "row_classes": {
+      "Equipment": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Backup alarm": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Raw material": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 3,
+     "with_a_row": 2,
+     "row_classes": {
+      "Material": 2
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Storage rack": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 3,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Time clock": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Schedule": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "Anti-fatigue mat": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    }
+   }
+  },
+  "r3-roots-2": {
+   "kind": "grown",
+   "classes": {
+    "agent": {
+     "grown": false,
+     "parents": [],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "commitment": {
+     "grown": false,
+     "parents": [],
+     "instances": 11,
+     "with_a_row": 6,
+     "row_classes": {
+      "Job": 5,
+      "Sales Order": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "event": {
+     "grown": false,
+     "parents": [],
+     "instances": 9,
+     "with_a_row": 1,
+     "row_classes": {
+      "Maintenance Issue": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "resource": {
+     "grown": false,
+     "parents": [],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "decision": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "action": {
+     "grown": false,
+     "parents": [
+      "event"
+     ],
+     "instances": 0,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "person": {
+     "grown": true,
+     "parents": [
+      "agent"
+     ],
+     "instances": 13,
+     "with_a_row": 7,
+     "row_classes": {
+      "Employee": 7
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "machine": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 8,
+     "with_a_row": 7,
+     "row_classes": {
+      "Work Center": 7
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "saw blade": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 1,
+     "with_a_row": 1,
+     "row_classes": {
+      "Equipment": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "company": {
+     "grown": true,
+     "parents": [
+      "agent"
+     ],
+     "instances": 17,
+     "with_a_row": 12,
+     "row_classes": {
+      "Customer": 6,
+      "Vendor": 6
+     },
+     "split_needed": true,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "part": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 3,
+     "with_a_row": 3,
+     "row_classes": {
+      "Material": 3
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "bearing job": {
+     "grown": true,
+     "parents": [
+      "commitment"
+     ],
+     "instances": 1,
+     "with_a_row": 1,
+     "row_classes": {
+      "Material": 1
+     },
+     "split_needed": false,
+     "merge_needed": true,
+     "merge_into": "part"
+    },
+    "appliance": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "gauge set": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 2,
+     "with_a_row": 1,
+     "row_classes": {
+      "Equipment": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "vehicle": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 1,
+     "with_a_row": 1,
+     "row_classes": {
+      "Equipment": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "rack": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 2,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "bar stock": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 1,
+     "with_a_row": 1,
+     "row_classes": {
+      "Material": 1
+     },
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "coolant": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "department": {
+     "grown": true,
+     "parents": [
+      "agent"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    },
+    "mat": {
+     "grown": true,
+     "parents": [
+      "resource"
+     ],
+     "instances": 1,
+     "with_a_row": 0,
+     "row_classes": {},
+     "split_needed": false,
+     "merge_needed": false,
+     "merge_into": null
+    }
+   }
+  }
+ }
+}

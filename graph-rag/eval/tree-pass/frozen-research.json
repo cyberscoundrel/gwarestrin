@@ -1,0 +1,8 @@
+{
+ "about": "The fourth arm, frozen apart and before it runs, after the three frozen arms were run, scored and committed. The mechanism is the coordinator's; the user said only that analysis needs to be able to research the data sources.",
+ "arm": "research: the signals arm's prompt and view, plus the three oracles' read tools (describe_entities, read_records) as the caller holds them; no write tool; at most 20 turns; GLM 5.3 Flash through this work's own stack's litellm (OpenInference excluded there); max_tokens 32768; no response_format (the agent loop has none): the answer's JSON is taken from the final reply's text",
+ "sentence_added": "research.mjs RESEARCH_SENTENCE, placed after 'Nothing you propose is applied now; a person will read it.'",
+ "runs": "three repeats on each of the six main and two secondary graphs: 24 passes, four at a time, all on lane a",
+ "source": "the project gwsynth-eval-tree-pass, the 85 standard rows; stack.sh counts a before and after",
+ "scoring": "the same as frozen.json, by score.mjs reading out/research.jsonl beside out/passes.jsonl; plus the research behaviour (read calls per pass, tables read, proposals whose checked_in_sources is not empty) and the load per pass (seconds, tokens, turns) for every arm. The three frozen arms' scores do not change (checked)."
+}

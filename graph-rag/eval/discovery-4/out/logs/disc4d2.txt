@@ -1,0 +1,28 @@
+D2-1 structure turn 1: 2.3 s, out 77, tool_calls
+D2-2 structure turn 1: 2.4 s, out 41, tool_calls
+D2-5 structure turn 1: 2.6 s, out 191, tool_calls
+D2-3 structure turn 1: 2.7 s, out 95, tool_calls
+D2-4 structure turn 1: 2.7 s, out 74, tool_calls
+D2-1 structure turn 2: 1.5 s, out 168, tool_calls
+D2-4 structure turn 2: 2 s, out 303, tool_calls
+D2-3 structure turn 2: 2.4 s, out 130, tool_calls
+D2-5 structure turn 2: 2.9 s, out 180, tool_calls
+D2-3 structure turn 3: 0.9 s, out 62, tool_calls
+D2-2 structure turn 2: 4.2 s, out 403, tool_calls
+D2-5 structure turn 3: 1.4 s, out 143, tool_calls
+D2-1 structure turn 3: 3.4 s, out 334, tool_calls
+D2-3 structure turn 4: 3.7 s, out 441, tool_calls
+D2-3 structure turn 5: 2.3 s, out 141, tool_calls
+D2-3 structure turn 6: 221.1 s, out 36302, tool_calls
+D2-3 structure turn 7: 21.3 s, out 2926, stop
+D2-3: DONE 7 turns, 24 reads, 24 classes, usable true
+D2-1 structure turn 4: 265.7 s, out 27866, tool_calls
+D2-1 structure turn 5: 28 s, out 3266, stop
+D2-1: DONE 5 turns, 20 reads, 23 classes, usable true
+D2-5 structure turn 4: 329.1 s, out 53193, stop
+D2-5: DONE 4 turns, 15 reads, 27 classes, usable true
+D2-2 structure turn 3: 332.8 s, out 52252, tool_calls
+D2-2 structure turn 4: 26.5 s, out 3405, stop
+D2-2: DONE 4 turns, 17 reads, 27 classes, usable true
+D2-4 structure turn 3: 1089.8 s, out 131072, length
+D2-4: DONE 3 turns, 15 reads, 0 classes, usable false

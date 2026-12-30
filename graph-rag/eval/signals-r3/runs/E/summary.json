@@ -1,0 +1,3664 @@
+[
+ {
+  "id": "roots-1, signals, repeat 1",
+  "graph": "roots-1",
+  "arm": "signals",
+  "rep": 1,
+  "half": false,
+  "answered": true,
+  "why": "The company class mixes customer and vendor rows from different tables, so it is split, and the commitment jobs from dbo_Job get their own kind. Part and Raw material hold rows of the same table, and Gage pin and Vehicle share dbo_Equipment, so each pair is merged under one kind. The remaining single-member resource classes are merged into resource, since a class with only one member is not a kind the shop meets again.",
+  "operations": {
+   "proposed": 6,
+   "applied": 6,
+   "refused_by_code": 0,
+   "by_kind": {
+    "split": {
+     "proposed": 2,
+     "applied": 2
+    },
+    "merge into one of them": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "merge into the parent": {
+     "proposed": 1,
+     "applied": 1
+    },
+    "merge under a new parent": {
+     "proposed": 2,
+     "applied": 2
+    },
+    "move": {
+     "proposed": 1,
+     "applied": 1
+    }
+   },
+   "refusals": [],
+   "list": [
+    "applied: {\"op\":\"split\",\"class\":\"company\",\"into\":[{\"name\":\"Customer\",\"description\":\"A company the shop sells work to.\",\"instances\":[\"i14\",\"i21\",\"i28\",\"i29\",\"i31\",\"i33\",\"i60\"]},{\"name\":\"Vendor\",\"description\":\"A company the shop buys goods or labor from.\",\"instances\":[\"i34\",\"i67\",\"i68\",\"i69\",\"i70\"]}]}",
+    "applied: {\"op\":\"split\",\"class\":\"commitment\",\"into\":[{\"name\":\"Production job\",\"description\":\"A shop job with a job number that work is run against.\",\"instances\":[\"i15\",\"i27\",\"i32\",\"i36\",\"i59\",\"i65\"]}]}",
+    "applied: {\"op\":\"move\",\"instances\":[\"i2\"],\"to\":\"company\"}",
+    "applied: {\"op\":\"merge\",\"classes\":[\"Part\",\"Raw material\"],\"under_new\":{\"name\":\"Material\",\"description\":\"Material items the shop keeps on hand, parts it makes and stock it buys.\"}}",
+    "applied: {\"op\":\"merge\",\"classes\":[\"Gage pin\",\"Vehicle\"],\"under_new\":{\"name\":\"Equipment\",\"description\":\"A tool or piece of equipment the shop owns and uses.\"}}",
+    "applied: {\"op\":\"merge\",\"classes\":[\"Assembly fixture\",\"Backup alarm\",\"Time clock\",\"Schedule\",\"Anti-fatigue mat\",\"Appliance\",\"Storage rack\"],\"into\":\"resource\"}"
+   ]
+  },
+  "instances_moved": 29,
+  "harm": {
+   "hand_classes_that_lost_their_instances": [],
+   "hand_classes_that_lost_their_counterpart": []
+  },
+  "calls": 2,
+  "asked_again": 1,
+  "tokens": {
+   "in": 6300,
+   "out": 31152
+  },
+  "cost": 0.009777,
+  "seconds": 143,
+  "before": {
+   "classes": 22,
+   "instances": 84,
+   "classes_with_one_instance_or_none": 6,
+   "of_classes_that_are_not_fixed": 16,
+   "deepest": 2,
+   "hand_classes_with_a_counterpart": 6,
+   "hand_classes_with_none": [
+    "Customer",
+    "Vendor",
+    "Job",
+    "Job Operation",
+    "Sales Order",
+    "Purchase Order",
+    "Time Punch"
+   ],
+   "hand_classes_with_two_or_more": [
+    "Equipment: Gage pin (by rows), Vehicle (by rows)",
+    "Material: Part (by name), Raw material (by name)"
+   ],
+   "classes_with_no_counterpart": [
+    "Work shift under event (2): A scheduled work shift at the shop.",
+    "Appliance under resource (2): Break-room and kitchen equipment the shop controls, such as fridges and microwaves, which no one runs work on.",
+    "Assembly fixture under resource (1): A fixture the shop controls for holding or assembling parts during a run.",
+    "Backup alarm under resource (1): A warning beeper fitted to a vehicle that sounds while it moves.",
+    "Storage rack under resource (3): A rack the shop stores material on.",
+    "Time clock under resource (1): A clock employees punch to record their work hours.",
+    "Schedule under resource (1): A posted schedule listing dates the shop goes by, such as the holiday schedule.",
+    "Anti-fatigue mat under resource (1): A mat the shop keeps on the floor at a machine station for workers to stand on during a run."
+   ],
+   "counterparts": [
+    "company -> Organization (by name)",
+    "Person -> Employee (by rows)",
+    "Machine -> Work Center (by name)",
+    "Saw blade -> Maintenance Issue (by rows)",
+    "Part -> Material (by name)",
+    "Gage pin -> Equipment (by rows)",
+    "Vehicle -> Equipment (by rows)",
+    "Raw material -> Material (by name)"
+   ],
+   "nodes_with_a_row": 42,
+   "at_the_counterpart_of_their_rows_class": 23,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 18,
+   "at_another_class": 1,
+   "at_another_class_list": [
+    "\"Hyd-Mech blade\" is in Saw blade (counterpart of Maintenance Issue); its row equipment:saw-blade is of Equipment"
+   ],
+   "replay": {
+    "nodes": 86,
+    "with_a_row": 44,
+    "right": 42,
+    "wrong_relationships": 0,
+    "by_class_evidence": 44,
+    "by_the_stored_score": 42,
+    "left_as_the_run_had_it": 0,
+    "wrong_list": [],
+    "missed_list": [
+     "ux-note 13 \"Exatron\" (company): related none by the stored score; true trade",
+     "ux-note 13 \"3260356\" (commitment): related none by the stored score; true production"
+    ]
+   },
+   "run": {
+    "with_a_row": 44,
+    "right": 41,
+    "wrong_relationships": 0
+   },
+   "hand_class_instances": {
+    "Organization": null,
+    "Customer": null,
+    "Vendor": null,
+    "Employee": null,
+    "Job": null,
+    "Job Operation": null,
+    "Sales Order": null,
+    "Purchase Order": null,
+    "Maintenance Issue": null,
+    "Time Punch": null,
+    "Equipment": null,
+    "Material": null,
+    "Work Center": null
+   },
+   "tree": [
+    "agent 0",
+    "    company 17   (counterpart of Organization, by name)",
+    "    Person 13   (counterpart of Employee, by rows)",
+    "commitment 13",
+    "event 5",
+    "    decision 2",
+    "    action 4",
+    "    Work shift 2   (no counterpart)",
+    "resource 0",
+    "    Machine 8   (counterpart of Work Center, by name)",
+    "    Saw blade 2   (counterpart of Maintenance Issue, by rows)",
+    "    Part 2   (counterpart of Material, by name)",
+    "    Appliance 2   (no counterpart)",
+    "    Assembly fixture 1   (no counterpart)",
+    "    Gage pin 2   (counterpart of Equipment, by rows)",
+    "    Vehicle 1   (counterpart of Equipment, by rows)",
+    "    Backup alarm 1   (no counterpart)",
+    "    Raw material 3   (counterpart of Material, by name)",
+    "    Storage rack 3   (no counterpart)",
+    "    Time clock 1   (no counterpart)",
+    "    Schedule 1   (no counterpart)",
+    "    Anti-fatigue mat 1   (no counterpart)"
+   ]
+  },
+  "after": {
+   "classes": 20,
+   "instances": 84,
+   "classes_with_one_instance_or_none": 3,
+   "of_classes_that_are_not_fixed": 14,
+   "deepest": 3,
+   "hand_classes_with_a_counterpart": 9,
+   "hand_classes_with_none": [
+    "Job Operation",
+    "Sales Order",
+    "Purchase Order",
+    "Time Punch"
+   ],
+   "hand_classes_with_two_or_more": [
+    "Equipment: Gage pin (by rows), Vehicle (by rows), Equipment (by the same class)",
+    "Material: Part (by name), Raw material (by name), Material (by the same class)"
+   ],
+   "classes_with_no_counterpart": [
+    "Work shift under event (2): A scheduled work shift at the shop."
+   ],
+   "counterparts": [
+    "company -> Organization (by name)",
+    "Person -> Employee (by rows)",
+    "Machine -> Work Center (by name)",
+    "Saw blade -> Maintenance Issue (by rows)",
+    "Part -> Material (by name)",
+    "Gage pin -> Equipment (by rows)",
+    "Vehicle -> Equipment (by rows)",
+    "Raw material -> Material (by name)",
+    "Customer -> Customer (by the same class)",
+    "Vendor -> Vendor (by the same class)",
+    "Production job -> Job (by name)",
+    "Material -> Material (by the same class)",
+    "Equipment -> Equipment (by the same class)"
+   ],
+   "nodes_with_a_row": 42,
+   "at_the_counterpart_of_their_rows_class": 41,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 0,
+   "at_another_class": 1,
+   "at_another_class_list": [
+    "\"Hyd-Mech blade\" is in Saw blade (counterpart of Maintenance Issue); its row equipment:saw-blade is of Equipment"
+   ],
+   "replay": {
+    "nodes": 86,
+    "with_a_row": 44,
+    "right": 42,
+    "wrong_relationships": 0,
+    "by_class_evidence": 36,
+    "by_the_stored_score": 42,
+    "left_as_the_run_had_it": 8,
+    "wrong_list": [],
+    "missed_list": [
+     "ux-note 13 \"Exatron\" (Customer): related none by the stored score; true trade",
+     "ux-note 13 \"3260356\" (Production job): related none by the stored score; true production"
+    ]
+   },
+   "run": {
+    "with_a_row": 44,
+    "right": 41,
+    "wrong_relationships": 0
+   },
+   "hand_class_instances": {
+    "Organization": null,
+    "Customer": 7,
+    "Vendor": 5,
+    "Employee": null,
+    "Job": null,
+    "Job Operation": null,
+    "Sales Order": null,
+    "Purchase Order": null,
+    "Maintenance Issue": null,
+    "Time Punch": null,
+    "Equipment": 0,
+    "Material": 0,
+    "Work Center": null
+   },
+   "tree": [
+    "agent 0",
+    "    company 6   (counterpart of Organization, by name)",
+    "        Customer 7   (made by the review; a hand class)",
+    "        Vendor 5   (made by the review; a hand class)",
+    "    Person 13   (counterpart of Employee, by rows)",
+    "commitment 6",
+    "    Production job 6   (made by the review; counterpart of Job, by name)",
+    "event 5",
+    "    decision 2",
+    "    action 4",
+    "    Work shift 2   (no counterpart)",
+    "resource 10",
+    "    Machine 8   (counterpart of Work Center, by name)",
+    "    Saw blade 2   (counterpart of Maintenance Issue, by rows)",
+    "    Material 0   (made by the review; a hand class)",
+    "        Part 2   (counterpart of Material, by name)",
+    "        Raw material 3   (counterpart of Material, by name)",
+    "    Equipment 0   (made by the review; a hand class)",
+    "        Gage pin 2   (counterpart of Equipment, by rows)",
+    "        Vehicle 1   (counterpart of Equipment, by rows)"
+   ]
+  }
+ },
+ {
+  "id": "roots-1, signals, repeat 2",
+  "graph": "roots-1",
+  "arm": "signals",
+  "rep": 2,
+  "half": false,
+  "answered": true,
+  "why": "Trirniox is an organization misfiled under commitment, so it moves to company. Part and Raw material draw from the same dbo_Material table (one kind, merged), as do Vehicle and Gage pin from dbo_Equipment (merged, since no equipment class exists they sit under resource). Company mixes customer and vendor tables, so those kinds are carved out, and the recurring dbo_Job kind gets its own Job class under commitment; single instances like the beeper, clock, schedule, mats and fixtures stay put because making them kinds of their parent or parts of other things would be wrong.",
+  "operations": {
+   "proposed": 5,
+   "applied": 5,
+   "refused_by_code": 0,
+   "by_kind": {
+    "split": {
+     "proposed": 2,
+     "applied": 2
+    },
+    "merge into one of them": {
+     "proposed": 1,
+     "applied": 1
+    },
+    "merge into the parent": {
+     "proposed": 1,
+     "applied": 1
+    },
+    "merge under a new parent": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "move": {
+     "proposed": 1,
+     "applied": 1
+    }
+   },
+   "refusals": [],
+   "list": [
+    "applied: {\"op\":\"move\",\"instances\":[\"i2\"],\"to\":\"company\"}",
+    "applied: {\"op\":\"merge\",\"classes\":[\"Part\",\"Raw material\"],\"into\":\"Part\"}",
+    "applied: {\"op\":\"merge\",\"classes\":[\"Vehicle\",\"Gage pin\"],\"into\":\"resource\"}",
+    "applied: {\"op\":\"split\",\"class\":\"company\",\"into\":[{\"name\":\"Customer\",\"description\":\"A company the shop sells work or parts to.\",\"instances\":[\"i14\",\"i21\",\"i28\",\"i29\",\"i31\",\"i33\",\"i60\"]},{\"name\":\"Vendor\",\"description\":\"A company the shop buys goods or services from.\",\"instances\":[\"i34\",\"i67\",\"i68\",\"i69\",\"i70\"]}]}",
+    "applied: {\"op\":\"split\",\"class\":\"commitment\",\"into\":[{\"name\":\"Job\",\"description\":\"A production job with a job number that the shop runs to fill an order.\",\"instances\":[\"i15\",\"i27\",\"i32\",\"i36\",\"i59\",\"i65\"]}]}"
+   ]
+  },
+  "instances_moved": 25,
+  "harm": {
+   "hand_classes_that_lost_their_instances": [],
+   "hand_classes_that_lost_their_counterpart": [
+    "Equipment"
+   ]
+  },
+  "calls": 1,
+  "asked_again": 0,
+  "tokens": {
+   "in": 3133,
+   "out": 14728
+  },
+  "cost": 0.003738,
+  "seconds": 86,
+  "before": {
+   "classes": 22,
+   "instances": 84,
+   "classes_with_one_instance_or_none": 6,
+   "of_classes_that_are_not_fixed": 16,
+   "deepest": 2,
+   "hand_classes_with_a_counterpart": 6,
+   "hand_classes_with_none": [
+    "Customer",
+    "Vendor",
+    "Job",
+    "Job Operation",
+    "Sales Order",
+    "Purchase Order",
+    "Time Punch"
+   ],
+   "hand_classes_with_two_or_more": [
+    "Equipment: Gage pin (by rows), Vehicle (by rows)",
+    "Material: Part (by name), Raw material (by name)"
+   ],
+   "classes_with_no_counterpart": [
+    "Work shift under event (2): A scheduled work shift at the shop.",
+    "Appliance under resource (2): Break-room and kitchen equipment the shop controls, such as fridges and microwaves, which no one runs work on.",
+    "Assembly fixture under resource (1): A fixture the shop controls for holding or assembling parts during a run.",
+    "Backup alarm under resource (1): A warning beeper fitted to a vehicle that sounds while it moves.",
+    "Storage rack under resource (3): A rack the shop stores material on.",
+    "Time clock under resource (1): A clock employees punch to record their work hours.",
+    "Schedule under resource (1): A posted schedule listing dates the shop goes by, such as the holiday schedule.",
+    "Anti-fatigue mat under resource (1): A mat the shop keeps on the floor at a machine station for workers to stand on during a run."
+   ],
+   "counterparts": [
+    "company -> Organization (by name)",
+    "Person -> Employee (by rows)",
+    "Machine -> Work Center (by name)",
+    "Saw blade -> Maintenance Issue (by rows)",
+    "Part -> Material (by name)",
+    "Gage pin -> Equipment (by rows)",
+    "Vehicle -> Equipment (by rows)",
+    "Raw material -> Material (by name)"
+   ],
+   "nodes_with_a_row": 42,
+   "at_the_counterpart_of_their_rows_class": 23,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 18,
+   "at_another_class": 1,
+   "at_another_class_list": [
+    "\"Hyd-Mech blade\" is in Saw blade (counterpart of Maintenance Issue); its row equipment:saw-blade is of Equipment"
+   ],
+   "replay": {
+    "nodes": 86,
+    "with_a_row": 44,
+    "right": 42,
+    "wrong_relationships": 0,
+    "by_class_evidence": 44,
+    "by_the_stored_score": 42,
+    "left_as_the_run_had_it": 0,
+    "wrong_list": [],
+    "missed_list": [
+     "ux-note 13 \"Exatron\" (company): related none by the stored score; true trade",
+     "ux-note 13 \"3260356\" (commitment): related none by the stored score; true production"
+    ]
+   },
+   "run": {
+    "with_a_row": 44,
+    "right": 41,
+    "wrong_relationships": 0
+   },
+   "hand_class_instances": {
+    "Organization": null,
+    "Customer": null,
+    "Vendor": null,
+    "Employee": null,
+    "Job": null,
+    "Job Operation": null,
+    "Sales Order": null,
+    "Purchase Order": null,
+    "Maintenance Issue": null,
+    "Time Punch": null,
+    "Equipment": null,
+    "Material": null,
+    "Work Center": null
+   },
+   "tree": [
+    "agent 0",
+    "    company 17   (counterpart of Organization, by name)",
+    "    Person 13   (counterpart of Employee, by rows)",
+    "commitment 13",
+    "event 5",
+    "    decision 2",
+    "    action 4",
+    "    Work shift 2   (no counterpart)",
+    "resource 0",
+    "    Machine 8   (counterpart of Work Center, by name)",
+    "    Saw blade 2   (counterpart of Maintenance Issue, by rows)",
+    "    Part 2   (counterpart of Material, by name)",
+    "    Appliance 2   (no counterpart)",
+    "    Assembly fixture 1   (no counterpart)",
+    "    Gage pin 2   (counterpart of Equipment, by rows)",
+    "    Vehicle 1   (counterpart of Equipment, by rows)",
+    "    Backup alarm 1   (no counterpart)",
+    "    Raw material 3   (counterpart of Material, by name)",
+    "    Storage rack 3   (no counterpart)",
+    "    Time clock 1   (no counterpart)",
+    "    Schedule 1   (no counterpart)",
+    "    Anti-fatigue mat 1   (no counterpart)"
+   ]
+  },
+  "after": {
+   "classes": 22,
+   "instances": 84,
+   "classes_with_one_instance_or_none": 5,
+   "of_classes_that_are_not_fixed": 16,
+   "deepest": 3,
+   "hand_classes_with_a_counterpart": 8,
+   "hand_classes_with_none": [
+    "Job Operation",
+    "Sales Order",
+    "Purchase Order",
+    "Time Punch",
+    "Equipment"
+   ],
+   "hand_classes_with_two_or_more": [],
+   "classes_with_no_counterpart": [
+    "Work shift under event (2): A scheduled work shift at the shop.",
+    "Appliance under resource (2): Break-room and kitchen equipment the shop controls, such as fridges and microwaves, which no one runs work on.",
+    "Assembly fixture under resource (1): A fixture the shop controls for holding or assembling parts during a run.",
+    "Backup alarm under resource (1): A warning beeper fitted to a vehicle that sounds while it moves.",
+    "Storage rack under resource (3): A rack the shop stores material on.",
+    "Time clock under resource (1): A clock employees punch to record their work hours.",
+    "Schedule under resource (1): A posted schedule listing dates the shop goes by, such as the holiday schedule.",
+    "Anti-fatigue mat under resource (1): A mat the shop keeps on the floor at a machine station for workers to stand on during a run."
+   ],
+   "counterparts": [
+    "company -> Organization (by name)",
+    "Person -> Employee (by rows)",
+    "Machine -> Work Center (by name)",
+    "Saw blade -> Maintenance Issue (by rows)",
+    "Part -> Material (by name)",
+    "Customer -> Customer (by the same class)",
+    "Vendor -> Vendor (by the same class)",
+    "Job -> Job (by the same class)"
+   ],
+   "nodes_with_a_row": 42,
+   "at_the_counterpart_of_their_rows_class": 39,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 2,
+   "at_another_class": 1,
+   "at_another_class_list": [
+    "\"Hyd-Mech blade\" is in Saw blade (counterpart of Maintenance Issue); its row equipment:saw-blade is of Equipment"
+   ],
+   "replay": {
+    "nodes": 86,
+    "with_a_row": 44,
+    "right": 42,
+    "wrong_relationships": 0,
+    "by_class_evidence": 38,
+    "by_the_stored_score": 40,
+    "left_as_the_run_had_it": 8,
+    "wrong_list": [],
+    "missed_list": [
+     "ux-note 13 \"Exatron\" (Customer): related none by the stored score; true trade",
+     "ux-note 13 \"3260356\" (Job): related none by the stored score; true production"
+    ]
+   },
+   "run": {
+    "with_a_row": 44,
+    "right": 41,
+    "wrong_relationships": 0
+   },
+   "hand_class_instances": {
+    "Organization": null,
+    "Customer": 7,
+    "Vendor": 5,
+    "Employee": null,
+    "Job": 6,
+    "Job Operation": null,
+    "Sales Order": null,
+    "Purchase Order": null,
+    "Maintenance Issue": null,
+    "Time Punch": null,
+    "Equipment": null,
+    "Material": null,
+    "Work Center": null
+   },
+   "tree": [
+    "agent 0",
+    "    company 6   (counterpart of Organization, by name)",
+    "        Customer 7   (made by the review; a hand class)",
+    "        Vendor 5   (made by the review; a hand class)",
+    "    Person 13   (counterpart of Employee, by rows)",
+    "commitment 6",
+    "    Job 6   (made by the review; a hand class)",
+    "event 5",
+    "    decision 2",
+    "    action 4",
+    "    Work shift 2   (no counterpart)",
+    "resource 3",
+    "    Machine 8   (counterpart of Work Center, by name)",
+    "    Saw blade 2   (counterpart of Maintenance Issue, by rows)",
+    "    Part 5   (counterpart of Material, by name)",
+    "    Appliance 2   (no counterpart)",
+    "    Assembly fixture 1   (no counterpart)",
+    "    Backup alarm 1   (no counterpart)",
+    "    Storage rack 3   (no counterpart)",
+    "    Time clock 1   (no counterpart)",
+    "    Schedule 1   (no counterpart)",
+    "    Anti-fatigue mat 1   (no counterpart)"
+   ]
+  }
+ },
+ {
+  "id": "roots-1, plain, repeat 1",
+  "graph": "roots-1",
+  "arm": "plain",
+  "rep": 1,
+  "half": false,
+  "answered": false,
+  "why": null,
+  "operations": {
+   "proposed": 0,
+   "applied": 0,
+   "refused_by_code": 0,
+   "by_kind": {
+    "split": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "merge into one of them": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "merge into the parent": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "merge under a new parent": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "move": {
+     "proposed": 0,
+     "applied": 0
+    }
+   },
+   "refusals": [],
+   "list": []
+  },
+  "instances_moved": 0,
+  "harm": {
+   "hand_classes_that_lost_their_instances": [],
+   "hand_classes_that_lost_their_counterpart": []
+  },
+  "calls": 2,
+  "asked_again": 1,
+  "tokens": {
+   "in": 4758,
+   "out": 32768
+  },
+  "cost": 0.010295,
+  "seconds": 137,
+  "before": {
+   "classes": 22,
+   "instances": 84,
+   "classes_with_one_instance_or_none": 6,
+   "of_classes_that_are_not_fixed": 16,
+   "deepest": 2,
+   "hand_classes_with_a_counterpart": 6,
+   "hand_classes_with_none": [
+    "Customer",
+    "Vendor",
+    "Job",
+    "Job Operation",
+    "Sales Order",
+    "Purchase Order",
+    "Time Punch"
+   ],
+   "hand_classes_with_two_or_more": [
+    "Equipment: Gage pin (by rows), Vehicle (by rows)",
+    "Material: Part (by name), Raw material (by name)"
+   ],
+   "classes_with_no_counterpart": [
+    "Work shift under event (2): A scheduled work shift at the shop.",
+    "Appliance under resource (2): Break-room and kitchen equipment the shop controls, such as fridges and microwaves, which no one runs work on.",
+    "Assembly fixture under resource (1): A fixture the shop controls for holding or assembling parts during a run.",
+    "Backup alarm under resource (1): A warning beeper fitted to a vehicle that sounds while it moves.",
+    "Storage rack under resource (3): A rack the shop stores material on.",
+    "Time clock under resource (1): A clock employees punch to record their work hours.",
+    "Schedule under resource (1): A posted schedule listing dates the shop goes by, such as the holiday schedule.",
+    "Anti-fatigue mat under resource (1): A mat the shop keeps on the floor at a machine station for workers to stand on during a run."
+   ],
+   "counterparts": [
+    "company -> Organization (by name)",
+    "Person -> Employee (by rows)",
+    "Machine -> Work Center (by name)",
+    "Saw blade -> Maintenance Issue (by rows)",
+    "Part -> Material (by name)",
+    "Gage pin -> Equipment (by rows)",
+    "Vehicle -> Equipment (by rows)",
+    "Raw material -> Material (by name)"
+   ],
+   "nodes_with_a_row": 42,
+   "at_the_counterpart_of_their_rows_class": 23,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 18,
+   "at_another_class": 1,
+   "at_another_class_list": [
+    "\"Hyd-Mech blade\" is in Saw blade (counterpart of Maintenance Issue); its row equipment:saw-blade is of Equipment"
+   ],
+   "replay": {
+    "nodes": 86,
+    "with_a_row": 44,
+    "right": 42,
+    "wrong_relationships": 0,
+    "by_class_evidence": 44,
+    "by_the_stored_score": 42,
+    "left_as_the_run_had_it": 0,
+    "wrong_list": [],
+    "missed_list": [
+     "ux-note 13 \"Exatron\" (company): related none by the stored score; true trade",
+     "ux-note 13 \"3260356\" (commitment): related none by the stored score; true production"
+    ]
+   },
+   "run": {
+    "with_a_row": 44,
+    "right": 41,
+    "wrong_relationships": 0
+   },
+   "hand_class_instances": {
+    "Organization": null,
+    "Customer": null,
+    "Vendor": null,
+    "Employee": null,
+    "Job": null,
+    "Job Operation": null,
+    "Sales Order": null,
+    "Purchase Order": null,
+    "Maintenance Issue": null,
+    "Time Punch": null,
+    "Equipment": null,
+    "Material": null,
+    "Work Center": null
+   },
+   "tree": [
+    "agent 0",
+    "    company 17   (counterpart of Organization, by name)",
+    "    Person 13   (counterpart of Employee, by rows)",
+    "commitment 13",
+    "event 5",
+    "    decision 2",
+    "    action 4",
+    "    Work shift 2   (no counterpart)",
+    "resource 0",
+    "    Machine 8   (counterpart of Work Center, by name)",
+    "    Saw blade 2   (counterpart of Maintenance Issue, by rows)",
+    "    Part 2   (counterpart of Material, by name)",
+    "    Appliance 2   (no counterpart)",
+    "    Assembly fixture 1   (no counterpart)",
+    "    Gage pin 2   (counterpart of Equipment, by rows)",
+    "    Vehicle 1   (counterpart of Equipment, by rows)",
+    "    Backup alarm 1   (no counterpart)",
+    "    Raw material 3   (counterpart of Material, by name)",
+    "    Storage rack 3   (no counterpart)",
+    "    Time clock 1   (no counterpart)",
+    "    Schedule 1   (no counterpart)",
+    "    Anti-fatigue mat 1   (no counterpart)"
+   ]
+  },
+  "after": {
+   "classes": 22,
+   "instances": 84,
+   "classes_with_one_instance_or_none": 6,
+   "of_classes_that_are_not_fixed": 16,
+   "deepest": 2,
+   "hand_classes_with_a_counterpart": 6,
+   "hand_classes_with_none": [
+    "Customer",
+    "Vendor",
+    "Job",
+    "Job Operation",
+    "Sales Order",
+    "Purchase Order",
+    "Time Punch"
+   ],
+   "hand_classes_with_two_or_more": [
+    "Equipment: Gage pin (by rows), Vehicle (by rows)",
+    "Material: Part (by name), Raw material (by name)"
+   ],
+   "classes_with_no_counterpart": [
+    "Work shift under event (2): A scheduled work shift at the shop.",
+    "Appliance under resource (2): Break-room and kitchen equipment the shop controls, such as fridges and microwaves, which no one runs work on.",
+    "Assembly fixture under resource (1): A fixture the shop controls for holding or assembling parts during a run.",
+    "Backup alarm under resource (1): A warning beeper fitted to a vehicle that sounds while it moves.",
+    "Storage rack under resource (3): A rack the shop stores material on.",
+    "Time clock under resource (1): A clock employees punch to record their work hours.",
+    "Schedule under resource (1): A posted schedule listing dates the shop goes by, such as the holiday schedule.",
+    "Anti-fatigue mat under resource (1): A mat the shop keeps on the floor at a machine station for workers to stand on during a run."
+   ],
+   "counterparts": [
+    "company -> Organization (by name)",
+    "Person -> Employee (by rows)",
+    "Machine -> Work Center (by name)",
+    "Saw blade -> Maintenance Issue (by rows)",
+    "Part -> Material (by name)",
+    "Gage pin -> Equipment (by rows)",
+    "Vehicle -> Equipment (by rows)",
+    "Raw material -> Material (by name)"
+   ],
+   "nodes_with_a_row": 42,
+   "at_the_counterpart_of_their_rows_class": 23,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 18,
+   "at_another_class": 1,
+   "at_another_class_list": [
+    "\"Hyd-Mech blade\" is in Saw blade (counterpart of Maintenance Issue); its row equipment:saw-blade is of Equipment"
+   ],
+   "replay": {
+    "nodes": 86,
+    "with_a_row": 44,
+    "right": 42,
+    "wrong_relationships": 0,
+    "by_class_evidence": 44,
+    "by_the_stored_score": 42,
+    "left_as_the_run_had_it": 0,
+    "wrong_list": [],
+    "missed_list": [
+     "ux-note 13 \"Exatron\" (company): related none by the stored score; true trade",
+     "ux-note 13 \"3260356\" (commitment): related none by the stored score; true production"
+    ]
+   },
+   "run": {
+    "with_a_row": 44,
+    "right": 41,
+    "wrong_relationships": 0
+   },
+   "hand_class_instances": {
+    "Organization": null,
+    "Customer": null,
+    "Vendor": null,
+    "Employee": null,
+    "Job": null,
+    "Job Operation": null,
+    "Sales Order": null,
+    "Purchase Order": null,
+    "Maintenance Issue": null,
+    "Time Punch": null,
+    "Equipment": null,
+    "Material": null,
+    "Work Center": null
+   },
+   "tree": [
+    "agent 0",
+    "    company 17   (counterpart of Organization, by name)",
+    "    Person 13   (counterpart of Employee, by rows)",
+    "commitment 13",
+    "event 5",
+    "    decision 2",
+    "    action 4",
+    "    Work shift 2   (no counterpart)",
+    "resource 0",
+    "    Machine 8   (counterpart of Work Center, by name)",
+    "    Saw blade 2   (counterpart of Maintenance Issue, by rows)",
+    "    Part 2   (counterpart of Material, by name)",
+    "    Appliance 2   (no counterpart)",
+    "    Assembly fixture 1   (no counterpart)",
+    "    Gage pin 2   (counterpart of Equipment, by rows)",
+    "    Vehicle 1   (counterpart of Equipment, by rows)",
+    "    Backup alarm 1   (no counterpart)",
+    "    Raw material 3   (counterpart of Material, by name)",
+    "    Storage rack 3   (no counterpart)",
+    "    Time clock 1   (no counterpart)",
+    "    Schedule 1   (no counterpart)",
+    "    Anti-fatigue mat 1   (no counterpart)"
+   ]
+  }
+ },
+ {
+  "id": "roots-1, plain, repeat 2",
+  "graph": "roots-1",
+  "arm": "plain",
+  "rep": 2,
+  "half": false,
+  "answered": false,
+  "why": null,
+  "operations": {
+   "proposed": 0,
+   "applied": 0,
+   "refused_by_code": 0,
+   "by_kind": {
+    "split": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "merge into one of them": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "merge into the parent": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "merge under a new parent": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "move": {
+     "proposed": 0,
+     "applied": 0
+    }
+   },
+   "refusals": [],
+   "list": []
+  },
+  "instances_moved": 0,
+  "harm": {
+   "hand_classes_that_lost_their_instances": [],
+   "hand_classes_that_lost_their_counterpart": []
+  },
+  "calls": 2,
+  "asked_again": 1,
+  "tokens": {
+   "in": 4758,
+   "out": 32768
+  },
+  "cost": 0.01516,
+  "seconds": 150,
+  "before": {
+   "classes": 22,
+   "instances": 84,
+   "classes_with_one_instance_or_none": 6,
+   "of_classes_that_are_not_fixed": 16,
+   "deepest": 2,
+   "hand_classes_with_a_counterpart": 6,
+   "hand_classes_with_none": [
+    "Customer",
+    "Vendor",
+    "Job",
+    "Job Operation",
+    "Sales Order",
+    "Purchase Order",
+    "Time Punch"
+   ],
+   "hand_classes_with_two_or_more": [
+    "Equipment: Gage pin (by rows), Vehicle (by rows)",
+    "Material: Part (by name), Raw material (by name)"
+   ],
+   "classes_with_no_counterpart": [
+    "Work shift under event (2): A scheduled work shift at the shop.",
+    "Appliance under resource (2): Break-room and kitchen equipment the shop controls, such as fridges and microwaves, which no one runs work on.",
+    "Assembly fixture under resource (1): A fixture the shop controls for holding or assembling parts during a run.",
+    "Backup alarm under resource (1): A warning beeper fitted to a vehicle that sounds while it moves.",
+    "Storage rack under resource (3): A rack the shop stores material on.",
+    "Time clock under resource (1): A clock employees punch to record their work hours.",
+    "Schedule under resource (1): A posted schedule listing dates the shop goes by, such as the holiday schedule.",
+    "Anti-fatigue mat under resource (1): A mat the shop keeps on the floor at a machine station for workers to stand on during a run."
+   ],
+   "counterparts": [
+    "company -> Organization (by name)",
+    "Person -> Employee (by rows)",
+    "Machine -> Work Center (by name)",
+    "Saw blade -> Maintenance Issue (by rows)",
+    "Part -> Material (by name)",
+    "Gage pin -> Equipment (by rows)",
+    "Vehicle -> Equipment (by rows)",
+    "Raw material -> Material (by name)"
+   ],
+   "nodes_with_a_row": 42,
+   "at_the_counterpart_of_their_rows_class": 23,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 18,
+   "at_another_class": 1,
+   "at_another_class_list": [
+    "\"Hyd-Mech blade\" is in Saw blade (counterpart of Maintenance Issue); its row equipment:saw-blade is of Equipment"
+   ],
+   "replay": {
+    "nodes": 86,
+    "with_a_row": 44,
+    "right": 42,
+    "wrong_relationships": 0,
+    "by_class_evidence": 44,
+    "by_the_stored_score": 42,
+    "left_as_the_run_had_it": 0,
+    "wrong_list": [],
+    "missed_list": [
+     "ux-note 13 \"Exatron\" (company): related none by the stored score; true trade",
+     "ux-note 13 \"3260356\" (commitment): related none by the stored score; true production"
+    ]
+   },
+   "run": {
+    "with_a_row": 44,
+    "right": 41,
+    "wrong_relationships": 0
+   },
+   "hand_class_instances": {
+    "Organization": null,
+    "Customer": null,
+    "Vendor": null,
+    "Employee": null,
+    "Job": null,
+    "Job Operation": null,
+    "Sales Order": null,
+    "Purchase Order": null,
+    "Maintenance Issue": null,
+    "Time Punch": null,
+    "Equipment": null,
+    "Material": null,
+    "Work Center": null
+   },
+   "tree": [
+    "agent 0",
+    "    company 17   (counterpart of Organization, by name)",
+    "    Person 13   (counterpart of Employee, by rows)",
+    "commitment 13",
+    "event 5",
+    "    decision 2",
+    "    action 4",
+    "    Work shift 2   (no counterpart)",
+    "resource 0",
+    "    Machine 8   (counterpart of Work Center, by name)",
+    "    Saw blade 2   (counterpart of Maintenance Issue, by rows)",
+    "    Part 2   (counterpart of Material, by name)",
+    "    Appliance 2   (no counterpart)",
+    "    Assembly fixture 1   (no counterpart)",
+    "    Gage pin 2   (counterpart of Equipment, by rows)",
+    "    Vehicle 1   (counterpart of Equipment, by rows)",
+    "    Backup alarm 1   (no counterpart)",
+    "    Raw material 3   (counterpart of Material, by name)",
+    "    Storage rack 3   (no counterpart)",
+    "    Time clock 1   (no counterpart)",
+    "    Schedule 1   (no counterpart)",
+    "    Anti-fatigue mat 1   (no counterpart)"
+   ]
+  },
+  "after": {
+   "classes": 22,
+   "instances": 84,
+   "classes_with_one_instance_or_none": 6,
+   "of_classes_that_are_not_fixed": 16,
+   "deepest": 2,
+   "hand_classes_with_a_counterpart": 6,
+   "hand_classes_with_none": [
+    "Customer",
+    "Vendor",
+    "Job",
+    "Job Operation",
+    "Sales Order",
+    "Purchase Order",
+    "Time Punch"
+   ],
+   "hand_classes_with_two_or_more": [
+    "Equipment: Gage pin (by rows), Vehicle (by rows)",
+    "Material: Part (by name), Raw material (by name)"
+   ],
+   "classes_with_no_counterpart": [
+    "Work shift under event (2): A scheduled work shift at the shop.",
+    "Appliance under resource (2): Break-room and kitchen equipment the shop controls, such as fridges and microwaves, which no one runs work on.",
+    "Assembly fixture under resource (1): A fixture the shop controls for holding or assembling parts during a run.",
+    "Backup alarm under resource (1): A warning beeper fitted to a vehicle that sounds while it moves.",
+    "Storage rack under resource (3): A rack the shop stores material on.",
+    "Time clock under resource (1): A clock employees punch to record their work hours.",
+    "Schedule under resource (1): A posted schedule listing dates the shop goes by, such as the holiday schedule.",
+    "Anti-fatigue mat under resource (1): A mat the shop keeps on the floor at a machine station for workers to stand on during a run."
+   ],
+   "counterparts": [
+    "company -> Organization (by name)",
+    "Person -> Employee (by rows)",
+    "Machine -> Work Center (by name)",
+    "Saw blade -> Maintenance Issue (by rows)",
+    "Part -> Material (by name)",
+    "Gage pin -> Equipment (by rows)",
+    "Vehicle -> Equipment (by rows)",
+    "Raw material -> Material (by name)"
+   ],
+   "nodes_with_a_row": 42,
+   "at_the_counterpart_of_their_rows_class": 23,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 18,
+   "at_another_class": 1,
+   "at_another_class_list": [
+    "\"Hyd-Mech blade\" is in Saw blade (counterpart of Maintenance Issue); its row equipment:saw-blade is of Equipment"
+   ],
+   "replay": {
+    "nodes": 86,
+    "with_a_row": 44,
+    "right": 42,
+    "wrong_relationships": 0,
+    "by_class_evidence": 44,
+    "by_the_stored_score": 42,
+    "left_as_the_run_had_it": 0,
+    "wrong_list": [],
+    "missed_list": [
+     "ux-note 13 \"Exatron\" (company): related none by the stored score; true trade",
+     "ux-note 13 \"3260356\" (commitment): related none by the stored score; true production"
+    ]
+   },
+   "run": {
+    "with_a_row": 44,
+    "right": 41,
+    "wrong_relationships": 0
+   },
+   "hand_class_instances": {
+    "Organization": null,
+    "Customer": null,
+    "Vendor": null,
+    "Employee": null,
+    "Job": null,
+    "Job Operation": null,
+    "Sales Order": null,
+    "Purchase Order": null,
+    "Maintenance Issue": null,
+    "Time Punch": null,
+    "Equipment": null,
+    "Material": null,
+    "Work Center": null
+   },
+   "tree": [
+    "agent 0",
+    "    company 17   (counterpart of Organization, by name)",
+    "    Person 13   (counterpart of Employee, by rows)",
+    "commitment 13",
+    "event 5",
+    "    decision 2",
+    "    action 4",
+    "    Work shift 2   (no counterpart)",
+    "resource 0",
+    "    Machine 8   (counterpart of Work Center, by name)",
+    "    Saw blade 2   (counterpart of Maintenance Issue, by rows)",
+    "    Part 2   (counterpart of Material, by name)",
+    "    Appliance 2   (no counterpart)",
+    "    Assembly fixture 1   (no counterpart)",
+    "    Gage pin 2   (counterpart of Equipment, by rows)",
+    "    Vehicle 1   (counterpart of Equipment, by rows)",
+    "    Backup alarm 1   (no counterpart)",
+    "    Raw material 3   (counterpart of Material, by name)",
+    "    Storage rack 3   (no counterpart)",
+    "    Time clock 1   (no counterpart)",
+    "    Schedule 1   (no counterpart)",
+    "    Anti-fatigue mat 1   (no counterpart)"
+   ]
+  }
+ },
+ {
+  "id": "roots-1, rule, repeat 1",
+  "graph": "roots-1",
+  "arm": "rule",
+  "rep": 1,
+  "half": false,
+  "answered": true,
+  "why": "the fixed rule",
+  "operations": {
+   "proposed": 8,
+   "applied": 8,
+   "refused_by_code": 0,
+   "by_kind": {
+    "split": {
+     "proposed": 1,
+     "applied": 1
+    },
+    "merge into one of them": {
+     "proposed": 2,
+     "applied": 2
+    },
+    "merge into the parent": {
+     "proposed": 5,
+     "applied": 5
+    },
+    "merge under a new parent": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "move": {
+     "proposed": 0,
+     "applied": 0
+    }
+   },
+   "refusals": [],
+   "list": [
+    "applied: {\"op\":\"merge\",\"classes\":[\"Part\",\"Raw material\"],\"into\":\"Raw material\"}",
+    "applied: {\"op\":\"merge\",\"classes\":[\"Gage pin\",\"Vehicle\"],\"into\":\"Gage pin\"}",
+    "applied: {\"op\":\"merge\",\"classes\":[\"Assembly fixture\"],\"into\":\"resource\"}",
+    "applied: {\"op\":\"merge\",\"classes\":[\"Backup alarm\"],\"into\":\"resource\"}",
+    "applied: {\"op\":\"merge\",\"classes\":[\"Time clock\"],\"into\":\"resource\"}",
+    "applied: {\"op\":\"merge\",\"classes\":[\"Schedule\"],\"into\":\"resource\"}",
+    "applied: {\"op\":\"merge\",\"classes\":[\"Anti-fatigue mat\"],\"into\":\"resource\"}",
+    "applied: {\"op\":\"split\",\"class\":\"company\",\"into\":[{\"name\":\"Customer\",\"description\":\"Rows of the table dbo_Customer.\",\"instances\":[\"i14\",\"i21\",\"i28\",\"i29\",\"i31\",\"i33\",\"i60\"]},{\"name\":\"Vendor\",\"description\":\"Rows of the table dbo_Vendor.\",\"instances\":[\"i34\",\"i67\",\"i68\",\"i69\",\"i70\"]}]}"
+   ]
+  },
+  "instances_moved": 20,
+  "harm": {
+   "hand_classes_that_lost_their_instances": [],
+   "hand_classes_that_lost_their_counterpart": []
+  },
+  "calls": 0,
+  "asked_again": 0,
+  "tokens": {
+   "in": 0,
+   "out": 0
+  },
+  "cost": 0,
+  "seconds": 0,
+  "before": {
+   "classes": 22,
+   "instances": 84,
+   "classes_with_one_instance_or_none": 6,
+   "of_classes_that_are_not_fixed": 16,
+   "deepest": 2,
+   "hand_classes_with_a_counterpart": 6,
+   "hand_classes_with_none": [
+    "Customer",
+    "Vendor",
+    "Job",
+    "Job Operation",
+    "Sales Order",
+    "Purchase Order",
+    "Time Punch"
+   ],
+   "hand_classes_with_two_or_more": [
+    "Equipment: Gage pin (by rows), Vehicle (by rows)",
+    "Material: Part (by name), Raw material (by name)"
+   ],
+   "classes_with_no_counterpart": [
+    "Work shift under event (2): A scheduled work shift at the shop.",
+    "Appliance under resource (2): Break-room and kitchen equipment the shop controls, such as fridges and microwaves, which no one runs work on.",
+    "Assembly fixture under resource (1): A fixture the shop controls for holding or assembling parts during a run.",
+    "Backup alarm under resource (1): A warning beeper fitted to a vehicle that sounds while it moves.",
+    "Storage rack under resource (3): A rack the shop stores material on.",
+    "Time clock under resource (1): A clock employees punch to record their work hours.",
+    "Schedule under resource (1): A posted schedule listing dates the shop goes by, such as the holiday schedule.",
+    "Anti-fatigue mat under resource (1): A mat the shop keeps on the floor at a machine station for workers to stand on during a run."
+   ],
+   "counterparts": [
+    "company -> Organization (by name)",
+    "Person -> Employee (by rows)",
+    "Machine -> Work Center (by name)",
+    "Saw blade -> Maintenance Issue (by rows)",
+    "Part -> Material (by name)",
+    "Gage pin -> Equipment (by rows)",
+    "Vehicle -> Equipment (by rows)",
+    "Raw material -> Material (by name)"
+   ],
+   "nodes_with_a_row": 42,
+   "at_the_counterpart_of_their_rows_class": 23,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 18,
+   "at_another_class": 1,
+   "at_another_class_list": [
+    "\"Hyd-Mech blade\" is in Saw blade (counterpart of Maintenance Issue); its row equipment:saw-blade is of Equipment"
+   ],
+   "replay": {
+    "nodes": 86,
+    "with_a_row": 44,
+    "right": 42,
+    "wrong_relationships": 0,
+    "by_class_evidence": 44,
+    "by_the_stored_score": 42,
+    "left_as_the_run_had_it": 0,
+    "wrong_list": [],
+    "missed_list": [
+     "ux-note 13 \"Exatron\" (company): related none by the stored score; true trade",
+     "ux-note 13 \"3260356\" (commitment): related none by the stored score; true production"
+    ]
+   },
+   "run": {
+    "with_a_row": 44,
+    "right": 41,
+    "wrong_relationships": 0
+   },
+   "hand_class_instances": {
+    "Organization": null,
+    "Customer": null,
+    "Vendor": null,
+    "Employee": null,
+    "Job": null,
+    "Job Operation": null,
+    "Sales Order": null,
+    "Purchase Order": null,
+    "Maintenance Issue": null,
+    "Time Punch": null,
+    "Equipment": null,
+    "Material": null,
+    "Work Center": null
+   },
+   "tree": [
+    "agent 0",
+    "    company 17   (counterpart of Organization, by name)",
+    "    Person 13   (counterpart of Employee, by rows)",
+    "commitment 13",
+    "event 5",
+    "    decision 2",
+    "    action 4",
+    "    Work shift 2   (no counterpart)",
+    "resource 0",
+    "    Machine 8   (counterpart of Work Center, by name)",
+    "    Saw blade 2   (counterpart of Maintenance Issue, by rows)",
+    "    Part 2   (counterpart of Material, by name)",
+    "    Appliance 2   (no counterpart)",
+    "    Assembly fixture 1   (no counterpart)",
+    "    Gage pin 2   (counterpart of Equipment, by rows)",
+    "    Vehicle 1   (counterpart of Equipment, by rows)",
+    "    Backup alarm 1   (no counterpart)",
+    "    Raw material 3   (counterpart of Material, by name)",
+    "    Storage rack 3   (no counterpart)",
+    "    Time clock 1   (no counterpart)",
+    "    Schedule 1   (no counterpart)",
+    "    Anti-fatigue mat 1   (no counterpart)"
+   ]
+  },
+  "after": {
+   "classes": 17,
+   "instances": 84,
+   "classes_with_one_instance_or_none": 0,
+   "of_classes_that_are_not_fixed": 11,
+   "deepest": 3,
+   "hand_classes_with_a_counterpart": 8,
+   "hand_classes_with_none": [
+    "Job",
+    "Job Operation",
+    "Sales Order",
+    "Purchase Order",
+    "Time Punch"
+   ],
+   "hand_classes_with_two_or_more": [],
+   "classes_with_no_counterpart": [
+    "Work shift under event (2): A scheduled work shift at the shop.",
+    "Appliance under resource (2): Break-room and kitchen equipment the shop controls, such as fridges and microwaves, which no one runs work on.",
+    "Storage rack under resource (3): A rack the shop stores material on."
+   ],
+   "counterparts": [
+    "company -> Organization (by name)",
+    "Person -> Employee (by rows)",
+    "Machine -> Work Center (by name)",
+    "Saw blade -> Maintenance Issue (by rows)",
+    "Gage pin -> Equipment (by rows)",
+    "Raw material -> Material (by name)",
+    "Customer -> Customer (by the same class)",
+    "Vendor -> Vendor (by the same class)"
+   ],
+   "nodes_with_a_row": 42,
+   "at_the_counterpart_of_their_rows_class": 35,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 6,
+   "at_another_class": 1,
+   "at_another_class_list": [
+    "\"Hyd-Mech blade\" is in Saw blade (counterpart of Maintenance Issue); its row equipment:saw-blade is of Equipment"
+   ],
+   "replay": {
+    "nodes": 86,
+    "with_a_row": 44,
+    "right": 42,
+    "wrong_relationships": 0,
+    "by_class_evidence": 44,
+    "by_the_stored_score": 40,
+    "left_as_the_run_had_it": 2,
+    "wrong_list": [],
+    "missed_list": [
+     "ux-note 13 \"Exatron\" (Customer): related none by the stored score; true trade",
+     "ux-note 13 \"3260356\" (commitment): related none by the stored score; true production"
+    ]
+   },
+   "run": {
+    "with_a_row": 44,
+    "right": 41,
+    "wrong_relationships": 0
+   },
+   "hand_class_instances": {
+    "Organization": null,
+    "Customer": 7,
+    "Vendor": 5,
+    "Employee": null,
+    "Job": null,
+    "Job Operation": null,
+    "Sales Order": null,
+    "Purchase Order": null,
+    "Maintenance Issue": null,
+    "Time Punch": null,
+    "Equipment": null,
+    "Material": null,
+    "Work Center": null
+   },
+   "tree": [
+    "agent 0",
+    "    company 5   (counterpart of Organization, by name)",
+    "        Customer 7   (made by the review; a hand class)",
+    "        Vendor 5   (made by the review; a hand class)",
+    "    Person 13   (counterpart of Employee, by rows)",
+    "commitment 13",
+    "event 5",
+    "    decision 2",
+    "    action 4",
+    "    Work shift 2   (no counterpart)",
+    "resource 5",
+    "    Machine 8   (counterpart of Work Center, by name)",
+    "    Saw blade 2   (counterpart of Maintenance Issue, by rows)",
+    "    Appliance 2   (no counterpart)",
+    "    Gage pin 3   (counterpart of Equipment, by rows)",
+    "    Raw material 5   (counterpart of Material, by name)",
+    "    Storage rack 3   (no counterpart)"
+   ]
+  }
+ },
+ {
+  "id": "roots-2, signals, repeat 1",
+  "graph": "roots-2",
+  "arm": "signals",
+  "rep": 1,
+  "half": false,
+  "answered": true,
+  "why": "Bar stock and part hold the same dbo_Material kind, and saw blade, gauge set and vehicle are slivers of the one dbo_Equipment kind, so each set merges. Commitment mixes dbo_Job and dbo_Sales_Order rows, so job and customer order are split out and the one-member bearing job joins job. The recurring dbo_Maintenance rows get their own maintenance class under event; everything else is already sound.",
+  "operations": {
+   "proposed": 5,
+   "applied": 5,
+   "refused_by_code": 0,
+   "by_kind": {
+    "split": {
+     "proposed": 2,
+     "applied": 2
+    },
+    "merge into one of them": {
+     "proposed": 2,
+     "applied": 2
+    },
+    "merge into the parent": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "merge under a new parent": {
+     "proposed": 1,
+     "applied": 1
+    },
+    "move": {
+     "proposed": 0,
+     "applied": 0
+    }
+   },
+   "refusals": [],
+   "list": [
+    "applied: {\"op\":\"merge\",\"classes\":[\"bar stock\",\"part\"],\"into\":\"part\"}",
+    "applied: {\"op\":\"merge\",\"classes\":[\"saw blade\",\"gauge set\",\"vehicle\"],\"under_new\":{\"name\":\"equipment\",\"description\":\"Shop equipment kept as tracked assets, such as the saw blade, the pin gauge sets and the forklift.\"}}",
+    "applied: {\"op\":\"split\",\"class\":\"commitment\",\"into\":[{\"name\":\"job\",\"description\":\"A production job the shop runs, identified by a job number.\",\"instances\":[\"i13\",\"i28\",\"i35\",\"i54\",\"i61\"]},{\"name\":\"customer order\",\"description\":\"A customer's order the shop is to fill.\",\"instances\":[\"i33\",\"i60\"]}]}",
+    "applied: {\"op\":\"merge\",\"classes\":[\"bearing job\",\"job\"],\"into\":\"job\"}",
+    "applied: {\"op\":\"split\",\"class\":\"event\",\"into\":[{\"name\":\"maintenance\",\"description\":\"A maintenance problem or fix on a machine, recorded in the maintenance log.\",\"instances\":[\"i46\",\"i58\"]}]}"
+   ]
+  },
+  "instances_moved": 11,
+  "harm": {
+   "hand_classes_that_lost_their_instances": [],
+   "hand_classes_that_lost_their_counterpart": []
+  },
+  "calls": 2,
+  "asked_again": 1,
+  "tokens": {
+   "in": 5842,
+   "out": 23026
+  },
+  "cost": 0.007597,
+  "seconds": 137,
+  "before": {
+   "classes": 20,
+   "instances": 77,
+   "classes_with_one_instance_or_none": 7,
+   "of_classes_that_are_not_fixed": 14,
+   "deepest": 2,
+   "hand_classes_with_a_counterpart": 5,
+   "hand_classes_with_none": [
+    "Customer",
+    "Vendor",
+    "Job",
+    "Job Operation",
+    "Sales Order",
+    "Purchase Order",
+    "Maintenance Issue",
+    "Time Punch"
+   ],
+   "hand_classes_with_two_or_more": [
+    "Equipment: saw blade (by rows), gauge set (by rows), vehicle (by rows)",
+    "Material: part (by name), bar stock (by name)"
+   ],
+   "classes_with_no_counterpart": [
+    "bearing job under commitment (1): A job the shop runs on bearings.",
+    "appliance under resource (2): Household-style appliances the shop keeps, such as a break room fridge.",
+    "rack under resource (2): Racks the shop stores stock and parts on, labeled by what they hold.",
+    "coolant under resource (1): Cutting coolant mixed into a machine's sump, dosed by percent concentration.",
+    "department under agent (1): A named functional unit of a company, such as payroll or human resources.",
+    "mat under resource (1): A mat laid on the floor at a machine or workstation, such as an anti-fatigue mat."
+   ],
+   "counterparts": [
+    "person -> Employee (by rows)",
+    "machine -> Work Center (by name)",
+    "saw blade -> Equipment (by rows)",
+    "company -> Organization (by name)",
+    "part -> Material (by name)",
+    "gauge set -> Equipment (by rows)",
+    "vehicle -> Equipment (by rows)",
+    "bar stock -> Material (by name)"
+   ],
+   "nodes_with_a_row": 44,
+   "at_the_counterpart_of_their_rows_class": 22,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 20,
+   "at_another_class": 2,
+   "at_another_class_list": [
+    "\"bearing job\" is in bearing job; its row material:aet-brg-hsg is of Material",
+    "\"BSE\" is in company (counterpart of Organization); its row sales_order:51019 is of Sales Order"
+   ],
+   "replay": {
+    "nodes": 77,
+    "with_a_row": 44,
+    "right": 40,
+    "wrong_relationships": 2,
+    "by_class_evidence": 45,
+    "by_the_stored_score": 32,
+    "left_as_the_run_had_it": 0,
+    "wrong_list": [
+     "ux-w11 \"PO 4471\" (commitment): related production by class evidence (production 2, people 0, trade 0); true trade",
+     "ux-al04 \"Brightline's PO\" (commitment): related production by class evidence (production 4, people 0, trade 1); true trade"
+    ],
+    "missed_list": [
+     "ux-note 13 \"Exatron\" (company): related none by the stored score; true trade",
+     "ux-note 13 \"3260356\" (commitment): related none by the stored score; true production",
+     "ux-w11 \"PO 4471\" (commitment): related production by class evidence (production 2, people 0, trade 0); true trade",
+     "ux-al04 \"Brightline's PO\" (commitment): related production by class evidence (production 4, people 0, trade 1); true trade"
+    ]
+   },
+   "run": {
+    "with_a_row": 44,
+    "right": 40,
+    "wrong_relationships": 2
+   },
+   "hand_class_instances": {
+    "Organization": null,
+    "Customer": null,
+    "Vendor": null,
+    "Employee": null,
+    "Job": null,
+    "Job Operation": null,
+    "Sales Order": null,
+    "Purchase Order": null,
+    "Maintenance Issue": null,
+    "Time Punch": null,
+    "Equipment": null,
+    "Material": null,
+    "Work Center": null
+   },
+   "tree": [
+    "agent 0",
+    "    person 13   (counterpart of Employee, by rows)",
+    "    company 17   (counterpart of Organization, by name)",
+    "    department 1   (no counterpart)",
+    "commitment 11",
+    "    bearing job 1   (no counterpart)",
+    "event 9",
+    "    decision 1",
+    "    action 0",
+    "resource 2",
+    "    machine 8   (counterpart of Work Center, by name)",
+    "    saw blade 1   (counterpart of Equipment, by rows)",
+    "    part 3   (counterpart of Material, by name)",
+    "    appliance 2   (no counterpart)",
+    "    gauge set 2   (counterpart of Equipment, by rows)",
+    "    vehicle 1   (counterpart of Equipment, by rows)",
+    "    rack 2   (no counterpart)",
+    "    bar stock 1   (counterpart of Material, by name)",
+    "    coolant 1   (no counterpart)",
+    "    mat 1   (no counterpart)"
+   ]
+  },
+  "after": {
+   "classes": 22,
+   "instances": 77,
+   "classes_with_one_instance_or_none": 6,
+   "of_classes_that_are_not_fixed": 16,
+   "deepest": 3,
+   "hand_classes_with_a_counterpart": 8,
+   "hand_classes_with_none": [
+    "Customer",
+    "Vendor",
+    "Job Operation",
+    "Purchase Order",
+    "Time Punch"
+   ],
+   "hand_classes_with_two_or_more": [
+    "Equipment: saw blade (by rows), gauge set (by rows), vehicle (by rows), equipment (by name)"
+   ],
+   "classes_with_no_counterpart": [
+    "appliance under resource (2): Household-style appliances the shop keeps, such as a break room fridge.",
+    "rack under resource (2): Racks the shop stores stock and parts on, labeled by what they hold.",
+    "coolant under resource (1): Cutting coolant mixed into a machine's sump, dosed by percent concentration.",
+    "department under agent (1): A named functional unit of a company, such as payroll or human resources.",
+    "mat under resource (1): A mat laid on the floor at a machine or workstation, such as an anti-fatigue mat."
+   ],
+   "counterparts": [
+    "person -> Employee (by rows)",
+    "machine -> Work Center (by name)",
+    "saw blade -> Equipment (by rows)",
+    "company -> Organization (by name)",
+    "part -> Material (by name)",
+    "gauge set -> Equipment (by rows)",
+    "vehicle -> Equipment (by rows)",
+    "equipment -> Equipment (by name)",
+    "job -> Job (by name)",
+    "customer order -> Sales Order (by name)",
+    "maintenance -> Maintenance Issue (by name)"
+   ],
+   "nodes_with_a_row": 44,
+   "at_the_counterpart_of_their_rows_class": 31,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 11,
+   "at_another_class": 2,
+   "at_another_class_list": [
+    "\"bearing job\" is in job (counterpart of Job); its row material:aet-brg-hsg is of Material",
+    "\"BSE\" is in company (counterpart of Organization); its row sales_order:51019 is of Sales Order"
+   ],
+   "replay": {
+    "nodes": 77,
+    "with_a_row": 44,
+    "right": 41,
+    "wrong_relationships": 1,
+    "by_class_evidence": 38,
+    "by_the_stored_score": 30,
+    "left_as_the_run_had_it": 9,
+    "wrong_list": [
+     "ux-w11 \"PO 4471\" (customer order): related production as the run had it; true trade"
+    ],
+    "missed_list": [
+     "ux-note 13 \"Exatron\" (company): related none by the stored score; true trade",
+     "ux-note 13 \"3260356\" (job): related none by the stored score; true production",
+     "ux-w11 \"PO 4471\" (customer order): related production as the run had it; true trade"
+    ]
+   },
+   "run": {
+    "with_a_row": 44,
+    "right": 40,
+    "wrong_relationships": 2
+   },
+   "hand_class_instances": {
+    "Organization": null,
+    "Customer": null,
+    "Vendor": null,
+    "Employee": null,
+    "Job": null,
+    "Job Operation": null,
+    "Sales Order": null,
+    "Purchase Order": null,
+    "Maintenance Issue": null,
+    "Time Punch": null,
+    "Equipment": null,
+    "Material": null,
+    "Work Center": null
+   },
+   "tree": [
+    "agent 0",
+    "    person 13   (counterpart of Employee, by rows)",
+    "    company 17   (counterpart of Organization, by name)",
+    "    department 1   (no counterpart)",
+    "commitment 4",
+    "    job 6   (made by the review; counterpart of Job, by name)",
+    "    customer order 2   (made by the review; counterpart of Sales Order, by name)",
+    "event 7",
+    "    decision 1",
+    "    action 0",
+    "    maintenance 2   (made by the review; counterpart of Maintenance Issue, by name)",
+    "resource 2",
+    "    machine 8   (counterpart of Work Center, by name)",
+    "    part 4   (counterpart of Material, by name)",
+    "    appliance 2   (no counterpart)",
+    "    rack 2   (no counterpart)",
+    "    coolant 1   (no counterpart)",
+    "    mat 1   (no counterpart)",
+    "    equipment 0   (made by the review; counterpart of Equipment, by name)",
+    "        saw blade 1   (counterpart of Equipment, by rows)",
+    "        gauge set 2   (counterpart of Equipment, by rows)",
+    "        vehicle 1   (counterpart of Equipment, by rows)"
+   ]
+  }
+ },
+ {
+  "id": "roots-2, signals, repeat 2",
+  "graph": "roots-2",
+  "arm": "signals",
+  "rep": 2,
+  "half": false,
+  "answered": false,
+  "why": null,
+  "operations": {
+   "proposed": 0,
+   "applied": 0,
+   "refused_by_code": 0,
+   "by_kind": {
+    "split": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "merge into one of them": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "merge into the parent": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "merge under a new parent": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "move": {
+     "proposed": 0,
+     "applied": 0
+    }
+   },
+   "refusals": [],
+   "list": []
+  },
+  "instances_moved": 0,
+  "harm": {
+   "hand_classes_that_lost_their_instances": [],
+   "hand_classes_that_lost_their_counterpart": []
+  },
+  "calls": 2,
+  "asked_again": 1,
+  "tokens": {
+   "in": 5842,
+   "out": 32768
+  },
+  "cost": 0.010244,
+  "seconds": 147,
+  "before": {
+   "classes": 20,
+   "instances": 77,
+   "classes_with_one_instance_or_none": 7,
+   "of_classes_that_are_not_fixed": 14,
+   "deepest": 2,
+   "hand_classes_with_a_counterpart": 5,
+   "hand_classes_with_none": [
+    "Customer",
+    "Vendor",
+    "Job",
+    "Job Operation",
+    "Sales Order",
+    "Purchase Order",
+    "Maintenance Issue",
+    "Time Punch"
+   ],
+   "hand_classes_with_two_or_more": [
+    "Equipment: saw blade (by rows), gauge set (by rows), vehicle (by rows)",
+    "Material: part (by name), bar stock (by name)"
+   ],
+   "classes_with_no_counterpart": [
+    "bearing job under commitment (1): A job the shop runs on bearings.",
+    "appliance under resource (2): Household-style appliances the shop keeps, such as a break room fridge.",
+    "rack under resource (2): Racks the shop stores stock and parts on, labeled by what they hold.",
+    "coolant under resource (1): Cutting coolant mixed into a machine's sump, dosed by percent concentration.",
+    "department under agent (1): A named functional unit of a company, such as payroll or human resources.",
+    "mat under resource (1): A mat laid on the floor at a machine or workstation, such as an anti-fatigue mat."
+   ],
+   "counterparts": [
+    "person -> Employee (by rows)",
+    "machine -> Work Center (by name)",
+    "saw blade -> Equipment (by rows)",
+    "company -> Organization (by name)",
+    "part -> Material (by name)",
+    "gauge set -> Equipment (by rows)",
+    "vehicle -> Equipment (by rows)",
+    "bar stock -> Material (by name)"
+   ],
+   "nodes_with_a_row": 44,
+   "at_the_counterpart_of_their_rows_class": 22,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 20,
+   "at_another_class": 2,
+   "at_another_class_list": [
+    "\"bearing job\" is in bearing job; its row material:aet-brg-hsg is of Material",
+    "\"BSE\" is in company (counterpart of Organization); its row sales_order:51019 is of Sales Order"
+   ],
+   "replay": {
+    "nodes": 77,
+    "with_a_row": 44,
+    "right": 40,
+    "wrong_relationships": 2,
+    "by_class_evidence": 45,
+    "by_the_stored_score": 32,
+    "left_as_the_run_had_it": 0,
+    "wrong_list": [
+     "ux-w11 \"PO 4471\" (commitment): related production by class evidence (production 2, people 0, trade 0); true trade",
+     "ux-al04 \"Brightline's PO\" (commitment): related production by class evidence (production 4, people 0, trade 1); true trade"
+    ],
+    "missed_list": [
+     "ux-note 13 \"Exatron\" (company): related none by the stored score; true trade",
+     "ux-note 13 \"3260356\" (commitment): related none by the stored score; true production",
+     "ux-w11 \"PO 4471\" (commitment): related production by class evidence (production 2, people 0, trade 0); true trade",
+     "ux-al04 \"Brightline's PO\" (commitment): related production by class evidence (production 4, people 0, trade 1); true trade"
+    ]
+   },
+   "run": {
+    "with_a_row": 44,
+    "right": 40,
+    "wrong_relationships": 2
+   },
+   "hand_class_instances": {
+    "Organization": null,
+    "Customer": null,
+    "Vendor": null,
+    "Employee": null,
+    "Job": null,
+    "Job Operation": null,
+    "Sales Order": null,
+    "Purchase Order": null,
+    "Maintenance Issue": null,
+    "Time Punch": null,
+    "Equipment": null,
+    "Material": null,
+    "Work Center": null
+   },
+   "tree": [
+    "agent 0",
+    "    person 13   (counterpart of Employee, by rows)",
+    "    company 17   (counterpart of Organization, by name)",
+    "    department 1   (no counterpart)",
+    "commitment 11",
+    "    bearing job 1   (no counterpart)",
+    "event 9",
+    "    decision 1",
+    "    action 0",
+    "resource 2",
+    "    machine 8   (counterpart of Work Center, by name)",
+    "    saw blade 1   (counterpart of Equipment, by rows)",
+    "    part 3   (counterpart of Material, by name)",
+    "    appliance 2   (no counterpart)",
+    "    gauge set 2   (counterpart of Equipment, by rows)",
+    "    vehicle 1   (counterpart of Equipment, by rows)",
+    "    rack 2   (no counterpart)",
+    "    bar stock 1   (counterpart of Material, by name)",
+    "    coolant 1   (no counterpart)",
+    "    mat 1   (no counterpart)"
+   ]
+  },
+  "after": {
+   "classes": 20,
+   "instances": 77,
+   "classes_with_one_instance_or_none": 7,
+   "of_classes_that_are_not_fixed": 14,
+   "deepest": 2,
+   "hand_classes_with_a_counterpart": 5,
+   "hand_classes_with_none": [
+    "Customer",
+    "Vendor",
+    "Job",
+    "Job Operation",
+    "Sales Order",
+    "Purchase Order",
+    "Maintenance Issue",
+    "Time Punch"
+   ],
+   "hand_classes_with_two_or_more": [
+    "Equipment: saw blade (by rows), gauge set (by rows), vehicle (by rows)",
+    "Material: part (by name), bar stock (by name)"
+   ],
+   "classes_with_no_counterpart": [
+    "bearing job under commitment (1): A job the shop runs on bearings.",
+    "appliance under resource (2): Household-style appliances the shop keeps, such as a break room fridge.",
+    "rack under resource (2): Racks the shop stores stock and parts on, labeled by what they hold.",
+    "coolant under resource (1): Cutting coolant mixed into a machine's sump, dosed by percent concentration.",
+    "department under agent (1): A named functional unit of a company, such as payroll or human resources.",
+    "mat under resource (1): A mat laid on the floor at a machine or workstation, such as an anti-fatigue mat."
+   ],
+   "counterparts": [
+    "person -> Employee (by rows)",
+    "machine -> Work Center (by name)",
+    "saw blade -> Equipment (by rows)",
+    "company -> Organization (by name)",
+    "part -> Material (by name)",
+    "gauge set -> Equipment (by rows)",
+    "vehicle -> Equipment (by rows)",
+    "bar stock -> Material (by name)"
+   ],
+   "nodes_with_a_row": 44,
+   "at_the_counterpart_of_their_rows_class": 22,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 20,
+   "at_another_class": 2,
+   "at_another_class_list": [
+    "\"bearing job\" is in bearing job; its row material:aet-brg-hsg is of Material",
+    "\"BSE\" is in company (counterpart of Organization); its row sales_order:51019 is of Sales Order"
+   ],
+   "replay": {
+    "nodes": 77,
+    "with_a_row": 44,
+    "right": 40,
+    "wrong_relationships": 2,
+    "by_class_evidence": 45,
+    "by_the_stored_score": 32,
+    "left_as_the_run_had_it": 0,
+    "wrong_list": [
+     "ux-w11 \"PO 4471\" (commitment): related production by class evidence (production 2, people 0, trade 0); true trade",
+     "ux-al04 \"Brightline's PO\" (commitment): related production by class evidence (production 4, people 0, trade 1); true trade"
+    ],
+    "missed_list": [
+     "ux-note 13 \"Exatron\" (company): related none by the stored score; true trade",
+     "ux-note 13 \"3260356\" (commitment): related none by the stored score; true production",
+     "ux-w11 \"PO 4471\" (commitment): related production by class evidence (production 2, people 0, trade 0); true trade",
+     "ux-al04 \"Brightline's PO\" (commitment): related production by class evidence (production 4, people 0, trade 1); true trade"
+    ]
+   },
+   "run": {
+    "with_a_row": 44,
+    "right": 40,
+    "wrong_relationships": 2
+   },
+   "hand_class_instances": {
+    "Organization": null,
+    "Customer": null,
+    "Vendor": null,
+    "Employee": null,
+    "Job": null,
+    "Job Operation": null,
+    "Sales Order": null,
+    "Purchase Order": null,
+    "Maintenance Issue": null,
+    "Time Punch": null,
+    "Equipment": null,
+    "Material": null,
+    "Work Center": null
+   },
+   "tree": [
+    "agent 0",
+    "    person 13   (counterpart of Employee, by rows)",
+    "    company 17   (counterpart of Organization, by name)",
+    "    department 1   (no counterpart)",
+    "commitment 11",
+    "    bearing job 1   (no counterpart)",
+    "event 9",
+    "    decision 1",
+    "    action 0",
+    "resource 2",
+    "    machine 8   (counterpart of Work Center, by name)",
+    "    saw blade 1   (counterpart of Equipment, by rows)",
+    "    part 3   (counterpart of Material, by name)",
+    "    appliance 2   (no counterpart)",
+    "    gauge set 2   (counterpart of Equipment, by rows)",
+    "    vehicle 1   (counterpart of Equipment, by rows)",
+    "    rack 2   (no counterpart)",
+    "    bar stock 1   (counterpart of Material, by name)",
+    "    coolant 1   (no counterpart)",
+    "    mat 1   (no counterpart)"
+   ]
+  }
+ },
+ {
+  "id": "roots-2, plain, repeat 1",
+  "graph": "roots-2",
+  "arm": "plain",
+  "rep": 1,
+  "half": false,
+  "answered": true,
+  "why": "The class 'bearing job' is really just one particular job, so it merges into commitment alongside the other orders. 'The holiday schedule' is a plan, not something that happened at a time, so it belongs under resource. Assembly fixtures are production equipment, so they belong under machine rather than loose at the resource root.",
+  "operations": {
+   "proposed": 3,
+   "applied": 3,
+   "refused_by_code": 0,
+   "by_kind": {
+    "split": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "merge into one of them": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "merge into the parent": {
+     "proposed": 1,
+     "applied": 1
+    },
+    "merge under a new parent": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "move": {
+     "proposed": 2,
+     "applied": 2
+    }
+   },
+   "refusals": [],
+   "list": [
+    "applied: {\"op\":\"merge\",\"classes\":[\"bearing job\"],\"into\":\"commitment\"}",
+    "applied: {\"op\":\"move\",\"instances\":[\"i73\"],\"to\":\"resource\"}",
+    "applied: {\"op\":\"move\",\"instances\":[\"i26\"],\"to\":\"machine\"}"
+   ]
+  },
+  "instances_moved": 3,
+  "harm": {
+   "hand_classes_that_lost_their_instances": [],
+   "hand_classes_that_lost_their_counterpart": []
+  },
+  "calls": 2,
+  "asked_again": 1,
+  "tokens": {
+   "in": 4390,
+   "out": 32360
+  },
+  "cost": 0.008069,
+  "seconds": 202,
+  "before": {
+   "classes": 20,
+   "instances": 77,
+   "classes_with_one_instance_or_none": 7,
+   "of_classes_that_are_not_fixed": 14,
+   "deepest": 2,
+   "hand_classes_with_a_counterpart": 5,
+   "hand_classes_with_none": [
+    "Customer",
+    "Vendor",
+    "Job",
+    "Job Operation",
+    "Sales Order",
+    "Purchase Order",
+    "Maintenance Issue",
+    "Time Punch"
+   ],
+   "hand_classes_with_two_or_more": [
+    "Equipment: saw blade (by rows), gauge set (by rows), vehicle (by rows)",
+    "Material: part (by name), bar stock (by name)"
+   ],
+   "classes_with_no_counterpart": [
+    "bearing job under commitment (1): A job the shop runs on bearings.",
+    "appliance under resource (2): Household-style appliances the shop keeps, such as a break room fridge.",
+    "rack under resource (2): Racks the shop stores stock and parts on, labeled by what they hold.",
+    "coolant under resource (1): Cutting coolant mixed into a machine's sump, dosed by percent concentration.",
+    "department under agent (1): A named functional unit of a company, such as payroll or human resources.",
+    "mat under resource (1): A mat laid on the floor at a machine or workstation, such as an anti-fatigue mat."
+   ],
+   "counterparts": [
+    "person -> Employee (by rows)",
+    "machine -> Work Center (by name)",
+    "saw blade -> Equipment (by rows)",
+    "company -> Organization (by name)",
+    "part -> Material (by name)",
+    "gauge set -> Equipment (by rows)",
+    "vehicle -> Equipment (by rows)",
+    "bar stock -> Material (by name)"
+   ],
+   "nodes_with_a_row": 44,
+   "at_the_counterpart_of_their_rows_class": 22,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 20,
+   "at_another_class": 2,
+   "at_another_class_list": [
+    "\"bearing job\" is in bearing job; its row material:aet-brg-hsg is of Material",
+    "\"BSE\" is in company (counterpart of Organization); its row sales_order:51019 is of Sales Order"
+   ],
+   "replay": {
+    "nodes": 77,
+    "with_a_row": 44,
+    "right": 40,
+    "wrong_relationships": 2,
+    "by_class_evidence": 45,
+    "by_the_stored_score": 32,
+    "left_as_the_run_had_it": 0,
+    "wrong_list": [
+     "ux-w11 \"PO 4471\" (commitment): related production by class evidence (production 2, people 0, trade 0); true trade",
+     "ux-al04 \"Brightline's PO\" (commitment): related production by class evidence (production 4, people 0, trade 1); true trade"
+    ],
+    "missed_list": [
+     "ux-note 13 \"Exatron\" (company): related none by the stored score; true trade",
+     "ux-note 13 \"3260356\" (commitment): related none by the stored score; true production",
+     "ux-w11 \"PO 4471\" (commitment): related production by class evidence (production 2, people 0, trade 0); true trade",
+     "ux-al04 \"Brightline's PO\" (commitment): related production by class evidence (production 4, people 0, trade 1); true trade"
+    ]
+   },
+   "run": {
+    "with_a_row": 44,
+    "right": 40,
+    "wrong_relationships": 2
+   },
+   "hand_class_instances": {
+    "Organization": null,
+    "Customer": null,
+    "Vendor": null,
+    "Employee": null,
+    "Job": null,
+    "Job Operation": null,
+    "Sales Order": null,
+    "Purchase Order": null,
+    "Maintenance Issue": null,
+    "Time Punch": null,
+    "Equipment": null,
+    "Material": null,
+    "Work Center": null
+   },
+   "tree": [
+    "agent 0",
+    "    person 13   (counterpart of Employee, by rows)",
+    "    company 17   (counterpart of Organization, by name)",
+    "    department 1   (no counterpart)",
+    "commitment 11",
+    "    bearing job 1   (no counterpart)",
+    "event 9",
+    "    decision 1",
+    "    action 0",
+    "resource 2",
+    "    machine 8   (counterpart of Work Center, by name)",
+    "    saw blade 1   (counterpart of Equipment, by rows)",
+    "    part 3   (counterpart of Material, by name)",
+    "    appliance 2   (no counterpart)",
+    "    gauge set 2   (counterpart of Equipment, by rows)",
+    "    vehicle 1   (counterpart of Equipment, by rows)",
+    "    rack 2   (no counterpart)",
+    "    bar stock 1   (counterpart of Material, by name)",
+    "    coolant 1   (no counterpart)",
+    "    mat 1   (no counterpart)"
+   ]
+  },
+  "after": {
+   "classes": 19,
+   "instances": 77,
+   "classes_with_one_instance_or_none": 6,
+   "of_classes_that_are_not_fixed": 13,
+   "deepest": 2,
+   "hand_classes_with_a_counterpart": 5,
+   "hand_classes_with_none": [
+    "Customer",
+    "Vendor",
+    "Job",
+    "Job Operation",
+    "Sales Order",
+    "Purchase Order",
+    "Maintenance Issue",
+    "Time Punch"
+   ],
+   "hand_classes_with_two_or_more": [
+    "Equipment: saw blade (by rows), gauge set (by rows), vehicle (by rows)",
+    "Material: part (by name), bar stock (by name)"
+   ],
+   "classes_with_no_counterpart": [
+    "appliance under resource (2): Household-style appliances the shop keeps, such as a break room fridge.",
+    "rack under resource (2): Racks the shop stores stock and parts on, labeled by what they hold.",
+    "coolant under resource (1): Cutting coolant mixed into a machine's sump, dosed by percent concentration.",
+    "department under agent (1): A named functional unit of a company, such as payroll or human resources.",
+    "mat under resource (1): A mat laid on the floor at a machine or workstation, such as an anti-fatigue mat."
+   ],
+   "counterparts": [
+    "person -> Employee (by rows)",
+    "machine -> Work Center (by name)",
+    "saw blade -> Equipment (by rows)",
+    "company -> Organization (by name)",
+    "part -> Material (by name)",
+    "gauge set -> Equipment (by rows)",
+    "vehicle -> Equipment (by rows)",
+    "bar stock -> Material (by name)"
+   ],
+   "nodes_with_a_row": 44,
+   "at_the_counterpart_of_their_rows_class": 22,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 20,
+   "at_another_class": 2,
+   "at_another_class_list": [
+    "\"bearing job\" is in commitment; its row material:aet-brg-hsg is of Material",
+    "\"BSE\" is in company (counterpart of Organization); its row sales_order:51019 is of Sales Order"
+   ],
+   "replay": {
+    "nodes": 77,
+    "with_a_row": 44,
+    "right": 40,
+    "wrong_relationships": 2,
+    "by_class_evidence": 46,
+    "by_the_stored_score": 30,
+    "left_as_the_run_had_it": 1,
+    "wrong_list": [
+     "ux-w11 \"PO 4471\" (commitment): related production by class evidence (production 2, people 0, trade 0); true trade",
+     "ux-al04 \"Brightline's PO\" (commitment): related production by class evidence (production 4, people 0, trade 1); true trade"
+    ],
+    "missed_list": [
+     "ux-note 13 \"Exatron\" (company): related none by the stored score; true trade",
+     "ux-note 13 \"3260356\" (commitment): related none by the stored score; true production",
+     "ux-w11 \"PO 4471\" (commitment): related production by class evidence (production 2, people 0, trade 0); true trade",
+     "ux-al04 \"Brightline's PO\" (commitment): related production by class evidence (production 4, people 0, trade 1); true trade"
+    ]
+   },
+   "run": {
+    "with_a_row": 44,
+    "right": 40,
+    "wrong_relationships": 2
+   },
+   "hand_class_instances": {
+    "Organization": null,
+    "Customer": null,
+    "Vendor": null,
+    "Employee": null,
+    "Job": null,
+    "Job Operation": null,
+    "Sales Order": null,
+    "Purchase Order": null,
+    "Maintenance Issue": null,
+    "Time Punch": null,
+    "Equipment": null,
+    "Material": null,
+    "Work Center": null
+   },
+   "tree": [
+    "agent 0",
+    "    person 13   (counterpart of Employee, by rows)",
+    "    company 17   (counterpart of Organization, by name)",
+    "    department 1   (no counterpart)",
+    "commitment 12",
+    "event 8",
+    "    decision 1",
+    "    action 0",
+    "resource 2",
+    "    machine 9   (counterpart of Work Center, by name)",
+    "    saw blade 1   (counterpart of Equipment, by rows)",
+    "    part 3   (counterpart of Material, by name)",
+    "    appliance 2   (no counterpart)",
+    "    gauge set 2   (counterpart of Equipment, by rows)",
+    "    vehicle 1   (counterpart of Equipment, by rows)",
+    "    rack 2   (no counterpart)",
+    "    bar stock 1   (counterpart of Material, by name)",
+    "    coolant 1   (no counterpart)",
+    "    mat 1   (no counterpart)"
+   ]
+  }
+ },
+ {
+  "id": "roots-2, plain, repeat 2",
+  "graph": "roots-2",
+  "arm": "plain",
+  "rep": 2,
+  "half": false,
+  "answered": true,
+  "why": "The inspection step is a routing step, not a machine, so it gets its own class beside the machines. Commitment was too coarse: the numbered jobs and POs are plainly orders, so they get their own class. The one-member 'bearing job' class was a sliver, and its instance is simply one more order.",
+  "operations": {
+   "proposed": 3,
+   "applied": 2,
+   "refused_by_code": 1,
+   "by_kind": {
+    "split": {
+     "proposed": 2,
+     "applied": 1
+    },
+    "merge into one of them": {
+     "proposed": 1,
+     "applied": 1
+    },
+    "merge into the parent": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "merge under a new parent": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "move": {
+     "proposed": 0,
+     "applied": 0
+    }
+   },
+   "refusals": [
+    "split: i14 is not an instance of resource"
+   ],
+   "list": [
+    "REFUSED (i14 is not an instance of resource): {\"op\":\"split\",\"class\":\"resource\",\"into\":[{\"name\":\"process step\",\"description\":\"A defined step in the shop's routing that work flows through, such as an inspection step.\",\"instances\":[\"i14\"]}]}",
+    "applied: {\"op\":\"split\",\"class\":\"commitment\",\"into\":[{\"name\":\"order\",\"description\":\"A customer purchase order or numbered shop job the shop is obliged to run.\",\"instances\":[\"i13\",\"i28\",\"i33\",\"i35\",\"i54\",\"i60\",\"i61\"]}]}",
+    "applied: {\"op\":\"merge\",\"classes\":[\"bearing job\",\"order\"],\"into\":\"order\"}"
+   ]
+  },
+  "instances_moved": 8,
+  "harm": {
+   "hand_classes_that_lost_their_instances": [],
+   "hand_classes_that_lost_their_counterpart": []
+  },
+  "calls": 1,
+  "asked_again": 0,
+  "tokens": {
+   "in": 2178,
+   "out": 14564
+  },
+  "cost": 0.002771,
+  "seconds": 75,
+  "before": {
+   "classes": 20,
+   "instances": 77,
+   "classes_with_one_instance_or_none": 7,
+   "of_classes_that_are_not_fixed": 14,
+   "deepest": 2,
+   "hand_classes_with_a_counterpart": 5,
+   "hand_classes_with_none": [
+    "Customer",
+    "Vendor",
+    "Job",
+    "Job Operation",
+    "Sales Order",
+    "Purchase Order",
+    "Maintenance Issue",
+    "Time Punch"
+   ],
+   "hand_classes_with_two_or_more": [
+    "Equipment: saw blade (by rows), gauge set (by rows), vehicle (by rows)",
+    "Material: part (by name), bar stock (by name)"
+   ],
+   "classes_with_no_counterpart": [
+    "bearing job under commitment (1): A job the shop runs on bearings.",
+    "appliance under resource (2): Household-style appliances the shop keeps, such as a break room fridge.",
+    "rack under resource (2): Racks the shop stores stock and parts on, labeled by what they hold.",
+    "coolant under resource (1): Cutting coolant mixed into a machine's sump, dosed by percent concentration.",
+    "department under agent (1): A named functional unit of a company, such as payroll or human resources.",
+    "mat under resource (1): A mat laid on the floor at a machine or workstation, such as an anti-fatigue mat."
+   ],
+   "counterparts": [
+    "person -> Employee (by rows)",
+    "machine -> Work Center (by name)",
+    "saw blade -> Equipment (by rows)",
+    "company -> Organization (by name)",
+    "part -> Material (by name)",
+    "gauge set -> Equipment (by rows)",
+    "vehicle -> Equipment (by rows)",
+    "bar stock -> Material (by name)"
+   ],
+   "nodes_with_a_row": 44,
+   "at_the_counterpart_of_their_rows_class": 22,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 20,
+   "at_another_class": 2,
+   "at_another_class_list": [
+    "\"bearing job\" is in bearing job; its row material:aet-brg-hsg is of Material",
+    "\"BSE\" is in company (counterpart of Organization); its row sales_order:51019 is of Sales Order"
+   ],
+   "replay": {
+    "nodes": 77,
+    "with_a_row": 44,
+    "right": 40,
+    "wrong_relationships": 2,
+    "by_class_evidence": 45,
+    "by_the_stored_score": 32,
+    "left_as_the_run_had_it": 0,
+    "wrong_list": [
+     "ux-w11 \"PO 4471\" (commitment): related production by class evidence (production 2, people 0, trade 0); true trade",
+     "ux-al04 \"Brightline's PO\" (commitment): related production by class evidence (production 4, people 0, trade 1); true trade"
+    ],
+    "missed_list": [
+     "ux-note 13 \"Exatron\" (company): related none by the stored score; true trade",
+     "ux-note 13 \"3260356\" (commitment): related none by the stored score; true production",
+     "ux-w11 \"PO 4471\" (commitment): related production by class evidence (production 2, people 0, trade 0); true trade",
+     "ux-al04 \"Brightline's PO\" (commitment): related production by class evidence (production 4, people 0, trade 1); true trade"
+    ]
+   },
+   "run": {
+    "with_a_row": 44,
+    "right": 40,
+    "wrong_relationships": 2
+   },
+   "hand_class_instances": {
+    "Organization": null,
+    "Customer": null,
+    "Vendor": null,
+    "Employee": null,
+    "Job": null,
+    "Job Operation": null,
+    "Sales Order": null,
+    "Purchase Order": null,
+    "Maintenance Issue": null,
+    "Time Punch": null,
+    "Equipment": null,
+    "Material": null,
+    "Work Center": null
+   },
+   "tree": [
+    "agent 0",
+    "    person 13   (counterpart of Employee, by rows)",
+    "    company 17   (counterpart of Organization, by name)",
+    "    department 1   (no counterpart)",
+    "commitment 11",
+    "    bearing job 1   (no counterpart)",
+    "event 9",
+    "    decision 1",
+    "    action 0",
+    "resource 2",
+    "    machine 8   (counterpart of Work Center, by name)",
+    "    saw blade 1   (counterpart of Equipment, by rows)",
+    "    part 3   (counterpart of Material, by name)",
+    "    appliance 2   (no counterpart)",
+    "    gauge set 2   (counterpart of Equipment, by rows)",
+    "    vehicle 1   (counterpart of Equipment, by rows)",
+    "    rack 2   (no counterpart)",
+    "    bar stock 1   (counterpart of Material, by name)",
+    "    coolant 1   (no counterpart)",
+    "    mat 1   (no counterpart)"
+   ]
+  },
+  "after": {
+   "classes": 20,
+   "instances": 77,
+   "classes_with_one_instance_or_none": 6,
+   "of_classes_that_are_not_fixed": 14,
+   "deepest": 2,
+   "hand_classes_with_a_counterpart": 6,
+   "hand_classes_with_none": [
+    "Customer",
+    "Vendor",
+    "Job Operation",
+    "Sales Order",
+    "Purchase Order",
+    "Maintenance Issue",
+    "Time Punch"
+   ],
+   "hand_classes_with_two_or_more": [
+    "Equipment: saw blade (by rows), gauge set (by rows), vehicle (by rows)",
+    "Material: part (by name), bar stock (by name)"
+   ],
+   "classes_with_no_counterpart": [
+    "appliance under resource (2): Household-style appliances the shop keeps, such as a break room fridge.",
+    "rack under resource (2): Racks the shop stores stock and parts on, labeled by what they hold.",
+    "coolant under resource (1): Cutting coolant mixed into a machine's sump, dosed by percent concentration.",
+    "department under agent (1): A named functional unit of a company, such as payroll or human resources.",
+    "mat under resource (1): A mat laid on the floor at a machine or workstation, such as an anti-fatigue mat."
+   ],
+   "counterparts": [
+    "person -> Employee (by rows)",
+    "machine -> Work Center (by name)",
+    "saw blade -> Equipment (by rows)",
+    "company -> Organization (by name)",
+    "part -> Material (by name)",
+    "gauge set -> Equipment (by rows)",
+    "vehicle -> Equipment (by rows)",
+    "bar stock -> Material (by name)",
+    "order -> Job (by rows)"
+   ],
+   "nodes_with_a_row": 44,
+   "at_the_counterpart_of_their_rows_class": 27,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 13,
+   "at_another_class": 4,
+   "at_another_class_list": [
+    "\"bearing job\" is in order (counterpart of Job); its row material:aet-brg-hsg is of Material",
+    "\"BSE\" is in company (counterpart of Organization); its row sales_order:51019 is of Sales Order",
+    "\"PO 4471\" is in order (counterpart of Job); its row sales_order:51007 is of Sales Order",
+    "\"Brightline's PO\" is in order (counterpart of Job); its row sales_order:51036 is of Sales Order"
+   ],
+   "replay": {
+    "nodes": 77,
+    "with_a_row": 44,
+    "right": 40,
+    "wrong_relationships": 2,
+    "by_class_evidence": 42,
+    "by_the_stored_score": 31,
+    "left_as_the_run_had_it": 4,
+    "wrong_list": [
+     "ux-w11 \"PO 4471\" (order): related production by class evidence (production 2, people 0, trade 0); true trade",
+     "ux-al04 \"Brightline's PO\" (order): related production by class evidence (production 4, people 0, trade 1); true trade"
+    ],
+    "missed_list": [
+     "ux-note 13 \"Exatron\" (company): related none by the stored score; true trade",
+     "ux-note 13 \"3260356\" (order): related none by the stored score; true production",
+     "ux-w11 \"PO 4471\" (order): related production by class evidence (production 2, people 0, trade 0); true trade",
+     "ux-al04 \"Brightline's PO\" (order): related production by class evidence (production 4, people 0, trade 1); true trade"
+    ]
+   },
+   "run": {
+    "with_a_row": 44,
+    "right": 40,
+    "wrong_relationships": 2
+   },
+   "hand_class_instances": {
+    "Organization": null,
+    "Customer": null,
+    "Vendor": null,
+    "Employee": null,
+    "Job": null,
+    "Job Operation": null,
+    "Sales Order": null,
+    "Purchase Order": null,
+    "Maintenance Issue": null,
+    "Time Punch": null,
+    "Equipment": null,
+    "Material": null,
+    "Work Center": null
+   },
+   "tree": [
+    "agent 0",
+    "    person 13   (counterpart of Employee, by rows)",
+    "    company 17   (counterpart of Organization, by name)",
+    "    department 1   (no counterpart)",
+    "commitment 4",
+    "    order 8   (made by the review; counterpart of Job, by rows)",
+    "event 9",
+    "    decision 1",
+    "    action 0",
+    "resource 2",
+    "    machine 8   (counterpart of Work Center, by name)",
+    "    saw blade 1   (counterpart of Equipment, by rows)",
+    "    part 3   (counterpart of Material, by name)",
+    "    appliance 2   (no counterpart)",
+    "    gauge set 2   (counterpart of Equipment, by rows)",
+    "    vehicle 1   (counterpart of Equipment, by rows)",
+    "    rack 2   (no counterpart)",
+    "    bar stock 1   (counterpart of Material, by name)",
+    "    coolant 1   (no counterpart)",
+    "    mat 1   (no counterpart)"
+   ]
+  }
+ },
+ {
+  "id": "roots-2, rule, repeat 1",
+  "graph": "roots-2",
+  "arm": "rule",
+  "rep": 1,
+  "half": false,
+  "answered": true,
+  "why": "the fixed rule",
+  "operations": {
+   "proposed": 8,
+   "applied": 8,
+   "refused_by_code": 0,
+   "by_kind": {
+    "split": {
+     "proposed": 2,
+     "applied": 2
+    },
+    "merge into one of them": {
+     "proposed": 2,
+     "applied": 2
+    },
+    "merge into the parent": {
+     "proposed": 4,
+     "applied": 4
+    },
+    "merge under a new parent": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "move": {
+     "proposed": 0,
+     "applied": 0
+    }
+   },
+   "refusals": [],
+   "list": [
+    "applied: {\"op\":\"merge\",\"classes\":[\"saw blade\",\"gauge set\",\"vehicle\"],\"into\":\"gauge set\"}",
+    "applied: {\"op\":\"merge\",\"classes\":[\"part\",\"bar stock\"],\"into\":\"part\"}",
+    "applied: {\"op\":\"merge\",\"classes\":[\"bearing job\"],\"into\":\"commitment\"}",
+    "applied: {\"op\":\"merge\",\"classes\":[\"coolant\"],\"into\":\"resource\"}",
+    "applied: {\"op\":\"merge\",\"classes\":[\"department\"],\"into\":\"agent\"}",
+    "applied: {\"op\":\"merge\",\"classes\":[\"mat\"],\"into\":\"resource\"}",
+    "applied: {\"op\":\"split\",\"class\":\"commitment\",\"into\":[{\"name\":\"Job\",\"description\":\"Rows of the table dbo_Job.\",\"instances\":[\"i13\",\"i28\",\"i35\",\"i54\",\"i61\"]},{\"name\":\"Sales Order\",\"description\":\"Rows of the table dbo_Sales_Order.\",\"instances\":[\"i33\",\"i60\"]}]}",
+    "applied: {\"op\":\"split\",\"class\":\"company\",\"into\":[{\"name\":\"Customer\",\"description\":\"Rows of the table dbo_Customer.\",\"instances\":[\"i12\",\"i20\",\"i29\",\"i32\",\"i49\"]},{\"name\":\"Vendor\",\"description\":\"Rows of the table dbo_Vendor.\",\"instances\":[\"i30\",\"i34\"]}]}"
+   ]
+  },
+  "instances_moved": 21,
+  "harm": {
+   "hand_classes_that_lost_their_instances": [],
+   "hand_classes_that_lost_their_counterpart": []
+  },
+  "calls": 0,
+  "asked_again": 0,
+  "tokens": {
+   "in": 0,
+   "out": 0
+  },
+  "cost": 0,
+  "seconds": 0,
+  "before": {
+   "classes": 20,
+   "instances": 77,
+   "classes_with_one_instance_or_none": 7,
+   "of_classes_that_are_not_fixed": 14,
+   "deepest": 2,
+   "hand_classes_with_a_counterpart": 5,
+   "hand_classes_with_none": [
+    "Customer",
+    "Vendor",
+    "Job",
+    "Job Operation",
+    "Sales Order",
+    "Purchase Order",
+    "Maintenance Issue",
+    "Time Punch"
+   ],
+   "hand_classes_with_two_or_more": [
+    "Equipment: saw blade (by rows), gauge set (by rows), vehicle (by rows)",
+    "Material: part (by name), bar stock (by name)"
+   ],
+   "classes_with_no_counterpart": [
+    "bearing job under commitment (1): A job the shop runs on bearings.",
+    "appliance under resource (2): Household-style appliances the shop keeps, such as a break room fridge.",
+    "rack under resource (2): Racks the shop stores stock and parts on, labeled by what they hold.",
+    "coolant under resource (1): Cutting coolant mixed into a machine's sump, dosed by percent concentration.",
+    "department under agent (1): A named functional unit of a company, such as payroll or human resources.",
+    "mat under resource (1): A mat laid on the floor at a machine or workstation, such as an anti-fatigue mat."
+   ],
+   "counterparts": [
+    "person -> Employee (by rows)",
+    "machine -> Work Center (by name)",
+    "saw blade -> Equipment (by rows)",
+    "company -> Organization (by name)",
+    "part -> Material (by name)",
+    "gauge set -> Equipment (by rows)",
+    "vehicle -> Equipment (by rows)",
+    "bar stock -> Material (by name)"
+   ],
+   "nodes_with_a_row": 44,
+   "at_the_counterpart_of_their_rows_class": 22,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 20,
+   "at_another_class": 2,
+   "at_another_class_list": [
+    "\"bearing job\" is in bearing job; its row material:aet-brg-hsg is of Material",
+    "\"BSE\" is in company (counterpart of Organization); its row sales_order:51019 is of Sales Order"
+   ],
+   "replay": {
+    "nodes": 77,
+    "with_a_row": 44,
+    "right": 40,
+    "wrong_relationships": 2,
+    "by_class_evidence": 45,
+    "by_the_stored_score": 32,
+    "left_as_the_run_had_it": 0,
+    "wrong_list": [
+     "ux-w11 \"PO 4471\" (commitment): related production by class evidence (production 2, people 0, trade 0); true trade",
+     "ux-al04 \"Brightline's PO\" (commitment): related production by class evidence (production 4, people 0, trade 1); true trade"
+    ],
+    "missed_list": [
+     "ux-note 13 \"Exatron\" (company): related none by the stored score; true trade",
+     "ux-note 13 \"3260356\" (commitment): related none by the stored score; true production",
+     "ux-w11 \"PO 4471\" (commitment): related production by class evidence (production 2, people 0, trade 0); true trade",
+     "ux-al04 \"Brightline's PO\" (commitment): related production by class evidence (production 4, people 0, trade 1); true trade"
+    ]
+   },
+   "run": {
+    "with_a_row": 44,
+    "right": 40,
+    "wrong_relationships": 2
+   },
+   "hand_class_instances": {
+    "Organization": null,
+    "Customer": null,
+    "Vendor": null,
+    "Employee": null,
+    "Job": null,
+    "Job Operation": null,
+    "Sales Order": null,
+    "Purchase Order": null,
+    "Maintenance Issue": null,
+    "Time Punch": null,
+    "Equipment": null,
+    "Material": null,
+    "Work Center": null
+   },
+   "tree": [
+    "agent 0",
+    "    person 13   (counterpart of Employee, by rows)",
+    "    company 17   (counterpart of Organization, by name)",
+    "    department 1   (no counterpart)",
+    "commitment 11",
+    "    bearing job 1   (no counterpart)",
+    "event 9",
+    "    decision 1",
+    "    action 0",
+    "resource 2",
+    "    machine 8   (counterpart of Work Center, by name)",
+    "    saw blade 1   (counterpart of Equipment, by rows)",
+    "    part 3   (counterpart of Material, by name)",
+    "    appliance 2   (no counterpart)",
+    "    gauge set 2   (counterpart of Equipment, by rows)",
+    "    vehicle 1   (counterpart of Equipment, by rows)",
+    "    rack 2   (no counterpart)",
+    "    bar stock 1   (counterpart of Material, by name)",
+    "    coolant 1   (no counterpart)",
+    "    mat 1   (no counterpart)"
+   ]
+  },
+  "after": {
+   "classes": 17,
+   "instances": 77,
+   "classes_with_one_instance_or_none": 0,
+   "of_classes_that_are_not_fixed": 11,
+   "deepest": 3,
+   "hand_classes_with_a_counterpart": 9,
+   "hand_classes_with_none": [
+    "Job Operation",
+    "Purchase Order",
+    "Maintenance Issue",
+    "Time Punch"
+   ],
+   "hand_classes_with_two_or_more": [],
+   "classes_with_no_counterpart": [
+    "appliance under resource (2): Household-style appliances the shop keeps, such as a break room fridge.",
+    "rack under resource (2): Racks the shop stores stock and parts on, labeled by what they hold."
+   ],
+   "counterparts": [
+    "person -> Employee (by rows)",
+    "machine -> Work Center (by name)",
+    "company -> Organization (by name)",
+    "part -> Material (by name)",
+    "gauge set -> Equipment (by rows)",
+    "Job -> Job (by the same class)",
+    "Sales Order -> Sales Order (by the same class)",
+    "Customer -> Customer (by the same class)",
+    "Vendor -> Vendor (by the same class)"
+   ],
+   "nodes_with_a_row": 44,
+   "at_the_counterpart_of_their_rows_class": 36,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 6,
+   "at_another_class": 2,
+   "at_another_class_list": [
+    "\"bearing job\" is in commitment; its row material:aet-brg-hsg is of Material",
+    "\"BSE\" is in company (counterpart of Organization); its row sales_order:51019 is of Sales Order"
+   ],
+   "replay": {
+    "nodes": 77,
+    "with_a_row": 44,
+    "right": 41,
+    "wrong_relationships": 1,
+    "by_class_evidence": 42,
+    "by_the_stored_score": 28,
+    "left_as_the_run_had_it": 7,
+    "wrong_list": [
+     "ux-w11 \"PO 4471\" (Sales Order): related production as the run had it; true trade"
+    ],
+    "missed_list": [
+     "ux-note 13 \"Exatron\" (Customer): related none by the stored score; true trade",
+     "ux-note 13 \"3260356\" (Job): related none by the stored score; true production",
+     "ux-w11 \"PO 4471\" (Sales Order): related production as the run had it; true trade"
+    ]
+   },
+   "run": {
+    "with_a_row": 44,
+    "right": 40,
+    "wrong_relationships": 2
+   },
+   "hand_class_instances": {
+    "Organization": null,
+    "Customer": 5,
+    "Vendor": 2,
+    "Employee": null,
+    "Job": 5,
+    "Job Operation": null,
+    "Sales Order": 2,
+    "Purchase Order": null,
+    "Maintenance Issue": null,
+    "Time Punch": null,
+    "Equipment": null,
+    "Material": null,
+    "Work Center": null
+   },
+   "tree": [
+    "agent 1",
+    "    person 13   (counterpart of Employee, by rows)",
+    "    company 10   (counterpart of Organization, by name)",
+    "        Customer 5   (made by the review; a hand class)",
+    "        Vendor 2   (made by the review; a hand class)",
+    "commitment 5",
+    "    Job 5   (made by the review; a hand class)",
+    "    Sales Order 2   (made by the review; a hand class)",
+    "event 9",
+    "    decision 1",
+    "    action 0",
+    "resource 4",
+    "    machine 8   (counterpart of Work Center, by name)",
+    "    part 4   (counterpart of Material, by name)",
+    "    appliance 2   (no counterpart)",
+    "    gauge set 4   (counterpart of Equipment, by rows)",
+    "    rack 2   (no counterpart)"
+   ]
+  }
+ },
+ {
+  "id": "hand-1, signals, repeat 1",
+  "graph": "hand-1",
+  "arm": "signals",
+  "rep": 1,
+  "half": false,
+  "answered": true,
+  "why": "The near miss and the injury are one recurring kind of happening, so they get a Safety Incident class under event; the other one-off happenings stay at the event root. Fund and Schedule are each a one-member, one-note sliver carved out of resource, so they are merged back into their parent and their instances remain resources. Everything else (customers, vendors, employees, jobs, materials, work centers, maintenance issues) is already sound: each class holds one kind, matching its source table or a kind the shop will meet again.",
+  "operations": {
+   "proposed": 2,
+   "applied": 2,
+   "refused_by_code": 0,
+   "by_kind": {
+    "split": {
+     "proposed": 1,
+     "applied": 1
+    },
+    "merge into one of them": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "merge into the parent": {
+     "proposed": 1,
+     "applied": 1
+    },
+    "merge under a new parent": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "move": {
+     "proposed": 0,
+     "applied": 0
+    }
+   },
+   "refusals": [],
+   "list": [
+    "applied: {\"op\":\"split\",\"class\":\"event\",\"into\":[{\"name\":\"Safety Incident\",\"description\":\"A workplace safety happening: a near miss or an injury.\",\"instances\":[\"i41\",\"i78\"]}]}",
+    "applied: {\"op\":\"merge\",\"classes\":[\"Fund\",\"Schedule\"],\"into\":\"resource\"}"
+   ]
+  },
+  "instances_moved": 4,
+  "harm": {
+   "hand_classes_that_lost_their_instances": [],
+   "hand_classes_that_lost_their_counterpart": []
+  },
+  "calls": 1,
+  "asked_again": 0,
+  "tokens": {
+   "in": 3210,
+   "out": 8093
+  },
+  "cost": 0.001859,
+  "seconds": 33,
+  "before": {
+   "classes": 22,
+   "instances": 93,
+   "classes_with_one_instance_or_none": 6,
+   "of_classes_that_are_not_fixed": 16,
+   "deepest": 3,
+   "hand_classes_with_a_counterpart": 13,
+   "hand_classes_with_none": [],
+   "hand_classes_with_two_or_more": [],
+   "classes_with_no_counterpart": [
+    "Fund under resource (1): A pool of money the shop sets aside for a purpose, such as a bonus pool.",
+    "Job Opening under commitment (2): An open hiring position the shop has posted: a need to recruit someone for a role.",
+    "Schedule under resource (1): A schedule document the shop keeps and posts for employees, such as the holiday schedule."
+   ],
+   "counterparts": [
+    "Organization -> Organization (by the same class)",
+    "Customer -> Customer (by the same class)",
+    "Vendor -> Vendor (by the same class)",
+    "Employee -> Employee (by the same class)",
+    "Job -> Job (by the same class)",
+    "Job Operation -> Job Operation (by the same class)",
+    "Sales Order -> Sales Order (by the same class)",
+    "Purchase Order -> Purchase Order (by the same class)",
+    "Maintenance Issue -> Maintenance Issue (by the same class)",
+    "Time Punch -> Time Punch (by the same class)",
+    "Equipment -> Equipment (by the same class)",
+    "Material -> Material (by the same class)",
+    "Work Center -> Work Center (by the same class)"
+   ],
+   "nodes_with_a_row": 45,
+   "at_the_counterpart_of_their_rows_class": 45,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 0,
+   "at_another_class": 0,
+   "at_another_class_list": [],
+   "replay": {
+    "nodes": 93,
+    "with_a_row": 45,
+    "right": 45,
+    "wrong_relationships": 0,
+    "by_class_evidence": 49,
+    "by_the_stored_score": 44,
+    "left_as_the_run_had_it": 0,
+    "wrong_list": [],
+    "missed_list": []
+   },
+   "run": {
+    "with_a_row": 45,
+    "right": 45,
+    "wrong_relationships": 0
+   },
+   "hand_class_instances": {
+    "Organization": 1,
+    "Customer": 8,
+    "Vendor": 8,
+    "Employee": 13,
+    "Job": 5,
+    "Job Operation": 0,
+    "Sales Order": 2,
+    "Purchase Order": 0,
+    "Maintenance Issue": 4,
+    "Time Punch": 0,
+    "Equipment": 13,
+    "Material": 7,
+    "Work Center": 8
+   },
+   "tree": [
+    "agent 0",
+    "    Organization 1   (a hand class)",
+    "        Customer 8   (a hand class)",
+    "        Vendor 8   (a hand class)",
+    "    Employee 13   (a hand class)",
+    "commitment 3",
+    "    Job 5   (a hand class)",
+    "        Job Operation 0   (a hand class)",
+    "    Sales Order 2   (a hand class)",
+    "    Purchase Order 0   (a hand class)",
+    "    Job Opening 2   (no counterpart)",
+    "event 10",
+    "    decision 6",
+    "    action 1",
+    "    Maintenance Issue 4   (a hand class)",
+    "    Time Punch 0   (a hand class)",
+    "resource 0",
+    "    Equipment 13   (a hand class)",
+    "    Material 7   (a hand class)",
+    "    Work Center 8   (a hand class)",
+    "    Fund 1   (no counterpart)",
+    "    Schedule 1   (no counterpart)"
+   ]
+  },
+  "after": {
+   "classes": 21,
+   "instances": 93,
+   "classes_with_one_instance_or_none": 4,
+   "of_classes_that_are_not_fixed": 15,
+   "deepest": 3,
+   "hand_classes_with_a_counterpart": 13,
+   "hand_classes_with_none": [],
+   "hand_classes_with_two_or_more": [],
+   "classes_with_no_counterpart": [
+    "Job Opening under commitment (2): An open hiring position the shop has posted: a need to recruit someone for a role.",
+    "Safety Incident under event (2): A workplace safety happening: a near miss or an injury."
+   ],
+   "counterparts": [
+    "Organization -> Organization (by the same class)",
+    "Customer -> Customer (by the same class)",
+    "Vendor -> Vendor (by the same class)",
+    "Employee -> Employee (by the same class)",
+    "Job -> Job (by the same class)",
+    "Job Operation -> Job Operation (by the same class)",
+    "Sales Order -> Sales Order (by the same class)",
+    "Purchase Order -> Purchase Order (by the same class)",
+    "Maintenance Issue -> Maintenance Issue (by the same class)",
+    "Time Punch -> Time Punch (by the same class)",
+    "Equipment -> Equipment (by the same class)",
+    "Material -> Material (by the same class)",
+    "Work Center -> Work Center (by the same class)"
+   ],
+   "nodes_with_a_row": 45,
+   "at_the_counterpart_of_their_rows_class": 45,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 0,
+   "at_another_class": 0,
+   "at_another_class_list": [],
+   "replay": {
+    "nodes": 93,
+    "with_a_row": 45,
+    "right": 45,
+    "wrong_relationships": 0,
+    "by_class_evidence": 49,
+    "by_the_stored_score": 44,
+    "left_as_the_run_had_it": 0,
+    "wrong_list": [],
+    "missed_list": []
+   },
+   "run": {
+    "with_a_row": 45,
+    "right": 45,
+    "wrong_relationships": 0
+   },
+   "hand_class_instances": {
+    "Organization": 1,
+    "Customer": 8,
+    "Vendor": 8,
+    "Employee": 13,
+    "Job": 5,
+    "Job Operation": 0,
+    "Sales Order": 2,
+    "Purchase Order": 0,
+    "Maintenance Issue": 4,
+    "Time Punch": 0,
+    "Equipment": 13,
+    "Material": 7,
+    "Work Center": 8
+   },
+   "tree": [
+    "agent 0",
+    "    Organization 1   (a hand class)",
+    "        Customer 8   (a hand class)",
+    "        Vendor 8   (a hand class)",
+    "    Employee 13   (a hand class)",
+    "commitment 3",
+    "    Job 5   (a hand class)",
+    "        Job Operation 0   (a hand class)",
+    "    Sales Order 2   (a hand class)",
+    "    Purchase Order 0   (a hand class)",
+    "    Job Opening 2   (no counterpart)",
+    "event 8",
+    "    decision 6",
+    "    action 1",
+    "    Maintenance Issue 4   (a hand class)",
+    "    Time Punch 0   (a hand class)",
+    "    Safety Incident 2   (made by the review; no counterpart)",
+    "resource 2",
+    "    Equipment 13   (a hand class)",
+    "    Material 7   (a hand class)",
+    "    Work Center 8   (a hand class)"
+   ]
+  }
+ },
+ {
+  "id": "hand-2, signals, repeat 1",
+  "graph": "hand-2",
+  "arm": "signals",
+  "rep": 1,
+  "half": false,
+  "answered": true,
+  "why": "Brightline's row was read from dbo_Customer, so it is a customer rather than a vendor, and 'Brightline's PO' was read from dbo_Sales_Order, so it is really a sales order, not a purchase order. The Hyd-Mech blade is a consumable supply like the saw blades already in Material, not a piece of equipment. Everything else already sits in a class matching its kind and table.",
+  "operations": {
+   "proposed": 3,
+   "applied": 3,
+   "refused_by_code": 0,
+   "by_kind": {
+    "split": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "merge into one of them": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "merge into the parent": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "merge under a new parent": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "move": {
+     "proposed": 3,
+     "applied": 3
+    }
+   },
+   "refusals": [],
+   "list": [
+    "applied: {\"op\":\"move\",\"instances\":[\"i52\"],\"to\":\"Customer\"}",
+    "applied: {\"op\":\"move\",\"instances\":[\"i60\"],\"to\":\"Sales Order\"}",
+    "applied: {\"op\":\"move\",\"instances\":[\"i7\"],\"to\":\"Material\"}"
+   ]
+  },
+  "instances_moved": 3,
+  "harm": {
+   "hand_classes_that_lost_their_instances": [],
+   "hand_classes_that_lost_their_counterpart": []
+  },
+  "calls": 1,
+  "asked_again": 0,
+  "tokens": {
+   "in": 2966,
+   "out": 2967
+  },
+  "cost": 0.000816,
+  "seconds": 13,
+  "before": {
+   "classes": 22,
+   "instances": 83,
+   "classes_with_one_instance_or_none": 4,
+   "of_classes_that_are_not_fixed": 16,
+   "deepest": 3,
+   "hand_classes_with_a_counterpart": 13,
+   "hand_classes_with_none": [],
+   "hand_classes_with_two_or_more": [],
+   "classes_with_no_counterpart": [
+    "Job opening under commitment (2): A position the shop has posted to hire a worker for.",
+    "Quality problem under event (1): A quality problem on parts, such as burrs, rather than maintenance on a machine.",
+    "document under resource (2): A written notice or paper the shop keeps or posts, such as a schedule."
+   ],
+   "counterparts": [
+    "Organization -> Organization (by the same class)",
+    "Customer -> Customer (by the same class)",
+    "Vendor -> Vendor (by the same class)",
+    "Employee -> Employee (by the same class)",
+    "Job -> Job (by the same class)",
+    "Job Operation -> Job Operation (by the same class)",
+    "Sales Order -> Sales Order (by the same class)",
+    "Purchase Order -> Purchase Order (by the same class)",
+    "Maintenance Issue -> Maintenance Issue (by the same class)",
+    "Time Punch -> Time Punch (by the same class)",
+    "Equipment -> Equipment (by the same class)",
+    "Material -> Material (by the same class)",
+    "Work Center -> Work Center (by the same class)"
+   ],
+   "nodes_with_a_row": 47,
+   "at_the_counterpart_of_their_rows_class": 43,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 0,
+   "at_another_class": 4,
+   "at_another_class_list": [
+    "\"Thanksgiving closure\" is in event; its row work_center:shipping is of Work Center",
+    "\"Brightline\" is in Vendor; its row customer:brightline is of Customer",
+    "\"Brightline's PO\" is in Purchase Order; its row sales_order:51036 is of Sales Order",
+    "\"saw blades\" is in Material; its row equipment:saw-blade is of Equipment"
+   ],
+   "replay": {
+    "nodes": 83,
+    "with_a_row": 47,
+    "right": 46,
+    "wrong_relationships": 0,
+    "by_class_evidence": 49,
+    "by_the_stored_score": 34,
+    "left_as_the_run_had_it": 0,
+    "wrong_list": [],
+    "missed_list": [
+     "ux-z05 \"Thanksgiving closure\" (event): related none by the stored score; true production"
+    ]
+   },
+   "run": {
+    "with_a_row": 47,
+    "right": 46,
+    "wrong_relationships": 0
+   },
+   "hand_class_instances": {
+    "Organization": 2,
+    "Customer": 6,
+    "Vendor": 9,
+    "Employee": 13,
+    "Job": 5,
+    "Job Operation": 0,
+    "Sales Order": 1,
+    "Purchase Order": 3,
+    "Maintenance Issue": 3,
+    "Time Punch": 0,
+    "Equipment": 11,
+    "Material": 8,
+    "Work Center": 9
+   },
+   "tree": [
+    "agent 0",
+    "    Organization 2   (a hand class)",
+    "        Customer 6   (a hand class)",
+    "        Vendor 9   (a hand class)",
+    "    Employee 13   (a hand class)",
+    "commitment 2",
+    "    Job 5   (a hand class)",
+    "        Job Operation 0   (a hand class)",
+    "    Sales Order 1   (a hand class)",
+    "    Purchase Order 3   (a hand class)",
+    "    Job opening 2   (no counterpart)",
+    "event 4",
+    "    decision 2",
+    "    action 0",
+    "    Maintenance Issue 3   (a hand class)",
+    "    Time Punch 0   (a hand class)",
+    "    Quality problem 1   (no counterpart)",
+    "resource 0",
+    "    Equipment 11   (a hand class)",
+    "    Material 8   (a hand class)",
+    "    Work Center 9   (a hand class)",
+    "    document 2   (no counterpart)"
+   ]
+  },
+  "after": {
+   "classes": 22,
+   "instances": 83,
+   "classes_with_one_instance_or_none": 3,
+   "of_classes_that_are_not_fixed": 16,
+   "deepest": 3,
+   "hand_classes_with_a_counterpart": 13,
+   "hand_classes_with_none": [],
+   "hand_classes_with_two_or_more": [],
+   "classes_with_no_counterpart": [
+    "Job opening under commitment (2): A position the shop has posted to hire a worker for.",
+    "Quality problem under event (1): A quality problem on parts, such as burrs, rather than maintenance on a machine.",
+    "document under resource (2): A written notice or paper the shop keeps or posts, such as a schedule."
+   ],
+   "counterparts": [
+    "Organization -> Organization (by the same class)",
+    "Customer -> Customer (by the same class)",
+    "Vendor -> Vendor (by the same class)",
+    "Employee -> Employee (by the same class)",
+    "Job -> Job (by the same class)",
+    "Job Operation -> Job Operation (by the same class)",
+    "Sales Order -> Sales Order (by the same class)",
+    "Purchase Order -> Purchase Order (by the same class)",
+    "Maintenance Issue -> Maintenance Issue (by the same class)",
+    "Time Punch -> Time Punch (by the same class)",
+    "Equipment -> Equipment (by the same class)",
+    "Material -> Material (by the same class)",
+    "Work Center -> Work Center (by the same class)"
+   ],
+   "nodes_with_a_row": 47,
+   "at_the_counterpart_of_their_rows_class": 44,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 0,
+   "at_another_class": 3,
+   "at_another_class_list": [
+    "\"Hyd-Mech blade\" is in Material; its row equipment:saw-blade is of Equipment",
+    "\"Thanksgiving closure\" is in event; its row work_center:shipping is of Work Center",
+    "\"saw blades\" is in Material; its row equipment:saw-blade is of Equipment"
+   ],
+   "replay": {
+    "nodes": 83,
+    "with_a_row": 47,
+    "right": 46,
+    "wrong_relationships": 0,
+    "by_class_evidence": 49,
+    "by_the_stored_score": 33,
+    "left_as_the_run_had_it": 1,
+    "wrong_list": [],
+    "missed_list": [
+     "ux-z05 \"Thanksgiving closure\" (event): related none by the stored score; true production"
+    ]
+   },
+   "run": {
+    "with_a_row": 47,
+    "right": 46,
+    "wrong_relationships": 0
+   },
+   "hand_class_instances": {
+    "Organization": 2,
+    "Customer": 7,
+    "Vendor": 8,
+    "Employee": 13,
+    "Job": 5,
+    "Job Operation": 0,
+    "Sales Order": 2,
+    "Purchase Order": 2,
+    "Maintenance Issue": 3,
+    "Time Punch": 0,
+    "Equipment": 10,
+    "Material": 9,
+    "Work Center": 9
+   },
+   "tree": [
+    "agent 0",
+    "    Organization 2   (a hand class)",
+    "        Customer 7   (a hand class)",
+    "        Vendor 8   (a hand class)",
+    "    Employee 13   (a hand class)",
+    "commitment 2",
+    "    Job 5   (a hand class)",
+    "        Job Operation 0   (a hand class)",
+    "    Sales Order 2   (a hand class)",
+    "    Purchase Order 2   (a hand class)",
+    "    Job opening 2   (no counterpart)",
+    "event 4",
+    "    decision 2",
+    "    action 0",
+    "    Maintenance Issue 3   (a hand class)",
+    "    Time Punch 0   (a hand class)",
+    "    Quality problem 1   (no counterpart)",
+    "resource 0",
+    "    Equipment 10   (a hand class)",
+    "    Material 9   (a hand class)",
+    "    Work Center 9   (a hand class)",
+    "    document 2   (no counterpart)"
+   ]
+  }
+ },
+ {
+  "id": "roots-1 after 34 notes, signals, repeat 1",
+  "graph": "roots-1",
+  "arm": "signals",
+  "rep": 1,
+  "half": true,
+  "answered": true,
+  "why": "Company holds rows from two tables, so it splits into Customer and Vendor, with unplaced companies staying in company. Part with Raw material, and Gage pin with Vehicle, draw from the same tables (dbo_Material, dbo_Equipment), so each pair is one kind merged back and re-split as Material and Equipment; the beeper, being a part of the forklift rather than its own kind, joins Equipment. The recurring dbo_Job rows get a Job class under commitment, leaving one-off commitments like Trirniox at the root.",
+  "operations": {
+   "proposed": 5,
+   "applied": 5,
+   "refused_by_code": 0,
+   "by_kind": {
+    "split": {
+     "proposed": 3,
+     "applied": 3
+    },
+    "merge into one of them": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "merge into the parent": {
+     "proposed": 2,
+     "applied": 2
+    },
+    "merge under a new parent": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "move": {
+     "proposed": 0,
+     "applied": 0
+    }
+   },
+   "refusals": [],
+   "list": [
+    "applied: {\"op\":\"merge\",\"classes\":[\"Part\",\"Raw material\"],\"into\":\"resource\"}",
+    "applied: {\"op\":\"merge\",\"classes\":[\"Gage pin\",\"Vehicle\",\"Backup alarm\"],\"into\":\"resource\"}",
+    "applied: {\"op\":\"split\",\"class\":\"resource\",\"into\":[{\"name\":\"Material\",\"description\":\"Material the shop keeps on hand and works with, such as parts it makes and raw bar stock.\",\"instances\":[\"i17\",\"i18\",\"i50\"]},{\"name\":\"Equipment\",\"description\":\"Equipment the shop owns and tracks, such as the forklift, its beeper and the pin gauge sets.\",\"instances\":[\"i35\",\"i38\",\"i42\",\"i43\"]}]}",
+    "applied: {\"op\":\"split\",\"class\":\"company\",\"into\":[{\"name\":\"Customer\",\"description\":\"A company the shop sells to and runs work for.\",\"instances\":[\"i14\",\"i21\",\"i28\",\"i29\",\"i31\",\"i33\"]},{\"name\":\"Vendor\",\"description\":\"A company the shop buys goods and services from.\",\"instances\":[\"i34\"]}]}",
+    "applied: {\"op\":\"split\",\"class\":\"commitment\",\"into\":[{\"name\":\"Job\",\"description\":\"A production job the shop runs, tracked in the job records.\",\"instances\":[\"i15\",\"i27\",\"i32\",\"i36\"]}]}"
+   ]
+  },
+  "instances_moved": 18,
+  "harm": {
+   "hand_classes_that_lost_their_instances": [],
+   "hand_classes_that_lost_their_counterpart": []
+  },
+  "calls": 2,
+  "asked_again": 1,
+  "tokens": {
+   "in": 4630,
+   "out": 29516
+  },
+  "cost": 0.009631,
+  "seconds": 139,
+  "before": {
+   "classes": 18,
+   "instances": 51,
+   "classes_with_one_instance_or_none": 5,
+   "of_classes_that_are_not_fixed": 12,
+   "deepest": 2,
+   "hand_classes_with_a_counterpart": 6,
+   "hand_classes_with_none": [
+    "Customer",
+    "Vendor",
+    "Job",
+    "Job Operation",
+    "Sales Order",
+    "Purchase Order",
+    "Time Punch"
+   ],
+   "hand_classes_with_two_or_more": [
+    "Equipment: Gage pin (by rows), Vehicle (by rows)",
+    "Material: Part (by name), Raw material (by name)"
+   ],
+   "classes_with_no_counterpart": [
+    "Work shift under event (2): A scheduled work shift at the shop.",
+    "Appliance under resource (1): Break-room and kitchen equipment the shop controls, such as fridges and microwaves, which no one runs work on.",
+    "Assembly fixture under resource (1): A fixture the shop controls for holding or assembling parts during a run.",
+    "Backup alarm under resource (1): A warning beeper fitted to a vehicle that sounds while it moves."
+   ],
+   "counterparts": [
+    "company -> Organization (by name)",
+    "Person -> Employee (by rows)",
+    "Machine -> Work Center (by name)",
+    "Saw blade -> Maintenance Issue (by rows)",
+    "Part -> Material (by name)",
+    "Gage pin -> Equipment (by rows)",
+    "Vehicle -> Equipment (by rows)",
+    "Raw material -> Material (by name)"
+   ],
+   "nodes_with_a_row": 31,
+   "at_the_counterpart_of_their_rows_class": 19,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 11,
+   "at_another_class": 1,
+   "at_another_class_list": [
+    "\"Hyd-Mech blade\" is in Saw blade (counterpart of Maintenance Issue); its row equipment:saw-blade is of Equipment"
+   ],
+   "replay": {
+    "nodes": 51,
+    "with_a_row": 31,
+    "right": 29,
+    "wrong_relationships": 0,
+    "by_class_evidence": 21,
+    "by_the_stored_score": 30,
+    "left_as_the_run_had_it": 0,
+    "wrong_list": [],
+    "missed_list": [
+     "ux-note 13 \"Exatron\" (company): related none by the stored score; true trade",
+     "ux-note 13 \"3260356\" (commitment): related none by the stored score; true production"
+    ]
+   },
+   "run": {
+    "with_a_row": 31,
+    "right": 29,
+    "wrong_relationships": 0
+   },
+   "hand_class_instances": {
+    "Organization": null,
+    "Customer": null,
+    "Vendor": null,
+    "Employee": null,
+    "Job": null,
+    "Job Operation": null,
+    "Sales Order": null,
+    "Purchase Order": null,
+    "Maintenance Issue": null,
+    "Time Punch": null,
+    "Equipment": null,
+    "Material": null,
+    "Work Center": null
+   },
+   "tree": [
+    "agent 0",
+    "    company 11   (counterpart of Organization, by name)",
+    "    Person 10   (counterpart of Employee, by rows)",
+    "commitment 5",
+    "event 3",
+    "    decision 0",
+    "    action 3",
+    "    Work shift 2   (no counterpart)",
+    "resource 0",
+    "    Machine 6   (counterpart of Work Center, by name)",
+    "    Saw blade 2   (counterpart of Maintenance Issue, by rows)",
+    "    Part 2   (counterpart of Material, by name)",
+    "    Appliance 1   (no counterpart)",
+    "    Assembly fixture 1   (no counterpart)",
+    "    Gage pin 2   (counterpart of Equipment, by rows)",
+    "    Vehicle 1   (counterpart of Equipment, by rows)",
+    "    Backup alarm 1   (no counterpart)",
+    "    Raw material 1   (counterpart of Material, by name)"
+   ]
+  },
+  "after": {
+   "classes": 18,
+   "instances": 51,
+   "classes_with_one_instance_or_none": 3,
+   "of_classes_that_are_not_fixed": 12,
+   "deepest": 3,
+   "hand_classes_with_a_counterpart": 9,
+   "hand_classes_with_none": [
+    "Job Operation",
+    "Sales Order",
+    "Purchase Order",
+    "Time Punch"
+   ],
+   "hand_classes_with_two_or_more": [],
+   "classes_with_no_counterpart": [
+    "Work shift under event (2): A scheduled work shift at the shop.",
+    "Appliance under resource (1): Break-room and kitchen equipment the shop controls, such as fridges and microwaves, which no one runs work on.",
+    "Assembly fixture under resource (1): A fixture the shop controls for holding or assembling parts during a run."
+   ],
+   "counterparts": [
+    "company -> Organization (by name)",
+    "Person -> Employee (by rows)",
+    "Machine -> Work Center (by name)",
+    "Saw blade -> Maintenance Issue (by rows)",
+    "Material -> Material (by the same class)",
+    "Equipment -> Equipment (by the same class)",
+    "Customer -> Customer (by the same class)",
+    "Vendor -> Vendor (by the same class)",
+    "Job -> Job (by the same class)"
+   ],
+   "nodes_with_a_row": 31,
+   "at_the_counterpart_of_their_rows_class": 30,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 0,
+   "at_another_class": 1,
+   "at_another_class_list": [
+    "\"Hyd-Mech blade\" is in Saw blade (counterpart of Maintenance Issue); its row equipment:saw-blade is of Equipment"
+   ],
+   "replay": {
+    "nodes": 51,
+    "with_a_row": 31,
+    "right": 29,
+    "wrong_relationships": 0,
+    "by_class_evidence": 23,
+    "by_the_stored_score": 27,
+    "left_as_the_run_had_it": 1,
+    "wrong_list": [],
+    "missed_list": [
+     "ux-note 13 \"Exatron\" (Customer): related none by the stored score; true trade",
+     "ux-note 13 \"3260356\" (Job): related none by the stored score; true production"
+    ]
+   },
+   "run": {
+    "with_a_row": 31,
+    "right": 29,
+    "wrong_relationships": 0
+   },
+   "hand_class_instances": {
+    "Organization": null,
+    "Customer": 6,
+    "Vendor": 1,
+    "Employee": null,
+    "Job": 4,
+    "Job Operation": null,
+    "Sales Order": null,
+    "Purchase Order": null,
+    "Maintenance Issue": null,
+    "Time Punch": null,
+    "Equipment": 4,
+    "Material": 3,
+    "Work Center": null
+   },
+   "tree": [
+    "agent 0",
+    "    company 4   (counterpart of Organization, by name)",
+    "        Customer 6   (made by the review; a hand class)",
+    "        Vendor 1   (made by the review; a hand class)",
+    "    Person 10   (counterpart of Employee, by rows)",
+    "commitment 1",
+    "    Job 4   (made by the review; a hand class)",
+    "event 3",
+    "    decision 0",
+    "    action 3",
+    "    Work shift 2   (no counterpart)",
+    "resource 0",
+    "    Machine 6   (counterpart of Work Center, by name)",
+    "    Saw blade 2   (counterpart of Maintenance Issue, by rows)",
+    "    Appliance 1   (no counterpart)",
+    "    Assembly fixture 1   (no counterpart)",
+    "    Material 3   (made by the review; a hand class)",
+    "    Equipment 4   (made by the review; a hand class)"
+   ]
+  }
+ },
+ {
+  "id": "roots-2 after 34 notes, signals, repeat 1",
+  "graph": "roots-2",
+  "arm": "signals",
+  "rep": 1,
+  "half": true,
+  "answered": true,
+  "why": "The shop itself is an organization, not a business partner, and companies were read from customer, vendor and sales-order tables, so company splits into customer and vendor. Bearing job is a class cut for one unexamined note, so it merges into commitment. The saw blade, gauge set and forklift were all read from the same equipment table, so they are one kind and their sliver classes merge into resource.",
+  "operations": {
+   "proposed": 4,
+   "applied": 4,
+   "refused_by_code": 0,
+   "by_kind": {
+    "split": {
+     "proposed": 1,
+     "applied": 1
+    },
+    "merge into one of them": {
+     "proposed": 1,
+     "applied": 1
+    },
+    "merge into the parent": {
+     "proposed": 1,
+     "applied": 1
+    },
+    "merge under a new parent": {
+     "proposed": 0,
+     "applied": 0
+    },
+    "move": {
+     "proposed": 1,
+     "applied": 1
+    }
+   },
+   "refusals": [],
+   "list": [
+    "applied: {\"op\":\"move\",\"instances\":[\"i1\"],\"to\":\"agent\"}",
+    "applied: {\"op\":\"split\",\"class\":\"company\",\"into\":[{\"name\":\"customer\",\"description\":\"A company the shop sells to.\",\"instances\":[\"i12\",\"i20\",\"i27\",\"i29\",\"i32\"]},{\"name\":\"vendor\",\"description\":\"A company the shop buys materials and supplies from.\",\"instances\":[\"i30\",\"i34\"]}]}",
+    "applied: {\"op\":\"merge\",\"classes\":[\"bearing job\",\"commitment\"],\"into\":\"commitment\"}",
+    "applied: {\"op\":\"merge\",\"classes\":[\"saw blade\",\"gauge set\",\"vehicle\"],\"into\":\"resource\"}"
+   ]
+  },
+  "instances_moved": 13,
+  "harm": {
+   "hand_classes_that_lost_their_instances": [],
+   "hand_classes_that_lost_their_counterpart": [
+    "Equipment"
+   ]
+  },
+  "calls": 1,
+  "asked_again": 0,
+  "tokens": {
+   "in": 2129,
+   "out": 14592
+  },
+  "cost": 0.00364,
+  "seconds": 100,
+  "before": {
+   "classes": 15,
+   "instances": 46,
+   "classes_with_one_instance_or_none": 4,
+   "of_classes_that_are_not_fixed": 9,
+   "deepest": 2,
+   "hand_classes_with_a_counterpart": 5,
+   "hand_classes_with_none": [
+    "Customer",
+    "Vendor",
+    "Job",
+    "Job Operation",
+    "Sales Order",
+    "Purchase Order",
+    "Maintenance Issue",
+    "Time Punch"
+   ],
+   "hand_classes_with_two_or_more": [
+    "Equipment: saw blade (by rows), gauge set (by rows), vehicle (by rows)"
+   ],
+   "classes_with_no_counterpart": [
+    "bearing job under commitment (1): A job the shop runs on bearings.",
+    "appliance under resource (1): Household-style appliances the shop keeps, such as a break room fridge."
+   ],
+   "counterparts": [
+    "person -> Employee (by rows)",
+    "machine -> Work Center (by name)",
+    "saw blade -> Equipment (by rows)",
+    "company -> Organization (by name)",
+    "part -> Material (by name)",
+    "gauge set -> Equipment (by rows)",
+    "vehicle -> Equipment (by rows)"
+   ],
+   "nodes_with_a_row": 31,
+   "at_the_counterpart_of_their_rows_class": 18,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 11,
+   "at_another_class": 2,
+   "at_another_class_list": [
+    "\"bearing job\" is in bearing job; its row material:aet-brg-hsg is of Material",
+    "\"BSE\" is in company (counterpart of Organization); its row sales_order:51019 is of Sales Order"
+   ],
+   "replay": {
+    "nodes": 46,
+    "with_a_row": 31,
+    "right": 28,
+    "wrong_relationships": 1,
+    "by_class_evidence": 22,
+    "by_the_stored_score": 24,
+    "left_as_the_run_had_it": 0,
+    "wrong_list": [
+     "ux-w11 \"PO 4471\" (commitment): related production by class evidence (production 2, people 0, trade 0); true trade"
+    ],
+    "missed_list": [
+     "ux-note 13 \"Exatron\" (company): related none by the stored score; true trade",
+     "ux-note 13 \"3260356\" (commitment): related none by the stored score; true production",
+     "ux-w11 \"PO 4471\" (commitment): related production by class evidence (production 2, people 0, trade 0); true trade"
+    ]
+   },
+   "run": {
+    "with_a_row": 31,
+    "right": 28,
+    "wrong_relationships": 1
+   },
+   "hand_class_instances": {
+    "Organization": null,
+    "Customer": null,
+    "Vendor": null,
+    "Employee": null,
+    "Job": null,
+    "Job Operation": null,
+    "Sales Order": null,
+    "Purchase Order": null,
+    "Maintenance Issue": null,
+    "Time Punch": null,
+    "Equipment": null,
+    "Material": null,
+    "Work Center": null
+   },
+   "tree": [
+    "agent 0",
+    "    person 10   (counterpart of Employee, by rows)",
+    "    company 11   (counterpart of Organization, by name)",
+    "commitment 4",
+    "    bearing job 1   (no counterpart)",
+    "event 4",
+    "    decision 0",
+    "    action 0",
+    "resource 2",
+    "    machine 7   (counterpart of Work Center, by name)",
+    "    saw blade 1   (counterpart of Equipment, by rows)",
+    "    part 2   (counterpart of Material, by name)",
+    "    appliance 1   (no counterpart)",
+    "    gauge set 2   (counterpart of Equipment, by rows)",
+    "    vehicle 1   (counterpart of Equipment, by rows)"
+   ]
+  },
+  "after": {
+   "classes": 13,
+   "instances": 46,
+   "classes_with_one_instance_or_none": 1,
+   "of_classes_that_are_not_fixed": 7,
+   "deepest": 3,
+   "hand_classes_with_a_counterpart": 6,
+   "hand_classes_with_none": [
+    "Job",
+    "Job Operation",
+    "Sales Order",
+    "Purchase Order",
+    "Maintenance Issue",
+    "Time Punch",
+    "Equipment"
+   ],
+   "hand_classes_with_two_or_more": [],
+   "classes_with_no_counterpart": [
+    "appliance under resource (1): Household-style appliances the shop keeps, such as a break room fridge."
+   ],
+   "counterparts": [
+    "person -> Employee (by rows)",
+    "machine -> Work Center (by name)",
+    "company -> Organization (by name)",
+    "part -> Material (by name)",
+    "customer -> Customer (by name)",
+    "vendor -> Vendor (by name)"
+   ],
+   "nodes_with_a_row": 31,
+   "at_the_counterpart_of_their_rows_class": 21,
+   "under_a_subclass_of_it": 0,
+   "at_a_class_above_it": 8,
+   "at_another_class": 2,
+   "at_another_class_list": [
+    "\"bearing job\" is in commitment; its row material:aet-brg-hsg is of Material",
+    "\"BSE\" is in customer (counterpart of Customer); its row sales_order:51019 is of Sales Order"
+   ],
+   "replay": {
+    "nodes": 46,
+    "with_a_row": 31,
+    "right": 28,
+    "wrong_relationships": 1,
+    "by_class_evidence": 26,
+    "by_the_stored_score": 19,
+    "left_as_the_run_had_it": 1,
+    "wrong_list": [
+     "ux-w11 \"PO 4471\" (commitment): related production by class evidence (production 2, people 0, trade 0); true trade"
+    ],
+    "missed_list": [
+     "ux-note 13 \"Exatron\" (customer): related none by the stored score; true trade",
+     "ux-note 13 \"3260356\" (commitment): related none by the stored score; true production",
+     "ux-w11 \"PO 4471\" (commitment): related production by class evidence (production 2, people 0, trade 0); true trade"
+    ]
+   },
+   "run": {
+    "with_a_row": 31,
+    "right": 28,
+    "wrong_relationships": 1
+   },
+   "hand_class_instances": {
+    "Organization": null,
+    "Customer": null,
+    "Vendor": null,
+    "Employee": null,
+    "Job": null,
+    "Job Operation": null,
+    "Sales Order": null,
+    "Purchase Order": null,
+    "Maintenance Issue": null,
+    "Time Punch": null,
+    "Equipment": null,
+    "Material": null,
+    "Work Center": null
+   },
+   "tree": [
+    "agent 1",
+    "    person 10   (counterpart of Employee, by rows)",
+    "    company 3   (counterpart of Organization, by name)",
+    "        customer 5   (made by the review; counterpart of Customer, by name)",
+    "        vendor 2   (made by the review; counterpart of Vendor, by name)",
+    "commitment 5",
+    "event 4",
+    "    decision 0",
+    "    action 0",
+    "resource 6",
+    "    machine 7   (counterpart of Work Center, by name)",
+    "    part 2   (counterpart of Material, by name)",
+    "    appliance 1   (no counterpart)"
+   ]
+  }
+ }
+]

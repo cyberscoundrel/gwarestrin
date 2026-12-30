@@ -1,0 +1,31 @@
+{
+ "graph": "B-1",
+ "form": "one",
+ "ms": 92147,
+ "visits": [
+  {
+   "visit": "whole graph",
+   "turns": 21,
+   "stopped": null,
+   "added": 4,
+   "ms": 92144,
+   "requests": 21,
+   "input": 381039,
+   "output": 21094,
+   "cost": 0.0215962996,
+   "largest_output": 4677,
+   "finishes": [
+    "tool_calls",
+    "stop"
+   ],
+   "said": "Done — I added four missing connections: the layoff-rumor note to the owners' conditional layoff plan, the Brightline titanium bar (through the rack C1/C2 label mixup) to the Brightline blanks part, the orphaned compressor-service quote to the equipment class, and the broken coffee maker to the break room fridge note; everything else was already within two connections."
+  }
+ ],
+ "total": {
+  "turns": 21,
+  "output": 21094,
+  "input": 381039,
+  "cost": 0.0215962996,
+  "added": 4
+ }
+}

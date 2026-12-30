@@ -1,0 +1,32 @@
+[
+ {
+  "arm": "all arms",
+  "before": "Many notes relate to no earlier note.\nMake the calls,",
+  "after": "Many notes relate to no earlier note.\n7. Changes: when this note changes something an earlier note or a relationship says, find it (walk from the instances this note is about with graph_list_notes, or look with graph_search_notes) and change it: an earlier note with graph_update_note, giving its whole text with only the part this note makes out of date changed; a relationship with graph_replace_relationship (graph_get_instance shows relationships with their ids). Do not change a note that still holds.\nMake the calls,"
+ },
+ {
+  "arm": "B and C",
+  "before": "A link to a class is for a later agent that looks for what has been written about a kind of thing, not about one member; most notes need none.",
+  "after": "A link to a class is for a later agent that looks for what has been written about a kind of thing, not about one member."
+ },
+ {
+  "arm": "B and C",
+  "before": " Sharing a mentioned thing is not enough by itself. Many notes relate to no earlier note.",
+  "after": "(removed)"
+ },
+ {
+  "arm": "B and C",
+  "before": "State only what the note states; do not add what you merely expect to be true.",
+  "after": "State what the note states or plainly implies; do not add what you merely expect to be true."
+ },
+ {
+  "arm": "B and C",
+  "before": "(none)",
+  "after": "Why connections matter: … (paragraph before What to do)"
+ },
+ {
+  "arm": "all arms",
+  "before": "(none)",
+  "after": "tools graph_list_notes, graph_update_note, graph_replace_relationship; graph_get_instance shows relationship ids (code)"
+ }
+]
