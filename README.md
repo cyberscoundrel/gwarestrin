@@ -1,15 +1,19 @@
-# gwarestrin
+# ground chat (gwarestrin)
 
-Multi-agent web console: persistent [pi](https://github.com/earendil-works/pi)
-coding agents whose tools execute inside [gondolin](https://github.com/earendil-works/gondolin)
-QEMU/KVM microvms, with per-agent model providers, per-agent MCP server subsets,
-live session management, and workspace file transfer.
+Multi-agent web console behind authentik SSO: persistent [pi](https://github.com/earendil-works/pi)
+coding agents whose tools execute in OpenShell microVMs by default (the gateway
+runs its own compose project; `GWARESTRIN_RUNTIME=openshell`) with gondolin
+QEMU/KVM microvms as a maintained opt-in fallback, per-agent model providers,
+per-agent MCP server subsets governed by agent **profiles**, live session
+management, and workspace file transfer.
 
-Single container: Fastify server (Node 22) + Svelte 5 SPA. One pi RPC child
-process per agent; each agent gets its own gondolin microvm (workspace mounted
-at `/workspace`, per-agent egress allowlist + secret injection), its own model
-provider from a multi-provider registry (`providers.json`), and its own subset
-of MCP servers from a shared registry (via `pi-mcp-adapter`).
+Single container: Fastify server (Node 22) + Svelte 5 SPA ("ground chat").
+Each agent gets its own OpenShell sandbox workspace (credentials become
+sandbox-side placeholders; the server holds the real providers), its own model
+provider from a multi-provider registry (`providers.json`; the litellm gateway
+routes grader + embeddings + models — OpenRouter-backed), and its own subset of
+MCP servers from a shared registry (via `pi-mcp-adapter`), all driven by its
+profile (context engine, shared /tools, MCP allowlist, model defaults).
 
 ## Develop
 
@@ -47,8 +51,9 @@ cp providers.example.json providers.json   # provider topology
 docker compose up -d --build
 ```
 
-Console on `http://<host>:3000`. Auth: none (LAN-trust) — bind to a trusted
-interface or front it with a proxy if the network is not trusted.
+Console on `http://admin.gw.home` behind traefik + authentik forward-auth
+(groups gw-admin/gw-user; per-user tenant instances provisioned by the
+provisioner — see RUNBOOK §3f/§3i). Direct :3000 access is root/LAN only.
 
 ## Layout
 
@@ -59,7 +64,10 @@ packages/
                   WS bridge, files API (sandboxed), MCP registry
   web/            Svelte 5 + pi-web-ui: chat, model bar, sessions, files, MCP
   pi-extensions/  provider-bridge (registerProvider from generated catalogue),
-                  gondolin-vm (tools -> microvm, egress policy, secrets)
+                  gondolin-vm (opt-in fallback runtime), graph-context
+graph-rag/        ArcadeDB-backed knowledge graph MCP server + the oracle layer
+                  (RUNBOOK §3i-3); dab/ the MSSQL sidecar; openshell/ the gateway
+provisioner/      authentik tiers -> per-user instances + OpenShell identities
 docs/             ARCHITECTURE.md, RUNBOOK.md
 ```
 
