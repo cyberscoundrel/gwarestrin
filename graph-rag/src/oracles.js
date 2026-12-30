@@ -31,13 +31,13 @@ export async function declareOracle(db, args, actor = {}) {
   const existing = await oracleRid(db, o.name);
   if (existing) {
     await c(db, 
-      `UPDATE ${rid(existing)} SET _description = :d, _capabilities = :caps, _conventions = :conv, _declared_by = :by, _declared_at = :at, _via = :via`,
+      `UPDATE ${rid(existing)} SET _description = :d, _capabilities = :caps, _conventions = :conv, _declared_by = :who, _declared_at = :at, _via = :via`,
       { d: o.description, caps: o.capabilities, conv: o.conventions, by, at, via: o.provenance.declared_by ?? o.provenance.via },
     );
     return { oracle: o.name, rid: existing, amended: true };
   }
   await c(db, 
-    `CREATE VERTEX Entity SET name = :name, label = :name, _kind = 'oracle', _oracle_name = :name, _description = :d, _capabilities = :caps, _conventions = :conv, _declared_by = :by, _declared_at = :at, _via = :via, _hints_worked = 0, _hints_missed = 0`,
+    `CREATE VERTEX Entity SET name = :name, label = :name, _kind = 'oracle', _oracle_name = :name, _description = :d, _capabilities = :caps, _conventions = :conv, _declared_by = :who, _declared_at = :at, _via = :via, _hints_worked = 0, _hints_missed = 0`,
     { name: o.name, d: o.description, caps: o.capabilities, conv: o.conventions, by, at, via: o.provenance.via },
   );
   return { oracle: o.name, rid: await oracleRid(db, o.name), declared: true };
@@ -58,8 +58,8 @@ export async function declareSource(db, args, actor = {}) {
   await c(db, `DELETE FROM SOURCED_FROM WHERE out = :c AND in = :o`, { c: rid(cls.rid), o: rid(o) });
   const by = String(actor.user ?? "system").slice(0, 80);
   await c(db, 
-    `CREATE EDGE SOURCED_FROM FROM ${rid(cls.rid)} TO ${rid(o)} SET collection = :col, views = :views, declared_by = :by, at = :at, via = :via`,
-    { col: s.collection, views: json(s.views), by, at: new Date().toISOString(), via: s.provenance.via },
+    `CREATE EDGE SOURCED_FROM FROM ${rid(cls.rid)} TO ${rid(o)} SET collection = :col, views = :views, declared_by = :who, at = :at, via = :via`,
+    { col: s.collection, views: json(s.views), who: by, at: new Date().toISOString(), via: s.provenance.via },
   );
   return { class: String(args.classKey ?? args.class), oracle: s.oracle, collection: s.collection, views: Object.keys(s.views) };
 }
@@ -84,8 +84,8 @@ export async function likelyIn(db, args, actor = {}) {
   const had = (await q(db, `SELECT @rid AS rid FROM LIKELY_IN WHERE out = :i AND in = :o LIMIT 1`, { i: inst, o: rid(o) }))[0];
   if (had) return { likely: String(had.rid), oracle: l.oracle, existing: true };
   await c(db, 
-    `CREATE EDGE LIKELY_IN FROM ${inst} TO ${rid(o)} SET score = :score, pathway = :pw, failed_views = '[]', made_by = :by, at = :at`,
-    { score: l.score, pw: l.pathway, by, at },
+    `CREATE EDGE LIKELY_IN FROM ${inst} TO ${rid(o)} SET score = :score, pathway = :pw, failed_views = '[]', made_by = :who, at = :at`,
+    { score: l.score, pw: l.pathway, who: by, at },
   );
   return { likely: String((await q(db, `SELECT @rid AS rid FROM LIKELY_IN WHERE out = :i AND in = :o LIMIT 1`, { i: inst, o: rid(o) }))[0]?.rid ?? ""), oracle: l.oracle, existing: false };
 }
@@ -117,8 +117,8 @@ export async function resolveIn(db, args, actor = {}) {
   if (twin) return { twin: String(twin.holder), identity: r.identity, oracle: r.oracle };
   await c(db, `DELETE FROM LIKELY_IN WHERE out = :i AND in = :o`, { i: inst, o: rid(o) });
   await c(db, 
-    `CREATE EDGE RESOLVED_IN FROM ${inst} TO ${rid(o)} SET identity = :id, collection = :col, handle = :h, quality = :q, view = :view, receipts = '[]', resolved_by = :by, pathway = :pw, resolved_at = :at`,
-    { id: r.identity, col: r.collection, h: r.handle, q: r.quality, view: json(r.view), by, pw: r.provenance.declared_by ?? "signal", at },
+    `CREATE EDGE RESOLVED_IN FROM ${inst} TO ${rid(o)} SET identity = :id, collection = :col, handle = :h, quality = :q, view = :view, receipts = '[]', resolved_by = :who, pathway = :pw, resolved_at = :at`,
+    { id: r.identity, col: r.collection, h: r.handle, q: r.quality, view: json(r.view), who: by, pw: r.provenance.declared_by ?? "signal", at },
   );
   const erid = String((await q(db, `SELECT @rid AS rid FROM RESOLVED_IN WHERE identity = :id AND out = :i LIMIT 1`, { id: r.identity, i: inst }))[0]?.rid ?? "");
   const parked = await attachParkedReceipts(db, erid, r.identity, o);
