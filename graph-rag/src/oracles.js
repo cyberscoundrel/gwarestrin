@@ -179,6 +179,12 @@ export async function oracleEdgesOf(db, instanceRid) {
 
 const asArray = (v) => (Array.isArray(v) ? v : typeof v === "string" ? JSON.parse(v || "[]") : []);
 
+/** every oracle, the describe tool's no-names case */
+export async function allOracles(db) {
+  const rows = await q(db, `SELECT @rid AS rid, name, _oracle_name AS oracle, _description AS description, _capabilities AS capabilities, _conventions AS conventions, _declared_by AS declared_by, _declared_at AS declared_at, _via AS via, _hints_worked AS hints_worked, _hints_missed AS hints_missed FROM Entity WHERE _kind = 'oracle' ORDER BY _oracle_name`);
+  return rows.map((r) => ({ ...r, rid: String(r.rid) }));
+}
+
 /** the reply payload's oracle header: description, interface and conventions of every oracle named */
 export async function describeOracles(db, names) {
   const out = [];

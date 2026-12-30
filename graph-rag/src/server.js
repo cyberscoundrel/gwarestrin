@@ -37,6 +37,7 @@ import { ensurePolicySchema, loadPolicy, policy } from "./org-policy.js";
 import { settleTightening } from "./tightening.js";
 import { app } from "./routes.js";
 import { registerClassTools } from "./routes-classes.js";
+import { registerOracleTools, seedOraclesFromSources } from "./oracle-tools.js";
 import { gateDiscoveryTools } from "./discovery.js";
 import { discoveryRunOf } from "./classes.js";
 
@@ -287,6 +288,9 @@ questions, and to find related entries after a search.${role === "worker" ? " Li
   // ---- the class tree, instances and dependency, by role (routes-classes.js) ----
   if (SCOPED) registerClassTools(server, { identity, scope, need, readScope });
 
+  // ---- the oracle tools: declare, flag, resolve, miss (oracle-tools.js) ----
+  if (SCOPED) registerOracleTools(server, { identity, scope, need });
+
   // ---- the master's tools: start workers, settle stops, hand the rest to the operator ----
   if (SCOPED && role === "master") registerMasterTools(server, { identity });
 
@@ -492,6 +496,8 @@ async function boot() {
     void loops.run("re-homing", settleTightening);
     setInterval(() => void loops.run("re-homing", settleTightening), 10_000);
     await ensureMasterSchema();
+    const seeded = await seedOraclesFromSources();
+    if (seeded) log.info(`oracles: ${seeded} data source${seeded === 1 ? "" : "s"} declared by the environment`);
     setInterval(() => void loops.run("batches", batchTick), 30_000);
     log.info(`graph worker: ${worker.enabled && workerModel() ? `on (${workerModel()}${worker.profile ? `, from profile ${worker.profile}` : ""})` : "off"}`);
     if (!docStore) log.warn(`DOC_STORE=${DOC_STORE} isn't a known store: documents can't be ingested`);
