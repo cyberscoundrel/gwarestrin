@@ -55,7 +55,7 @@ export async function declareSource(db, args, actor = {}) {
   if (!o) throw new Error(`no oracle ${s.oracle}: declare it first`);
   const cls = (await q(db, `SELECT @rid AS rid FROM Entity WHERE _kind = 'class' AND (_class_key = :k OR _class_name = :k) LIMIT 1`, { k: String(args.classKey ?? args.class ?? "").trim() }))[0];
   if (!cls) throw new Error(`no class ${args.classKey ?? args.class}`);
-  await c(db, `DELETE FROM SOURCED_FROM WHERE out = :c AND in = :o`, { c: rid(cls.rid), o: rid(o) });
+  for (const x of await q(db, `SELECT @rid AS rid FROM (SELECT expand(inE('SOURCED_FROM')) FROM ${rid(o)}) WHERE @out = '${rid(cls.rid)}'`, {})) await c(db, `DELETE FROM ${rid(x.rid)}`);
   const by = String(actor.user ?? "system").slice(0, 80);
   await c(db, 
     `CREATE EDGE SOURCED_FROM FROM ${rid(cls.rid)} TO ${rid(o)} SET collection = :col, views = :views, declared_by = :who, at = :at, via = :via`,
@@ -66,11 +66,13 @@ export async function declareSource(db, args, actor = {}) {
 
 /** the class's own SOURCED_FROM edges (the inherited walk lands with retrieval in Phase 4) */
 export async function sourcesOfClass(db, classRid) {
-  const rows = await q(db, 
-    `SELECT @rid AS rid, collection, views, declared_by, at, via, in._oracle_name AS oracle FROM SOURCED_FROM WHERE out = :c`,
-    { c: rid(classRid) },
+  const rows = await q(db,
+    `SELECT @rid AS rid, @in AS oracle_rid, collection, views, declared_by, at, via FROM (SELECT expand(outE('SOURCED_FROM')) FROM ${rid(classRid)})`,
+    {},
   );
-  return rows.map((r) => ({ ...r, rid: String(r.rid), inherited: false }));
+  const names = rows.length ? await q(db, `SELECT @rid AS rid, _oracle_name AS oracle FROM [${rows.map((r) => rid(r.oracle_rid)).join(",")}]`, {}) : [];
+  const nameOf = new Map(names.map((n) => [String(n.rid), n.oracle]));
+  return rows.map((r) => ({ ...r, rid: String(r.rid), oracle: nameOf.get(String(r.oracle_rid)) ?? null, inherited: false }));
 }
 
 /** a likely edge (one per oracle): records of this kind are probably kept there */
@@ -81,13 +83,13 @@ export async function likelyIn(db, args, actor = {}) {
   const inst = rid(args.instance);
   const by = String(actor.user ?? "system").slice(0, 80);
   const at = new Date().toISOString();
-  const had = (await q(db, `SELECT @rid AS rid FROM LIKELY_IN WHERE out = :i AND in = :o LIMIT 1`, { i: inst, o: rid(o) }))[0];
+  const had = (await q(db, `SELECT @rid AS rid FROM (SELECT expand(inE('LIKELY_IN')) FROM ${rid(o)}) WHERE @out = '${inst}' LIMIT 1`, {}))[0];
   if (had) return { likely: String(had.rid), oracle: l.oracle, existing: true };
   await c(db, 
     `CREATE EDGE LIKELY_IN FROM ${inst} TO ${rid(o)} SET score = :score, pathway = :pw, failed_views = '[]', made_by = :who, at = :at`,
     { score: l.score, pw: l.pathway, who: by, at },
   );
-  return { likely: String((await q(db, `SELECT @rid AS rid FROM LIKELY_IN WHERE out = :i AND in = :o LIMIT 1`, { i: inst, o: rid(o) }))[0]?.rid ?? ""), oracle: l.oracle, existing: false };
+  return { likely: String((await q(db, `SELECT @rid AS rid FROM (SELECT expand(inE('LIKELY_IN')) FROM ${rid(o)}) WHERE @out = '${inst}' LIMIT 1`, {}))[0]?.rid ?? ""), oracle: l.oracle, existing: false };
 }
 
 /** a hint that missed: the tried-and-empty read lands on the likely edge (created if none) and dents the oracle's track */
@@ -113,14 +115,15 @@ export async function resolveIn(db, args, actor = {}) {
   const inst = rid(args.instance);
   const by = String(actor.user ?? "system").slice(0, 80);
   const at = new Date().toISOString();
-  const twin = (await q(db, `SELECT out AS holder, @rid AS erid FROM RESOLVED_IN WHERE identity = :id AND out != :i LIMIT 1`, { id: r.identity, i: inst }))[0];
+  const twins = await q(db, `SELECT @rid AS erid, @out AS holder FROM RESOLVED_IN WHERE identity = :id`, { id: r.identity });
+  const twin = twins.find((x) => String(x.holder) !== inst);
   if (twin) return { twin: String(twin.holder), identity: r.identity, oracle: r.oracle };
-  await c(db, `DELETE FROM LIKELY_IN WHERE out = :i AND in = :o`, { i: inst, o: rid(o) });
+  for (const x of await q(db, `SELECT @rid AS rid FROM (SELECT expand(inE('LIKELY_IN')) FROM ${rid(o)}) WHERE @out = '${inst}'`, {})) await c(db, `DELETE FROM ${rid(x.rid)}`);
   await c(db, 
     `CREATE EDGE RESOLVED_IN FROM ${inst} TO ${rid(o)} SET identity = :id, collection = :col, handle = :h, quality = :q, view = :view, receipts = '[]', resolved_by = :who, pathway = :pw, resolved_at = :at`,
     { id: r.identity, col: r.collection, h: r.handle, q: r.quality, view: json(r.view), who: by, pw: r.provenance.declared_by ?? "signal", at },
   );
-  const erid = String((await q(db, `SELECT @rid AS rid FROM RESOLVED_IN WHERE identity = :id AND out = :i LIMIT 1`, { id: r.identity, i: inst }))[0]?.rid ?? "");
+  const erid = String((await q(db, `SELECT @rid AS rid, @out AS holder FROM RESOLVED_IN WHERE identity = :id`, { id: r.identity })).find((x) => String(x.holder) === inst)?.rid ?? "");
   const parked = await attachParkedReceipts(db, erid, r.identity, o);
   await bumpTrack(db, r.oracle, "hints_worked");
   return { resolved: erid, identity: r.identity, oracle: r.oracle, receipts_attached: parked };
@@ -172,9 +175,15 @@ async function bumpTrack(db, name, key) {
 /** an instance's oracle edges, worker-facing: the line, the view, its track, the hint-misses, the receipts */
 export async function oracleEdgesOf(db, instanceRid) {
   const inst = rid(instanceRid);
-  const likely = (await q(db, `SELECT @rid AS rid, in._oracle_name AS oracle, score, pathway, failed_views, made_by, at FROM LIKELY_IN WHERE out = :i`, { i: inst })).map((r) => ({ ...r, rid: String(r.rid), state: "likely", failed_views: asArray(r.failed_views) }));
-  const resolved = (await q(db, `SELECT @rid AS rid, in._oracle_name AS oracle, identity, collection, handle, quality, view, receipts, resolved_by, resolved_at FROM RESOLVED_IN WHERE out = :i`, { i: inst })).map((r) => ({ ...r, rid: String(r.rid), state: "resolved", receipts: asArray(r.receipts) }));
-  return [...likely, ...resolved];
+  const likely = await q(db, `SELECT @rid AS rid, @in AS oracle_rid, score, pathway, failed_views, made_by, at FROM (SELECT expand(outE('LIKELY_IN')) FROM ${inst})`, {});
+  const resolved = await q(db, `SELECT @rid AS rid, @in AS oracle_rid, identity, collection, handle, quality, view, receipts, resolved_by, resolved_at FROM (SELECT expand(outE('RESOLVED_IN')) FROM ${inst})`, {});
+  const orids = [...likely, ...resolved].map((r) => rid(r.oracle_rid));
+  const names = orids.length ? await q(db, `SELECT @rid AS rid, _oracle_name AS name FROM [${[...new Set(orids)].join(",")}]`, {}) : [];
+  const nameOf = new Map(names.map((n) => [String(n.rid), n.name]));
+  return [
+    ...likely.map((r) => ({ ...r, rid: String(r.rid), oracle: nameOf.get(String(r.oracle_rid)) ?? null, state: "likely", failed_views: asArray(r.failed_views) })),
+    ...resolved.map((r) => ({ ...r, rid: String(r.rid), oracle: nameOf.get(String(r.oracle_rid)) ?? null, state: "resolved", receipts: asArray(r.receipts) })),
+  ];
 }
 
 const asArray = (v) => (Array.isArray(v) ? v : typeof v === "string" ? JSON.parse(v || "[]") : []);
@@ -191,24 +200,31 @@ export async function oraclePayloadFor(db, rids) {
   const want = [...new Set((rids ?? []).map((r) => String(r ?? "")))].filter((r) => RID_RE.test(r));
   const out = new Map(want.map((r) => [r, []]));
   if (!want.length) return out;
-  const list = `[${want.join(",")}]`;
-  const likely = await q(db, `SELECT out AS holder, in._oracle_name AS oracle, in._hints_worked AS worked, in._hints_missed AS missed, score, pathway, failed_views FROM LIKELY_IN WHERE out IN ${list}`, {});
-  const resolved = await q(db, `SELECT out AS holder, in._oracle_name AS oracle, in._hints_worked AS worked, in._hints_missed AS missed, identity, collection, handle, quality, view, receipts, resolved_by, resolved_at FROM RESOLVED_IN WHERE out IN ${list}`, {});
+  const likely = [], resolved = [];
+  for (const r of want) {
+    likely.push(...(await q(db, `SELECT @out AS holder, @in AS oracle_rid, score, pathway, failed_views FROM (SELECT expand(outE('LIKELY_IN')) FROM ${r})`, {})));
+    resolved.push(...(await q(db, `SELECT @out AS holder, @in AS oracle_rid, identity, collection, handle, quality, view, receipts, resolved_by, resolved_at FROM (SELECT expand(outE('RESOLVED_IN')) FROM ${r})`, {})));
+  }
+  const orids = [...likely, ...resolved].map((r) => rid(r.oracle_rid));
+  const names = orids.length ? await q(db, `SELECT @rid AS rid, _oracle_name AS name, _hints_worked AS worked, _hints_missed AS missed FROM [${[...new Set(orids)].join(",")}]`, {}) : [];
+  const oracleOf = new Map(names.map((n) => [String(n.rid), n]));
   for (const r of likely) {
     const misses = asArray(r.failed_views);
+    const orc = oracleOf.get(String(r.oracle_rid));
     out.get(String(r.holder))?.push({
-      line: oracleLineOf({ state: "likely", oracle: r.oracle }),
-      state: "likely", oracle: r.oracle, ...(r.score ?? null) !== null ? { score: r.score } : {}, pathway: r.pathway ?? null,
+      line: oracleLineOf({ state: "likely", oracle: orc?.name }),
+      state: "likely", oracle: orc?.name ?? null, ...(r.score ?? null) !== null ? { score: r.score } : {}, pathway: r.pathway ?? null,
       misses,
-      track: { worked: Number(r.worked ?? 0), missed: Number(r.missed ?? 0) },
+      track: { worked: Number(orc?.worked ?? 0), missed: Number(orc?.missed ?? 0) },
     });
   }
   for (const r of resolved) {
     const view = typeof r.view === "string" ? JSON.parse(r.view || "null") : r.view ?? null;
     const receipts = asArray(r.receipts);
+    const orc = oracleOf.get(String(r.oracle_rid));
     out.get(String(r.holder))?.push({
-      line: oracleLineOf({ state: "resolved", oracle: r.oracle, collection: r.collection, handle: r.handle }),
-      state: "resolved", oracle: r.oracle, identity: r.identity, collection: r.collection, handle: r.handle, quality: r.quality ?? null,
+      line: oracleLineOf({ state: "resolved", oracle: orc?.name, collection: r.collection, handle: r.handle }),
+      state: "resolved", oracle: orc?.name ?? null, identity: r.identity, collection: r.collection, handle: r.handle, quality: r.quality ?? null,
       view, receipts: receipts.length, last_receipt: receipts.at(-1) ?? null,
       track: { worked: Number(r.worked ?? 0), missed: Number(r.missed ?? 0) },
     });
@@ -228,7 +244,8 @@ export async function describeOracles(db, names) {
 
 /** reconcile: re-run a resolved edge's stored view and say whether it still presents exactly the keyed row */
 export async function rerunView(db, edgeRid, runRead, keyCol = null) {
-  const e = (await q(db, `SELECT identity, in._oracle_name AS oracle, collection, handle, view, quality FROM RESOLVED_IN WHERE @rid = :r LIMIT 1`, { r: rid(edgeRid) }))[0];
+  const e0 = (await q(db, `SELECT identity, @in AS oracle_rid, collection, handle, view, quality FROM RESOLVED_IN WHERE @rid = :r LIMIT 1`, { r: rid(edgeRid) }))[0];
+  const e = e0 ? { ...e0, oracle: (await q(db, `SELECT _oracle_name AS name FROM ${rid(e0.oracle_rid)}`, {}))[0]?.name ?? null } : null;
   if (!e) throw new Error(`no resolved edge ${edgeRid}`);
   const view = typeof e.view === "string" ? JSON.parse(e.view || "null") : e.view;
   if (!view) return { ok: false, why: "the edge holds no view" };
@@ -244,7 +261,7 @@ export async function rerunView(db, edgeRid, runRead, keyCol = null) {
     fc: named.length ? 0 : Number(e.fail_count ?? 0) + 1,
   });
   if (!named.length) {
-    const inst = (await q(db, `SELECT out AS o FROM RESOLVED_IN WHERE @rid = :r LIMIT 1`, { r: rid(edgeRid) }))[0];
+    const inst = (await q(db, `SELECT @out AS o FROM RESOLVED_IN WHERE @rid = :r LIMIT 1`, { r: rid(edgeRid) }))[0];
     await recordHintMiss(db, { instance: String(inst.o), oracle: String(e.oracle ?? ""), operation: view.operation, arguments: view.arguments, why: "reconcile: the keyed row is gone" });
     return { ok: false, rows: rows.length, why: "returns rows, none with the key" };
   }

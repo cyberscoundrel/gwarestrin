@@ -28,22 +28,39 @@ function fakeDb() {
         const x = s.classes.get(p.k);
         return x ? [{ rid: x.rid }] : [];
       }
-      if (sql.startsWith("SELECT @rid AS rid, collection, views")) {
-        return s.sourced.filter((e) => e.out === p.c).map((e) => ({ rid: e.rid, collection: e.collection, views: e.views, oracle: s.byRid[e.in], declared_by: e.declared_by }));
+      if (sql.startsWith("SELECT @rid AS rid FROM (SELECT expand(inE('LIKELY_IN'))")) {
+        const orc = sql.match(/FROM (#\d+:\d+)\)/)[1];
+        const inst = sql.match(/@out = '(#\d+:\d+)'/)[1];
+        return s.likely.filter((x) => x.out === inst && x.in === orc).map((x) => ({ rid: x.rid }));
       }
-      if (sql.startsWith("SELECT @rid AS rid FROM LIKELY_IN WHERE out = :i AND in = :o")) {
-        return s.likely.filter((e) => e.out === p.i && e.in === p.o).map((e) => ({ rid: e.rid }));
+      if (sql.startsWith("SELECT @rid AS rid FROM (SELECT expand(inE('SOURCED_FROM'))")) {
+        const orc = sql.match(/FROM (#\d+:\d+)\)/)[1];
+        const cls = sql.match(/@out = '(#\d+:\d+)'/)[1];
+        return s.sourced.filter((x) => x.out === cls && x.in === orc).map((x) => ({ rid: x.rid }));
       }
-      if (sql.startsWith("SELECT failed_views FROM LIKELY_IN")) {
-        const e = s.likely.find((x) => x.rid === p.r);
-        return e ? [{ failed_views: JSON.stringify(e.failed_views) }] : [];
+      if (sql.startsWith("SELECT @rid AS rid, @in AS oracle_rid, collection, views")) {
+        const cls = sql.match(/FROM (#\d+:\d+)\)/)[1];
+        return s.sourced.filter((x) => x.out === cls).map((x) => ({ rid: x.rid, oracle_rid: x.in, collection: x.collection, views: x.views, declared_by: x.declared_by, at: x.at, via: x.via }));
       }
-      if (sql.startsWith("SELECT out AS holder, @rid AS erid FROM RESOLVED_IN WHERE identity = :id")) {
-        const e = s.resolved.find((x) => x.identity === p.id && x.out !== p.i);
-        return e ? [{ holder: e.out, erid: e.rid }] : [];
+      if (sql.startsWith("SELECT @rid AS rid, @in AS oracle_rid, score")) {
+        const inst = sql.match(/FROM (#\d+:\d+)\)/)[1];
+        return s.likely.filter((x) => x.out === inst).map((x) => ({ rid: x.rid, oracle_rid: x.in, score: x.score, pathway: x.pathway, failed_views: JSON.stringify(x.failed_views), made_by: x.made_by, at: x.at }));
       }
-      if (sql.startsWith("SELECT @rid AS rid FROM RESOLVED_IN WHERE identity = :id AND out = :i")) {
-        return s.resolved.filter((x) => x.identity === p.id && x.out === p.i).map((x) => ({ rid: x.rid }));
+      if (sql.startsWith("SELECT @rid AS rid, @in AS oracle_rid, identity")) {
+        const inst = sql.match(/FROM (#\d+:\d+)\)/)[1];
+        return s.resolved.filter((x) => x.out === inst).map((x) => ({ rid: x.rid, oracle_rid: x.in, identity: x.identity, collection: x.collection, handle: x.handle, quality: x.quality, view: JSON.stringify(x.view), receipts: JSON.stringify(x.receipts), resolved_by: x.resolved_by, resolved_at: x.resolved_at }));
+      }
+      if (sql.startsWith("SELECT @out AS holder, @in AS oracle_rid, score")) {
+        const inst = sql.match(/FROM (#\d+:\d+)\)/)[1];
+        return s.likely.filter((x) => x.out === inst).map((x) => ({ holder: x.out, oracle_rid: x.in, score: x.score, pathway: x.pathway, failed_views: JSON.stringify(x.failed_views) }));
+      }
+      if (sql.startsWith("SELECT @out AS holder, @in AS oracle_rid, identity")) {
+        const inst = sql.match(/FROM (#\d+:\d+)\)/)[1];
+        return s.resolved.filter((x) => x.out === inst).map((x) => ({ holder: x.out, oracle_rid: x.in, identity: x.identity, collection: x.collection, handle: x.handle, quality: x.quality, view: JSON.stringify(x.view), receipts: JSON.stringify(x.receipts), resolved_by: x.resolved_by, resolved_at: x.resolved_at }));
+      }
+      if (sql.startsWith("SELECT @rid AS erid, @out AS holder FROM RESOLVED_IN WHERE identity = :id") || sql.startsWith("SELECT @rid AS rid, @out AS holder FROM RESOLVED_IN WHERE identity = :id")) {
+        const holderKey = sql.includes("@rid AS erid") ? "erid" : "rid";
+        return s.resolved.filter((x) => x.identity === p.id).map((x) => ({ [holderKey]: x.rid, holder: x.out }));
       }
       if (sql.startsWith("SELECT @rid AS rid FROM RESOLVED_IN WHERE identity = :id LIMIT 1")) {
         const e = s.resolved.find((x) => x.identity === p.id);
@@ -57,25 +74,31 @@ function fakeDb() {
         const x = [...s.oracles.values()].find((o1) => o1.rid === p.o);
         return x ? [{ _unattached_receipts: JSON.stringify(x.unattached ?? []) }] : [];
       }
-      if (sql.startsWith("SELECT @rid AS rid, in._oracle_name AS oracle, score")) {
-        return s.likely.filter((x) => x.out === p.i).map((x) => ({ rid: x.rid, oracle: s.byRid[x.in], score: x.score, pathway: x.pathway, failed_views: JSON.stringify(x.failed_views), state: "likely" }));
+      if (sql.startsWith("SELECT failed_views FROM LIKELY_IN")) {
+        const e = s.likely.find((x) => x.rid === p.r);
+        return e ? [{ failed_views: JSON.stringify(e.failed_views) }] : [];
       }
-      if (sql.startsWith("SELECT out AS holder, in._oracle_name AS oracle, in._hints_worked AS worked, in._hints_missed AS missed, score") || sql.startsWith("SELECT out AS holder, in._oracle_name AS oracle, in._hints_worked AS worked, in._hints_missed AS missed, identity")) {
-        const rids = (sql.match(/IN \[(#\d+:\d+(?:,#\d+:\d+)*)\]/) ?? [])[1]?.split(",") ?? [];
-        const resolvedArm = sql.includes(", identity");
-        const rows = (resolvedArm ? s.resolved : s.likely).filter((x) => rids.includes(x.out));
-        return rows.map((x) => ({ holder: x.out, oracle: s.byRid[x.in], worked: s.oracles.get(s.byRid[x.in])?.w ?? 0, missed: s.oracles.get(s.byRid[x.in])?.m ?? 0, ...(resolvedArm ? { identity: x.identity, collection: x.collection, handle: x.handle, quality: x.quality, view: JSON.stringify(x.view), receipts: JSON.stringify(x.receipts) } : { score: x.score, pathway: x.pathway, failed_views: JSON.stringify(x.failed_views) }) }));
-      }
-      if (sql.startsWith("SELECT @rid AS rid, in._oracle_name AS oracle, identity")) {
-        return s.resolved.filter((x) => x.out === p.i).map((x) => ({ rid: x.rid, oracle: s.byRid[x.in], identity: x.identity, collection: x.collection, handle: x.handle, quality: x.quality, view: JSON.stringify(x.view), receipts: JSON.stringify(x.receipts), state: "resolved" }));
-      }
-      if (sql.startsWith("SELECT identity, in._oracle_name AS oracle, collection, handle, view")) {
+      if (sql.startsWith("SELECT identity, @in AS oracle_rid, collection, handle, view")) {
         const e = s.resolved.find((x) => x.rid === p.r);
-        return e ? [{ identity: e.identity, oracle: s.byRid[e.in], collection: e.collection, handle: e.handle, view: JSON.stringify(e.view), quality: e.quality }] : [];
+        if (!e) return [];
+        const name = s.byRid[e.in];
+        return [{ identity: e.identity, oracle_rid: e.in, collection: e.collection, handle: e.handle, view: JSON.stringify(e.view), quality: e.quality, name }];
       }
-      if (sql.startsWith("SELECT out AS o FROM RESOLVED_IN")) {
+      if (sql.startsWith("SELECT _oracle_name AS name FROM #")) {
+        const x = s.oracles.get(sql.match(/FROM #\d+:\d+/) ? s.byRid[sql.match(/(#\d+:\d+)/)[1]] : null);
+        return x ? [{ name: x.name }] : [];
+      }
+      if (sql.startsWith("SELECT @out AS o FROM RESOLVED_IN WHERE @rid = :r")) {
         const e = s.resolved.find((x) => x.rid === p.r);
         return e ? [{ o: e.out }] : [];
+      }
+      if (/^SELECT @rid AS rid, _oracle_name AS oracle FROM \[/.test(sql)) {
+        const rids = sql.match(/\[([^\]]+)\]/)[1].split(",");
+        return rids.map((r) => ({ rid: r, oracle: s.byRid[r] }));
+      }
+      if (/^SELECT @rid AS rid, _oracle_name AS name, _hints_worked AS worked, _hints_missed AS missed FROM \[/.test(sql)) {
+        const rids = sql.match(/\[([^\]]+)\]/)[1].split(",");
+        return rids.map((r) => { const x = s.oracles.get(s.byRid[r]); return { rid: r, name: s.byRid[r], worked: x?.w ?? 0, missed: x?.m ?? 0 }; });
       }
       return [];
     },
@@ -130,8 +153,11 @@ function fakeDb() {
         s.likely.push({ rid: next(), out: sql.match(/FROM (#\d+:\d+)/)[1], in: sql.match(/TO (#\d+:\d+)/)[1], score: p.score, pathway: p.pw, failed_views: [] });
         return;
       }
-      if (sql.startsWith("DELETE FROM LIKELY_IN")) {
-        s.likely = s.likely.filter((e) => !(e.out === p.i && e.in === p.o));
+      if (sql.startsWith("DELETE FROM #")) {
+        const r = sql.match(/DELETE FROM (#\d+:\d+)/)[1];
+        s.likely = s.likely.filter((e) => e.rid !== r);
+        s.resolved = s.resolved.filter((e) => e.rid !== r);
+        s.sourced = s.sourced.filter((e) => e.rid !== r);
         return;
       }
       if (sql.startsWith("CREATE EDGE RESOLVED_IN")) {
