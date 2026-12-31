@@ -418,6 +418,17 @@ Merged 2026-12-30 from `claude/oracle-signals` (the Organization Model build + t
 - Connector registry: `model/sources.js SOURCE_VIA = ["dab-mcp", "mcp-generic", "http-rest"]` — dab-mcp is the transport that speaks today; the others accept declarations (R2) pending adapters.
 - The homelab host carried 114 unpushed commits on its deploy checkout (the December app line: gwnext test stack, december.md tool tables, December graph tools, provisioner changes). Preserved as branch **`host/december-line`** @ 31efcb3 on the host — NOT yet reconciled with main; that reconciliation is its own pass (it touches graph-rag/src areas the oracle-signals merge also changed).
 
+## 3i-4. graph-rag owns the pool; the instance hosts agents (the runner)
+
+Since the december-line merge (2026-12-31): **graph-rag is responsible for agent pooling and execution** — its `runner.js` claims threads from its own `worker-pool`, decides turns, and drives agent lifecycle **through** the admin instance's generic agent-host API (`/api/agent-host/*`). The instance is the execution substrate only: it creates the agent under the graph worker profile, provisions the OpenShell sandbox, runs turns, and "knows nothing of the work".
+
+- **Token flow**: the provisioner issues `instances/.agent-host-token` (0600) once, writes it into the admin instance's metadata (`values.agentHost.token`) and into graph-rag's config (`/app/config/agent-host-token`, mounted; `AGENT_HOST_TOKEN_FILE`) at every start. Bearer-authed, timing-safe, ≥32 chars.
+- **Semantics**: `AGENT_HOST_URL` empty = graph-rag starts no agents, the queue waits; on restart `recover()` requeues running threads and closes cut-short runs. Host unreachable mid-turn = the turn counts as lost (the conversation is kept on the instance).
+- **The instance-side graph worker pool is gone**: `packages/server/src/agents/graph-pool.ts` deleted; `http/agent-host.ts` + `agents/turns.ts` in its place. graph-rag keeps a root-only `/api/worker/threads/claim` for compatibility only — nothing claims from it.
+- **Verified live**: hosted agents ("graph · 1 section at …") filed instances and links on the dev graph (e.g. "Velkomar press brake" by `admin/worker:768e0202`) with `ds-flash` via OpenRouter in OpenShell sandboxes.
+- **The write guard is a worker setting** (off by default): `writeGuard` in the worker policy (PUT /api/worker; the pages' Worker settings switch). It gates graph-worker text (note updates, link/relationship words, instance names, the report) that would carry names/codes/numbers its readers can't see from their positions — the confused-deputy hole of admin-reading workers. The read memory (FilingRead rows, watched tool results) accrues whether it's on or off, so turning it on later is seamless. It is graph-internal: OpenShell/MCP/account-level/interface gating are separate layers and unaffected.
+- **Orphaned sandboxes**: none — the old pool's "gave back N sandboxes" were capacity slots (agent records), not gateway state; the gateway holds no stale VMs.
+
 ## 3j. Mac → homelab access (WARP-to-WARP) troubleshooting
 
 Path: Mac WARP client → Cloudflare → homelab WARP client (`100.96.0.10`,
