@@ -177,6 +177,8 @@ export interface GraphWorkerView {
   /** the profile on the agent host its agents are made under */
   profile_id?: string | null;
   connect_pass?: { enabled: boolean; everyMinutes?: number } | null;
+  /** the write guard's enforcement switch (worker text carrying what its readers can't see); off by default */
+  writeGuard?: boolean;
   /** a model and a limit per level of work (unset: the profile's own model, no limit) */
   level_models?: Partial<Record<Level, HostModel>>;
   level_limits?: Partial<Record<Level, number>>;
