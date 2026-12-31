@@ -58,7 +58,7 @@ const MAX_INSTRUCTIONS = 12_000;
 export async function serverInstructions(server: AttachedServer): Promise<string | null> {
   if (!server.def.url || server.def.disabled) return null;
   try {
-    const text = (await clientFor(server, 8_000).instructions())?.trim();
+    const text = (await clientFor(server, 3_000).instructions())?.trim();
     if (!text) return null;
     if (text.length <= MAX_INSTRUCTIONS) return text;
     log.warn(`${server.name}: its instructions are ${text.length} characters; only the first ${MAX_INSTRUCTIONS} are used`);
