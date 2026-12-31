@@ -459,7 +459,6 @@ async function boot() {
     // a rule change still being worked through: at boot it is what a restart left
     void loops.run("re-homing", settleTightening);
     setInterval(() => void loops.run("re-homing", settleTightening), 10_000);
-    await ensureMasterSchema();
     const seeded = await seedOraclesFromSources();
     if (seeded) log.info(`oracles: ${seeded} data source${seeded === 1 ? "" : "s"} declared by the environment`);
     setInterval(() => void loops.run("batches", batchTick), 30_000);
