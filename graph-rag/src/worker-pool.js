@@ -20,7 +20,7 @@ import { briefSource } from "./model/sources.js";
 import { ensureFilingSchema, jobContext, liveEnv } from "./filing.js";
 import { collectWrites } from "./job-writes.js";
 import { ensureSourceLogSchema, logEnv, settleProposals } from "./source-log.js";
-import { hiddenIn, openMemory, readAbove } from "./write-guard.js";
+import { hiddenIn, openMemory, readAbove, setWriteGuard } from "./write-guard.js";
 import { entriesByUser, positionMap, SCOPED } from "./scope.js";
 import { describeEntry } from "./data-entry.js";
 import { sectionText } from "./connections.js";
@@ -28,7 +28,7 @@ import { sectionText } from "./connections.js";
 /** ---- the graph worker: a job queue and loop ---- */
 
 // the worker's settings come from the admin's "Graph worker" profile (PUT /api/worker)
-export let worker = { enabled: true, model: "", instructions: "", profile: null, profile_id: null, connect_pass: null, level_models: {}, level_limits: {}, pool: { ...POOL_DEFAULTS }, updated_by: null, updated_at: null };
+export let worker = { enabled: true, model: "", instructions: "", profile: null, profile_id: null, connect_pass: null, writeGuard: false, level_models: {}, level_limits: {}, pool: { ...POOL_DEFAULTS }, updated_by: null, updated_at: null };
 // only a model someone chose: falling back to the grader's would spend its quota on every write
 export const workerModel = () => worker.model || WORKER_MODEL;
 const workerUsage = { day: "", calls: 0 }; // model calls today (WORKER_DAILY_CALLS caps them)
@@ -37,6 +37,7 @@ let workerTicking = false;
 /** the worker's settings, replaced as a whole (PUT /api/worker) */
 export function setWorker(next) {
   worker = next;
+  setWriteGuard(worker.writeGuard === true);
 }
 
 export async function ensureWorkerSchema() {
@@ -64,6 +65,7 @@ export async function ensureWorkerSchema() {
     if (row) {
       const saved = JSON.parse(row.json);
       worker = { ...worker, ...saved, pool: poolSettings(saved.pool ?? {}, POOL_DEFAULTS), updated_by: row.updated_by ?? null, updated_at: row.updated_at ?? null };
+      setWriteGuard(worker.writeGuard === true);
     }
   } catch {
     /* defaults */
@@ -402,7 +404,8 @@ async function jobResult(jobId, summary) {
   const env = await liveEnv();
   const ctx = await jobContext({ role: { job: jobId } });
   const said = String(summary ?? "").trim().slice(0, 2000);
-  const keep = ctx && said ? await readAbove(env, ctx).then(async (above) => !above && !(await hiddenIn(env, ctx, said)).length).catch(() => false) : false;
+  // the guard off: the worker's report goes through untouched (the read memory still accrues)
+  const keep = worker.writeGuard !== true ? true : ctx && said ? await readAbove(env, ctx).then(async (above) => !above && !(await hiddenIn(env, ctx, said)).length).catch(() => false) : false;
   return { writes: await collectWrites(jobId), report: keep ? said : null };
 }
 

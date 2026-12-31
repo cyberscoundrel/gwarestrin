@@ -19,6 +19,7 @@
     model: w.model ?? "",
     instructions: w.instructions ?? "",
     connectPass: w.connect_pass?.enabled !== false,
+    writeGuard: w.writeGuard === true,
     models: { "1": keyOf(w.level_models?.["1"]), "2": keyOf(w.level_models?.["2"]), "3": keyOf(w.level_models?.["3"]) } as Record<Level, string>,
     limits: { "1": w.level_limits?.["1"] ?? null, "2": w.level_limits?.["2"] ?? null, "3": w.level_limits?.["3"] ?? null } as Record<Level, number | null>,
   });
@@ -60,6 +61,7 @@
         model: draft.model,
         instructions: draft.instructions,
         connect_pass: { ...(status.connect_pass ?? {}), enabled: draft.connectPass },
+        writeGuard: draft.writeGuard,
         level_models: Object.fromEntries(LEVELS.map((l) => [l.id, model(draft.models[l.id])] as const).filter(([, m]) => m)) as Partial<Record<Level, HostModel>>,
         level_limits: Object.fromEntries(LEVELS.map((l) => [l.id, draft.limits[l.id]] as const).filter(([, n]) => n)) as Partial<Record<Level, number>>,
       });
@@ -122,6 +124,7 @@
   </div>
   <label class="flex items-start gap-3">
     <Switch checked={draft.connectPass} label="connecting pass" onchange={(v) => (draft.connectPass = v)} />
+    <Switch checked={draft.writeGuard} label="write guard (refuse worker text carrying what its readers can't see)" onchange={(v) => (draft.writeGuard = v)} />
     <span class="grid gap-0.5">
       <span class="text-sm text-fg">Connecting pass</span>
       <span class="text-xs text-faint">After filing goes quiet (at most hourly), an agent visits each note filed since the last pass and adds connections that are missing. It only adds.</span>

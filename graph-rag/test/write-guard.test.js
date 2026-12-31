@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { findText } from "../src/filing.js";
 import { parsePositionMap } from "../src/positions.js";
-import { guardText, matches, openMemory, readAbove, watchWorkerReads } from "../src/write-guard.js";
+import { guardText, matches, openMemory, readAbove, setWriteGuard, watchWorkerReads } from "../src/write-guard.js";
 
 const map = parsePositionMap(JSON.parse(readFileSync(new URL("./fixtures/positions.json", import.meta.url), "utf8")));
 const NOTE = "Diep is back on CNC 5 from Monday. Her lifting limit is cleared.";
@@ -20,6 +20,7 @@ const ctx = (over = {}) => ({ job: identity.role.job, record: "doc-1", sections:
 
 /** a job for a note at the floor by bob; dbo_Employee is above him (its class sits at the top), dbo_Job is his to read */
 async function setup({ note = NOTE, position = "floor", home = "floor", nodes = [], opened = true, stored = null } = {}) {
+  setWriteGuard(true);
   const h = { stored, refused: [], ctx: ctx({ home, recorder: { person: "bob", position } }) };
   const db = {
     async adbCommand(sql, _l, p = {}) {
@@ -174,4 +175,19 @@ test("thresholds: short words, two-digit numbers, years and ordinary words match
   assert.deepEqual(matches("How long will it take? Is it 42, or in 2026?", "", hidden, []), []);
   assert.deepEqual(matches("Did Long say so?", "", hidden, []).map((m) => m.value), ["long"]);
   assert.deepEqual(matches("Was it Kim Li?", "", hidden, []).map((m) => m.value), ["kim li"]);
+});
+
+test("the toggle: enforcement off passes guarded text through; on refuses the same text", async () => {
+  const h = await setup();
+  await h.readPeople();
+  setWriteGuard(false);
+  await h.write("is about Diep Nguyen").then(
+    () => assert.ok(true, "off: no refusal"),
+    (e) => assert.fail(`off: should not refuse: ${e.message}`),
+  );
+  setWriteGuard(true);
+  await assert.rejects(h.write("is about Diep Nguyen"), /Not written/, "on: the same text is refused");
+  setWriteGuard(false);
+  const w = (await import("../src/worker-pool.js")).worker;
+  assert.equal(w.writeGuard, false, "the worker policy's default is off");
 });

@@ -209,6 +209,7 @@ app.put("/api/worker", (req, res) => {
     // the profile on the agent host its agents are made under, the connecting pass, and a model and limit per level
     profile_id: typeof b.profile_id === "string" ? b.profile_id.slice(0, 128) : b.profile_id === null ? null : (worker.profile_id ?? null),
     connect_pass: b.connect_pass === undefined ? (worker.connect_pass ?? null) : passSetting(b.connect_pass),
+    writeGuard: typeof b.writeGuard === "boolean" ? b.writeGuard : worker.writeGuard === true,
     level_models: b.level_models === undefined ? (worker.level_models ?? {}) : levelMap(b.level_models, (m) => (typeof m?.provider === "string" && typeof m?.modelId === "string" ? { provider: m.provider, modelId: m.modelId } : null)),
     level_limits: b.level_limits === undefined ? (worker.level_limits ?? {}) : levelMap(b.level_limits, (n) => (Number.isInteger(n) && n >= 1 ? n : null)),
     pool: worker.pool,

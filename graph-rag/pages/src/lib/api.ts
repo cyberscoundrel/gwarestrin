@@ -108,6 +108,7 @@ export interface WorkerChanges {
   profile?: string | null;
   profile_id?: string | null;
   connect_pass?: { enabled: boolean; everyMinutes?: number } | null;
+  writeGuard?: boolean;
   level_models?: Partial<Record<Level, HostModel>>;
   level_limits?: Partial<Record<Level, number>>;
   pool?: Partial<PoolSettings>;

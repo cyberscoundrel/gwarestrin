@@ -25,6 +25,11 @@ import { canSee, EVERYONE } from "./positions.js";
 import { parseKey } from "./model/schema.js";
 
 /** a word shorter than this is no name to match (a two-letter surname is caught only within a full name) */
+/** enforcement toggle: the memory (FilingRead rows, watched tool results) always accrues, so turning the
+// guard on later is seamless — it starts with everything the workers read while it was off. Settings-set. */
+let guardOn = false;
+export const setWriteGuard = (on) => (guardOn = on === true);
+
 export const WORD_MIN = 3;
 /** a number with fewer digits than this is too common to mean anything; a bare year never counts */
 export const DIGITS_MIN = 3;
@@ -360,6 +365,7 @@ const counted = (found) => Object.entries(found.reduce((n, f) => ({ ...n, [f.kin
 
 /** refuse a worker's text its readers may not see (`what` it is, in plain words); what is logged is a count, never a value */
 export async function guardText(env, ctx, text, what, opts = {}) {
+  if (!guardOn) return;
   const found = await hiddenIn(env, ctx, text, opts);
   if (!found.length) return;
   log.info(`write guard: job ${ctx.job.slice(0, 8)}: refused ${what}: ${counted(found)}`);
