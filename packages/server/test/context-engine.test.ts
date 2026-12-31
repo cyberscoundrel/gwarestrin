@@ -1,107 +1,28 @@
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { runContextEngine } from "../src/analyze/engines.js";
+import { readOnlyTools, runContextEngine } from "../src/analyze/engines.js";
+import type { AttachedServer } from "../src/mcp/attached.js";
+import { mockMcp } from "./mock-mcp.js";
 
-// mock OpenAI endpoint: round 1 -> tool call, round 2 -> final block
-function mockLlm(opts: { toolName?: string; toolArgs?: Record<string, unknown>; fail?: boolean } = {}) {
+/** mock OpenAI endpoint: round 1 -> the given tool call, round 2 -> final block; keeps what it was sent */
+function mockLlm(call: { name: string; args: Record<string, unknown> }, fail = false) {
+  const requests: Array<{ messages: Array<{ role: string; content: string }>; tools: Array<{ function: { name: string } }> }> = [];
   const server = createServer((req, res) => {
     let body = "";
     req.on("data", (c) => (body += c));
     req.on("end", () => {
-      if (opts.fail) {
-        res.writeHead(500).end("boom");
-        return;
-      }
+      if (fail) return void res.writeHead(500).end("boom");
       const parsed = JSON.parse(body);
-      const last = parsed.messages.at(-1);
-      const msg =
-        last?.role === "tool"
-          ? { role: "assistant", content: "thinkcentre hosts gwarestrin, dab, arcadedb" }
-          : {
-              role: "assistant",
-              content: null,
-              tool_calls: [
-                {
-                  id: "c1",
-                  type: "function",
-                  function: { name: opts.toolName ?? "query_graph", arguments: JSON.stringify(opts.toolArgs ?? { query: "MATCH (m:Machine) RETURN m.name" }) },
-                },
-              ],
-            };
-      res.writeHead(200, { "content-type": "application/json" });
-      res.end(JSON.stringify({ choices: [{ message: msg }] }));
+      requests.push(parsed);
+      const message =
+        parsed.messages.at(-1)?.role === "tool"
+          ? { role: "assistant", content: "press 4 runs job 12" }
+          : { role: "assistant", content: null, tool_calls: [{ id: "c1", type: "function", function: { name: call.name, arguments: JSON.stringify(call.args) } }] };
+      res.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify({ choices: [{ message }] }));
     });
   });
-  return { server };
-}
-
-// mock MCP streamable-HTTP endpoint: initialize, tools/list, tools/call
-const TOOL_DEFS: Record<string, { name: string; description: string; inputSchema: Record<string, unknown> }> = Object.fromEntries(
-  ["query_graph", "search_graph", "schema_graph", "upsert_entities", "approve_write"].map((name) => [
-    name,
-    { name, description: name, inputSchema: { type: "object", properties: { query: { type: "string" } } } },
-  ]),
-);
-
-function mockMcp(opts: { tools?: string[] } = {}) {
-  const state = { calls: [] as Array<{ name: string; query: string }> };
-  const server = createServer((req, res) => {
-    let body = "";
-    req.on("data", (c) => (body += c));
-    req.on("end", () => {
-      const msg = JSON.parse(body);
-      if (msg.method === "initialize") {
-        res.writeHead(200, { "content-type": "application/json" });
-        res.end(JSON.stringify({ jsonrpc: "2.0", id: msg.id, result: { protocolVersion: "2025-06-18", capabilities: {}, serverInfo: { name: "mock", version: "0" } } }));
-        return;
-      }
-      if (msg.method === "notifications/initialized") {
-        res.writeHead(202).end();
-        return;
-      }
-      if (msg.method === "tools/list") {
-        res.writeHead(200, { "content-type": "application/json" });
-        res.end(
-          JSON.stringify({
-            jsonrpc: "2.0",
-            id: msg.id,
-            result: {
-              tools: opts.tools
-                ? opts.tools.map((t) => TOOL_DEFS[t])
-                : [
-                    { name: "query_graph", description: "read-only openCypher", inputSchema: { type: "object", properties: { query: { type: "string" } }, required: ["query"] } },
-                    { name: "search_graph", description: "semantic search", inputSchema: { type: "object", properties: { query: { type: "string" } }, required: ["query"] } },
-                  ],
-            },
-          }),
-        );
-        return;
-      }
-      if (msg.method === "tools/call") {
-        const name = String(msg.params?.name ?? "");
-        if (opts.tools && !opts.tools.includes(name)) {
-          // like graph-rag for an identity the tool isn't listed for
-          res.writeHead(200, { "content-type": "application/json" });
-          res.end(JSON.stringify({ jsonrpc: "2.0", id: msg.id, error: { code: -32602, message: `Tool ${name} not found` } }));
-          return;
-        }
-        const query = String(msg.params?.arguments?.query ?? "");
-        state.calls.push({ name, query });
-        res.writeHead(200, { "content-type": "application/json" });
-        res.end(
-          JSON.stringify({
-            jsonrpc: "2.0",
-            id: msg.id,
-            result: { content: [{ type: "text", text: JSON.stringify([{ name: "thinkcentre" }]) }] },
-          }),
-        );
-        return;
-      }
-      res.writeHead(400).end();
-    });
-  });
-  return { server, state };
+  return { server, requests };
 }
 
 let servers: Server[] = [];
@@ -109,87 +30,51 @@ beforeEach(() => (servers = []));
 afterEach(async () => {
   await Promise.all(servers.map((s) => new Promise((r) => s.close(() => r(undefined)))));
 });
-
 async function listen(s: Server): Promise<string> {
-  await new Promise((r) => s.listen(0, "127.0.0.1", r));
+  servers.push(s);
+  await new Promise((r) => s.listen(0, "127.0.0.1", () => r(undefined)));
   return `http://127.0.0.1:${(s.address() as AddressInfo).port}`;
 }
+const attached = async (name: string, mcp: ReturnType<typeof mockMcp>, extra: Partial<AttachedServer> = {}): Promise<AttachedServer> => ({ name, def: { url: await listen(mcp.server) }, ...extra });
 
-describe("runContextEngine (graph-rag)", () => {
-  it("resolves tools from tools/list, runs the loop, returns the block", async () => {
-    const llm = mockLlm();
-    const mcp = mockMcp();
-    servers.push(llm.server, mcp.server);
-    const result = await runContextEngine(
-      { type: "graph-rag" },
-      { firstPrompt: "what depends on thinkcentre?" },
-      { llm: { llmUrl: await listen(llm.server), llmKey: "x", model: "m" }, mcpUrl: await listen(mcp.server) },
-    );
-    expect(result.status).toBe("ok");
-    expect(result.block).toContain("thinkcentre hosts gwarestrin");
-    // tools/list + entity dictionary + the agent's tool call
-    expect(mcp.state.calls.length).toBeGreaterThanOrEqual(2);
-    expect(mcp.state.calls.every((c) => c.name === "query_graph")).toBe(true);
-  });
+const read = { annotations: { readOnlyHint: true } };
 
-  it("never forwards write queries to the graph", async () => {
-    const llm = mockLlm({ toolName: "query_graph", toolArgs: { query: "CREATE (n:X) RETURN n" } });
-    const mcp = mockMcp();
-    servers.push(llm.server, mcp.server);
-    const result = await runContextEngine(
-      { type: "graph-rag" },
-      { firstPrompt: "make a node" },
-      { llm: { llmUrl: await listen(llm.server), llmKey: "x", model: "m" }, mcpUrl: await listen(mcp.server) },
-    );
-    expect(result.status).toBe("ok");
-    expect(result.block).toBe("thinkcentre hosts gwarestrin, dab, arcadedb");
-    expect(mcp.state.calls.every((c) => !/^\s*CREATE/i.test(c.query))).toBe(true);
-  });
-
-  it("offers only read tools and works for identities without raw queries", async () => {
-    const llm = mockLlm({ toolName: "search_graph", toolArgs: { query: "thinkcentre" } });
-    const offered: string[][] = [];
-    const llmServer = llm.server;
-    llmServer.prependListener("request", (req) => {
-      let b = "";
-      req.on("data", (c) => (b += c));
-      req.on("end", () => offered.push((JSON.parse(b).tools ?? []).map((t: { function: { name: string } }) => t.function.name)));
+describe("the briefing (runContextEngine)", () => {
+  it("looks things up with the agent's own servers, offering only tools that read", async () => {
+    const notes = mockMcp({ instructions: "Search with search first.", tools: [{ name: "search", ...read }, { name: "save" }, { name: "remove", annotations: { readOnlyHint: false } }] });
+    const erp = mockMcp({ tools: [{ name: "read_records" }, { name: "delete_record" }] });
+    const llm = mockLlm({ name: "notes_search", args: { query: "press 4" } });
+    const result = await runContextEngine({}, { firstPrompt: "what runs on press 4?" }, {
+      llm: { llmUrl: await listen(llm.server), llmKey: "x", model: "m" },
+      servers: [await attached("notes", notes, { bearer: "agent-bearer" }), await attached("erp", erp, { readTools: ["read_records"] })],
     });
-    const mcp = mockMcp({ tools: ["search_graph", "schema_graph", "upsert_entities", "approve_write"] });
-    servers.push(llmServer, mcp.server);
-    const result = await runContextEngine(
-      { type: "graph-rag" },
-      { firstPrompt: "what depends on thinkcentre?" },
-      { llm: { llmUrl: await listen(llmServer), llmKey: "x", model: "m" }, mcpUrl: await listen(mcp.server) },
-    );
-    expect(result.status).toBe("ok");
-    expect(offered[0]).toEqual(["search_graph", "schema_graph"]);
-    expect(mcp.state.calls.map((c) => c.name)).toEqual(["search_graph"]);
+    expect(result).toEqual({ status: "ok", block: "press 4 runs job 12" });
+    expect(llm.requests[0]!.tools.map((t) => t.function.name)).toEqual(["notes_search", "erp_read_records"]);
+    // the server's own words go with its tools; the call reached it as the agent
+    expect(llm.requests[0]!.messages[0]!.content).toContain("Search with search first.");
+    expect(notes.calls).toEqual([{ name: "search", args: { query: "press 4" } }]);
+    expect(notes.auth.every((a) => a === "Bearer agent-bearer")).toBe(true);
+    expect(erp.auth.every((a) => a === undefined)).toBe(true);
   });
 
-  it("reports failed when the llm endpoint is down", async () => {
-    const llm = mockLlm({ fail: true });
-    const mcp = mockMcp();
-    servers.push(llm.server, mcp.server);
-    const result = await runContextEngine(
-      { type: "graph-rag" },
-      { firstPrompt: "hi" },
-      { llm: { llmUrl: await listen(llm.server), llmKey: "x", model: "m" }, mcpUrl: await listen(mcp.server) },
-    );
-    expect(result.status).toBe("failed");
-  });
-});
-
-describe("runContextEngine (lexical)", () => {
-  it("produces a deterministic block without any llm", async () => {
-    const mcp = mockMcp();
-    servers.push(mcp.server);
-    const result = await runContextEngine(
-      { type: "lexical" },
-      { firstPrompt: "what is thinkcentre?" },
-      { llm: { llmUrl: "http://127.0.0.1:1", llmKey: "x", model: "m" }, mcpUrl: await listen(mcp.server) },
-    );
+  it("never calls a tool it wasn't offered", async () => {
+    const notes = mockMcp({ tools: [{ name: "search", ...read }, { name: "save" }] });
+    const llm = mockLlm({ name: "notes_save", args: { text: "x" } });
+    const result = await runContextEngine({}, { firstPrompt: "keep this" }, { llm: { llmUrl: await listen(llm.server), llmKey: "x", model: "m" }, servers: [await attached("notes", notes)] });
     expect(result.status).toBe("ok");
-    expect(result.block).toContain("Knowledge graph overview");
+    expect(notes.calls).toEqual([]);
+  });
+
+  it("says why there is no briefing: nothing to look into, nothing that reads, or no model", async () => {
+    const llm = { llmUrl: "http://127.0.0.1:1", llmKey: "x", model: "m" };
+    expect((await runContextEngine({}, {}, { llm, servers: [] })).detail).toContain("no analysis input");
+    expect((await runContextEngine({}, { firstPrompt: "hi" }, { llm, servers: [await attached("w", mockMcp({ tools: [{ name: "save" }] }))] })).detail).toContain("only reads");
+    const down = mockLlm({ name: "x", args: {} }, true);
+    const r = await runContextEngine({}, { firstPrompt: "hi" }, { llm: { ...llm, llmUrl: await listen(down.server) }, servers: [await attached("n", mockMcp({ tools: [{ name: "search", ...read }] }))] });
+    expect(r.status).toBe("failed");
+  });
+
+  it("an entry's own list decides over the hint", () => {
+    expect(readOnlyTools([{ name: "a", ...read }, { name: "b" }], ["b"]).map((t) => t.name)).toEqual(["b"]);
   });
 });

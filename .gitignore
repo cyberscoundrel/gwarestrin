@@ -30,3 +30,10 @@ instances/
 
 # OpenShell deployment PKI (private keys)
 openshell/pki/
+
+# the graph pages' routes hold the proxy's secret (written by the provisioner)
+traefik/dynamic/graph-pages.yml
+
+# gwnext test stack (docker-compose.gwnext.yml): runtime files, secrets
+.gwnext/
+graph-rag-config/

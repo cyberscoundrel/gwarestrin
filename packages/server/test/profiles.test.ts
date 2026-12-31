@@ -1,4 +1,4 @@
-import { mkdtemp, readFile } from "node:fs/promises";
+import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -34,29 +34,28 @@ describe("ProfileStore", () => {
     const p = store.upsert(undefined, {
       name: "sql-analyst",
       defaults: { tier: "cloud", namePrefix: "sql-" },
-      mcpServers: ["mssql", "graph-rag"],
-      contextEngine: { type: "graph-rag", prompt: "analyze the sql estate" },
+      mcpServers: ["mssql", "notes"],
+      contextEngine: { type: "tools", prompt: "analyze the sql estate" },
       sharedTools: false,
     });
     expect(store.get(p.id)!.name).toBe("sql-analyst");
     expect(store.resolve("nonexistent").id).toBe("default");
-    expect(store.resolve(p.id).mcpServers).toEqual(["mssql", "graph-rag"]);
+    expect(store.resolve(p.id).mcpServers).toEqual(["mssql", "notes"]);
     // edit
     store.upsert(p.id, { name: "sql-analyst v2", mcpServers: "all" });
     expect(store.get(p.id)!.name).toBe("sql-analyst v2");
-    expect(store.get(p.id)!.contextEngine?.type).toBe("graph-rag"); // preserved
+    expect(store.get(p.id)!.contextEngine?.type).toBe("tools"); // preserved
     await store.flush();
   });
 
-  it("keeps a profile's positions until they're changed; an empty list clears them", async () => {
+  it("a profile an earlier version stored loads without the fields that are gone, its briefing kept", async () => {
+    await writeFile(
+      path.join(dir, "profiles.json"),
+      JSON.stringify({ profiles: [{ id: "p1", name: "floor", defaults: {}, mcpServers: ["notes"], instructions: "Be brief.", someOldField: ["x"], contextEngine: { type: "an-old-name", prompt: "the floor" } }] }),
+    );
     const store = new ProfileStore(dir);
     await store.load();
-    const p = store.upsert(undefined, { name: "floor assistant", mcpServers: "all", positions: ["pos-floor", "pos-floor"] });
-    expect(store.get(p.id)!.positions).toEqual(["pos-floor"]);
-    store.upsert(p.id, { name: "floor assistant", mcpServers: "all" });
-    expect(store.get(p.id)!.positions).toEqual(["pos-floor"]);
-    store.upsert(p.id, { name: "floor assistant", mcpServers: "all", positions: [] });
-    expect(store.get(p.id)!.positions).toBeUndefined();
+    expect(store.get("p1")).toEqual({ id: "p1", name: "floor", defaults: {}, mcpServers: ["notes"], instructions: "Be brief.", contextEngine: { type: "tools", prompt: "the floor" } });
     await store.flush();
   });
 

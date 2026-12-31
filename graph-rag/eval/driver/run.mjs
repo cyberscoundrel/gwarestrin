@@ -115,9 +115,9 @@ const addUsage = (role, u) => {
   writeFileSync(`${RUN_DIR}/usage-live.json`, JSON.stringify({ setup: SETUP, run: RUN, at: new Date().toISOString(), usage }));
 };
 
-// ---- the instruction texts, as the workspace builds them (packages/server graph-roles.ts) ----
-const { WORKER_INSTRUCTIONS } = await import(`${REPO}packages/server/src/agents/instructions/worker.ts`);
-const { MASTER_INSTRUCTIONS } = await import(`${REPO}packages/server/src/agents/instructions/master.ts`);
+// ---- the instruction texts: the worker's as graph-rag builds them (src/instructions.js), and the November orchestrator's ----
+const { WORKER_INSTRUCTIONS } = await import(`${REPO}graph-rag/src/instructions.js`);
+const { MASTER_INSTRUCTIONS } = await import("./master-instructions.mjs");
 function instructions(role) {
   const src = ["Your sources", ""];
   src.push(role === "worker" ? "- The knowledge graph (graph-rag): as the people who see your sections see it, and nothing above it." : "- The knowledge graph (graph-rag): the whole organization's, in full.");

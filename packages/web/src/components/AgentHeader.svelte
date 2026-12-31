@@ -35,15 +35,15 @@
   const hosts = $derived(record?.allowedHosts);
   const briefing = $derived.by((): { label: string; tone: "neutral" | "err" | "quiet"; title: string } => {
     const s = record?.contextStatus;
-    const source = profile?.contextEngine?.type;
+    const wanted = profile?.contextEngine !== undefined;
     if (s === "ok") {
-      return { label: "Briefing", tone: "neutral", title: `Briefing built${source ? ` by ${source}` : ""} from the knowledge graph` };
+      return { label: "Briefing", tone: "neutral", title: "Briefing built from this agent's tool connections" };
     }
     if (s === "failed") {
       return { label: "Briefing failed", tone: "err", title: "The briefing could not be built when this agent was created" };
     }
-    if (source) {
-      return { label: "No briefing", tone: "quiet", title: `The agent profile has a ${source} briefing, but none was built for this agent` };
+    if (wanted) {
+      return { label: "No briefing", tone: "quiet", title: "The agent profile has a briefing, but none was built for this agent" };
     }
     return { label: "No briefing", tone: "quiet", title: "This agent profile has no briefing" };
   });

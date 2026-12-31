@@ -1,44 +1,38 @@
 /**
- * HTTP: the MCP endpoint and the JSON API behind the people-facing UI (queue, positions, policy, worker, grants,
- * requests, entities).
+ * HTTP: the MCP endpoint and the JSON API behind the people-facing UI (queue, positions, policy, worker, grants, entities).
  */
 import express from "express";
 import { EVERYONE, heldPositions, homeName, visibleHomes } from "./positions.js";
-import { liveClause } from "./extent.js";
-import { firstJob, handlerBrief, signalsMessage, poolSettings, surveyBrief } from "./pool.js";
+import { ENTRIES, liveClause } from "./extent.js";
+import { firstJob, poolSettings, surveyBrief } from "./pool.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { EMBED_MODEL, GRADER_MODEL, LITELLM_API_KEY, LITELLM_BASE_URL, log } from "./context.js";
 import { adbCommand, adbQuery, ENTITY_LABEL, knownIndexes, likeTerm, RID_RE } from "./db.js";
-import { homeFilter, homeLabel, peopleView, personOf, positionMap, resolveIdentity, SCOPED, scopeOf } from "./scope.js";
-import { approvePending, listPending, rejectPending } from "./write.js";
-import { confirmProposal, declineProposal, grantAccess, listGrants, proposalStatus, revokeGrant } from "./sharing.js";
-import { answerRequest, askerRequest, ASSERTIONS, confirmRequest, dismissRequest, incomingRequests, withdrawRequest } from "./requests.js";
-import { answerQuestions, claimThreads, createTask, enqueue, finishThread, JOB_ID_RE, listProposals, listQuestions, setWorker, threadAgent, worker, workerModel, workerStatus } from "./worker-pool.js";
-import { decideProposal, masterStatus } from "./master-tools.js";
+import { homeFilter, homeLabel, identityOf, isPerson, peopleView, personOf, positionMap, positionName, resolveIdentity, SCOPED, scopeOf } from "./scope.js";
+import { approvePending, decideProposal, listPending, rejectPending } from "./write.js";
+import { confirmProposal, declineProposal, grantAccess, listGrants, proposalStatus, ownProposals, revokeGrant } from "./sharing.js";
+import { resultFor } from "./job-writes.js";
+import { claimThreads, createTask, enqueue, finishThread, JOB_ID_RE, listProposals, releaseThread, setWorker, threadAgent, worker, workerModel, workerStatus } from "./worker-pool.js";
+import { liveRunner } from "./runner.js";
 import { pruneExpired, prunePreview } from "./pruning.js";
 import { canEditPolicy, policy, policyDefaults, policyMeta, savePolicy } from "./org-policy.js";
 import { tighteningRunning } from "./tightening.js";
+import { withinReach } from "./assertion.js";
+import { placementsOf, setPlacement } from "./placements.js";
 import { createServer } from "./server.js";
-import { isOffRecord, OFF_RECORD_REFUSAL } from "./record-state.js";
 import { registerClassRoutes } from "./routes-classes.js";
+import { registerExplorerRoutes } from "./explorer.js";
 import { withDiscoveryRole } from "./classes.js";
+import { logEnv, registerLogRoutes, undoFiled } from "./source-log.js";
 
 /** ---- http ---- */
 export const app = express();
 app.use(express.json({ limit: "2mb" }));
-// an off-record chat agent's token changes nothing over HTTP, whichever route is added here (/mcp is decided per tool)
-app.use((req, res, next) => {
-  if (req.method === "GET" || req.method === "HEAD" || req.path === "/mcp") return next();
-  const identity = resolveIdentity(req.headers.authorization);
-  if (identity && isOffRecord(identity)) return res.status(403).json({ error: OFF_RECORD_REFUSAL });
-  next();
-});
-
 // a graph worker's token reads nothing over HTTP: every /api route resolves an identity's own scope, which for a
 // worker is the delegating admin's whole view, and a worker sees only its audience (R11). Its tools (/mcp) are
 // scoped to that audience (server.js readScope); the workspace drives the pool with its own token, never a worker's.
 app.use("/api", (req, res, next) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (identity?.role?.kind === "worker") return res.status(403).json({ error: "a graph worker reads only through its tools, which see only its audience" });
   next();
 });
@@ -56,11 +50,6 @@ app.post("/mcp", async (req, res) => {
   res.on("close", () => transport.close());
   try {
     await withDiscoveryRole(identity); // a discovery part's worker is held to its run's tools (classes.js)
-    // a filing worker is offered refiles only when it has something to re-file (filing.js refileOffered, I-41)
-    if (identity.role?.kind === "worker" && !identity.role.discovery) {
-      const { liveEnv, refileOffered } = await import("./filing.js");
-      identity.refiling = await refileOffered(identity, await liveEnv()).catch(() => false);
-    }
     await createServer(identity).connect(transport);
     await transport.handleRequest(req, res, req.body);
   } catch (err) {
@@ -73,11 +62,15 @@ app.post("/mcp", async (req, res) => {
 app.get("/mcp", (_req, res) => res.status(405).json({ error: "POST only (stateless)" }));
 app.get("/health", (_req, res) => res.json({ ok: true, facets_indexed: [...knownIndexes] }));
 registerClassRoutes(app);
+registerExplorerRoutes(app);
+// the log of source writes, for the root (source-log.js)
+registerLogRoutes(app, { identityOf, isRoot: (identity) => canEditPolicy(identity, scopeOf(identity)) });
 
 /** write-approval queue HTTP (for review UIs); approve-capability required */
 function queueIdentity(req) {
-  const identity = resolveIdentity(req.headers.authorization);
-  if (!identity || identity.caps.approve !== true) return null;
+  const identity = identityOf(req);
+  // approving is a person's act: no agent's credential does it, whatever its role
+  if (!identity || identity.agent || identity.role || identity.caps.approve !== true) return null;
   return identity;
 }
 app.get("/api/queue", (req, res) => {
@@ -110,9 +103,9 @@ app.post("/api/queue/:id/reject", (req, res) => {
  * everything below): what a tenant may place its agents at.
  */
 app.get("/api/positions", (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
-  if (!SCOPED) return res.json({ scoped: false, held: [], positions: [] });
+  if (!SCOPED) return res.json({ scoped: false, holds: [], positions: [] });
   if (!positionMap) return res.status(503).json({ error: "position map not loaded" });
   const held = heldPositions(positionMap, identity.positions);
   const reach = visibleHomes(positionMap, held);
@@ -122,11 +115,54 @@ app.get("/api/positions", (req, res) => {
   // the whole tree's names: grants may go to positions outside the caller's
   // reach (that is their point); this says nothing about anyone's data
   const tree = Object.entries(positionMap.positions).map(([id, p]) => ({ id, name: homeName(positionMap, id), parent: p.parent }));
-  res.json({ scoped: true, root: positionMap.root, everyone: { id: EVERYONE, name: "Everyone" }, held, positions, tree, people: peopleView(personOf(identity.user)), canGrantStanding: reach === null && !identity.agent && policy.standingGrants === "root" });
+  res.json({ scoped: true, root: positionMap.root, everyone: { id: EVERYONE, name: "Everyone" }, holds: held, positions, tree, people: peopleView(personOf(identity.user)), canGrantStanding: reach === null && !identity.agent && policy.standingGrants === "root" });
+});
+
+/** who is asking, and what of the graph's pages is theirs */
+app.get("/api/me", (req, res) => {
+  const identity = identityOf(req);
+  if (!identity) return res.status(401).json({ error: "unauthenticated" });
+  const scope = scopeOf(identity);
+  res.json({
+    user: identity.user,
+    person: isPerson(identity),
+    scoped: SCOPED,
+    approve: Boolean(queueIdentity(req)),
+    write: identity.caps.write,
+    root: canEditPolicy(identity, scope),
+    positions: (scope.held ?? []).map((id) => ({ id, name: positionName(id) })),
+  });
+});
+
+/** a person's own act on their own agents: never an agent's, and nobody else's */
+function personOnly(req, res) {
+  const identity = identityOf(req);
+  if (!identity) return void res.status(401).json({ error: "unauthenticated" });
+  if (!isPerson(identity)) return void res.status(403).json({ error: "a person places their own agents, never an agent" });
+  if (!SCOPED || !positionMap) return void res.status(409).json({ error: "the knowledge graph isn't divided into positions" });
+  return identity;
+}
+const placementView = (identity, r) => {
+  const inReach = new Set(withinReach(positionMap, identity.positions, r.positions ?? []));
+  return { profile: r.profile, label: r.label, placed: r.placed, positions: (r.positions ?? []).map((id) => ({ id, name: positionName(id), reachable: inReach.has(id) })), seen_at: r.seen_at, updated_at: r.updated_at };
+};
+/** where this person's agents stand, by agent profile (placements.js) */
+app.get("/api/placements", (req, res) => {
+  const identity = personOnly(req, res);
+  if (identity) res.json({ profiles: placementsOf(identity.user).map((r) => placementView(identity, r)) });
+});
+app.put("/api/placements/:profile", (req, res) => {
+  const identity = personOnly(req, res);
+  if (!identity) return;
+  const b = req.body ?? {};
+  if (b.positions !== undefined && !(Array.isArray(b.positions) && b.positions.length <= 50 && b.positions.every((p) => typeof p === "string"))) return res.status(400).json({ error: "positions is a list of position ids (empty: where you stand)" });
+  const beyond = b.positions?.filter((p) => !withinReach(positionMap, identity.positions, [p]).length) ?? [];
+  if (beyond.length) return res.status(400).json({ error: "you can only place your agents at positions you reach: yours and those below" });
+  void setPlacement(identity.user, req.params.profile, { positions: b.positions, label: b.label }).then((r) => res.json(placementView(identity, r)), (e) => httpError(res, e));
 });
 
 app.get("/api/policy", (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   const scope = scopeOf(identity);
   void Promise.all([
@@ -153,13 +189,15 @@ app.get("/api/policy", (req, res) => {
 });
 
 app.get("/api/worker", (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   if (!canEditPolicy(identity, scopeOf(identity))) return res.status(403).json({ error: "only the organization's root sees the graph worker" });
-  void workerStatus().then((r) => res.json(r), (e) => httpError(res, e));
+  void workerStatus().then((r) => res.json({ ...r, runner: liveRunner().state() }), (e) => httpError(res, e));
 });
+const passSetting = (c) => (c && typeof c === "object" ? { enabled: c.enabled !== false, ...(Number.isInteger(c.everyMinutes) && c.everyMinutes >= 1 ? { everyMinutes: c.everyMinutes } : {}) } : null);
+const levelMap = (m, pick) => Object.fromEntries(Object.entries(m && typeof m === "object" ? m : {}).filter(([l]) => ["1", "2", "3"].includes(l)).map(([l, v]) => [l, pick(v)]).filter(([, v]) => v !== null));
 app.put("/api/worker", (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   if (!canEditPolicy(identity, scopeOf(identity))) return res.status(403).json({ error: "only the organization's root sets the graph worker" });
   const b = req.body ?? {};
@@ -168,6 +206,11 @@ app.put("/api/worker", (req, res) => {
     model: typeof b.model === "string" ? b.model.slice(0, 300) : worker.model,
     instructions: typeof b.instructions === "string" ? b.instructions.slice(0, 4000) : worker.instructions,
     profile: typeof b.profile === "string" ? b.profile.slice(0, 120) : b.profile === null ? null : worker.profile,
+    // the profile on the agent host its agents are made under, the connecting pass, and a model and limit per level
+    profile_id: typeof b.profile_id === "string" ? b.profile_id.slice(0, 128) : b.profile_id === null ? null : (worker.profile_id ?? null),
+    connect_pass: b.connect_pass === undefined ? (worker.connect_pass ?? null) : passSetting(b.connect_pass),
+    level_models: b.level_models === undefined ? (worker.level_models ?? {}) : levelMap(b.level_models, (m) => (typeof m?.provider === "string" && typeof m?.modelId === "string" ? { provider: m.provider, modelId: m.modelId } : null)),
+    level_limits: b.level_limits === undefined ? (worker.level_limits ?? {}) : levelMap(b.level_limits, (n) => (Number.isInteger(n) && n >= 1 ? n : null)),
     pool: worker.pool,
   };
   try {
@@ -185,9 +228,14 @@ app.put("/api/worker", (req, res) => {
     return workerStatus();
   })().then((r) => res.json(r), (e) => httpError(res, e));
 });
-/** the models graph-rag reaches through litellm (what a Graph worker profile can pick) */
+/** the agent host as it is now: its profiles (one of them is the graph worker's) and the models its agents may run on */
+app.get("/api/worker/host", (req, res) => {
+  if (!rootOnly(req, res)) return;
+  void liveRunner().hostState().then((r) => res.json(r), (e) => httpError(res, e));
+});
+/** the models graph-rag reaches through litellm (for its own calls) */
 app.get("/api/worker/models", (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   if (!canEditPolicy(identity, scopeOf(identity))) return res.status(403).json({ error: "only the organization's root sets the graph worker" });
   void fetch(`${LITELLM_BASE_URL.replace(/\/+$/, "")}/models`, { headers: { authorization: `Bearer ${LITELLM_API_KEY}` }, signal: AbortSignal.timeout(10_000) })
@@ -195,9 +243,12 @@ app.get("/api/worker/models", (req, res) => {
     .then((j) => res.json({ models: (j.data ?? []).map((m) => m.id).filter((id) => typeof id === "string" && !/embed/i.test(id)).sort() }))
     .catch((e) => httpError(res, e));
 });
-/** the worker pool's endpoints: the admin's workspace runs the threads; root only */
+/**
+ * The worker pool's endpoints, root only. graph-rag runs its own threads (runner.js); claim, agent, release and finish
+ * stay for the tests and evals that drive threads themselves, with no agent host configured.
+ */
 const rootOnly = (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return void res.status(401).json({ error: "unauthenticated" });
   if (!canEditPolicy(identity, scopeOf(identity))) return void res.status(403).json({ error: "only the organization's root runs graph worker threads" });
   return identity;
@@ -229,93 +280,17 @@ app.post("/api/worker/threads/:id/agent", (req, res) => {
 app.post("/api/worker/threads/:id/release", (req, res) => {
   if (!rootOnly(req, res)) return;
   if (!JOB_ID_RE.test(String(req.params.id))) return res.status(400).json({ error: "invalid job" });
-  const now = new Date();
-  void adbCommand("UPDATE Job SET status = 'pending', lease_until = null, run_after = :ra, updated_at = :now WHERE id = :id AND kind = 'review' AND status = 'running'", "sql", {
-    ra: new Date(now.getTime() + 60_000).toISOString(),
-    now: now.toISOString(),
-    id: req.params.id,
-  }).then((r) => res.json({ released: Number(r?.[0]?.count ?? 0) === 1 }), (e) => httpError(res, e));
+  void releaseThread(req.params.id).then((r) => res.json(r), (e) => httpError(res, e));
 });
 app.post("/api/worker/threads/:id/finish", (req, res) => {
   if (!rootOnly(req, res)) return;
   void finishThread(req.params.id, req.body ?? {}).then((r) => res.json(r), (e) => httpError(res, e));
 });
-/** R15's floor: every open kick-back whose signal the master was given (delivered) is Kept as it stands */
-async function floorDeliveredKickbacks() {
-  const { floorUnsettled, liveEnv } = await import("./filing.js");
-  const env = await liveEnv();
-  const open = await env.store.requests({ status: "open", raised_by: "graph-rag" }).catch(() => []);
-  const seen = [];
-  for (const r of open) {
-    const sig = (await adbQuery("SELECT status FROM Signal WHERE kind = 'request' AND data LIKE :d LIMIT 1", { d: `%${r.id}%` }).catch(() => []))[0];
-    if (sig?.status === "delivered") seen.push(r.id);
-  }
-  return seen.length ? floorUnsettled(seen, env) : [];
-}
-/** the master's inbox: new signals (the workspace delivers them to the master thread) */
-app.get("/api/worker/signals", (req, res) => {
-  if (!rootOnly(req, res)) return;
-  void (async () => {
-    // R15: the master asks for signals only once its last turn has ended (graph-pool.ts masterTurn; the eval driver
-    // likewise), so a kick-back whose signal was delivered and is still open was left open by that turn: Kept now
-    const floored = await floorDeliveredKickbacks();
-    const rows = await adbQuery("SELECT id, kind, job_id, batch_id, data, created_at FROM Signal WHERE status = 'new' ORDER BY created_at ASC LIMIT 50");
-    const signals = rows.map((r) => ({ ...r, data: JSON.parse(r.data || "{}") }));
-    // each request by the handle the orchestrator answers it with (r1, r2 ...: the order requests were raised)
-    if (signals.some((x) => x.kind === "request")) {
-      const { liveEnv, requestHandle, requestList } = await import("./filing.js");
-      const order = (await requestList(await liveEnv())).map((r) => r.id);
-      for (const x of signals) if (x.kind === "request" && order.includes(x.data?.request)) x.data.handle = requestHandle(order.indexOf(x.data.request));
-    }
-    const status = await masterStatus();
-    return { signals, status, message: signals.length ? signalsMessage(signals, status) : "", ...(floored.length ? { kept_by_graph_rag: floored } : {}) };
-  })().then((r) => res.json(r), (e) => httpError(res, e));
-});
-app.post("/api/worker/signals/ack", (req, res) => {
-  if (!rootOnly(req, res)) return;
-  const ids = (Array.isArray(req.body?.ids) ? req.body.ids : []).filter((i) => JOB_ID_RE.test(String(i))).slice(0, 100);
-  void (async () => {
-    for (const id of ids) await adbCommand("UPDATE Signal SET status = 'delivered' WHERE id = :id", "sql", { id });
-    return { acked: ids.length };
-  })().then((r) => res.json(r), (e) => httpError(res, e));
-});
-/** handlers to start (not limited by the pool: they wait on the operator) */
-app.post("/api/worker/handlers/claim", (req, res) => {
-  if (!rootOnly(req, res)) return;
-  void (async () => {
-    const rows = await adbQuery("SELECT id, payload FROM Job WHERE kind = 'handler' AND status = 'pending' ORDER BY created_at ASC LIMIT 10");
-    const out = [];
-    for (const r of rows) {
-      const ok = await adbCommand("UPDATE Job SET status = 'running', updated_at = :now WHERE id = :id AND status = 'pending'", "sql", { now: new Date().toISOString(), id: r.id });
-      if (Number(ok?.[0]?.count ?? 0) !== 1) continue;
-      const p = JSON.parse(r.payload || "{}");
-      out.push({ job: r.id, worker: p.for_job, title: p.title ?? "a stopped worker", message: handlerBrief({ worker: { job: p.for_job, title: p.title ?? "" }, description: p.description }) });
-    }
-    return { handlers: out };
-  })().then((r) => res.json(r), (e) => httpError(res, e));
-});
-/** a handler's thread asked the operator: it waits (it stays in the rail) */
-app.post("/api/worker/handlers/:id/waiting", (req, res) => {
-  if (!rootOnly(req, res)) return;
-  void adbCommand("UPDATE Job SET status = 'waiting', agent_id = :a, updated_at = :now WHERE id = :id AND kind = 'handler' AND status IN ['running', 'pending']", "sql", {
-    a: typeof req.body?.agent_id === "string" ? req.body.agent_id.slice(0, 80) : null,
-    now: new Date().toISOString(),
-    id: req.params.id,
-  }).then(() => res.json({ ok: true }), (e) => httpError(res, e));
-});
-app.get("/api/worker/handlers", (req, res) => {
-  if (!rootOnly(req, res)) return;
-  void (async () => {
-    const rows = await adbQuery("SELECT id, payload, status, agent_id, summary, created_at, updated_at FROM Job WHERE kind = 'handler' ORDER BY created_at DESC LIMIT 100");
-    return { handlers: rows.map((r) => ({ id: r.id, ...JSON.parse(r.payload || "{}"), status: r.status, agent_id: r.agent_id ?? null, decision: r.summary ?? "", created_at: r.created_at, updated_at: r.updated_at })) };
-  })().then((r) => res.json(r), (e) => httpError(res, e));
-});
-
 /** recent threads: which entry, how it went, its agent (for the audit view and clean-up) */
 app.get("/api/worker/threads", (req, res) => {
   if (!rootOnly(req, res)) return;
   void (async () => {
-    const rows = await adbQuery("SELECT id, payload, status, agent_id, summary, error, attempts, changes, created_at, updated_at, claimed_at FROM Job WHERE kind = 'review' ORDER BY updated_at DESC LIMIT 200");
+    const rows = await adbQuery("SELECT id, payload, status, agent_id, summary, error, attempts, changes, result, created_at, updated_at, claimed_at FROM Job WHERE kind = 'review' ORDER BY updated_at DESC LIMIT 200");
     const out = [];
     for (const r of rows) {
       const p = JSON.parse(r.payload || "{}");
@@ -328,8 +303,9 @@ app.get("/api/worker/threads", (req, res) => {
         status: r.status,
         agent_id: r.agent_id ?? null,
         summary: r.summary ?? "",
-        // what it changed without asking (the audit trail for the small things)
         changes: JSON.parse(r.changes || "[]"),
+        // what it made in the graph, and how often the guard on its words refused one (job-writes.js)
+        ...(r.result ? await (async (w) => ({ made: await resultFor(w, { homes: null, root: true }), refused: w.filter((x) => x.kind === "refused") }))(JSON.parse(r.result).writes ?? []) : {}),
         error: r.error ?? null,
         attempts: Number(r.attempts ?? 0),
         created_at: r.created_at,
@@ -353,19 +329,6 @@ app.post("/api/worker/survey", (req, res) => {
     (e) => httpError(res, e),
   );
 });
-app.get("/api/worker/questions", (req, res) => {
-  if (!rootOnly(req, res)) return;
-  const status = ["open", "answered", "dismissed"].includes(String(req.query.status)) ? String(req.query.status) : "open";
-  void listQuestions(status).then((questions) => res.json({ questions }), (e) => httpError(res, e));
-});
-app.post("/api/worker/questions/answer", (req, res) => {
-  const identity = rootOnly(req, res);
-  if (!identity) return;
-  const b = req.body ?? {};
-  const ids = Array.isArray(b.ids) ? b.ids.slice(0, 100) : [];
-  if (!b.dismiss && !(typeof b.answer === "string" && b.answer.trim())) return res.status(400).json({ error: "an answer, or dismiss" });
-  void answerQuestions(ids, { answer: b.answer ?? "", dismiss: b.dismiss === true }, identity.user).then((r) => res.json(r), (e) => httpError(res, e));
-});
 app.get("/api/worker/proposals", (req, res) => {
   if (!rootOnly(req, res)) return;
   void listProposals().then((proposals) => res.json({ proposals }), (e) => httpError(res, e));
@@ -376,26 +339,23 @@ app.post("/api/worker/proposals/:id", (req, res) => {
   void decideProposal(req.params.id, req.body?.approve === true, typeof req.body?.reason === "string" ? req.body.reason.slice(0, 1000) : "", identity).then((r) => res.json(r), (e) => httpError(res, e));
 });
 
-/** R16: a person with authority for the class undoes a Filed write (filing.js undoFiled); never an agent */
+/** R16: a person with authority for the class undoes a Filed write (source-log.js undoFiled); never an agent */
 app.post("/api/filing/entries/:id/undo", (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   if (identity.role || identity.agent || /\/agent:/.test(String(identity.user))) return res.status(403).json({ error: "a person with authority for the class undoes a write, never an agent" });
-  void (async () => {
-    const { liveEnv, undoFiled } = await import("./filing.js");
-    return undoFiled(req.params.id, identity.user, await liveEnv());
-  })().then((r) => res.json(r), (e) => (e?.refused ? res.status(409).json({ error: String(e.message) }) : httpError(res, e)));
+  void logEnv().then((env) => undoFiled(req.params.id, identity.user, env)).then((r) => res.json(r), (e) => (e?.refused ? res.status(409).json({ error: String(e.message) }) : httpError(res, e)));
 });
 
 /** queue the entries saved before the worker existed (newest first; demand still goes first) */
 app.post("/api/worker/backfill", (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   if (!canEditPolicy(identity, scopeOf(identity))) return res.status(403).json({ error: "only the organization's root runs a backfill" });
   void (async () => {
     const kind = firstJob(worker.pool);
     if (!kind) return { queued: 0, note: "the pool has no threads" };
-    const rows = await adbQuery(`SELECT @rid AS rid FROM ${ENTITY_LABEL} WHERE _reviewed_at IS NULL AND embed_identity IS NOT NULL${ASSERTIONS}${liveClause()} ORDER BY updated_at DESC LIMIT 500`);
+    const rows = await adbQuery(`SELECT @rid AS rid FROM ${ENTITY_LABEL} WHERE _reviewed_at IS NULL AND embed_identity IS NOT NULL AND _kind = 'section'${liveClause()} ORDER BY updated_at DESC LIMIT 500`);
     for (const r of rows) await enqueue(kind, { rid: String(r.rid) }, { key: `${kind}:${r.rid}` });
     return { queued: rows.length };
   })().then((r) => res.json(r), (e) => httpError(res, e));
@@ -409,7 +369,7 @@ app.post("/api/worker/backfill", (req, res) => {
  * through, not one it was told about. It reads one identity row per source and writes nothing.
  */
 app.get("/api/sources/guard", (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   if (!canEditPolicy(identity, scopeOf(identity))) return res.status(403).json({ error: "only the organization's root sees the sources' guard" });
   void (async () => {
@@ -434,7 +394,7 @@ app.get("/api/sources/guard", (req, res) => {
 });
 
 app.get("/api/pruned", (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   if (!canEditPolicy(identity, scopeOf(identity))) return res.status(403).json({ error: "only the organization's root sees what was pruned" });
   void adbQuery("SELECT name, home, kind, valid_until, pruned_at, sink, kept FROM PruneRecord ORDER BY pruned_at DESC LIMIT 100")
@@ -443,13 +403,13 @@ app.get("/api/pruned", (req, res) => {
 });
 /** prune what's due now instead of at the next sweep (the root only) */
 app.post("/api/pruned/run", (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   if (!canEditPolicy(identity, scopeOf(identity))) return res.status(403).json({ error: "only the organization's root prunes" });
   void pruneExpired(500).then(async (r) => res.json({ ...r, preview: await prunePreview() }), (e) => httpError(res, e));
 });
 app.put("/api/policy", (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return res.status(401).json({ error: "unauthenticated" });
   if (!canEditPolicy(identity, scopeOf(identity))) return res.status(403).json({ error: "only the organization's root can change these settings" });
   void savePolicy(req.body, identity).then(
@@ -460,7 +420,7 @@ app.put("/api/policy", (req, res) => {
 
 /** ---- grants + owned-entity search over HTTP (the people-facing UI) ---- */
 function httpScope(req, res) {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) {
     res.status(401).json({ error: "unauthenticated" });
     return null;
@@ -497,7 +457,11 @@ app.post("/api/grants/:id/revoke", (req, res) => {
   const ctx = httpScope(req, res);
   if (ctx) void revokeGrant({ id: req.params.id }, ctx.identity, ctx.scope).then((r) => res.json(r), (e) => httpError(res, e));
 });
-/** shares proposed by this person's agents: status, confirm, decline (the chat card) */
+/** shares proposed by this person's agents: the list, one's status, confirm, decline */
+app.get("/api/grants/proposals", (req, res) => {
+  const ctx = httpScope(req, res);
+  if (ctx) void ownProposals(ctx.identity, ctx.scope).then((proposals) => res.json({ proposals }), (e) => httpError(res, e));
+});
 app.get("/api/grants/proposals/:id", (req, res) => {
   const ctx = httpScope(req, res);
   if (ctx) void proposalStatus(req.params.id, ctx.identity, ctx.scope).then((r) => res.json(r), (e) => httpError(res, e));
@@ -518,39 +482,6 @@ app.post("/api/grants/proposals/:id/decline", (req, res) => {
   if (ctx) void declineProposal(req.params.id, ctx.identity, ctx.scope).then((r) => res.json(r), (e) => httpError(res, e));
 });
 
-/** access requests: the asker's card (their own) and the owners' side (routed to them) */
-app.get("/api/requests", (req, res) => {
-  const ctx = httpScope(req, res);
-  if (ctx) void incomingRequests(ctx.identity).then((r) => res.json(r), (e) => httpError(res, e));
-});
-app.get("/api/requests/:id", (req, res) => {
-  const ctx = httpScope(req, res);
-  if (ctx) void askerRequest(req.params.id, ctx.identity).then((r) => res.json(r), (e) => httpError(res, e));
-});
-app.post("/api/requests/:id/confirm", (req, res) => {
-  const ctx = httpScope(req, res);
-  if (ctx) void confirmRequest(req.params.id, ctx.identity, ctx.scope).then((r) => res.json(r), (e) => httpError(res, e));
-});
-app.post("/api/requests/:id/withdraw", (req, res) => {
-  const ctx = httpScope(req, res);
-  if (ctx) void withdrawRequest(req.params.id, ctx.identity).then((r) => res.json(r), (e) => httpError(res, e));
-});
-app.post("/api/requests/:id/answer", (req, res) => {
-  const ctx = httpScope(req, res);
-  if (!ctx) return;
-  if (ctx.identity.caps.write === "deny") return res.status(403).json({ error: "graph writes are denied for this identity" });
-  const b = req.body ?? {};
-  const args = {
-    entries: Array.isArray(b.entries) ? b.entries.slice(0, 32).map(String) : [],
-    ...(typeof b.until === "string" && b.until ? { until: b.until } : {}),
-  };
-  void answerRequest(req.params.id, args, ctx.identity, ctx.scope).then((r) => res.json(r), (e) => httpError(res, e));
-});
-app.post("/api/requests/:id/dismiss", (req, res) => {
-  const ctx = httpScope(req, res);
-  if (ctx) void dismissRequest(req.params.id, ctx.identity).then((r) => res.json(r), (e) => httpError(res, e));
-});
-
 /** entities the caller owns (by home), for picking what to grant */
 app.get("/api/entities", (req, res) => {
   const ctx = httpScope(req, res);
@@ -558,8 +489,27 @@ app.get("/api/entities", (req, res) => {
   const q = String(req.query.q ?? "").trim().slice(0, 80);
   // case-insensitive: people type "thinkcentre" for "ThinkCentre"
   const match = q ? ` AND (name ILIKE '%${likeTerm(q)}%' OR text_identity ILIKE '%${likeTerm(q)}%')` : "";
-  void adbQuery(`SELECT name, _home FROM ${ENTITY_LABEL} WHERE name IS NOT NULL${match}${homeFilter(ctx.scope, { own: true })}${liveClause()}${ASSERTIONS} ORDER BY name LIMIT 25`).then(
+  void adbQuery(`SELECT name, _home FROM ${ENTITY_LABEL} WHERE name IS NOT NULL${match}${homeFilter(ctx.scope, { own: true })}${liveClause()}${ENTRIES} ORDER BY name LIMIT 25`).then(
     (rows) => res.json({ entities: rows.map((r) => ({ name: r.name, home: homeLabel(r._home) })) }),
     (e) => httpError(res, e),
   );
+});
+
+// ---- December: the connecting pass's record, and taking out what a pass added (connections.js) ----
+app.get("/api/connect-passes", (req, res) => {
+  if (!rootOnly(req, res)) return;
+  void import("./connections.js").then((c) => c.passes()).then((r) => res.json({ passes: r }), (e) => httpError(res, e));
+});
+// the app's pool: what a new pass would list (opens nothing), and finishing a pass by id
+app.get("/api/connect-passes/pending", (req, res) => {
+  if (!rootOnly(req, res)) return;
+  void import("./connections.js").then((c) => c.pendingSections({ limit: req.query?.limit })).then((r) => res.json(r), (e) => httpError(res, e));
+});
+app.post("/api/connect-passes/:id/finish", (req, res) => {
+  if (!rootOnly(req, res)) return;
+  void import("./connections.js").then((c) => c.finishPassById(String(req.params.id))).then((r) => res.json(r), (e) => httpError(res, e));
+});
+app.post("/api/connect-passes/:id/undo", (req, res) => {
+  if (!rootOnly(req, res)) return;
+  void import("./connections.js").then((c) => c.undoPass(String(req.params.id))).then((r) => res.json(r), (e) => httpError(res, e));
 });

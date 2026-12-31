@@ -306,7 +306,7 @@ test("positions are mirrored as classes under agent, nested as the positions are
   assert.deepEqual(primitivesOf("production_floor", idx), ["agent"]);
 });
 
-test("the AI agents are instances under agent: the orchestrator and the Graph worker profile (R1)", () => {
+test("the AI agents are instances under agent: the orchestrator and the graph worker's profile (R1)", () => {
   assert.deepEqual(model.AI_AGENTS.map((a) => [a.name, a.classes]), [
     ["Orchestrator", ["agent"]],
     ["Graph worker", ["agent"]],

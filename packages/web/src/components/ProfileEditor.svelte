@@ -3,7 +3,7 @@
   import { ArrowLeft, Copy, Ellipsis, Lock, Trash2, TriangleAlert, Users } from "lucide";
   import type { ThinkingLevel } from "@gwarestrin/shared";
   import { store } from "../lib/stores.svelte.js";
-  import { api, mcpApi, type GraphWorkerView, type McpServerDef, type PositionsView } from "../lib/api.js";
+  import { api, mcpApi, type McpServerDef } from "../lib/api.js";
   import Dropdown from "./Dropdown.svelte";
   import Icon from "./Icon.svelte";
   import ModelPicker from "./ModelPicker.svelte";
@@ -40,48 +40,11 @@
   let mcpMode = $state<"all" | "pick">(existing?.mcpServers === "all" || !existing ? "all" : "pick");
   let pickedMcp = $state<string[]>(existing && existing.mcpServers !== "all" ? [...existing.mcpServers] : []);
   let engineEnabled = $state(existing?.contextEngine !== undefined);
-  let engineType = $state<"graph-rag" | "lexical">(existing?.contextEngine?.type ?? "graph-rag");
   let enginePrompt = $state(existing?.contextEngine?.prompt ?? "");
   let engineRounds = $state(existing?.contextEngine?.maxRounds ?? 8);
   let engineTimeoutS = $state(Math.round((existing?.contextEngine?.timeoutMs ?? 90_000) / 1000));
   let sharedTools = $state(existing?.sharedTools !== false);
-  let positionMode = $state<"mine" | "pick">(existing?.positions?.length ? "pick" : "mine");
-  let pickedPositions = $state<string[]>(existing?.positions ? [...existing.positions] : []);
   let instructions = $state(existing?.instructions ?? "");
-  // the graph worker: only on the organization's admin workspace (graph-rag answers there only)
-  let isWorker = $state(!duplicating && existing?.graphWorker !== undefined);
-  let workerModel = $state(existing?.graphWorker?.model ?? "");
-  // a labeled model per level of graph work (unset: the profile's own model)
-  let levelModels = $state<Record<"1" | "2" | "3", { provider: string; modelId: string } | null>>({
-    "1": existing?.graphWorker?.levelModels?.["1"] ?? null,
-    "2": existing?.graphWorker?.levelModels?.["2"] ?? null,
-    "3": existing?.graphWorker?.levelModels?.["3"] ?? null,
-  });
-  // at most this many of a level's threads at once ("" = no limit): a model on your own hardware serves a few at a time
-  let levelLimits = $state<Record<"1" | "2" | "3", string>>({
-    "1": String(existing?.graphWorker?.levelLimits?.["1"] ?? ""),
-    "2": String(existing?.graphWorker?.levelLimits?.["2"] ?? ""),
-    "3": String(existing?.graphWorker?.levelLimits?.["3"] ?? ""),
-  });
-  const limitsOf = (v: Record<string, string>) =>
-    Object.fromEntries(
-      Object.entries(v)
-        .map(([l, n]) => [l, Math.floor(Number(n))] as const)
-        .filter(([, n]) => Number.isFinite(n) && n >= 1 && n <= 32),
-    ) as Record<string, number>;
-  const LEVELS: Array<{ id: "1" | "2" | "3"; label: string; hint: string }> = [
-    { id: "1", label: "Quick checks", hint: "one name or record: a basic-tier model is enough" },
-    { id: "2", label: "Investigations", hint: "several records, updates, corrections: a standard-tier model" },
-    { id: "3", label: "Broad work", hint: "patterns, structure, surveys: a frontier-tier model" },
-  ];
-  let worker = $state<GraphWorkerView | null>(null);
-  let workerModels = $state<string[]>([]);
-  $effect(() => {
-    void api.graphWorker().then((w) => {
-      worker = w;
-      if (w) void api.graphWorkerModels().then((m) => (workerModels = m)).catch(() => {});
-    });
-  });
 
   let servers = $state<Record<string, McpServerDef>>({});
   let serversLoaded = $state(false);
@@ -89,8 +52,6 @@
   let error = $state("");
   let attempted = $state(false);
   let menuOpen = $state(false);
-  let tree = $state<PositionsView | null>(null);
-  let treeError = $state("");
 
   $effect(() => {
     void mcpApi
@@ -102,52 +63,15 @@
 
   const serverNames = $derived(Object.keys(servers));
 
-  $effect(() => {
-    void api
-      .positions()
-      .then((t) => (tree = t))
-      .catch((err) => (treeError = err instanceof Error ? err.message : String(err)));
-  });
-
-  /** reachable positions in tree order with their depth below the user's view */
-  const positionRows = $derived.by(() => {
-    if (!tree?.scoped) return [];
-    const byParent = new Map<string | null, typeof tree.positions>();
-    const ids = new Set(tree.positions.map((p) => p.id));
-    for (const p of tree.positions) {
-      const key = p.parent && ids.has(p.parent) ? p.parent : null;
-      byParent.set(key, [...(byParent.get(key) ?? []), p]);
-    }
-    const rows: Array<{ id: string; name: string; description?: string; depth: number; held: boolean }> = [];
-    const walk = (parent: string | null, depth: number) => {
-      for (const p of [...(byParent.get(parent) ?? [])].sort((a, b) => a.name.localeCompare(b.name))) {
-        rows.push({ id: p.id, name: p.name, ...(p.description ? { description: p.description } : {}), depth, held: tree!.held.includes(p.id) });
-        walk(p.id, depth + 1);
-      }
-    };
-    walk(null, 0);
-    return rows;
-  });
-  /** saved positions the user no longer reaches (shown so they can be removed) */
-  const unreachable = $derived(tree?.scoped ? pickedPositions.filter((id) => !tree!.positions.some((p) => p.id === id)) : []);
-
-  function setPosition(id: string, on: boolean): void {
-    pickedPositions = on ? [...new Set([...pickedPositions, id])] : pickedPositions.filter((x) => x !== id);
-  }
-
   // ---- dirty state: compare against the seeded snapshot ----
   const snapshot = () =>
-    JSON.stringify([name, description, tier, model, thinkingLevel, namePrefix, mcpMode, [...pickedMcp].sort(), engineEnabled, engineType, enginePrompt, engineRounds, engineTimeoutS, sharedTools, positionMode, [...pickedPositions].sort(), instructions, isWorker, workerModel]);
+    JSON.stringify([name, description, tier, model, thinkingLevel, namePrefix, mcpMode, [...pickedMcp].sort(), engineEnabled, enginePrompt, engineRounds, engineTimeoutS, sharedTools, instructions]);
   const initial = untrack(snapshot);
   const dirty = $derived(snapshot() !== initial || duplicating);
 
   // ---- inline validation ----
   const nameError = $derived(attempted && !name.trim() ? "Give the agent profile a name." : "");
   const toolsError = $derived(attempted && mcpMode === "pick" && pickedMcp.length === 0 ? "Allow at least one connection, or allow all." : "");
-  const workerError = $derived(attempted && isWorker && !workerModel ? "Pick the model the graph worker uses." : "");
-  const positionsError = $derived(
-    attempted && positionMode === "pick" && pickedPositions.length === 0 ? "Pick at least one position, or let agents work where you stand." : "",
-  );
 
   const thinkingOptions = [
     { value: "", label: "Workspace default" },
@@ -170,7 +94,7 @@
   async function save() {
     attempted = true;
     error = "";
-    if (nameError || toolsError || positionsError || workerError) return;
+    if (nameError || toolsError) return;
     saving = true;
     try {
       const saved = await api.saveProfile(isNew ? "new" : profileId, {
@@ -186,7 +110,7 @@
         ...(engineEnabled
           ? {
               contextEngine: {
-                type: engineType,
+                type: "tools",
                 ...(enginePrompt.trim() ? { prompt: enginePrompt.trim() } : {}),
                 includeFirstPrompt: true,
                 maxRounds: engineRounds,
@@ -195,20 +119,7 @@
             }
           : {}),
         sharedTools,
-        // empty = where the workspace's user stands
-        positions: positionMode === "pick" ? [...pickedPositions] : [],
         instructions: instructions.trim(),
-        ...(worker
-          ? {
-              graphWorker: isWorker
-                ? {
-                    model: workerModel,
-                    levelModels: Object.fromEntries(Object.entries($state.snapshot(levelModels)).filter(([, m]) => m)) as Record<string, { provider: string; modelId: string }>,
-                    levelLimits: limitsOf($state.snapshot(levelLimits)),
-                  }
-                : null,
-            }
-          : {}),
       });
       await store.refreshProfiles();
       store.editingProfileId = saved.id;
@@ -302,48 +213,6 @@
   </div>
 {/snippet}
 
-{#snippet workerBody()}
-  <label class="flex items-start gap-3">
-    <Switch checked={isWorker} label="this profile runs the graph worker" onchange={(v) => (isWorker = v)} />
-    <span class="grid gap-0.5">
-      <span class="text-sm text-fg">This profile runs the graph worker</span>
-      <span class="text-xs text-faint">
-        The graph worker keeps the graph linked and current: every new entry is linked to the people, customers, machines and orders it's about, and entries that need judgement get their own agent thread under this profile. Threads use this profile's model (a labeled model) and its instructions above as guidance (e.g. "customers are named by their ERP code"). They read everything, are read-only on other connections, can't run commands or reach the internet, make small changes themselves, and stop to ask you about large or structural ones. Admins only; one profile at a time. Pool size and limits are in Graph worker.
-      </span>
-    </span>
-  </label>
-  {#if isWorker}
-    <div class="field">
-      <span class="field-label">Sorting model (one call per entry)</span>
-      <Dropdown full label="graph worker model" value={workerModel} options={[{ value: "", label: "Pick a model" }, ...workerModels.map((m) => ({ value: m, label: m.split("/").at(-1) ?? m }))]} onchange={(v) => (workerModel = v)} searchable />
-      <span class="field-hint">Links each new entry and decides whether it needs a thread. Models graph-rag reaches through the deployment's model gateway; a local model keeps your entries on your hardware.</span>
-      {#if workerError}<span class="field-error">{workerError}</span>{/if}
-    </div>
-    <div class="field">
-      <span class="field-label">Models by level of work</span>
-      <div class="grid gap-2">
-        {#each LEVELS as l (l.id)}
-          <div class="flex flex-wrap items-center gap-3">
-            <span class="w-32 text-sm text-fg">{l.label}</span>
-            <ModelPicker value={levelModels[l.id]} noneLabel="This profile's model" label="model for {l.label.toLowerCase()}" onchange={(v) => (levelModels[l.id] = v)} />
-            <label class="flex items-center gap-1.5 text-xs text-muted">
-              at most
-              <input class="input w-16" type="number" min="1" max="32" placeholder="any" aria-label="most {l.label.toLowerCase()} at once" bind:value={levelLimits[l.id]} />
-              at once
-            </label>
-          </div>
-        {/each}
-      </div>
-      <span class="field-hint">The master gives each worker a level: {LEVELS.map((l) => `${l.label.toLowerCase()} (${l.hint})`).join("; ")}. Only labeled models are offered. Give a model on your own hardware a limit near the number of requests it serves at once: more wait in its queue until they time out. Levels on the same model share the lowest limit.</span>
-    </div>
-  {/if}
-  {#if worker}
-    <span class="text-xs text-faint">
-      Now: {worker.enabled && worker.model ? `on, ${worker.model.split("/").at(-1)}${worker.profile ? ` (from ${worker.profile})` : ""}` : "off"} · {worker.things} things known · {worker.jobs.pending ?? 0} waiting{worker.jobs.failed ? `, ${worker.jobs.failed} failed` : ""} · {worker.today.calls} of {worker.today.budget} model calls today
-    </span>
-  {/if}
-{/snippet}
-
 {#snippet defaultsBody()}
   <div class="field">
     <span class="field-label" id="pf-model-label">Model</span>
@@ -432,63 +301,6 @@
   {#if toolsError}<span class="field-error">{toolsError}</span>{/if}
 {/snippet}
 
-{#snippet accessBody()}
-  {#if treeError}
-    <p class="m-0 text-xs text-err" role="alert">Couldn't load positions: {treeError}</p>
-  {:else if !tree}
-    <SkeletonRows rows={2} />
-  {:else if !tree.scoped}
-    <p class="m-0 rounded-lg border border-dashed border-edge2 px-4 py-6 text-center text-xs text-faint">
-      This workspace's knowledge graph isn't divided into positions, so agents see all of it.
-    </p>
-  {:else}
-    <div class="flex flex-wrap items-center gap-3">
-      <div class="segmented" role="group" aria-label="where agents in this profile work">
-        <button type="button" aria-pressed={positionMode === "mine"} onclick={() => (positionMode = "mine")}>Where I stand</button>
-        <button type="button" aria-pressed={positionMode === "pick"} onclick={() => (positionMode = "pick")}>Specific positions</button>
-      </div>
-      {#if positionMode === "mine"}<span class="text-xs text-faint">Agents see what you see.</span>{/if}
-    </div>
-    {#if positionMode === "pick"}
-      {#if positionRows.length === 0}
-        <p class="m-0 rounded-lg border border-dashed border-edge2 px-4 py-6 text-center text-xs text-faint">
-          You don't hold a position yet, so there is nothing to place agents at. Ask an admin to add you to one.
-        </p>
-      {:else}
-        <ul class="m-0 grid list-none gap-2 p-0" aria-label="positions">
-          {#each positionRows as p (p.id)}
-            {@const on = pickedPositions.includes(p.id)}
-            <li
-              class="flex items-center gap-3 rounded-lg border px-3.5 py-3 transition-colors {on ? 'border-edge2 bg-panel' : 'border-edge bg-bg'}"
-              style="margin-left: {Math.min(p.depth, 4) * 1.25}rem"
-            >
-              <Switch checked={on} label="place agents at {p.name}" onchange={(v) => setPosition(p.id, v)} />
-              <div class="grid min-w-0 flex-1">
-                <span class="flex items-center gap-1.5 text-sm {on ? 'text-fg' : 'text-dim'}">
-                  {p.name}
-                  {#if p.held}<span class="text-2xs text-faint">You</span>{/if}
-                </span>
-                {#if p.description}<span class="truncate text-xs text-faint" title={p.description}>{p.description}</span>{/if}
-              </div>
-            </li>
-          {/each}
-          {#each unreachable as id (id)}
-            <li class="flex items-center gap-3 rounded-lg border border-edge bg-bg px-3.5 py-3">
-              <Switch checked={true} label="remove unavailable position" onchange={() => setPosition(id, false)} />
-              <span class="flex items-center gap-1.5 text-sm text-dim">
-                <Icon icon={Lock} size={11} /> Not available to you
-                <span class="font-mono text-2xs text-faint">{id.slice(0, 8)}</span>
-              </span>
-            </li>
-          {/each}
-        </ul>
-        <span class="field-hint">Agents see the knowledge graph from each selected position down, and write there by default. Positions above yours aren't offered.</span>
-      {/if}
-      {#if positionsError}<span class="field-error">{positionsError}</span>{/if}
-    {/if}
-  {/if}
-{/snippet}
-
 {#snippet briefingBody()}
   <label class="flex items-start gap-3">
     <Switch checked={engineEnabled} label="build a briefing for new agents" onchange={(v) => (engineEnabled = v)} />
@@ -499,18 +311,6 @@
   </label>
   {#if engineEnabled}
     <div class="animate-enter grid gap-5 rounded-lg border border-edge bg-panel p-4">
-      <div class="field">
-        <span class="field-label">How it's built</span>
-        <div class="segmented w-fit" role="group" aria-label="briefing engine">
-          <button type="button" aria-pressed={engineType === "graph-rag"} onclick={() => (engineType = "graph-rag")}>Graph-RAG</button>
-          <button type="button" aria-pressed={engineType === "lexical"} onclick={() => (engineType = "lexical")}>Lexical</button>
-        </div>
-        <span class="field-hint">
-          {engineType === "graph-rag"
-            ? "An AI model explores the knowledge graph and writes the briefing."
-            : "A fixed, deterministic summary of the knowledge graph. No AI model involved."}
-        </span>
-      </div>
       <div class="field">
         <label class="field-label" for="pf-focus">What to focus on</label>
         <textarea
@@ -611,16 +411,8 @@
         "The connections agents in this profile may use at all. Agents can switch allowed ones off and on, never beyond this list.",
         toolsBody,
       )}
-      {@render section(
-        "Knowledge access",
-        "Where in the organization agents in this profile work. They see the knowledge graph from there down, never more than you do.",
-        accessBody,
-      )}
-      {@render section("Briefing", "Standing knowledge from the graph that a new agent keeps in mind on every turn.", briefingBody)}
+      {@render section("Briefing", "What a new agent looks up in its tool connections and keeps in mind on every turn.", briefingBody)}
       {@render section("Shared scripts", "Reuse across agents.", sharedBody)}
-      {#if worker}
-        {@render section("Graph worker", "The background job that links what's written down to what it's about. Only your organization's admin workspace sets it.", workerBody)}
-      {/if}
     </div>
   </div>
 

@@ -70,5 +70,11 @@ export function liveClause(now = Date.now()) {
   return ` AND (_valid_until IS NULL OR _valid_until > '${new Date(now).toISOString()}')`;
 }
 
+/**
+ * SQL predicate (prefixed with AND): the entries of the graph a reader may be shown, documents, their sections and
+ * entries of no kind. Never a class, a task, or a question an earlier version kept (`need`: nothing writes one now).
+ */
+export const ENTRIES = " AND (_kind IS NULL OR _kind IN ['document', 'section'])";
+
 /** has this stored end date passed */
 export const isExpired = (validUntil, now = Date.now()) => Boolean(validUntil) && Date.parse(validUntil) <= now;

@@ -10,8 +10,6 @@
 import { registerToolRenderer } from "@earendil-works/pi-web-ui";
 import { html, svg, type TemplateResult } from "lit";
 import { Cable, ChevronRight, FilePen, FileText, Pencil, SquareTerminal, type IconNode } from "lucide";
-import "./request-card.js";
-import "./share-card.js";
 
 type State = "inprogress" | "complete" | "error";
 interface ToolResultLike {
@@ -184,33 +182,13 @@ export function registerGwToolRenderers(): void {
   });
 
   // tool connections (pi-mcp-adapter's one "mcp" tool: {tool: "<server>_<tool>", args} or
-  // {server} to list a server's tools). A proposed share becomes a confirmation card.
+  // {server} to list a server's tools).
   registerToolRenderer("mcp", {
     render(params: unknown, result: ToolResultLike | undefined, isStreaming?: boolean) {
       const a = args(params);
       const state = stateOf(result, isStreaming);
       const out = outputText(result);
       const tool = typeof a.tool === "string" ? a.tool : "";
-      if (tool.endsWith("grant_access") && result && !result.isError) {
-        const proposals = proposedShares(out);
-        if (proposals.length) {
-          return {
-            content: html`<div class="grid gap-2">
-              ${proposals.map(
-                (p) => html`<gw-share-card pending-id=${p.pendingId} .target=${p.target} .to=${p.to}></gw-share-card>`,
-              )}
-            </div>`,
-            isCustom: true,
-          };
-        }
-      }
-      if (tool.endsWith("request_access") && result && !result.isError) {
-        const id = requestIdOf(out);
-        if (id) {
-          const q = typeof (a.args as Record<string, unknown> | undefined)?.question === "string" ? String((a.args as Record<string, unknown>).question) : "";
-          return { content: html`<gw-request-card request-id=${id} .question=${q}></gw-request-card>`, isCustom: true };
-        }
-      }
       // {describe: "<server>_<tool>"}: the agent reading a tool's instructions
       if (typeof a.describe === "string") {
         const d = a.describe;
@@ -236,32 +214,4 @@ export function registerGwToolRenderers(): void {
       });
     },
   });
-}
-
-/** the request an agent drafted, from a request_access result */
-function requestIdOf(text: string): string | null {
-  const start = text.indexOf("{");
-  const end = text.lastIndexOf("}");
-  if (start < 0 || end <= start) return null;
-  try {
-    const j = JSON.parse(text.slice(start, end + 1)) as { requestId?: unknown; proposed?: unknown };
-    return j.proposed === true && typeof j.requestId === "string" ? j.requestId : null;
-  } catch {
-    return null;
-  }
-}
-
-/** shares an agent proposed, from a grant_access result (the JSON may be wrapped in text) */
-function proposedShares(text: string): Array<{ pendingId: string; target: string; to: string }> {
-  const start = text.indexOf("{");
-  const end = text.lastIndexOf("}");
-  if (start < 0 || end <= start) return [];
-  try {
-    const j = JSON.parse(text.slice(start, end + 1)) as { results?: Array<Record<string, unknown>> };
-    return (j.results ?? [])
-      .filter((r) => r.proposed === true && typeof r.pendingId === "string")
-      .map((r) => ({ pendingId: String(r.pendingId), target: String(r.target ?? ""), to: String(r.to ?? "") }));
-  } catch {
-    return [];
-  }
 }

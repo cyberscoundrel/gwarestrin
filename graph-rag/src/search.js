@@ -3,7 +3,7 @@
  * about a thing.
  */
 import { effectiveHome } from "./positions.js";
-import { isExpired, liveClause } from "./extent.js";
+import { ENTRIES, isExpired, liveClause } from "./extent.js";
 import { normalize } from "./instances.js";
 import { log } from "./context.js";
 import { adbQuery, adbQueryLang, ensureIndex, ENTITY_LABEL, esc, FACET_RE, FACETS, knownIndexes, likeTerm, PROP_RE, RID_RE } from "./db.js";
@@ -11,17 +11,15 @@ import { oraclePayloadFor } from "./oracles.js";
 import { embedBatch } from "./models.js";
 import { homeFilter, homeLabel, positionMap, SCOPED, viaOf } from "./scope.js";
 import { recordReads } from "./floor.js";
-import { ASSERTIONS, openNeedsClause } from "./requests.js";
+import { neighbourhood as neighbourhoodOf, seenEdges } from "./connections.js";
 
-/** a question in results: who asked, until when; it's a request, not a fact */
-const questionOf = (row) =>
-  row?._kind === "need"
-    ? { kind: "question", asked_by: row._asker, open_until: row._open_until ?? null }
-    : row?._kind === "section"
-      ? { kind: "section", document: row._doc_title, document_id: row._doc_id, section: Number(row._section) + 1 }
-      : row?._kind === "document"
-        ? { kind: "document", document_id: row._doc_id, status: row._doc_status }
-        : {};
+/** what kind of entry a result is: a document, or a section of one */
+const kindFields = (row) =>
+  row?._kind === "section"
+    ? { kind: "section", document: row._doc_title, document_id: row._doc_id, section: Number(row._section) + 1 }
+    : row?._kind === "document"
+      ? { kind: "document", document_id: row._doc_id, status: row._doc_status }
+      : {};
 
 /** an entry's end date in results (lasting entries carry none) */
 const validityOf = (row) => (row?._valid_until ? { valid_until: row._valid_until, ...(isExpired(row._valid_until) ? { expired: true } : {}) } : {});
@@ -49,7 +47,7 @@ export function identityText(name, labels, props) {
 
 /** ---- tool implementations ---- */
 
-export async function searchGraph({ query, facets, k = 8, temporal_filter, include_expired = false, assertions_only = false }, scope = { homes: null }, readHomes = [], { ownEntry = null } = {}) {
+export async function searchGraph({ query, facets, k = 8, temporal_filter, include_expired = false, neighbourhood: withHood = false, max_nodes }, scope = { homes: null }, readHomes = [], { ownEntry = null } = {}) {
   console.log(`[graph-rag] search_graph: ${JSON.stringify({ query: query.slice(0, 80), facets, temporal_filter })}`);
   const facetList = (facets?.length ? facets : Object.keys(FACETS)).map((f) => {
     if (typeof f !== "string" || !FACET_RE.test(f)) throw new Error(`invalid facet: ${f}`);
@@ -63,11 +61,9 @@ export async function searchGraph({ query, facets, k = 8, temporal_filter, inclu
 
   // every read path below carries the caller's home filter, and (unless
   // history is asked for) leaves out entries past their end date
-  // questions show while open (history: any but drafts); never where only knowledge is wanted
-  const kinds = assertions_only ? ASSERTIONS : include_expired ? " AND (_kind IS NULL OR _kind IN ['document', 'section'] OR (_kind = 'need' AND _status <> 'proposed'))" : openNeedsClause();
-  const visible = homeFilter(scope) + (include_expired ? "" : liveClause()) + kinds;
+  const visible = homeFilter(scope) + (include_expired ? "" : liveClause()) + ENTRIES;
   // neighbours may also be things (what the results are ABOUT), visible like any node
-  const neighbours = homeFilter(scope) + (include_expired ? "" : liveClause()) + kinds.replace("_kind IN ['document', 'section']", "_kind IN ['document', 'section', 'thing']");
+  const neighbours = homeFilter(scope) + (include_expired ? "" : liveClause()) + ENTRIES.replace("_kind IN ['document', 'section']", "_kind IN ['document', 'section', 'thing']");
   let where = visible;
   if (temporal_filter) {
     const p = temporal_filter.property;
@@ -136,7 +132,7 @@ export async function searchGraph({ query, facets, k = 8, temporal_filter, inclu
           ...(homeLabel(row._home) ? { home: homeLabel(row._home) } : {}),
           ...viaOf(scope, row),
           ...validityOf(row),
-          ...questionOf(row),
+          ...kindFields(row),
           ...(row._mentions_at ? { _mentioned: true } : {}),
           ...(row._reviewed_at ? { _reviewed: true } : {}),
           score: b.score,
@@ -171,7 +167,7 @@ export async function searchGraph({ query, facets, k = 8, temporal_filter, inclu
         ...(homeLabel(row._home) ? { home: homeLabel(row._home) } : {}),
         ...viaOf(scope, row),
         ...validityOf(row),
-        ...questionOf(row),
+        ...kindFields(row),
         score: null,
         facets: ["lexical"],
         rid: row["@rid"],
@@ -186,15 +182,17 @@ export async function searchGraph({ query, facets, k = 8, temporal_filter, inclu
   const top = results.slice(0, k).filter((r) => RID_RE.test(String(r.rid)));
   if (top.length > 0) {
     try {
-      const raw = await adbQuery(`SELECT @rid AS rid, @type AS rel, @out AS src, @in AS dst FROM (SELECT expand(bothE()) FROM [${top.map((r) => r.rid).join(",")}]) LIMIT 50`);
+      // December: a replaced relationship is history, and a connection homed above the reader is not shown
+      const raw = (await adbQuery(`SELECT @rid AS rid, @type AS rel, @out AS src, @in AS dst, home, seen_with, replaced_by FROM (SELECT expand(bothE()) FROM [${top.map((r) => r.rid).join(",")}]) LIMIT 50`)).filter((e) => !e.replaced_by).map((e) => ({ ...e, type: e.rel }));
+      const homed = (e) => ["RELATES_TO", "DEPENDS_ON", "INSTANCE_OF"].includes(e.rel);
+      const current = [...raw.filter((e) => !homed(e)), ...(await seenEdges(raw.filter(homed), scope))];
       // an edge between two top results comes back once per end
-      const edges = [...new Map(raw.map((e) => [String(e.rid), e])).values()];
+      const edges = [...new Map(current.map((e) => [String(e.rid), e])).values()];
       const ends = [...new Set(edges.flatMap((e) => [String(e.src), String(e.dst)]).filter((r) => RID_RE.test(r)))];
       const nodes = ends.length
         ? await adbQuery(`SELECT @rid AS rid, name, _home, _kind, _written_by FROM [${ends.join(",")}] WHERE name IS NOT NULL${neighbours}`)
         : [];
       const nameOf = new Map(nodes.map((n) => [String(n.rid), n.name]));
-      // reading a question gives no knowledge: it doesn't bound where later writes land
       for (const n of nodes) if ((!n._kind || n._kind === "section") && !(n._kind === "section" && scope.person && n._written_by === scope.person)) neighbourHomes.push(n._home);
       relationships = edges
         .filter((e) => nameOf.has(String(e.src)) && nameOf.has(String(e.dst)))
@@ -208,7 +206,7 @@ export async function searchGraph({ query, facets, k = 8, temporal_filter, inclu
   // thing isn't content (it's seen wherever its statements are, though it's
   // stored at the root), and a thread's own task entry is its brief: neither
   // bounds where its writes land, or every search would hold them at the root.
-  const shown = results.slice(0, k).filter((r) => r.kind !== "question");
+  const shown = results.slice(0, k);
   const rids = shown.map((r) => String(r.rid)).filter((x) => RID_RE.test(x));
   const skip = new Set(
     // nor does a person's own document or section, however high it was filed: they wrote it, reading it tells them nothing
@@ -216,7 +214,20 @@ export async function searchGraph({ query, facets, k = 8, temporal_filter, inclu
   );
   if (ownEntry) skip.add(String(ownEntry));
   readHomes.push(...shown.filter((r) => !skip.has(String(r.rid))).map((r) => r.home?.id), ...neighbourHomes.map((h) => (SCOPED && positionMap ? effectiveHome(positionMap, h) : h)));
+  // December: everything within two current connections of the first five, with the words and the notes' current text
+  let hood = null;
+  if (withHood) {
+    const seen = [];
+    try {
+      hood = await neighbourhoodOf(rids.slice(0, 5), scope, { maxNodes: max_nodes, readHomes: seen });
+    } catch (e) {
+      log.warn(`neighbourhood failed: ${String(e).slice(0, 160)}`);
+      hood = { nodes: [], connections: [], note: "the neighbourhood could not be read" };
+    }
+    readHomes.push(...seen.map((h) => (SCOPED && positionMap ? effectiveHome(positionMap, h) : h)));
+  }
   return {
+    ...(hood ? { neighbourhood: hood } : {}),
     query,
     // exactly k results (the schema allows 1..32, default 8)
     results: results.slice(0, k).map(({ rid: _rid, _mentioned, _reviewed, ...r }) => r),
@@ -246,7 +257,7 @@ export async function schemaGraph() {
 }
 
 /** the names an instance holds for restricted readers ("home<TAB>value") this caller may see */
-const heldSeenBy = (list, scope) => (list ?? []).filter((e) => !scope?.homes || scope.homes.has(String(e).split("\t")[0])).map((e) => String(e).split("\t").slice(1).join("\t"));
+export const heldSeenBy = (list, scope) => (list ?? []).filter((e) => !scope?.homes || scope.homes.has(String(e).split("\t")[0])).map((e) => String(e).split("\t").slice(1).join("\t"));
 
 /** what we know about an instance: the sections about it the caller can see */
 export async function aboutThing({ name }, identity, scope) {
@@ -281,7 +292,7 @@ export async function aboutThing({ name }, identity, scope) {
           const o = byRid.get(String(e.other));
           return e.dir === "out" ? { [e.rel]: o.label } : { [`${e.rel} (from)`]: o.label };
         }),
-      statements: rows.map((r) => ({ name: r.name, ...questionOf(r), ...validityOf(r), text: String(r.text_identity ?? "").slice(0, 300) })),
+      statements: rows.map((r) => ({ name: r.name, ...kindFields(r), ...questionOf(r), ...validityOf(r), text: String(r.text_identity ?? "").slice(0, 300) })),
       oracles: (await oraclePayloadFor({ adbQuery }, [String(t.rid)])).get(String(t.rid)) ?? [],
     });
   }

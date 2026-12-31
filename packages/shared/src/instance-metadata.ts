@@ -24,9 +24,9 @@ export const modelKey = (provider: string, modelId: string): string => `${provid
  * instance. Infrastructure authors this document (and may alter it at any
  * time; the server hot-reloads). Its absence means the instance runs in
  * legacy open mode. gwarestrin never interprets identity-provider specifics:
- * `values` is an opaque substitution bag referenced by MCP server defs via
- * `${values.*}` placeholders, and `presentation` optionally enables
- * infrastructure-provided UI surfaces (e.g. a write-approval queue).
+ * `values` is a substitution bag referenced by MCP server defs via
+ * `${values.*}` placeholders; `values.credentials` holds what MCP server
+ * entries take by name (server mcp/credentials.ts).
  */
 export const instanceMetadataSchema = Type.Object(
   {
@@ -66,26 +66,15 @@ export const instanceMetadataSchema = Type.Object(
     models: Type.Optional(Type.Record(Type.String(), modelLabelSchema)),
     /** substitution bag: MCP defs reference values via ${values.a.b} paths */
     values: Type.Optional(Type.Record(Type.String(), Type.Unknown())),
-    /** optional UI surfaces (all enforcement happens in the backing service) */
-    presentation: Type.Optional(
-      Type.Object({
-        queue: Type.Optional(
-          Type.Object({
-            label: Type.Optional(Type.String()),
-            url: Type.String({ minLength: 1 }),
-            /** path (within this document) resolving to the bearer token */
-            tokenRef: Type.String({ minLength: 1 }),
-          }),
-        ),
-      }),
-    ),
+    /** older infrastructure still writes this; nothing reads it */
+    presentation: Type.Optional(Type.Unknown()),
   },
   { additionalProperties: false },
 );
 
 export type InstanceMetadata = Static<typeof instanceMetadataSchema>;
 
-/** resolve a dot path ("values.graph.token") against the metadata document */
+/** resolve a dot path ("values.mail.token") against the metadata document */
 export function resolveMetadataPath(metadata: InstanceMetadata, path: string): unknown {
   return path
     .split(".")

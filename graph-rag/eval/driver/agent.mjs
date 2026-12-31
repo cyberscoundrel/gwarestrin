@@ -1,5 +1,5 @@
 // The evaluation driver's agent loop: one agent (the orchestrator, a worker, a discovery part) taking turns with a
-// model over MCP tools, as the workspace's pi agents do (packages/server/src/agents/graph-pool.ts), but run from a
+// model over MCP tools, as the agents graph-rag runs do (graph-rag/src/runner.js), but run from a
 // script so a filing run needs graph-rag and its sources only. The model is any client with
 // `complete({ system, messages, tools })` (models.mjs): a real OpenAI-compatible one, or the dry run's fake.
 //

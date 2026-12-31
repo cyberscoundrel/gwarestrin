@@ -8,10 +8,9 @@ import { loadConfig } from "./config.js";
 import { registerAgentRoutes } from "./http/agents.js";
 import { ProfileStore } from "./agents/profiles.js";
 import { registerFileRoutes } from "./http/files.js";
-import { registerGraphQueueRoutes } from "./http/graph-queue.js";
-import { graphRag, registerKnowledgeRoutes } from "./http/knowledge.js";
+
 import { registerInstanceRoutes } from "./http/instances.js";
-import { GraphPool } from "./agents/graph-pool.js";
+import { registerAgentHostRoutes } from "./http/agent-host.js";
 import { instanceSettings } from "./instance/settings.js";
 import { registerMcpRoutes } from "./http/mcp.js";
 import { registerProviderRoutes } from "./http/providers.js";
@@ -58,8 +57,9 @@ async function main(): Promise<void> {
   await registerProviderRoutes(app, config, registry);
   await registerAgentRoutes(app, config, manager);
   await registerFileRoutes(app, config, manager);
-  await registerGraphQueueRoutes(app);
-  await registerKnowledgeRoutes(app, manager);
+
+  // agents other services run on this workspace (only with a service token in the instance metadata)
+  const hostedTurns = await registerAgentHostRoutes(app, manager, () => instanceSettings().maxAgents ?? config.maxAgents);
   await registerInstanceRoutes(app, registry);
   await registerMcpRoutes(app, mcpRegistry);
   await registerWs(app, config, manager);
@@ -70,8 +70,7 @@ async function main(): Promise<void> {
   });
   // instance settings apply to running agents too
   onInstanceMetadataChange(() => manager.applyInstanceSettings());
-  // the graph worker pool: threads run here only when graph-rag takes this workspace for the organization's root
-  new GraphPool(manager, (p, init) => graphRag(manager, p, init), () => instanceSettings().maxAgents ?? config.maxAgents).start();
+  hostedTurns.releaseLeft();
 
   if (existsSync(config.webDistDir)) {
     await app.register(fastifyStatic, {

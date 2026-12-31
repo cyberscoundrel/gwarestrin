@@ -18,6 +18,10 @@ interface Message {
   errorMessage?: string;
 }
 
+/** how a turn ended badly, in words */
+export const TURN_STOPPED = "the turn was stopped";
+export const REPLY_CUT_OFF = "the reply was cut off at the model's output limit";
+
 const textOf = (m: Message): string =>
   typeof m.content === "string" ? m.content : (m.content ?? []).filter((b) => b?.type === "text" && typeof b.text === "string").map((b) => b.text).join("");
 
@@ -41,9 +45,9 @@ export function lastTurn(messages: unknown[]): { text: string; ended: string | n
   const ended =
     last && (last.stopReason === "error" || last.stopReason === "aborted" || last.stopReason === "length")
       ? last.stopReason === "aborted"
-        ? "the turn was stopped"
+        ? TURN_STOPPED
         : last.stopReason === "length"
-          ? "the reply was cut off at the model's output limit"
+          ? REPLY_CUT_OFF
           : `the turn ended with an error${last.errorMessage ? `: ${String(last.errorMessage).slice(0, 300)}` : ""}`
       : null;
   return { text, ended };

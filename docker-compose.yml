@@ -6,7 +6,7 @@ x-openshell-tenant-env: &openshell-tenant-env
   GWARESTRIN_RUNTIME: openshell
   GWARESTRIN_OPENSHELL_GATEWAY: https://openshell-gateway:17670
   GWARESTRIN_OPENSHELL_PKI: /etc/gwarestrin/openshell-pki
-  GWARESTRIN_OPENSHELL_IMAGE: registry:5443/gwarestrin-agent:dev
+  GWARESTRIN_OPENSHELL_IMAGE: registry:5443/gwarestrin-agent:${OPENSHELL_AGENT_TAG:-dev}
   GWARESTRIN_OPENSHELL_RESOLVE: names
   GWARESTRIN_OPENSHELL_OIDC_ISSUER: https://authentik-server:9443/application/o/openshell/
   NODE_EXTRA_CA_CERTS: /etc/gwarestrin/openshell-pki/ca.crt
@@ -170,17 +170,18 @@ services:
       - backend
     restart: unless-stopped
 
-  # graph-rag MCP sidecar — facet-indexed vector retrieval over neo4j
-  # (search_graph / upsert_entities / embed_backfill). Embeds via the litellm
-  # gateway; facet texts are model-authored at upsert time; a periodic sweep
-  # backfills the deterministic identity facet for raw-cypher writes.
+  # graph-rag: the organization's knowledge graph (ArcadeDB) as an MCP server
+  # (search_graph, open_node, file_note, ...) with pages of its own for people,
+  # running its own agents on the admin's workspace. Embeds via the litellm gateway.
   graph-rag:
     build:
       context: ./graph-rag
       network: host   # npm install needs the WARP-bypassed path (same as dab)
     environment:
       ARCADEDB_URL: http://arcadedb:2480
-      ARCADEDB_DB: gwarestrin
+      # the graph database in ArcadeDB (GRAPH_DB in .env; default gwarestrin). A new build can run against a new
+      # empty database beside the old one, which stays untouched (docs/build/december-deploy.md)
+      ARCADEDB_DB: ${GRAPH_DB:-gwarestrin}
       ARCADEDB_USER: root
       ARCADEDB_PASSWORD: ${ARCADEDB_ROOT_PASSWORD:?set ARCADEDB_ROOT_PASSWORD in .env}
       LITELLM_BASE_URL: http://litellm:4000/v1
@@ -197,6 +198,17 @@ services:
       GRADER_MODEL: grader
       # the graph worker's model calls a day
       WORKER_DAILY_CALLS: ${WORKER_DAILY_CALLS:-300}
+      # the instance that runs graph-rag's own agents (its agent-host API), with the service token the provisioner
+      # writes. AGENT_HOST_URL set empty in .env: graph-rag starts no agents and its queue waits.
+      AGENT_HOST_URL: ${AGENT_HOST_URL-http://gwarestrin:3000}
+      AGENT_HOST_TOKEN_FILE: /app/config/agent-host-token
+      # graph-rag's own pages (approvals, shares, placements, the worker, policy) for signed-in people: a port of
+      # their own that only the edge proxy talks to, proving itself with the secret the provisioner writes for both
+      # (traefik/dynamic/graph-pages.yml). Never publish this port.
+      PAGES_PORT: "8001"
+      PAGES_PROXY_SECRET_FILE: /app/config/pages-proxy-secret
+      # once: where profiles' agents were placed while workspaces kept that (scripts/export-placements.mjs)
+      PLACEMENTS_IMPORT: /app/config/profile-placements.import.json
       # a Jev-style decision model for the typed check per section (R4; empty key = none yet).
       # Entry text goes to the decision model's host: keep it local for real data.
       DECISION_API_KEY: ${OPENROUTER_API_KEY:-}
@@ -208,7 +220,17 @@ services:
       # data entry is proposed, none applied. DAB_SYSTEM is the key prefix ("mssql:dbo_Job:4471").
       DAB_SYSTEM: mssql
       DAB_READ_URL: http://dab:5000/mcp
-      DAB_WRITE_URL: ${DAB_WRITE_URL:-http://dab-write:5000/mcp}
+      # who may read the source through graph-rag (the env declaration's read.home; empty = the root), and the home
+      # of each connection discovered classes come from (JSON {"mssql":"everyone"}; empty = every connection at the
+      # root). Both from .env; docs/build/december-analysis-status.md, "What the live application would need".
+      DAB_READ_HOME: ${DAB_READ_HOME:-}
+      CONNECTION_HOMES: ${CONNECTION_HOMES:-}
+      # December, whom a filing worker reads as (graph-rag/src/worker-audience.js): empty = the top of the organization
+      # (the user's ruling); "writer" = the note's own audience (the November rule). LINKS_WIDEN=on: a link adds the
+      # note's home to the instance's homes again (empty = it doesn't, the coordinator's default).
+      WORKER_AUDIENCE: ${WORKER_AUDIENCE:-}
+      LINKS_WIDEN: ${LINKS_WIDEN:-}
+      DAB_WRITE_URL: ${DAB_WRITE_URL-http://dab-write:5000/mcp}
     # public resolvers past WARP's DNS interception (the decision model's host), as for litellm
     dns:
       - 1.1.1.1
@@ -224,8 +246,12 @@ services:
       gwarestrin.mcp.port: "8000"
       gwarestrin.mcp.path: "/mcp"
       gwarestrin.mcp.description: "facet-indexed vector retrieval + graph MCP"
-      # agents authenticate with the instance's graph token (from instance
-      # metadata, injected by the server as GWARESTRIN_GRAPH_TOKEN)
+      # which of the workspace's credentials (instance metadata values.credentials) this server takes, and the page
+      # people open for it (each workspace fills in its own name)
+      gwarestrin.mcp.credential: "graph"
+      gwarestrin.mcp.page: "http://$${instance.name}.gw.home/graph/"
+      # read only by app builds from before 2026-12-23, which list every container on this host (the demo stack's):
+      # drop these two when none is left
       gwarestrin.mcp.auth: "bearer"
       gwarestrin.mcp.bearer-env: "GWARESTRIN_GRAPH_TOKEN"
     networks:
@@ -485,6 +511,8 @@ services:
       OPENSHELL_PKI: /data/openshell-pki
       OPENSHELL_ISSUER_BASE: https://authentik-server:9443
       OPENSHELL_TENANTS: admin,alice,bob
+      # the agent image new tenants' sandboxes run (same tag as the seeds', x-openshell-tenant-env)
+      OPENSHELL_IMAGE: registry:5443/gwarestrin-agent:${OPENSHELL_AGENT_TAG:-dev}
       NODE_EXTRA_CA_CERTS: /data/openshell-pki/ca.crt
     volumes:
       - ./instances:/data/instances

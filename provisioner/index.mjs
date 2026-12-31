@@ -23,9 +23,10 @@
 //   OPENSHELL_*                      OpenShell tenancy (see openshell.mjs);
 //                                    OPENSHELL_TENANTS run on that runtime
 
-import { appendFileSync, chmodSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { appendFileSync, chmodSync, chownSync, readFileSync, statSync, writeFileSync, existsSync } from "node:fs";
 import * as openshell from "./openshell.mjs";
 import { applySettingsUpdate, defaultSettings, normalizeSettings } from "./instance-settings.mjs";
+import { graphCredential, graphPagesRoutes } from "./graph-pages.mjs";
 import { startOpsServer } from "./ops.mjs";
 import { applyLabelUpdate, normalizeLabels } from "./model-labels.mjs";
 
@@ -98,6 +99,12 @@ const writeIfChanged = (p, content) => {
   if (existsSync(p) && readFileSync(p, "utf8") === content) return false;
   writeFileSync(p, content);
   return true;
+};
+/** as writeIfChanged, readable by its owner only */
+const writePrivate = (p, content) => {
+  if (!existsSync(p)) writeFileSync(p, "", { mode: 0o600 });
+  chmodSync(p, 0o600);
+  return writeIfChanged(p, content);
 };
 const randomToken = () => [...crypto.getRandomValues(new Uint8Array(24))].map((b) => b.toString(16).padStart(2, "0")).join("");
 
@@ -274,6 +281,40 @@ function opsToken() {
 }
 const OPS_TOKEN = opsToken();
 
+// what services run their agents on the admin's workspace with (its agent-host API): one token, in that workspace's
+// metadata and in a file graph-rag reads. The service's file is written from the kept one at every start.
+const AGENT_HOST_TOKEN_FILE = `${INSTANCES_DIR}/.agent-host-token`;
+function agentHostToken() {
+  if (!existsSync(AGENT_HOST_TOKEN_FILE)) {
+    writeFileSync(AGENT_HOST_TOKEN_FILE, randomToken() + randomToken() + "\n", { mode: 0o600 });
+    chmodSync(AGENT_HOST_TOKEN_FILE, 0o600);
+    log("agent host: token issued");
+  }
+  const token = readFileSync(AGENT_HOST_TOKEN_FILE, "utf8").trim();
+  writeIfChanged(`${GRAPH_CONFIG_DIR}/agent-host-token`, token + "\n");
+  return token;
+}
+const AGENT_HOST_TOKEN = agentHostToken();
+
+// what the edge proxy proves itself to graph-rag's pages with (graph-pages.mjs): kept here, in a file graph-rag
+// reads and in the proxy's own route file; no workspace ever gets it
+const PAGES_SECRET_FILE = `${INSTANCES_DIR}/.graph-pages-secret`;
+function pagesSecret() {
+  if (!existsSync(PAGES_SECRET_FILE)) {
+    writeFileSync(PAGES_SECRET_FILE, randomToken() + randomToken() + "\n", { mode: 0o600 });
+    chmodSync(PAGES_SECRET_FILE, 0o600);
+    log("graph pages: proxy secret issued");
+  }
+  const secret = readFileSync(PAGES_SECRET_FILE, "utf8").trim();
+  const copy = `${GRAPH_CONFIG_DIR}/pages-proxy-secret`;
+  writePrivate(copy, secret + "\n");
+  // graph-rag runs as the owner of its config directory, and only it reads this
+  const owner = statSync(GRAPH_CONFIG_DIR);
+  chownSync(copy, owner.uid, owner.gid);
+  return secret;
+}
+const PAGES_SECRET = pagesSecret();
+
 // ---------- tokens + metadata + routes ----------
 
 function tierCaps(tier) {
@@ -305,14 +346,16 @@ function ensureToken(name, tier, positions) {
       log(`token: positions for ${name} -> ${positions.length} position(s)`);
     }
   }
-  // the tenant signs its agents' graph tokens with this (graph-rag checks it)
-  if (typeof entry.delegationKey !== "string" || entry.delegationKey.length < 64) {
-    entry.delegationKey = randomToken() + randomToken();
+  // graph-rag signs its own hosted agents' tokens with the delegation key; the workspace gets another key, which
+  // signs only which of its agents is asking (graph-rag/src/assertion.js) and can place an agent nowhere
+  for (const key of ["delegationKey", "signingKey"]) {
+    if (typeof entry[key] === "string" && entry[key].length >= 64) continue;
+    entry[key] = randomToken() + randomToken();
     changed = true;
-    log(`token: delegation key issued for ${name}`);
+    log(`token: ${key} issued for ${name}`);
   }
   if (changed) writeIfChanged(p, JSON.stringify(map, null, 1));
-  return { token: entry.token, delegationKey: entry.delegationKey };
+  return { signingKey: entry.signingKey };
 }
 
 function lockToken(name) {
@@ -328,19 +371,21 @@ function lockToken(name) {
   }
 }
 
-function ensureMetadata(name, tier, { token, delegationKey }, oshValues) {
+function ensureMetadata(name, tier, { signingKey }, oshValues) {
   const doc = {
     version: 1,
     instance: { name, displayName: `${name} instance` },
     owner: { id: name, displayName: name },
     // openshell: the instance's gateway identity (never substituted into agent config)
-    // graph.delegationKey: signs this instance's agent tokens (never substituted
-    // into agent config, like openshell: the instance's own credentials)
+    // credentials: what this workspace's MCP servers take from it, by name (never substituted into agent config,
+    // like openshell: the instance's own credentials); graph-rag's label names the "graph" one
     values: {
-      graph: { token, delegationKey },
+      credentials: { graph: graphCredential(signingKey) },
       ...(oshValues ? { openshell: oshValues } : {}),
       // admins manage the organization's workspaces (never substituted into agent config)
       ...(tier === "admin" ? { ops: { token: OPS_TOKEN, url: `http://provisioner:${OPS_PORT}` } } : {}),
+      // services run their agents on the admin's workspace, and on no other (never substituted into agent config)
+      ...(tier === "admin" ? { agentHost: { token: AGENT_HOST_TOKEN } } : {}),
     },
     // what this workspace may do (the admin's settings), enforced by its server
     settings: settingsFor(name),
@@ -351,19 +396,30 @@ function ensureMetadata(name, tier, { token, delegationKey }, oshValues) {
     // deploy doesn't stop every agent before anyone could label a model)
     ...(existsSync(MODELS_FILE) ? { models: modelLabels() } : {}),
   };
-  if (tier === "admin") {
-    doc.presentation = { queue: { label: "Graph review", url: "http://graph-rag:8000/api/queue", tokenRef: "values.graph.token" } };
-  }
   writeIfChanged(`${INSTANCES_DIR}/${name}.json`, JSON.stringify(doc, null, 1) + "\n");
 }
 
 // ---------- docker containers ----------
+
+const PROJECT = process.env.COMPOSE_PROJECT ?? "gwarestrin";
+const TENANT_IMAGE = process.env.TENANT_IMAGE ?? "gwarestrin:local";
+const TENANT_PREFIX = process.env.TENANT_CONTAINER_PREFIX ?? "gw-";
+/** compose seeds by their project label; provisioner-made tenants by gwarestrin.project (unlabelled ones
+ * predate the label and belong to the default project) */
+function ownContainer(labels) {
+  const compose = labels["com.docker.compose.project"];
+  if (compose) return compose === PROJECT;
+  return (labels["gwarestrin.project"] ?? "gwarestrin") === PROJECT;
+}
 
 async function tenantContainers() {
   const { json } = await docker("GET", `/containers/json?all=true&filters=${encodeURIComponent(JSON.stringify({ label: ["gwarestrin.tenant"] }))}`);
   const map = new Map(); // tenant -> {id, state, compose}
   for (const c of json ?? []) {
     const tenant = c.Labels?.["gwarestrin.tenant"];
+    // the docker API shows every container on the host: only this deployment's own count (a second
+    // compose project on the same host must never start or stop the first one's tenants)
+    if (!ownContainer(c.Labels ?? {})) continue;
     if (tenant) {
       map.set(tenant, {
         id: c.Id,
@@ -406,12 +462,12 @@ function tenantContainerSpec(name, tier) {
     }
   }
   return {
-    Image: "gwarestrin:local",
-    Labels: { "gwarestrin.tenant": name, "gwarestrin.runtime": sandboxed ? "openshell" : "local" },
+    Image: TENANT_IMAGE,
+    Labels: { "gwarestrin.tenant": name, "gwarestrin.runtime": sandboxed ? "openshell" : "local", "gwarestrin.project": PROJECT },
     Env: env,
     HostConfig: {
       Mounts: [
-        { Type: "volume", Source: `gw-${name}-state`, Target: "/var/lib/gwarestrin" },
+        { Type: "volume", Source: `${TENANT_PREFIX}${name}-state`, Target: "/var/lib/gwarestrin" },
         { Type: "bind", Source: `${HOST_BASE}/providers.json`, Target: "/etc/gwarestrin/providers.json", ReadOnly: true },
         { Type: "bind", Source: `${HOST_BASE}/instances/${name}.json`, Target: "/etc/gwarestrin/instance.json", ReadOnly: true },
         ...(sandboxed
@@ -420,7 +476,7 @@ function tenantContainerSpec(name, tier) {
               { Type: "bind", Source: `${HOST_BASE}/openshell/pki/ca.crt`, Target: "/etc/gwarestrin/openshell-pki/ca.crt", ReadOnly: true },
               { Type: "bind", Source: `${HOST_BASE}/openshell/pki/client`, Target: "/etc/gwarestrin/openshell-pki/client", ReadOnly: true },
             ]
-          : [{ Type: "volume", Source: `gw-${name}-gondolin`, Target: "/home/node/.cache/gondolin" }]),
+          : [{ Type: "volume", Source: `${TENANT_PREFIX}${name}-gondolin`, Target: "/home/node/.cache/gondolin" }]),
       ],
       // KVM only for gondolin; OpenShell agents run in the gateway's microVMs
       ...(sandboxed
@@ -453,9 +509,12 @@ async function ensureContainer(name, tier, containers) {
     }
     return;
   }
+  // seed tenants are compose-managed: their containers come from compose (which needs the instance file this
+  // pass just wrote), never from here
+  if (SEED.has(name)) return;
   if (existsSync("/data/providers.json") === false) throw new Error("providers.json missing — cannot provision container");
   const spec = tenantContainerSpec(name, tier);
-  const created = await docker("POST", `/containers/create?name=gw-${name}`, spec);
+  const created = await docker("POST", `/containers/create?name=${TENANT_PREFIX}${name}`, spec);
   const id = created.json?.Id;
   if (!id) throw new Error(`container create for ${name} failed: ${JSON.stringify(created.json).slice(0, 140)}`);
   // attach to the default (outbound) network too
@@ -498,6 +557,7 @@ function ensureRoutes(known, containers) {
   }
   const content = `# Tenant routers — MANAGED by the provisioner. Edits are overwritten.\nhttp:\n  routers:\n${routers.join("\n")}\n  services:\n${services.join("\n")}\n`;
   writeIfChanged(`${TRAEFIK_DIR}/tenants.yml`, content);
+  writePrivate(`${TRAEFIK_DIR}/graph-pages.yml`, graphPagesRoutes(known, { domain: DOMAIN, secret: PAGES_SECRET }));
 }
 
 // ---------- reconcile loop ----------
@@ -570,7 +630,6 @@ async function reconcile() {
   writeIfChanged(`${INSTANCES_DIR}/.provisioner-state.json`, JSON.stringify(state, null, 1));
 
   // what the admin's dashboard shows
-  const positionName = (id) => tree.names?.get(id) ?? id;
   workspaces = [...known].sort().map((name) => {
     const rec = state.tenants[name] ?? {};
     const c = containers.get(name);
@@ -581,7 +640,6 @@ async function reconcile() {
       runtime: c?.runtime ?? (onOpenShell(name) ? "openshell" : "local"),
       container: c?.state ?? "missing",
       managedBy: c?.compose ? "docker-compose" : "provisioner",
-      positions: positionsFor(name, rec.tier ?? "user").map(positionName),
     };
   });
 }

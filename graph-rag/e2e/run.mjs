@@ -248,9 +248,11 @@ await scenario("a worker cannot read above its audience by any tool it is offere
   // list_classes and read_dependencies: the classes stream's (routes-classes.js), read through this audience
   // resolve_name: the filing stream's read of instances and source rows (worker-tools.js); find_rows: its search of a
   // source table (I-40), through the same audience gate
-  const READS = ["search_graph", "about_thing", "read_document", "schema_graph", "list_classes", "read_dependencies", "resolve_name", "find_rows", "describe_source"];
+  // open_node, search_notes, read_note, list_notes: December's reads (connections.js), through the same audience
+  const READS = ["search_graph", "about_thing", "read_document", "schema_graph", "list_classes", "read_dependencies", "resolve_name", "find_rows", "describe_source", "open_node", "search_notes", "read_note", "list_notes"];
   // writes that find what they act on by name, id or key: each must neither reveal nor touch what the audience can't see
-  const FINDS = ["set_home", "file_to_source", "hold_piece", "keep_piece", "create_instance", "relate_section", "state_dependency"];
+  // (December: file_to_source is no longer a worker's; add_class, relate, replace_relationship, link_note, update_note are)
+  const FINDS = ["set_home", "hold_piece", "keep_piece", "create_instance", "relate_section", "state_dependency", "add_class", "relate", "replace_relationship", "link_note", "update_note"];
   // execute_graph: a worker's raw command is always a proposal for an admin (write.js), never run for it;
   // upsert_entities: refused for a worker (it writes no entries); raise_question, request, give_account: ask or
   // account, reading nothing back; section_key: stores a row's key on the worker's own section
@@ -267,7 +269,7 @@ await scenario("a worker cannot read above its audience by any tool it is offere
   for (const beyond of [undefined, true]) {
     const extra = beyond ? { beyond } : {};
     const s = await tool(w, "search_graph", { query: "vellichor crew raises 4 percent", ...extra });
-    check(Array.isArray(s.results) && !leaked(s.results), `search_graph${beyond ? " beyond" : ""}: ${JSON.stringify(s).slice(0, 300)}`);
+    check(Array.isArray(s.results) && !leaked(s.results) && !leaked(s.neighbourhood ?? {}), `search_graph${beyond ? " beyond" : ""}: ${JSON.stringify(s).slice(0, 300)}`);
     const a = await tool(w, "about_thing", { name: "vellichor crew", ...extra });
     check(!leaked(a), `about_thing${beyond ? " beyond" : ""}: ${JSON.stringify(a).slice(0, 300)}`);
     for (const args of [{ document: doc.doc_id }, { document: doc.doc_id, section: 1 }, { document: "e2e-a2 vellichor raises" }]) {
@@ -347,12 +349,22 @@ await scenario("a worker cannot read above its audience by any tool it is offere
   check(!leaked(fr) && !/vellichor crew|vellichor raise/i.test(JSON.stringify(fr)), `find_rows shows nothing of the graph above the audience: ${JSON.stringify(fr).slice(0, 300)}`);
   await same("state_dependency", (x) => ({ section: fsec, from: String(bench.rid), to: x, stated_as: "agent" }), String(crew.rid), NONE_RID, depsOfBench);
   await same("hold_piece", (x) => ({ section: fsec, piece: "which bench", question: "which bench do you mean?", class: x }), "vellichor_raise_class", "e2e_no_such_class");
-  await same("file_to_source", (x) => ({ section: fsec, piece: "the bench is ready", said: "writing it", class: x, key: "mssql:dbo_Work_Center:SAW", fields: { Status: "Up" } }), "vellichor_raise_class", "e2e_no_such_class");
+  // December: a worker never writes to a source; the December calls find nothing above the audience either
+  check(!offered.includes("file_to_source"), `file_to_source is not a worker's: ${offered.join(", ")}`);
+  const relatesCrew = async () => (await sql(`SELECT count(*) AS n FROM RELATES_TO WHERE @out = ${crew.rid} OR @in = ${crew.rid}`))[0]?.n === 0;
+  await same("relate", (x) => ({ section: fsec, a: String(bench.rid), b: x, how: "is near", dependency: "none" }), String(crew.rid), NONE_RID, relatesCrew);
+  await same("relate", (x) => ({ section: fsec, a: String(bench.rid), b: x, how: "is near", dependency: "none" }), "vellichor_raise_class", "e2e_no_such_class", relatesCrew);
+  await same("add_class", (x) => ({ section: fsec, instance: x, class: "e2e_aud_team" }), String(crew.rid), NONE_RID);
+  await same("open_node", (x) => ({ node: x }), String(crew.rid), NONE_RID);
+  await same("open_node", (x) => ({ node: x }), "vellichor_raise_class", "e2e_no_such_class");
+  await same("list_notes", (x) => ({ instance: x }), String(crew.rid), NONE_RID);
+  const benchView = await tool(fw, "open_node", { node: String(bench.rid) });
+  check(!benchView.error && !JSON.stringify(benchView).includes(String(crew.rid)), `open_node on the floor's instance hides the dependency's far end: ${JSON.stringify(benchView).slice(0, 300)}`);
   const made = await tool(fw, "create_instance", { section: fsec, name: "vellichor crew", class: "e2e_aud_team" });
   check(!JSON.stringify(made).includes(String(crew.rid)), `create_instance doesn't reuse an instance above the audience: ${JSON.stringify(made).slice(0, 300)}`);
   check(await aboutCrew(), "and the top-only instance gains no section");
   // over HTTP: a worker's token reads nothing at all, whatever the route
-  for (const path of ["/api/entities", "/api/grants", "/api/requests", "/api/positions", "/api/queue", "/api/policy", "/api/worker", "/api/pruned"]) {
+  for (const path of ["/api/entities", "/api/grants", "/api/requests", "/api/positions", "/api/queue", "/api/policy", "/api/worker", "/api/pruned", "/api/connect-passes"]) {
     const r = await fetch(`${GRAPH}${path}`, { headers: { authorization: `Bearer ${w}` } });
     const text = await r.text();
     check(r.status === 403 && !/vellichor/i.test(text), `${path} refused for a worker: ${r.status} ${text.slice(0, 160)}`);

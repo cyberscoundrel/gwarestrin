@@ -46,7 +46,7 @@
     {:else}
       <dl class="m-0 divide-y divide-edge border-b border-edge px-4 py-1">
         {@render fact("Agent profile", info.profileName)}
-        {@render fact("Built by", info.engine ? info.engine.type : "Nothing", info.engine ? "text-fg" : "text-faint", Boolean(info.engine))}
+        {@render fact("Built by", info.engine ? "A model, from the tool connections" : "Nothing", info.engine ? "text-fg" : "text-faint")}
         {@render fact(
           "Status",
           info.status === "ok" ? "Ready" : info.status === "failed" ? "Failed to build" : "Not built",
@@ -69,7 +69,7 @@
           title="No briefing for this agent"
           hint={info.engine
             ? "The agent profile has a briefing, but none was built when this agent was created."
-            : "Turn on a briefing in the agent profile to give new agents standing knowledge from the graph."}
+            : "Turn on a briefing in the agent profile to give new agents standing knowledge from their tool connections."}
         />
       {/if}
     {/if}

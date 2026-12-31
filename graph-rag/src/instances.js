@@ -15,6 +15,7 @@ import { dependencyVisible, mayMakeNode, normalizeDependency, normalizeInstanceE
 import { ShapeError } from "./model/text.js";
 import { allClasses, discoveryPartOf, evidenceContext, seesHome, visibleClass } from "./classes.js";
 import { connectionHome } from "./discovery.js";
+import { seenEdges } from "./connections.js";
 import { derivedFloor, recordReads } from "./floor.js";
 
 /** "Toro Co." / "TORO" / "toro" -> "toro co" / "toro" */
@@ -51,8 +52,9 @@ export async function instanceSeenFrom(rid, home, { from = home } = {}) {
 /** relate a section to an instance once (an ABOUT edge, model/schema.js) */
 export async function aboutOnce(sectionRid, instanceRid, role) {
   const out = await adbQuery(`SELECT @in AS dst FROM (SELECT expand(outE('ABOUT')) FROM ${sectionRid})`).catch(() => []);
-  if (out.some((e) => String(e.dst) === instanceRid)) return;
+  if (out.some((e) => String(e.dst) === instanceRid)) return false;
   await adbCommand(`CREATE EDGE ABOUT FROM ${sectionRid} TO ${instanceRid} SET role = :role`, "sql", { role });
+  return true;
 }
 
 /* ---------------------------------------------------------------------------------------------------
@@ -160,13 +162,13 @@ export function instanceHome({ key, notes = [], home = null, writer }, { positio
 }
 
 /** a new instance node, found again by a token only it has (two made at once never swap rids) */
-async function makeNode({ key, name, home, run, by }) {
+async function makeNode({ key, keyHome = null, name, home, run, by }) {
   const label = String(name ?? parseKey(key)?.row_key ?? key).trim().slice(0, 200);
   const mint = randomUUID();
   await adbCommand(
-    `CREATE VERTEX ${ENTITY_LABEL} SET name = :label, label = :label, _norm = :norm, _kind = 'thing', _keys = :keys, _home = :home, _homes = [:home], _origin = :home, _run = :run, _mint = :mint, _written_by = :who`,
+    `CREATE VERTEX ${ENTITY_LABEL} SET name = :label, label = :label, _norm = :norm, _kind = 'thing', _keys = :keys, _held_keys = :held, _home = :home, _homes = [:home], _origin = :home, _run = :run, _mint = :mint, _written_by = :who`,
     "sql",
-    { label, norm: normalize(label), keys: key ? [String(key).trim()] : [], home, run: run ?? null, mint, who: by },
+    { label, norm: normalize(label), keys: key && !keyHome ? [String(key).trim()] : [], held: key && keyHome ? [`${keyHome}\t${String(key).trim()}`] : [], home, run: run ?? null, mint, who: by },
   );
   const r = (await adbQuery(`SELECT ${NODE} FROM ${ENTITY_LABEL} WHERE _mint = :mint`, { mint }))[0];
   return { ...r, rid: String(r.rid) };
@@ -182,7 +184,8 @@ async function instanceOf(rid, clsRid) {
  * class among what the writer sees, so relating the same individual twice reuses it. The class must be one
  * the writer sees, not retired, not a mirror (R6); a person who took this instance out of the class is
  * respected (R11.10); a transactional row's node needs a reason the source can't hold (R3).
- * `actor`: { user, agent?, run?, identity }. `opts.home`: the home a caller files from (a section's).
+ * `actor`: { user, agent?, run?, identity }. `opts.home`: the home a caller files from (a section's). `opts.keyHome`:
+ * people at the new node's home can't read the key's table, so the key is held for the readers of that home (_held_keys).
  */
 export async function relateInstance(args, scope, actor, opts = {}) {
   const cls = await visibleClass(args.class ?? "", scope);
@@ -197,10 +200,10 @@ export async function relateInstance(args, scope, actor, opts = {}) {
     if (!node) throw bad("instance", `no instance ${args.instance} that you can see`, 404);
   } else if (key) {
     // one node per key: a node for this row the writer can't see is not made again beside it
-    const any = (await adbQuery(`SELECT ${NODE} FROM ${ENTITY_LABEL} WHERE _kind = 'thing' AND _keys CONTAINS :k ORDER BY @rid LIMIT 1`, { k: key }))[0];
+    const any = (await adbQuery(`SELECT ${NODE} FROM ${ENTITY_LABEL} WHERE _kind = 'thing' AND (_keys CONTAINS :k OR _held_keys CONTAINSANY :held) ORDER BY @rid LIMIT 1`, { k: key, held: Object.keys(positionMap?.positions ?? {}).map((h) => `${h}\t${key}`) }))[0];
     if (any && !seesNode(scope, any)) {
       // NEEDS A RULING (a row's node above the writer): smallest choice, refuse without naming it; the source row is the writer's to read anyway
-      throw bad("key", `${key} is held where you can't see it: ask the orchestrator`);
+      throw bad("key", `${key} is held where you can't see it`);
     }
     node = any ? { ...any, rid: String(any.rid) } : null;
   } else if (args.name) {
@@ -227,8 +230,9 @@ export async function relateInstance(args, scope, actor, opts = {}) {
     if ((await unseenRefs(args.notes ?? [], scope)).length) throw bad("notes", "you cite a record you can't see: an instance is made only from what you can read");
     const ctx = await evidenceContext((args.notes ?? []).map((ref) => ({ kind: "notes", ref })), scope);
     const base = instanceHome({ key, notes: args.notes ?? [], home: opts.home ?? null, writer: await writerHome(identity) }, ctx);
-    const home = identity ? await writeFloor(identity, base, { given: Boolean(opts.home) }) : base;
-    node = await makeNode({ key, name: args.name, home, run: actor.run, by: actor.user });
+    // `opts.exact` (December, an explorer, a filing worker): at the given home exactly, not floored by what the writer read
+    const home = identity && !(opts.exact && opts.home) ? await writeFloor(identity, base, { given: Boolean(opts.home) }) : base;
+    node = await makeNode({ key, keyHome: opts.keyHome ?? null, name: args.name, home, run: actor.run, by: actor.user });
     created = true;
   }
   const edge = normalizeInstanceEdge({ instance: node.rid, class: cls.key, added_by: actor.user });
@@ -291,15 +295,16 @@ export async function readDependencies({ instance }, scope, identity = null) {
   const node = await findInstance({ instance }, scope);
   if (!node) throw bad("instance", `no instance ${instance} that you can see`, 404);
   const edges = [
-    ...(await adbQuery(`SELECT @out AS src, @in AS dst, stated_as, stated_by, source, note, stated_at, valid_from, valid_until, home FROM DEPENDS_ON WHERE @out = ${node.rid}`)),
-    ...(await adbQuery(`SELECT @out AS src, @in AS dst, stated_as, stated_by, source, note, stated_at, valid_from, valid_until, home FROM DEPENDS_ON WHERE @in = ${node.rid}`)),
+    ...(await adbQuery(`SELECT @out AS src, @in AS dst, stated_as, stated_by, source, note, stated_at, valid_from, valid_until, home, seen_with, replaced_by FROM DEPENDS_ON WHERE @out = ${node.rid}`)),
+    ...(await adbQuery(`SELECT @out AS src, @in AS dst, stated_as, stated_by, source, note, stated_at, valid_from, valid_until, home, seen_with, replaced_by FROM DEPENDS_ON WHERE @in = ${node.rid}`)),
   ].map(({ src, dst, ...e }) => ({ ...e, from: String(src), to: String(dst) }));
   const ends = [...new Set(edges.flatMap((e) => [e.from, e.to]))];
   const rows = ends.length ? await adbQuery(`SELECT ${NODE} FROM [${ends.join(",")}]`) : [];
   const byRid = new Map(rows.map((r) => [String(r.rid), r]));
   const sees = (rid) => seesNode(scope, byRid.get(rid));
   const label = (rid) => byRid.get(rid)?.label ?? byRid.get(rid)?.name ?? rid;
-  const shown = edges.filter((e) => dependencyVisible(e, sees) && seesHome(scope, e.home ?? positionMap.root));
+  // December: a dependency replaced with its relationship is history, not current
+  const shown = await seenEdges(edges.filter((e) => !e.replaced_by && dependencyVisible(e, sees)), scope);
   const links = await adbQuery(`SELECT @in AS c, home FROM INSTANCE_OF WHERE @out = ${node.rid}`).catch(() => []);
   const classes = (await allClasses()).filter((c) => seesHome(scope, c.home) && links.some((l) => String(l.c) === c.rid && seesHome(scope, l.home ?? positionMap.root))).map((c) => c.name);
   if (identity) recordReads(identity, shown.flatMap((e) => [e.from, e.to]).flatMap((rid) => homesOf(byRid.get(rid) ?? {})).filter((h) => seesHome(scope, h)));

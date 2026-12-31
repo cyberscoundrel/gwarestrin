@@ -61,9 +61,9 @@ describe("profiles", () => {
   });
 
   it("binds an MCP bearer token to the server URL", () => {
-    const p = mcpProfile({ name: "graph-rag", url: "http://172.31.99.7:8000/mcp" }, "GWARESTRIN_GRAPH_TOKEN");
-    expect(p.id).toBe("gw-mcp-graph-rag");
-    expect(p.credentials?.[0]).toMatchObject({ envVars: ["GWARESTRIN_GRAPH_TOKEN"], authStyle: "bearer" });
+    const p = mcpProfile({ name: "notes", url: "http://172.31.99.7:8000/mcp" }, "MCP_NOTES_TOKEN");
+    expect(p.id).toBe("gw-mcp-notes");
+    expect(p.credentials?.[0]).toMatchObject({ envVars: ["MCP_NOTES_TOKEN"], authStyle: "bearer" });
     expect(p.endpoints?.[0]).toMatchObject({ host: "172.31.99.7", path: "/mcp", allowedIps: ["172.31.99.7/32"] });
   });
 

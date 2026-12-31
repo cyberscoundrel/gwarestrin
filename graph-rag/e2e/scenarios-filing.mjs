@@ -131,128 +131,23 @@ async function toolSchemas(ctx, token) {
 }
 
 export default [
+  // December ("the workers should not write to data sources"): the scenarios where a worker wrote a source row
+  // (Filed, Proposed and approved, R16, I-50, R19, and R17 below) are gone with file_to_source; this one stands for them.
   {
-    name: "a worker files a piece its recorder has authority for: the source row is written and the log names it, Filed",
+    name: "December: a worker writes to no source: file_to_source is not offered, a call to it is refused, nothing reaches the source or the log",
     run: async (ctx) => {
       await setup(ctx);
       await withMap(ctx, async () => {
-        const rec = await record(ctx, "filed", ["Job 4471 is complete."]);
-        const r = await ctx.tool(rec.worker, "file_to_source", { section: rec.sections[0], piece: "job 4471 is complete", said: "writing it: " + "job 4471 is complete", class: "e2e_filing_jobs", key: "mssql:dbo_FJob:4471", fields: { Status: "complete" } });
-        ctx.check(r.outcome === "filed", `Filed: ${JSON.stringify(r).slice(0, 300)}`);
-        ctx.check(fake.tables.dbo_FJob.rows[0].Status === "complete", "the row holds it");
-        ctx.check(writes().length === 1 && writes()[0].url.includes("/write"), "one write, through the write endpoint");
-        const [e] = await log(ctx, rec.doc);
-        ctx.check(e?.outcome === "filed" && JSON.parse(e.target).key === "mssql:dbo_FJob:4471" && e.recorder === "bob", `the entry: ${JSON.stringify(e).slice(0, 300)}`);
-      });
-    },
-  },
-  {
-    name: "a piece whose class's authority lies above the recorder is Proposed, nothing written; a person with authority approves it and it becomes Filed",
-    run: async (ctx) => {
-      await setup(ctx);
-      await withMap(ctx, async () => {
-        const rec = await record(ctx, "proposed", ["Job 4471 ships Friday."]);
-        const r = await ctx.tool(rec.worker, "file_to_source", { section: rec.sections[0], piece: "job 4471 ships Friday", said: "writing it: " + "job 4471 ships Friday", class: "e2e_filing_deliveries", key: "mssql:dbo_FJob:4471", fields: { Status: "shipping" } });
-        ctx.check(r.outcome === "proposed", `Proposed: ${JSON.stringify(r).slice(0, 300)}`);
-        ctx.check(writes().length === 0 && fake.tables.dbo_FJob.rows[0].Status === null, "nothing written");
-        const [e] = await log(ctx, rec.doc);
-        ctx.check(e?.pending_id, `the entry names its proposal: ${JSON.stringify(e).slice(0, 300)}`);
-        const pw = (await ctx.sql(`SELECT kind, job_id, status FROM PendingWrite WHERE id = '${e.pending_id}'`))[0];
-        ctx.check(pw?.kind === "data_entry" && !pw.job_id, `a person's proposal, no thread waiting on it: ${JSON.stringify(pw)}`);
-        // the admin, at the root, holds the authority over Operations' class and approves it themselves
-        const ok = await ctx.api(`/api/queue/${e.pending_id}/approve`, { method: "POST", body: "{}" });
-        ctx.check(!ok.error, `approved: ${JSON.stringify(ok).slice(0, 300)}`);
-        ctx.check(fake.tables.dbo_FJob.rows[0].Status === "shipping", "the approval wrote it");
-        // the worker loop settles it: a Filed entry pointing back, the Proposed one kept (F2, F6)
-        await ctx.until("the approved piece is Filed in the log", async () => (await log(ctx, rec.doc)).some((x) => x.outcome === "filed" && x.refiled_from === e.id), 150000);
-        ctx.check((await log(ctx, rec.doc)).some((x) => x.id === e.id && x.outcome === "proposed"), "the Proposed entry stays");
-      });
-    },
-  },
-  {
-    name: "R16: a write lands when the record names the row and gives the value, whatever the row held; a value not in the record is Held, asking the recorder, nothing overwritten; it can be undone",
-    run: async (ctx) => {
-      await setup(ctx);
-      await withMap(ctx, async () => {
-        // the row holds "open": no state-versus-change test, and the worker has nothing to assert about it
-        const rec = await record(ctx, "r16", ["Job 4472 is complete."]);
-        const r = await ctx.tool(rec.worker, "file_to_source", { section: rec.sections[0], piece: "job 4472 is complete", said: "writing Status complete to job 4472", class: "e2e_filing_jobs", key: "mssql:dbo_FJob:4472", fields: { Status: "complete" } });
-        ctx.check(r.outcome === "filed" && fake.tables.dbo_FJob.rows[1].Status === "complete", `named row, value in the record: Filed: ${JSON.stringify(r).slice(0, 300)}`);
-        const entry = (await ctx.sql(`SELECT reason FROM FilingEntry WHERE id = '${r.entry}'`))[0];
-        ctx.check(entry?.reason === 'before: {"Status":"open"}', `logged with the value it replaced: ${JSON.stringify(entry?.reason)}`);
-        // a value the record doesn't give: Held, the recorder asked which condition failed, nothing overwritten
-        const other = await record(ctx, "r16-held", ["Job 4471 is finished."]);
-        const finished = { section: other.sections[0], piece: "job 4471 is finished", said: "writing Status complete to job 4471", class: "e2e_filing_jobs", key: "mssql:dbo_FJob:4471", fields: { Status: "complete" } };
-        // I-50: told once, nothing filed; the same piece again is Held
-        const told = await ctx.tool(other.worker, "file_to_source", finished);
-        ctx.check(told.outcome === "not_filed" && told.fields?.[0]?.column === "Status" && !told.error, `told once, as an answer, not an error: ${JSON.stringify(told).slice(0, 300)}`);
-        const h = await ctx.tool(other.worker, "file_to_source", finished);
-        ctx.check(h.outcome === "held" && /R16 condition 3/.test(h.note ?? ""), `Held by condition 3: ${JSON.stringify(h).slice(0, 300)}`);
-        ctx.check(fake.tables.dbo_FJob.rows[0].Status === null && writes().length === 1, "nothing written for it");
-        const q1 = (await ctx.sql(`SELECT asked_of, status, question FROM WorkerQuestion WHERE job_id = '${other.job}'`))[0];
-        ctx.check(q1?.asked_of === "bob" && /Not every value is in your words/.test(q1.question ?? ""), `asked of whoever put it on record, saying which condition: ${JSON.stringify(q1)}`);
-        const listed = await ctx.api("/api/worker/questions");
-        ctx.check(!JSON.stringify(listed).includes(other.job), "not among the admin's questions: no operator is involved");
-        // the Filed write undone by a person with authority: the old value back, the entry marked
-        const agent = await fetch(`${ctx.GRAPH}/api/filing/entries/${r.entry}/undo`, { method: "POST", headers: { authorization: `Bearer ${rec.worker}` } });
-        ctx.check(agent.status === 403, `an agent can't undo: ${agent.status}`);
-        const u = await ctx.api(`/api/filing/entries/${r.entry}/undo`, { method: "POST" });
-        ctx.check(u.restored?.Status === "open" && fake.tables.dbo_FJob.rows[1].Status === "open", `undone, the old value back: ${JSON.stringify(u).slice(0, 300)}`);
-        const marked = (await ctx.sql(`SELECT outcome, undone FROM FilingEntry WHERE id = '${r.entry}'`))[0];
-        ctx.check(marked?.outcome === "filed" && /"by"/.test(String(marked?.undone ?? "")), `the entry stays, marked undone: ${JSON.stringify(marked)}`);
-        const again = await ctx.api(`/api/filing/entries/${r.entry}/undo`, { method: "POST" });
-        ctx.check(/undone already/.test(again.error ?? ""), `not twice: ${JSON.stringify(again).slice(0, 200)}`);
-      });
-    },
-  },
-  {
-    name: "I-50, per field: told once which values aren't in the record; then what holds lands and the rest is its own Held piece, asking the recorder",
-    run: async (ctx) => {
-      await setup(ctx);
-      await withMap(ctx, async () => {
-        const rec = await record(ctx, "per-field", ["Job 4471 is complete."]);
-        const p = { section: rec.sections[0], piece: "job 4471 shipped", said: "writing Status complete and 800 shipped to job 4471", class: "e2e_filing_jobs", key: "mssql:dbo_FJob:4471", fields: { Status: "complete", Quantity: 800 } };
-        const told = await ctx.tool(rec.worker, "file_to_source", p);
-        ctx.check(told.outcome === "not_filed" && told.fields?.map((x) => x.column).join() === "Quantity" && writes().length === 0, `told which, nothing written: ${JSON.stringify(told).slice(0, 300)}`);
-        const r = await ctx.tool(rec.worker, "file_to_source", { ...p, fields: { Status: "complete" } });
-        ctx.check(r.outcome === "filed" && r.held?.fields?.join() === "Quantity", `Status Filed, the 800 left out and held: ${JSON.stringify(r).slice(0, 300)}`);
-        ctx.check(fake.tables.dbo_FJob.rows[0].Status === "complete" && fake.tables.dbo_FJob.rows[0].Quantity === 500, "Status written, Quantity not");
-        const entries = await log(ctx, rec.doc);
-        ctx.check(entries.map((e) => e.outcome).sort().join() === "filed,held", `one Filed, one Held: ${JSON.stringify(entries.map((e) => e.outcome))}`);
-        const q1 = (await ctx.sql(`SELECT asked_of, question FROM WorkerQuestion WHERE job_id = '${rec.job}'`))[0];
-        ctx.check(q1?.asked_of === "bob" && /Quantity wasn't written/.test(q1.question ?? ""), `the recorder is asked about the 800: ${JSON.stringify(q1)}`);
-      });
-    },
-  },
-  {
-    name: "R19: a worker adds a row to a table that takes new rows; the key is the source's; one piece adds one row however often it is filed; a person undoes it by removing the row",
-    run: async (ctx) => {
-      await setup(ctx);
-      await withMap(ctx, async () => {
-        const rec = await record(ctx, "r19", ["On 11/09 coolant concentration on CNC 1 read 4 percent. Topped up and rechecked at 7."]);
-        const p = { section: rec.sections[0], piece: "CNC 1 coolant topped up", said: "adding a maintenance row for CNC 1", class: "e2e_filing_maint", key: "mssql:dbo_FMaint:new", fields: { Work_Center: "CNC 1", Opened: "2026-11-09", Description: "coolant concentration on CNC 1 read 4 percent", Status: "Closed", Maint: 9 } };
-        const r = await ctx.tool(rec.worker, "file_to_source", p);
-        ctx.check(r.outcome === "filed" && r.key === "mssql:dbo_FMaint:3" && fake.tables.dbo_FMaint.rows.length === 3, `added, its key the source's: ${JSON.stringify(r).slice(0, 300)}`);
-        const created = () => fake.calls.filter((c) => c.name === "create_record");
-        ctx.check(created().length === 1 && !("Maint" in created()[0].args.data), `the key the worker gave is never sent: ${JSON.stringify(created()[0]?.args).slice(0, 200)}`);
-        for (const key of ["mssql:dbo_FMaint:new", "mssql:dbo_FMaint", "mssql:dbo_FMaint:77"]) {
-          const again = await ctx.tool(rec.worker, "file_to_source", { ...p, key });
-          ctx.check(again.outcome === "filed" && again.key === "mssql:dbo_FMaint:3", `filed again (${key}): the same row: ${JSON.stringify(again).slice(0, 200)}`);
-        }
-        ctx.check(created().length === 1 && fake.tables.dbo_FMaint.rows.length === 3, "one row, however often the piece is filed");
-        const e = (await ctx.sql(`SELECT reason, target FROM FilingEntry WHERE id = '${r.entry}'`))[0];
-        ctx.check(e?.reason === "added: mssql:dbo_FMaint:3" && JSON.parse(e.target).added === true, `logged as an added row: ${JSON.stringify(e)}`);
-        const u = await ctx.api(`/api/filing/entries/${r.entry}/undo`, { method: "POST" });
-        ctx.check(u.removed === true && fake.tables.dbo_FMaint.rows.length === 2 && fake.calls.some((c) => c.name === "delete_record" && c.url.includes("/write")), `undone: the row removed: ${JSON.stringify(u).slice(0, 300)}`);
-        // a proposed add (the recorder lacks the authority): one proposal, however often filed; approved, the row is added
-        const ops = await record(ctx, "r19-ops", ["On 11/09 the Toyota forklift beeper was tagged out until maintenance replaces it."]);
-        const q2 = { section: ops.sections[0], piece: "forklift beeper tagged out", said: "adding a maintenance row", class: "e2e_filing_maint_ops", key: "mssql:dbo_FMaint:new", fields: { Opened: "2026-11-09", Description: "the Toyota forklift beeper was tagged out until maintenance replaces it", Status: "Open" } };
-        const pr = await ctx.tool(ops.worker, "file_to_source", q2);
-        const pr2 = await ctx.tool(ops.worker, "file_to_source", q2);
-        const pending = [...new Set((await log(ctx, ops.doc)).map((x) => x.pending_id).filter(Boolean))];
-        ctx.check(pr.outcome === "proposed" && pr2.outcome === "proposed" && pending.length === 1, `proposed once: ${JSON.stringify([pr, pr2, pending]).slice(0, 300)}`);
-        const ok = await ctx.api(`/api/queue/${pending[0]}/approve`, { method: "POST", body: "{}" });
-        ctx.check(!ok.error && fake.tables.dbo_FMaint.rows.length === 3 && fake.tables.dbo_FMaint.rows.at(-1).Maint === 4, `approved: the row added, key 4 (the source never reuses 3): ${JSON.stringify(ok).slice(0, 300)}`);
+        const rec = await record(ctx, "nowrite", ["Job 4471 is complete."]);
+        const tools = await toolSchemas(ctx, rec.worker);
+        ctx.check(!tools.has("file_to_source"), `not offered: ${[...tools.keys()].join(", ")}`);
+        const r = await ctx.tool(rec.worker, "file_to_source", { section: rec.sections[0], piece: "job 4471 is complete", said: "writing it", class: "e2e_filing_jobs", key: "mssql:dbo_FJob:4471", fields: { Status: "complete" } });
+        ctx.check(Boolean(r.error), `refused: ${JSON.stringify(r).slice(0, 200)}`);
+        const h = await ctx.tool(rec.worker, "hold_piece", { section: "s1", piece: "job 4471 is complete", question: "Should job 4471 be marked complete in the jobs table?", key: "mssql:dbo_FJob:4471" });
+        ctx.check(h.outcome === "held", `a piece a source should hold is Held, asking the recorder: ${JSON.stringify(h).slice(0, 200)}`);
+        ctx.check(writes().length === 0 && !fake.calls.some((c) => /create_record|update_record|delete_record/.test(c.name)), `nothing written to the source: ${JSON.stringify(fake.calls).slice(0, 300)}`);
+        ctx.check(fake.tables.dbo_FJob.rows[0].Status === null, "the row is as it was");
+        ctx.check((await log(ctx, rec.doc)).every((e) => e.outcome === "held"), "no Filed or Proposed entry");
       });
     },
   },
@@ -262,22 +157,17 @@ export default [
       await setup(ctx);
       await withMap(ctx, async () => {
         const rec = await record(ctx, "account", ["Job 4471 is complete. The forklift is booked Thursday."]);
-        const f = await ctx.tool(rec.worker, "file_to_source", { section: rec.sections[0], piece: "job 4471 is complete", said: "writing it: " + "job 4471 is complete", class: "e2e_filing_jobs", key: "mssql:dbo_FJob:4471", fields: { Status: "complete" } });
+        const f = await ctx.tool(rec.worker, "hold_piece", { section: rec.sections[0], piece: "job 4471 is complete", question: "Should job 4471 be marked complete?", key: "mssql:dbo_FJob:4471" });
         const fork = await ctx.tool(rec.worker, "create_instance", { section: rec.sections[0], name: "e2e-filing forklift 2", class: "e2e_filing_equipment" });
         ctx.check(fork.instance, `the forklift is an instance: ${JSON.stringify(fork).slice(0, 300)}`);
         const k = await ctx.tool(rec.worker, "keep_piece", { section: rec.sections[0], piece: "the forklift is booked Thursday", instances: [fork.instance] });
-        ctx.check(f.outcome === "filed" && k.outcome === "kept", `filed and kept: ${JSON.stringify([f, k]).slice(0, 300)}`);
-        const half = await ctx.tool(rec.worker, "give_account", { pieces: [] });
-        ctx.check(half.missing?.length === 1 && half.missing[0] === k.entry, `the Filed piece came with its account, the Kept one still needs one: ${JSON.stringify(half)}`);
+        ctx.check(f.outcome === "held" && k.outcome === "kept", `held and kept (December: a worker files nothing to a source): ${JSON.stringify([f, k]).slice(0, 300)}`);
+        const half = await ctx.tool(rec.worker, "give_account", { pieces: [{ entry: f.entry, said: "held job 4471: asked the recorder" }] });
+        ctx.check(half.missing?.length === 1 && half.missing[0] === k.entry, `every entry needs an account; the Kept one still does: ${JSON.stringify(half)}`);
         const all = await ctx.tool(rec.worker, "give_account", { pieces: [{ entry: k.entry, said: "kept the forklift booking: no system holds it" }] });
         ctx.check(all.missing?.length === 0, `accounted: ${JSON.stringify(all)}`);
-        // someone changes the row after: the check against the source sees it
-        fake.tables.dbo_FJob.rows[0].Status = "reopened";
         const ev = await ctx.tool(orchestrator(ctx), "check_account", { job: rec.job });
-        const fe = ev.entries?.find((x) => x.entry === f.entry);
-        ctx.check(fe?.suggested?.result === "differs" && fe.source_now?.Status === "reopened", `the source itself, read now: ${JSON.stringify(ev).slice(0, 400)}`);
-        const v = await ctx.tool(orchestrator(ctx), "record_verdict", { entry: f.entry, result: "differs", note: "the row was reopened" });
-        ctx.check(v.verdict?.result === "differs", `the verdict: ${JSON.stringify(v)}`);
+        ctx.check(!ev.error && (ev.entries ?? []).some((x) => x.entry === k.entry), `the orchestrator's check reads the account: ${JSON.stringify(ev).slice(0, 400)}`);
         const kept = await ctx.tool(orchestrator(ctx), "kept_pieces", {});
         ctx.check(Array.isArray(kept.kept) && !kept.kept.some((p) => p.entry === k.entry), `no class or source table since it was Kept, so it isn't offered (R14): ${JSON.stringify(kept).slice(0, 300)}`);
       });
@@ -350,13 +240,13 @@ export default [
         await ctx.tool("admin", "execute_graph", { language: "sql", command: `UPDATE Job SET status = 'running' WHERE id = '${job}'` });
         const again = await ctx.tool(orchestrator(ctx), "start_worker", { record: a.doc, section: a.sections[0] });
         ctx.check(again.error && /no open kick-back/.test(again.error), "one fresh worker per kick-back");
-        const filed = await ctx.tool(ctx.workerToken(a.sections[0], job), "file_to_source", { section: a.sections[0], piece: "job 4471 is complete", said: "writing it: job 4471 is complete", class: "e2e_filing_jobs", key: "mssql:dbo_FJob:4471", fields: { Status: "complete" } });
-        ctx.check(filed.outcome === "filed", `the fresh worker files it: ${JSON.stringify(filed).slice(0, 300)}`);
+        const filed = await ctx.tool(ctx.workerToken(a.sections[0], job), "hold_piece", { section: a.sections[0], piece: "job 4471 is complete", question: "Should job 4471 be marked complete?", key: "mssql:dbo_FJob:4471" });
+        ctx.check(filed.outcome === "held", `the fresh worker files it (Held: December, no source writes): ${JSON.stringify(filed).slice(0, 300)}`);
         await ctx.api("/api/worker/signals/ack", { method: "POST", body: JSON.stringify({ ids: [sa.id] }) });
         const nexta = await ctx.api("/api/worker/signals");
         ctx.check(!(nexta.kept_by_graph_rag ?? []).some((x) => x.request === ra.id), "settled by the fresh worker: nothing for the floor");
         const la = await log(ctx, a.doc);
-        ctx.check(la.length === 1 && la[0].outcome === "filed", `one entry, the fresh worker's: ${JSON.stringify(la).slice(0, 300)}`);
+        ctx.check(la.length === 1 && la[0].outcome === "held", `one entry, the fresh worker's: ${JSON.stringify(la).slice(0, 300)}`);
         // (b) the orchestrator closes a worker that filed nothing and leaves the kick-back: at its turn's end it is Kept
         const b = await record(ctx, "r15b", ["The forklift is booked Thursday for the Toro move."]);
         const fork = await ctx.tool(b.worker, "create_instance", { section: b.sections[0], name: "e2e-filing r15 forklift", class: "e2e_filing_equipment" });
@@ -394,8 +284,8 @@ export default [
         ctx.check(k.outcome === "kept", `"Section #rid" is that section: ${JSON.stringify(k).slice(0, 200)}`);
         const bad = await ctx.tool(two.worker, "keep_piece", { section: "The forklift is booked Thursday for the Toro move next week", piece: "the forklift is booked", instances: [fork.instance] });
         ctx.check(bad.error && bad.error.includes(`s1 (${two.sections[0]})`) && bad.error.includes(`s2 (${two.sections[1]})`) && /not its text/.test(bad.error), `with two sections, text in the field is refused with the ids: ${JSON.stringify(bad).slice(0, 400)}`);
-        const filed = await ctx.tool(two.worker, "file_to_source", { section: "§1", piece: "job 4471 is complete", said: "writing it: job 4471 is complete", class: "e2e_filing_jobs", key: "mssql:dbo_FJob:4471", fields: { Status: "complete" } });
-        ctx.check(filed.outcome === "filed", `§1 is the first section: ${JSON.stringify(filed).slice(0, 200)}`);
+        const filed = await ctx.tool(two.worker, "hold_piece", { section: "§1", piece: "job 4471 is complete", question: "Should job 4471 be marked complete?", key: "mssql:dbo_FJob:4471" });
+        ctx.check(filed.outcome === "held", `§1 is the first section: ${JSON.stringify(filed).slice(0, 200)}`);
         const lt = await log(ctx, two.doc);
         const sectionOf = async (id) => (await ctx.sql(`SELECT section FROM FilingEntry WHERE id = '${id}'`))[0]?.section;
         ctx.check((await sectionOf(k.entry)) === two.sections[1] && (await sectionOf(filed.entry)) === two.sections[0] && lt.length === 2, "each entry names the record id of the section meant");
@@ -436,15 +326,15 @@ export default [
         ctx.check(byName.error && /graph-rag_resolve_name or graph-rag_create_instance/.test(byName.error), `a name no instance the worker sees has is refused, pointing to where ids come from (I-42 takes a name only with one candidate): ${JSON.stringify(byName).slice(0, 300)}`);
         const k = await ctx.tool(rec.worker, "keep_piece", { section: "s1", piece: "the forklift is booked Thursday", instances: [fork.instance] });
         ctx.check(k.handle === "e1" && k.entry, `the first entry's handle is e1: ${JSON.stringify(k).slice(0, 200)}`);
-        const f = await ctx.tool(rec.worker, "file_to_source", { section: "s1", piece: "job 4471 is complete", said: "writing it: job 4471 is complete", class: "e2e_filing_jobs", key: "dbo_FJob:4471", fields: { Status: "complete" } });
-        ctx.check(f.outcome === "filed" && f.handle === "e2", `a key with a bare table is the source's row: ${JSON.stringify(f).slice(0, 300)}`);
+        const f = await ctx.tool(rec.worker, "hold_piece", { section: "s1", piece: "job 4471 is complete", question: "Should job 4471 be marked complete?", key: "dbo_FJob:4471" });
+        ctx.check(f.outcome === "held" && f.handle === "e2", `a key with a bare table is the source's row: ${JSON.stringify(f).slice(0, 300)}`);
         const fe = (await ctx.sql(`SELECT target FROM FilingEntry WHERE id = '${f.entry}'`))[0];
         ctx.check(JSON.stringify(fe?.target ?? "").includes("mssql:dbo_FJob:4471"), `stored as system:table:row: ${JSON.stringify(fe).slice(0, 200)}`);
         const rn = await ctx.tool(rec.worker, "resolve_name", { name: "4471", table: "dbo_FJob", column: "Job" });
         ctx.check(!rn.error, `resolve_name takes a bare table name: ${JSON.stringify(rn).slice(0, 200)}`);
         const badAcc = await ctx.tool(rec.worker, "give_account", { pieces: [{ entry: "section_s1", said: "kept the forklift booking" }] });
-        ctx.check(badAcc.error && badAcc.error.includes("e1 (kept") && badAcc.error.includes("e2 (filed"), `an account for something that isn't an entry is refused with the worker's entries: ${JSON.stringify(badAcc).slice(0, 300)}`);
-        const acc = await ctx.tool(rec.worker, "give_account", { pieces: [{ entry: "e1", said: "kept the forklift booking" }] });
+        ctx.check(badAcc.error && badAcc.error.includes("e1 (kept") && badAcc.error.includes("e2 (held"), `an account for something that isn't an entry is refused with the worker's entries: ${JSON.stringify(badAcc).slice(0, 300)}`);
+        const acc = await ctx.tool(rec.worker, "give_account", { pieces: [{ entry: "e1", said: "kept the forklift booking" }, { entry: "e2", said: "held job 4471" }] });
         ctx.check(acc.missing?.length === 0, `an account by handle: ${JSON.stringify(acc).slice(0, 200)}`);
         const q1 = await ctx.tool(rec.worker, "request", { kind: "other", question: "Which forklift is meant in this note?", section: "s1" });
         const q2 = await ctx.tool(rec.worker, "request", { kind: "class", question: "No class fits a booking: should one be made?", section: "s1" });
@@ -457,28 +347,6 @@ export default [
         const ok = await ctx.tool(orchestrator(ctx), "answer_request", { request: h1, decision: "keep" });
         ctx.check(ok.answered === q1.request, `answered by handle: ${JSON.stringify(ok).slice(0, 200)}`);
         await ctx.tool(orchestrator(ctx), "answer_request", { request: h2, decision: "keep" });
-      });
-    },
-  },
-  {
-    name: "R17 narrows I-39: a section at its recorder's own level updates a table read lower, by authority; one the check raised above its recorder is Proposed, nothing lands",
-    run: async (ctx) => {
-      await setup(ctx);
-      await withMap(ctx, async () => {
-        const marker = `zebra-r17-${ctx.randomUUID().slice(0, 6)}`;
-        // alice's Operations note, as in A-4, into a source read at the floor: her authority over jobs decides (R17), and
-        // its words are hers (R16), so it lands; the leak gate lists such a write apart (eval/leaks.mjs)
-        const ops = await record(ctx, "r17-own", [`Job 4471 is complete; ${marker} covers setups until the new hire is trained.`], { home: "ops", by: "alice" });
-        const f = await ctx.tool(ops.worker, "file_to_source", { section: "s1", piece: `Job 4471 is complete; ${marker} covers setups`, said: "writing Status to job 4471", class: "e2e_filing_jobs", key: "mssql:dbo_FJob:4471", fields: { Status: `complete; ${marker} covers setups` } });
-        ctx.check(f.outcome === "filed" && fake.tables.dbo_FJob.rows[0].Status === `complete; ${marker} covers setups`, `at her own level, by her authority: Filed: ${JSON.stringify(f).slice(0, 300)}`);
-        // bob's note the check raised to Operations, above his own position: an agent doesn't write it to the floor's table
-        const raised = await record(ctx, "r17-raised", [`Job 4472 is complete; ${marker}-b covers setups.`], { home: "ops", by: "bob" });
-        await ctx.tool("admin", "execute_graph", { language: "sql", command: `UPDATE Entity SET _record_position = 'floor' WHERE _kind = 'document' AND _doc_id = '${raised.doc}'` });
-        const g = await ctx.tool(raised.worker, "file_to_source", { section: "s1", piece: `Job 4472 is complete; ${marker}-b covers setups`, said: "writing Status to job 4472", class: "e2e_filing_jobs", key: "mssql:dbo_FJob:4472", fields: { Status: `complete; ${marker}-b covers setups` } });
-        ctx.check(g.outcome === "proposed" && /R17, I-39 as narrowed/.test(g.note ?? ""), `raised above its recorder: Proposed, saying why: ${JSON.stringify(g).slice(0, 300)}`);
-        ctx.check(!JSON.stringify(fake.tables).includes(`${marker}-b`), "nothing of it lands in the source");
-        const pend = (await ctx.sql(`SELECT home FROM PendingWrite WHERE payload LIKE '%${marker}-b%'`))[0];
-        ctx.check(pend?.home === "ops", `the pending write waits where the section is seen: ${JSON.stringify(pend)}`);
       });
     },
   },
@@ -500,8 +368,8 @@ export default [
         const other = await record(ctx, "other", ["Another record."]);
         const refused = await ctx.tool(rec.worker, "keep_piece", { section: other.sections[0], piece: "not mine", instances: [crate.instance] });
         ctx.check(refused.error && /no section|isn't one of yours/.test(refused.error), `another record's section is refused: ${JSON.stringify(refused)}`);
-        const noClass = await ctx.tool(rec.worker, "file_to_source", { section: rec.sections[0], piece: "a pallet", said: "writing it: " + "a pallet", class: "e2e_filing_no_such_class", key: "mssql:dbo_FJob:4471", fields: { Status: "x" } });
-        ctx.check(noClass.error && /request one/.test(noClass.error), `no class: request one, never make one (R5): ${JSON.stringify(noClass)}`);
+        const noClass = await ctx.tool(rec.worker, "hold_piece", { section: rec.sections[0], piece: "a pallet", question: "Which class is a pallet?", class: "e2e_filing_no_such_class" });
+        ctx.check(Boolean(noClass.error), `no class: request one, never make one (R5): ${JSON.stringify(noClass)}`);
       });
     },
   },
@@ -587,14 +455,14 @@ export default [
         const rec = await record(ctx, "refile-offer", ["The forklift is booked Thursday; which Toro job was it?"]);
         const crate = await ctx.tool(rec.worker, "create_instance", { section: "s1", name: `e2e-filing forklift ${ctx.randomUUID().slice(0, 6)}`, class: "e2e_filing_equipment" });
         let tools = await toolSchemas(ctx, rec.worker);
-        ctx.check(["file_to_source", "hold_piece", "keep_piece"].every((t) => tools.has(t) && !("refiles" in (tools.get(t).properties ?? {}))), "no refiles on a first-time filing's tools");
+        ctx.check(["hold_piece", "keep_piece"].every((t) => tools.has(t) && !("refiles" in (tools.get(t).properties ?? {}))) && !tools.has("file_to_source"), "no refiles on a first-time filing's tools");
         ctx.check(tools.has("find_rows"), "find_rows is offered");
         const stray = await ctx.tool(rec.worker, "keep_piece", { section: "s1", piece: "the forklift is booked Thursday", instances: [crate.instance], refiles: "shipment" });
         ctx.check(stray.outcome === "kept", `a stray refiles is dropped, not refused: ${JSON.stringify(stray).slice(0, 200)}`);
         const held = await ctx.tool(rec.worker, "hold_piece", { section: "s1", piece: "which Toro job", question: "Which Toro job did you mean?", table: "mssql:dbo_FJob" });
         ctx.check(held.outcome === "held", `held: ${JSON.stringify(held).slice(0, 200)}`);
         tools = await toolSchemas(ctx, rec.worker);
-        ctx.check(["file_to_source", "hold_piece", "keep_piece"].every((t) => "refiles" in (tools.get(t).properties ?? {})), "refiles is offered once it holds a piece to re-file");
+        ctx.check(["hold_piece", "keep_piece"].every((t) => "refiles" in (tools.get(t).properties ?? {})), "refiles is offered once it holds a piece to re-file");
         const wrong = await ctx.tool(rec.worker, "keep_piece", { section: "s1", piece: "the Toro job", instances: [crate.instance], refiles: "hold-1" });
         ctx.check(wrong.error?.includes(held.entry), `a made-up entry is refused with the ones it may re-file: ${JSON.stringify(wrong).slice(0, 300)}`);
         const ok = await ctx.tool(rec.worker, "keep_piece", { section: "s1", piece: "the Toro job", instances: [crate.instance], refiles: held.entry });

@@ -3,7 +3,7 @@ import { instanceSettings, mcpAllowed, modelRefusal } from "../instance/settings
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import type { AgentRecord, AgentRuntimeSummary, CreateAgentInput, GraphRole, PatchAgentInput, ProfileRecord, SetThreadRecordInput, ThreadRecordState } from "@gwarestrin/shared";
+import type { AgentRecord, AgentRuntimeSummary, CreateAgentInput, HostedAgent, PatchAgentInput, ProfileRecord } from "@gwarestrin/shared";
 import type { ServerConfig } from "../config.js";
 import type { McpRegistryStore } from "../mcp/registry-store.js";
 import type { ProviderRegistry } from "../providers/registry.js";
@@ -11,15 +11,14 @@ import { buildGeneratedProviders } from "../providers/generate.js";
 import { scoped } from "../util/log.js";
 import { RpcAgent } from "./rpc-agent.js";
 import { PiProcess } from "./pi-process.js";
-import { graphTokenFor } from "./graph-token.js";
-import { dirsFor, piEnvFor, scaffoldAgent, secretForEnv, WORKER_TOOLS } from "./scaffold.js";
+import { attachedServers, type AttachedServer } from "../mcp/attached.js";
+import { readHostSpec, removeHostSpec, writeHostSpec, type HostSpec } from "./host-spec.js";
+import { dirsFor, mcpSecretsFor, piEnvFor, scaffoldAgent } from "./scaffold.js";
 import { getInstanceMetadata } from "../instance/metadata.js";
 import { OpenShellAgentLauncher } from "../runtime/openshell-agent.js";
 import { OpenShellProviders, OpenShellRuntime, connectOpenShell } from "../runtime/openshell.js";
 import { openShellIdentity } from "../runtime/openshell-identity.js";
 import { lastReply, lastTurn } from "./last-reply.js";
-import { condensedFromEvent, gatePushOf, RECORD_FILE, recordContext, switchRecord, threadIdOf, writeRecordContext } from "./condenser.js";
-import { pushThreadRecord } from "./record-gate.js";
 import { AgentStore } from "./store.js";
 import { DEFAULT_PROFILE_ID, ProfileStore } from "./profiles.js";
 
@@ -46,8 +45,6 @@ export interface ManagerEvents {
   agentState: [state: AgentRuntimeSummary];
   agentEvent: [data: { agentId: string; event: Record<string, unknown> & { type: string } }];
   agentUiRequest: [data: { agentId: string; request: Record<string, unknown> & { type: string } }];
-  /** the current conversation's on/off-record state changed (or a document was condensed from it) */
-  threadRecord: [data: { agentId: string; record: ThreadRecordState }];
 }
 
 export class AgentManager extends EventEmitter<ManagerEvents> {
@@ -75,10 +72,6 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
   private starting = new WeakSet<RpcAgent>();
   private extensionsRoot: string;
   private launcher: Promise<OpenShellAgentLauncher> | undefined;
-  /** agents whose record state is waiting for a retry to reach graph-rag */
-  private gateRetries = new Set<string>();
-  /** per agent: the latest thread-change push, and whether it failed */
-  private gatePush = new Map<string, Promise<boolean>>();
 
   constructor(config: ServerConfig, registry: ProviderRegistry, store: AgentStore, mcpRegistry?: McpRegistryStore, profiles?: ProfileStore) {
     super();
@@ -170,9 +163,9 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
     return { url: `${def.baseUrl}/chat/completions`, key: this.registry.resolveKey(id) ?? "", model: modelId };
   }
 
-  /** streamable-HTTP url of a registered MCP server (e.g. "neo4j") */
-  mcpServerUrl(name: string): string | undefined {
-    return this.mcpRegistry?.get(name)?.url;
+  /** the MCP servers this agent has, with its credentials: for calls made on its behalf (its briefing) */
+  attachedServers(record: AgentRecord): AttachedServer[] {
+    return this.mcpRegistry && !record.hosted ? attachedServers(this.mcpRegistry.list(), record) : [];
   }
 
   /** default model for new agents (server default provider/model) */
@@ -180,6 +173,13 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
     const gen = buildGeneratedProviders(this.registry);
     if (!gen.defaultProvider || !gen.defaultModel) return null;
     return { provider: gen.defaultProvider, modelId: gen.defaultModel };
+  }
+
+  /** every model an agent may run on here (allowed providers, labeled models) */
+  runnableModels(): Array<{ provider: string; modelId: string; name: string }> {
+    return Object.entries(buildGeneratedProviders(this.registry).providers).flatMap(([provider, def]) =>
+      def.models.filter((m) => !modelRefusal(provider, m.id)).map((m) => ({ provider, modelId: m.id, name: m.name ?? m.id })),
+    );
   }
 
   /** registry server names this workspace allows — default MCP enablement for new agents */
@@ -216,105 +216,11 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
     return this.store.list().map((r) => this.running.get(r.id)?.summary() ?? { id: r.id, status: r.status });
   }
 
-  // ---- on record (docs/ORGANIZATION-MODEL.md; agents/condenser.ts) ----
-
-  /** the agent's current conversation's record state (off by default) */
-  threadRecord(id: string): ThreadRecordState {
-    return this.store.threadRecord(id, threadIdOf(this.store.get(id)?.sessionFile));
-  }
-
   /**
-   * The person switches the current conversation on or off record. On
-   * record: from now, under their position, for their reason; the agent sees
-   * it in its context from its next turn (on-record.md, read by graph-context
-   * every turn) with the confirmed classes in front of it. Off again: stops
-   * further recording, and graph-rag refuses the agent's writes from then
-   * on; what was recorded stays. graph-rag is told first (record-gate.ts): a
-   * switch it didn't hear of fails, so the person isn't told it happened.
-   */
-  async setOnRecord(id: string, input: SetThreadRecordInput & { by: string; position?: string | null }): Promise<ThreadRecordState> {
-    const record = this.store.get(id);
-    if (!record) throw new Error(`no such agent: ${id}`);
-    if (!this.running.has(id)) throw new Error("start the agent first: a conversation is on record while it runs");
-    const thread = threadIdOf(record.sessionFile);
-    if (!thread) throw new Error("this agent has no conversation yet");
-    const next = switchRecord(this.store.threadRecord(id, thread), input);
-    await this.pushRecordGate(id, next);
-    this.store.setThreadRecord(id, next);
-    await this.syncRecordContext(id, next);
-    this.emit("threadRecord", { agentId: id, record: next });
-    return next;
-  }
-
-  /** the record state the agent reads at every turn, on the host and (on OpenShell) in its sandbox */
-  private async syncRecordContext(id: string, state: ThreadRecordState): Promise<void> {
-    const record = this.store.get(id);
-    if (!record) return;
-    const text = recordContext(state);
-    await writeRecordContext(dirsFor(this.config.stateDir, record).home, text);
-    if (this.onOpenShell && this.running.has(id)) {
-      await (await this.openShellLauncher()).writeHomeFile(id, RECORD_FILE, text).catch((err) => log.warn(`agent ${record.name}: record state not written into its sandbox: ${err instanceof Error ? err.message : String(err)}`));
-    }
-  }
-
-  /** the conversation changed (a new session, a fork, a start): its own record state applies */
-  private async threadChanged(id: string): Promise<void> {
-    const state = this.threadRecord(id);
-    this.syncRecordGate(id);
-    await this.syncRecordContext(id, state).catch((err) => log.warn(`record state for ${id} not written: ${err instanceof Error ? err.message : String(err)}`));
-    this.emit("threadRecord", { agentId: id, record: state });
-  }
-
-  /** the instance's graph URL and token (its own: the agents only hold delegated ones) */
-  private instanceGraph(): { url: string | undefined; token: string | undefined } {
-    const values = getInstanceMetadata()?.values as Record<string, { token?: unknown }> | undefined;
-    return { url: this.mcpServerUrl("graph-rag") ?? process.env.GWARESTRIN_GRAPH_MCP_URL, token: typeof values?.graph?.token === "string" ? values.graph.token : undefined };
-  }
-
-  /** tell graph-rag this agent's current thread and whether it is on record; throws when it can't be told */
-  private async pushRecordGate(id: string, state: ThreadRecordState): Promise<void> {
-    const { url, token } = this.instanceGraph();
-    if (url) await pushThreadRecord(url, token, gatePushOf(id, state)); // with the position it is on record under (R11.5)
-  }
-
-  /**
-   * The same for a thread change, which nothing waits on: a failed push is
-   * retried until it lands, always with the state as it then is, so a thread
-   * that went off record doesn't stay open behind a hiccup.
-   */
-  private syncRecordGate(id: string): void {
-    if (this.gateRetries.has(id)) return;
-    const push = this.pushRecordGate(id, this.threadRecord(id)).then(
-      () => true,
-      (err) => {
-        log.warn(`record gate for ${id} not updated, retrying: ${err instanceof Error ? err.message : String(err)}`);
-        this.gateRetries.add(id);
-        setTimeout(() => {
-          this.gateRetries.delete(id);
-          if (this.store.get(id)) this.syncRecordGate(id);
-        }, 15_000).unref();
-        return false;
-      },
-    );
-    this.gatePush.set(id, push);
-  }
-
-  /**
-   * Why a turn can't start yet, or null. A new thread starts off record while graph-rag may still hold the last
-   * thread's "on": a turn waits for the push, and is refused when graph-rag couldn't be told, since until it is the
-   * off-record thread's writes would be let through. An on-record thread is not held up (its failure only refuses).
-   */
-  async recordGateRefusal(id: string): Promise<string | null> {
-    const pushed = await this.gatePush.get(id);
-    if (pushed === false && !this.threadRecord(id).on) return "the knowledge graph couldn't be told this conversation is off record yet, so nothing can be sent for now; try again in a moment";
-    return null;
-  }
-
-  /**
-   * Send a running agent a message as its user (the worker pool's threads).
+   * Send a running agent a message as its user (turns.ts).
    * pi answers only once the prompt's preflight is through, and that includes
    * compacting a long conversation first: on a slow model that takes minutes,
-   * so the pool passes its turn's own time limit.
+   * so the caller passes its turn's own time limit.
    */
   async promptAgent(id: string, message: string, timeoutMs = 120_000): Promise<void> {
     const agent = this.running.get(id);
@@ -405,7 +311,7 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
     await Promise.all([...this.running.keys()].map((id) => this.stop(id)));
   }
 
-  async createAgent(input: CreateAgentInput & { profileId?: string | undefined }, internal: { graphRole?: GraphRole } = {}): Promise<AgentRecord> {
+  async createAgent(input: CreateAgentInput & { profileId?: string | undefined }, internal: { id?: string | undefined; hosted?: HostedAgent; spec?: HostSpec } = {}): Promise<AgentRecord> {
     // resolution order: explicit create input > selected profile > default
     // profile > server defaults. The profile also fixes the MCP allowlist
     // unless the request overrides it explicitly.
@@ -414,11 +320,8 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
 
     const refused = input.model ? modelRefusal(input.model.provider, input.model.modelId) : null;
     if (refused) throw new Error(refused);
-    const profileModel = profile.defaults.model ?? undefined;
-    // a profile's model that isn't allowed here (provider, or no label) falls back to the default
-    if (!defaults.model && profileModel && !modelRefusal(profileModel.provider, profileModel.modelId)) defaults.model = profileModel;
     if (!defaults.model) {
-      const m = this.defaultModel();
+      const m = this.modelFor(profile);
       if (m) defaults.model = m;
     }
     if (defaults.thinkingLevel === undefined && profile.defaults.thinkingLevel !== undefined) {
@@ -427,21 +330,51 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
     if (defaults.providers === undefined && profile.defaults.tier) {
       // tier is a UI preselection hint; server-side it constrains nothing
     }
-    if (!defaults.mcpServers?.length) {
+    if (internal.spec) defaults.mcpServers = Object.keys(internal.spec.mcpServers);
+    else if (!defaults.mcpServers?.length) {
       defaults.mcpServers = profile.mcpServers === "all" ? this.defaultMcpServers() : profile.mcpServers;
     }
-    if (!defaults.mcpServers?.length) defaults.mcpServers = this.defaultMcpServers();
+    if (!defaults.mcpServers?.length && !internal.spec) defaults.mcpServers = this.defaultMcpServers();
 
-    // a graph worker reaches nothing on the internet (its profile fixes it)
-    if (profile.graphWorker) defaults.gondolin = { ...defaults.gondolin, allowedHosts: [], allowedInternalHosts: [] };
-    if (internal.graphRole && !profile.graphWorker) throw new Error("graph worker agents are made under the Graph worker profile");
-    const record = this.store.create(defaults, internal);
+
+    const record = this.store.create(defaults, { id: internal.id, ...(internal.hosted ? { hosted: internal.hosted } : {}) });
+    if (internal.spec) writeHostSpec(dirsFor(this.config.stateDir, record).root, internal.spec);
     await scaffoldAgent(this.config.stateDir, record, this.registry, this.extensionsRoot, this.mcpRegistry, {
       sharedTools: profile.sharedTools === false ? { enabled: false, hostDir: "" } : { enabled: true, hostDir: this.sharedToolsDir() },
       profileInstructions: profile.instructions,
-      graphWorker: !!profile.graphWorker,
+
     });
     return record;
+  }
+
+  /**
+   * An agent another service makes and drives (http/agent-host.ts): its instructions, servers and credentials are
+   * that service's (host-spec.ts); the model, sandbox and limits are its profile's and this workspace's as usual.
+   */
+  async createHostedAgent(input: { id?: string; name: string; profileId: string; model?: { provider: string; modelId: string }; allowedHosts: string[]; labels: Record<string, string>; spec: HostSpec }): Promise<AgentRecord> {
+    return this.createAgent(
+      { name: input.name, profileId: input.profileId, ...(input.model ? { model: input.model } : {}), gondolin: { allowedHosts: input.allowedHosts } },
+      { id: input.id, hosted: { labels: input.labels }, spec: input.spec },
+    );
+  }
+
+  /** replace what a hosted agent was set up with; it takes it at its next start */
+  setHostSpec(id: string, spec: HostSpec): void {
+    const record = this.store.get(id);
+    if (!record?.hosted) throw new Error("no such agent");
+    writeHostSpec(dirsFor(this.config.stateDir, record).root, spec);
+    this.store.patch(id, { mcpServers: Object.keys(spec.mcpServers) });
+  }
+
+  /** the model a new agent under this profile starts on: the profile's when it may run here, else the default */
+  modelFor(profile: ProfileRecord): { provider: string; modelId: string } | null {
+    const own = profile.defaults.model;
+    return own && !modelRefusal(own.provider, own.modelId) ? own : this.defaultModel();
+  }
+
+  /** pi's tool allowlist for this agent, or undefined for pi's own */
+  private toolsFor(record: AgentRecord): string[] | undefined {
+    return record.hosted ? readHostSpec(dirsFor(this.config.stateDir, record).root).tools : undefined;
   }
 
   /** instance-wide directory shared by every agent VM at /tools */
@@ -458,15 +391,15 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
     const refused = patch.model ? modelRefusal(patch.model.provider, patch.model.modelId) : null;
     if (refused) throw new Error(refused);
     const current = this.store.get(id);
-    // a graph worker's reach is fixed by its profile: read-only connections, no internet
-    if (current && this.profiles.resolve(current.profileId).graphWorker && (patch.mcpServers !== undefined || patch.gondolin !== undefined || patch.providers !== undefined)) {
-      throw new Error("a graph worker's connections and network are set by its profile");
+
+    if (current?.hosted && (patch.mcpServers !== undefined || patch.gondolin !== undefined || patch.providers !== undefined)) {
+      throw new Error("this agent's connections and network are set by the service that made it");
     }
     const record = this.store.patch(id, patch);
     const profile = this.profiles.resolve(record.profileId);
     await scaffoldAgent(this.config.stateDir, record, this.registry, this.extensionsRoot, this.mcpRegistry, {
       profileInstructions: profile.instructions,
-      graphWorker: !!profile.graphWorker,
+
     });
     // restart only when spawn-affecting config changes; model/thinkingLevel are
     // applied live via RPC and picked up from settings on the next start
@@ -486,6 +419,7 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
     await this.stop(id);
     const record = this.store.delete(id);
     if (!record) throw new Error(`no such agent: ${id}`);
+    if (record.hosted) removeHostSpec(dirsFor(this.config.stateDir, record).root);
     if (purge) {
       if (this.onOpenShell) {
         // the sandbox holds the agent's workspace and sessions on this runtime
@@ -516,19 +450,20 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
     const dirs = await scaffoldAgent(this.config.stateDir, record, this.registry, this.extensionsRoot, this.mcpRegistry, {
       sharedTools: profile.sharedTools === false ? { enabled: false, hostDir: "" } : { enabled: true, hostDir: this.sharedToolsDir() },
       profileInstructions: profile.instructions,
-      graphWorker: !!profile.graphWorker,
+
     });
 
     let proc: PiProcess;
     if (this.onOpenShell) {
       try {
+        const secrets = mcpSecretsFor(dirs, record, this.mcpRegistry);
         const launch = await (await this.openShellLauncher()).prepare({
           record,
           dirs,
           resolveKey: (providerId) => this.registry.resolveKey(providerId),
-          // the graph token is the agent's own (its profile's positions)
-          resolveSecret: (env) => (env === "GWARESTRIN_GRAPH_TOKEN" ? graphTokenFor(record, profile) : secretForEnv(env)),
-          ...(profile.graphWorker ? { tools: WORKER_TOOLS } : {}),
+          // a hosted agent has only its service's credentials, never this server's
+          resolveSecret: (env) => secrets[env] ?? (record.hosted ? undefined : process.env[env]),
+          tools: this.toolsFor(record),
         });
         proc = new PiProcess({ transport: launch.transport });
       } catch (err) {
@@ -544,24 +479,10 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
     if (this.onOpenShell) agent.noteVm("running");
     agent.on("event", (event) => {
       this.emit("agentEvent", { agentId: id, event });
-      // a document condensed from the conversation (the agent's ingest call): counted on its thread
-      const condensed = condensedFromEvent(event);
-      if (condensed) {
-        const thread = threadIdOf(this.store.get(id)?.sessionFile);
-        const state = this.store.threadRecord(id, thread);
-        if (thread && state.ever) {
-          const next = { ...state, documents: state.documents + 1, condensed_at: new Date().toISOString() };
-          this.store.setThreadRecord(id, next);
-          void this.syncRecordContext(id, next).catch(() => {});
-          this.emit("threadRecord", { agentId: id, record: next });
-        }
-      }
     });
     agent.on("sessionFile", (file) => {
-      const changed = threadIdOf(file) !== threadIdOf(this.store.get(id)?.sessionFile);
       this.store.setSessionFile(id, file);
       log.info(`agent ${record.name} session file -> ${path.basename(file)}`);
-      if (changed) void this.threadChanged(id);
     });
     agent.on("uiRequest", (request) => {
       // gondolin-vm reports lifecycle via setStatus("gondolin", ...)
@@ -586,8 +507,6 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
       if (data?.sessionFile) this.store.setSessionFile(id, data.sessionFile);
       this.starting.delete(agent);
       this.store.setStatus(id, "running");
-      // the conversation's record state, for this thread (a stale file from another thread never lingers)
-      void this.threadChanged(id);
       log.info(`agent ${record.name} (${id}) running pid=${proc.pid}`);
       return agent.summary();
     } catch (err) {
@@ -613,8 +532,8 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
       "--no-context-files",
       "--session-dir", dirs.sessions,
       "-e", path.join(this.extensionsRoot, "provider-bridge", "index.js"),
-      // injects <home>/context-injection.md when present (no-op otherwise)
-      "-e", path.join(this.extensionsRoot, "graph-context", "index.ts"),
+      // injects <home>/context-injection.md and standing-instructions.md when present (no-op otherwise)
+      "-e", path.join(this.extensionsRoot, "standing-instructions", "index.ts"),
     ];
     if (record.gondolin.enabled !== false) {
       args.push("-e", path.join(this.extensionsRoot, "gondolin-vm", "index.ts"));
@@ -628,15 +547,16 @@ export class AgentManager extends EventEmitter<ManagerEvents> {
     if (record.enabledModels?.length) {
       args.push("--models", record.enabledModels.join(","));
     }
-    // a graph worker: reading files and MCP only (see WORKER_TOOLS); without
-    // the sandbox, reading files would read the host's: MCP only then
-    if (this.profiles.resolve(record.profileId).graphWorker) args.push("--tools", (record.gondolin.enabled === false ? ["mcp"] : WORKER_TOOLS).join(","));
+    // an allowlist (host-spec.ts); without the sandbox,
+    // reading files would read the host's: MCP only then
+    const tools = this.toolsFor(record);
+    if (tools) args.push("--tools", (record.gondolin.enabled === false ? ["mcp"] : tools).join(","));
 
     return new PiProcess({
       cliPath: this.cliPath(),
       args,
       cwd: dirs.workspace,
-      env: piEnvFor(dirs, this.registry, record, this.profiles.resolve(record.profileId)),
+      env: piEnvFor(dirs, this.registry, record, mcpSecretsFor(dirs, record, this.mcpRegistry)),
     });
   }
 

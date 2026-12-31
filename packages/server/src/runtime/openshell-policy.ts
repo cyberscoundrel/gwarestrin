@@ -49,8 +49,8 @@ export function providerNameFor(instance: string, kind: "llm" | "mcp", name: str
 }
 
 /**
- * MCP credentials are per agent (an agent's graph token carries its profile's
- * positions), so their providers are too: attached to that agent's sandbox only.
+ * MCP credentials are per agent (one may name the agent it was made for), so
+ * their providers are too: attached to that agent's sandbox only.
  */
 export function agentProviderNameFor(instance: string, name: string, agentId: string): string {
   return `${providerNameFor(instance, "mcp", name)}-${agentSuffix(agentId)}`;

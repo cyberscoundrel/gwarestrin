@@ -13,23 +13,35 @@
 // only when the tenant is the organization's root with direct writes (its
 // admin); anyone else's claim is ignored and the token is an ordinary agent's:
 //   worker   one queue entry's thread (j: job id, e: the entry's rid). Reads
-//            only its entry's audience (server.js readScope; R11), so it is
+//            as graph-rag worker-audience.js says (server.js readScope, floor.js
+//            entryAudience): December, the top of the organization by default
+//            ("Linking workers should run admin for full link"), its entry's
+//            audience with WORKER_AUDIENCE=writer (R11). It is
 //            never offered query_graph, which no home filter covers; it writes
 //            directly, and proposes (then waits) what it judges a large
 //            change. Raw writes and widening who sees something are always
 //            proposals.
-//   liaison  relays workers' questions and proposals to the admin: answers
-//            questions and decides workers' proposals, writes nothing itself.
-//   master   the long-running coordinator: reads everything, plans batches,
-//            starts workers and handlers, settles what it can of a stopped
-//            worker; changes the graph only through workers.
-//   handler  settles one stopped worker with the operator (j: its handler
-//            job): answers its questions and decides its proposals on the
-//            operator's word; writes nothing itself.
+//   master   the agents that build and fill the class tree (with a d claim,
+//            below): read everything, change only what their phase may.
+//   connector the connecting pass.
+// handler and liaison were roles of an earlier version: a token that still
+// claims one reads, and does nothing else.
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-/** d: a discovery run's id, on a master or worker token: the identity is held to the discovery tools (discovery.js, R11) */
-const discoveryClaim = (payload) => (typeof payload.d === "string" && /^[a-z0-9-]{1,60}$/i.test(payload.d) ? { discovery: true, run: payload.d } : {});
+/**
+ * d: a discovery run's id, on a master or worker token: the identity is held to the discovery tools (discovery.js, R11).
+ * December, on a master token with d: k "tree" is the one discovery agent that builds the class tree from the people's
+ * outline; k "explore" with x (a class name) is the exploration agent of that one class; k "analysis" is the class
+ * analysis agent of the analysis run d (analysis.js). Each is held to its own tools.
+ */
+const discoveryClaim = (payload) => {
+  if (!(typeof payload.d === "string" && /^[a-z0-9-]{1,60}$/i.test(payload.d))) return {};
+  const claim = { discovery: true, run: payload.d };
+  if (payload.k === "tree") return { ...claim, phase: "tree" };
+  if (payload.k === "explore" && typeof payload.x === "string" && payload.x.trim() && payload.x.length <= 80) return { ...claim, phase: "explore", class: payload.x };
+  if (payload.k === "analysis") return { ...claim, phase: "analysis" };
+  return claim;
+};
 import { heldPositions, visibleHomes } from "./positions.js";
 
 export const PREFIX = "gwa1.";
@@ -84,7 +96,7 @@ export function resolveAgentToken(token, entryFor, map, now = Date.now()) {
       key: `${entry.user}/agent:${payload.a}`,
       agent: payload.a,
       role: { kind: "worker", job: payload.j, entry: payload.e, ...discoveryClaim(payload) },
-      caps: { read: true, write: "direct", approve: false, raw: entry.caps?.raw === true },
+      caps: { read: true, write: "direct", approve: false, raw: false },
       positions: tenantPositions,
     };
   }
@@ -98,23 +110,24 @@ export function resolveAgentToken(token, entryFor, map, now = Date.now()) {
       positions: tenantPositions,
     };
   }
-  if (rootTenant && payload.r === "handler" && typeof payload.j === "string" && /^[0-9a-f-]{36}$/i.test(payload.j)) {
+  // December: the connecting pass, run by the app; it sees as the root and writes only its own connections
+  if (rootTenant && payload.r === "connector") {
     return {
-      user: `${entry.user}/handler:${payload.a.slice(0, 8)}`,
+      user: `${entry.user}/connector:${payload.a.slice(0, 8)}`,
       key: `${entry.user}/agent:${payload.a}`,
       agent: payload.a,
-      role: { kind: "handler", job: payload.j },
-      caps: { read: true, write: "deny", approve: true, raw: false },
+      role: { kind: "connector" },
+      caps: { read: true, write: "deny", approve: false, raw: false },
       positions: tenantPositions,
     };
   }
-  if (rootTenant && payload.r === "liaison") {
+  if (rootTenant && (payload.r === "handler" || payload.r === "liaison")) {
     return {
-      user: `${entry.user}/liaison:${payload.a.slice(0, 8)}`,
+      user: `${entry.user}/${payload.r}:${payload.a.slice(0, 8)}`,
       key: `${entry.user}/agent:${payload.a}`,
       agent: payload.a,
-      role: { kind: "liaison" },
-      caps: { read: true, write: "deny", approve: true, raw: false },
+      role: { kind: payload.r },
+      caps: { read: true, write: "deny", approve: false, raw: false },
       positions: tenantPositions,
     };
   }

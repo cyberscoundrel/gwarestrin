@@ -1,42 +1,46 @@
 /**
- * Standing instructions every agent with the knowledge graph gets on every
- * turn (graph-context injects <home>/standing-instructions.md). Tool
- * descriptions alone aren't enough: pi-mcp-adapter lists a server's tools
- * only when the agent asks, so an agent can't follow steps it never saw.
+ * An agent's standing instructions, on every turn (the standing-instructions extension injects
+ * <home>/standing-instructions.md): what its sources are, what its profile says it's for, and what each attached MCP
+ * server says about using it. The servers' own words go in because the MCP adapter lists a server's tools only when
+ * the agent asks, so an agent can't follow steps it never saw.
  *
- * One module per role under ./instructions/: the chat agent (chat.ts) and
- * the graph roles (worker, master, handler, liaison; graph-roles.ts builds
- * their preamble). This file re-exports them and picks the builder.
+ * An agent another service made has that service's instructions instead, word for word (host-spec.ts).
  */
-import { buildChatInstructions } from "./instructions/chat.js";
-import { buildGraphRoleInstructions, type GraphRoleKind } from "./instructions/graph-roles.js";
-import type { SourceInfo } from "./instructions/types.js";
 
-export { RECORD_INSTRUCTIONS, SHARING_INSTRUCTIONS, buildChatInstructions } from "./instructions/chat.js";
-export { WORKER_INSTRUCTIONS } from "./instructions/worker.js";
-export { MASTER_INSTRUCTIONS } from "./instructions/master.js";
-export { HANDLER_INSTRUCTIONS } from "./instructions/handler.js";
-export { LIAISON_INSTRUCTIONS } from "./instructions/liaison.js";
-export { buildGraphRoleInstructions, type GraphRoleKind } from "./instructions/graph-roles.js";
-export type { SourceInfo } from "./instructions/types.js";
+/** a source an agent can answer from: one of its tool connections */
+export interface SourceInfo {
+  name: string;
+  /** the organization's words for what it's for (Workspaces), if written */
+  description?: string | undefined;
+  /** for databases: its tables and fields */
+  digest?: string | null | undefined;
+  /** the server's own instructions */
+  instructions?: string | null | undefined;
+}
 
-/**
- * The agent's standing instructions: a graph role's (its own preamble,
- * read-only sources) or a chat agent's (its sources in order, its profile,
- * the knowledge-graph procedures).
- */
-export function buildStandingInstructions({
-  graph,
-  connections,
-  profileInstructions,
-  graphRole,
-}: {
-  graph: boolean;
-  connections: SourceInfo[];
-  profileInstructions?: string | undefined;
-  /** a graph worker agent (its profile is the Graph worker): its own preamble, read-only sources */
-  graphRole?: GraphRoleKind | undefined;
-}): string {
-  if (graphRole) return buildGraphRoleInstructions({ graph, connections, profileInstructions, graphRole });
-  return buildChatInstructions({ graph, connections, profileInstructions });
+const indent = (text: string) => text.split("\n").map((l) => `   ${l}`).join("\n");
+
+/** how a server's own names for its tools are called here (pi's MCP adapter) */
+const callingNote = (name: string) =>
+  `What ${name} says about using it. It names its tools plainly; call them through the mcp tool with the connection's name in front: a tool it calls some_tool is {"tool": "${name}_some_tool", "args": {...}}.`;
+
+export function buildStandingInstructions({ connections, profileInstructions }: { connections: SourceInfo[]; profileInstructions?: string | undefined }): string {
+  const parts: string[] = [];
+  // the ones that say how to use them first: what they hold is not in their tools' names alone
+  const ordered = [...connections.filter((c) => c.instructions), ...connections.filter((c) => !c.instructions)];
+  if (ordered.length) {
+    const lines = ["Your sources", "", "You work for one person in an organization. Answer from these, in this order:"];
+    ordered.forEach((c, i) => {
+      const about = c.description ?? (c.instructions ? "see what it says about itself below" : "(your organization hasn't described this connection; its tools say what they do)");
+      lines.push(`${i + 1}. ${c.name}: ${about}`);
+      if (c.digest) lines.push(`   What it holds:\n${indent(c.digest)}`);
+    });
+    if (ordered.some((c) => !c.instructions)) {
+      lines.push("   For a connected system: look up what you need directly, with a filter (a customer code, a job number, a name). Never read a whole table to search it, and don't page through tables to see what's there.");
+    }
+    parts.push(lines.join("\n"));
+  }
+  if (profileInstructions?.trim()) parts.push(`What you're for (from your profile)\n\n${profileInstructions.trim()}`);
+  for (const c of ordered) if (c.instructions) parts.push(`${callingNote(c.name)}\n\n${c.instructions}`);
+  return parts.join("\n\n");
 }

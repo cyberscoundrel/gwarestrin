@@ -1,0 +1,11 @@
+# gwnext's own gateway and registry (agent sandboxes leave from the gateway container and resolve names on
+# its network). Reuses the gateway image already built; the registry is its own.
+name: gwnext-openshell
+services:
+  openshell-gateway:
+    build: !reset null
+    image: gwarestrin-openshell-gateway:local
+networks:
+  backend:
+    external: true
+    name: gwnext_backend

@@ -13,6 +13,7 @@ import { decideWrite, queueWrite } from "./write.js";
 import { instanceSeenFrom } from "./instances.js";
 import { settleDocument } from "./document-home.js";
 import { policy } from "./org-policy.js";
+import { workerReader } from "./worker-audience.js";
 
 /** ---- derived data: what an identity read bounds where its writes land ---- */
 
@@ -114,6 +115,13 @@ export async function entryAudience(role) {
   if (!SCOPED || !positionMap || !RID_RE.test(String(rid ?? ""))) return null;
   const rec = (await adbQuery(`SELECT _home, _kind FROM ${rid}`).catch(() => []))[0];
   if (!rec?._home) return null;
+  // December (worker-audience.js): a filing worker reads as the top of the organization by default, the user's ruling
+  // "Linking workers should run admin for full link"; WORKER_AUDIENCE=writer gives back the entry's own audience.
+  // Only a filing worker (its entry is a note): a discovery part or a task keeps its own audience.
+  if (rec._kind === "section" || rec._kind === "document") {
+    const as = workerReader(effectiveHome(positionMap, rec._home), positionMap);
+    if (as === positionMap.root) return { homes: null, root: false };
+  }
   let homes = [rec._home];
   if (rec._kind === "task") {
     const payload = JSON.parse((await adbQuery("SELECT payload FROM Job WHERE id = :id", { id: role.job }).catch(() => []))[0]?.payload || "{}");
@@ -166,16 +174,6 @@ export function checkReady() {
 }
 
 /**
- * The language-model grader is gone (R4: the language-model fallback goes), and with it the end dates it
- * judged. Kept for requests.js, which asked it how long a question matters: it now always gives no answer,
- * so a question lasts as long as it is open. (The integrator can drop that call.)
- * NEEDS A RULING (record 10): no typed question judges end dates; a writer's own valid_until still stands.
- */
-export async function gradeBatch(_origin, entities) {
-  return entities.map(() => undefined);
-}
-
-/**
  * Where each entity of a scoped write lands. `origin` is the writer's resolved position (provenance: a
  * section starts at the position of the person who put it on record, R11.5); an existing entity is (name,
  * origin). Each one is checked once (check.js), and the check only restricts (R4); `floor` (what the writer
@@ -185,7 +183,7 @@ export async function gradeBatch(_origin, entities) {
  * checked the same way here, sections or not (the restrict-only side). Nothing at the root or for everyone
  * is checked: nothing is above it to restrict to.
  */
-export async function placeEntities(entities, origin, floor) {
+export async function placeEntities(entities, origin, floor, _writtenAt, { everyone = false } = {}) {
   const existing = await Promise.all(
     entities.map((e) =>
       adbQuery(`SELECT _home, _ungraded FROM ${ENTITY_LABEL} WHERE name = :name AND _origin = :origin LIMIT 1`, { name: e.name, origin }).then((rows) =>
@@ -194,7 +192,9 @@ export async function placeEntities(entities, origin, floor) {
     ),
   );
   const at = (i) => existing[i]?.home;
-  if (origin === EVERYONE || origin === positionMap.root) {
+  // December: `everyone` (an explored note at a class homed at Everyone) is checked like any origin below the root;
+  // every other write at Everyone stays unchecked, as before
+  if ((origin === EVERYONE && !everyone) || origin === positionMap.root) {
     const note = origin === EVERYONE ? "for everyone" : "at the root: nothing above it to restrict to";
     return entities.map((_, i) => ({ ...applyFloor(positionMap, { home: at(i) ?? origin, note }, origin, floor), graded: true }));
   }
@@ -253,8 +253,9 @@ export async function regradeTick() {
     } catch {
       /* unreadable: nothing to check from */
     }
-    // its origin is gone from the tree: it stays where it waits (no lower home to return to)
-    if (!w || !positionMap.positions[w.origin]) {
+    // its origin is gone from the tree: it stays where it waits (no lower home to return to). Everyone is an origin
+    // only an explored note has (December), and it never leaves the tree
+    if (!w || (w.origin !== EVERYONE && !positionMap.positions[w.origin])) {
       await adbCommand(`UPDATE ${rid} SET _ungraded = null`);
       continue;
     }

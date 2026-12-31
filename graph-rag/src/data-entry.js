@@ -69,7 +69,7 @@ async function liveIndex() {
 /** the index a decision runs over: the one given (null for none), else the live tree */
 const indexFor = async (index) => (index === undefined ? liveIndex() : index);
 /** the filing log's journal for source writes, when the filing stream's filing.js exports one */
-const liveJournal = async () => (await import("./filing.js").catch(() => null))?.sourceJournal ?? null;
+const liveJournal = async () => (await import("./source-log.js").catch(() => null))?.sourceJournal ?? null;
 
 export { forgetSources };
 

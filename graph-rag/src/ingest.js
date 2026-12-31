@@ -1,37 +1,33 @@
 /**
- * The record (R2: "The condensed document and its sections are the record"): a document a person put on record,
- * stored whole in the document store, with an entry and one entry per section in the graph; reading it back.
+ * Notes: what a person asked to keep, stored whole in the document store, with an entry and one entry per section in the
+ * graph; reading it back; and what came of filing it (fileNote, noteResult: note-tools.js).
  *
- * Two ways in, one path:
- *  - a condensed document (recordDocument): the chat agent, which was in the conversation, condenses its
- *    on-record sections into text sections (model/record.js). No claims, no class names (R2, R5).
- *  - a file (recordFile): a file uploaded on record is a record (R11.12). Its text is stored as it is and
- *    chunked into sections; nothing condenses it.
- *
- * Every section starts at the position of the person who put it on record (R11.5), is held no lower than what
- * the writing agent read, the person's own notes aside (R11.13), and is checked once by the restrict-only typed
- * check (R4; check.js through floor.js placeEntities): uncertain holds one level higher, no answer is admin-only
- * until checked (R11.11). The document's title and description take the strictest home among its sections
- * (R11.13; document-home.js). Once written, each section is queued for a worker the way every write is
- * (write.js; the filing stream splits by home, R11.6).
+ * Every section starts at the writer's own position (R11.5), is held no lower than what the writing agent read, the
+ * person's own notes aside (R11.13), and is checked once by the restrict-only typed check (R4; check.js through
+ * floor.js placeEntities): uncertain holds one level higher, no answer is admin-only until checked (R11.11). The title
+ * and description take the strictest home among its sections (R11.13; document-home.js). Once written, its sections are
+ * queued for a filing worker (worker-pool.js splits them by home, R11.6).
  */
 import { createHash } from "node:crypto";
-import { effectiveHome, homeName } from "./positions.js";
+import { canSee, effectiveHome, homeName } from "./positions.js";
 import { liveClause, parseValidUntil } from "./extent.js";
 import { createDocStore } from "./docstore.js";
-import { chunk, MAX_CHARS, MAX_SECTIONS, normalizeDocument, parseRecordText, prepareRecord, preview, recordId, renderRecord, sectionChunks, sectionName, stableUuid } from "./documents.js";
+import { chunk, MAX_CHARS, MAX_SECTIONS, normalizeDocument, preview, sectionChunks, sectionName, stableUuid } from "./documents.js";
 import { DOC_STORE, log } from "./context.js";
 import { adbCommand, adbQuery, ENTITY_LABEL, PENDING_ID_RE } from "./db.js";
 import { homeFilter, personOf, positionMap, resolveWriteHome, writerOf } from "./scope.js";
 import { derivedFloor, recordReads } from "./floor.js";
 import { decideWrite, queueWrite, upsertEntities } from "./write.js";
 import { settleDocument, untitled } from "./document-home.js";
-import { threadPosition } from "./record-state.js";
+import { resultFor } from "./job-writes.js";
+import { firstJob } from "./pool.js";
+import { enqueue, worker } from "./worker-pool.js";
 
 /** ---- documents (see documents.js and docstore.js) ---- */
 
 export const docStore = createDocStore(DOC_STORE);
 let ingestQueue = Promise.resolve(); // one document at a time (the check and embedding are the cost)
+const taking = new Set(); // ids of the notes this process is taking in now
 const chunkCache = new Map(); // doc id -> chunks (deterministic from the stored text)
 
 export async function ensureDocumentSchema() {
@@ -41,7 +37,7 @@ export async function ensureDocumentSchema() {
   for (const t of ["PART_OF", "NEXT"]) await adbCommand(`CREATE EDGE TYPE ${t} IF NOT EXISTS`).catch(() => {});
 }
 
-async function storedChunks(docId) {
+export async function storedChunks(docId) {
   if (chunkCache.has(docId)) return chunkCache.get(docId);
   const { text, meta } = await docStore.get(docId);
   // a record's sections are the spans its ingest stored (older texts without spans are chunked as they read)
@@ -81,6 +77,8 @@ async function ingestDocument(p) {
   const { text, meta } = await docStore.get(p.doc_id);
   const chunks = Array.isArray(meta?.sections) ? sectionChunks(text, meta.sections) : chunk(text);
   chunkCache.set(p.doc_id, chunks);
+  // December: when its sections were filed, so the connecting pass lists what is new
+  const filedAt = Number.isNaN(Date.parse(p.written_at ?? "")) ? new Date().toISOString() : new Date(p.written_at).toISOString();
   const vu = p.valid_until; // ISO, "lasting", or undefined: as resolved when it was written
   const keyOf = (name, kind) => adbQuery(`SELECT @rid AS rid, _home, _doc_id, _on_record FROM ${ENTITY_LABEL} WHERE name = :name AND _origin = :origin AND _kind = :kind LIMIT 1`, { name, origin: p.home, kind });
   const title = await recordTitle(p.title, p.doc_id, p.home, chunks);
@@ -98,7 +96,7 @@ async function ingestDocument(p) {
         _text: c.text,
         ...(c.heading ? { properties: { heading: c.heading } } : {}),
         ...(vu ? { valid_until: vu } : {}),
-        _system: { _kind: "section", _doc_id: p.doc_id, _doc_title: untitled(p.doc_id), _section: c.index },
+        _system: { _kind: "section", _doc_id: p.doc_id, _doc_title: untitled(p.doc_id), _section: c.index, _filed_at: filedAt, _text_full: c.text },
       })),
       // R11.5: a section starts at the position of the person who put it on record
       home: p.home,
@@ -112,7 +110,7 @@ async function ingestDocument(p) {
   // R11.13: the title takes the strictest home among its sections; its own floor is what its writer read
   const base = p.floor ?? p.home;
   const titleHome = (await settleDocument(p.doc_id, { title: p.title, base })) ?? base;
-  const description = p.description ?? `${p.title}, put on record by ${p.record?.recorded_by ?? "a person"}`;
+  const description = p.description ?? `${p.title}, put on the graph by ${p.record?.recorded_by ?? "a person"}`;
   await upsertEntities({
     entities: [
       {
@@ -149,7 +147,10 @@ async function ingestDocument(p) {
   // a section's check can have finished after the first settling (a recheck): settle once more
   await settleDocument(p.doc_id);
   await adbCommand(`UPDATE ${String(doc.rid)} SET _doc_status = 'ready'`);
-  log.info(`record "${p.title}" (${p.doc_id}): ${sections.length} sections, on record by ${p.record?.recorded_by ?? p.written_by ?? "?"}${p.file ? ` from the file ${p.file}` : ""}`);
+  // a worker files each section, one thread per home (worker-pool.js filingJob); queued last, when the whole note is there
+  const kind = firstJob(worker.pool);
+  if (kind) for (const s of sections) await enqueue(kind, { rid: String(s.rid) }, { key: `${kind}:${s.rid}` });
+  log.info(`note "${p.title}" (${p.doc_id}): ${sections.length} sections, by ${p.record?.recorded_by ?? p.written_by ?? "?"}${p.file ? ` from the file ${p.file}` : ""}`);
   return { doc_id: p.doc_id, sections: sections.length, on_record: true };
 }
 
@@ -188,155 +189,122 @@ export async function sweepOrphanDocuments(minAgeMs = 86_400_000) {
 }
 
 export function startIngest(p) {
+  taking.add(p.doc_id);
   ingestQueue = ingestQueue
     .then(() => ingestDocument(p))
     .catch(async (e) => {
       log.warn(`record "${p.title}" (${p.doc_id}) failed: ${String(e).slice(0, 600)}`);
       await adbCommand(`UPDATE ${ENTITY_LABEL} SET _doc_status = 'failed' WHERE _kind = 'document' AND _doc_id = :d`, "sql", { d: p.doc_id }).catch(() => {});
-    });
+    })
+    .finally(() => taking.delete(p.doc_id));
   return ingestQueue;
 }
 
-/**
- * Where a record by this identity starts (R11.5): the position the person chose when they put the thread on
- * record, when it is one they hold; else their own position (the identity's default write home).
- *
- * NEEDS A RULING (record 9): the tool's `home` argument is gone, so an agent can't start a record anywhere
- * else; a person moves a section afterwards with set_home, as before.
- * NEEDS A RULING (record 12): with no position chosen at the switch (a person's own token, or a thread pushed
- * without one), the record starts at the identity's default write home, its deepest held position.
- */
-export function recordHome(identity, scope) {
-  const chosen = threadPosition(identity);
-  if (chosen && Array.isArray(scope.held) && scope.held.includes(chosen)) return chosen;
-  return resolveWriteHome(scope, undefined);
-}
-
-/** who recorded it and under which position: the server's, from the token (an agent's record is its person's); open mode takes the document's word */
-function recorderOf(identity, home) {
-  const person = identity.open ? null : personOf(identity.user);
-  return { person, position: home ?? "unscoped" };
+/** a note's title when none is given: its first sentence, cut at a word */
+export function titleOf(note, max = 80) {
+  const first = String(note).trim().split(/\n|(?<=[.!?])\s/)[0].replace(/\s+/g, " ").replace(/[.\s]+$/, "");
+  if (first.length <= max) return first || "Note";
+  return `${first.slice(0, max).replace(/\s+\S*$/, "")}...`;
 }
 
 /**
- * Store a prepared record and start (or queue) its ingest. Shared by condensed documents and files. A re-send
- * is the same record (`doc_id` derives from what it says): finished once it is not ingested again.
+ * file_note: a person's note in plain words, taken in at their own position; a worker files it. An identity whose writes
+ * are queued has the note approved first, like any other write (write.js decideWrite). Returns at once with a reference
+ * (noteResult). The same words by the same person are the same note: a failed one is taken in again, a kept one isn't.
  */
-async function putOnRecord({ doc_id, title, description, text, spans, document, file }, identity, home, valid_until) {
-  const existing = (await adbQuery(`SELECT name, _doc_status, sections FROM ${ENTITY_LABEL} WHERE _kind = 'document' AND _doc_id = :d LIMIT 1`, { d: doc_id }))[0];
-  if (existing?._doc_status === "ready") {
-    return { already_on_record: true, doc_id, title: existing.name, sections: Number(existing.sections) || spans.length, note: "this is already on record; nothing was added" };
-  }
-  if (text.length > MAX_CHARS) throw new Error(`a record is limited to ${MAX_CHARS} characters`);
-  if (spans.length > MAX_SECTIONS) throw new Error(`a record is limited to ${MAX_SECTIONS} sections (this one has ${spans.length})`);
-  const now = Date.parse(document.recorded_at) || Date.now();
-  const v = parseValidUntil(valid_until, now);
+export async function fileNote({ note, title, valid_until }, identity, scope) {
+  if (!docStore) throw new Error("no document store is configured (DOC_STORE)");
+  const text = String(note ?? "").replace(/\r\n?/g, "\n").trim();
+  if (text.length < 3) throw new Error("note: what to keep, in plain words");
+  if (text.includes("\u0000")) throw new Error("note: plain text only");
+  if (text.length > MAX_CHARS) throw new Error(`a note is limited to ${MAX_CHARS} characters`);
+  const chunks = chunk(text);
+  if (chunks.length > MAX_SECTIONS) throw new Error(`a note is limited to ${MAX_SECTIONS} sections (this one has ${chunks.length})`);
+  const home = resolveWriteHome(scope, undefined);
+  const person = identity.open ? (identity.user ?? "unknown") : personOf(identity.user);
+  const shown = String(title ?? "").trim() || titleOf(text);
+  const doc_id = stableUuid("note", person, home ?? "", shown, createHash("sha256").update(text).digest("hex"));
+  const where = home === undefined ? {} : { seen_from: homeName(positionMap, home) };
+  const had = (await adbQuery(`SELECT name, _doc_status, _recorded_at FROM ${ENTITY_LABEL} WHERE _kind = 'document' AND _doc_id = :d LIMIT 1`, { d: doc_id }))[0];
+  if (had?._doc_status === "ready") return { reference: doc_id, status: "already on the graph", title: had.name, note: "This note is there already; nothing was added. note_result says what came of it." };
+  if (taking.has(doc_id)) return { reference: doc_id, status: "being taken in", title: shown, ...where };
+  // the contract's shape for the note's marker (model/record.js): who, from which position, when; a failed one goes on from its first time
+  const document = normalizeDocument(
+    { title: shown, description: null, recorded_by: person, position: home ?? "unscoped", reason: `${person} asked to keep it`, recorded_at: had?._recorded_at ?? new Date().toISOString(), sections: chunks.map((c) => ({ heading: c.heading || null, text: c.text })) },
+    {},
+  );
+  const v = parseValidUntil(valid_until, Date.parse(document.recorded_at) || Date.now());
   // the write-or-propose decision: the identity's queuing and the derived floor (write.js decideWrite)
-  // NEEDS A RULING (record 5): a queued writer's record still waits for approval before it is checked and filed
   const decision = decideWrite(identity, { kind: "ingest" }, { origin: home });
-  const queued = decision.action !== "direct";
-  const recordName = await recordTitle(title, doc_id, home, spans);
+  const spans = chunks.map((c) => ({ index: c.index, heading: c.heading ?? "", start: c.start, end: c.end }));
+  const name = await recordTitle(shown, doc_id, home, spans);
   const payload = {
     doc_id,
-    title: recordName,
-    description: String(description ?? `${title}, put on record by ${document.recorded_by}`).slice(0, 500),
+    title: name,
+    description: `${shown}, put on the graph by ${person}`.slice(0, 500),
     home,
     floor: derivedFloor(identity, home),
     written_at: document.recorded_at,
     ...(v ? { valid_until: v.valid_until ?? "lasting" } : {}),
     chars: text.length,
     sections: spans.length,
-    ...(file ? { file } : {}),
-    // the record itself: who, under which position, why (the approval runs this payload)
-    record: { recorded_by: document.recorded_by, recorded_at: document.recorded_at, position: document.position, reason: document.reason },
+    // who, from which position, why (an approval runs this payload)
+    record: { recorded_by: person, recorded_at: document.recorded_at, position: document.position, reason: document.reason },
     ...writerOf(identity),
   };
-  await docStore.put(doc_id, text, { title: payload.title, by: identity.user, at: payload.written_at, on_record: true, sections: spans, ...(file ? { file } : {}) });
-  const said = { doc_id, title: recordName, on_record: true, sections: spans.length, position: homeName(positionMap, home) };
-  if (queued) {
-    // a re-send while the first waits for approval is that same proposal
-    const waiting = (await adbQuery("SELECT id FROM PendingWrite WHERE kind = 'ingest' AND status = 'pending' AND payload LIKE :p LIMIT 1", { p: `%"doc_id":"${doc_id}"%` }))[0];
-    const q = waiting ? { queued: true, pendingId: waiting.id } : await queueWrite({ kind: "ingest", payload: JSON.stringify(payload), user: identity.user, home: decision.home ?? home });
-    return { ...q, ...said, ...(decision.reason ? { reason: decision.reason } : {}), note: "the record is stored; it's checked and filed once the ingest is approved" };
+  await docStore.put(doc_id, text, { title: name, by: identity.user, at: payload.written_at, on_record: true, sections: spans });
+  if (decision.action !== "direct") {
+    // sent again while the first waits for approval: that same proposal
+    const waiting = (await pendingNote(doc_id)).find((p) => p.status === "pending");
+    if (!waiting) await queueWrite({ kind: "ingest", payload: JSON.stringify(payload), user: identity.user, home: decision.home ?? home });
+    return { reference: doc_id, status: "waiting for approval", title: name, ...where, ...(decision.reason ? { reason: decision.reason } : {}), note: "Someone approves it first; then a worker files it." };
   }
   void startIngest(payload);
-  return { ingesting: true, ...said, note: "each section is being checked and embedded, then a worker files it; search finds it in a minute or two" };
+  return { reference: doc_id, status: "being taken in", title: name, ...where, note: "A worker files it next, usually within two to five minutes. note_result with this reference says what was created." };
+}
+
+/** the queued writes that hold this note, newest first */
+async function pendingNote(docId) {
+  const rows = await adbQuery("SELECT status, payload FROM PendingWrite WHERE kind = 'ingest' AND payload LIKE :p ORDER BY created_at DESC LIMIT 5", { p: `%"doc_id":"${docId}"%` }).catch(() => []);
+  return rows.map((r) => ({ status: r.status, payload: JSON.parse(r.payload) }));
 }
 
 /**
- * A condensed document put on record: the contract's shape (model/record.js), validated before anything is
- * stored. The tool call's title and description fill what the document left out; the recording person,
- * position and time are the server's. Also reachable through ingest_document with the document as JSON.
+ * note_result: what became of a note, for the person who put it on the graph and the agents acting for them. What was
+ * created comes from the writes themselves (job-writes.js) and is shown as this reader sees the graph now.
  */
-export async function recordDocument(raw, identity, scope, { title, description, valid_until } = {}) {
-  if (!docStore) throw new Error("no document store is configured (DOC_STORE)");
-  const home = recordHome(identity, scope);
-  const { person, position } = recorderOf(identity, home);
-  const at = new Date().toISOString();
-  const prepare = (when) => prepareRecord(raw, { title, description, recorded_by: person ?? undefined, position, now: Date.parse(when), stamp: person ? { recorded_by: person, position, recorded_at: when } : undefined });
-  let document = prepare(at);
-  const doc_id = recordId(raw, { person: document.recorded_by, home, title: document.title });
-  // a failed run continues from its first recording
-  const first = (await adbQuery(`SELECT _recorded_at FROM ${ENTITY_LABEL} WHERE _kind = 'document' AND _doc_id = :d LIMIT 1`, { d: doc_id }))[0]?._recorded_at;
-  if (first) document = prepare(first);
-  const { text, spans } = renderRecord(document);
-  return putOnRecord({ doc_id, title: document.title, description: document.description, text, spans, document }, identity, home, valid_until);
-}
-
-/** the reason a file is on record when the person gave none */
-const fileReason = (file) => `the file ${file} was uploaded on record`;
-
-/**
- * A file uploaded on record (R11.12: a file uploaded on record is a record and gets a worker): its text is the
- * record, stored as it is and chunked into sections. Nothing condenses it. Title: the one given, else the file
- * name. The same file sent again by the same person is the same record.
- * NEEDS A RULING (record 13): "the same" is the same person, home, title and text.
- *
- * NEEDS A RULING (record 4): only text is taken (a PDF or an office file must be turned into text first), and a
- * file is not condensed.
- */
-export async function recordFile({ file, text, title, description, reason, valid_until }, identity, scope) {
-  if (!docStore) throw new Error("no document store is configured (DOC_STORE)");
-  const name = String(file ?? "").trim().replace(/^.*[\\/]/, "").slice(0, 200);
-  const body = String(text ?? "").replace(/\r\n?/g, "\n");
-  if (body.trim().length < 20) throw new Error("the file's text is empty (only text files can be put on record)");
-  if (body.includes("\u0000")) throw new Error("this file isn't text: only text files can be put on record");
-  if (body.length > MAX_CHARS) throw new Error(`a record is limited to ${MAX_CHARS} characters`);
-  const chunks = chunk(body);
-  if (chunks.length === 0) throw new Error("the file's text is empty");
-  if (chunks.length > MAX_SECTIONS) throw new Error(`a record is limited to ${MAX_SECTIONS} sections (this one has ${chunks.length})`);
-  const home = recordHome(identity, scope);
-  const { person, position } = recorderOf(identity, home);
-  const shown = String(title ?? "").trim() || name || "Uploaded file";
-  const hash = createHash("sha256").update(body).digest("hex");
-  const doc_id = stableUuid("file", person ?? identity.user ?? "", home ?? "", shown, hash);
-  const first = (await adbQuery(`SELECT _recorded_at FROM ${ENTITY_LABEL} WHERE _kind = 'document' AND _doc_id = :d LIMIT 1`, { d: doc_id }))[0]?._recorded_at;
-  // the contract's shape for the record's marker (model/record.js): every section text, recorded by the person
-  const document = normalizeDocument(
-    {
-      title: shown,
-      description: description ?? null,
-      recorded_by: person ?? identity.user ?? "unknown",
-      position,
-      reason: String(reason ?? "").trim() || fileReason(name || shown),
-      recorded_at: first ?? new Date().toISOString(),
-      sections: chunks.map((c) => ({ heading: c.heading || null, text: c.text })),
-    },
-    {},
-  );
-  const spans = chunks.map((c) => ({ index: c.index, heading: c.heading ?? "", start: c.start, end: c.end }));
-  return putOnRecord({ doc_id, title: shown, description: document.description, text: body, spans, document, file: name || undefined }, identity, home, valid_until);
-}
-
-/**
- * ingest_document: everything a person or their agent ingests is a record (R2, R11.12). A condensed document
- * rides in `text` as JSON; any other text is a file's, stored as it is and chunked.
- */
-export async function requestIngest({ title, description, text, valid_until, file, reason }, identity, scope) {
-  if (!docStore) throw new Error("no document store is configured (DOC_STORE)");
-  const record = parseRecordText(text);
-  if (record) return recordDocument(record, identity, scope, { title, description, valid_until });
-  return recordFile({ file, text, title, description, reason, valid_until }, identity, scope);
+export async function noteResult({ reference }, identity, scope) {
+  const id = String(reference ?? "").trim();
+  const person = identity.open ? (identity.user ?? "unknown") : personOf(identity.user);
+  const none = new Error(`no note of this person's has the reference ${id.slice(0, 60)}: give the one file_note returned`);
+  if (!PENDING_ID_RE.test(id)) throw none;
+  const doc = (await adbQuery(`SELECT @rid AS rid, name, _home, _doc_status, _recorded_by, _record_position FROM ${ENTITY_LABEL} WHERE _kind = 'document' AND _doc_id = :d LIMIT 1`, { d: id }))[0];
+  if (doc && doc._recorded_by !== person) throw none;
+  if (!doc || doc._doc_status !== "ready") {
+    const pending = (await pendingNote(id)).find((p) => p.payload.record?.recorded_by === person);
+    if (!doc && !pending && personOf(String((await docStore.get(id).catch(() => null))?.meta?.by ?? "")) !== person) throw none;
+    const title = doc?.name ?? pending?.payload.title;
+    const as = (status, note) => ({ reference: id, ...(title ? { title } : {}), status, ...(note ? { note } : {}) });
+    if (taking.has(id)) return as("being taken in");
+    if (pending?.status === "pending") return as("waiting for approval", "Someone approves it first; then a worker files it.");
+    if (pending?.status === "rejected") return as("not approved", "It was turned down, and nothing was added.");
+    return as("failed", "It couldn't be taken in. Call file_note again with the same words.");
+  }
+  const said = { reference: id, title: doc.name, ...(positionMap ? { seen_from: homeName(positionMap, effectiveHome(positionMap, doc._home)) } : {}) };
+  const sections = await adbQuery(`SELECT @rid AS rid, _ungraded FROM ${ENTITY_LABEL} WHERE _kind = 'section' AND _doc_id = :d`, { d: id });
+  const jobs = await adbQuery("SELECT status, result FROM Job WHERE kind = 'review' AND (job_key IN :keys OR job_key LIKE :file) LIMIT 500", { keys: sections.map((s) => `review:${String(s.rid)}`), file: `file:${id}:%` });
+  const results = jobs.map((j) => (j.result ? JSON.parse(j.result) : null)).filter(Boolean);
+  const created = await resultFor(results.flatMap((r) => r.writes ?? []), scope, undefined, sections.map((s) => String(s.rid)));
+  // the worker's own words were checked for people at the note's position and for whoever wrote it, not for a lower agent
+  const reads = !positionMap || scope.homes === null || canSee(positionMap, scope.held ?? [], doc._record_position);
+  const report = reads ? results.map((r) => r.report).filter(Boolean).join("\n") : "";
+  const out = (status, note) => ({ ...said, status, ...created, ...(report ? { worker_said: report } : {}), ...(note ? { note } : {}) });
+  if (jobs.some((j) => ["pending", "running", "waiting"].includes(j.status))) {
+    return sections.some((s) => s._ungraded) ? out("waiting for the check on who may see it") : out("being filed", "Not finished: look again in a minute or two.");
+  }
+  if (jobs.some((j) => j.status === "failed")) return out("kept, but filing failed", "The note is on the graph and can be found; not everything it is about is linked.");
+  if (!jobs.length) return out("kept, not filed", "The note is on the graph and can be found; no worker files notes at the moment.");
+  return out("filed", Object.keys(created).length ? undefined : "Nothing you can see was created or linked for it.");
 }
 
 /** read a document's sections the caller can see (text from the document store) */

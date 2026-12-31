@@ -29,7 +29,7 @@ export const {
   // the model that extracts facts from documents (when an ingest asks for it); default: the grader's
   EXTRACT_MODEL = "",
   // the graph worker (finds the things statements are about); its model and instructions
-  // normally come from the admin's Graph worker profile; these are fallbacks and limits
+  // normally come from the graph worker's settings (its page); these are fallbacks and limits
   WORKER_MODEL = "",
   // a Jev-style decision model (TypeSafe's Jev through OpenRouter, or a compatible one) for the typed check per section (R4)
   DECISION_URL = "https://openrouter.ai/api/alpha/decisions",
@@ -37,6 +37,20 @@ export const {
   DECISION_MODEL = "~typesafe/jev-latest",
   WORKER_TIMEOUT_MS = "120000",
   WORKER_DAILY_CALLS = "300",
+  // the instance that runs graph-rag's agents (agent-host.js): its base URL and the service token's file (or the token
+  // itself). No URL = graph-rag starts no agents. AGENT_GRAPH_MCP_URL: this service as those agents reach it.
+  AGENT_HOST_URL = "",
+  AGENT_HOST_TOKEN_FILE = "",
+  AGENT_HOST_TOKEN = "",
+  AGENT_GRAPH_MCP_URL = "http://graph-rag:8000/mcp",
+  // the graph pages for signed-in people (pages.js): their own port (empty = none), and the secret the sign-in proxy
+  // adds, from its file or as it is; without one they stay closed
+  PAGES_PORT = "",
+  PAGES_PROXY_SECRET_FILE = "",
+  PAGES_PROXY_SECRET = "",
+  PAGES_DIR = new URL("../pages/dist", import.meta.url).pathname,
+  // placements kept elsewhere before (placements.js importPlacements), read at every start
+  PLACEMENTS_IMPORT = "",
   // policy defaults (MAX_GRANT_DAYS, DEFAULT_SHARE_DAYS, STANDING_GRANTS,
   // PEOPLE_SHARE_DIRECTLY, GRADING_ENABLED, GRADING_CONFIDENCE,
   // DERIVED_WINDOW_HOURS) are read by policy.js

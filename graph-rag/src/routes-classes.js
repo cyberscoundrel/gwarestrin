@@ -14,13 +14,16 @@
  */
 import { z } from "zod";
 import { EVERYONE, homeName } from "./positions.js";
-import { positionMap, resolveIdentity, scopeOf } from "./scope.js";
+import { identityOf, positionMap, scopeOf } from "./scope.js";
 import { canEditPolicy } from "./org-policy.js";
 import { allClasses, correctClass, createClass, createPartTask, discoveryPartOf, examinedTables, instanceCounts, partScope, recordExamined, runOf, startRun, treeIndex, updateClass, visibleClasses, visibleEvidence } from "./classes.js";
 import { recordReads } from "./floor.js";
 import { addDependency, readDependencies, relateInstance } from "./instances.js";
 import { connectionHome, discoveryBrief, discoveryPartBrief, loadHistory, newTables, readHistory } from "./discovery.js";
-import { treeReport } from "./model/classes.js";
+import { homeChoices, treeReport } from "./model/classes.js";
+import { exploreJobs, exploreNote, runState, setExploreStatus, setRunStatus, startTreeRun, treeList } from "./exploration.js";
+import { liveRunner } from "./runner.js";
+import { addSubclass, analysisState, mergeClasses, moveClass, moveInstance, renameClass, setAnalysisStatus, signalsText, startAnalysisRun } from "./analysis.js";
 
 const text = (v) => ({ content: [{ type: "text", text: JSON.stringify(v) }] });
 
@@ -57,7 +60,7 @@ const endArg = z.union([z.string().min(1).max(200), z.object({ instance: z.strin
  *   a discovery part's worker           relate_instance, add_dependency, read_history, new_tables,
  *   (the token's discovery claim)       record_examined, all read as the part's home (R11.6)
  *
- * A filing worker gets no instance or dependency tool here: filing's create_instance and state_dependency are
+ * A filing worker gets no instance or dependency tool here: filing's create_instance and relate are
  * its tools, and they call relateInstance and addDependency (instances.js), the one implementation.
  */
 export function registerClassTools(server, { identity, scope, need, readScope = async () => scope }) {
@@ -65,6 +68,15 @@ export function registerClassTools(server, { identity, scope, need, readScope = 
   if (role !== "master" && role !== "worker") return;
   const orchestrator = role === "master";
   const part = role === "worker" && identity.role.discovery === true;
+  // December: the exploration agent of one class (exploration.js); it populates only its own class, at the class's home
+  const explorer = orchestrator && identity.role.phase === "explore" ? String(identity.role.class) : null;
+  const ownClass = async (name) => {
+    const all = await allClasses();
+    const want = String(name ?? "").trim().toLowerCase();
+    const c = all.find((x) => x.key === explorer || x.name === explorer);
+    if (!c || (c.key.toLowerCase() !== want && c.name.toLowerCase() !== want)) throw new Error(`you explore ${c?.name ?? explorer} only: relate its members to it`);
+    return c;
+  };
   // a discovery part reads as its home; anyone else as the server says (a worker: its record's audience)
   const readAs = async (args) => {
     if (role === "worker") {
@@ -109,10 +121,22 @@ sit under event.`,
     },
   );
 
+  // December (coordinator's call, not a ruling): only the discovery agent (phase "tree") may give a class a home, and
+  // only where the people's outline says who sees that branch; every other caller's home is worked out as before
+  const homeWords = orchestrator && identity.role.phase === "tree" && positionMap ? homeChoices(positionMap) : null;
+  const homeArg = z.string().min(1).max(120).optional();
   if (orchestrator) {
     server.tool(
       "create_class",
-      `Create a class: under one or more parents (class names), with the evidence it rests on (tables as system:table, row keys as
+      homeWords
+        ? `Create a class: under one or more parents (class names), with the evidence it rests on (tables as system:table, row keys as
+system:table:row, note ids, or a note). Its home says who sees the class, its subclasses and its members. Give home only where the
+people's outline says who may see this kind of thing (for example "supervisors and above", "management only"): name the position
+it says, one of: ${homeWords}. A class is never seen by more people than its parent. Where the outline says nothing, leave home out:
+the class is then seen where its parents and its evidence are. For a class with a table, say whether its rows become instance nodes
+(lasting individuals do; transactional rows stay in the source). Only a class under commitment has stages. A name is taken once in
+the organization; a class a person retired or renamed can't be made again.`
+        : `Create a class: under one or more parents (class names), with the evidence it rests on (tables as system:table, row keys as
 system:table:row, note ids, or a note). You don't choose its home: it is worked out from the evidence and its parents. For a class
 with a table, say whether its rows become instance nodes (lasting individuals do; transactional rows stay in the source). Only a
 class under commitment has stages. A name is taken once in the organization; a class a person retired or renamed can't be made again.`,
@@ -124,12 +148,13 @@ class under commitment has stages. A name is taken once in the organization; a c
         record_table: z.string().max(200).optional(),
         rows_are_nodes: z.boolean().optional(),
         stages: z.array(z.string().min(1).max(60)).max(30).optional(),
+        ...(homeWords ? { home: homeArg } : {}),
       },
-      async (args) => text({ class: await show(await createClass(args, await writer()), ALL) }),
+      async ({ home, ...args }) => text({ class: await show(await createClass(homeWords ? { ...args, home } : args, await writer()), ALL) }),
     );
     server.tool(
       "update_class",
-      `Change a class you made: add parents or evidence, or set its description, record table, stages or whether its rows become nodes.
+      `Change a class you made: add parents or evidence, or set its description, record table, stages or whether its rows become nodes${homeWords ? ", or its home where the people's outline says who may see it (as create_class)" : ""}.
 What a person corrected stays as they set it, and a retired class can't be changed.`,
       {
         name: z.string().min(1).max(80),
@@ -139,9 +164,10 @@ What a person corrected stays as they set it, and a retired class can't be chang
         record_table: z.string().max(200).nullable().optional(),
         rows_are_nodes: z.boolean().optional(),
         stages: z.array(z.string().min(1).max(60)).max(30).optional(),
+        ...(homeWords ? { home: homeArg } : {}),
       },
-      async ({ name, ...patch }) => {
-        const r = await updateClass(name, patch, await writer());
+      async ({ name, home, ...patch }) => {
+        const r = await updateClass(name, homeWords ? { ...patch, home } : patch, await writer());
         return text({ class: await show(r.class, ALL), homes_moved: r.moved.length });
       },
     );
@@ -163,7 +189,15 @@ the relation is seen where the record that states it is (source: its id), else w
         notes: z.array(z.string().max(120)).max(20).optional(),
         source: z.string().max(40).optional(),
       },
-      async (args) => text(await relateInstance(args, await readAs(args), await writer())),
+      async (args) => {
+        if (explorer) {
+          const c = await ownClass(args.class);
+          // December (coordinator's call): explored instances sit at their class's home, unchecked and not floored by
+          // what the explorer read (its list of the tree names every class's home)
+          return text(await relateInstance({ ...args, class: c.key }, await readAs(args), await writer(), { home: c.home, exact: true }));
+        }
+        return text(await relateInstance(args, await readAs(args), await writer()));
+      },
     );
     server.tool(
       "add_dependency",
@@ -211,6 +245,62 @@ when it holds. Refused when you have read what someone who sees both ends can't.
     );
   }
 
+  if (explorer) {
+    server.tool(
+      "explore_note",
+      `Write one short note on an instance of your class (by its record id, record key or name): a few plain sentences of what its
+row says that would help someone recognise it or tell it from another. Say only what the row says; never personal details.`,
+      { instance: z.string().min(1).max(300), text: z.string().min(3).max(2000) },
+      async (args) => text(await exploreNote(args, identity)),
+    );
+  }
+
+  // December: the class analysis agent (analysis.js): reads the tree and its signal, changes the class tree only,
+  // every change with its reason; it makes no instance or note and removes no note
+  const analyst = orchestrator && identity.role.phase === "analysis";
+  if (analyst) {
+    const actor = async () => ({ user: identity.user, agent: identity.agent ?? null, run: await runOf(identity), identity });
+    const reason = z.string().min(10).max(4000);
+    server.tool(
+      "class_signals",
+      "The class tree as it stands now, with its signal: each class's instances (their keys, the notes about them, the relationships they take part in) and the notes linked to the class itself.",
+      {},
+      async () => ({ content: [{ type: "text", text: await signalsText() }] }),
+    );
+    server.tool(
+      "add_subclass",
+      `Add a class under one or more existing classes, with one line saying what its members are, and move the instances named (ids
+like #12:3, record keys or names) into it from the class above it they sit on. It is seen where its parents are. Evidence is optional
+(tables as system:table, row keys, note ids); your reason is recorded with it.`,
+      { name: z.string().min(1).max(80), parents: z.array(z.string().min(1).max(80)).min(1).max(8), members_are: z.string().min(3).max(1000), instances: z.array(z.string().min(1).max(300)).max(100).optional(), evidence: evidenceArg.optional(), reason },
+      async (args) => text(await addSubclass(args, await actor())),
+    );
+    server.tool(
+      "move_class",
+      "Give a class other parents (the list replaces its parents); its subclasses and instances go with it, and it is seen where its new parents are.",
+      { class: z.string().min(1).max(80), parents: z.array(z.string().min(1).max(80)).min(1).max(8), reason },
+      async (args) => text(await moveClass(args, await actor())),
+    );
+    server.tool(
+      "rename_class",
+      "Give a class a new name: the name of the kind of thing its members are.",
+      { class: z.string().min(1).max(80), to: z.string().min(1).max(80), reason },
+      async (args) => text(await renameClass(args, await actor())),
+    );
+    server.tool(
+      "merge_classes",
+      "Fold one class into another existing class: its instances, the links notes have to it and its subclasses go to the other, and it is retired. Needs the most evidence of all.",
+      { class: z.string().min(1).max(80), into: z.string().min(1).max(80), reason },
+      async (args) => text(await mergeClasses(args, await actor())),
+    );
+    server.tool(
+      "move_instance",
+      "Move one instance (id like #12:3, record key or name) from one class to another existing class. Leave out from when it is in one class only.",
+      { instance: z.string().min(1).max(300), from: z.string().min(1).max(80).optional(), to: z.string().min(1).max(80), reason },
+      async (args) => text(await moveInstance(args, await actor())),
+    );
+  }
+
   if (orchestrator) {
     server.tool(
       "start_discovery_worker",
@@ -235,7 +325,7 @@ that exist, and asks you for any class it needs.`,
 /** ---- HTTP ---- */
 const httpError = (res, e) => res.status(Number(e?.status) || 500).json({ error: String(e?.message ?? e).slice(0, 300), ...(e?.field ? { field: e.field } : {}) });
 const reader = (req, res) => {
-  const identity = resolveIdentity(req.headers.authorization);
+  const identity = identityOf(req);
   if (!identity) return void res.status(401).json({ error: "unauthenticated" });
   return identity;
 };
@@ -248,6 +338,11 @@ const admin = (req, res) => {
 };
 
 export function registerClassRoutes(app) {
+  /** what the runner is at now */
+  const hereNow = () => {
+    const { discovering, exploring, analyzing } = liveRunner().state();
+    return { discovering, exploring, analyzing };
+  };
   /** the tree a caller sees */
   app.get("/api/classes", (req, res) => {
     const identity = reader(req, res);
@@ -271,7 +366,7 @@ export function registerClassRoutes(app) {
     const identity = admin(req, res);
     if (!identity) return;
     void correctClass(String(req.params.name ?? ""), req.body ?? {}, identity.user)
-      .then(async (r) => ({ class: await show(r.class, ALL), correction: r.correction, homes_moved: r.moved }))
+      .then(async (r) => ({ class: await show(r.class, ALL), correction: r.correction, homes_moved: r.moved, ...(r.moved.change ? { following: r.moved.change } : {}) }))
       .then((r) => res.json(r), (e) => httpError(res, e));
   });
   /**
@@ -282,6 +377,13 @@ export function registerClassRoutes(app) {
     const identity = admin(req, res);
     if (!identity) return;
     const b = req.body ?? {};
+    // December: the people's outline (may be empty); one discovery agent builds the tree (runner.js), then exploration.
+    // With no agent host the run is only recorded, and its brief answered for the caller to run (the evals)
+    if (typeof b.outline === "string") {
+      if (liveRunner().on()) return void liveRunner().startDiscovery(identity.user, b.outline).then((r) => res.status(r.status).json(r.body), (e) => httpError(res, e));
+      void startTreeRun(identity.user, b.outline).then((r) => res.json(r), (e) => httpError(res, e));
+      return;
+    }
     const connections = (Array.isArray(b.connections) ? b.connections : []).slice(0, 20).filter((c) => typeof c?.name === "string").map((c) => {
       const home = connectionHome(c.name);
       return { name: c.name, digest: typeof c.digest === "string" ? c.digest : null, home_name: home ? homeName(positionMap, home) : null };
@@ -290,6 +392,61 @@ export function registerClassRoutes(app) {
       const run = await startRun(identity.user, b.focus ?? "");
       const examined = (await examinedTables()).size;
       return { run, brief: discoveryBrief({ run, connections, history: loadHistory().length, examined, focus: b.focus ?? "" }) };
+    })().then((r) => res.json(r), (e) => httpError(res, e));
+  });
+  /** December: the latest run (or ?run=) with its status, class count and each class's exploration */
+  app.get("/api/classes/discovery", (req, res) => {
+    if (!admin(req, res)) return;
+    const run = typeof req.query.run === "string" && req.query.run ? req.query.run : null;
+    void runState(run).then((r) => res.json({ ...r, here: hereNow() }), (e) => httpError(res, e));
+  });
+  /** December: who runs a run itself (an eval) reports the discovery agent's status { status: running | done | failed, summary? } */
+  app.post("/api/classes/discovery/:run/status", (req, res) => {
+    if (!admin(req, res)) return;
+    void setRunStatus(String(req.params.run), req.body ?? {}).then((r) => res.json(r), (e) => httpError(res, e));
+  });
+  /** December: explore a run's classes, those not done or the ones named. With no agent host: the jobs with their briefs */
+  app.post("/api/classes/discovery/:run/explore", (req, res) => {
+    if (!admin(req, res)) return;
+    const only = Array.isArray(req.body?.classes) ? req.body.classes.filter((x) => typeof x === "string").slice(0, 200) : null;
+    if (liveRunner().on()) return void liveRunner().startExploration(String(req.params.run), only).then((r) => res.status(r.status).json(r.body), (e) => httpError(res, e));
+    void exploreJobs(String(req.params.run), { only }).then((r) => res.json(r), (e) => httpError(res, e));
+  });
+  /** December: who runs a run itself reports one class's exploration { status, summary? } */
+  app.post("/api/classes/discovery/:run/explore/:cls", (req, res) => {
+    if (!admin(req, res)) return;
+    void setExploreStatus(String(req.params.run), String(req.params.cls), req.body ?? {}).then((r) => res.json(r), (e) => httpError(res, e));
+  });
+  /**
+   * December: start a class analysis run { run, empty, filed, brief? }. With no filed note the run is done at once and
+   * says why (empty: true, no brief); otherwise one analysis agent runs on the brief (runner.js; no agent host: the
+   * brief is answered for the caller to run).
+   */
+  app.post("/api/classes/analysis", (req, res) => {
+    const identity = admin(req, res);
+    if (!identity) return;
+    if (liveRunner().on()) return void liveRunner().startAnalysis(identity.user).then((r) => res.status(r.status).json(r.body), (e) => httpError(res, e));
+    void startAnalysisRun(identity.user).then((r) => res.json(r), (e) => httpError(res, e));
+  });
+  /** December: the latest analysis run (or ?run=), its changes (what, from, to, why) and the earlier runs */
+  app.get("/api/classes/analysis", (req, res) => {
+    if (!admin(req, res)) return;
+    const run = typeof req.query.run === "string" && req.query.run ? req.query.run : null;
+    void (async () => ({ ...(await analysisState(run)), here: hereNow(), ...(liveRunner().on() ? { blocked: await liveRunner().analysisBlocker() } : {}) }))().then((r) => res.json(r), (e) => httpError(res, e));
+  });
+  /** December: who runs a run itself reports the analysis agent's status { status, summary? } */
+  app.post("/api/classes/analysis/:run/status", (req, res) => {
+    if (!admin(req, res)) return;
+    void setAnalysisStatus(String(req.params.run), req.body ?? {}).then((r) => res.json(r), (e) => httpError(res, e));
+  });
+  /** December: the class tree as an indented list, with instance counts (for the admin's panel) */
+  app.get("/api/classes/tree", (req, res) => {
+    if (!admin(req, res)) return;
+    // December: the homes a class may be given (for the admin's control) and the latest home moves with what followed
+    void (async () => {
+      const { classHomeChanges } = await import("./tightening.js");
+      const ids = positionMap ? [EVERYONE, ...Object.keys(positionMap.positions)] : [];
+      return { classes: await treeList(), homes: ids.map((id) => ({ id, name: homeName(positionMap, id) })), home_changes: await classHomeChanges(5) };
     })().then((r) => res.json(r), (e) => httpError(res, e));
   });
 }

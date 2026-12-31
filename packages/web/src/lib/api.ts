@@ -1,4 +1,7 @@
-import type { AgentRecord, AgentRuntimeSummary, ModelLabel, ModelView, ProfileRecord, ProviderView, SetThreadRecordInput, ThreadRecordState } from "@gwarestrin/shared";
+import type { AgentRecord, AgentRuntimeSummary, ModelLabel, ModelView, ProfileRecord, ProviderView, UpsertProfileInput } from "@gwarestrin/shared";
+import type { McpServerDef } from "@gwarestrin/shared";
+
+export type { McpServerDef };
 
 async function json<T>(res: Response): Promise<T> {
   if (!res.ok) {
@@ -10,178 +13,6 @@ async function json<T>(res: Response): Promise<T> {
 
 export interface AgentWithRuntime extends AgentRecord {
   runtime?: AgentRuntimeSummary | undefined;
-}
-
-export interface PositionView {
-  id: string;
-  name: string;
-  parent: string | null;
-  description?: string;
-}
-export interface PositionsView {
-  /** false: the knowledge graph isn't divided into positions */
-  scoped: boolean;
-  root?: string;
-  /** positions the user holds */
-  held: string[];
-  /** positions the user reaches (theirs and below) */
-  positions: PositionView[];
-  /** the home everyone in the organization sees (not a position) */
-  everyone?: { id: string; name: string };
-  /** the whole tree's names (grants may go anywhere in it) */
-  tree?: Array<{ id: string; name: string; parent: string | null }>;
-  /** everyone else a share can go to, with their positions' names */
-  people?: Array<{ name: string; positions: string[] }>;
-  /** the user holds the root: may grant standing access */
-  canGrantStanding?: boolean;
-}
-
-/** the authority map: `classes[name].authority`, `classes[name].attributes[attr]` and `attributes[attr]` name position ids */
-export interface AuthorityMap {
-  classes: Record<string, { authority?: string; attributes?: Record<string, string> }>;
-  attributes: Record<string, string>;
-  default?: string;
-}
-
-export interface OrgPolicy {
-  maxGrantDays: number;
-  defaultShareDays: number;
-  standingGrants: "root" | "nobody";
-  peopleShareDirectly: boolean;
-  gradingEnabled: boolean;
-  gradingConfidence: number;
-  /** what grading may hide an entry from its writer's team for; anything else stays where it's written (the residue: text that maps to no class) */
-  restrictedTopics: string[];
-  /** commitment classes and attributes -> the position holding authority over them (visibility, proposals and placement read it) */
-  authorityMap: AuthorityMap;
-  derivedWindowHours: number;
-  requestDays: number;
-  pruneAfterDays: number;
-}
-
-/** the graph worker: links statements to the things they're about, in the background */
-export interface GraphWorkerView {
-  enabled: boolean;
-  model: string | null;
-  instructions: string;
-  profile: string | null;
-  jobs: Record<string, number>;
-  things: number;
-  today: { calls: number; budget: number };
-  pool?: PoolSettings;
-  /** threads by status, and how many started today */
-  threads?: Record<string, number> & { today?: number };
-  open_questions?: number;
-  open_proposals?: number;
-  master?: MasterStatus | null;
-  /** model routes and the decision API: one that's out pauses the work that needs it */
-  dependencies?: Record<string, DependencyHealth>;
-  /** graph-rag's background loops: one that keeps failing shows here */
-  loops?: Record<string, LoopHealth>;
-  /** entries written while the grader was out, held one level up until it grades them */
-  awaiting_grading?: number;
-}
-export type DependencyHealth = { ok: true; at?: string | null } | { ok: false; since: string; reason: string; retry_at: string };
-export type LoopHealth = { ok: true; at?: string | null } | { ok: false; since: string; failures: number; error: string };
-
-/** the graph worker pool: agent threads, one per queue entry (see graph-rag/src/pool.js) */
-export interface PoolSettings {
-  poolSize: number;
-  sortFirst: boolean;
-  dailyThreads: number;
-  threadMinutes: number;
-  keepDays: number;
-  /** a long-running master thread plans batches and starts the workers */
-  master: boolean;
-  batchSize: number;
-  batchMinutes: number;
-  /** stopped workers waiting on the operator, at most (past it the queue halts) */
-  maxHandlers: number;
-}
-export interface MasterStatus {
-  on: boolean;
-  halted: boolean;
-  handlers: number;
-  maxHandlers: number;
-  intake: number;
-  signals: number;
-}
-export interface WorkerHandler {
-  id: string;
-  for_job: string;
-  title: string;
-  description: string;
-  status: "pending" | "running" | "waiting" | "done";
-  agent_id: string | null;
-  decision: string;
-  created_at: string;
-  updated_at: string;
-}
-export interface WorkerThread {
-  id: string;
-  entry: string | null;
-  why: string;
-  status: "pending" | "running" | "waiting" | "done" | "failed" | "closed";
-  agent_id: string | null;
-  summary: string;
-  /** what it changed without asking */
-  changes: Array<{ kind: string; detail?: string; entries?: string[]; reason?: string; at: string }>;
-  error: string | null;
-  attempts: number;
-  created_at: string;
-  updated_at: string;
-}
-export interface WorkerQuestion {
-  id: string;
-  job_id: string;
-  entry_name: string | null;
-  question: string;
-  options: string[];
-  why: string;
-  status: string;
-  agent_id: string | null;
-  created_at: string;
-}
-export interface WorkerProposal {
-  id: string;
-  kind: string;
-  change: string;
-  reason: string;
-  proposed_by: string;
-  created_at: string;
-  entry: string | null;
-  agent_id: string | null;
-}
-
-/** what pruning will remove, and where it goes (the root only) */
-export interface PrunePreview {
-  enabled: boolean;
-  /** expired entries still in the graph */
-  waiting: number;
-  /** of those, past the window: removed at the next sweep */
-  due?: number;
-  days: Array<{ day: string; count: number }>;
-  sink: { name: string; keeps?: boolean; unknown?: boolean };
-}
-export interface PrunedEntry {
-  name: string;
-  home: string | null;
-  kind: string | null;
-  valid_until: string | null;
-  pruned_at: string;
-  sink: string;
-  kept: boolean;
-}
-
-export interface PolicyView {
-  policy: OrgPolicy;
-  defaults: OrgPolicy;
-  updated_by: string | null;
-  updated_at: string | null;
-  canEdit: boolean;
-  history: Array<{ changed_at: string; changed_by: string; prev_json: string; next_json: string }>;
-  infra: { scoped: boolean; positions: number; graderModel: string | null; embedModel: string };
-  pruning?: PrunePreview;
 }
 
 export interface WorkspaceSettings {
@@ -197,7 +28,6 @@ export interface WorkspaceView {
   runtime: string;
   container: string;
   managedBy: string;
-  positions: string[];
   settings: WorkspaceSettings;
 }
 
@@ -226,55 +56,6 @@ export interface ModelCatalog {
   missing: Array<{ key: string; label: ModelLabel }>;
 }
 export type LabelInput = Pick<ModelLabel, "tier" | "hosting" | "notes">;
-
-export interface GrantView {
-  id: string;
-  kind: "entity" | "subtree";
-  /** entity name, or the position whose branch is shared */
-  target: string;
-  target_home: string;
-  /** a position's name, or a person's */
-  to: string;
-  to_kind?: "position" | "person";
-  reason: string;
-  granted_by: string;
-  expires_at: string | null;
-  direction: "outgoing" | "incoming";
-}
-
-export interface NewGrant {
-  entities?: Array<{ name: string; home?: string }>;
-  subtree?: string;
-  /** a position (id or name), or `person` for one person */
-  to?: string;
-  person?: string;
-  reason: string;
-  until?: string;
-}
-
-/** a request for access routed to this person: someone asked; these entries of theirs match */
-export interface IncomingRequest {
-  id: string;
-  question: string;
-  /** how many times it was asked (repeats join the open request) */
-  asked: number;
-  asker: string;
-  /** linked questions from several people come as one item: every asker, every question */
-  askers: string[];
-  questions: string[];
-  ids: string[];
-  status: "open" | "shared" | "dismissed" | "expired";
-  /** score: how close the entry is to the question (the closest is pre-picked) */
-  entries: Array<{ key: string; name: string; home: string; shared: boolean; score?: number }>;
-  /** nothing of theirs matches: the question was posted for their position, to add the answer */
-  posted: boolean;
-  expires_at: string | null;
-}
-
-/** per target: granted at once, or proposed (queued for a person to approve) */
-export interface GrantResult {
-  results: Array<{ target: string; to: string; granted?: boolean; proposed?: boolean; expires_at?: string | null }>;
-}
 
 export const api = {
   async me(): Promise<{ username: string; authed: boolean }> {
@@ -329,18 +110,6 @@ export const api = {
       throw new Error(body.error ?? `delete failed: ${res.status}`);
     }
   },
-  /** the current conversation's on/off-record state */
-  async threadRecord(id: string): Promise<ThreadRecordState> {
-    const r = await json<{ record: ThreadRecordState }>(await fetch(`/api/agents/${id}/record`));
-    return r.record;
-  },
-  /** the person switches the current conversation on or off record */
-  async setThreadRecord(id: string, input: SetThreadRecordInput): Promise<ThreadRecordState> {
-    const r = await json<{ record: ThreadRecordState }>(
-      await fetch(`/api/agents/${id}/record`, { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(input) }),
-    );
-    return r.record;
-  },
   async startAgent(id: string): Promise<AgentRuntimeSummary> {
     const r = await json<{ runtime: AgentRuntimeSummary }>(await fetch(`/api/agents/${id}/start`, { method: "POST" }));
     return r.runtime;
@@ -353,23 +122,6 @@ export const api = {
   },
   async modelsFor(provider: ProviderView): Promise<ModelView[]> {
     return provider.models;
-  },
-  // ---------- knowledge-graph positions ----------
-  /** positions this workspace's user reaches (theirs and below) */
-  async positions(): Promise<PositionsView> {
-    return json(await fetch("/api/positions"));
-  },
-  async policy(): Promise<PolicyView> {
-    return json(await fetch("/api/policy"));
-  },
-  async pruned(): Promise<{ pruned: PrunedEntry[] }> {
-    return json(await fetch("/api/pruned"));
-  },
-  async pruneNow(): Promise<{ pruned: number; preview: PrunePreview }> {
-    return json(await fetch("/api/pruned/run", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" }));
-  },
-  async savePolicy(changes: Partial<OrgPolicy>): Promise<{ policy: OrgPolicy }> {
-    return json(await fetch("/api/policy", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(changes) }));
   },
   async saveConnections(notes: Record<string, string>): Promise<{ connections: Record<string, string> }> {
     return json(await fetch("/api/instances/connections", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(notes) }));
@@ -395,78 +147,12 @@ export const api = {
       }),
     );
   },
-  async grants(): Promise<{ grants: GrantView[]; canGrantStanding: boolean }> {
-    return json(await fetch("/api/grants"));
-  },
-  async incomingRequests(): Promise<{ requests: IncomingRequest[] }> {
-    return json(await fetch("/api/requests"));
-  },
-  async answerRequest(id: string, entries: string[], until?: string): Promise<{ request: IncomingRequest; results: Array<{ name: string; granted?: boolean; proposed?: boolean; error?: string }> }> {
-    return json(
-      await fetch(`/api/requests/${encodeURIComponent(id)}/answer`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ entries, ...(until ? { until } : {}) }),
-      }),
-    );
-  },
-  async dismissRequest(id: string): Promise<void> {
-    await json(await fetch(`/api/requests/${encodeURIComponent(id)}/dismiss`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" }));
-  },
-  async createGrant(input: NewGrant): Promise<GrantResult> {
-    return json(
-      await fetch("/api/grants", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(input) }),
-    );
-  },
-  async revokeGrant(id: string): Promise<void> {
-    await json(await fetch(`/api/grants/${encodeURIComponent(id)}/revoke`, { method: "POST" }));
-  },
-  /** entities the user owns (by home), for picking what to share */
-  async ownedEntities(q: string): Promise<Array<{ name: string; home?: { id: string; name: string } }>> {
-    const r = await json<{ entities: Array<{ name: string; home?: { id: string; name: string } }> }>(
-      await fetch(`/api/knowledge/entities?q=${encodeURIComponent(q)}`),
-    );
-    return r.entities;
-  },
   // ---------- agent profiles ----------
   async listProfiles(): Promise<ProfileRecord[]> {
     const r = await json<{ profiles: ProfileRecord[] }>(await fetch("/api/profiles"));
     return r.profiles;
   },
-  /** the graph worker's settings and backlog (the organization's root only; null elsewhere) */
-  async graphWorker(): Promise<GraphWorkerView | null> {
-    const r = await fetch("/api/graph-worker");
-    return r.ok ? json(r) : null;
-  },
-  async savePool(changes: Partial<PoolSettings>): Promise<GraphWorkerView> {
-    return json(await fetch("/api/graph-worker/pool", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(changes) }));
-  },
-  /** start a survey of a tool connection: a task thread maps it, seeds its records and relates them */
-  async startSurvey(connection: string, focus: string, audience: "everyone" | "admin" = "everyone"): Promise<{ task: string; job: string }> {
-    return json(await fetch("/api/graph-worker/survey", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ connection, focus, audience }) }));
-  },
-  async workerHandlers(): Promise<WorkerHandler[]> {
-    return (await json<{ handlers: WorkerHandler[] }>(await fetch("/api/graph-worker/handlers"))).handlers;
-  },
-  async workerThreads(): Promise<WorkerThread[]> {
-    return (await json<{ threads: WorkerThread[] }>(await fetch("/api/graph-worker/threads"))).threads;
-  },
-  async workerQuestions(): Promise<WorkerQuestion[]> {
-    return (await json<{ questions: WorkerQuestion[] }>(await fetch("/api/graph-worker/questions"))).questions;
-  },
-  async answerWorkerQuestions(ids: string[], answer: string, dismiss = false): Promise<{ answered: number }> {
-    return json(await fetch("/api/graph-worker/questions/answer", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ids, answer, dismiss }) }));
-  },
-  async workerProposals(): Promise<WorkerProposal[]> {
-    return (await json<{ proposals: WorkerProposal[] }>(await fetch("/api/graph-worker/proposals"))).proposals;
-  },
-  async decideWorkerProposal(id: string, approve: boolean, reason = ""): Promise<unknown> {
-    return json(await fetch(`/api/graph-worker/proposals/${encodeURIComponent(id)}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ approve, reason }) }));
-  },
-  async graphWorkerModels(): Promise<string[]> {
-    return (await json<{ models: string[] }>(await fetch("/api/graph-worker/models"))).models;
-  },
-  async saveProfile(id: string, input: Partial<Omit<ProfileRecord, "graphWorker">> & { name: string; mcpServers: string[] | "all"; graphWorker?: import("@gwarestrin/shared").GraphWorkerSettings | null }): Promise<ProfileRecord> {
+  async saveProfile(id: string, input: UpsertProfileInput): Promise<ProfileRecord> {
     const r = await json<{ profile: ProfileRecord }>(
       await fetch(`/api/profiles/${encodeURIComponent(id)}`, {
         method: "PUT",
@@ -523,23 +209,14 @@ export const filesApi = {
   },
 };
 
-export interface McpServerDef {
-  command?: string;
-  args?: string[];
-  env?: Record<string, string>;
-  cwd?: string;
-  url?: string;
-  headers?: Record<string, string>;
-  auth?: "oauth" | "bearer" | false;
-  bearerTokenEnv?: string;
-  description?: string;
-  disabled?: boolean;
-}
-
 export const mcpApi = {
   async list(): Promise<Record<string, McpServerDef>> {
-    const r = await json<{ servers: Record<string, McpServerDef> }>(await fetch("/api/mcp"));
-    return r.servers;
+    return (await mcpApi.view()).servers;
+  },
+  /** the connections, and the address of each one's own page for people (where it declares one) */
+  async view(): Promise<{ servers: Record<string, McpServerDef>; pages: Record<string, string> }> {
+    const r = await json<{ servers: Record<string, McpServerDef>; pages?: Record<string, string> }>(await fetch("/api/mcp"));
+    return { servers: r.servers, pages: r.pages ?? {} };
   },
   /** liveness probe per registry server (server-side, so container-network urls work) */
   async status(): Promise<Record<string, { reachable: boolean | null; httpStatus?: number; ms?: number }>> {

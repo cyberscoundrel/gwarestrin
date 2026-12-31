@@ -10,7 +10,7 @@
 // Rulings: four primitives are the only roots (R1); a class may have several parents and where parents
 // conflict the strictest rule wins (R9, class-map.js); a class is scoped by home like any other node
 // (earlier ruling); what a class holds (R11); whether a class's rows become nodes is its own setting (R3).
-import { ancestors, commonAncestor, effectiveHome, EVERYONE } from "../positions.js";
+import { ancestors, commonAncestor, effectiveHome, EVERYONE, ROOT_NAME } from "../positions.js";
 import { clip, isoDate, nonEmpty, ShapeError, snakeCase } from "./text.js";
 import { parseKey, parseTable, TABLE_RE } from "./schema.js";
 
@@ -307,6 +307,59 @@ export function homeFromEvidence(evidence, { positions, connectionHome = () => n
  */
 export const classHome = (ownHome, parentHomes, positions) => strictestHome(positions, [ownHome, ...parentHomes]);
 
+/* ---------------------------------------------------------------------------------------------------
+ * December, who sees what by class (docs/build/december-class-homes.md). The coordinator's call, not a ruling
+ * (the user: "Yea you just make the call for now but in the future this should be decided by hand with an agent"):
+ * where the people's outline says who sees a branch, the discovery agent gives that class a home in words; a class
+ * with nothing said keeps the rule above (its evidence, made no wider than any parent). Nothing is set on a table.
+ * ------------------------------------------------------------------------------------------------- */
+
+/** the homes a class may be given, in words: Everyone, then each position (its parent named), the root marked */
+export function homeChoices(positions) {
+  const depth = (id) => ancestors(positions, id).length;
+  const ids = Object.keys(positions.positions).sort((a, b) => depth(a) - depth(b) || positions.positions[a].name.localeCompare(positions.positions[b].name));
+  return [
+    "Everyone (everyone in the organization)",
+    ...ids.map((id) => {
+      const p = positions.positions[id];
+      if (id === positions.root) return `${p.name} (${ROOT_NAME.toLowerCase()}: only its admins)`;
+      return `${p.name} (under ${positions.positions[p.parent]?.name ?? "the top"}; it and every position above it)`;
+    }),
+  ].join("; ");
+}
+
+/**
+ * A home named in words, as the discovery agent or a person gives it: Everyone, a position's name or id, or the
+ * root's shown name. Returns the home's id; a ShapeError naming the choices when it names none (or several).
+ */
+export function homeNamed(positions, value, field = "home") {
+  const v = String(value ?? "").trim();
+  if (!v) throw new ShapeError(field, "needs a home");
+  if (v.toLowerCase() === EVERYONE) return EVERYONE;
+  if (positions.positions[v]) return v;
+  const lower = v.toLowerCase();
+  if (lower === ROOT_NAME.toLowerCase()) return positions.root;
+  const hits = Object.entries(positions.positions).filter(([, p]) => p.name.toLowerCase() === lower).map(([id]) => id);
+  if (hits.length === 1) return hits[0];
+  throw new ShapeError(field, `${hits.length ? "several positions are called" : "no position called"} ${v}: give one of ${homeChoices(positions)}`);
+}
+
+/**
+ * A home asked for a class may sit higher (more restricted) than its parents' homes, never lower: the class would be
+ * seen where a parent is not (R9, strictest wins). Builder's default on "lower": refuse, naming the parent, rather
+ * than clamp it silently. `parents`: [{ name, home }]. Returns the asked home; throws a ShapeError when refused.
+ */
+export function assertHomeUnderParents(positions, asked, parents, field = "home") {
+  const homeWord = (h) => (h === EVERYONE ? "Everyone" : h === positions.root ? ROOT_NAME : positions.positions[h]?.name ?? h);
+  for (const p of parents) {
+    const at = effectiveHome(positions, p.home);
+    if (strictestHome(positions, [asked, at]) !== effectiveHome(positions, asked)) {
+      throw new ShapeError(field, `${homeWord(asked)} would show this class to people who can't see its parent ${p.name} (${homeWord(at)}): give ${homeWord(at)} or a position above it`);
+    }
+  }
+  return asked;
+}
+
 /**
  * Every class's stored home, parents first: `own(c)` gives a class's own home. Returns Map key -> home.
  * The seeded classes keep theirs.
@@ -580,7 +633,7 @@ export function peopleInstances(map, people) {
 /**
  * The AI agents as instances under agent (R1).
  * NEEDS A RULING (which AI agents): smallest choice, the plan's: one instance for the orchestrator and one per
- * agent profile graph-rag knows of, the Graph worker profile its workers, handlers and liaison run from; not
+ * agent profile graph-rag knows of, the profile its workers, handlers and liaison run from; not
  * one per thread, since threads don't last.
  */
 export const AI_AGENTS = [

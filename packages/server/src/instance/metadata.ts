@@ -78,10 +78,12 @@ export function onInstanceMetadataChange(fn: (md: InstanceMetadata) => void): vo
 /**
  * Metadata the instance itself uses and nothing may substitute into agent
  * config: values.openshell holds this instance's gateway credential (an agent
- * could change its own sandbox policy), values.graph.delegationKey signs agent
- * graph tokens (an agent could place itself anywhere its user reaches).
+ * could change its own sandbox policy), values.credentials what MCP servers
+ * take by name (an agent holding a signing key could pass as any other agent:
+ * mcp/credentials.ts), values.agentHost is what other services run agents
+ * here with.
  */
-const PRIVATE_PATHS = [/^values\.openshell(\.|$)/, /^values\.graph\.delegationKey$/, /^values\.ops(\.|$)/];
+const PRIVATE_PATHS = [/^values\.openshell(\.|$)/, /^values\.credentials(\.|$)/, /^values\.ops(\.|$)/, /^values\.agentHost(\.|$)/];
 
 /**
  * Substitute ${a.b.c} paths (resolved against the instance metadata) inside

@@ -138,34 +138,11 @@ export const preview = (text, n = PREVIEW) => {
   return t.length > n ? `${t.slice(0, n - 1)}…` : t;
 };
 
-// ---- condensed documents (R2: the condensed document and its sections are the record) ----
-//
-// A condensed document arrives in the contract's shape (model/record.js
-// normalizeDocument) and is stored like a manual, except that its sections
-// are given, not chunked: renderRecord lays them out as one text with a span
-// per section, and sectionChunks turns the spans back into the chunk shape
-// everything else reads (readDocument, embeddings).
+// ---- a stored note's sections, and ids ----
 import { createHash } from "node:crypto";
-import { normalizeDocument, RecordError, validateDocument } from "./model/record.js";
+import { normalizeDocument, RecordError } from "./model/record.js";
 
-/** what a condensed document's text looks like in the store: a heading line per section, a blank line between */
-export function renderRecord(doc) {
-  let text = "";
-  const spans = [];
-  for (const s of doc.sections) {
-    if (text) text += "\n\n";
-    // the heading line is in the document's text for a reader, but outside the
-    // section's span: a stored section's text is the section text alone, its
-    // heading in the heading property (a manual's chunks are shaped the same)
-    if (s.heading) text += `## ${s.heading}\n\n`;
-    const start = text.length;
-    text += s.text;
-    spans.push({ index: s.index, heading: s.heading ?? "", start, end: text.length });
-  }
-  return { text: `${text}\n`, spans };
-}
-
-/** the chunks of a stored condensed document: one per section, from the spans the ingest stored */
+/** the chunks of a stored note: one per section, from the spans the ingest stored */
 export function sectionChunks(text, spans) {
   const src = String(text ?? "");
   return spans.map((sp, i) => {
@@ -181,19 +158,6 @@ export function sectionChunks(text, spans) {
       embedText: `${sp.heading ? `${sp.heading}\n` : ""}${prev ? `…${prev}\n` : ""}${body}`.slice(0, 6000),
     };
   });
-}
-
-/** a condensed document, as the ingest tool receives it: `text` is the document as JSON, or it isn't one (a manual) */
-export function parseRecordText(text) {
-  const s = String(text ?? "").trim();
-  if (!s.startsWith("{")) return null;
-  let parsed;
-  try {
-    parsed = JSON.parse(s);
-  } catch {
-    return null;
-  }
-  return parsed && typeof parsed === "object" && !Array.isArray(parsed) && Array.isArray(parsed.sections) ? parsed : null;
 }
 
 /** the same JSON however its keys were ordered: what "the same document" means, whichever turn sent it */
@@ -217,46 +181,6 @@ export function recordId(raw, { person, home, title }) {
     text: String(s?.text ?? "").replace(/\s+/g, " ").trim(),
   }));
   return stableUuid("record", person ?? "", home ?? "", title ?? "", canonical(sections));
-}
-
-/** what the server says about who recorded this, over whatever the document says */
-function stamped(raw, stamp) {
-  return {
-    ...raw,
-    recorded_by: stamp.recorded_by,
-    position: stamp.position,
-    recorded_at: stamp.recorded_at,
-  };
-}
-
-/**
- * A condensed document made ready for the ingest: what the tool call gave
- * (title, description) fills what the document left out, the recording
- * person and position come from the identity when the condenser gave none
- * (an agent's record counts as the person it acts for), and the whole is
- * validated with the contract's normalizeDocument. With `stamp`
- * ({ recorded_by, recorded_at, position }, from the server's identity) those
- * three are the server's, whatever the document says.
- * Throws an Error listing every problem by field, so a condenser can fix
- * them all at once.
- */
-export function prepareRecord(raw, { title, description, recorded_by, position, now = Date.now(), stamp } = {}) {
-  const src = stamp ? stamped(raw, stamp) : raw;
-  const doc = {
-    ...src,
-    title: typeof src.title === "string" && src.title.trim() ? src.title : title,
-    description: typeof src.description === "string" && src.description.trim() ? src.description : description,
-    recorded_by: typeof src.recorded_by === "string" && src.recorded_by.trim() ? src.recorded_by : recorded_by,
-    position: typeof src.position === "string" && src.position.trim() ? src.position : position,
-  };
-  const { document, errors } = validateDocument(doc, { now });
-  if (!document) {
-    const list = errors.map((e) => `${e.field}: ${e.message}`);
-    const err = new Error(`the condensed document isn't in the contract's shape (${list.length} problem${list.length === 1 ? "" : "s"}): ${list.join("; ")}`);
-    err.errors = errors;
-    throw err;
-  }
-  return document;
 }
 
 export { normalizeDocument, RecordError };

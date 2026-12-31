@@ -31,61 +31,17 @@ export interface AgentRecord {
   mcpServers: string[];
   gondolin: GondolinConfig;
   sessionFile?: string | null | undefined;
-  /**
-   * each conversation (pi session) of this agent that was ever put on record,
-   * by thread id (the session file's name): see ThreadRecordState
-   */
-  threads?: Record<string, ThreadRecordState> | undefined;
   /** outcome of the profile context engine at creation time */
   contextStatus?: "skipped" | "ok" | "failed" | undefined;
-  /**
-   * a graph worker agent (made by the worker pool, under the Graph worker
-   * profile): one queue entry's thread, or the liaison relaying threads'
-   * questions and proposals to the admin
-   */
-  graphRole?: GraphRole | undefined;
+  /** set when another service made this agent through the agent-host API; unset for a person's */
+  hosted?: HostedAgent | undefined;
 }
 
-/**
- * A thread (one conversation of a person's chat agent) is on record or off,
- * chosen by the person (docs/ORGANIZATION-MODEL.md, "On record is a
- * deliberate act"). Off is the default; switching off again stops further
- * recording and unrecords nothing. While on record, the agent condenses
- * sections of the conversation into documents with claims.
- */
-export interface ThreadRecordState {
-  /** the conversation: its session file's name, or null before the agent has one */
-  thread: string | null;
-  on: boolean;
-  /** when it was last switched on (ISO); null if never */
-  since: string | null;
-  /** when it was switched off after being on (ISO); null while on, or never on */
-  until: string | null;
-  /** the person who switched it on, the position the record is made under, and why */
-  by: string | null;
-  position: string | null;
-  reason: string | null;
-  /** documents condensed from this thread so far (seen from the agent's tool calls) */
-  documents: number;
-  /** when the last of them was recorded (ISO) */
-  condensed_at: string | null;
-  /** switched on at least once */
-  ever: boolean;
+/** an agent another service made and drives (http/agent-host.ts) */
+export interface HostedAgent {
+  /** the service's own labels for it: short text, never a credential */
+  labels: Record<string, string>;
 }
-
-export interface SetThreadRecordInput {
-  on: boolean;
-  /** why it goes on record, in the person's words (kept while on) */
-  reason?: string | undefined;
-}
-
-export type GraphRole =
-  | { kind: "worker"; job: string; entry: string; title: string }
-  | { kind: "liaison" }
-  /** the long-running master: plans batches, starts workers, settles or hands on their stops */
-  | { kind: "master" }
-  /** settles one stopped worker with the operator (job: its handler job; worker: the stopped worker's job) */
-  | { kind: "handler"; job: string; worker: string; title: string };
 
 export interface AgentRuntimeSummary {
   id: string;
@@ -107,7 +63,7 @@ export interface CreateAgentInput {
   mcpServers?: string[];
   gondolin?: Partial<GondolinConfig>;
   /**
-   * chat-first creation: run pre-session graph analysis on this prompt,
+   * chat-first creation: run the profile's briefing on this prompt,
    * inject the result as standing context, start the agent, and let the UI
    * send it as the agent's first message
    */
@@ -133,8 +89,8 @@ export interface ProfileDefaults {
 }
 
 export interface ProfileContextEngine {
-  /** "graph-rag": LLM tool-loop over the knowledge-graph MCP; "lexical": deterministic graph summary */
-  type: "graph-rag" | "lexical";
+  /** "tools": an LLM looks things up with the agent's own tool connections (tools that only read) */
+  type: "tools";
   /** profile-authored analysis prompt; runs even without a user firstPrompt */
   prompt?: string | undefined;
   /** fold the user's firstPrompt into the analysis input (default: true when present) */
@@ -156,21 +112,9 @@ export interface ProfileRecord {
   contextEngine?: ProfileContextEngine | undefined;
   /** mount the instance-shared /tools directory into agent VMs (default true) */
   sharedTools?: boolean | undefined;
-  /**
-   * knowledge-graph positions agents under this profile work at (position
-   * ids). Empty/omitted = where the instance's user stands. Positions outside
-   * the user's reach are ignored by the graph (see docs/DATA-SCOPING.md).
-   */
-  positions?: string[] | undefined;
+
   /** what agents under this profile are for and how to work: added to their standing instructions */
   instructions?: string | undefined;
-  /**
-   * this profile configures the graph worker (the background job that links
-   * statements to the things they're about): its model (a model name graph-rag
-   * reaches through litellm) and, from `instructions`, its guidance. One
-   * profile at most, on the organization's admin instance.
-   */
-  graphWorker?: GraphWorkerSettings | undefined;
 }
 
 export interface UpsertProfileInput {
@@ -180,28 +124,5 @@ export interface UpsertProfileInput {
   mcpServers: string[] | "all";
   contextEngine?: ProfileContextEngine | undefined;
   sharedTools?: boolean | undefined;
-  positions?: string[] | undefined;
   instructions?: string | undefined;
-  /** null clears it */
-  graphWorker?: GraphWorkerSettings | null | undefined;
-}
-
-export type WorkerLevel = "1" | "2" | "3";
-
-/**
- * The Graph worker profile's graph-work settings: the one-call linking model
- * (a model graph-rag reaches through litellm), and a labeled model per level
- * of work (1 a quick check, 2 an investigation, 3 a broad or structural
- * matter). A level without one uses the profile's own model.
- */
-export interface GraphWorkerSettings {
-  model: string;
-  levelModels?: Partial<Record<WorkerLevel, { provider: string; modelId: string }>> | undefined;
-  /**
-   * At most this many threads of a level at once. Levels on the same model
-   * share the lowest of their limits: a model on the organization's own
-   * hardware serves a few requests at a time, and more queue until they time
-   * out. No limit = only the pool's size.
-   */
-  levelLimits?: Partial<Record<WorkerLevel, number>> | undefined;
 }

@@ -1,3 +1,5 @@
+import { hostname } from "node:os";
+import type { McpServerDef } from "@gwarestrin/shared";
 import { scoped } from "../util/log.js";
 import type { McpRegistryStore } from "../mcp/registry-store.js";
 
@@ -23,6 +25,10 @@ interface ContainerSummary {
  * marks non-MCP sidecars for documentation. Entries whose container
  * disappears are kept (they degrade naturally via status probes); entries
  * whose url does not point at the container name are never touched.
+ *
+ * The docker API shows every container on the host. Where this instance's own
+ * deployment and another one both run a service of a name, its own counts:
+ * the other's labels say how the other's is reached.
  */
 export function startSidecarDiscovery(proxyUrl: string | undefined, registry: McpRegistryStore): void {
   if (!proxyUrl) {
@@ -46,8 +52,20 @@ export function startSidecarDiscovery(proxyUrl: string | undefined, registry: Mc
   t.unref?.();
 }
 
-export async function syncSidecars(containers: ContainerSummary[], registry: McpRegistryStore): Promise<void> {
-  for (const c of containers) {
+const projectOf = (c: ContainerSummary): string | undefined => c.Labels?.["com.docker.compose.project"] ?? c.Labels?.["gwarestrin.project"];
+
+/** without the services another deployment runs under a name this one's own service has (`self`: our container id) */
+export function ownSidecars(containers: ContainerSummary[], self: string): ContainerSummary[] {
+  const me = self.length >= 12 ? containers.find((c) => c.Id?.startsWith(self)) : undefined;
+  const project = me && projectOf(me);
+  if (!project) return containers;
+  const service = (c: ContainerSummary) => c.Labels?.["com.docker.compose.service"];
+  const own = new Set(containers.filter((c) => projectOf(c) === project).map(service));
+  return containers.filter((c) => projectOf(c) === project || !own.has(service(c)));
+}
+
+export async function syncSidecars(all: ContainerSummary[], registry: McpRegistryStore, self: string = hostname()): Promise<void> {
+  for (const c of ownSidecars(all, self)) {
     const labels = c.Labels ?? {};
     const mcp = labels[MCP_ENABLE_LABEL] === "true";
     const net = labels[NET_LABEL] === "true";
@@ -77,7 +95,8 @@ export async function syncSidecars(containers: ContainerSummary[], registry: Mcp
       log.debug(`skipping ${key}: entry resolves elsewhere (${existing.url})`);
       continue;
     }
-    await registry.put(key, def);
+    const { key: _key, ...entry } = def;
+    await registry.put(key, entry);
     log.info(`registered ${key} -> ${def.url} (managed)`);
   }
 }
@@ -86,17 +105,24 @@ export async function syncSidecars(containers: ContainerSummary[], registry: Mcp
 export function sidecarDefFromLabels(
   containerName: string,
   labels: Record<string, string>,
-): { key: string; url: string; description?: string; auth?: "bearer"; bearerTokenEnv?: string } | null {
+): (McpServerDef & { key: string; url: string }) | null {
   const port = labels["gwarestrin.mcp.port"] ?? "8000";
   const path = labels["gwarestrin.mcp.path"] ?? "/mcp";
   const key = labels["gwarestrin.mcp.name"] ?? containerName;
   if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(key)) return null;
-  const def: { key: string; url: string; description?: string; auth?: "bearer"; bearerTokenEnv?: string } = {
+  const def: McpServerDef & { key: string; url: string } = {
     key,
     url: `http://${containerName}:${port}${path.startsWith("/") ? path : "/" + path}`,
     description: `${labels["gwarestrin.mcp.description"] ?? "auto-discovered sidecar"} (managed)`,
   };
-  if (labels["gwarestrin.mcp.auth"] === "bearer") {
+  // the page people open for it, and which of the workspace's credentials it takes
+  const page = labels["gwarestrin.mcp.page"];
+  if (page && page.length <= 500 && /^(https?:\/\/|\/(?!\/))/.test(page)) def.page = page;
+  const credential = labels["gwarestrin.mcp.credential"];
+  if (credential) {
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(credential)) return null;
+    def.credential = credential;
+  } else if (labels["gwarestrin.mcp.auth"] === "bearer") {
     const envName = labels["gwarestrin.mcp.bearer-env"];
     if (!envName) return null;
     def.auth = "bearer";

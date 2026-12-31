@@ -133,7 +133,7 @@
   // the first unfinished one active (the API reports no finer progress)
   const steps = $derived([
     { label: "Preparing sandbox", hint: "Booting an isolated machine for this agent" },
-    ...(hasEngine ? [{ label: "Building briefing", hint: "Reading the knowledge graph" }] : []),
+    ...(hasEngine ? [{ label: "Building briefing", hint: "Reading what its tool connections hold" }] : []),
     { label: "Sending first task", hint: "" },
   ]);
 </script>

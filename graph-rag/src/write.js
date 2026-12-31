@@ -4,8 +4,7 @@
  */
 import { randomUUID } from "node:crypto";
 import { canSee, effectiveHome, heldPositions, homeName, moveKind } from "./positions.js";
-import { chooseValidity, parseValidUntil } from "./extent.js";
-import { firstJob } from "./pool.js";
+import { chooseValidity, ENTRIES, parseValidUntil } from "./extent.js";
 import { changedCount, changedNothing, countingCommand } from "./rawcount.js";
 import { log } from "./context.js";
 import { adbCommand, adbQuery, ensureFullText, ensureIndex, ENTITY_LABEL, esc, knownIndexes, PENDING_ID_RE, PROP_RE, RID_RE, sanitizeFacet } from "./db.js";
@@ -15,12 +14,12 @@ import { identityText, publicProps } from "./search.js";
 import { askAboutPlacement, derivedFloor, heldNote, placeEntities, workerWriteFloor } from "./floor.js";
 import { policy } from "./org-policy.js";
 import { dropWaitingShares, refreshGrants, resolveWaitingShares, storeGrant } from "./sharing.js";
-import { ASSERTIONS, meetAssertion } from "./requests.js";
+
 import { docStore, startIngest } from "./ingest.js";
 import { aboutOnce, ENTRY_KINDS, instanceSeenFrom, normalize } from "./instances.js";
 import { bodyOf } from "./check.js";
 import { settleDocument } from "./document-home.js";
-import { assertNotWaiting, enqueue, logChange, PROPOSED_NOTE, resumeThread, worker } from "./worker-pool.js";
+import { assertNotWaiting, logChange, PROPOSED_NOTE, resumeThread } from "./worker-pool.js";
 
 /**
  * The write-or-propose decision for graph writes, made the one way at every site. The single
@@ -73,14 +72,15 @@ export function decideWrite(identity, { kind, lives } = {}, ctx = {}) {
 }
 
 /** `home` is already resolved by the caller (resolveWriteHome); undefined = unscoped */
-export async function upsertEntities({ entities, home, floor, regrade_floor, written_at, from_worker, written_by, decided }) {
+export async function upsertEntities({ entities, home, floor, regrade_floor, written_at, from_worker, written_by, decided, check_everyone = false }) {
   if (!Array.isArray(entities) || entities.length === 0) throw new Error("entities[] required");
   if (entities.length > 64) throw new Error("max 64 entities per call");
   // dates in the content ("next Friday") mean the day it was written, not approved
   const writtenAt = Number.isFinite(Date.parse(written_at)) ? Date.parse(written_at) : Date.now();
   // scoped: `home` is the origin; grading decides where each entity is seen from
   // `decided`: placed already by the caller (a document's entry, ingest.js), not graded twice
-  const graded = decided ?? (home === undefined || !positionMap ? null : await placeEntities(entities, home, floor ?? home, writtenAt));
+  // `check_everyone` (December, an explored note): a write at Everyone is checked too (floor.js placeEntities)
+  const graded = decided ?? (home === undefined || !positionMap ? null : await placeEntities(entities, home, floor ?? home, writtenAt, { everyone: check_everyone }));
   // a worker's update (direct, or a proposal someone approved) never hides an entry from the people
   // who see it: its text is mostly the worker's own reading. Hiding it is a set_home, said on purpose
   const placements = graded?.map((p) => (from_worker && p?.restricted ? { ...p, home: p.restricted.from, note: heldNote(p.restricted.from, p.restricted.reason), restricted: undefined } : p));
@@ -169,23 +169,6 @@ export async function upsertEntities({ entities, home, floor, regrade_floor, wri
           `SET embed_${facet} = [${vecs[i].join(",")}], text_${facet} = '${esc(text)}'`,
       );
       embedded++;
-    }
-    // what was just written meets the open questions near it (after the write; never fails it)
-    if (home !== undefined) {
-      for (let i = 0; i < jobs.length; i++) {
-        if (jobs[i].facet !== "identity") continue;
-        const vec = vecs[i];
-        void adbQuery(`SELECT @rid AS rid FROM ${ENTITY_LABEL} WHERE name = :name AND _origin = :origin LIMIT 1`, { name: jobs[i].name, origin: home })
-          .then(async (rows) => {
-            if (!rows[0]) return;
-            // a worker's thread or the master's next batch (pool.js firstJob); what a worker wrote starts nothing
-            const rid = String(rows[0].rid);
-            const kind = from_worker ? null : firstJob(worker.pool);
-            if (kind) await enqueue(kind, { rid }, { key: `${kind}:${rid}` }).catch(() => {});
-            await meetAssertion(String(rows[0].rid), vec);
-          })
-          .catch((e) => log.warn(`meeting questions for ${jobs[i].name}: ${String(e).slice(0, 120)}`));
-      }
     }
   }
 
@@ -307,7 +290,7 @@ export async function setHome({ entities, to, reason, propose }, identity, scope
   for (const ref of entities) {
     const from = ref.home === undefined ? undefined : positionId(ref.home);
     const rows = await adbQuery(
-      `SELECT @rid AS rid, name, _home, _placed_by, _placed_at FROM ${ENTITY_LABEL} WHERE name = :name${homeFilter(scope, { own: true })}${ASSERTIONS}`,
+      `SELECT @rid AS rid, name, _home, _placed_by, _placed_at FROM ${ENTITY_LABEL} WHERE name = :name${homeFilter(scope, { own: true })}${ENTRIES}`,
       { name: ref.name },
     );
     const candidates = rows.filter((r) => from === undefined || effectiveHome(positionMap, r._home) === from);
@@ -577,6 +560,14 @@ export async function approvePending(id, identity, reason = "", { quiet = false 
   if (rec.kind === "upsert") await resolveWaitingShares(id).catch((e) => log.warn(`waiting shares for ${id}: ${String(e).slice(0, 160)}`));
   return { approved: true, result };
 }
+
+/** the admin decides a proposal a worker's thread made in an earlier version; the waiting thread resumes with it */
+export async function decideProposal(id, approve, reason, identity) {
+  const rec = (await adbQuery("SELECT id FROM PendingWrite WHERE id = :id AND status = 'pending' AND job_id IS NOT NULL", { id }))[0];
+  if (!rec) throw new Error(`no pending proposal ${id}`);
+  return approve ? approvePending(id, identity, reason) : rejectPending(id, identity, reason);
+}
+
 export async function rejectPending(id, identity, reason = "", { quiet = false } = {}) {
   const rejector = identity.user;
   if (!PENDING_ID_RE.test(id)) throw new Error("invalid pending id");

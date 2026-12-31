@@ -6,13 +6,20 @@
 //
 // The record stream owns this module and builds the check on it.
 
+/**
+ * OpenRouter's provider routing for every decision call: only zero-data-retention endpoints, and only providers
+ * that do not collect data (openrouter.ai/docs/features/provider-routing). A model with no such endpoint fails
+ * the call (404), which the caller treats as no answer (admin-only until checked); it never falls back.
+ */
+export const DECISION_PROVIDER = Object.freeze({ zdr: true, data_collection: "deny" });
+
 /** one decision call; null when it isn't configured. Throws on an error answer (the caller holds the section higher). */
 export async function askDecisionModel({ url, key, model, timeoutMs = 15_000 }, { state, questions }) {
   if (!url || !key || !model) return null;
   const res = await fetch(url, {
     method: "POST",
     headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-    body: JSON.stringify({ model, state, questions }),
+    body: JSON.stringify({ model, state, questions, provider: DECISION_PROVIDER }),
     signal: AbortSignal.timeout(timeoutMs),
   });
   if (!res.ok) throw Object.assign(new Error(`decision model ${res.status}: ${(await res.text()).slice(0, 200)}`), { status: res.status });

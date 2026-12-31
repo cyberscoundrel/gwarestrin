@@ -6,12 +6,20 @@
  *
  * The record stream owns this module.
  *
+ * December (docs/build/december-class-homes.md; the coordinator's call, not a ruling): a second kind of change goes
+ * through the same loop. When a class's own home moves (classes.js settleHomes: a person's home correction, the
+ * discovery agent's home from the outline, a move under a stricter parent), a ClassHomeChange row waits pending
+ * until the class's instances and its explored notes have followed: going up, each goes to the stricter of where it
+ * is and the class's new home (one set higher already stays); going down (wider), an instance exactly at the class's
+ * old home goes with it, and an explored note stays where it is (it was checked from where it is: builder's default).
+ *
  * Each change to the map is a PolicyChange row that stays `pending` until every entry it covers is done,
  * so a restart picks it up where the graph stands. Finding what to move is a query over what the map
  * now says and each entry's commit is its own home written last, so running a change twice does nothing
  * the second time. Whatever changed the map, the settings route or a direct edit of the stored policy,
  * shows up as a difference from the last map a change recorded.
  */
+import { randomUUID } from "node:crypto";
 import { ancestors, commonAncestor, effectiveHome, EVERYONE, homeName } from "./positions.js";
 import { tightens } from "./model/class-map.js";
 import { canonical } from "./documents.js";
@@ -183,15 +191,118 @@ async function applyChange(change) {
   return moved;
 }
 
+/* ---- December: a class's home moved; its instances and explored notes follow ---- */
+
+/**
+ * Record that these classes' homes moved (settleHomes' list: { class, from, to }) and start the loop. Returns the
+ * change's id, or null when nothing moved or the graph isn't scoped.
+ */
+export async function queueClassHomeMoves(moved, by = "a change to the class tree") {
+  if (!SCOPED || !positionMap || !moved?.length) return null;
+  const id = randomUUID();
+  await adbCommand("INSERT INTO ClassHomeChange SET id = :id, changed_at = :at, changed_by = :who, moves = :moves, rehome_status = 'pending'", "sql", {
+    id,
+    at: new Date().toISOString(),
+    who: String(by).slice(0, 200),
+    moves: JSON.stringify(moved.map(({ class: c, from, to }) => ({ class: c, from, to }))),
+  });
+  void settleTightening().catch((e) => log.warn(`re-homing after a class moved (it is tried again): ${String(e).slice(0, 160)}`));
+  return id;
+}
+
+/** is `to` at or above `from` (fewer or the same people see it) */
+const atOrAboveHome = (from, to) => commonAncestor(positionMap, [from, to]) === to;
+
+/** an instance moves its home; the homes it leaves stay only where a section there is about it (R11: thingLeaves) */
+async function moveInstance(rid, from, to) {
+  const row = (await adbQuery(`SELECT _homes FROM ${rid}`))[0];
+  const homes = Array.isArray(row?._homes) ? row._homes : [];
+  const entries = await adbQuery(`SELECT _home FROM (SELECT expand(in('ABOUT')) FROM ${rid})`).catch(() => []);
+  const held = new Set(entries.map((e) => effectiveHome(positionMap, e._home)));
+  const left = new Set(atOrAboveHome(from, to) ? homesLeft(from, to) : [from]);
+  const keep = homes.filter((h) => !left.has(h) || held.has(h));
+  await adbCommand(`UPDATE ${rid} SET _home = :to, _homes = :homes`, "sql", { to, homes: [...new Set([...keep, to])] });
+}
+
+/** one class-home change: its instances and explored notes follow each class that moved; returns the counts */
+async function applyClassHomeChange(change) {
+  let moves = [];
+  try {
+    moves = JSON.parse(change.moves ?? "[]");
+  } catch {
+    /* unreadable: nothing to follow */
+  }
+  const out = { instances: 0, notes: 0, instances_kept: 0, notes_kept: 0, notes_left: 0 };
+  const stamp = `by ${change.changed_by} on ${String(change.changed_at).slice(0, 10)}`;
+  for (const m of moves) {
+    const cls = (await adbQuery(`SELECT @rid AS rid, _class_name FROM ${ENTITY_LABEL} WHERE _kind = 'class' AND _class_key = :k LIMIT 1`, { k: m.class }))[0];
+    if (!cls) continue;
+    const from = effectiveHome(positionMap, m.from);
+    const to = effectiveHome(positionMap, m.to);
+    if (from === to) continue;
+    const up = atOrAboveHome(from, to);
+    // its instances (every instance of the class, explored or made by a worker)
+    for (const i of await adbQuery(`SELECT @rid AS rid, _home FROM (SELECT expand(in('INSTANCE_OF')) FROM ${cls.rid}) WHERE _kind = 'thing' LIMIT ${NO_LIMIT}`)) {
+      const at = effectiveHome(positionMap, i._home);
+      const next = up ? commonAncestor(positionMap, [at, to]) : at === from ? to : at;
+      if (next === at) {
+        out.instances_kept++;
+        continue;
+      }
+      await moveInstance(String(i.rid), at, next);
+      out.instances++;
+    }
+    // its explored notes (exploration.js), a document's title following its sections
+    for (const s of await adbQuery(`SELECT @rid AS rid, name, _home, _doc_id, _ungraded, _placed_at FROM ${ENTITY_LABEL} WHERE _kind = 'section' AND _explore_class = :k LIMIT ${NO_LIMIT}`, { k: m.class })) {
+      if (s._placed_at && s._placed_at > change.changed_at) continue; // a person placed it since: their call stands
+      const at = effectiveHome(positionMap, s._home);
+      if (!up) {
+        out.notes_left++;
+        continue;
+      }
+      const next = commonAncestor(positionMap, [at, to]);
+      if (next === at) {
+        out.notes_kept++;
+        await titleFollows(s);
+        continue;
+      }
+      await raise(s, next, `raised to ${homeName(positionMap, next)}: its class ${cls._class_name} moved there, ${stamp}`);
+      await titleFollows(s);
+      out.notes++;
+    }
+  }
+  return out;
+}
+
+/** the latest class-home changes, newest first (for the admin's tree view) */
+export async function classHomeChanges(limit = 5) {
+  const rows = await adbQuery(`SELECT id, changed_at, changed_by, moves, rehome_status, rehome_moved, rehome_done_at FROM ClassHomeChange ORDER BY changed_at DESC LIMIT ${Math.max(1, Math.min(50, Number(limit) || 5))}`).catch(() => []);
+  const parse = (s, d) => {
+    try {
+      return JSON.parse(s);
+    } catch {
+      return d;
+    }
+  };
+  return rows.map((r) => ({ id: r.id, at: r.changed_at, by: r.changed_by, status: r.rehome_status, done_at: r.rehome_done_at ?? null, moves: parse(r.moves, []).map((m) => ({ class: m.class, from: homeName(positionMap, m.from), to: homeName(positionMap, m.to) })), followed: parse(r.rehome_moved, null) }));
+}
+
 async function workThrough() {
   if (!SCOPED || !positionMap) return;
   await serialized(noteChange);
   for (;;) {
     const change = (await adbQuery("SELECT @rid AS rid, changed_at, changed_by, prev_json, next_json FROM PolicyChange WHERE rehome_status = 'pending' ORDER BY changed_at ASC LIMIT 1"))[0];
-    if (!change) return;
+    if (!change) break;
     const moved = await applyChange(change);
     await adbCommand(`UPDATE ${change.rid} SET rehome_status = 'done', rehome_moved = :moved, rehome_done_at = :at`, "sql", { moved: String(moved), at: new Date().toISOString() });
     if (moved) log.info(`class map tightened by ${change.changed_by}: ${moved} sections re-homed`);
+  }
+  for (;;) {
+    const change = (await adbQuery("SELECT @rid AS rid, changed_at, changed_by, moves FROM ClassHomeChange WHERE rehome_status = 'pending' ORDER BY changed_at ASC LIMIT 1").catch(() => []))[0];
+    if (!change) return;
+    const counts = await applyClassHomeChange(change);
+    await adbCommand(`UPDATE ${change.rid} SET rehome_status = 'done', rehome_moved = :moved, rehome_done_at = :at`, "sql", { moved: JSON.stringify(counts), at: new Date().toISOString() });
+    log.info(`class homes moved by ${change.changed_by}: ${counts.instances} instances and ${counts.notes} explored notes followed (${counts.instances_kept + counts.notes_kept} already higher, ${counts.notes_left} notes left where they are)`);
   }
 }
 

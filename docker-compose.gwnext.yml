@@ -1,0 +1,81 @@
+# gwnext: the December build as its own compose project beside the application (gwarestrin) and the demo
+# (gwdemo). Own volumes, network, images and ports; an empty graph database; synthetic data sources only
+# (test-sql as project gwnext-sql: the dab services below read that SQL Server, never the shop's).
+# Bring up and down with scripts/gwnext.sh (it passes the env files by path). Ports: app 3200, litellm 4102,
+# traefik 8082, ArcadeDB 127.0.0.1:2482. Backend subnet 172.31.97.0/24.
+x-gwnext-openshell: &gwnext-openshell
+  GWARESTRIN_OPENSHELL_IMAGE: registry:5443/gwarestrin-agent:gwnext
+services:
+  gwarestrin:
+    image: gwnext-app:local
+    ports: !override
+      - "3200:3000"
+    environment:
+      <<: *gwnext-openshell
+  # the synthetic shop's data is for everyone: a class or instance from its tables is seen from Everyone (R11,
+  # CONNECTION_HOMES). Without it a connection counts as the root and filing workers below the root can't see the
+  # discovered classes (the first December discovery run on gwnext, 2026-12-14).
+  # and its read home (the source declaration's read.home, DAB_READ_HOME): without it the connection is read at the
+  # root, so a filing worker whose record is at Operations or below is refused every read of the synthetic SQL ("read
+  # through a connection above your audience") and holds the piece (December run 3: most of the 15 Held pieces)
+  graph-rag:
+    environment:
+      CONNECTION_HOMES: '{"mssql":"everyone"}'
+      DAB_READ_HOME: everyone
+    labels:
+      gwarestrin.mcp.page: "http://$${instance.name}.gw.home:8082/graph/"
+  gw-alice:
+    image: gwnext-app:local
+    environment:
+      <<: *gwnext-openshell
+  gw-bob:
+    image: gwnext-app:local
+    environment:
+      <<: *gwnext-openshell
+  # the synthetic SQL Server's data API, read and write logins (test-sql, project gwnext-sql)
+  dab:
+    build: !reset null
+    image: gwsynth-dab:2.0.12
+    environment:
+      DAB_TELEMETRY_OPT_OUT: "true"
+      GWSYNTH_DAB_CONNECTION: Server=sql,1433;Database=GwSynthMfg;User Id=gwsynth_read;Password=${GWSYNTH_READ_PASSWORD:?test-sql env};TrustServerCertificate=True
+    volumes: !override
+      - ./test-sql/.run/dab/read:/etc/dab:ro
+    networks: [backend, sqldb]
+  dab-write:
+    build: !reset null
+    image: gwsynth-dab:2.0.12
+    environment:
+      DAB_TELEMETRY_OPT_OUT: "true"
+      GWSYNTH_DAB_CONNECTION: Server=sql,1433;Database=GwSynthMfg;User Id=gwsynth_write;Password=${GWSYNTH_WRITE_PASSWORD:?test-sql env};TrustServerCertificate=True
+    volumes: !override
+      - ./test-sql/.run/dab/write:/etc/dab:ro
+    networks: [backend, sqldb]
+  litellm:
+    ports: !override
+      - "4102:4000"
+  arcadedb:
+    ports: !override
+      - "127.0.0.1:2482:2480"
+  traefik:
+    ports: !override
+      - "8082:80"
+    volumes: !override
+      - ./.gwnext/traefik:/etc/traefik/dynamic:ro
+  provisioner:
+    environment:
+      COMPOSE_PROJECT: gwnext
+      HOST_BASE: /home/cyber/gw-dev/.claude/worktrees/dec-app
+      TENANT_IMAGE: gwnext-app:local
+      TENANT_CONTAINER_PREFIX: gwnext-gw-
+      OPENSHELL_IMAGE: registry:5443/gwarestrin-agent:gwnext
+    volumes:
+      - ./.gwnext/traefik:/data/traefik
+networks:
+  backend:
+    ipam:
+      config: !override
+        - subnet: 172.31.97.0/24
+  sqldb:
+    external: true
+    name: gwnext-sql_db

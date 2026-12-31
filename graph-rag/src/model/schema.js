@@ -7,12 +7,16 @@
 //     on-record marker     a document a person put on record (record.js)
 //   SUBCLASS_OF (edge)     class -> parent class; a class may have several (R9)
 //   INSTANCE_OF (edge)     instance -> class; one per class, an instance may have several
-//   DEPENDS_ON (edge)      instance -> the instance it depends on, stated by a person, record or agent (R1)
-//   ABOUT (edge)           section -> instance: sections relate to instances (R2)
-//   FilingEntry (document) the filing log (filing.js); outside the graph: no edges, no graph read (R9)
-//   WorkerRequest (document) a worker's request of the orchestrator (filing.js, R10)
+//   DEPENDS_ON (edge)      instance or class -> the instance or class it depends on, stated by a person, record or agent (R1)
+//   ABOUT (edge)           section -> instance or class: sections relate to instances, and to kinds (December)
+//   RELATES_TO (edge)      any two of instance, class, section, with a few words on how (December, "One edge with words")
+//   ConnectPass (document) a connecting pass: what it listed from and how many connections it added (December)
+//   FilingEntry (document) the log of source writes (source-log.js); outside the graph: no edges, no graph read (R9)
 //   BriefLog (document)    every brief as sent to a worker, for the leak gate (docs/build/integrate.md, 2.6)
 //   DiscoveryRun (document) a discovery run and the tables it examined (classes.js, R9)
+//   ExploreJob (document) December: one class's exploration in a discovery run (exploration.js)
+//   ClassHomeChange (document) December: classes whose home moved; their instances and explored notes follow (tightening.js)
+//   AnalysisRun, ClassChange (document) December: a class analysis run and each change it made (analysis.js)
 //
 // Gone (R2, R3, R9): CLAIMS, SourceRef, REFERS_TO, AuditEvent, WROTE, CommitmentClass.
 
@@ -74,6 +78,11 @@ export const TYPES = {
       _recorded_at: "STRING",
       _record_position: "STRING", // where its sections start (R11)
       _record_reason: "STRING",
+      _text_full: "STRING", // a section: its whole text as filed (ingest), so search_notes matches all of it
+      _filed_at: "STRING", // a section: when it was filed (ingest), so the connecting pass lists what is new
+      _text_now: "STRING", // a section: its current text once an earlier version was changed (December)
+      _history: "STRING", // a section: JSON [{ text, changed_by, changed_by_record, at }], every earlier version
+      _changed_at: "STRING",
     },
     // a class name is unique in the organization (model/classes.js NAMES_UNIQUE): only the orchestrator, which
     // sees every home, makes classes; the index also keeps concurrent seeding to one copy of each root
@@ -97,19 +106,48 @@ export const TYPES = {
   },
   DEPENDS_ON: {
     kind: "edge",
-    doc: "an instance to the instance it depends on (R1); visible only to someone who sees both ends (R11)",
+    doc: "an instance or class to the instance or class it depends on (R1); visible only to someone who sees both ends (R11)",
     from: ["Entity"],
     to: ["Entity"],
-    properties: { stated_as: "STRING", stated_by: "STRING", source: "STRING", note: "STRING", stated_at: "STRING", valid_from: "STRING", valid_until: "STRING", home: "STRING" },
+    // relation: the RELATES_TO it was stated with; replaced_by: the relationship that replaced it (history, never current)
+    properties: { stated_as: "STRING", stated_by: "STRING", source: "STRING", note: "STRING", stated_at: "STRING", valid_from: "STRING", valid_until: "STRING", home: "STRING", relation: "STRING", replaced_by: "STRING", replaced_at: "STRING", seen_with: "STRING" },
     indexes: [],
   },
   ABOUT: {
     kind: "edge",
-    doc: "a section to an instance it is about (R2: sections relate to instances)",
+    doc: "a section to an instance or a class it is about (R2; December: a class too, with the note's own words for the kind)",
     from: ["Entity:section"],
     to: ["Entity"],
-    properties: { role: "STRING" },
+    properties: { role: "STRING", words: "STRING", at: "STRING" },
     indexes: [],
+  },
+  RELATES_TO: {
+    kind: "edge",
+    doc: "the one general relationship (December): a -> b reads 'a how b'; between any two of instance, class and section, never class to class. Seen only by someone who sees both ends and its home; a replaced one is history",
+    from: ["Entity"],
+    to: ["Entity"],
+    properties: {
+      how: "STRING",
+      dependency: "STRING", // none | a depends on b | b depends on a (a DEPENDS_ON is made beside it)
+      home: "STRING",
+      by_kind: "STRING", // worker | pass | person
+      stated_by: "STRING",
+      source: "STRING", // the section that states it
+      rests_on: "LIST", // a pass connection: the sections it rests on
+      pass: "STRING",
+      at: "STRING",
+      seen_with: "STRING", // the note a filing worker's relationship is seen with (connections.js seenEdges)
+      replaced_by: "STRING",
+      replaced_in: "STRING",
+      replaced_at: "STRING",
+    },
+    indexes: [],
+  },
+  ConnectPass: {
+    kind: "document",
+    doc: "a connecting pass (December): the agent running it, open | finished | undone, and where it lists from",
+    properties: { id: "STRING", agent: "STRING", status: "STRING", started_at: "STRING", finished_at: "STRING", since: "STRING", added: "INTEGER" },
+    indexes: [{ properties: ["id"], unique: true }],
   },
   FilingEntry: {
     kind: "document",
@@ -162,31 +200,33 @@ export const TYPES = {
   DiscoveryRun: {
     kind: "document",
     doc: "a discovery run (classes.js): who started it, and every table it examined, so a rerun reads only new ones (R9)",
-    properties: { id: "STRING", started_by: "STRING", started_at: "STRING", focus: "STRING", examined: "LIST" },
+    // December (exploration.js): the people's outline, the run's status, and its phase (tree, then explore)
+    properties: { id: "STRING", started_by: "STRING", started_at: "STRING", focus: "STRING", examined: "LIST", outline: "STRING", status: "STRING", phase: "STRING", running_at: "STRING", finished_at: "STRING", summary: "STRING" },
     indexes: [{ properties: ["id"], unique: true }],
   },
-  WorkerRequest: {
+  ExploreJob: {
     kind: "document",
-    doc: "a worker's request of the orchestrator (filing.js normalizeRequest)",
-    properties: {
-      id: "STRING",
-      kind: "STRING",
-      record: "STRING",
-      section: "STRING",
-      home: "STRING",
-      worker: "STRING",
-      question: "STRING",
-      suggestion: "STRING",
-      status: "STRING",
-      answer: "STRING",
-      answered_by: "STRING",
-      raised_by: "STRING",
-      at: "STRING",
-    },
-    indexes: [
-      { properties: ["id"], unique: true },
-      { properties: ["status"], unique: false },
-    ],
+    doc: "December: one class's exploration in a discovery run (exploration.js): pending | running | done | failed",
+    properties: { id: "STRING", run: "STRING", class: "STRING", name: "STRING", status: "STRING", created_at: "STRING", started_at: "STRING", finished_at: "STRING", summary: "STRING" },
+    indexes: [{ properties: ["id"], unique: true }, { properties: ["run"], unique: false }],
+  },
+  ClassHomeChange: {
+    kind: "document",
+    doc: "December: classes whose home moved (classes.js settleHomes), pending until their instances and explored notes have followed (tightening.js)",
+    properties: { id: "STRING", changed_at: "STRING", changed_by: "STRING", moves: "STRING", rehome_status: "STRING", rehome_moved: "STRING", rehome_done_at: "STRING" },
+    indexes: [{ properties: ["id"], unique: true }],
+  },
+  AnalysisRun: {
+    kind: "document",
+    doc: "December: a class analysis run (analysis.js): who started it, how many filed notes it found, its status and the agent's answer",
+    properties: { id: "STRING", started_by: "STRING", started_at: "STRING", filed: "INTEGER", status: "STRING", running_at: "STRING", finished_at: "STRING", summary: "STRING" },
+    indexes: [{ properties: ["id"], unique: true }],
+  },
+  ClassChange: {
+    kind: "document",
+    doc: "December: one change the class analysis made to the class tree, with the agent's reason in its own words (analysis.js)",
+    properties: { id: "STRING", run: "STRING", seq: "INTEGER", kind: "STRING", what: "STRING", from_text: "STRING", to_text: "STRING", reason: "STRING", detail: "STRING", by_agent: "STRING", at: "STRING" },
+    indexes: [{ properties: ["id"], unique: true }, { properties: ["run"], unique: false }],
   },
 };
 

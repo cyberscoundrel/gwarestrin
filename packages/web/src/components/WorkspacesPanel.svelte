@@ -157,7 +157,6 @@
             <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span class="text-sm font-medium text-fg">{w.name}</span>
               <span class="text-xs text-faint">{label(w)}</span>
-              <span class="ml-auto text-2xs text-faint">{w.positions.length ? w.positions.join(", ") : "no position"}</span>
             </div>
             {#if d}
               <div class="field">
@@ -179,7 +178,7 @@
                 <button class="btn btn-primary btn-sm" disabled={busy !== null || !dirty(w)} onclick={() => void save(w)}>{busy === w.name ? "Saving…" : "Save"}</button>
               </div>
               <span class="text-2xs text-faint">
-                Runtime, tier and positions are set at deploy and in authentik{w.managedBy === "docker-compose" ? "; this workspace's container is defined in docker-compose.yml" : ""}.
+                Runtime and tier are set at deploy and in authentik{w.managedBy === "docker-compose" ? "; this workspace's container is defined in docker-compose.yml" : ""}.
               </span>
             {/if}
           </li>
